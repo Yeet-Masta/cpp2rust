@@ -845,14 +845,10 @@ thread_local!(
     static first_2: Value<Ptr<Node_1>> = Rc::new(RefCell::new(Ptr::<Node_1>::null()));
 );
 thread_local!(
-    pub static in_place_index_16: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+    pub static live_16: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static live_17: Value<i32> = Rc::new(RefCell::new(0_i32));
-);
-thread_local!(
-    pub static built_18: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static built_17: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -890,14 +886,14 @@ impl Node {
         });
     }
 }
-pub fn make_20(mut p: AnyPtr) {
-    if built_18.with(|rc| *rc.borrow()) == 3 {
+pub fn make_19(mut p: AnyPtr) {
+    if built_17.with(|rc| *rc.borrow()) == 3 {
         ::libcc2rs::throw(Ptr::alloc(7), "int", [("i", |__p| Box::new(__p))]);
     }
     {
         let __p = (p).reinterpret_cast::<Node>();
         (__p.clone()).write(Node {
-            id: (*built_18.with(Value::clone).borrow_mut()).postfix_inc(),
+            id: (*built_17.with(Value::clone).borrow_mut()).postfix_inc(),
             name: {
                 let mut __bytes = (Ptr::<i8>::from_string_literal(b"n")).to_c_bytes();
                 __bytes.push(0);
@@ -906,31 +902,31 @@ pub fn make_20(mut p: AnyPtr) {
         });
         __p
     };
-    (*live_17.with(Value::clone).borrow_mut()).prefix_inc();
+    (*live_16.with(Value::clone).borrow_mut()).prefix_inc();
 }
-pub fn kill_21(mut p: AnyPtr) {
+pub fn kill_20(mut p: AnyPtr) {
     Destructible::destroy(ReferenceBinding::bind_lvalue(p.reinterpret_cast::<Node>()));
-    (*live_17.with(Value::clone).borrow_mut()).prefix_dec();
+    (*live_16.with(Value::clone).borrow_mut()).prefix_dec();
 }
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    built_18.with(|rc| *rc.borrow_mut() = -10_i32);
+    built_17.with(|rc| *rc.borrow_mut() = -10_i32);
     let mut a: Ptr<Node> = ({
         __cxa_vec_new_11(
             4_usize,
             40usize,
             16_usize,
-            FnPtr::<fn(AnyPtr)>::new(make_20),
-            FnPtr::<fn(AnyPtr)>::new(kill_21),
+            FnPtr::<fn(AnyPtr)>::new(make_19),
+            FnPtr::<fn(AnyPtr)>::new(kill_20),
         )
     })
     .reinterpret_cast::<Node>();
     printf!(
         b"%d %d %zu\n",
-        live_17.with(|rc| *rc.borrow()),
+        live_16.with(|rc| *rc.borrow()),
         field!(elem!(a, 2), id).read(),
         elem!(a.reinterpret_cast::<usize>(), -1_i32).read()
     );
@@ -939,19 +935,19 @@ fn main_0() -> i32 {
             (a).to_any(),
             40usize,
             16_usize,
-            FnPtr::<fn(AnyPtr)>::new(kill_21),
+            FnPtr::<fn(AnyPtr)>::new(kill_20),
         )
     };
-    printf!(b"%d\n", live_17.with(|rc| *rc.borrow()));
-    built_18.with(|rc| *rc.borrow_mut() = 0);
+    printf!(b"%d\n", live_16.with(|rc| *rc.borrow()));
+    built_17.with(|rc| *rc.borrow_mut() = 0);
     match ::libcc2rs::catch::<()>(&["i"], || {
         {
             __cxa_vec_new_11(
                 5_usize,
                 40usize,
                 16_usize,
-                FnPtr::<fn(AnyPtr)>::new(make_20),
-                FnPtr::<fn(AnyPtr)>::new(kill_21),
+                FnPtr::<fn(AnyPtr)>::new(make_19),
+                FnPtr::<fn(AnyPtr)>::new(kill_20),
             )
         };
         ::libcc2rs::Flow::Next
@@ -960,7 +956,7 @@ fn main_0() -> i32 {
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
                 let mut e: i32 = __thrown.read();
-                printf!(b"%d %d\n", e, live_17.with(|rc| *rc.borrow()));
+                printf!(b"%d %d\n", e, live_16.with(|rc| *rc.borrow()));
                 printf!(b"%s\n", {
                     std_type_info::name(LvalueRef::bind({ __cxa_current_exception_type_0() }))
                 });
@@ -1002,21 +998,7 @@ fn main_0() -> i32 {
     };
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_16.with(|_| ());
-    let _ = live_17.with(|_| ());
-    let _ = built_18.with(|_| ());
+    let _ = live_16.with(|_| ());
+    let _ = built_17.with(|_| ());
 }

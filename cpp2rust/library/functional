@@ -134,9 +134,9 @@ struct __cpp2rust_bound<
 template <class Bound>
 struct __cpp2rust_bound<
     Bound, typename enable_if<is_bind_expression<Bound>::value>::type> {
-  template <class Cv, class... Args> struct result {
-    typedef typename __invoke_result<Cv &, Args...>::type type;
-  };
+  // Has no type if the function can't be called with the arguments.
+  template <class Cv, class... Args>
+  struct result : __invoke_result<Cv &, Args...> {};
   template <class Cv, class... Args>
   static constexpr typename result<Cv, Args...>::type get(Cv &bound,
                                                           Args &&...args) {
@@ -144,12 +144,20 @@ struct __cpp2rust_bound<
   }
 };
 
-// The result of bind() without a type for it is that of the function.
+// The result of bind() without a type for it is that of the function, which has
+// a name if it doesn't depend on the arguments.
 struct __cpp2rust_deduced {};
-template <class R> struct __cpp2rust_bind_result {
+template <class R, class F, class = void> struct __cpp2rust_bind_result {
   typedef R result_type;
 };
-template <> struct __cpp2rust_bind_result<__cpp2rust_deduced> {};
+template <class F, class Void>
+struct __cpp2rust_bind_result<__cpp2rust_deduced, F, Void> {};
+template <class F>
+struct __cpp2rust_bind_result<
+    __cpp2rust_deduced, F,
+    __void_t<typename _Weak_result_type<F>::result_type>> {
+  typedef typename _Weak_result_type<F>::result_type result_type;
+};
 
 template <class Object, class T>
 using __cpp2rust_cv_t =
@@ -159,8 +167,9 @@ using __cpp2rust_cv_t =
                          typename conditional<is_volatile<Object>::value,
                                               volatile T, T>::type>::type;
 
+// The operators that the function can't be called by have no result.
 template <class R, class F, class... Bound>
-class __cpp2rust_bind : public __cpp2rust_bind_result<R> {
+class __cpp2rust_bind : public __cpp2rust_bind_result<R, F> {
   template <class Self, class... Args>
   using Invoked = typename __invoke_result<
       __cpp2rust_cv_t<Self, F> &,
@@ -182,22 +191,19 @@ public:
     return __call(*this, __cpp2rust_make_indices<sizeof...(Bound)>(),
                   std::forward<Args>(args)...);
   }
-  template <class... Args>
-  _GLIBCXX20_CONSTEXPR Result<const __cpp2rust_bind, Args...>
-  operator()(Args &&...args) const {
+  template <class... Args, class Self = const __cpp2rust_bind>
+  _GLIBCXX20_CONSTEXPR Result<Self, Args...> operator()(Args &&...args) const {
     return __call(*this, __cpp2rust_make_indices<sizeof...(Bound)>(),
                   std::forward<Args>(args)...);
   }
 #if __cplusplus <= 201703L
-  template <class... Args>
-  Result<volatile __cpp2rust_bind, Args...>
-  operator()(Args &&...args) volatile {
+  template <class... Args, class Self = volatile __cpp2rust_bind>
+  Result<Self, Args...> operator()(Args &&...args) volatile {
     return __call(*this, __cpp2rust_make_indices<sizeof...(Bound)>(),
                   std::forward<Args>(args)...);
   }
-  template <class... Args>
-  Result<const volatile __cpp2rust_bind, Args...>
-  operator()(Args &&...args) const volatile {
+  template <class... Args, class Self = const volatile __cpp2rust_bind>
+  Result<Self, Args...> operator()(Args &&...args) const volatile {
     return __call(*this, __cpp2rust_make_indices<sizeof...(Bound)>(),
                   std::forward<Args>(args)...);
   }
@@ -559,6 +565,7 @@ struct __cpp2rust_move_only_callable_of
                                                                                \
   public:                                                                      \
     using result_type = R;                                                     \
+    using __cpp2rust_moves_into_variant = move_only_function;                  \
                                                                                \
     move_only_function() noexcept {}                                           \
     move_only_function(nullptr_t) noexcept {}                                  \

@@ -15,8 +15,6 @@ pub unsafe fn __invoke_0(f: LvalueRef<Const<FnPtr<fn(i32) -> i32>>>, args: Rvalu
     }
     panic!("ub: non-void function does not return a value")
 }
-pub static mut in_place_index_1: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -103,44 +101,43 @@ unsafe fn main_0() -> i32 {
             return (x) + (1);
         }
     });
-    let mut r: *mut FnPtr<fn(i32) -> i32> = cref_2(LvalueRef::bind(&h));
+    let mut r: *mut FnPtr<fn(i32) -> i32> = cref_1(LvalueRef::bind(&h));
     {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             ({
                 temporary!(__tmp_0 = 3);
-                reference_wrapper_operator_Call_3(
+                reference_wrapper_operator_Call_2(
                     LvalueRef::bind(&r),
                     RvalueRef::bind(&mut __tmp_0),
                 )
             }) as i32,
         )
     };
-    let mut k: *mut i32 = cref_4(LvalueRef::bind(&n));
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, *(k));
+    let mut k: *mut i32 = cref_3(LvalueRef::bind(&n));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, *(k).cast_const());
     0
 }
-pub unsafe fn cref_2(
+pub unsafe fn cref_1(
     object: LvalueRef<Const<FnPtr<fn(i32) -> i32>>>,
 ) -> *mut FnPtr<fn(i32) -> i32> {
     let object = object.as_ptr() as *const FnPtr<fn(i32) -> i32>;
     return (object).bind_lvalue_const().as_ptr() as *mut FnPtr<fn(i32) -> i32>;
 }
-pub unsafe fn cref_4(object: LvalueRef<Const<i32>>) -> *mut i32 {
+pub unsafe fn cref_3(object: LvalueRef<Const<i32>>) -> *mut i32 {
     let object = object.as_ptr() as *const i32;
     return (object).bind_lvalue_const().as_ptr() as *mut i32;
 }
-pub unsafe fn reference_wrapper_operator_Call_3(
+pub unsafe fn reference_wrapper_operator_Call_2(
     wrapper: LvalueRef<Const<*mut FnPtr<fn(i32) -> i32>>>,
     args: RvalueRef<i32>,
 ) -> i32 {
     let wrapper = wrapper.as_ptr() as *const *mut FnPtr<fn(i32) -> i32>;
     let args = args.as_ptr() as *mut i32;
-    return __invoke_0(LvalueRef::bind(*wrapper), RvalueRef::bind(args));
+    return __invoke_0(
+        LvalueRef::bind((*wrapper).cast_const()),
+        RvalueRef::bind(args),
+    );
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_1);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

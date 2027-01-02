@@ -6,23 +6,19 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn __bsrd_1(mut a: i32) -> i32 {
+pub fn __bsrd_0(mut a: i32) -> i32 {
     return 31 - (a as u32).leading_zeros() as i32;
 }
-pub fn __bswapq_2(mut a: i64) -> i64 {
+pub fn __bswapq_1(mut a: i64) -> i64 {
     return ((a as u64).swap_bytes()) as i64;
 }
-pub fn __rolw_3(mut a: u16, mut count: i32) -> u16 {
+pub fn __rolw_2(mut a: u16, mut count: i32) -> u16 {
     return (((a as i32) << (count & 15)) | ((a as i32) >> (-count & 15))) as u16;
 }
-pub fn __rold_4(mut a: u32, mut count: i32) -> u32 {
+pub fn __rold_3(mut a: u32, mut count: i32) -> u32 {
     return (a << (count & 31)) | (a >> (-count & 31));
 }
-pub fn _mm_storeu_pd_5(mut p: Ptr<f64>, value: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>) {
+pub fn _mm_storeu_pd_4(mut p: Ptr<f64>, value: ::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>) {
     let value: Value<::libcc2rs::Vector<[f64; 2], ::libcc2rs::Align16>> =
         Rc::new(RefCell::new(value));
     {
@@ -34,7 +30,7 @@ pub fn _mm_storeu_pd_5(mut p: Ptr<f64>, value: ::libcc2rs::Vector<[f64; 2], ::li
         (__tmp_0).clone()
     };
 }
-pub fn _mm_loadu_si128_6(
+pub fn _mm_loadu_si128_5(
     mut p: Ptr<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>,
 ) -> ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> {
     let result: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> =
@@ -49,7 +45,7 @@ pub fn _mm_loadu_si128_6(
     };
     return (*result.borrow()).clone();
 }
-pub fn _mm_store_si128_7(
+pub fn _mm_store_si128_6(
     mut p: Ptr<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>,
     value: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>,
 ) {
@@ -64,7 +60,7 @@ pub fn _mm_store_si128_7(
         (__tmp_2).clone()
     };
 }
-pub fn _mm256_loadu_si256_8(
+pub fn _mm256_loadu_si256_7(
     mut p: Ptr<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>,
 ) -> ::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32> {
     let result: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> =
@@ -79,17 +75,17 @@ pub fn _mm256_loadu_si256_8(
     };
     return (*result.borrow()).clone();
 }
-pub fn __tzcnt_u32_9(mut a: u32) -> u32 {
+pub fn __tzcnt_u32_8(mut a: u32) -> u32 {
     return if a != 0 {
         ((a).trailing_zeros() as i32) as u32
     } else {
         32_u32
     };
 }
-pub fn __blsr_u32_10(mut a: u32) -> u32 {
+pub fn __blsr_u32_9(mut a: u32) -> u32 {
     return a & ((a).wrapping_sub(1_u32));
 }
-pub fn operator_add_11(mut a: Vec8, mut b: Vec8) -> Vec8 {
+pub fn operator_add_10(mut a: Vec8, mut b: Vec8) -> Vec8 {
     return {
         let __v: Value<Vec8> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Vec8::constructor_2(
@@ -102,7 +98,7 @@ pub fn operator_add_11(mut a: Vec8, mut b: Vec8) -> Vec8 {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn operator_mul_12(mut a: Vec8, mut b: Vec8) -> Vec8 {
+pub fn operator_mul_11(mut a: Vec8, mut b: Vec8) -> Vec8 {
     return {
         let __v: Value<Vec8> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         Vec8::constructor_2(
@@ -143,7 +139,7 @@ impl Vec8 {
         let this = this.as_pointer();
         return LvalueRef::bind(
             ({
-                let __rhs = { operator_add_11({ (*this.upgrade().deref()).clone() }, o) };
+                let __rhs = { operator_add_10({ (*this.upgrade().deref()).clone() }, o) };
                 this.write(__rhs);
                 this
             })
@@ -187,7 +183,7 @@ impl Default for Vec8 {
         }
     }
 }
-pub fn rotate_13(
+pub fn rotate_12(
     x: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>,
 ) -> ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16> {
     let x: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(x));
@@ -204,11 +200,11 @@ pub fn rotate_13(
         .into()
     )));
 }
-pub fn print_14(v: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>) {
+pub fn print_13(v: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>) {
     let v: Value<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>> = Rc::new(RefCell::new(v));
     let b: Value<Box<[u8]>> = Rc::new(RefCell::new((0..16).map(|_| 0_u8).collect::<Box<[u8]>>()));
     {
-        _mm_store_si128_7(
+        _mm_store_si128_6(
             b.decay()
                 .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
             { (*v.borrow()).clone() },
@@ -234,7 +230,7 @@ pub fn print_14(v: ::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>) {
         }
     };
 }
-pub fn count_15(data: LvalueRef<Const<CxxVector<i8>>>, mut c: i8) -> i32 {
+pub fn count_14(data: LvalueRef<Const<CxxVector<i8>>>, mut c: i8) -> i32 {
     let data = data.const_cast();
     let mut total: i32 = 0;
     let mut i: usize = 0_usize;
@@ -245,7 +241,7 @@ pub fn count_15(data: LvalueRef<Const<CxxVector<i8>>>, mut c: i8) -> i32 {
         'for_body: {
             let block: Value<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>> =
                 Rc::new(RefCell::new({
-                    _mm256_loadu_si256_8(
+                    _mm256_loadu_si256_7(
                         ({ (*data.upgrade().deref()).element(i) })
                             .reinterpret_cast::<::libcc2rs::Vector<[i64; 4], ::libcc2rs::Align32>>(
                             ),
@@ -285,7 +281,7 @@ fn main_0() -> i32 {
         'loop_: while i <= 4 {
             'for_body: {
                 Vec8::operator_add_assign(LvalueRef::bind(total.as_pointer()), {
-                    operator_mul_12(
+                    operator_mul_11(
                         {
                             let __v: Value<Vec8> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -309,8 +305,8 @@ fn main_0() -> i32 {
         ({ Vec8::sum(LvalueRef::bind(total.as_pointer()),) }) as f64
     );
     {
-        print_14({
-            rotate_13(::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set1_epi32(
+        print_13({
+            rotate_12(::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set1_epi32(
                 16909188
             ))))
         })
@@ -329,7 +325,7 @@ fn main_0() -> i32 {
         }
     }
     printf!(b"%d\n", {
-        count_15(LvalueRef::bind(data.as_pointer()), 'y' as i8)
+        count_14(LvalueRef::bind(data.as_pointer()), 'y' as i8)
     });
     let rows: Value<Box<[::libcc2rs::Vector<[f32; 4], ::libcc2rs::Align16>]>> =
         Rc::new(RefCell::new(Box::<
@@ -380,7 +376,7 @@ fn main_0() -> i32 {
         ((pile).element(3_usize).read()).lanes[(0) as usize]
     );
     {
-        print_14(::libcc2rs::Vector::from(::libcc2rs::simd!(
+        print_13(::libcc2rs::Vector::from(::libcc2rs::simd!(
             _mm_clmulepi64_si128(
                 (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set_epi64x(3, 5)))).into(),
                 (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_set_epi64x(7, 9)))).into(),
@@ -401,7 +397,7 @@ fn main_0() -> i32 {
         ))),
     ));
     {
-        print_14({ (*half.borrow()).clone() })
+        print_13({ (*half.borrow()).clone() })
     };
     printf!(
         b"%g\n",
@@ -413,19 +409,19 @@ fn main_0() -> i32 {
     printf!(
         b"%u %u %u %d\n",
         ::libcc2rs::simd!(_lzcnt_u32(1)) as u32,
-        { __tzcnt_u32_9(8_u32,) },
-        { __blsr_u32_10(12_u32,) },
-        { __bsrd_1(1000,) }
+        { __tzcnt_u32_8(8_u32,) },
+        { __blsr_u32_9(12_u32,) },
+        { __bsrd_0(1000,) }
     );
     printf!(
         b"%x %x %llx\n",
-        { __rold_4(2147483649_u32, 4,) },
-        ({ __rolw_3(32769_u16, 1,) }) as i32,
-        { __bswapq_2((1) as i64,) }
+        { __rold_3(2147483649_u32, 4,) },
+        ({ __rolw_2(32769_u16, 1,) }) as i32,
+        { __bswapq_1((1) as i64,) }
     );
     let mut length: i32 = ::libcc2rs::simd!(_mm_cmpistri(
         ({
-            _mm_loadu_si128_6(
+            _mm_loadu_si128_5(
                 Ptr::<i8>::from_string_literal(b"hello, world!!!")
                     .reinterpret_cast::<::libcc2rs::Vector<[i64; 2], ::libcc2rs::Align16>>(),
             )
@@ -449,7 +445,7 @@ fn main_0() -> i32 {
         )) as i32
     );
     {
-        print_14(::libcc2rs::Vector::from(::libcc2rs::simd!(
+        print_13(::libcc2rs::Vector::from(::libcc2rs::simd!(
             _mm_insert_epi16(
                 (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_setzero_si128()))).into(),
                 65535,
@@ -489,7 +485,7 @@ return ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_add_pd((( *x.borrow()  ).c
     let shifted: Value<Box<[f64]>> =
         Rc::new(RefCell::new((0..2).map(|_| 0_f64).collect::<Box<[f64]>>()));
     {
-        _mm_storeu_pd_5(
+        _mm_storeu_pd_4(
             shifted.decay(),
             ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_castsi128_pd(
                 (::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_slli_epi64(
@@ -503,19 +499,4 @@ return ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_add_pd((( *x.borrow()  ).c
     printf!(b"%g\n", (*shifted.borrow())[(0) as usize]);
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

@@ -6,11 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn test_1() {
+pub fn test_0() {
     object!(a, CxxVector<i32>, |a| CxxVector::construct(
         a.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -106,7 +102,7 @@ impl p4_less_than_comparable_elements_Key {
         return { field!(this, v).read() } < { field!(o, v).read() };
     }
 }
-pub fn test_2() {
+pub fn test_1() {
     object!(a, CxxVector<p4_less_than_comparable_elements_Key>, |a| {
         CxxVector::construct(
             a.clone(),
@@ -222,7 +218,7 @@ impl p4_user_three_way_elements_Version {
         return { field!(this, major).read() } == { field!(o, major).read() };
     }
 }
-pub fn test_3() {
+pub fn test_2() {
     object!(a, CxxVector<p4_user_three_way_elements_Version>, |a| {
         CxxVector::construct(
             a.clone(),
@@ -278,7 +274,7 @@ pub fn test_3() {
         )))
     );
 }
-pub fn test_4() {
+pub fn test_3() {
     object!(a, CxxVector<f64>, |a| CxxVector::construct(
         a.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -325,7 +321,7 @@ pub fn test_4() {
         ))))
     );
 }
-pub fn test_5() {
+pub fn test_4() {
     object!(a, CxxVector<CxxVector<i32>>, |a| {
         temporary!(__tmp_0: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         CxxVector::construct(
@@ -418,6 +414,9 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
+        test_0()
+    };
+    {
         test_1()
     };
     {
@@ -429,14 +428,8 @@ fn main_0() -> i32 {
     {
         test_4()
     };
-    {
-        test_5()
-    };
     return 0;
 }
-thread_local!(
-    pub static disable_sized_range_6: Value<bool> = Rc::new(RefCell::new(false));
-);
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     for p4_user_three_way_elements_Version
 {
@@ -557,20 +550,4 @@ impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         );
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = disable_sized_range_6.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

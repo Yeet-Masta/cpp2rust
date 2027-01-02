@@ -87,10 +87,6 @@ impl Destructible for std_exception {
         Self::delete_virtual(this)
     }
 }
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -142,9 +138,6 @@ impl std_hash_std_basic_stacktrace_std_allocator_std_stacktrace_entry___ {
         return value;
     }
 }
-thread_local!(
-    pub static disable_sized_range_1: Value<bool> = Rc::new(RefCell::new(false));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -434,22 +427,7 @@ impl std_out_of_range {
             .write(VPtr::new(&std_out_of_range::__VTABLE_0));
     }
 }
-thread_local!(
-    pub static __is_ratio_v_3: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_4: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_5: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_6: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_7: Value<bool> = Rc::new(RefCell::new(true));
-);
-pub fn operator_eq_8(
+pub fn operator_eq_1(
     a: LvalueRef<Const<std_stacktrace_entry>>,
     b: LvalueRef<Const<std_stacktrace_entry>>,
 ) -> bool {
@@ -457,7 +435,7 @@ pub fn operator_eq_8(
     let b = b.const_cast();
     return { field!(a, handle_).read() } == { field!(b, handle_).read() };
 }
-pub fn operator_cmp_9(
+pub fn operator_cmp_2(
     a: LvalueRef<Const<std_stacktrace_entry>>,
     b: LvalueRef<Const<std_stacktrace_entry>>,
 ) -> libcc2rs::StrongOrdering {
@@ -510,7 +488,7 @@ impl Default for std_stacktrace_entry {
         { std_stacktrace_entry { handle_: 0_usize } }
     }
 }
-pub fn operator_eq_10(
+pub fn operator_eq_3(
     a: LvalueRef<Const<std_basic_stacktrace_std_allocator_std_stacktrace_entry__>>,
     b: LvalueRef<Const<std_basic_stacktrace_std_allocator_std_stacktrace_entry__>>,
 ) -> bool {
@@ -543,7 +521,7 @@ pub fn operator_eq_10(
         } {
             'for_body: {
                 if !({
-                    operator_eq_8 ( LvalueRef ::bind ( (  { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((a ).clone()) , i , ) }   ).const_cast() ) , LvalueRef ::bind ( (  { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((b ).clone()) , i , ) }   ).const_cast() ) , )
+                    operator_eq_1 ( LvalueRef ::bind ( (  { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((a ).clone()) , i , ) }   ).const_cast() ) , LvalueRef ::bind ( (  { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((b ).clone()) , i , ) }   ).const_cast() ) , )
                 }) {
                     return false;
                 }
@@ -698,14 +676,14 @@ impl std_basic_stacktrace_std_allocator_std_stacktrace_entry__ {
         });
     }
 }
-pub fn to_string_11(__return: Ptr<Vec<i8>>, entry: LvalueRef<Const<std_stacktrace_entry>>) {
+pub fn to_string_4(__return: Ptr<Vec<i8>>, entry: LvalueRef<Const<std_stacktrace_entry>>) {
     let entry = entry.const_cast();
     {
         std_stacktrace_entry::description(LvalueRef::bind((entry).clone()), __return.clone())
     };
     return;
 }
-pub fn to_string_12(
+pub fn to_string_5(
     __return: Ptr<Vec<i8>>,
     trace: LvalueRef<Const<std_basic_stacktrace_std_allocator_std_stacktrace_entry__>>,
 ) {
@@ -729,7 +707,7 @@ pub fn to_string_12(
                                 let __v: Value<Vec<i8>> =
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 {
-                                    to_string_11 ( __v.as_pointer() , LvalueRef ::bind ( (  { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((trace ).clone()) , i , ) }   ).const_cast() ) , )
+                                    to_string_4 ( __v.as_pointer() , LvalueRef ::bind ( (  { std_basic_stacktrace_std_allocator_std_stacktrace_entry__ :: operator_index ( LvalueRef::bind((trace ).clone()) , i , ) }   ).const_cast() ) , )
                                 };
                                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
                             };
@@ -746,7 +724,7 @@ pub fn to_string_12(
     __return.write((*text.borrow_mut()).take_chars());
     return;
 }
-pub fn operator_shl_13(
+pub fn operator_shl_6(
     os: LvalueRef<Stream>,
     entry: LvalueRef<Const<std_stacktrace_entry>>,
 ) -> LvalueRef<Stream> {
@@ -757,7 +735,7 @@ pub fn operator_shl_13(
             {
                 let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 {
-                    to_string_11(__v.as_pointer(), LvalueRef::bind((entry).clone()))
+                    to_string_4(__v.as_pointer(), LvalueRef::bind((entry).clone()))
                 };
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
@@ -766,7 +744,7 @@ pub fn operator_shl_13(
         (os).clone()
     });
 }
-pub fn where_14(__return: Ptr<Vec<i8>>) {
+pub fn where_7(__return: Ptr<Vec<i8>>) {
     object!(text, Vec<i8>, |text| {
         temporary!(__tmp_3: Value<CxxAllocator<std_stacktrace_entry> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<std_basic_stacktrace_std_allocator_std_stacktrace_entry__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -778,7 +756,7 @@ pub fn where_14(__return: Ptr<Vec<i8>>) {
                     LvalueRef::bind(__tmp_3.as_pointer()),
                 )
             });
-            to_string_12(text.clone(), LvalueRef::bind(__tmp_2.as_pointer()))
+            to_string_5(text.clone(), LvalueRef::bind(__tmp_2.as_pointer()))
         }
     });
     __return.write({
@@ -852,7 +830,7 @@ fn main_0() -> i32 {
                     {
                         {
                             temporary!(__tmp_11, std_basic_stacktrace_std_allocator_std_stacktrace_entry__::constructor_1(__tmp_11.as_pointer()) );
-                            operator_eq_10(
+                            operator_eq_3(
                                 LvalueRef::bind(trace.as_pointer()),
                                 LvalueRef::bind(__tmp_11.as_pointer()),
                             )
@@ -869,7 +847,7 @@ fn main_0() -> i32 {
                         let __v: Value<Vec<i8>> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                         {
-                            where_14(__v.as_pointer())
+                            where_7(__v.as_pointer())
                         };
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }
@@ -913,7 +891,7 @@ fn main_0() -> i32 {
                 (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .const_cast();
             match (({
-                operator_shl_13(
+                operator_shl_6(
                     LvalueRef::bind(libcc2rs::cout()),
                     LvalueRef::bind((entry).clone()),
                 )
@@ -1007,25 +985,4 @@ impl Constructor<(RvalueRef<Self>,)> for std_stacktrace_entry {
         __return.write(args.read());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = disable_sized_range_1.with(|_| ());
-    let _ = __is_ratio_v_3.with(|_| ());
-    let _ = __is_ratio_v_4.with(|_| ());
-    let _ = __is_ratio_v_5.with(|_| ());
-    let _ = __is_ratio_v_6.with(|_| ());
-    let _ = __is_ratio_v_7.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -100,7 +98,7 @@ impl Descending {
         return ((*this).n) == ((*o).n);
     }
 }
-pub unsafe fn min_max_three_way_1() {
+pub unsafe fn min_max_three_way_0() {
     let mut a: Defaulted = Defaulted { n: 1 };
     let mut b: Defaulted = Defaulted { n: 2 };
     assert!(
@@ -212,7 +210,7 @@ unsafe fn main_0() -> i32 {
             && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
             && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
     });
-    min_max_three_way_1();
+    min_max_three_way_0();
     return 0;
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Defaulted {
@@ -308,8 +306,4 @@ impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         __return.write(!(Self::operator_eq(LvalueRef::bind(&raw const (*a)), LvalueRef::bind(b))));
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

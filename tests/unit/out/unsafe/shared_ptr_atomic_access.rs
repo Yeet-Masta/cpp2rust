@@ -67,8 +67,6 @@ impl Default for std_atomic_std_shared_ptr_int__ {
         }
     }
 }
-pub static mut in_place_index_1: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -704,13 +702,13 @@ impl std___pointer_block_int_ {
 }
 impl std_shared_ptr_int_ {}
 impl std_weak_ptr_int_ {}
-pub unsafe fn make_shared_2(__return: *mut std_shared_ptr_int_, args: RvalueRef<i32>) {
+pub unsafe fn make_shared_1(__return: *mut std_shared_ptr_int_, args: RvalueRef<i32>) {
     let args = args.as_ptr() as *mut i32;
     let mut p: *mut i32 = Box::leak(Box::new(*args)) as *mut i32;
     std_shared_ptr_int_::constructor_3_1(__return, p);
     return;
 }
-pub unsafe fn operator_eq_3(
+pub unsafe fn operator_eq_2(
     a: LvalueRef<Const<std_shared_ptr_int_>>,
     b: LvalueRef<Const<std_shared_ptr_int_>>,
 ) -> bool {
@@ -739,23 +737,23 @@ impl Destructible for std___cpp2rust_lock {
         ::libcc2rs::atomic_store_unsafe((*this).locked_, false);
     }
 }
-pub unsafe fn __cpp2rust_shared_ptr_lock_4() -> LvalueRef<bool> {
-    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut locked_5)));
+pub unsafe fn __cpp2rust_shared_ptr_lock_3() -> LvalueRef<bool> {
+    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut locked_4)));
 }
-pub unsafe fn atomic_is_lock_free_6(mut _a0: *const std_shared_ptr_int_) -> bool {
+pub unsafe fn atomic_is_lock_free_5(mut _a0: *const std_shared_ptr_int_) -> bool {
     return false;
 }
-pub unsafe fn atomic_load_7(__return: *mut std_shared_ptr_int_, mut p: *const std_shared_ptr_int_) {
+pub unsafe fn atomic_load_6(__return: *mut std_shared_ptr_int_, mut p: *const std_shared_ptr_int_) {
     object!(
         lock,
         std___cpp2rust_lock::constructor_1(LvalueRef::bind(
-            (__cpp2rust_shared_ptr_lock_4()).as_ptr() as *mut bool
+            (__cpp2rust_shared_ptr_lock_3()).as_ptr() as *mut bool
         ))
     );
     std_shared_ptr_int_::constructor_10(__return, LvalueRef::bind(&(*p)));
     return;
 }
-pub unsafe fn atomic_store_8(
+pub unsafe fn atomic_store_7(
     mut p: *mut std_shared_ptr_int_,
     value: ParameterObject<std_shared_ptr_int_>,
 ) {
@@ -763,12 +761,12 @@ pub unsafe fn atomic_store_8(
     object!(
         lock,
         std___cpp2rust_lock::constructor_1(LvalueRef::bind(
-            (__cpp2rust_shared_ptr_lock_4()).as_ptr() as *mut bool
+            (__cpp2rust_shared_ptr_lock_3()).as_ptr() as *mut bool
         ))
     );
     std_shared_ptr_int_::swap(LvalueRef::bind(&raw mut (*p)), LvalueRef::bind(value));
 }
-pub unsafe fn atomic_exchange_9(
+pub unsafe fn atomic_exchange_8(
     __return: *mut std_shared_ptr_int_,
     mut p: *mut std_shared_ptr_int_,
     value: ParameterObject<std_shared_ptr_int_>,
@@ -778,7 +776,7 @@ pub unsafe fn atomic_exchange_9(
         object!(
             lock,
             std___cpp2rust_lock::constructor_1(LvalueRef::bind(
-                (__cpp2rust_shared_ptr_lock_4()).as_ptr() as *mut bool
+                (__cpp2rust_shared_ptr_lock_3()).as_ptr() as *mut bool
             ))
         );
         std_shared_ptr_int_::swap(LvalueRef::bind(&raw mut (*p)), LvalueRef::bind(value));
@@ -786,7 +784,7 @@ pub unsafe fn atomic_exchange_9(
     std_shared_ptr_int_::constructor_12(__return, RvalueRef::bind(value));
     return;
 }
-pub unsafe fn atomic_compare_exchange_strong_10(
+pub unsafe fn atomic_compare_exchange_strong_9(
     mut p: *mut std_shared_ptr_int_,
     mut expected: *mut std_shared_ptr_int_,
     value: ParameterObject<std_shared_ptr_int_>,
@@ -798,12 +796,12 @@ pub unsafe fn atomic_compare_exchange_strong_10(
         object!(
             lock,
             std___cpp2rust_lock::constructor_1(LvalueRef::bind(
-                (__cpp2rust_shared_ptr_lock_4()).as_ptr() as *mut bool
+                (__cpp2rust_shared_ptr_lock_3()).as_ptr() as *mut bool
             ))
         );
         if ({
             let _a: *const std_shared_ptr_int_ = &(*p);
-            operator_eq_3(LvalueRef::bind(_a), LvalueRef::bind(&(*expected)))
+            operator_eq_2(LvalueRef::bind(_a), LvalueRef::bind(&(*expected)))
         }) && (!(std_shared_ptr_int_::owner_before_36_int(
             LvalueRef::bind(&raw const (*(p).cast_const())),
             LvalueRef::bind(&(*expected)),
@@ -819,7 +817,7 @@ pub unsafe fn atomic_compare_exchange_strong_10(
     assign!((*expected) = RvalueRef(found));
     return false;
 }
-pub unsafe fn atomic_compare_exchange_weak_explicit_11(
+pub unsafe fn atomic_compare_exchange_weak_explicit_10(
     mut p: *mut std_shared_ptr_int_,
     mut expected: *mut std_shared_ptr_int_,
     value: ParameterObject<std_shared_ptr_int_>,
@@ -834,7 +832,7 @@ pub unsafe fn atomic_compare_exchange_weak_explicit_11(
                 __tmp_4,
                 std_shared_ptr_int_::constructor_12(&raw mut __tmp_4, RvalueRef::bind(value))
             );
-            atomic_compare_exchange_strong_10(p, expected, ParameterObject::bind(&mut __tmp_4))
+            atomic_compare_exchange_strong_9(p, expected, ParameterObject::bind(&mut __tmp_4))
         }
     };
 }
@@ -974,16 +972,16 @@ impl Default for std___cpp2rust_atomic_smart_pointer_std_shared_ptr_int__ {
         }
     }
 }
-static mut locked_5: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
-pub unsafe fn functions_14() {
+static mut locked_4: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
+pub unsafe fn functions_13() {
     object!(p, std_shared_ptr_int_, |p| {
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_5 = 3);
-            make_shared_2(p, RvalueRef::bind(&mut __tmp_5))
+            make_shared_1(p, RvalueRef::bind(&mut __tmp_5))
         }
     });
-    object!(q, std_shared_ptr_int_, |q| atomic_load_7(
+    object!(q, std_shared_ptr_int_, |q| atomic_load_6(
         q,
         (&raw mut p as *mut std_shared_ptr_int_).cast_const(),
     ));
@@ -993,9 +991,9 @@ pub unsafe fn functions_14() {
         {
             temporary!(__tmp_6, {
                 temporary!(__tmp_7 = 4);
-                make_shared_2(&raw mut __tmp_6, RvalueRef::bind(&mut __tmp_7))
+                make_shared_1(&raw mut __tmp_6, RvalueRef::bind(&mut __tmp_7))
             });
-            atomic_store_8(
+            atomic_store_7(
                 &mut p as *mut std_shared_ptr_int_,
                 ParameterObject::bind(&mut __tmp_6),
             )
@@ -1018,7 +1016,7 @@ pub unsafe fn functions_14() {
                     __tmp_8,
                     std_shared_ptr_int_::constructor_10(&raw mut __tmp_8, LvalueRef::bind(&q))
                 );
-                atomic_compare_exchange_strong_10(
+                atomic_compare_exchange_strong_9(
                     &mut p as *mut std_shared_ptr_int_,
                     &mut e as *mut std_shared_ptr_int_,
                     ParameterObject::bind(&mut __tmp_8),
@@ -1045,7 +1043,7 @@ pub unsafe fn functions_14() {
                     *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_0);
                 let _arg4: std_memory_order =
                     *std::cell::LazyCell::force_mut(&mut *&raw mut memory_order_seq_cst_0);
-                atomic_compare_exchange_weak_explicit_11(
+                atomic_compare_exchange_weak_explicit_10(
                     &mut p as *mut std_shared_ptr_int_,
                     &mut e as *mut std_shared_ptr_int_,
                     ParameterObject::bind(&mut __tmp_9),
@@ -1065,9 +1063,9 @@ pub unsafe fn functions_14() {
                 &(*(temporary!(__tmp_10, {
                     temporary!(__tmp_11, {
                         temporary!(__tmp_12 = 9);
-                        make_shared_2(&raw mut __tmp_11, RvalueRef::bind(&mut __tmp_12))
+                        make_shared_1(&raw mut __tmp_11, RvalueRef::bind(&mut __tmp_12))
                     });
-                    atomic_exchange_9(
+                    atomic_exchange_8(
                         &raw mut __tmp_10,
                         &mut p as *mut std_shared_ptr_int_,
                         ParameterObject::bind(&mut __tmp_11),
@@ -1081,17 +1079,17 @@ pub unsafe fn functions_14() {
         c"%d %d\n".as_ptr() as *const libc::c_char,
         *((std_shared_ptr_int_::operator_deref(LvalueRef::bind(&raw const p))).as_ptr()
             as *mut i32),
-        atomic_is_lock_free_6((&raw mut p as *mut std_shared_ptr_int_).cast_const()) as i32,
+        atomic_is_lock_free_5((&raw mut p as *mut std_shared_ptr_int_).cast_const()) as i32,
     );
 }
-pub unsafe fn objects_15() {
+pub unsafe fn objects_14() {
     let mut w: std_atomic_std_weak_ptr_int__ = <std_atomic_std_weak_ptr_int__>::default();
     let _dtor_w = DestroyGuard::new(&raw mut w);
     object!(p, std_shared_ptr_int_, |p| {
         temporary!(__tmp_13: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_13 = 3);
-            make_shared_2(p, RvalueRef::bind(&mut __tmp_13))
+            make_shared_1(p, RvalueRef::bind(&mut __tmp_13))
         }
     });
     {
@@ -1176,8 +1174,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    functions_14();
-    objects_15();
+    functions_13();
+    objects_14();
     0
 }
 #[repr(C)]
@@ -1189,8 +1187,6 @@ unsafe fn main_0() -> i32 {
 pub struct std_is_array_int_ {
     __empty: EmptyObject,
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_weak_ptr_int_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_weak_ptr_int_::copy_assign is never defined")
@@ -1203,5 +1199,4 @@ impl MoveAssignable for std_weak_ptr_int_ {
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const memory_order_seq_cst_0);
-    std::cell::LazyCell::force(&*&raw const in_place_index_1);
 }

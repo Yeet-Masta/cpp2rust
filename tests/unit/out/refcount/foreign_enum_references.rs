@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 pub type std_errc = i32;
 pub const std_errc_address_family_not_supported: std_errc = 97;
 pub const std_errc_address_in_use: std_errc = 98;
@@ -90,13 +86,13 @@ pub const std_errc_too_many_symbolic_link_levels: std_errc = 40;
 pub const std_errc_value_too_large: std_errc = 75;
 pub const std_errc_wrong_protocol_type: std_errc = 91;
 thread_local!(
-    pub static e_1: Value<std_errc> = Rc::new(RefCell::new(std_errc_invalid_argument));
+    pub static e_0: Value<std_errc> = Rc::new(RefCell::new(std_errc_invalid_argument));
 );
 thread_local!(
-    pub static a_2: Value<usize> = Rc::new(RefCell::new(16_usize));
+    pub static a_1: Value<usize> = Rc::new(RefCell::new(16_usize));
 );
 thread_local!(
-    pub static f_3: Value<std_errc> = Rc::new(RefCell::new(std_errc_bad_address));
+    pub static f_2: Value<std_errc> = Rc::new(RefCell::new(std_errc_bad_address));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -127,37 +123,23 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut p: Ptr<std_errc> = l_4.with(|v| v.as_pointer());
+    let mut p: Ptr<std_errc> = l_3.with(|v| v.as_pointer());
     let mut t: T = <T>::default();
     p.write(t.g);
     printf!(
         b"%d %d %d %d\n",
-        e_1.with(|rc| *rc.borrow()) as i32,
-        a_2.with(|rc| *rc.borrow()) as i32,
-        l_4.with(|rc| *rc.borrow()) as i32,
-        f_3.with(|rc| *rc.borrow()) as i32
+        e_0.with(|rc| *rc.borrow()) as i32,
+        a_1.with(|rc| *rc.borrow()) as i32,
+        l_3.with(|rc| *rc.borrow()) as i32,
+        f_2.with(|rc| *rc.borrow()) as i32
     );
     0
 }
 thread_local!(
-    static l_4: Value<std_errc> = Rc::new(RefCell::new(std_errc_io_error));
+    static l_3: Value<std_errc> = Rc::new(RefCell::new(std_errc_io_error));
 );
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = e_1.with(|_| ());
-    let _ = a_2.with(|_| ());
-    let _ = f_3.with(|_| ());
+    let _ = e_0.with(|_| ());
+    let _ = a_1.with(|_| ());
+    let _ = f_2.with(|_| ());
 }

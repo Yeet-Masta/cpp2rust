@@ -7,15 +7,13 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub static mut calls_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub unsafe fn next_2(mut n: i32) -> i32 {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)).prefix_inc();
+pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub unsafe fn next_1(mut n: i32) -> i32 {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return n;
 }
-pub unsafe fn name_3(mut known: bool) -> *const libc::c_char {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)).prefix_inc();
+pub unsafe fn name_2(mut known: bool) -> *const libc::c_char {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return if known {
         c"name".as_ptr()
     } else {
@@ -39,19 +37,19 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
         {
-            let __tmp_0 = next_2(4);
+            let __tmp_0 = next_1(4);
             if __tmp_0 != 0 { __tmp_0 } else { 9 }
         },
         {
-            let __tmp_1 = next_2(0);
+            let __tmp_1 = next_1(0);
             if __tmp_1 != 0 { __tmp_1 } else { 9 }
         },
-        *std::cell::LazyCell::force_mut(&mut *&raw mut calls_1),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut calls_0),
     );
     libc::printf(
         c"%s %s %d\n".as_ptr() as *const libc::c_char,
         {
-            let __tmp_2 = name_3(true);
+            let __tmp_2 = name_2(true);
             if !(__tmp_2.clone()).is_null() {
                 __tmp_2.clone()
             } else {
@@ -59,14 +57,14 @@ unsafe fn main_0() -> i32 {
             }
         },
         {
-            let __tmp_3 = name_3(false);
+            let __tmp_3 = name_2(false);
             if !(__tmp_3.clone()).is_null() {
                 __tmp_3.clone()
             } else {
                 c"none".as_ptr()
             }
         },
-        *std::cell::LazyCell::force_mut(&mut *&raw mut calls_1),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut calls_0),
     );
     (*if a != 0 {
         &mut a as *mut i32
@@ -83,7 +81,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     libc::printf(c"%g %d %g\n".as_ptr() as *const libc::c_char, d, a, {
-        let __tmp_5 = next_2(2);
+        let __tmp_5 = next_1(2);
         if __tmp_5 != 0 {
             __tmp_5 as f64
         } else {
@@ -91,20 +89,20 @@ unsafe fn main_0() -> i32 {
         }
     });
     let mut nested: i32 = {
-        let __tmp_6 = next_2(0);
+        let __tmp_6 = next_1(0);
         if __tmp_6 != 0 {
             __tmp_6
         } else {
             {
-                let __tmp_7 = next_2(0);
-                if __tmp_7 != 0 { __tmp_7 } else { next_2(6) }
+                let __tmp_7 = next_1(0);
+                if __tmp_7 != 0 { __tmp_7 } else { next_1(6) }
             }
         }
     };
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         nested,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut calls_1),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut calls_0),
     );
     let mut p: *mut i32 = std::ptr::null_mut();
     let mut q: *mut i32 = if !(p).is_null() {
@@ -116,9 +114,6 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, b);
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const calls_1);
+    std::cell::LazyCell::force(&*&raw const calls_0);
 }

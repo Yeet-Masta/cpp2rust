@@ -385,10 +385,6 @@ impl std_bad_array_new_length {
             .write(VPtr::new(&std_bad_array_new_length::__VTABLE_0));
     }
 }
-thread_local!(
-    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -401,7 +397,7 @@ pub struct std_allocator_arg_t {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_mapped {}
-pub fn __cpp2rust_new_node_2(
+pub fn __cpp2rust_new_node_1(
     allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
     args: LvalueRef<Const<std_coroutine_handle_void_>>,
 ) -> Ptr<std___cpp2rust_hash_node_std_coroutine_handle_void__> {
@@ -419,7 +415,7 @@ pub fn __cpp2rust_new_node_2(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_3(
+pub fn __cpp2rust_new_node_2(
     allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
     args: LvalueRef<std_coroutine_handle_void_>,
 ) -> Ptr<std___cpp2rust_hash_node_std_coroutine_handle_void__> {
@@ -437,7 +433,7 @@ pub fn __cpp2rust_new_node_3(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_4(
+pub fn __cpp2rust_new_node_3(
     allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
     args: RvalueRef<std_coroutine_handle_void_>,
 ) -> Ptr<std___cpp2rust_hash_node_std_coroutine_handle_void__> {
@@ -455,7 +451,7 @@ pub fn __cpp2rust_new_node_4(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_delete_5(
+pub fn __cpp2rust_delete_4(
     allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
     mut object: Ptr<std___cpp2rust_hash_node_std_coroutine_handle_void__>,
 ) {
@@ -464,7 +460,7 @@ pub fn __cpp2rust_delete_5(
         object.delete();
     }
 }
-pub fn __cpp2rust_copied_6(
+pub fn __cpp2rust_copied_5(
     __return: Ptr<CxxAllocator<std_coroutine_handle_void_>>,
     allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
 ) {
@@ -475,7 +471,7 @@ pub fn __cpp2rust_copied_6(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_same_allocator_7(
+pub fn __cpp2rust_same_allocator_6(
     a: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
     b: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
 ) -> bool {
@@ -486,7 +482,7 @@ pub fn __cpp2rust_same_allocator_7(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_takes_memory_8(
+pub fn __cpp2rust_takes_memory_7(
     a: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
     b: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
 ) -> bool {
@@ -497,7 +493,7 @@ pub fn __cpp2rust_takes_memory_8(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_move_allocator_9(
+pub fn __cpp2rust_move_allocator_8(
     allocator: LvalueRef<CxxAllocator<std_coroutine_handle_void_>>,
     other: LvalueRef<CxxAllocator<std_coroutine_handle_void_>>,
 ) {
@@ -505,7 +501,7 @@ pub fn __cpp2rust_move_allocator_9(
     let other = other.as_pointer();
     {}
 }
-pub fn __cpp2rust_copy_allocator_10(
+pub fn __cpp2rust_copy_allocator_9(
     allocator: LvalueRef<CxxAllocator<std_coroutine_handle_void_>>,
     other: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_>>>,
 ) {
@@ -558,7 +554,7 @@ impl MoveAssignable for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_
 if   this != ( other )   {   { std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___::swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( taken .as_pointer() ) , ) }   ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); if ! ( ( field!(this , __node_).cloned() ).is_null() ) {   { __cpp2rust_delete_5 ( LvalueRef ::bind ( field!(this , __allocator_).cloned() ) , field!(this , __node_).cloned() , ) }   ;
+impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_coroutine_handle_void____std_coroutine_handle_void___std_allocator_std_coroutine_handle_void___ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); if ! ( ( field!(this , __node_).cloned() ).is_null() ) {   { __cpp2rust_delete_4 ( LvalueRef ::bind ( field!(this , __allocator_).cloned() ) , field!(this , __node_).cloned() , ) }   ;
 } { let __p = field!(this , __allocator_).cloned() ;
 if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone())); __p.delete(); } } ;
 } }
@@ -636,11 +632,11 @@ pub struct std___cpp2rust_hash_node_std_coroutine_handle_void__ {
     #[byte_size(8)]
     pub value: std_coroutine_handle_void_,
 }
-pub fn __cpp2rust_next_bucket_count_11(mut n: usize) -> usize {
+pub fn __cpp2rust_next_bucket_count_10(mut n: usize) -> usize {
     if n < 14_usize {
         return ({
             let __idx0 = (n) as usize;
-            small_12.with(|rc| rc.borrow()[__idx0])
+            small_11.with(|rc| rc.borrow()[__idx0])
         }) as usize;
     }
     let mut count: usize = (::std::mem::size_of::<[u32; 239]>() as usize)
@@ -650,7 +646,7 @@ pub fn __cpp2rust_next_bucket_count_11(mut n: usize) -> usize {
         let mut half: usize = (count).wrapping_div(2_usize);
         if (({
             let __idx0 = ((first).wrapping_add(half)) as usize;
-            primes_13.with(|rc| rc.borrow()[__idx0])
+            primes_12.with(|rc| rc.borrow()[__idx0])
         }) as usize)
             < n
         {
@@ -666,7 +662,7 @@ pub fn __cpp2rust_next_bucket_count_11(mut n: usize) -> usize {
     {
         ({
             let __idx0 = (first) as usize;
-            primes_13.with(|rc| rc.borrow()[__idx0])
+            primes_12.with(|rc| rc.borrow()[__idx0])
         }) as usize
     } else {
         n | 1_usize
@@ -736,7 +732,7 @@ impl Default for std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ 
         }
     }
 }
-pub fn operator_eq_14(
+pub fn operator_eq_13(
     a: LvalueRef<Const<std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_>>,
     b: LvalueRef<Const<std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_>>,
 ) -> bool {
@@ -799,7 +795,7 @@ pub struct std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_h
 impl std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ { pub  fn constructor_9(this: Ptr<Self>, values: ParameterObject<CxxInitializerList<std_coroutine_handle_void_> >, mut buckets: usize , hash: LvalueRef<Const<std_hash_std_coroutine_handle_void__ >>, equal: LvalueRef<Const<std_equal_to_std_coroutine_handle_void__ >>, allocator: LvalueRef<Const<CxxAllocator<std_coroutine_handle_void_> >>, ) { let values = values.as_pointer(); let hash = hash.const_cast(); let equal = equal.const_cast(); let allocator = allocator.const_cast(); field!(this, head_).write(Ptr::alloc( <std___cpp2rust_hash_link >::default() ) ); field!(this, buckets_).write(Ptr::<Ptr< std___cpp2rust_hash_link >>::null() ); field!(this, bucket_count_).write(0_usize ); field!(this, size_).write(0_usize ); field!(this, max_load_factor_).write(1_f32 ); field!(this, next_resize_).write(0_usize ); field!(this, hash_).write(hash.read() ); field!(this, equal_).write(equal.read() ); field!(this, allocator_).write(Default::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
  } });   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__reset ( LvalueRef::bind(this.clone()) , 1_usize , ) }   ;
   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__insert_all_86_const_struct_std_coroutine_handle_void__ptr ( LvalueRef::bind(this.clone()) ,  { ( *values.upgrade().deref()  ).begin() }  ,  { ( *values.upgrade().deref()  ).end() }  , buckets , ) }   ;
-} pub  fn constructor_13(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >>, ) { let other = other.const_cast(); field!(this, head_).write(Ptr::alloc( <std___cpp2rust_hash_link >::default() ) ); field!(this, buckets_).write(Ptr::<Ptr< std___cpp2rust_hash_link >>::null() ); field!(this, bucket_count_).write(0_usize ); field!(this, size_).write(0_usize ); field!(this, max_load_factor_).write(1_f32 ); field!(this, next_resize_).write(0_usize ); field!(this, hash_).write(field!(other, hash_).read() ); field!(this, equal_).write(field!(other, equal_).read() );   { __cpp2rust_copied_6 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+} pub  fn constructor_13(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >>, ) { let other = other.const_cast(); field!(this, head_).write(Ptr::alloc( <std___cpp2rust_hash_link >::default() ) ); field!(this, buckets_).write(Ptr::<Ptr< std___cpp2rust_hash_link >>::null() ); field!(this, bucket_count_).write(0_usize ); field!(this, size_).write(0_usize ); field!(this, max_load_factor_).write(1_f32 ); field!(this, next_resize_).write(0_usize ); field!(this, hash_).write(field!(other, hash_).read() ); field!(this, equal_).write(field!(other, equal_).read() );   { __cpp2rust_copied_5 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
  } });   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } pub  fn constructor_15(this: Ptr<Self>, other: RvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >, ) { let other = other.as_pointer(); field!(this, head_).write(field!(other, head_).cloned() ); field!(this, buckets_).write(field!(other, buckets_).cloned() ); field!(this, bucket_count_).write(field!(other, bucket_count_).read() ); field!(this, size_).write(field!(other, size_).read() ); field!(this, max_load_factor_).write(field!(other, max_load_factor_).read() ); field!(this, next_resize_).write(field!(other, next_resize_).read() ); field!(this, hash_).write(field!(other, hash_).read() ); field!(this, equal_).write(field!(other, equal_).read() ); field!(this, allocator_).write(Default::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
@@ -829,7 +825,7 @@ return ;
 } } __return .write ( (Rc::new(RefCell::new(   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__attach ( LvalueRef::bind(this.clone()) ,   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__new_83_const_struct_std_coroutine_handle_void__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (value ).clone() ) , ) }   , code , Ptr::<std___cpp2rust_hash_link>::null() , ) }    )), Rc::new(RefCell::new( true  ))) ) ;
 return ;
 ;
-} panic!("ub: non-void function does not return a value") } fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_hash_node_std_coroutine_handle_void__ > , ) { let this = this.const_cast();   { __cpp2rust_delete_5 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
+} panic!("ub: non-void function does not return a value") } fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_hash_node_std_coroutine_handle_void__ > , ) { let this = this.const_cast();   { __cpp2rust_delete_4 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
 } fn __swap ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); swap((field_ptr!(this , head_) ).bind_lvalue(), (field_ptr!(other , head_) ).bind_lvalue()) ;
 swap((field_ptr!(this , buckets_) ).bind_lvalue(), (field_ptr!(other , buckets_) ).bind_lvalue()) ;
 swap(((field_ptr!(this , bucket_count_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , bucket_count_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
@@ -838,17 +834,17 @@ swap((field_ptr!(this , max_load_factor_) ).bind_lvalue(), (field_ptr!(other , m
 swap(((field_ptr!(this , next_resize_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , next_resize_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
 swap((field_ptr!(this , hash_) ).bind_lvalue(), (field_ptr!(other , hash_) ).bind_lvalue()) ;
 swap((field_ptr!(this , equal_) ).bind_lvalue(), (field_ptr!(other , equal_) ).bind_lvalue()) ;
-} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if   { __cpp2rust_same_allocator_7 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
+} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if   { __cpp2rust_same_allocator_6 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } else { { let position : Value<std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ > = Rc::new(RefCell::new(  { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::begin_21 ( LvalueRef::bind((other ).clone()) , ) }   )) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_1: Value<std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));! (   { temporary!(__tmp_1 = Rc::new(RefCell::new(  { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::end_24 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_eq_14 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_1.as_pointer() ) , ) }   ) } { 'for_body: { { let __v: Value<(Value<std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__insert_node ( LvalueRef::bind(this.clone()) , __v.as_pointer() ,   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__new_83_struct_std_coroutine_handle_void_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (  { std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) }   ).const_cast() ) , ) }   , ) }   ;
+'loop_: while { temporary!(__tmp_1: Value<std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));! (   { temporary!(__tmp_1 = Rc::new(RefCell::new(  { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::end_24 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_eq_13 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_1.as_pointer() ) , ) }   ) } { 'for_body: { { let __v: Value<(Value<std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__insert_node ( LvalueRef::bind(this.clone()) , __v.as_pointer() ,   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__new_83_struct_std_coroutine_handle_void_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (  { std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) }   ).const_cast() ) , ) }   , ) }   ;
 } ;
 } std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_ :: operator_inc_6 ( LvalueRef::bind(position .as_pointer() ) , ) ;
 } } ( { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::clear ( LvalueRef::bind((other ).clone()) , ) } ) ;
 } } fn __key ( mut link : Ptr< std___cpp2rust_hash_link > , ) -> LvalueRef<Const<std_coroutine_handle_void_ >> { return LvalueRef ::bind ( (  { std___cpp2rust_key_of_set_std_coroutine_handle_void__::key ( LvalueRef ::bind ( field_ptr!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_coroutine_handle_void__>(offset_of_field!(std___cpp2rust_hash_node_std_coroutine_handle_void__, __base))) , value) ) , ) }   ).const_cast() ) ;
 } fn __bucket ( this: LvalueRef<Const<Self>> , mut link : Ptr< std___cpp2rust_hash_link > , ) -> usize { let this = this.const_cast(); return ( field!((link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_hash_node_std_coroutine_handle_void__>(offset_of_field!(std___cpp2rust_hash_node_std_coroutine_handle_void__, __base))) , code).read() ) . wrapping_rem ( field!(this , bucket_count_).read() ) ;
-} fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = this.as_pointer(); let mut count : usize =   { __cpp2rust_next_bucket_count_11 ( n , ) }   ;
+} fn __next_bucket_count ( this: LvalueRef<Self> , mut n : usize , ) -> usize { let this = this.as_pointer(); let mut count : usize =   { __cpp2rust_next_bucket_count_10 ( n , ) }   ;
 ;
 ;
 if   n != 0_usize   { field!(this , next_resize_) .write(   (   ( count as f64 ) * ( field!(this , max_load_factor_).read() as f64 )   ) as usize   ) ;
@@ -920,7 +916,7 @@ let mut bucket : usize =   { std___cpp2rust_hash_table_std_coroutine_handle_void
 previous_bucket = bucket ;
 link = (next ).clone() ;
 } } fn __reset_buckets ( this: LvalueRef<Self> , mut count : usize , ) { let this = this.as_pointer(); if (   count != field!(this , bucket_count_).read()   ) || ( ( field!(this , buckets_).cloned() ).is_null() ) { field!(this , buckets_).cloned() .delete() ;
-let __rhs = Ptr::alloc_array((0..( { checked_array_size_15 ( count , ) } ) ).map(|_| Ptr::<std___cpp2rust_hash_link>::null()).collect::<Box<[Ptr< std___cpp2rust_hash_link > ]>>()) ;
+let __rhs = Ptr::alloc_array((0..( { checked_array_size_14 ( count , ) } ) ).map(|_| Ptr::<std___cpp2rust_hash_link>::null()).collect::<Box<[Ptr< std___cpp2rust_hash_link > ]>>()) ;
 field!(this , buckets_) .write( __rhs ) ;
 field!(this , bucket_count_) .write( count ) ;
 } { let mut i : usize = 0_usize ;
@@ -961,9 +957,9 @@ if (   elem!(field!(this , buckets_).cloned() , bucket ) .read()   ).is_null() {
 } } field!(this , size_) .write( field!(other, size_).read() ) ;
 field!(this , max_load_factor_) .write( field!(other, max_load_factor_).read() ) ;
 field!(this , next_resize_) .write( field!(other, next_resize_).read() ) ;
-} fn __new_83_const_struct_std_coroutine_handle_void__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<std_coroutine_handle_void_ >>, ) -> Ptr< std___cpp2rust_hash_node_std_coroutine_handle_void__ > { let this = this.const_cast(); let args = args.const_cast(); return   { __cpp2rust_new_node_2 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
-} fn __new_83_struct_std_coroutine_handle_void__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<std_coroutine_handle_void_ >, ) -> Ptr< std___cpp2rust_hash_node_std_coroutine_handle_void__ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_3 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
-} fn __new_83_struct_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<std_coroutine_handle_void_ >, ) -> Ptr< std___cpp2rust_hash_node_std_coroutine_handle_void__ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_4 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __new_83_const_struct_std_coroutine_handle_void__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<std_coroutine_handle_void_ >>, ) -> Ptr< std___cpp2rust_hash_node_std_coroutine_handle_void__ > { let this = this.const_cast(); let args = args.const_cast(); return   { __cpp2rust_new_node_1 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __new_83_struct_std_coroutine_handle_void__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<std_coroutine_handle_void_ >, ) -> Ptr< std___cpp2rust_hash_node_std_coroutine_handle_void__ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_2 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __new_83_struct_std_coroutine_handle_void_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<std_coroutine_handle_void_ >, ) -> Ptr< std___cpp2rust_hash_node_std_coroutine_handle_void__ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_3 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
 } fn __insert_all_86_const_struct_std_coroutine_handle_void__ptr ( this: LvalueRef<Self> , mut first : Ptr< std_coroutine_handle_void_ > , mut last : Ptr< std_coroutine_handle_void_ > , mut buckets : usize , ) { let this = this.as_pointer(); { } ( { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__reset ( LvalueRef::bind(this.clone()) ,   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__next_bucket_count ( LvalueRef::bind(this.clone()) , buckets , ) }   , ) } ) ;
 'loop_: while  { (first ).clone() } != { (last ).clone() }  { { let __v: Value<(Value<std___cpp2rust_hash_iterator_std_coroutine_handle_void___true_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::insert_41 ( LvalueRef::bind(this.clone()) , __v.as_pointer() , LvalueRef ::bind ( (first ).clone() ) , ) }   ;
 } ;
@@ -990,12 +986,12 @@ Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)
 impl CopyAssignable for std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >>, ) -> LvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ > { let this = this.as_pointer(); let other = other.const_cast(); if   this != ( other )   {   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__destroy ( LvalueRef::bind(this.clone()) , ) }   ;
 field!(this , hash_) .write( field!(other, hash_).read() ) ;
 field!(this , equal_) .write( field!(other, equal_).read() ) ;
-  { __cpp2rust_copy_allocator_10 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+  { __cpp2rust_copy_allocator_9 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 impl MoveAssignable for std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ >, ) -> LvalueRef<std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_ > { let this = this.as_pointer(); let other = other.as_pointer(); if   this != ( other )   {   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::clear ( LvalueRef::bind(this.clone()) , ) }   ;
-if   { __cpp2rust_takes_memory_8 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { __cpp2rust_move_allocator_9 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+if   { __cpp2rust_takes_memory_7 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { __cpp2rust_move_allocator_8 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 field!(other, next_resize_) .write( 0_usize ) ;
   { std___cpp2rust_hash_table_std_coroutine_handle_void___std_coroutine_handle_void___std___cpp2rust_key_of_set_std_coroutine_handle_void____std_hash_std_coroutine_handle_void____std_equal_to_std_coroutine_handle_void____std_allocator_std_coroutine_handle_void____true_::__reset ( LvalueRef::bind((other ).clone()) , 1_usize , ) }   ;
@@ -1003,13 +999,13 @@ field!(other, next_resize_) .write( 0_usize ) ;
 } } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 thread_local!(
-    static small_12: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    static small_11: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u32, 2_u32, 2_u32, 3_u32, 5_u32, 5_u32, 7_u32, 7_u32, 11_u32, 11_u32, 11_u32, 11_u32,
         13_u32, 13_u32,
     ])));
 );
 thread_local!(
-    static primes_13: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    static primes_12: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         17_u32,
         19_u32,
         23_u32,
@@ -1356,7 +1352,7 @@ impl std_coroutine_handle_std_noop_coroutine_promise_ {
     }
     pub fn promise(this: LvalueRef<Const<Self>>) -> LvalueRef<std_noop_coroutine_promise> {
         let this = this.const_cast();
-        return LvalueRef::bind(__cpp2rust_noop_promise_16.with(|v| v.as_pointer()));
+        return LvalueRef::bind(__cpp2rust_noop_promise_15.with(|v| v.as_pointer()));
     }
     pub fn address(this: LvalueRef<Const<Self>>) -> AnyPtr {
         let this = this.const_cast();
@@ -1488,10 +1484,10 @@ pub fn operator_eq_0(a: std_coroutine_handle_void_, b: std_coroutine_handle_void
 #[byte_size(1)]
 pub struct std_noop_coroutine_promise {}
 thread_local!(
-    pub static __cpp2rust_noop_promise_16: Value<std_noop_coroutine_promise> =
+    pub static __cpp2rust_noop_promise_15: Value<std_noop_coroutine_promise> =
         Rc::new(RefCell::new(<std_noop_coroutine_promise>::default()));
 );
-pub fn noop_coroutine_17() -> std_coroutine_handle_std_noop_coroutine_promise_ {
+pub fn noop_coroutine_16() -> std_coroutine_handle_std_noop_coroutine_promise_ {
     return <std_coroutine_handle_std_noop_coroutine_promise_>::default();
 }
 #[derive(TypeTraits)]
@@ -1638,7 +1634,7 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
 }
-pub fn make_unique_18(
+pub fn make_unique_17(
     __return: Ptr<std_unique_ptr_int__std_default_delete_int__>,
     args: RvalueRef<i32>,
 ) {
@@ -1696,7 +1692,7 @@ impl Fire_promise_type {
 #[byte_size(1)]
 pub struct Fire {}
 thread_local!(
-    pub static queue_19: Value<CxxVector<std_coroutine_handle_void_>> = {
+    pub static queue_18: Value<CxxVector<std_coroutine_handle_void_>> = {
         let __static: Value<CxxVector<std_coroutine_handle_void_>> = Rc::new(RefCell::new({
             let __v: Value<CxxVector<std_coroutine_handle_void_>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -1705,7 +1701,7 @@ thread_local!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                queue_19.with(Value::clone).as_pointer(),
+                queue_18.with(Value::clone).as_pointer(),
             ))
         });
         __static
@@ -1729,7 +1725,7 @@ impl Yield {
         let this = this.as_pointer();
         if field!(this, really).read() {
             CxxVector::push_back(
-                (queue_19.with(|v| v.as_pointer())).bind_lvalue(),
+                (queue_18.with(|v| v.as_pointer())).bind_lvalue(),
                 (h).clone(),
             );
         }
@@ -1782,7 +1778,7 @@ impl Str {
     pub fn await_suspend(this: LvalueRef<Self>, mut h: std_coroutine_handle_void_) {
         let this = this.as_pointer();
         CxxVector::push_back(
-            (queue_19.with(|v| v.as_pointer())).bind_lvalue(),
+            (queue_18.with(|v| v.as_pointer())).bind_lvalue(),
             (h).clone(),
         );
     }
@@ -1857,7 +1853,7 @@ impl MakeBig {
         return;
     }
 }
-pub fn run_21(
+pub fn run_20(
     mut name: Ptr<i8>,
     p: ParameterObject<std_unique_ptr_int__std_default_delete_int__>,
 ) -> Fire {
@@ -2159,12 +2155,12 @@ impl Default for Obj {
         { Obj { base: 100 } }
     }
 }
-pub fn drain_22() {
-    'loop_: while !((*queue_19.with(Value::clone).borrow()).empty()) {
+pub fn drain_21() {
+    'loop_: while !((*queue_18.with(Value::clone).borrow()).empty()) {
         object!(mut q, CxxVector<std_coroutine_handle_void_>, |q| {
-            CxxVector::construct(q, ((queue_19.with(|v| v.as_pointer())).bind_rvalue(),))
+            CxxVector::construct(q, ((queue_18.with(|v| v.as_pointer())).bind_rvalue(),))
         });
-        CxxVector::clear((queue_19.with(|v| v.as_pointer())).bind_lvalue());
+        CxxVector::clear((queue_18.with(|v| v.as_pointer())).bind_lvalue());
         {
             let __begin2: Value<RandomAccessIterator<std_coroutine_handle_void_>> =
                 Rc::new(RefCell::new((q).begin()));
@@ -2269,7 +2265,7 @@ impl Counter {
         field!(this, h).write((h).clone());
     }
 }
-pub fn count_23(mut _a0: i32, s: LvalueRef<Vec<i8>>) -> Counter {
+pub fn count_22(mut _a0: i32, s: LvalueRef<Vec<i8>>) -> Counter {
     let s = s.as_pointer();
     let __promise = {
         let __p = Ptr::alloc(<Counter_promise_type as ZeroInitialization>::zero_init());
@@ -2411,12 +2407,12 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_43, {
                 temporary!(__tmp_44 = Rc::new(RefCell::new(1)));
-                make_unique_18(
+                make_unique_17(
                     __tmp_43.as_pointer(),
                     RvalueRef::bind(__tmp_44.as_pointer()),
                 )
             });
-            run_21(
+            run_20(
                 Ptr::<i8>::from_string_literal(b"a"),
                 ParameterObject::bind(__tmp_43.as_pointer()),
             )
@@ -2428,12 +2424,12 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_45, {
                 temporary!(__tmp_46 = Rc::new(RefCell::new(2)));
-                make_unique_18(
+                make_unique_17(
                     __tmp_45.as_pointer(),
                     RvalueRef::bind(__tmp_46.as_pointer()),
                 )
             });
-            run_21(
+            run_20(
                 Ptr::<i8>::from_string_literal(b"b"),
                 ParameterObject::bind(__tmp_45.as_pointer()),
             )
@@ -2444,12 +2440,12 @@ fn main_0() -> i32 {
         Obj::member(LvalueRef::bind(o.as_pointer()), 4)
     };
     {
-        drain_22()
+        drain_21()
     };
     let s: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_s = DestroyGuard::new(&s);
     let c: Value<Counter> = Rc::new(RefCell::new({
-        count_23(10, LvalueRef::bind(s.as_pointer()))
+        count_22(10, LvalueRef::bind(s.as_pointer()))
     }));
     printf!(
         b"%s %d\n",
@@ -2704,7 +2700,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
         (*l.borrow()).call(3)
     };
     {
-        drain_22()
+        drain_21()
     };
     printf!(b"%d\n", *captured.borrow());
     match ::libcc2rs::catch::<()>(&["i"], || {
@@ -2742,7 +2738,7 @@ return ::libcc2rs::Flow::Return ( () ) ;
         temporary!(__tmp_62: Value<std_coroutine_handle_std_noop_coroutine_promise_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             std_coroutine_handle_std_noop_coroutine_promise_::resume(LvalueRef::bind(temporary!(
-                __tmp_62 = Rc::new(RefCell::new({ noop_coroutine_17() }))
+                __tmp_62 = Rc::new(RefCell::new({ noop_coroutine_16() }))
             )))
         }
     };
@@ -2752,24 +2748,24 @@ return ::libcc2rs::Flow::Return ( () ) ;
             b"%d\n",
             ({
                 std_coroutine_handle_std_noop_coroutine_promise_::done(LvalueRef::bind(temporary!(
-                    __tmp_63 = Rc::new(RefCell::new({ noop_coroutine_17() }))
+                    __tmp_63 = Rc::new(RefCell::new({ noop_coroutine_16() }))
                 )))
             }) as i32
         )
     };
     0
 }
-pub fn current_new_handler_24() -> LvalueRef<FnPtr<fn()>> {
-    return LvalueRef::bind(handler_25.with(|v| v.as_pointer()));
+pub fn current_new_handler_23() -> LvalueRef<FnPtr<fn()>> {
+    return LvalueRef::bind(handler_24.with(|v| v.as_pointer()));
 }
-pub fn get_new_handler_26() -> FnPtr<fn()> {
+pub fn get_new_handler_25() -> FnPtr<fn()> {
     let _noexcept = ::libcc2rs::NoExcept::new();
-    return ({ current_new_handler_24() }).as_pointer().read();
+    return ({ current_new_handler_23() }).as_pointer().read();
 }
 thread_local!(
-    static handler_25: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::null()));
+    static handler_24: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::null()));
 );
-pub fn throwing___throw_bad_alloc_27() {
+pub fn throwing___throw_bad_alloc_26() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
@@ -2785,7 +2781,7 @@ pub fn throwing___throw_bad_alloc_27() {
         ],
     );
 }
-pub fn throwing___throw_bad_array_new_length_28() {
+pub fn throwing___throw_bad_array_new_length_27() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
@@ -2804,20 +2800,20 @@ pub fn throwing___throw_bad_array_new_length_28() {
         ],
     );
 }
-pub fn checked_array_size_15(mut n: usize) -> usize {
+pub fn checked_array_size_14(mut n: usize) -> usize {
     if n > (((-1_i32 as usize) as u64).wrapping_div(8usize as u64) as usize) {
         {
-            throwing___throw_bad_array_new_length_28()
+            throwing___throw_bad_array_new_length_27()
         };
     }
     if ((n as u64).wrapping_mul(8usize as u64) >> 47) != 0_u64 {
         {
-            throwing___throw_bad_alloc_27()
+            throwing___throw_bad_alloc_26()
         };
     }
     return n;
 }
-pub fn throwing_operator_New_29(mut size: usize) -> AnyPtr {
+pub fn throwing_operator_New_28(mut size: usize) -> AnyPtr {
     'loop_: while true {
         let mut p: AnyPtr = if (size >> 47) == 0_usize {
             libcc2rs::c_malloc(if size != 0_usize { size } else { 1_usize })
@@ -2827,10 +2823,10 @@ pub fn throwing_operator_New_29(mut size: usize) -> AnyPtr {
         if !((p).is_null()) {
             return p;
         }
-        let mut handler: FnPtr<fn()> = { get_new_handler_26() };
+        let mut handler: FnPtr<fn()> = { get_new_handler_25() };
         if (handler).is_null() {
             {
-                throwing___throw_bad_alloc_27()
+                throwing___throw_bad_alloc_26()
             };
         }
         ({ handler.call() });
@@ -2917,26 +2913,12 @@ impl Constructor<(RvalueRef<Self>,)> for std_coroutine_handle_void_ {
         __return.write(args.read());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_int__std_default_delete_int__::move_assign is never defined")
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_1.with(|_| ());
-    let _ = __cpp2rust_noop_promise_16.with(|_| ());
-    let _ = queue_19.with(|_| ());
+    let _ = __cpp2rust_noop_promise_15.with(|_| ());
+    let _ = queue_18.with(|_| ());
 }

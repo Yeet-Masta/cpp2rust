@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -106,7 +102,7 @@ pub struct R_int_ {
     #[offset(4)]
     pub max: i32,
 }
-pub fn test_si1_2() {
+pub fn test_si1_1() {
     let p: Value<P> = <Value<P> as ZeroInitialization>::zero_init();
     {
         (field_ptr!(p.as_pointer(), a)).write({ 3 });
@@ -204,23 +200,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_si1_2()
+        test_si1_1()
     };
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

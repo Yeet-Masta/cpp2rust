@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn operator_shl_1(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef<Stream> {
+pub unsafe fn operator_shl_0(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef<Stream> {
     let o = o.as_ptr() as *mut Stream;
     let p = p.as_ptr() as *const P;
     return LvalueRef::bind(
@@ -49,7 +47,7 @@ pub struct P {
     pub x: i32,
     pub y: f64,
 }
-pub unsafe fn operator_shr_2(i: LvalueRef<Stream>, p: LvalueRef<P>) -> LvalueRef<Stream> {
+pub unsafe fn operator_shr_1(i: LvalueRef<Stream>, p: LvalueRef<P>) -> LvalueRef<Stream> {
     let i = i.as_ptr() as *mut Stream;
     let p = p.as_ptr() as *mut P;
     let mut c: libc::c_char = 0 as libc::c_char;
@@ -78,13 +76,13 @@ pub unsafe fn operator_shr_2(i: LvalueRef<Stream>, p: LvalueRef<P>) -> LvalueRef
     };
     return LvalueRef::bind(i);
 }
-pub unsafe fn side_3() -> i32 {
+pub unsafe fn side_2() -> i32 {
     {
         (*libcc2rs::cout_unsafe()).put_c_str((c"[side]".as_ptr()) as *const libc::c_char);
     };
     return 3;
 }
-pub unsafe fn str_4(__return: *mut Vec<libc::c_char>, t: LvalueRef<Const<i32>>) {
+pub unsafe fn str_3(__return: *mut Vec<libc::c_char>, t: LvalueRef<Const<i32>>) {
     let t = t.as_ptr() as *const i32;
     let mut o: Stream = Stream::from_bytes(Vec::new(), Stream::OUT);
     let _dtor_o = DestroyGuard::new(&raw mut o);
@@ -94,13 +92,13 @@ pub unsafe fn str_4(__return: *mut Vec<libc::c_char>, t: LvalueRef<Const<i32>>) 
     __return.write(bytes_to_string((o).contents().to_vec()));
     return;
 }
-pub unsafe fn str_5(__return: *mut Vec<libc::c_char>, t: LvalueRef<Const<P>>) {
+pub unsafe fn str_4(__return: *mut Vec<libc::c_char>, t: LvalueRef<Const<P>>) {
     let t = t.as_ptr() as *const P;
     let mut o: Stream = Stream::from_bytes(Vec::new(), Stream::OUT);
     let _dtor_o = DestroyGuard::new(&raw mut o);
     {
         let _o: *mut Stream = &mut o;
-        operator_shl_1(LvalueRef::bind(_o), LvalueRef::bind(t))
+        operator_shl_0(LvalueRef::bind(_o), LvalueRef::bind(t))
     };
     __return.write(bytes_to_string((o).contents().to_vec()));
     return;
@@ -380,16 +378,16 @@ unsafe fn main_0() -> i32 {
         match (match ((({
             let _o: *mut Stream = &mut (*(({
                 let _o: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-                operator_shl_1(LvalueRef::bind(_o), LvalueRef::bind(&p))
+                operator_shl_0(LvalueRef::bind(_o), LvalueRef::bind(&p))
             })
             .as_ptr() as *mut Stream));
             temporary!(__tmp_11 = P { x: 3, y: 4_f64 });
-            operator_shl_1(LvalueRef::bind(_o), LvalueRef::bind(&mut __tmp_11))
+            operator_shl_0(LvalueRef::bind(_o), LvalueRef::bind(&mut __tmp_11))
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
         {
             (__tmp_10,) => {
-                (*__tmp_10).put(side_3());
+                (*__tmp_10).put(side_2());
                 &raw mut (*__tmp_10)
             }
         } as *mut Stream,)
@@ -432,7 +430,7 @@ unsafe fn main_0() -> i32 {
                 &mut (*__tmp_12)
             }
         });
-        operator_shl_1(LvalueRef::bind(_o), LvalueRef::bind(&p))
+        operator_shl_0(LvalueRef::bind(_o), LvalueRef::bind(&p))
     };
     let mut s: Vec<libc::c_char> = bytes_to_string((o).contents().to_vec());
     let _dtor_s = DestroyGuard::new(&raw mut s);
@@ -483,7 +481,7 @@ unsafe fn main_0() -> i32 {
                     (*__tmp_16).put_str(&string_bytes(
                         &(*temporary!(__tmp_18, {
                             temporary!(__tmp_19 = 12);
-                            str_4(&raw mut __tmp_18, LvalueRef::bind(&mut __tmp_19))
+                            str_3(&raw mut __tmp_18, LvalueRef::bind(&mut __tmp_19))
                         })),
                     ));
                     &raw mut (*__tmp_16)
@@ -494,7 +492,7 @@ unsafe fn main_0() -> i32 {
                     (*__tmp_15).put_str(&string_bytes(
                         &(*temporary!(__tmp_20, {
                             temporary!(__tmp_21 = P { x: 9, y: 8_f64 });
-                            str_5(&raw mut __tmp_20, LvalueRef::bind(&mut __tmp_21))
+                            str_4(&raw mut __tmp_20, LvalueRef::bind(&mut __tmp_21))
                         })),
                     ));
                 }
@@ -545,7 +543,7 @@ unsafe fn main_0() -> i32 {
                 &mut (*__tmp_24)
             }
         });
-        operator_shr_2(LvalueRef::bind(_i), LvalueRef::bind(&mut q))
+        operator_shr_1(LvalueRef::bind(_i), LvalueRef::bind(&mut q))
     })
     .as_ptr() as *mut Stream) as *mut Stream,)
     {
@@ -569,7 +567,7 @@ unsafe fn main_0() -> i32 {
                 &mut (*__tmp_29)
             }
         });
-        operator_shl_1(LvalueRef::bind(_o), LvalueRef::bind(&q))
+        operator_shl_0(LvalueRef::bind(_o), LvalueRef::bind(&q))
     })
     .as_ptr() as *mut Stream) as *mut Stream,)
     {
@@ -946,8 +944,4 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn sum_1(l: ParameterObject<CxxInitializerList<i32>>) -> i32 {
+pub unsafe fn sum_0(l: ParameterObject<CxxInitializerList<i32>>) -> i32 {
     let l = l.as_ptr() as *mut CxxInitializerList<i32>;
     let mut s: i32 = 0;
     {
@@ -25,7 +23,7 @@ pub unsafe fn sum_1(l: ParameterObject<CxxInitializerList<i32>>) -> i32 {
     }
     return s;
 }
-pub unsafe fn mk_2(__return: *mut CxxVector<i32>) {
+pub unsafe fn mk_1(__return: *mut CxxVector<i32>) {
     Constructor::construct(
         __return,
         (
@@ -111,7 +109,7 @@ unsafe fn main_0() -> i32 {
     }
     {
         temporary!(__tmp_6: CxxVector<i32> = ZeroInitialization::zero_init());
-        let __range1: *mut CxxVector<i32> = temporary!(__tmp_6, mk_2(&raw mut __tmp_6,));
+        let __range1: *mut CxxVector<i32> = temporary!(__tmp_6, mk_1(&raw mut __tmp_6,));
         let mut __begin1: RandomAccessIterator<i32> = (*__range1).begin();
         let mut __end1: RandomAccessIterator<i32> = (*__range1).end();
         'loop_: for _ in Iterator::new(
@@ -148,11 +146,11 @@ unsafe fn main_0() -> i32 {
                     __tmp_8 =
                         CxxInitializerList::new(temporary!(__tmp_9 = [1, 2,]) as *const i32, 2)
                 );
-                sum_1(ParameterObject::bind(&mut __tmp_8))
+                sum_0(ParameterObject::bind(&mut __tmp_8))
             },
             {
                 temporary!(__tmp_10 = l.clone());
-                sum_1(ParameterObject::bind(&mut __tmp_10))
+                sum_0(ParameterObject::bind(&mut __tmp_10))
             },
         )
     };
@@ -177,8 +175,4 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, *m);
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

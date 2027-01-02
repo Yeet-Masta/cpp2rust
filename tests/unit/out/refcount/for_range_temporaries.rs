@@ -6,11 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn sum_1(l: ParameterObject<CxxInitializerList<i32>>) -> i32 {
+pub fn sum_0(l: ParameterObject<CxxInitializerList<i32>>) -> i32 {
     let l = l.as_pointer();
     let mut s: i32 = 0;
     {
@@ -26,7 +22,7 @@ pub fn sum_1(l: ParameterObject<CxxInitializerList<i32>>) -> i32 {
     }
     return s;
 }
-pub fn mk_2(__return: Ptr<CxxVector<i32>>) {
+pub fn mk_1(__return: Ptr<CxxVector<i32>>) {
     CxxVector::construct(
         __return.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -128,7 +124,7 @@ fn main_0() -> i32 {
     }
     {
         temporary!(__tmp_6: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let __range1: Ptr<CxxVector<i32>> = temporary!(__tmp_6, { mk_2(__tmp_6.as_pointer(),) });
+        let __range1: Ptr<CxxVector<i32>> = temporary!(__tmp_6, { mk_1(__tmp_6.as_pointer(),) });
         let __begin1: Value<RandomAccessIterator<i32>> =
             Rc::new(RefCell::new((*__range1.upgrade().deref()).begin()));
         let __end1: Value<RandomAccessIterator<i32>> =
@@ -174,11 +170,11 @@ fn main_0() -> i32 {
                         2
                     )))
                 );
-                sum_1(ParameterObject::bind(__tmp_8.as_pointer()))
+                sum_0(ParameterObject::bind(__tmp_8.as_pointer()))
             },
             {
                 temporary!(__tmp_10 = Rc::new(RefCell::new((*l.borrow()).clone())));
-                sum_1(ParameterObject::bind(__tmp_10.as_pointer()))
+                sum_0(ParameterObject::bind(__tmp_10.as_pointer()))
             }
         )
     };
@@ -206,19 +202,4 @@ fn main_0() -> i32 {
     printf!(b"%d\n", m.read());
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

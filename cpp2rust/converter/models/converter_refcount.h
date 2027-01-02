@@ -17,7 +17,6 @@ public:
   void EmitFilePreamble() override;
 
   std::string GetUnboxedTypeAsString(clang::QualType qual_type) override;
-
   std::string GetUnboxedDefaultAsString(clang::QualType qual_type) override;
 
   bool VisitComplexType(clang::ComplexType *type) override;
@@ -358,6 +357,8 @@ public:
   bool VisitCXXNewExpr(clang::CXXNewExpr *expr) override;
 
   std::string CreateNewStorage(clang::CXXNewExpr *expr) override;
+
+  std::string AllocateElements(clang::QualType type) override;
   std::string OffsetMemory(std::string_view memory,
                            int64_t bytes) const override;
   std::string CastMemory(std::string_view memory,

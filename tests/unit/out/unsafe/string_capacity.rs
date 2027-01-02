@@ -204,8 +204,6 @@ impl IteratorTraits for std_reverse_iterator_const_char_ptr_ {
     type Reference = LvalueRef<Const<libc::c_char>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -240,7 +238,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
     ) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__;
         if (pos) > ((*this).size_) {
-            throwing___throw_out_of_range_2(c"basic_string_view::substr".as_ptr());
+            throwing___throw_out_of_range_1(c"basic_string_view::substr".as_ptr());
         }
         return {
             let mut __v: std_basic_string_view_char__std_char_traits_char__ =
@@ -263,7 +261,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
             temporary!(__tmp_0: libc::c_char = ZeroInitialization::zero_init());
             !({
                 temporary!(__tmp_0 = 0 as libc::c_char);
-                char_traits_eq_3(
+                char_traits_eq_2(
                     LvalueRef::bind(&(*chars.offset((n) as isize))),
                     LvalueRef::bind(&mut __tmp_0),
                 )
@@ -697,7 +695,7 @@ impl Name {
             temporary!(__tmp_1: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_1 = CxxAllocator::zero_init());
-                basic_string_construct_5(
+                basic_string_construct_4(
                     &raw mut (*this).__base,
                     LvalueRef::bind(a_0),
                     (*a_1) as usize,
@@ -723,7 +721,7 @@ impl Name {
         let a_0 = a_0.as_ptr() as *const Vec<libc::c_char>;
         let a_1 = a_1.as_ptr() as *mut i32;
         let a_2 = a_2.as_ptr() as *mut CxxAllocator<libc::c_char>;
-        basic_string_construct_5(
+        basic_string_construct_4(
             &raw mut (*this).__base,
             LvalueRef::bind(a_0),
             (*a_1) as usize,
@@ -750,7 +748,7 @@ impl Name {
         {
             let _pos: usize = (*a_1) as usize;
             let _n: usize = (*a_2) as usize;
-            basic_string_construct_6(&raw mut (*this).__base, LvalueRef::bind(a_0), _pos, _n)
+            basic_string_construct_5(&raw mut (*this).__base, LvalueRef::bind(a_0), _pos, _n)
         };
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -775,7 +773,7 @@ impl Name {
         {
             let _pos: usize = (*a_1) as usize;
             let _n: usize = (*a_2) as usize;
-            basic_string_construct_7(
+            basic_string_construct_6(
                 &raw mut (*this).__base,
                 LvalueRef::bind(a_0),
                 _pos,
@@ -874,7 +872,7 @@ impl Name {
             temporary!(__tmp_3: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_3 = CxxAllocator::zero_init());
-                throwing_basic_string_construct_8(
+                throwing_basic_string_construct_7(
                     &raw mut (*this).__base,
                     (*a_0) as usize,
                     *a_1,
@@ -900,7 +898,7 @@ impl Name {
         let a_0 = a_0.as_ptr() as *mut i32;
         let a_1 = a_1.as_ptr() as *mut libc::c_char;
         let a_2 = a_2.as_ptr() as *mut CxxAllocator<libc::c_char>;
-        throwing_basic_string_construct_8(
+        throwing_basic_string_construct_7(
             &raw mut (*this).__base,
             (*a_0) as usize,
             *a_1,
@@ -936,7 +934,7 @@ impl Name {
                     Constructor::construct(&raw mut __tmp_5, ((a_1).bind_rvalue(),))
                 );
                 temporary!(__tmp_6 = CxxAllocator::zero_init());
-                basic_string_construct_9(
+                basic_string_construct_8(
                     &raw mut (*this).__base,
                     ParameterObject::bind(&mut __tmp_4),
                     ParameterObject::bind(&mut __tmp_5),
@@ -974,7 +972,7 @@ impl Name {
                     __tmp_8,
                     Constructor::construct(&raw mut __tmp_8, ((a_1).bind_rvalue(),))
                 );
-                basic_string_construct_9(
+                basic_string_construct_8(
                     &raw mut (*this).__base,
                     ParameterObject::bind(&mut __tmp_7),
                     ParameterObject::bind(&mut __tmp_8),
@@ -1002,7 +1000,7 @@ impl Name {
             {
                 temporary!(__tmp_9 = (*a).clone());
                 temporary!(__tmp_10 = CxxAllocator::zero_init());
-                basic_string_construct_10(
+                basic_string_construct_9(
                     &raw mut (*this).__base,
                     ParameterObject::bind(&mut __tmp_9),
                     LvalueRef::bind(&mut __tmp_10),
@@ -1029,7 +1027,7 @@ impl Name {
             temporary!(__tmp_11: CxxInitializerList<libc::c_char> = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_11 = (*a_0).clone());
-                basic_string_construct_10(
+                basic_string_construct_9(
                     &raw mut (*this).__base,
                     ParameterObject::bind(&mut __tmp_11),
                     LvalueRef::bind(a_1),
@@ -1071,7 +1069,7 @@ impl Name {
             temporary!(__tmp_12: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_12 = CxxAllocator::zero_init());
-                basic_string_construct_11(
+                basic_string_construct_10(
                     &raw mut (*this).__base,
                     LvalueRef::bind(a),
                     LvalueRef::bind(&mut __tmp_12),
@@ -1094,7 +1092,7 @@ impl Name {
     ) {
         let a_0 = a_0.as_ptr() as *mut std_basic_string_view_char__std_char_traits_char__;
         let a_1 = a_1.as_ptr() as *mut CxxAllocator<libc::c_char>;
-        basic_string_construct_11(
+        basic_string_construct_10(
             &raw mut (*this).__base,
             LvalueRef::bind(a_0),
             LvalueRef::bind(a_1),
@@ -1122,7 +1120,7 @@ impl Name {
                 let _pos: usize = (*a_1) as usize;
                 let _n: usize = (*a_2) as usize;
                 temporary!(__tmp_13 = CxxAllocator::zero_init());
-                basic_string_construct_12(
+                basic_string_construct_11(
                     &raw mut (*this).__base,
                     a_0,
                     _pos,
@@ -1154,7 +1152,7 @@ impl Name {
         {
             let _pos: usize = (*a_1) as usize;
             let _n: usize = (*a_2) as usize;
-            basic_string_construct_13(
+            basic_string_construct_12(
                 &raw mut (*this).__base,
                 LvalueRef::bind(a_0),
                 _pos,
@@ -1191,7 +1189,7 @@ impl Name {
         });
     }
 }
-pub unsafe fn show_14() {
+pub unsafe fn show_13() {
     let mut s: Vec<libc::c_char> = vec![0];
     let _dtor_s = DestroyGuard::new(&raw mut s);
     object!(n, Name::construct_1());
@@ -1201,7 +1199,7 @@ pub unsafe fn show_14() {
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_15(a: LvalueRef<CxxAllocator<libc::c_char>>) {
+pub unsafe fn show_14(a: LvalueRef<CxxAllocator<libc::c_char>>) {
     let a = a.as_ptr() as *mut CxxAllocator<libc::c_char>;
     let mut s: Vec<libc::c_char> = vec![0];
     let _dtor_s = DestroyGuard::new(&raw mut s);
@@ -1212,7 +1210,7 @@ pub unsafe fn show_15(a: LvalueRef<CxxAllocator<libc::c_char>>) {
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_16(a: LvalueRef<Const<Vec<libc::c_char>>>) {
+pub unsafe fn show_15(a: LvalueRef<Const<Vec<libc::c_char>>>) {
     let a = a.as_ptr() as *const Vec<libc::c_char>;
     let mut s: Vec<libc::c_char> = (*a).clone();
     let _dtor_s = DestroyGuard::new(&raw mut s);
@@ -1223,14 +1221,14 @@ pub unsafe fn show_16(a: LvalueRef<Const<Vec<libc::c_char>>>) {
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_17(a_0: LvalueRef<Const<Vec<libc::c_char>>>, a_1: RvalueRef<i32>) {
+pub unsafe fn show_16(a_0: LvalueRef<Const<Vec<libc::c_char>>>, a_1: RvalueRef<i32>) {
     let a_0 = a_0.as_ptr() as *const Vec<libc::c_char>;
     let a_1 = a_1.as_ptr() as *mut i32;
     object!(s, Vec<libc::c_char>, |s| {
         temporary!(__tmp_14: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_14 = CxxAllocator::zero_init());
-            basic_string_construct_5(
+            basic_string_construct_4(
                 s,
                 LvalueRef::bind(a_0),
                 (*a_1) as usize,
@@ -1248,7 +1246,7 @@ pub unsafe fn show_17(a_0: LvalueRef<Const<Vec<libc::c_char>>>, a_1: RvalueRef<i
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_18(
+pub unsafe fn show_17(
     a_0: LvalueRef<Const<Vec<libc::c_char>>>,
     a_1: RvalueRef<i32>,
     a_2: LvalueRef<CxxAllocator<libc::c_char>>,
@@ -1256,7 +1254,7 @@ pub unsafe fn show_18(
     let a_0 = a_0.as_ptr() as *const Vec<libc::c_char>;
     let a_1 = a_1.as_ptr() as *mut i32;
     let a_2 = a_2.as_ptr() as *mut CxxAllocator<libc::c_char>;
-    object!(s, Vec<libc::c_char>, |s| basic_string_construct_5(
+    object!(s, Vec<libc::c_char>, |s| basic_string_construct_4(
         s,
         LvalueRef::bind(a_0),
         (*a_1) as usize,
@@ -1276,7 +1274,7 @@ pub unsafe fn show_18(
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_19(
+pub unsafe fn show_18(
     a_0: LvalueRef<Const<Vec<libc::c_char>>>,
     a_1: RvalueRef<i32>,
     a_2: RvalueRef<i32>,
@@ -1287,7 +1285,7 @@ pub unsafe fn show_19(
     object!(s, Vec<libc::c_char>, |s| ({
         let _pos: usize = (*a_1) as usize;
         let _n: usize = (*a_2) as usize;
-        basic_string_construct_6(s, LvalueRef::bind(a_0), _pos, _n)
+        basic_string_construct_5(s, LvalueRef::bind(a_0), _pos, _n)
     }));
     object!(
         n,
@@ -1303,7 +1301,7 @@ pub unsafe fn show_19(
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_20(
+pub unsafe fn show_19(
     a_0: LvalueRef<Const<Vec<libc::c_char>>>,
     a_1: RvalueRef<i32>,
     a_2: RvalueRef<i32>,
@@ -1316,7 +1314,7 @@ pub unsafe fn show_20(
     object!(s, Vec<libc::c_char>, |s| ({
         let _pos: usize = (*a_1) as usize;
         let _n: usize = (*a_2) as usize;
-        basic_string_construct_7(s, LvalueRef::bind(a_0), _pos, _n, LvalueRef::bind(a_3))
+        basic_string_construct_6(s, LvalueRef::bind(a_0), _pos, _n, LvalueRef::bind(a_3))
     }));
     object!(
         n,
@@ -1333,7 +1331,7 @@ pub unsafe fn show_20(
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_21(a_0: *const [libc::c_char; 9], a_1: RvalueRef<i32>) {
+pub unsafe fn show_20(a_0: *const [libc::c_char; 9], a_1: RvalueRef<i32>) {
     let a_1 = a_1.as_ptr() as *mut i32;
     let mut s: Vec<libc::c_char> = std::slice::from_raw_parts((*a_0).as_ptr(), (*a_1) as usize)
         .to_vec()
@@ -1349,7 +1347,7 @@ pub unsafe fn show_21(a_0: *const [libc::c_char; 9], a_1: RvalueRef<i32>) {
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_22(
+pub unsafe fn show_21(
     a_0: *const [libc::c_char; 9],
     a_1: RvalueRef<i32>,
     a_2: LvalueRef<CxxAllocator<libc::c_char>>,
@@ -1373,7 +1371,7 @@ pub unsafe fn show_22(
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_23(a_0: *const [libc::c_char; 9], a_1: LvalueRef<CxxAllocator<libc::c_char>>) {
+pub unsafe fn show_22(a_0: *const [libc::c_char; 9], a_1: LvalueRef<CxxAllocator<libc::c_char>>) {
     let a_1 = a_1.as_ptr() as *mut CxxAllocator<libc::c_char>;
     let mut s: Vec<libc::c_char> = {
         let mut __tmp_15 = { (*a_0).as_ptr() };
@@ -1391,14 +1389,14 @@ pub unsafe fn show_23(a_0: *const [libc::c_char; 9], a_1: LvalueRef<CxxAllocator
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_24(a_0: RvalueRef<i32>, a_1: RvalueRef<libc::c_char>) {
+pub unsafe fn show_23(a_0: RvalueRef<i32>, a_1: RvalueRef<libc::c_char>) {
     let a_0 = a_0.as_ptr() as *mut i32;
     let a_1 = a_1.as_ptr() as *mut libc::c_char;
     object!(s, Vec<libc::c_char>, |s| {
         temporary!(__tmp_16: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_16 = CxxAllocator::zero_init());
-            throwing_basic_string_construct_8(
+            throwing_basic_string_construct_7(
                 s,
                 (*a_0) as usize,
                 *a_1,
@@ -1416,7 +1414,7 @@ pub unsafe fn show_24(a_0: RvalueRef<i32>, a_1: RvalueRef<libc::c_char>) {
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_25(
+pub unsafe fn show_24(
     a_0: RvalueRef<i32>,
     a_1: RvalueRef<libc::c_char>,
     a_2: LvalueRef<CxxAllocator<libc::c_char>>,
@@ -1424,7 +1422,7 @@ pub unsafe fn show_25(
     let a_0 = a_0.as_ptr() as *mut i32;
     let a_1 = a_1.as_ptr() as *mut libc::c_char;
     let a_2 = a_2.as_ptr() as *mut CxxAllocator<libc::c_char>;
-    object!(s, Vec<libc::c_char>, |s| throwing_basic_string_construct_8(
+    object!(s, Vec<libc::c_char>, |s| throwing_basic_string_construct_7(
         s,
         (*a_0) as usize,
         *a_1,
@@ -1444,7 +1442,7 @@ pub unsafe fn show_25(
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_26(
+pub unsafe fn show_25(
     a_0: RvalueRef<RandomAccessIterator<libc::c_char>>,
     a_1: RvalueRef<RandomAccessIterator<libc::c_char>>,
 ) {
@@ -1464,7 +1462,7 @@ pub unsafe fn show_26(
                 Constructor::construct(&raw mut __tmp_18, ((a_1).bind_rvalue(),))
             );
             temporary!(__tmp_19 = CxxAllocator::zero_init());
-            basic_string_construct_9(
+            basic_string_construct_8(
                 s,
                 ParameterObject::bind(&mut __tmp_17),
                 ParameterObject::bind(&mut __tmp_18),
@@ -1482,7 +1480,7 @@ pub unsafe fn show_26(
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_27(
+pub unsafe fn show_26(
     a_0: RvalueRef<RandomAccessIterator<libc::c_char>>,
     a_1: RvalueRef<RandomAccessIterator<libc::c_char>>,
     a_2: LvalueRef<CxxAllocator<libc::c_char>>,
@@ -1502,7 +1500,7 @@ pub unsafe fn show_27(
                 __tmp_21,
                 Constructor::construct(&raw mut __tmp_21, ((a_1).bind_rvalue(),))
             );
-            basic_string_construct_9(
+            basic_string_construct_8(
                 s,
                 ParameterObject::bind(&mut __tmp_20),
                 ParameterObject::bind(&mut __tmp_21),
@@ -1524,7 +1522,7 @@ pub unsafe fn show_27(
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_28(a: RvalueRef<CxxInitializerList<libc::c_char>>) {
+pub unsafe fn show_27(a: RvalueRef<CxxInitializerList<libc::c_char>>) {
     let a = a.as_ptr() as *mut CxxInitializerList<libc::c_char>;
     object!(s, Vec<libc::c_char>, |s| {
         temporary!(__tmp_22: CxxInitializerList<libc::c_char> = ZeroInitialization::zero_init());
@@ -1532,7 +1530,7 @@ pub unsafe fn show_28(a: RvalueRef<CxxInitializerList<libc::c_char>>) {
         {
             temporary!(__tmp_22 = (*a).clone());
             temporary!(__tmp_23 = CxxAllocator::zero_init());
-            basic_string_construct_10(
+            basic_string_construct_9(
                 s,
                 ParameterObject::bind(&mut __tmp_22),
                 LvalueRef::bind(&mut __tmp_23),
@@ -1546,7 +1544,7 @@ pub unsafe fn show_28(a: RvalueRef<CxxInitializerList<libc::c_char>>) {
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_29(
+pub unsafe fn show_28(
     a_0: RvalueRef<CxxInitializerList<libc::c_char>>,
     a_1: LvalueRef<CxxAllocator<libc::c_char>>,
 ) {
@@ -1556,7 +1554,7 @@ pub unsafe fn show_29(
         temporary!(__tmp_24: CxxInitializerList<libc::c_char> = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_24 = (*a_0).clone());
-            basic_string_construct_10(
+            basic_string_construct_9(
                 s,
                 ParameterObject::bind(&mut __tmp_24),
                 LvalueRef::bind(a_1),
@@ -1573,7 +1571,7 @@ pub unsafe fn show_29(
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_30(
+pub unsafe fn show_29(
     a_0: LvalueRef<Const<Vec<libc::c_char>>>,
     a_1: LvalueRef<CxxAllocator<libc::c_char>>,
 ) {
@@ -1591,13 +1589,13 @@ pub unsafe fn show_30(
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_31(a: RvalueRef<std_basic_string_view_char__std_char_traits_char__>) {
+pub unsafe fn show_30(a: RvalueRef<std_basic_string_view_char__std_char_traits_char__>) {
     let a = a.as_ptr() as *mut std_basic_string_view_char__std_char_traits_char__;
     object!(s, Vec<libc::c_char>, |s| {
         temporary!(__tmp_25: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_25 = CxxAllocator::zero_init());
-            basic_string_construct_11(s, LvalueRef::bind(a), LvalueRef::bind(&mut __tmp_25))
+            basic_string_construct_10(s, LvalueRef::bind(a), LvalueRef::bind(&mut __tmp_25))
         }
     });
     object!(n, Name::constructor_1_18(RvalueRef::bind(a)));
@@ -1607,13 +1605,13 @@ pub unsafe fn show_31(a: RvalueRef<std_basic_string_view_char__std_char_traits_c
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_32(
+pub unsafe fn show_31(
     a_0: RvalueRef<std_basic_string_view_char__std_char_traits_char__>,
     a_1: LvalueRef<CxxAllocator<libc::c_char>>,
 ) {
     let a_0 = a_0.as_ptr() as *mut std_basic_string_view_char__std_char_traits_char__;
     let a_1 = a_1.as_ptr() as *mut CxxAllocator<libc::c_char>;
-    object!(s, Vec<libc::c_char>, |s| basic_string_construct_11(
+    object!(s, Vec<libc::c_char>, |s| basic_string_construct_10(
         s,
         LvalueRef::bind(a_0),
         LvalueRef::bind(a_1),
@@ -1628,7 +1626,7 @@ pub unsafe fn show_32(
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_33(a_0: *const [libc::c_char; 10], a_1: RvalueRef<i32>, a_2: RvalueRef<i32>) {
+pub unsafe fn show_32(a_0: *const [libc::c_char; 10], a_1: RvalueRef<i32>, a_2: RvalueRef<i32>) {
     let a_1 = a_1.as_ptr() as *mut i32;
     let a_2 = a_2.as_ptr() as *mut i32;
     object!(s, Vec<libc::c_char>, |s| {
@@ -1637,7 +1635,7 @@ pub unsafe fn show_33(a_0: *const [libc::c_char; 10], a_1: RvalueRef<i32>, a_2: 
             let _pos: usize = (*a_1) as usize;
             let _n: usize = (*a_2) as usize;
             temporary!(__tmp_26 = CxxAllocator::zero_init());
-            basic_string_construct_12(s, a_0, _pos, _n, LvalueRef::bind(&mut __tmp_26))
+            basic_string_construct_11(s, a_0, _pos, _n, LvalueRef::bind(&mut __tmp_26))
         }
     });
     object!(
@@ -1650,7 +1648,7 @@ pub unsafe fn show_33(a_0: *const [libc::c_char; 10], a_1: RvalueRef<i32>, a_2: 
         (n.__base).as_ptr(),
     );
 }
-pub unsafe fn show_34(
+pub unsafe fn show_33(
     a_0: RvalueRef<std_basic_string_view_char__std_char_traits_char__>,
     a_1: RvalueRef<i32>,
     a_2: RvalueRef<i32>,
@@ -1663,7 +1661,7 @@ pub unsafe fn show_34(
     object!(s, Vec<libc::c_char>, |s| ({
         let _pos: usize = (*a_1) as usize;
         let _n: usize = (*a_2) as usize;
-        basic_string_construct_13(s, LvalueRef::bind(a_0), _pos, _n, LvalueRef::bind(a_3))
+        basic_string_construct_12(s, LvalueRef::bind(a_0), _pos, _n, LvalueRef::bind(a_3))
     }));
     object!(
         n,
@@ -1698,21 +1696,21 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_l = DestroyGuard::new(&raw mut l);
-    show_14();
-    show_15(LvalueRef::bind(&mut alloc));
-    show_16(LvalueRef::bind(&l));
+    show_13();
+    show_14(LvalueRef::bind(&mut alloc));
+    show_15(LvalueRef::bind(&l));
     {
         temporary!(__tmp_27: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_27 = 2);
-            show_17(LvalueRef::bind(&l), RvalueRef::bind(&mut __tmp_27))
+            show_16(LvalueRef::bind(&l), RvalueRef::bind(&mut __tmp_27))
         }
     };
     {
         temporary!(__tmp_28: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_28 = 2);
-            show_18(
+            show_17(
                 LvalueRef::bind(&l),
                 RvalueRef::bind(&mut __tmp_28),
                 LvalueRef::bind(&mut alloc),
@@ -1725,7 +1723,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_29 = 2);
             temporary!(__tmp_30 = 3);
-            show_19(
+            show_18(
                 LvalueRef::bind(&l),
                 RvalueRef::bind(&mut __tmp_29),
                 RvalueRef::bind(&mut __tmp_30),
@@ -1738,7 +1736,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_31 = 2);
             temporary!(__tmp_32 = 3);
-            show_20(
+            show_19(
                 LvalueRef::bind(&l),
                 RvalueRef::bind(&mut __tmp_31),
                 RvalueRef::bind(&mut __tmp_32),
@@ -1750,7 +1748,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_33: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_33 = 4);
-            show_21(
+            show_20(
                 &std::mem::transmute(*b"C string\0"),
                 RvalueRef::bind(&mut __tmp_33),
             )
@@ -1760,14 +1758,14 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_34: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_34 = 4);
-            show_22(
+            show_21(
                 &std::mem::transmute(*b"C string\0"),
                 RvalueRef::bind(&mut __tmp_34),
                 LvalueRef::bind(&mut alloc),
             )
         }
     };
-    show_23(
+    show_22(
         &std::mem::transmute(*b"C string\0"),
         LvalueRef::bind(&mut alloc),
     );
@@ -1777,7 +1775,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_35 = 5);
             temporary!(__tmp_36 = 'x' as libc::c_char);
-            show_24(
+            show_23(
                 RvalueRef::bind(&mut __tmp_35),
                 RvalueRef::bind(&mut __tmp_36),
             )
@@ -1789,7 +1787,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_37 = 5);
             temporary!(__tmp_38 = 'x' as libc::c_char);
-            show_25(
+            show_24(
                 RvalueRef::bind(&mut __tmp_37),
                 RvalueRef::bind(&mut __tmp_38),
                 LvalueRef::bind(&mut alloc),
@@ -1804,7 +1802,7 @@ unsafe fn main_0() -> i32 {
             temporary!(
                 __tmp_40 = RandomAccessIterator::Vec((l).as_ptr().add((l).len() - 1).cast_mut())
             );
-            show_26(
+            show_25(
                 RvalueRef::bind(&mut __tmp_39),
                 RvalueRef::bind(&mut __tmp_40),
             )
@@ -1818,7 +1816,7 @@ unsafe fn main_0() -> i32 {
             temporary!(
                 __tmp_42 = RandomAccessIterator::Vec((l).as_ptr().add((l).len() - 1).cast_mut())
             );
-            show_27(
+            show_26(
                 RvalueRef::bind(&mut __tmp_41),
                 RvalueRef::bind(&mut __tmp_42),
                 LvalueRef::bind(&mut alloc),
@@ -1836,7 +1834,7 @@ unsafe fn main_0() -> i32 {
                     2
                 )
             );
-            show_28(RvalueRef::bind(&mut __tmp_43))
+            show_27(RvalueRef::bind(&mut __tmp_43))
         }
     };
     {
@@ -1850,10 +1848,10 @@ unsafe fn main_0() -> i32 {
                     2
                 )
             );
-            show_29(RvalueRef::bind(&mut __tmp_45), LvalueRef::bind(&mut alloc))
+            show_28(RvalueRef::bind(&mut __tmp_45), LvalueRef::bind(&mut alloc))
         }
     };
-    show_30(LvalueRef::bind(&l), LvalueRef::bind(&mut alloc));
+    show_29(LvalueRef::bind(&l), LvalueRef::bind(&mut alloc));
     {
         temporary!(__tmp_47: std_basic_string_view_char__std_char_traits_char__ = ZeroInitialization::zero_init());
         {
@@ -1864,7 +1862,7 @@ unsafe fn main_0() -> i32 {
                     c"view".as_ptr()
                 )
             );
-            show_31(RvalueRef::bind(&mut __tmp_47))
+            show_30(RvalueRef::bind(&mut __tmp_47))
         }
     };
     {
@@ -1877,7 +1875,7 @@ unsafe fn main_0() -> i32 {
                     c"view".as_ptr()
                 )
             );
-            show_32(RvalueRef::bind(&mut __tmp_48), LvalueRef::bind(&mut alloc))
+            show_31(RvalueRef::bind(&mut __tmp_48), LvalueRef::bind(&mut alloc))
         }
     };
     {
@@ -1886,7 +1884,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_49 = 3);
             temporary!(__tmp_50 = 6);
-            show_33(
+            show_32(
                 &std::mem::transmute(*b"substring\0"),
                 RvalueRef::bind(&mut __tmp_49),
                 RvalueRef::bind(&mut __tmp_50),
@@ -1907,7 +1905,7 @@ unsafe fn main_0() -> i32 {
             );
             temporary!(__tmp_52 = 3);
             temporary!(__tmp_53 = 6);
-            show_34(
+            show_33(
                 RvalueRef::bind(&mut __tmp_51),
                 RvalueRef::bind(&mut __tmp_52),
                 RvalueRef::bind(&mut __tmp_53),
@@ -1920,7 +1918,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_54: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_54 = CxxAllocator::zero_init());
-                basic_string_construct_35(
+                basic_string_construct_34(
                     s,
                     &std::mem::transmute(*b"abc\0"),
                     5_usize,
@@ -1943,7 +1941,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut r: Vec<libc::c_char> = vec![0];
     let _dtor_r = DestroyGuard::new(&raw mut r);
-    throwing_basic_string_reserve_36(LvalueRef::bind(&mut r), 100_usize);
+    throwing_basic_string_reserve_35(LvalueRef::bind(&mut r), 100_usize);
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         (((r).capacity().max(16) - 1) >= (100_usize)) as i32,
@@ -1961,7 +1959,7 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
-pub unsafe fn throwing___throw_length_error_37(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_length_error_36(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_length_error = Box::leak(Box::new(<std_length_error>::zero_init()));
@@ -1980,7 +1978,7 @@ pub unsafe fn throwing___throw_length_error_37(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn throwing___throw_out_of_range_2(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_out_of_range_1(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_out_of_range = Box::leak(Box::new(<std_out_of_range>::zero_init()));
@@ -1999,7 +1997,7 @@ pub unsafe fn throwing___throw_out_of_range_2(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_alloc_38() {
+pub unsafe fn throwing___throw_bad_alloc_37() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
@@ -2015,7 +2013,7 @@ pub unsafe fn throwing___throw_bad_alloc_38() {
         ],
     );
 }
-pub unsafe fn basic_string_construct_5(
+pub unsafe fn basic_string_construct_4(
     __return: *mut Vec<libc::c_char>,
     other: LvalueRef<Const<Vec<libc::c_char>>>,
     mut pos: usize,
@@ -2024,7 +2022,7 @@ pub unsafe fn basic_string_construct_5(
     let other = other.as_ptr() as *const Vec<libc::c_char>;
     let _a2 = _a2.as_ptr() as *const CxxAllocator<libc::c_char>;
     if (pos) > ((*other).len() - 1) {
-        throwing___throw_out_of_range_2(c"basic_string::basic_string".as_ptr());
+        throwing___throw_out_of_range_1(c"basic_string::basic_string".as_ptr());
     }
     __return.write(
         std::slice::from_raw_parts(
@@ -2039,7 +2037,7 @@ pub unsafe fn basic_string_construct_5(
     );
     return;
 }
-pub unsafe fn basic_string_construct_6(
+pub unsafe fn basic_string_construct_5(
     __return: *mut Vec<libc::c_char>,
     other: LvalueRef<Const<Vec<libc::c_char>>>,
     mut pos: usize,
@@ -2047,12 +2045,12 @@ pub unsafe fn basic_string_construct_6(
 ) {
     let other = other.as_ptr() as *const Vec<libc::c_char>;
     if (pos) > ((*other).len() - 1) {
-        throwing___throw_out_of_range_2(c"basic_string::basic_string".as_ptr());
+        throwing___throw_out_of_range_1(c"basic_string::basic_string".as_ptr());
     }
     __return .write ( { temporary!(__tmp_56: u64 = ZeroInitialization::zero_init());std::slice::from_raw_parts( (  * other   ).as_ptr() . offset ( ( pos ) as isize )  ,    ( { temporary!(__tmp_56 =   n as u64   );   * match ( & mut ((   ((  * other   ).len() - 1) as u64   ) . wrapping_sub (   pos as u64   ) ) as *const u64  ,) { (__tmp_55,) => { {let __a: *const _ =  & mut __tmp_56 ; let __b: *const _ =  __tmp_55  ; if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) { __b } else { __a }} } }    } ) as usize    ).to_vec().iter().copied().chain(std::iter::once(0)).collect::<Vec<_>>() } ) ;
     return;
 }
-pub unsafe fn basic_string_construct_12(
+pub unsafe fn basic_string_construct_11(
     __return: *mut Vec<libc::c_char>,
     view: *const [libc::c_char; 10],
     mut pos: usize,
@@ -2069,7 +2067,7 @@ pub unsafe fn basic_string_construct_12(
             &raw const chars,
         )))
     {
-        throwing___throw_out_of_range_2(c"basic_string::basic_string".as_ptr());
+        throwing___throw_out_of_range_1(c"basic_string::basic_string".as_ptr());
     }
     __return.write({
         temporary!(__tmp_58: u64 = ZeroInitialization::zero_init());
@@ -2109,7 +2107,7 @@ pub unsafe fn basic_string_construct_12(
     });
     return;
 }
-pub unsafe fn basic_string_construct_35(
+pub unsafe fn basic_string_construct_34(
     __return: *mut Vec<libc::c_char>,
     view: *const [libc::c_char; 4],
     mut pos: usize,
@@ -2126,7 +2124,7 @@ pub unsafe fn basic_string_construct_35(
             &raw const chars,
         )))
     {
-        throwing___throw_out_of_range_2(c"basic_string::basic_string".as_ptr());
+        throwing___throw_out_of_range_1(c"basic_string::basic_string".as_ptr());
     }
     __return.write({
         temporary!(__tmp_60: u64 = ZeroInitialization::zero_init());
@@ -2166,7 +2164,7 @@ pub unsafe fn basic_string_construct_35(
     });
     return;
 }
-pub unsafe fn basic_string_construct_9(
+pub unsafe fn basic_string_construct_8(
     __return: *mut Vec<libc::c_char>,
     first: ParameterObject<RandomAccessIterator<libc::c_char>>,
     last: ParameterObject<RandomAccessIterator<libc::c_char>>,
@@ -2197,7 +2195,7 @@ pub unsafe fn basic_string_construct_9(
     __return.write(std::mem::replace(&mut string, vec![0]));
     return;
 }
-pub unsafe fn basic_string_construct_10(
+pub unsafe fn basic_string_construct_9(
     __return: *mut Vec<libc::c_char>,
     list: ParameterObject<CxxInitializerList<libc::c_char>>,
     _a1: LvalueRef<Const<CxxAllocator<libc::c_char>>>,
@@ -2214,7 +2212,7 @@ pub unsafe fn basic_string_construct_10(
     );
     return;
 }
-pub unsafe fn basic_string_construct_7(
+pub unsafe fn basic_string_construct_6(
     __return: *mut Vec<libc::c_char>,
     other: LvalueRef<Const<Vec<libc::c_char>>>,
     mut pos: usize,
@@ -2223,16 +2221,16 @@ pub unsafe fn basic_string_construct_7(
 ) {
     let other = other.as_ptr() as *const Vec<libc::c_char>;
     let _a3 = _a3.as_ptr() as *const CxxAllocator<libc::c_char>;
-    basic_string_construct_6(__return, LvalueRef::bind(other), pos, n);
+    basic_string_construct_5(__return, LvalueRef::bind(other), pos, n);
     return;
 }
-pub unsafe fn basic_string_max_size_39(_a0: LvalueRef<Const<Vec<libc::c_char>>>) -> usize {
+pub unsafe fn basic_string_max_size_38(_a0: LvalueRef<Const<Vec<libc::c_char>>>) -> usize {
     let _a0 = _a0.as_ptr() as *const Vec<libc::c_char>;
     return ((((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
         .wrapping_div(::std::mem::size_of::<libc::c_char>() as u64) as u64)
         .wrapping_sub(1_u64) as usize;
 }
-pub unsafe fn basic_string_construct_11(
+pub unsafe fn basic_string_construct_10(
     __return: *mut Vec<libc::c_char>,
     view: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
     _a1: LvalueRef<Const<CxxAllocator<libc::c_char>>>,
@@ -2256,7 +2254,7 @@ pub unsafe fn basic_string_construct_11(
     );
     return;
 }
-pub unsafe fn basic_string_construct_13(
+pub unsafe fn basic_string_construct_12(
     __return: *mut Vec<libc::c_char>,
     view: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
     mut pos: usize,
@@ -2277,7 +2275,7 @@ pub unsafe fn basic_string_construct_13(
                 )
             );
             temporary!(__tmp_63 = CxxAllocator::zero_init());
-            basic_string_construct_11(
+            basic_string_construct_10(
                 __return,
                 LvalueRef::bind(&mut __tmp_62),
                 LvalueRef::bind(&mut __tmp_63),
@@ -2286,7 +2284,7 @@ pub unsafe fn basic_string_construct_13(
     };
     return;
 }
-pub unsafe fn char_traits_eq_3(
+pub unsafe fn char_traits_eq_2(
     a: LvalueRef<Const<libc::c_char>>,
     b: LvalueRef<Const<libc::c_char>>,
 ) -> bool {
@@ -2294,15 +2292,15 @@ pub unsafe fn char_traits_eq_3(
     let b = b.as_ptr() as *const libc::c_char;
     return ((*a) as i32) == ((*b) as i32);
 }
-pub unsafe fn check_memory_of_string_40(mut n: usize) {
+pub unsafe fn check_memory_of_string_39(mut n: usize) {
     if (n)
         > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<libc::c_char>() as u64)
             as usize)
     {
-        throwing___throw_bad_alloc_38();
+        throwing___throw_bad_alloc_37();
     }
 }
-pub unsafe fn throwing_basic_string_construct_8(
+pub unsafe fn throwing_basic_string_construct_7(
     __return: *mut Vec<libc::c_char>,
     mut n: usize,
     mut c: libc::c_char,
@@ -2313,9 +2311,9 @@ pub unsafe fn throwing_basic_string_construct_8(
         >= ((9223372036854775807_usize as u64)
             .wrapping_div(::std::mem::size_of::<libc::c_char>() as u64) as usize)
     {
-        throwing___throw_length_error_37(c"basic_string::_M_create".as_ptr());
+        throwing___throw_length_error_36(c"basic_string::_M_create".as_ptr());
     }
-    check_memory_of_string_40(n);
+    check_memory_of_string_39(n);
     __return.write(
         vec![c; (n) as usize]
             .iter()
@@ -2325,12 +2323,12 @@ pub unsafe fn throwing_basic_string_construct_8(
     );
     return;
 }
-pub unsafe fn throwing_basic_string_reserve_36(self_: LvalueRef<Vec<libc::c_char>>, mut n: usize) {
+pub unsafe fn throwing_basic_string_reserve_35(self_: LvalueRef<Vec<libc::c_char>>, mut n: usize) {
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
-    if (n) > (basic_string_max_size_39(LvalueRef::bind(self_)) as usize) {
-        throwing___throw_length_error_37(c"basic_string::_M_create".as_ptr());
+    if (n) > (basic_string_max_size_38(LvalueRef::bind(self_)) as usize) {
+        throwing___throw_length_error_36(c"basic_string::_M_create".as_ptr());
     }
-    check_memory_of_string_40(n);
+    check_memory_of_string_39(n);
     {
         let __capacity = (*self_).capacity().max(16) - 1;
         let __size = if (n) > __capacity {
@@ -2341,8 +2339,4 @@ pub unsafe fn throwing_basic_string_reserve_36(self_: LvalueRef<Vec<libc::c_char
         (*self_).reserve_exact(__size + 1 - (*self_).len())
     };
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

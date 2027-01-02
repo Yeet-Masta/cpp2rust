@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -150,7 +146,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn operator_eq_1(
+pub fn operator_eq_0(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -159,14 +155,14 @@ pub fn operator_eq_1(
         std_unique_ptr_int__std_default_delete_int__::to_bool(LvalueRef::bind((p).clone()))
     });
 }
-pub fn operator_ne_2(
+pub fn operator_ne_1(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: AnyPtr,
 ) -> bool {
     let p = p.const_cast();
     return { std_unique_ptr_int__std_default_delete_int__::to_bool(LvalueRef::bind((p).clone())) };
 }
-pub fn make_unique_3(
+pub fn make_unique_2(
     __return: Ptr<std_unique_ptr_int__std_default_delete_int__>,
     args: RvalueRef<i32>,
 ) {
@@ -177,13 +173,13 @@ pub fn make_unique_3(
     );
     return;
 }
-pub fn change_4(n: LvalueRef<std_unique_ptr_int__std_default_delete_int__>) {
+pub fn change_3(n: LvalueRef<std_unique_ptr_int__std_default_delete_int__>) {
     let n = n.as_pointer();
     object!(m, std_unique_ptr_int__std_default_delete_int__, |m| {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_0 = Rc::new(RefCell::new(20)));
-            make_unique_3(m.clone(), RvalueRef::bind(__tmp_0.as_pointer()))
+            make_unique_2(m.clone(), RvalueRef::bind(__tmp_0.as_pointer()))
         }
     });
     assign!(n = RvalueRef(m));
@@ -197,11 +193,11 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_1 = Rc::new(RefCell::new(10)));
-            make_unique_3(n.clone(), RvalueRef::bind(__tmp_1.as_pointer()))
+            make_unique_2(n.clone(), RvalueRef::bind(__tmp_1.as_pointer()))
         }
     });
     {
-        change_4(LvalueRef::bind(n.as_pointer()))
+        change_3(LvalueRef::bind(n.as_pointer()))
     };
     assert!(
         (({
@@ -218,27 +214,12 @@ fn main_0() -> i32 {
         std_unique_ptr_int__std_default_delete_int__::construct_1()
     );
     assert!({
-        operator_eq_1(
+        operator_eq_0(
             LvalueRef::bind(empty.as_pointer()),
             Ptr::<()>::null().to_any(),
         )
     });
-    assert!({ operator_ne_2(LvalueRef::bind(n.as_pointer()), Ptr::<()>::null().to_any(),) });
+    assert!({ operator_ne_1(LvalueRef::bind(n.as_pointer()), Ptr::<()>::null().to_any(),) });
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

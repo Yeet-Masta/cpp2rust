@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -54,7 +52,7 @@ impl Outer {
         Inner::constructor_1(&raw mut (*this).inner);
     }
 }
-pub unsafe fn make_1(__return: *mut Outer) {
+pub unsafe fn make_0(__return: *mut Outer) {
     {
         Constructor::construct(
             &raw mut (*__return).values,
@@ -75,7 +73,7 @@ pub unsafe fn make_1(__return: *mut Outer) {
     };
     return;
 }
-pub unsafe fn two_2(
+pub unsafe fn two_1(
     a: LvalueRef<Const<CxxVector<i32>>>,
     b: LvalueRef<Const<CxxVector<i32>>>,
 ) -> i32 {
@@ -95,17 +93,13 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: Outer = ZeroInitialization::zero_init());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
             let _a: *const CxxVector<i32> =
-                &(*(temporary!(__tmp_0, make_1(&raw mut __tmp_0,)))).values;
-            let _b: *const CxxVector<i32> = &(*(temporary!(__tmp_1, make_1(&raw mut __tmp_1,))))
+                &(*(temporary!(__tmp_0, make_0(&raw mut __tmp_0,)))).values;
+            let _b: *const CxxVector<i32> = &(*(temporary!(__tmp_1, make_0(&raw mut __tmp_1,))))
                 .inner
                 .values;
-            two_2(LvalueRef::bind(_a), LvalueRef::bind(_b))
+            two_1(LvalueRef::bind(_a), LvalueRef::bind(_b))
         })
     };
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

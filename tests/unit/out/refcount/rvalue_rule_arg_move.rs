@@ -7,14 +7,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+    pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
-);
-thread_local!(
-    pub static moves_2: Value<i32> = Rc::new(RefCell::new(0));
+    pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -32,12 +28,12 @@ impl Elem {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Elem>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
+        (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Elem>) {
         let o = o.as_pointer();
         field!(this, v).write(field!(o, v).read());
-        (*moves_2.with(Value::clone).borrow_mut()).prefix_inc();
+        (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 pub fn main() {
@@ -85,15 +81,15 @@ fn main_0() -> i32 {
             (b.as_pointer()).bind_lvalue_const(),
         )
     };
-    let mut ok: bool = (copies_1.with(|rc| *rc.borrow()) == 1)
-        && (moves_2.with(|rc| *rc.borrow()) == 1)
+    let mut ok: bool = (copies_0.with(|rc| *rc.borrow()) == 1)
+        && (moves_1.with(|rc| *rc.borrow()) == 1)
         && (field!({ (*v.borrow()).element(0_usize) }, v).read() == 1)
         && (field!({ (*v.borrow()).element(1_usize) }, v).read() == 2);
     let mut pa: Ptr<Elem> = a.as_pointer();
     printf!(
         b"%d %d %d\n",
-        copies_1.with(|rc| *rc.borrow()),
-        moves_2.with(|rc| *rc.borrow()),
+        copies_0.with(|rc| *rc.borrow()),
+        moves_1.with(|rc| *rc.borrow()),
         field!(pa, v).read()
     );
     return if ok { 0 } else { 1 };
@@ -112,21 +108,7 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
         Elem::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = copies_1.with(|_| ());
-    let _ = moves_2.with(|_| ());
+    let _ = copies_0.with(|_| ());
+    let _ = moves_1.with(|_| ());
 }

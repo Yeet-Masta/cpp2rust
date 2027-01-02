@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn foo_1(a: LvalueRef<Const<i32>>) -> LvalueRef<Const<i32>> {
+pub unsafe fn foo_0(a: LvalueRef<Const<i32>>) -> LvalueRef<Const<i32>> {
     let a = a.as_ptr() as *const i32;
     return LvalueRef::bind(a);
 }
@@ -29,7 +27,7 @@ unsafe fn main_0() -> i32 {
     ));
     let b: *const i32 = {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        (foo_1(LvalueRef::bind(
+        (foo_0(LvalueRef::bind(
             &(*((Indirection::indirection((temporary!(__tmp_0 = (v).begin())).bind_lvalue_const()))
                 .as_ptr() as *mut i32)),
         )))
@@ -38,8 +36,4 @@ unsafe fn main_0() -> i32 {
     CxxVector::clear((&mut v).bind_lvalue());
     return *b;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

@@ -9746,7 +9746,7 @@ impl Destructible for std_basic_ostream_char__sentry {
     }
 }
 #[derive(TypeTraits, CppRecord)]
-#[byte_size(96)]
+#[byte_size(128)]
 pub struct std_basic_ostream_char__std_char_traits_char__ {
     #[offset(0)]
     #[byte_size(8)]
@@ -10645,7 +10645,7 @@ pub fn endl_144(
     );
 }
 #[derive(TypeTraits, CppRecord)]
-#[byte_size(104)]
+#[byte_size(136)]
 pub struct std_basic_istream_char__std_char_traits_char__ {
     #[offset(0)]
     #[byte_size(8)]
@@ -10826,7 +10826,7 @@ impl MoveAssignable for std_basic_istream_char__std_char_traits_char__ {
     }
 }
 #[derive(TypeTraits, CppRecord)]
-#[byte_size(296)]
+#[byte_size(392)]
 pub struct std_basic_iostream_char__std_char_traits_char__ {
     #[offset(0)]
     #[byte_size(8)]
@@ -10835,10 +10835,10 @@ pub struct std_basic_iostream_char__std_char_traits_char__ {
     #[byte_size(88)]
     pub __vbase: VirtualBase<std_basic_ios_char__std_char_traits_char__>,
     #[offset(96)]
-    #[byte_size(104)]
+    #[byte_size(136)]
     pub __base: std_basic_istream_char__std_char_traits_char__,
-    #[offset(200)]
-    #[byte_size(96)]
+    #[offset(232)]
+    #[byte_size(128)]
     pub __base_1: std_basic_ostream_char__std_char_traits_char__,
 }
 impl std_basic_iostream_char__std_char_traits_char__ {
@@ -11853,7 +11853,7 @@ impl std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
     }
 }
 #[derive(TypeTraits, CppRecord)]
-#[byte_size(312)]
+#[byte_size(376)]
 pub struct std_basic_ostringstream_char__std_char_traits_char___std_allocator_char__ {
     #[offset(0)]
     #[byte_size(8)]
@@ -11862,9 +11862,9 @@ pub struct std_basic_ostringstream_char__std_char_traits_char___std_allocator_ch
     #[byte_size(88)]
     pub __vbase: VirtualBase<std_basic_ios_char__std_char_traits_char__>,
     #[offset(96)]
-    #[byte_size(96)]
+    #[byte_size(128)]
     pub __base: std_basic_ostream_char__std_char_traits_char__,
-    #[offset(192)]
+    #[offset(224)]
     #[byte_size(120)]
     buffer_: std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__,
 }

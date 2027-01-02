@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn mk_1(c: LvalueRef<FnPtr<fn(i32, i32) -> bool>>) -> FnPtr<Generic> {
+pub unsafe fn mk_0(c: LvalueRef<FnPtr<fn(i32, i32) -> bool>>) -> FnPtr<Generic> {
     let c = c.as_ptr() as *mut FnPtr<fn(i32, i32) -> bool>;
     return lambda!(
         Generic,
@@ -58,7 +56,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_0 = (v).begin());
             temporary!(__tmp_1 = (v).end());
-            sort_2(
+            sort_1(
                 ParameterObject::bind(&mut __tmp_0),
                 ParameterObject::bind(&mut __tmp_1),
                 lambda!(Generic, {}, |mut a: i32, mut b: i32| -> bool {
@@ -77,7 +75,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_2 = (v).begin());
             temporary!(__tmp_3 = (v).end());
-            sort_3(
+            sort_2(
                 ParameterObject::bind(&mut __tmp_2),
                 ParameterObject::bind(&mut __tmp_3),
                 lambda!(
@@ -123,10 +121,10 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_4 = (v).begin());
             temporary!(__tmp_5 = (v).end());
-            sort_4(
+            sort_3(
                 ParameterObject::bind(&mut __tmp_4),
                 ParameterObject::bind(&mut __tmp_5),
-                mk_1(LvalueRef::bind(&mut less)),
+                mk_0(LvalueRef::bind(&mut less)),
             )
         }
     };
@@ -136,7 +134,7 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
-pub unsafe fn sort_2(
+pub unsafe fn sort_1(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut comp: FnPtr<Generic>,
@@ -155,7 +153,7 @@ pub unsafe fn sort_2(
                 __tmp_7,
                 Constructor::construct(&raw mut __tmp_7, ((last).bind_lvalue_const(),))
             );
-            stable_sort_generic_5(
+            stable_sort_generic_4(
                 ParameterObject::bind(&mut __tmp_6),
                 ParameterObject::bind(&mut __tmp_7),
                 comp.copy_from(),
@@ -163,7 +161,7 @@ pub unsafe fn sort_2(
         }
     };
 }
-pub unsafe fn sort_3(
+pub unsafe fn sort_2(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut comp: FnPtr<Generic>,
@@ -182,7 +180,7 @@ pub unsafe fn sort_3(
                 __tmp_9,
                 Constructor::construct(&raw mut __tmp_9, ((last).bind_lvalue_const(),))
             );
-            stable_sort_generic_6(
+            stable_sort_generic_5(
                 ParameterObject::bind(&mut __tmp_8),
                 ParameterObject::bind(&mut __tmp_9),
                 comp.copy_from(),
@@ -190,7 +188,7 @@ pub unsafe fn sort_3(
         }
     };
 }
-pub unsafe fn sort_4(
+pub unsafe fn sort_3(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut comp: FnPtr<Generic>,
@@ -209,7 +207,7 @@ pub unsafe fn sort_4(
                 __tmp_11,
                 Constructor::construct(&raw mut __tmp_11, ((last).bind_lvalue_const(),))
             );
-            stable_sort_generic_7(
+            stable_sort_generic_6(
                 ParameterObject::bind(&mut __tmp_10),
                 ParameterObject::bind(&mut __tmp_11),
                 comp.copy_from(),
@@ -217,7 +215,7 @@ pub unsafe fn sort_4(
         }
     };
 }
-pub unsafe fn stable_sort_generic_5(
+pub unsafe fn stable_sort_generic_4(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut comp: FnPtr<Generic>,
@@ -252,7 +250,7 @@ pub unsafe fn stable_sort_generic_5(
         )
     };
 }
-pub unsafe fn stable_sort_generic_6(
+pub unsafe fn stable_sort_generic_5(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut comp: FnPtr<Generic>,
@@ -289,7 +287,7 @@ pub unsafe fn stable_sort_generic_6(
         )
     };
 }
-pub unsafe fn stable_sort_generic_7(
+pub unsafe fn stable_sort_generic_6(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut comp: FnPtr<Generic>,
@@ -326,8 +324,4 @@ pub unsafe fn stable_sort_generic_7(
         )
     };
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

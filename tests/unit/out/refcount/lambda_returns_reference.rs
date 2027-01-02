@@ -14,10 +14,6 @@ pub fn __invoke_0(f: LvalueRef<Const<FnPtr<fn(i32) -> i32>>>, args: RvalueRef<i3
     }
     panic!("ub: non-void function does not return a value")
 }
-thread_local!(
-    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -115,33 +111,33 @@ fn main_0() -> i32 {
         },
     )));
     let r: Value<Ptr<FnPtr<fn(i32) -> i32>>> =
-        Rc::new(RefCell::new({ cref_2(LvalueRef::bind(h.as_pointer())) }));
+        Rc::new(RefCell::new({ cref_1(LvalueRef::bind(h.as_pointer())) }));
     {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d\n",
             ({
                 temporary!(__tmp_0 = Rc::new(RefCell::new(3)));
-                reference_wrapper_operator_Call_3(
+                reference_wrapper_operator_Call_2(
                     LvalueRef::bind(r.as_pointer()),
                     RvalueRef::bind(__tmp_0.as_pointer()),
                 )
             }) as i32
         )
     };
-    let mut k: Ptr<i32> = { cref_4(LvalueRef::bind(n.as_pointer())) };
+    let mut k: Ptr<i32> = { cref_3(LvalueRef::bind(n.as_pointer())) };
     printf!(b"%d\n", (k).read());
     0
 }
-pub fn cref_2(object: LvalueRef<Const<FnPtr<fn(i32) -> i32>>>) -> Ptr<FnPtr<fn(i32) -> i32>> {
+pub fn cref_1(object: LvalueRef<Const<FnPtr<fn(i32) -> i32>>>) -> Ptr<FnPtr<fn(i32) -> i32>> {
     let object = object.const_cast();
     return ((object).clone()).bind_lvalue_const().const_cast();
 }
-pub fn cref_4(object: LvalueRef<Const<i32>>) -> Ptr<i32> {
+pub fn cref_3(object: LvalueRef<Const<i32>>) -> Ptr<i32> {
     let object = object.const_cast();
     return ((object).clone()).bind_lvalue_const().const_cast();
 }
-pub fn reference_wrapper_operator_Call_3(
+pub fn reference_wrapper_operator_Call_2(
     wrapper: LvalueRef<Const<Ptr<FnPtr<fn(i32) -> i32>>>>,
     args: RvalueRef<i32>,
 ) -> i32 {
@@ -154,19 +150,4 @@ pub fn reference_wrapper_operator_Call_3(
         )
     };
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_1.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

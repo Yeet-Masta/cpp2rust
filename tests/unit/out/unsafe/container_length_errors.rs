@@ -188,8 +188,6 @@ impl std_bad_alloc {
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
     }
 }
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -456,13 +454,13 @@ impl std_length_error {
         (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&std_length_error::__VTABLE_0));
     }
 }
-pub unsafe fn lengths_2() {
+pub unsafe fn lengths_1() {
     match ::libcc2rs::catch::<()>(&["St12length_error"], || unsafe {
         object!(v, CxxVector<i32>, |v| Constructor::construct(v, (3_usize,)));
         {
             let _self_: *mut CxxVector<i32> = &mut v;
             let _n: usize = ((v).max_size()).wrapping_add(1_usize);
-            throwing_vector_reserve_4(LvalueRef::bind(_self_), _n)
+            throwing_vector_reserve_3(LvalueRef::bind(_self_), _n)
         };
         ::libcc2rs::Flow::Next
     }) {
@@ -497,7 +495,7 @@ pub unsafe fn lengths_2() {
                     );
                     let _n: usize = (v).max_size();
                     temporary!(__tmp_1 = 1);
-                    throwing_vector_insert_5(
+                    throwing_vector_insert_4(
                         &raw mut __v,
                         LvalueRef::bind(_self_),
                         ParameterObject::bind(&mut __tmp_0),
@@ -525,7 +523,7 @@ pub unsafe fn lengths_2() {
             temporary!(__tmp_2: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_2 = CxxAllocator::zero_init());
-                throwing_vector_construct_6(v, -1_i32 as usize, LvalueRef::bind(&mut __tmp_2))
+                throwing_vector_construct_5(v, -1_i32 as usize, LvalueRef::bind(&mut __tmp_2))
             }
         });
         ::libcc2rs::Flow::Next
@@ -549,7 +547,7 @@ pub unsafe fn lengths_2() {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct T_3 {
+pub struct T_2 {
     pub a: i32,
 }
 pub fn main() {
@@ -559,10 +557,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    lengths_2();
+    lengths_1();
     0
 }
-pub unsafe fn throwing___throw_length_error_7(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_length_error_6(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_length_error = Box::leak(Box::new(<std_length_error>::zero_init()));
@@ -581,7 +579,7 @@ pub unsafe fn throwing___throw_length_error_7(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_alloc_8() {
+pub unsafe fn throwing___throw_bad_alloc_7() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
@@ -597,30 +595,30 @@ pub unsafe fn throwing___throw_bad_alloc_8() {
         ],
     );
 }
-pub unsafe fn check_memory_of_vector_9(mut n: usize) {
+pub unsafe fn check_memory_of_vector_8(mut n: usize) {
     if (n)
         > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize)
     {
-        throwing___throw_bad_alloc_8();
+        throwing___throw_bad_alloc_7();
     }
 }
-pub unsafe fn check_memory_of_vector_10(mut n: usize) {
+pub unsafe fn check_memory_of_vector_9(mut n: usize) {
     if (n)
         > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<libc::c_char>() as u64)
             as usize)
     {
-        throwing___throw_bad_alloc_8();
+        throwing___throw_bad_alloc_7();
     }
 }
-pub unsafe fn throwing_vector_reserve_4(self_: LvalueRef<CxxVector<i32>>, mut n: usize) {
+pub unsafe fn throwing_vector_reserve_3(self_: LvalueRef<CxxVector<i32>>, mut n: usize) {
     let self_ = self_.as_ptr() as *mut CxxVector<i32>;
     if (n) > ((*self_).max_size()) {
-        throwing___throw_length_error_7(c"vector::reserve".as_ptr());
+        throwing___throw_length_error_6(c"vector::reserve".as_ptr());
     }
-    check_memory_of_vector_9(n);
+    check_memory_of_vector_8(n);
     CxxVector::reserve((self_).bind_lvalue(), n);
 }
-pub unsafe fn throwing_vector_construct_6(
+pub unsafe fn throwing_vector_construct_5(
     __return: *mut CxxVector<libc::c_char>,
     mut n: usize,
     allocator: LvalueRef<Const<CxxAllocator<libc::c_char>>>,
@@ -630,15 +628,15 @@ pub unsafe fn throwing_vector_construct_6(
         > ((9223372036854775807_usize as u64)
             .wrapping_div(::std::mem::size_of::<libc::c_char>() as u64) as usize)
     {
-        throwing___throw_length_error_7(
+        throwing___throw_length_error_6(
             c"cannot create std::vector larger than max_size()".as_ptr(),
         );
     }
-    check_memory_of_vector_10(n);
+    check_memory_of_vector_9(n);
     Constructor::construct(__return, (n,));
     return;
 }
-pub unsafe fn throwing_vector_insert_5(
+pub unsafe fn throwing_vector_insert_4(
     __return: *mut RandomAccessIterator<i32>,
     self_: LvalueRef<CxxVector<i32>>,
     position: ParameterObject<RandomAccessIterator<i32>>,
@@ -649,9 +647,9 @@ pub unsafe fn throwing_vector_insert_5(
     let self_ = self_.as_ptr() as *mut CxxVector<i32>;
     let value = value.as_ptr() as *const i32;
     if (n) > (((*self_).max_size()).wrapping_sub((*self_).size())) {
-        throwing___throw_length_error_7(c"vector::_M_fill_insert".as_ptr());
+        throwing___throw_length_error_6(c"vector::_M_fill_insert".as_ptr());
     }
-    check_memory_of_vector_9(((*self_).size() as u64).wrapping_add(n as u64) as usize);
+    check_memory_of_vector_8(((*self_).size() as u64).wrapping_add(n as u64) as usize);
     {
         temporary!(__tmp_3: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         __return.write(CxxVector::insert_fill(
@@ -667,8 +665,4 @@ pub unsafe fn throwing_vector_insert_5(
         return;
     };
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

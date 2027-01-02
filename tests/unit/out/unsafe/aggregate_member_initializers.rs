@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -140,7 +138,7 @@ impl L {
         );
     }
 }
-pub unsafe fn make_2(__return: *mut P, mut n: i32) {
+pub unsafe fn make_1(__return: *mut P, mut n: i32) {
     {
         (&raw mut (*__return).w).write(n);
         (&raw mut (*__return).h).write((n) + (1));
@@ -270,11 +268,11 @@ impl H {
         (&raw mut (*this).o).write((*_a0).o);
     }
 }
-pub unsafe fn sum_3(o: LvalueRef<Const<Out>>) -> i32 {
+pub unsafe fn sum_2(o: LvalueRef<Const<Out>>) -> i32 {
     let o = o.as_ptr() as *const Out;
     return (*o).s;
 }
-pub static mut g_4: std::cell::LazyCell<Out> = std::cell::LazyCell::new(|| unsafe {
+pub static mut g_3: std::cell::LazyCell<Out> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Out = ZeroInitialization::zero_init();
         {
@@ -411,7 +409,7 @@ unsafe fn main_0() -> i32 {
         ((p.self_) == (&mut p as *mut P)) as i32,
         p.t,
     );
-    object!(q, P, |q| make_2(q, 4,));
+    object!(q, P, |q| make_1(q, 4,));
     libc::printf(
         c"%d %s %d\n".as_ptr() as *const libc::c_char,
         q.area,
@@ -492,7 +490,7 @@ unsafe fn main_0() -> i32 {
                         (__field).write(((*this).in_.b) + ((*this).in2.b));
                     }
                 });
-                sum_3(LvalueRef::bind(&mut __tmp_4))
+                sum_2(LvalueRef::bind(&mut __tmp_4))
             },
             {
                 temporary!(__tmp_5, {
@@ -519,7 +517,7 @@ unsafe fn main_0() -> i32 {
                     }
                     (&raw mut (*&raw mut __tmp_5).s).write(1);
                 });
-                sum_3(LvalueRef::bind(&mut __tmp_5))
+                sum_2(LvalueRef::bind(&mut __tmp_5))
             },
         )
     };
@@ -636,7 +634,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_11: M = ZeroInitialization::zero_init());
         libc::printf(
             c"%d %d\n".as_ptr() as *const libc::c_char,
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut g_4)).s,
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut g_3)).s,
             M::mk(LvalueRef::bind(&mut (*(temporary!(__tmp_11 = M { z: 3 }))))).s,
         )
     };
@@ -757,9 +755,6 @@ impl Constructor<(RvalueRef<Self>,)> for P {
         P::constructor_3(__return, RvalueRef::bind(args));
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const g_4);
+    std::cell::LazyCell::force(&*&raw const g_3);
 }

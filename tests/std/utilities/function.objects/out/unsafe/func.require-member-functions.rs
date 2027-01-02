@@ -362,10 +362,6 @@ pub unsafe fn __invoke_15(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub static mut in_place_index_16: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub static mut disable_sized_range_17: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -411,7 +407,7 @@ impl Default for p1_1_member_function_with_object_InheritsAccumulator {
         }
     }
 }
-pub unsafe fn test_18() {
+pub unsafe fn test_16() {
     let mut pmf: MemberFunctionPointer<
         Option<unsafe fn(LvalueRef<p1_1_member_function_with_object_AccumulatesCalls>, i32) -> i32>,
     > = MemberFunctionPointer::new(Some(
@@ -425,7 +421,7 @@ pub unsafe fn test_18() {
         assert!(
             ({
                 temporary!(__tmp_0 = 3);
-                invoke_19(
+                invoke_17(
                     LvalueRef::bind(&mut pmf),
                     LvalueRef::bind(&mut obj),
                     RvalueRef::bind(&mut __tmp_0),
@@ -441,7 +437,7 @@ pub unsafe fn test_18() {
         assert!(
             ({
                 temporary!(__tmp_1 = 4);
-                invoke_20(
+                invoke_18(
                     LvalueRef::bind(&mut pmf),
                     LvalueRef::bind(&mut derived),
                     RvalueRef::bind(&mut __tmp_1),
@@ -498,7 +494,7 @@ impl Default for p1_2_member_function_with_reference_wrapper_InheritsAccumulator
         }
     }
 }
-pub unsafe fn test_21() {
+pub unsafe fn test_19() {
     let mut pmf: MemberFunctionPointer<
         Option<
             unsafe fn(
@@ -520,9 +516,9 @@ pub unsafe fn test_21() {
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         assert!(
             ({
-                temporary!(__tmp_2 = ref_22(LvalueRef::bind(&mut obj),));
+                temporary!(__tmp_2 = ref_20(LvalueRef::bind(&mut obj),));
                 temporary!(__tmp_3 = 3);
-                invoke_23(
+                invoke_21(
                     LvalueRef::bind(&mut pmf),
                     RvalueRef::bind(&mut __tmp_2),
                     RvalueRef::bind(&mut __tmp_3),
@@ -577,7 +573,7 @@ impl Default for p1_3_member_function_with_pointer_InheritsAccumulator {
         }
     }
 }
-pub unsafe fn test_24() {
+pub unsafe fn test_22() {
     let mut pmf: MemberFunctionPointer<
         Option<
             unsafe fn(LvalueRef<p1_3_member_function_with_pointer_AccumulatesCalls>, i32) -> i32,
@@ -597,7 +593,7 @@ pub unsafe fn test_24() {
                     __tmp_4 = &mut obj as *mut p1_3_member_function_with_pointer_AccumulatesCalls
                 );
                 temporary!(__tmp_5 = 3);
-                invoke_25(
+                invoke_23(
                     LvalueRef::bind(&mut pmf),
                     RvalueRef::bind(&mut __tmp_4),
                     RvalueRef::bind(&mut __tmp_5),
@@ -624,7 +620,7 @@ pub struct p1_4_data_member_with_object_HasTwoInts {
 pub struct p1_4_data_member_with_object_InheritsTwoInts {
     pub __base: p1_4_data_member_with_object_HasTwoInts,
 }
-pub unsafe fn test_26() {
+pub unsafe fn test_24() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p1_4_data_member_with_object_HasTwoInts,
         second
@@ -635,10 +631,10 @@ pub unsafe fn test_26() {
             second: 4,
         };
     assert!(
-        (*((invoke_27(LvalueRef::bind(&mut pm), LvalueRef::bind(&mut obj),)).as_ptr() as *mut i32))
+        (*((invoke_25(LvalueRef::bind(&mut pm), LvalueRef::bind(&mut obj),)).as_ptr() as *mut i32))
             == (4)
     );
-    (*((invoke_27(LvalueRef::bind(&mut pm), LvalueRef::bind(&mut obj))).as_ptr() as *mut i32)) = 5;
+    (*((invoke_25(LvalueRef::bind(&mut pm), LvalueRef::bind(&mut obj))).as_ptr() as *mut i32)) = 5;
     assert!((obj.second) == (5));
     assert!((obj.first) == (3));
     let mut derived: p1_4_data_member_with_object_InheritsTwoInts =
@@ -649,7 +645,7 @@ pub unsafe fn test_26() {
             },
         };
     assert!(
-        (*((invoke_28(LvalueRef::bind(&mut pm), LvalueRef::bind(&mut derived),)).as_ptr()
+        (*((invoke_26(LvalueRef::bind(&mut pm), LvalueRef::bind(&mut derived),)).as_ptr()
             as *mut i32))
             == (7)
     );
@@ -671,7 +667,7 @@ pub struct p1_5_data_member_with_reference_wrapper_HasTwoInts {
 pub struct p1_5_data_member_with_reference_wrapper_InheritsTwoInts {
     pub __base: p1_5_data_member_with_reference_wrapper_HasTwoInts,
 }
-pub unsafe fn test_29() {
+pub unsafe fn test_27() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p1_5_data_member_with_reference_wrapper_HasTwoInts,
         second
@@ -685,8 +681,8 @@ pub unsafe fn test_29() {
         temporary!(__tmp_6: *mut p1_5_data_member_with_reference_wrapper_HasTwoInts = ZeroInitialization::zero_init());
         assert!(
             (*(({
-                temporary!(__tmp_6 = ref_30(LvalueRef::bind(&mut obj),));
-                invoke_31(LvalueRef::bind(&mut pm), RvalueRef::bind(&mut __tmp_6))
+                temporary!(__tmp_6 = ref_28(LvalueRef::bind(&mut obj),));
+                invoke_29(LvalueRef::bind(&mut pm), RvalueRef::bind(&mut __tmp_6))
             })
             .as_ptr() as *mut i32))
                 == (4)
@@ -695,8 +691,8 @@ pub unsafe fn test_29() {
     {
         temporary!(__tmp_7: *mut p1_5_data_member_with_reference_wrapper_HasTwoInts = ZeroInitialization::zero_init());
         (*(({
-            temporary!(__tmp_7 = ref_30(LvalueRef::bind(&mut obj),));
-            invoke_31(LvalueRef::bind(&mut pm), RvalueRef::bind(&mut __tmp_7))
+            temporary!(__tmp_7 = ref_28(LvalueRef::bind(&mut obj),));
+            invoke_29(LvalueRef::bind(&mut pm), RvalueRef::bind(&mut __tmp_7))
         })
         .as_ptr() as *mut i32)) = 5
     };
@@ -720,7 +716,7 @@ pub struct p1_6_data_member_with_pointer_HasTwoInts {
 pub struct p1_6_data_member_with_pointer_InheritsTwoInts {
     pub __base: p1_6_data_member_with_pointer_HasTwoInts,
 }
-pub unsafe fn test_32() {
+pub unsafe fn test_30() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p1_6_data_member_with_pointer_HasTwoInts,
         second
@@ -735,7 +731,7 @@ pub unsafe fn test_32() {
         assert!(
             (*(({
                 temporary!(__tmp_8 = &mut obj as *mut p1_6_data_member_with_pointer_HasTwoInts);
-                invoke_33(LvalueRef::bind(&mut pm), RvalueRef::bind(&mut __tmp_8))
+                invoke_31(LvalueRef::bind(&mut pm), RvalueRef::bind(&mut __tmp_8))
             })
             .as_ptr() as *mut i32))
                 == (4)
@@ -745,7 +741,7 @@ pub unsafe fn test_32() {
         temporary!(__tmp_9: *mut p1_6_data_member_with_pointer_HasTwoInts = ZeroInitialization::zero_init());
         (*(({
             temporary!(__tmp_9 = &mut obj as *mut p1_6_data_member_with_pointer_HasTwoInts);
-            invoke_33(LvalueRef::bind(&mut pm), RvalueRef::bind(&mut __tmp_9))
+            invoke_31(LvalueRef::bind(&mut pm), RvalueRef::bind(&mut __tmp_9))
         })
         .as_ptr() as *mut i32)) = 5
     };
@@ -759,15 +755,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    test_18();
-    test_21();
+    test_16();
+    test_19();
+    test_22();
     test_24();
-    test_26();
-    test_29();
-    test_32();
+    test_27();
+    test_30();
     return 0;
 }
-pub unsafe fn invoke_19(
+pub unsafe fn invoke_17(
     f: LvalueRef<
         MemberFunctionPointer<
             Option<
@@ -792,7 +788,7 @@ pub unsafe fn invoke_19(
         RvalueRef::bind(args_2),
     );
 }
-pub unsafe fn invoke_20(
+pub unsafe fn invoke_18(
     f: LvalueRef<
         MemberFunctionPointer<
             Option<
@@ -817,7 +813,7 @@ pub unsafe fn invoke_20(
         RvalueRef::bind(args_2),
     );
 }
-pub unsafe fn invoke_23(
+pub unsafe fn invoke_21(
     f: LvalueRef<
         MemberFunctionPointer<
             Option<
@@ -849,7 +845,7 @@ pub unsafe fn invoke_23(
         RvalueRef::bind(args_2),
     );
 }
-pub unsafe fn invoke_25(
+pub unsafe fn invoke_23(
     f: LvalueRef<
         MemberFunctionPointer<
             Option<
@@ -880,7 +876,7 @@ pub unsafe fn invoke_25(
         RvalueRef::bind(args_2),
     );
 }
-pub unsafe fn invoke_27(
+pub unsafe fn invoke_25(
     f: LvalueRef<DataMemberPointer>,
     args: LvalueRef<p1_4_data_member_with_object_HasTwoInts>,
 ) -> LvalueRef<i32> {
@@ -890,7 +886,7 @@ pub unsafe fn invoke_27(
         (__invoke_12(LvalueRef::bind(f), LvalueRef::bind(args))).as_ptr() as *mut i32,
     );
 }
-pub unsafe fn invoke_28(
+pub unsafe fn invoke_26(
     f: LvalueRef<DataMemberPointer>,
     args: LvalueRef<p1_4_data_member_with_object_InheritsTwoInts>,
 ) -> LvalueRef<i32> {
@@ -900,7 +896,7 @@ pub unsafe fn invoke_28(
         (__invoke_13(LvalueRef::bind(f), LvalueRef::bind(args))).as_ptr() as *mut i32,
     );
 }
-pub unsafe fn invoke_31(
+pub unsafe fn invoke_29(
     f: LvalueRef<DataMemberPointer>,
     args: RvalueRef<*mut p1_5_data_member_with_reference_wrapper_HasTwoInts>,
 ) -> LvalueRef<i32> {
@@ -910,7 +906,7 @@ pub unsafe fn invoke_31(
         (__invoke_14(LvalueRef::bind(f), RvalueRef::bind(args))).as_ptr() as *mut i32,
     );
 }
-pub unsafe fn invoke_33(
+pub unsafe fn invoke_31(
     f: LvalueRef<DataMemberPointer>,
     args: RvalueRef<*mut p1_6_data_member_with_pointer_HasTwoInts>,
 ) -> LvalueRef<i32> {
@@ -920,22 +916,17 @@ pub unsafe fn invoke_33(
         (__invoke_15(LvalueRef::bind(f), RvalueRef::bind(args))).as_ptr() as *mut i32,
     );
 }
-pub unsafe fn ref_22(
+pub unsafe fn ref_20(
     object: LvalueRef<p1_2_member_function_with_reference_wrapper_AccumulatesCalls>,
 ) -> *mut p1_2_member_function_with_reference_wrapper_AccumulatesCalls {
     let object =
         object.as_ptr() as *mut p1_2_member_function_with_reference_wrapper_AccumulatesCalls;
     return (object).bind_lvalue().as_ptr();
 }
-pub unsafe fn ref_30(
+pub unsafe fn ref_28(
     object: LvalueRef<p1_5_data_member_with_reference_wrapper_HasTwoInts>,
 ) -> *mut p1_5_data_member_with_reference_wrapper_HasTwoInts {
     let object = object.as_ptr() as *mut p1_5_data_member_with_reference_wrapper_HasTwoInts;
     return (object).bind_lvalue().as_ptr();
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_16);
-    std::cell::LazyCell::force(&*&raw const disable_sized_range_17);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

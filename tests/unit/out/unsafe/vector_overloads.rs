@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn reduce_1(mut v: ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>) -> i32 {
+pub unsafe fn reduce_0(mut v: ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>) -> i32 {
     let mut r: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -78,7 +76,7 @@ unsafe fn main_0() -> i32 {
         } as *mut Stream,)
         {
             (__tmp_0,) => {
-                (*__tmp_0).put(reduce_1(a));
+                (*__tmp_0).put(reduce_0(a));
             }
         };
         {
@@ -169,8 +167,4 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

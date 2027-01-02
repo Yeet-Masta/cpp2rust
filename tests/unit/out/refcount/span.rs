@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -107,7 +103,7 @@ impl IteratorTraits for std_reverse_iterator_const_std_byte_ptr_ {
     type Reference = LvalueRef<Const<u8>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-pub fn operator_eq_1(
+pub fn operator_eq_0(
     a: LvalueRef<Const<std_reverse_iterator_int_ptr_>>,
     b: LvalueRef<Const<std_reverse_iterator_int_ptr_>>,
 ) -> bool {
@@ -118,52 +114,7 @@ pub fn operator_eq_1(
     };
 }
 thread_local!(
-    pub static disable_sized_range_2: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_3: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_4: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_5: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_6: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_7: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_8: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_9: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_10: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static enable_borrowed_range_11: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static enable_borrowed_range_12: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static enable_borrowed_range_13: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static enable_borrowed_range_14: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static enable_borrowed_range_15: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static enable_borrowed_range_16: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static dynamic_extent_17: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
+    pub static dynamic_extent_1: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_span_const_int__18446744073709551615_ {
     pub fn constructor_4_1(this: Ptr<Self>, array: Ptr<i32>) {
@@ -266,7 +217,7 @@ impl std_span_int__18446744073709551615_ {
         field!(this, data_).write(if count == 0_usize {
             Ptr::<i32>::null()
         } else {
-            { to_address_19((first).clone()) }
+            { to_address_3((first).clone()) }
         });
         field!(this, size_).write(count);
         {
@@ -289,7 +240,7 @@ impl std_span_int__18446744073709551615_ {
             ) {
                 Ptr::<i32>::null()
             } else {
-                { to_address_20(LvalueRef::bind((first).clone())) }
+                { to_address_4(LvalueRef::bind((first).clone())) }
             },
         );
         field!(this, size_).write(
@@ -469,7 +420,7 @@ impl std_span_int__4_ {
     }
 }
 thread_local!(
-    pub static extent_22: Value<usize> = Rc::new(RefCell::new(4_u64 as usize));
+    pub static extent_6: Value<usize> = Rc::new(RefCell::new(4_u64 as usize));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -559,7 +510,7 @@ impl std_span_int__2_ {
         field!(this, data_).write(if count == 0_usize {
             Ptr::<i32>::null()
         } else {
-            { to_address_19((first).clone()) }
+            { to_address_3((first).clone()) }
         });
         field!(this, size_).write(count);
         {
@@ -616,7 +567,7 @@ impl std_span_const_std_byte__18446744073709551615_ {
         field!(this, data_).write(if count == 0_usize {
             Ptr::<u8>::null()
         } else {
-            { to_address_24((first).clone()) }
+            { to_address_8((first).clone()) }
         });
         field!(this, size_).write(count);
         {
@@ -725,7 +676,7 @@ impl std_span_int__4_ {}
 impl std_span_int__2_ {}
 impl std_span_const_std_byte__18446744073709551615_ {}
 impl std_span_const_char__18446744073709551615_ {}
-pub fn as_bytes_27(
+pub fn as_bytes_11(
     s: std_span_int__18446744073709551615_,
 ) -> std_span_const_std_byte__18446744073709551615_ {
     let s: Value<std_span_int__18446744073709551615_> = Rc::new(RefCell::new(s));
@@ -741,7 +692,7 @@ pub fn as_bytes_27(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn total_28(s: std_span_const_int__18446744073709551615_) -> i32 {
+pub fn total_12(s: std_span_const_int__18446744073709551615_) -> i32 {
     let s: Value<std_span_const_int__18446744073709551615_> = Rc::new(RefCell::new(s));
     let mut t: i32 = 0;
     {
@@ -761,7 +712,7 @@ pub fn total_28(s: std_span_const_int__18446744073709551615_) -> i32 {
     }
     return t;
 }
-pub fn fill_29(s: std_span_int__18446744073709551615_, mut v: i32) {
+pub fn fill_13(s: std_span_int__18446744073709551615_, mut v: i32) {
     let s: Value<std_span_int__18446744073709551615_> = Rc::new(RefCell::new(s));
     {
         let __begin1: Value<Ptr<i32>> = Rc::new(RefCell::new({
@@ -779,7 +730,7 @@ pub fn fill_29(s: std_span_int__18446744073709551615_, mut v: i32) {
         }
     }
 }
-pub fn fixed_30(s: std_span_int__4_) -> i32 {
+pub fn fixed_14(s: std_span_int__4_) -> i32 {
     let s: Value<std_span_int__4_> = Rc::new(RefCell::new(s));
     return (((4_u64 as u64).wrapping_mul(100_u64) as u64).wrapping_add(
         (({
@@ -792,7 +743,7 @@ pub fn fixed_30(s: std_span_int__4_) -> i32 {
         .read()) as u64,
     )) as i32;
 }
-pub fn fixed_31(s: std_span_int__2_) -> i32 {
+pub fn fixed_15(s: std_span_int__2_) -> i32 {
     let s: Value<std_span_int__2_> = Rc::new(RefCell::new(s));
     return (((2_u64 as u64).wrapping_mul(100_u64) as u64).wrapping_add(
         (({
@@ -805,14 +756,14 @@ pub fn fixed_31(s: std_span_int__2_) -> i32 {
         .read()) as u64,
     )) as i32;
 }
-pub fn tab_32(o: LvalueRef<Stream>) -> LvalueRef<Stream> {
+pub fn tab_16(o: LvalueRef<Stream>) -> LvalueRef<Stream> {
     let o = o.as_pointer();
     return LvalueRef::bind({
         o.with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"\t"))));
         (o).clone()
     });
 }
-pub fn skip_33(i: LvalueRef<Stream>) -> LvalueRef<Stream> {
+pub fn skip_17(i: LvalueRef<Stream>) -> LvalueRef<Stream> {
     let i = i.as_pointer();
     let mut c: i8 = 0_i8;
     {
@@ -848,7 +799,7 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d %d %d %d\n",
         {
-            total_28({
+            total_12({
                 let __v: Value<std_span_const_int__18446744073709551615_> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 std_span_const_int__18446744073709551615_::constructor_4_1(
@@ -859,7 +810,7 @@ fn main_0() -> i32 {
             })
         },
         {
-            total_28({
+            total_12({
                 let __v: Value<std_span_const_int__18446744073709551615_> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 std_span_const_int__18446744073709551615_::constructor_7_3(
@@ -870,7 +821,7 @@ fn main_0() -> i32 {
             })
         },
         {
-            total_28({
+            total_12({
                 let __v: Value<std_span_const_int__18446744073709551615_> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 std_span_const_int__18446744073709551615_::constructor_7_4(
@@ -881,7 +832,7 @@ fn main_0() -> i32 {
             })
         },
         {
-            total_28({
+            total_12({
                 let __v: Value<std_span_const_int__18446744073709551615_> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 std_span_const_int__18446744073709551615_::constructor_5_2(
@@ -891,10 +842,10 @@ fn main_0() -> i32 {
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         },
-        { total_28(<std_span_const_int__18446744073709551615_>::default(),) }
+        { total_12(<std_span_const_int__18446744073709551615_>::default(),) }
     );
     {
-        fill_29(
+        fill_13(
             {
                 let __v: Value<std_span_int__18446744073709551615_> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -910,7 +861,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Value<std_span_int__4_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            fill_29(
+            fill_13(
                 {
                     std_span_int__4_::subspan(
                         LvalueRef::bind(temporary!(
@@ -928,7 +879,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_1: Value<std_span_int__18446744073709551615_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            fill_29(
+            fill_13(
                 {
                     std_span_int__18446744073709551615_::last(
                         LvalueRef::bind(temporary!(
@@ -956,8 +907,8 @@ fn main_0() -> i32 {
     );
     object!(s, std_span_int__4_::constructor_4_1(a.decay()));
     const _: () = assert!(true, "decltype(s)::extent == 4");;
-    printf!(b"%d %d\n", { fixed_30({ (*s.borrow()).clone() },) }, {
-        fixed_31({ std_span_int__4_::first_22_2(LvalueRef::bind(s.as_pointer())) })
+    printf!(b"%d %d\n", { fixed_14({ (*s.borrow()).clone() },) }, {
+        fixed_15({ std_span_int__4_::first_22_2(LvalueRef::bind(s.as_pointer())) })
     });
     object!(
         d,
@@ -976,7 +927,7 @@ fn main_0() -> i32 {
             .read()
     );
     {
-        sort_34(
+        sort_18(
             { std_span_int__18446744073709551615_::begin(LvalueRef::bind(d.as_pointer())) },
             { std_span_int__18446744073709551615_::end(LvalueRef::bind(d.as_pointer())) },
             FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
@@ -998,7 +949,7 @@ fn main_0() -> i32 {
                         std_span_int__18446744073709551615_::rend(LvalueRef::bind(d.as_pointer()))
                     }))
                 );
-                operator_eq_1(
+                operator_eq_0(
                     LvalueRef::bind(it.as_pointer()),
                     LvalueRef::bind(__tmp_2.as_pointer()),
                 )
@@ -1023,7 +974,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_3: Value<std_span_const_std_byte__18446744073709551615_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(b"%zu\n", {
             std_span_const_std_byte__18446744073709551615_::size(LvalueRef::bind(temporary!(
-                __tmp_3 = Rc::new(RefCell::new({ as_bytes_27({ (*d.borrow()).clone() },) }))
+                __tmp_3 = Rc::new(RefCell::new({ as_bytes_11({ (*d.borrow()).clone() },) }))
             )))
         })
     };
@@ -1073,7 +1024,7 @@ fn main_0() -> i32 {
     });
     (*d.borrow_mut()) = (*e.borrow()).clone();
     printf!(b"%d\n", {
-        total_28({
+        total_12({
             let __v: Value<std_span_const_int__18446744073709551615_> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_span_const_int__18446744073709551615_::constructor_9_5(
@@ -1085,12 +1036,12 @@ fn main_0() -> i32 {
     });
     match (
         match (({
-            basic_ostream_operator_LessLess_35(
+            basic_ostream_operator_LessLess_19(
                 LvalueRef::bind({
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(1));
                     libcc2rs::cout()
                 }),
-                FnPtr::<fn(LvalueRef<Stream>) -> LvalueRef<Stream>>::new(tab_32),
+                FnPtr::<fn(LvalueRef<Stream>) -> LvalueRef<Stream>>::new(tab_16),
             )
         })
         .as_pointer(),)
@@ -1107,7 +1058,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn sort_34(mut first: Ptr<i32>, mut last: Ptr<i32>, comp: FnPtr<fn(i32, i32) -> bool>) {
+pub fn sort_18(mut first: Ptr<i32>, mut last: Ptr<i32>, comp: FnPtr<fn(i32, i32) -> bool>) {
     let comp: Value<FnPtr<fn(i32, i32) -> bool>> = Rc::new(RefCell::new(comp));
     stable_sort(
         ((Rc::new(RefCell::new((first).clone()))).as_pointer()).bind_parameter_object(),
@@ -1116,58 +1067,29 @@ pub fn sort_34(mut first: Ptr<i32>, mut last: Ptr<i32>, comp: FnPtr<fn(i32, i32)
             .bind_parameter_object(),
     );
 }
-pub fn to_address_19(mut p: Ptr<i32>) -> Ptr<i32> {
+pub fn to_address_3(mut p: Ptr<i32>) -> Ptr<i32> {
     return p;
 }
-pub fn to_address_24(mut p: Ptr<u8>) -> Ptr<u8> {
+pub fn to_address_8(mut p: Ptr<u8>) -> Ptr<u8> {
     return p;
 }
-pub fn to_address_20(p: LvalueRef<Const<RandomAccessIterator<i32>>>) -> Ptr<i32> {
+pub fn to_address_4(p: LvalueRef<Const<RandomAccessIterator<i32>>>) -> Ptr<i32> {
     let p = p.const_cast();
     {
         return {
-            to_address_19(Indirection::indirection(((p).clone()).bind_lvalue_const()).as_pointer())
+            to_address_3(Indirection::indirection(((p).clone()).bind_lvalue_const()).as_pointer())
         };
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn basic_ostream_operator_LessLess_35(
+pub fn basic_ostream_operator_LessLess_19(
     self_: LvalueRef<Stream>,
     mut f: FnPtr<fn(LvalueRef<Stream>) -> LvalueRef<Stream>>,
 ) -> LvalueRef<Stream> {
     let self_ = self_.as_pointer();
     return LvalueRef::bind(({ f.call(LvalueRef::bind((self_).clone())) }).as_pointer());
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = disable_sized_range_2.with(|_| ());
-    let _ = disable_sized_range_3.with(|_| ());
-    let _ = disable_sized_range_4.with(|_| ());
-    let _ = disable_sized_range_5.with(|_| ());
-    let _ = disable_sized_range_6.with(|_| ());
-    let _ = disable_sized_range_7.with(|_| ());
-    let _ = disable_sized_range_8.with(|_| ());
-    let _ = disable_sized_range_9.with(|_| ());
-    let _ = disable_sized_range_10.with(|_| ());
-    let _ = enable_borrowed_range_11.with(|_| ());
-    let _ = enable_borrowed_range_12.with(|_| ());
-    let _ = enable_borrowed_range_13.with(|_| ());
-    let _ = enable_borrowed_range_14.with(|_| ());
-    let _ = enable_borrowed_range_15.with(|_| ());
-    let _ = enable_borrowed_range_16.with(|_| ());
-    let _ = dynamic_extent_17.with(|_| ());
-    let _ = extent_22.with(|_| ());
+    let _ = dynamic_extent_1.with(|_| ());
+    let _ = extent_6.with(|_| ());
 }

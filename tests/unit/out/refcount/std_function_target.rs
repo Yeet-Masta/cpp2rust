@@ -232,30 +232,33 @@ impl std_function_int__int__ {
     pub fn target_15_int__ptr__int_(this: LvalueRef<Self>) -> Ptr<FnPtr<fn(i32) -> i32>> {
         let this = this.as_pointer();
         {
-            let mut found: Ptr<std___cpp2rust_callable_int__ptr__int___int__int_> = {
-                let __p = field!(this, callable_).cloned();
-                if __p.is_null() {
-                    Ptr::<std___cpp2rust_callable_int__ptr__int___int__int_>::null()
-                } else {
-                    let __p = __p.clone();
-                    let __f = __p.with(|__s| __s.__vptr).get().__cast;
-                    __f(
-                        __p.clone(),
-                        ::std::any::TypeId::of::<std___cpp2rust_callable_int__ptr__int___int__int_>(
-                        ),
-                    )
-                    .map_or(
-                        Ptr::<std___cpp2rust_callable_int__ptr__int___int__int_>::null(),
-                        |__r| *__r.downcast().unwrap(),
-                    )
-                }
-            };
-            if !(found).is_null() {
-                return {
-                    std___cpp2rust_callable_int__ptr__int___int__int_::object(LvalueRef::bind(
-                        found,
-                    ))
+            {
+                let mut found: Ptr<std___cpp2rust_callable_int__ptr__int___int__int_> = {
+                    let __p = field!(this, callable_).cloned();
+                    if __p.is_null() {
+                        Ptr::<std___cpp2rust_callable_int__ptr__int___int__int_>::null()
+                    } else {
+                        let __p = __p.clone();
+                        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+                        __f(
+                            __p.clone(),
+                            ::std::any::TypeId::of::<
+                                std___cpp2rust_callable_int__ptr__int___int__int_,
+                            >(),
+                        )
+                        .map_or(
+                            Ptr::<std___cpp2rust_callable_int__ptr__int___int__int_>::null(),
+                            |__r| *__r.downcast().unwrap(),
+                        )
+                    }
                 };
+                if !(found).is_null() {
+                    return {
+                        std___cpp2rust_callable_int__ptr__int___int__int_::object(LvalueRef::bind(
+                            found,
+                        ))
+                    };
+                }
             }
         }
         return Ptr::<FnPtr<fn(i32) -> i32>>::null();
@@ -263,25 +266,29 @@ impl std_function_int__int__ {
     pub fn target_15_struct_Add(this: LvalueRef<Self>) -> Ptr<Add> {
         let this = this.as_pointer();
         {
-            let mut found: Ptr<std___cpp2rust_callable_Add__int__int_> = {
-                let __p = field!(this, callable_).cloned();
-                if __p.is_null() {
-                    Ptr::<std___cpp2rust_callable_Add__int__int_>::null()
-                } else {
-                    let __p = __p.clone();
-                    let __f = __p.with(|__s| __s.__vptr).get().__cast;
-                    __f(
-                        __p.clone(),
-                        ::std::any::TypeId::of::<std___cpp2rust_callable_Add__int__int_>(),
-                    )
-                    .map_or(
-                        Ptr::<std___cpp2rust_callable_Add__int__int_>::null(),
-                        |__r| *__r.downcast().unwrap(),
-                    )
+            {
+                let mut found: Ptr<std___cpp2rust_callable_Add__int__int_> = {
+                    let __p = field!(this, callable_).cloned();
+                    if __p.is_null() {
+                        Ptr::<std___cpp2rust_callable_Add__int__int_>::null()
+                    } else {
+                        let __p = __p.clone();
+                        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+                        __f(
+                            __p.clone(),
+                            ::std::any::TypeId::of::<std___cpp2rust_callable_Add__int__int_>(),
+                        )
+                        .map_or(
+                            Ptr::<std___cpp2rust_callable_Add__int__int_>::null(),
+                            |__r| *__r.downcast().unwrap(),
+                        )
+                    }
+                };
+                if !(found).is_null() {
+                    return {
+                        std___cpp2rust_callable_Add__int__int_::object(LvalueRef::bind(found))
+                    };
                 }
-            };
-            if !(found).is_null() {
-                return { std___cpp2rust_callable_Add__int__int_::object(LvalueRef::bind(found)) };
             }
         }
         return Ptr::<Add>::null();
@@ -291,22 +298,24 @@ impl std_function_int__int__ {
     ) -> Ptr<FnPtr<fn(i32) -> i32>> {
         let this = this.as_pointer();
         {
-            let mut found: Ptr<
-                std___cpp2rust_callable__lambda_at_std_function_target_cpp_24_12___int__int_,
-            > = {
-                let __p = field!(this, callable_).cloned();
-                if __p.is_null() {
-                    Ptr::<std___cpp2rust_callable__lambda_at_std_function_target_cpp_24_12___int__int_>::null()
-                } else {
-                    let __p = __p.clone();
-                    let __f = __p.with(|__s| __s.__vptr).get().__cast;
-                    __f(__p.clone(), ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_std_function_target_cpp_24_12___int__int_>()).map_or(Ptr::<std___cpp2rust_callable__lambda_at_std_function_target_cpp_24_12___int__int_>::null(), |__r| *__r.downcast().unwrap())
-                }
-            };
-            if !(found).is_null() {
-                return {
-                    std___cpp2rust_callable__lambda_at_std_function_target_cpp_24_12___int__int_::object ( LvalueRef::bind(found ) , )
+            {
+                let mut found: Ptr<
+                    std___cpp2rust_callable__lambda_at_std_function_target_cpp_24_12___int__int_,
+                > = {
+                    let __p = field!(this, callable_).cloned();
+                    if __p.is_null() {
+                        Ptr::<std___cpp2rust_callable__lambda_at_std_function_target_cpp_24_12___int__int_>::null()
+                    } else {
+                        let __p = __p.clone();
+                        let __f = __p.with(|__s| __s.__vptr).get().__cast;
+                        __f(__p.clone(), ::std::any::TypeId::of::<std___cpp2rust_callable__lambda_at_std_function_target_cpp_24_12___int__int_>()).map_or(Ptr::<std___cpp2rust_callable__lambda_at_std_function_target_cpp_24_12___int__int_>::null(), |__r| *__r.downcast().unwrap())
+                    }
                 };
+                if !(found).is_null() {
+                    return {
+                        std___cpp2rust_callable__lambda_at_std_function_target_cpp_24_12___int__int_::object ( LvalueRef::bind(found ) , )
+                    };
+                }
             }
         }
         return Ptr::<FnPtr<fn(i32) -> i32>>::null();
@@ -1568,11 +1577,7 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
         field!(this, f_).write({ (*_a0.upgrade().deref()).f_ });
     }
 }
-thread_local!(
-    pub static in_place_index_5: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn inc_6(mut x: i32) -> i32 {
+pub fn inc_5(mut x: i32) -> i32 {
     return x + 1;
 }
 #[derive(TypeTraits)]
@@ -1597,7 +1602,7 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(
         g,
-        std_function_int__int__::constructor_5_1(FnPtr::<fn(i32) -> i32>::new(inc_6))
+        std_function_int__int__::constructor_5_1(FnPtr::<fn(i32) -> i32>::new(inc_5))
     );
     object!(h, std_function_int__int__, |h| {
         temporary!(__tmp_1: Value<Add > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1742,7 +1747,7 @@ fn main_0() -> i32 {
                             ))
                         })
                         .read())
-                            == FnPtr::<fn(i32) -> i32>::new(inc_6)
+                            == FnPtr::<fn(i32) -> i32>::new(inc_5)
                     },
                 ) {
                     (__tmp_11, mut __tmp_13) => {
@@ -1850,13 +1855,13 @@ fn main_0() -> i32 {
         std_function_int__int__::constructor_5_3(
             r.clone(),
             RvalueRef::bind(temporary!(
-                __tmp_20 = Rc::new(RefCell::new({ ref_7(LvalueRef::bind(h.as_pointer()),) }))
+                __tmp_20 = Rc::new(RefCell::new({ ref_6(LvalueRef::bind(h.as_pointer()),) }))
             )),
         )
     });
     std_function_int__int__::operator_assign_10_int__ref__int__0(
         LvalueRef::bind(h.as_pointer()),
-        FnPtr::<fn(i32) -> i32>::new(inc_6),
+        FnPtr::<fn(i32) -> i32>::new(inc_5),
     );
     {
         {
@@ -1926,7 +1931,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn ref_7(object: LvalueRef<std_function_int__int__>) -> Ptr<std_function_int__int__> {
+pub fn ref_6(object: LvalueRef<std_function_int__int__>) -> Ptr<std_function_int__int__> {
     let object = object.as_pointer();
     return ((object).clone()).bind_lvalue().as_pointer();
 }
@@ -1948,7 +1953,7 @@ pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         std::process::abort();
     }
     {
-        let mut node: Ptr<Node_8> = (*first_9.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_7> = (*first_8.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if {
@@ -1976,45 +1981,32 @@ pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_8 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_7 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_9.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_8.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_9.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!(*first_9.with(Value::clone).borrow(), info));
+    first_8.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!(*first_8.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_8 {
+pub struct Node_7 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_8>,
+    pub next: Ptr<Node_7>,
 }
 thread_local!(
-    static first_9: Value<Ptr<Node_8>> = Rc::new(RefCell::new(Ptr::<Node_8>::null()));
+    static first_8: Value<Ptr<Node_7>> = Rc::new(RefCell::new(Ptr::<Node_7>::null()));
 );
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_function_int__const_Add_ref__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__const_Add_ref__::copy_assign is never defined")
@@ -2035,6 +2027,4 @@ impl MoveAssignable for std_function_int__int__ {
         unreachable!("std_function_int__int__::move_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_5.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

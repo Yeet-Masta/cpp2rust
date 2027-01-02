@@ -6,11 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn counted_string_1(__return: Ptr<Vec<i8>>, calls: LvalueRef<i32>) {
+pub fn counted_string_0(__return: Ptr<Vec<i8>>, calls: LvalueRef<i32>) {
     let calls = calls.as_pointer();
     calls.with_mut(|__v| {
         __v.prefix_inc();
@@ -22,7 +18,7 @@ pub fn counted_string_1(__return: Ptr<Vec<i8>>, calls: LvalueRef<i32>) {
     });
     return;
 }
-pub fn counted_ref_2(s: LvalueRef<Vec<i8>>, calls: LvalueRef<i32>) -> LvalueRef<Vec<i8>> {
+pub fn counted_ref_1(s: LvalueRef<Vec<i8>>, calls: LvalueRef<i32>) -> LvalueRef<Vec<i8>> {
     let s = s.as_pointer();
     let calls = calls.as_pointer();
     calls.with_mut(|__v| {
@@ -440,7 +436,7 @@ fn main_0() -> i32 {
             (*once.borrow_mut()) = (temporary!(
                 __tmp_2 = Rc::new(RefCell::new(
                     match (temporary!(__tmp_4, {
-                        counted_string_1(
+                        counted_string_0(
                             __tmp_4.as_pointer(),
                             LvalueRef::bind(receiver_calls.as_pointer()),
                         )
@@ -473,7 +469,7 @@ fn main_0() -> i32 {
     }));
     let _dtor_target = DestroyGuard::new(&target);
     match (({
-        counted_ref_2(
+        counted_ref_1(
             LvalueRef::bind(target.as_pointer()),
             LvalueRef::bind(ref_calls.as_pointer()),
         )
@@ -487,7 +483,7 @@ fn main_0() -> i32 {
         }),
     };
     match (({
-        counted_ref_2(
+        counted_ref_1(
             LvalueRef::bind(target.as_pointer()),
             LvalueRef::bind(ref_calls.as_pointer()),
         )
@@ -946,19 +942,4 @@ fn main_0() -> i32 {
     };
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

@@ -196,10 +196,6 @@ impl std_bad_alloc {
         field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
     }
 }
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -411,7 +407,7 @@ impl Gen {
     }
     pub fn constructor_2(this: Ptr<Self>, o: RvalueRef<Gen>) {
         let o = o.as_pointer();
-        field!(this, h).write({ temporary!(__tmp_0: Value<AnyPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_0 = Rc::new(RefCell::new(Ptr::<()>::null().to_any() ))); exchange_1 ( LvalueRef ::bind ( field_ptr!(o , h) ) , RvalueRef ::bind ( __tmp_0.as_pointer() ) , ) }   } );
+        field!(this, h).write({ temporary!(__tmp_0: Value<AnyPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_0 = Rc::new(RefCell::new(Ptr::<()>::null().to_any() ))); exchange_0 ( LvalueRef ::bind ( field_ptr!(o , h) ) , RvalueRef ::bind ( __tmp_0.as_pointer() ) , ) }   } );
     }
     pub fn next(this: LvalueRef<Self>) -> bool {
         let this = this.as_pointer();
@@ -461,7 +457,7 @@ impl Destructible for T {
         printf!(b"-%s ", field!(this, n).cloned());
     }
 }
-pub fn g_2(__return: Ptr<Gen>, mut n: i32) {
+pub fn g_1(__return: Ptr<Gen>, mut n: i32) {
     let __promise = Ptr::alloc(Gen_promise_type { v: n });
     let __frame = ::libcc2rs::coroutine::Handle::create((__promise).to_any());
     {
@@ -585,7 +581,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        object!(x, Gen, |x| ({ g_2(x.clone(), 3,) }));
+        object!(x, Gen, |x| ({ g_1(x.clone(), 3,) }));
         'loop_: while { Gen::next(LvalueRef::bind(x.as_pointer())) } {
             printf!(
                 b"%d ",
@@ -604,7 +600,7 @@ fn main_0() -> i32 {
         printf!(b"\n");
     }
     {
-        object!(x, Gen, |x| ({ g_2(x.clone(), 3,) }));
+        object!(x, Gen, |x| ({ g_1(x.clone(), 3,) }));
         {
             Gen::next(LvalueRef::bind(x.as_pointer()))
         };
@@ -612,7 +608,7 @@ fn main_0() -> i32 {
     printf!(b"\n");
     0
 }
-pub fn exchange_1(
+pub fn exchange_0(
     object: LvalueRef<std_coroutine_handle_Gen_promise_type_>,
     value: RvalueRef<AnyPtr>,
 ) -> std_coroutine_handle_Gen_promise_type_ {
@@ -625,17 +621,17 @@ pub fn exchange_1(
     );
     return old;
 }
-pub fn current_new_handler_3() -> LvalueRef<FnPtr<fn()>> {
-    return LvalueRef::bind(handler_4.with(|v| v.as_pointer()));
+pub fn current_new_handler_2() -> LvalueRef<FnPtr<fn()>> {
+    return LvalueRef::bind(handler_3.with(|v| v.as_pointer()));
 }
-pub fn get_new_handler_5() -> FnPtr<fn()> {
+pub fn get_new_handler_4() -> FnPtr<fn()> {
     let _noexcept = ::libcc2rs::NoExcept::new();
-    return ({ current_new_handler_3() }).as_pointer().read();
+    return ({ current_new_handler_2() }).as_pointer().read();
 }
 thread_local!(
-    static handler_4: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::null()));
+    static handler_3: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::null()));
 );
-pub fn throwing___throw_bad_alloc_6() {
+pub fn throwing___throw_bad_alloc_5() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
@@ -651,7 +647,7 @@ pub fn throwing___throw_bad_alloc_6() {
         ],
     );
 }
-pub fn throwing_operator_New_7(mut size: usize) -> AnyPtr {
+pub fn throwing_operator_New_6(mut size: usize) -> AnyPtr {
     'loop_: while true {
         let mut p: AnyPtr = if (size >> 47) == 0_usize {
             libcc2rs::c_malloc(if size != 0_usize { size } else { 1_usize })
@@ -661,29 +657,14 @@ pub fn throwing_operator_New_7(mut size: usize) -> AnyPtr {
         if !((p).is_null()) {
             return p;
         }
-        let mut handler: FnPtr<fn()> = { get_new_handler_5() };
+        let mut handler: FnPtr<fn()> = { get_new_handler_4() };
         if (handler).is_null() {
             {
-                throwing___throw_bad_alloc_6()
+                throwing___throw_bad_alloc_5()
             };
         }
         ({ handler.call() });
     }
     panic!("ub: non-void function does not return a value")
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

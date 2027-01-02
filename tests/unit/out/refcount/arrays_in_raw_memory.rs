@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -48,7 +44,7 @@ fn main_0() -> i32 {
                         libcc2rs::cout()
                     },
                     {
-                        ({ array_back_1(LvalueRef::bind((a).clone())) })
+                        ({ array_back_0(LvalueRef::bind((a).clone())) })
                             .as_pointer()
                             .read()
                     },
@@ -59,7 +55,7 @@ fn main_0() -> i32 {
                     }
                 },
                 {
-                    ({ array_at_2(LvalueRef::bind((a).clone()), 0_usize) })
+                    ({ array_at_1(LvalueRef::bind((a).clone()), 0_usize) })
                         .as_pointer()
                         .read()
                 },
@@ -87,10 +83,10 @@ fn main_0() -> i32 {
     let mut s: i32 = 0;
     {
         let __begin1: Value<Ptr<i16>> = Rc::new(RefCell::new({
-            array_begin_3(LvalueRef::bind((b).clone()))
+            array_begin_2(LvalueRef::bind((b).clone()))
         }));
         let __end1: Value<Ptr<i16>> =
-            Rc::new(RefCell::new({ array_end_4(LvalueRef::bind((b).clone())) }));
+            Rc::new(RefCell::new({ array_end_3(LvalueRef::bind((b).clone())) }));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -164,38 +160,23 @@ fn main_0() -> i32 {
     libcc2rs::c_free((m).clone());
     0
 }
-pub fn array_begin_3(self_: LvalueRef<Box<[i16]>>) -> Ptr<i16> {
+pub fn array_begin_2(self_: LvalueRef<Box<[i16]>>) -> Ptr<i16> {
     let self_ = self_.as_pointer();
     return self_.decay();
 }
-pub fn array_end_4(self_: LvalueRef<Box<[i16]>>) -> Ptr<i16> {
+pub fn array_end_3(self_: LvalueRef<Box<[i16]>>) -> Ptr<i16> {
     let self_ = self_.as_pointer();
     return (self_.decay()).offset((3_u64) as isize);
 }
-pub fn array_at_2(self_: LvalueRef<Box<[i32]>>, mut n: usize) -> LvalueRef<i32> {
+pub fn array_at_1(self_: LvalueRef<Box<[i32]>>, mut n: usize) -> LvalueRef<i32> {
     let self_ = self_.as_pointer();
     if n >= (6_u64 as usize) {
         std::process::abort();
     }
     return LvalueRef::bind(self_.decay().offset(n));
 }
-pub fn array_back_1(self_: LvalueRef<Box<[i32]>>) -> LvalueRef<i32> {
+pub fn array_back_0(self_: LvalueRef<Box<[i32]>>) -> LvalueRef<i32> {
     let self_ = self_.as_pointer();
     return LvalueRef::bind(self_.decay().offset((6_u64 as u64).wrapping_sub(1_u64)));
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

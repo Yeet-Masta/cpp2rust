@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -19,7 +15,7 @@ pub struct X {
     #[offset(0)]
     pub n: i32,
 }
-pub fn construct_1(object: LvalueRef<Ptr<X>>, args: LvalueRef<X>) {
+pub fn construct_0(object: LvalueRef<Ptr<X>>, args: LvalueRef<X>) {
     let object = object.as_pointer();
     let args = args.as_pointer();
     {
@@ -28,7 +24,7 @@ pub fn construct_1(object: LvalueRef<Ptr<X>>, args: LvalueRef<X>) {
         __p
     };
 }
-pub fn construct_2(object: LvalueRef<Ptr<X>>, args: RvalueRef<Ptr<X>>) {
+pub fn construct_1(object: LvalueRef<Ptr<X>>, args: RvalueRef<Ptr<X>>) {
     let object = object.as_pointer();
     let args = args.as_pointer();
     {
@@ -37,7 +33,7 @@ pub fn construct_2(object: LvalueRef<Ptr<X>>, args: RvalueRef<Ptr<X>>) {
         __p
     };
 }
-pub fn show_3(o: LvalueRef<Ptr<X>>) {
+pub fn show_2(o: LvalueRef<Ptr<X>>) {
     let o = o.as_pointer();
     let mut p: Ptr<Ptr<X>> = (o).clone();
     let mut q: Ptr<Ptr<X>> = (o).clone();
@@ -51,7 +47,7 @@ pub fn show_3(o: LvalueRef<Ptr<X>>) {
         }
     };
 }
-pub fn show_4(o: LvalueRef<Ptr<X>>) {
+pub fn show_3(o: LvalueRef<Ptr<X>>) {
     let o = o.as_pointer();
     let mut p: Ptr<Ptr<X>> = (o).clone();
     let mut q: Ptr<Ptr<X>> = (o).clone();
@@ -74,10 +70,10 @@ fn main_0() -> i32 {
     let y: Value<X> = Rc::new(RefCell::new(X { n: 5 }));
     let w: Value<Ptr<X>> = Rc::new(RefCell::new((x.as_pointer()).bind_lvalue().as_pointer()));
     {
-        show_3(LvalueRef::bind(w.as_pointer()))
+        show_2(LvalueRef::bind(w.as_pointer()))
     };
     {
-        construct_1(
+        construct_0(
             LvalueRef::bind(w.as_pointer()),
             LvalueRef::bind(y.as_pointer()),
         )
@@ -93,13 +89,13 @@ fn main_0() -> i32 {
     };
     let px: Value<Ptr<X>> = Rc::new(RefCell::new(x.as_pointer()));
     {
-        show_4(LvalueRef::bind(px.as_pointer()))
+        show_3(LvalueRef::bind(px.as_pointer()))
     };
     {
         temporary!(__tmp_1: Value<Ptr< X > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_1 = Rc::new(RefCell::new(y.as_pointer())));
-            construct_2(
+            construct_1(
                 LvalueRef::bind(px.as_pointer()),
                 RvalueRef::bind(__tmp_1.as_pointer()),
             )
@@ -134,19 +130,4 @@ fn main_0() -> i32 {
     };
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

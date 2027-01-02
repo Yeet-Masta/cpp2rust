@@ -15,8 +15,6 @@ pub unsafe fn __invoke_0(f: LvalueRef<C>, args: LvalueRef<i32>) -> i32 {
     }
     panic!("ub: non-void function does not return a value")
 }
-pub static mut in_place_index_1: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -51,7 +49,7 @@ pub struct H_std_reference_wrapper_C__ {
 impl H_std_reference_wrapper_C__ {
     pub unsafe fn go(this: LvalueRef<Self>, mut x: i32) {
         let this = this.as_ptr() as *mut H_std_reference_wrapper_C__;
-        reference_wrapper_operator_Call_2(LvalueRef::bind(&(*this).f), LvalueRef::bind(&mut x))
+        reference_wrapper_operator_Call_1(LvalueRef::bind(&(*this).f), LvalueRef::bind(&mut x))
             as i32;
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<H_std_reference_wrapper_C__>) {
@@ -96,7 +94,7 @@ impl Default for H_C_ {
         unsafe { H_C_ { f: <C>::default() } }
     }
 }
-pub unsafe fn show_3(mut s: *const libc::c_char) {
+pub unsafe fn show_2(mut s: *const libc::c_char) {
     libc::printf(c"%s\n".as_ptr() as *const libc::c_char, s);
 }
 pub fn main() {
@@ -108,13 +106,13 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut c: C = <C>::default();
     let mut h: H_std_reference_wrapper_C__ = H_std_reference_wrapper_C__ {
-        f: ref_4(LvalueRef::bind(&mut c)),
+        f: ref_3(LvalueRef::bind(&mut c)),
     };
     H_std_reference_wrapper_C__::go(LvalueRef::bind(&raw mut h), 3);
     H_std_reference_wrapper_C__::go(LvalueRef::bind(&raw mut h), 4);
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, c.n);
     let mut k: H_void__ptr__const_char_ptr__ = H_void__ptr__const_char_ptr__ {
-        f: Some(show_3 as unsafe fn(*const libc::c_char)),
+        f: Some(show_2 as unsafe fn(*const libc::c_char)),
     };
     (k.f).unwrap()(c"a".as_ptr());
     let mut v: *mut ::libc::c_void =
@@ -130,27 +128,27 @@ unsafe fn main_0() -> i32 {
         C::operator_call(LvalueRef::bind(&raw mut hc.f), 1),
     );
     let mut len: Option<unsafe fn(*const libc::c_char) -> usize> =
-        Some(strlen_pointer_5 as unsafe fn(*const libc::c_char) -> usize);
+        Some(strlen_pointer_4 as unsafe fn(*const libc::c_char) -> usize);
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         (len).unwrap()(c"four".as_ptr()) as i32,
     );
     let mut cl: Option<unsafe fn(*mut ::libc::FILE) -> i32> =
-        Some(fclose_pointer_6 as unsafe fn(*mut ::libc::FILE) -> i32);
+        Some(fclose_pointer_5 as unsafe fn(*mut ::libc::FILE) -> i32);
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         (cl).unwrap()(libc::fopen(c"/dev/null".as_ptr(), c"r".as_ptr())),
     );
     let mut pf: Option<unsafe fn(*const libc::c_char) -> i32> =
-        Some(puts_pointer_7 as unsafe fn(*const libc::c_char) -> i32);
+        Some(puts_pointer_6 as unsafe fn(*const libc::c_char) -> i32);
     (pf).unwrap()(c"x".as_ptr());
     0
 }
-pub unsafe fn ref_4(object: LvalueRef<C>) -> *mut C {
+pub unsafe fn ref_3(object: LvalueRef<C>) -> *mut C {
     let object = object.as_ptr() as *mut C;
     return (object).bind_lvalue().as_ptr();
 }
-pub unsafe fn reference_wrapper_operator_Call_2(
+pub unsafe fn reference_wrapper_operator_Call_1(
     wrapper: LvalueRef<Const<*mut C>>,
     args: LvalueRef<i32>,
 ) -> i32 {
@@ -158,17 +156,13 @@ pub unsafe fn reference_wrapper_operator_Call_2(
     let args = args.as_ptr() as *mut i32;
     return __invoke_0(LvalueRef::bind(*wrapper), LvalueRef::bind(args));
 }
-pub unsafe fn strlen_pointer_5(mut arg0: *const libc::c_char) -> usize {
+pub unsafe fn strlen_pointer_4(mut arg0: *const libc::c_char) -> usize {
     return libc::strlen(arg0);
 }
-pub unsafe fn fclose_pointer_6(mut arg0: *mut ::libc::FILE) -> i32 {
+pub unsafe fn fclose_pointer_5(mut arg0: *mut ::libc::FILE) -> i32 {
     return libc::fclose(arg0);
 }
-pub unsafe fn puts_pointer_7(mut arg0: *const libc::c_char) -> i32 {
+pub unsafe fn puts_pointer_6(mut arg0: *const libc::c_char) -> i32 {
     return libc::puts(arg0);
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_1);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

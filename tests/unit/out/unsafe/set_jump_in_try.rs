@@ -44,11 +44,9 @@ pub unsafe fn longjmp_1(mut env: *mut __jmp_buf_tag, mut value: i32) {
         value,
     );
 }
-pub static mut in_place_index_2: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub static mut env_3: std::cell::LazyCell<[__jmp_buf_tag; 1]> =
+pub static mut env_2: std::cell::LazyCell<[__jmp_buf_tag; 1]> =
     std::cell::LazyCell::new(|| unsafe { [<__jmp_buf_tag>::default(); 1] });
-pub unsafe fn run_4(mut x: i32) -> i32 {
+pub unsafe fn run_3(mut x: i32) -> i32 {
     let mut s: Vec<libc::c_char> = vec![0];
     let mut _dtor_s = None;
     let mut v: CxxVector<i32> = ZeroInitialization::zero_init();
@@ -88,7 +86,7 @@ pub unsafe fn run_4(mut x: i32) -> i32 {
                     r = __jumps.set_unsafe(
                         0,
                         __cpp2rust_save_mask_0(
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut env_3)).as_mut_ptr(),
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut env_2)).as_mut_ptr(),
                             0,
                         ),
                     );
@@ -98,7 +96,7 @@ pub unsafe fn run_4(mut x: i32) -> i32 {
                     CxxVector::push_back((&mut v).bind_lvalue(), r);
                     if (r) < (x) {
                         longjmp_1(
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut env_3)).as_mut_ptr(),
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut env_2)).as_mut_ptr(),
                             (r) + (1),
                         );
                     }
@@ -145,7 +143,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     {
         {
-            let mut __tmp_1 = { run_4(3) };
+            let mut __tmp_1 = { run_3(3) };
             (*libcc2rs::cout_unsafe()).put(__tmp_1);
         };
         {
@@ -166,7 +164,7 @@ unsafe fn main_0() -> i32 {
                         if (__jumps.set_unsafe(
                             0,
                             __cpp2rust_save_mask_0(
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut env_3))
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut env_2))
                                     .as_mut_ptr(),
                                 0,
                             ),
@@ -209,9 +207,6 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_2);
-    std::cell::LazyCell::force(&*&raw const env_3);
+    std::cell::LazyCell::force(&*&raw const env_2);
 }

@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -60,7 +58,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(u, U::constructor_1());
-    construct_at_2(
+    construct_at_1(
         &mut (*(&raw const u.e).cast_mut().cast::<Vec<libc::c_char>>()) as *mut Vec<libc::c_char>,
         &std::mem::transmute(*b"err\0"),
     );
@@ -89,7 +87,7 @@ unsafe fn main_0() -> i32 {
                     ))
                 )
             );
-            construct_at_3(
+            construct_at_2(
                 &mut (*(&raw const u.v).cast_mut().cast::<N>()) as *mut N,
                 RvalueRef::bind(&mut __tmp_0),
             )
@@ -127,7 +125,7 @@ unsafe fn main_0() -> i32 {
     <N as Destructible>::destroy(LvalueRef::bind(
         &raw mut (*(&raw const u.v).cast_mut().cast::<N>()),
     ));
-    construct_at_2(
+    construct_at_1(
         &mut (*(&raw const u.e).cast_mut().cast::<Vec<libc::c_char>>()) as *mut Vec<libc::c_char>,
         &std::mem::transmute(*b"err\0"),
     );
@@ -180,22 +178,22 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"%s\n".as_ptr() as *const libc::c_char, (m.n).as_ptr());
     0
 }
-pub unsafe fn raw_address_4(object: LvalueRef<Vec<libc::c_char>>) -> *mut ::libc::c_void {
+pub unsafe fn raw_address_3(object: LvalueRef<Vec<libc::c_char>>) -> *mut ::libc::c_void {
     let object = object.as_ptr() as *mut Vec<libc::c_char>;
     return ((object) as *const ::libc::c_void).cast_mut();
 }
-pub unsafe fn raw_address_5(object: LvalueRef<N>) -> *mut ::libc::c_void {
+pub unsafe fn raw_address_4(object: LvalueRef<N>) -> *mut ::libc::c_void {
     let object = object.as_ptr() as *mut N;
     return ((object) as *const ::libc::c_void).cast_mut();
 }
-pub unsafe fn construct_at_2(
+pub unsafe fn construct_at_1(
     mut location: *mut Vec<libc::c_char>,
     args: *const [libc::c_char; 4],
 ) -> *mut Vec<libc::c_char> {
     {
         return {
             let __p: *mut Vec<libc::c_char> =
-                (raw_address_4(LvalueRef::bind(&mut (*location)))).cast();
+                (raw_address_3(LvalueRef::bind(&mut (*location)))).cast();
             (__p).write({
                 let mut __tmp_5 = { (*args).as_ptr() };
                 std::slice::from_raw_parts(
@@ -209,19 +207,15 @@ pub unsafe fn construct_at_2(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn construct_at_3(mut location: *mut N, args: RvalueRef<N>) -> *mut N {
+pub unsafe fn construct_at_2(mut location: *mut N, args: RvalueRef<N>) -> *mut N {
     let args = args.as_ptr() as *mut N;
     {
         return {
-            let __p: *mut N = (raw_address_5(LvalueRef::bind(&mut (*location)))).cast();
+            let __p: *mut N = (raw_address_4(LvalueRef::bind(&mut (*location)))).cast();
             N::constructor_2(__p, RvalueRef::bind(args));
             __p
         };
     }
     panic!("ub: non-void function does not return a value")
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -165,7 +163,7 @@ impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn make_unique_1(
+pub unsafe fn make_unique_0(
     __return: *mut std_unique_ptr_intarrarr__std_default_delete_intarrarr__,
     mut size: usize,
 ) {
@@ -175,7 +173,7 @@ pub unsafe fn make_unique_1(
     );
     return;
 }
-pub unsafe fn All_2(
+pub unsafe fn All_1(
     arr: LvalueRef<std_unique_ptr_intarrarr__std_default_delete_intarrarr__>,
     mut N: i32,
     mut element: i32,
@@ -184,7 +182,7 @@ pub unsafe fn All_2(
     object!(
         all,
         std_unique_ptr_intarrarr__std_default_delete_intarrarr__,
-        |all| make_unique_1(all, N as usize,)
+        |all| make_unique_0(all, N as usize,)
     );
     {
         let mut i: i32 = 0;
@@ -201,7 +199,7 @@ pub unsafe fn All_2(
     }
     assign!((*arr) = RvalueRef(all));
 }
-pub unsafe fn Consume_3(
+pub unsafe fn Consume_2(
     arr: ParameterObject<std_unique_ptr_intarrarr__std_default_delete_intarrarr__>,
     mut N: i32,
 ) -> i32 {
@@ -228,9 +226,9 @@ unsafe fn main_0() -> i32 {
     object!(
         arr,
         std_unique_ptr_intarrarr__std_default_delete_intarrarr__,
-        |arr| make_unique_1(arr, N as usize,)
+        |arr| make_unique_0(arr, N as usize,)
     );
-    All_2(LvalueRef::bind(&mut arr), N, 1);
+    All_1(LvalueRef::bind(&mut arr), N, 1);
     {
         temporary!(__tmp_0: std_unique_ptr_intarrarr__std_default_delete_intarrarr__ = ZeroInitialization::zero_init());
         assert!(
@@ -242,14 +240,10 @@ unsafe fn main_0() -> i32 {
                         RvalueRef::bind(&mut arr)
                     )
                 );
-                Consume_3(ParameterObject::bind(&mut __tmp_0), N)
+                Consume_2(ParameterObject::bind(&mut __tmp_0), N)
             }) == (10)
         )
     };
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

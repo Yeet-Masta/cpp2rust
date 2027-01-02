@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -46,7 +42,7 @@ impl std___unique_ptr_data_A_ptr__std_default_delete_A___true_ {
     }
     pub fn __get(this: LvalueRef<Const<Self>>) -> LvalueRef<std_default_delete_A_> {
         let this = this.const_cast();
-        return LvalueRef::bind(deleter_1.with(|v| v.as_pointer()));
+        return LvalueRef::bind(deleter_0.with(|v| v.as_pointer()));
     }
     pub fn __destroy(this: LvalueRef<Self>, mut p: Ptr<A>) {
         let this = this.as_pointer();
@@ -109,7 +105,7 @@ impl Destructible for std_unique_ptr_A__std_default_delete_A__ {
         field!(field!(this, data_), pointer_).write(Ptr::<A>::null());
     }
 }
-pub fn make_unique_2(
+pub fn make_unique_1(
     __return: Ptr<std_unique_ptr_A__std_default_delete_A__>,
     args: RvalueRef<i32>,
 ) {
@@ -122,7 +118,7 @@ pub fn make_unique_2(
     return;
 }
 thread_local!(
-    static deleter_1: Value<std_default_delete_A_> =
+    static deleter_0: Value<std_default_delete_A_> =
         Rc::new(RefCell::new(<std_default_delete_A_>::default()));
 );
 #[derive(TypeTraits)]
@@ -1783,7 +1779,7 @@ impl std___deleter_block_A_ptr__std_default_delete_A__ {
             std_type_info::operator_eq(
                 LvalueRef::bind((type_).clone()),
                 LvalueRef::bind(
-                    ({ type_info_of_3(Ptr::<i8>::from_string_literal(b"St14default_deleteI1AE")) })
+                    ({ type_info_of_2(Ptr::<i8>::from_string_literal(b"St14default_deleteI1AE")) })
                         .const_cast(),
                 ),
             )
@@ -1833,7 +1829,7 @@ impl std_shared_ptr_Der_ {}
 impl std_shared_ptr_Der_ {}
 impl std_shared_ptr_const_A_ {}
 impl std_weak_ptr_Node_ {}
-pub fn make_shared_4(__return: Ptr<std_shared_ptr_A_>, args: LvalueRef<i32>) {
+pub fn make_shared_3(__return: Ptr<std_shared_ptr_A_>, args: LvalueRef<i32>) {
     let args = args.as_pointer();
     let mut p: Ptr<A> = {
         let __p = Ptr::alloc(<A as ZeroInitialization>::zero_init());
@@ -1843,7 +1839,7 @@ pub fn make_shared_4(__return: Ptr<std_shared_ptr_A_>, args: LvalueRef<i32>) {
     std_shared_ptr_A_::constructor_3_1(__return.clone(), (p).clone());
     return;
 }
-pub fn make_shared_5(__return: Ptr<std_shared_ptr_Node_>, args: RvalueRef<i32>) {
+pub fn make_shared_4(__return: Ptr<std_shared_ptr_Node_>, args: RvalueRef<i32>) {
     let args = args.as_pointer();
     let mut p: Ptr<Node> = {
         let __p = Ptr::alloc(<Node as ZeroInitialization>::zero_init());
@@ -1853,7 +1849,7 @@ pub fn make_shared_5(__return: Ptr<std_shared_ptr_Node_>, args: RvalueRef<i32>) 
     std_shared_ptr_Node_::constructor_3_1(__return.clone(), (p).clone());
     return;
 }
-pub fn make_shared_6(__return: Ptr<std_shared_ptr_Der_>) {
+pub fn make_shared_5(__return: Ptr<std_shared_ptr_Der_>) {
     let mut p: Ptr<Der> = {
         let __p = Ptr::alloc(<Der as ZeroInitialization>::zero_init());
         Der::constructor_1(__p.clone());
@@ -1862,7 +1858,7 @@ pub fn make_shared_6(__return: Ptr<std_shared_ptr_Der_>) {
     std_shared_ptr_Der_::constructor_3_1(__return.clone(), (p).clone());
     return;
 }
-pub fn static_pointer_cast_7(
+pub fn static_pointer_cast_6(
     __return: Ptr<std_shared_ptr_Der_>,
     p: LvalueRef<Const<std_shared_ptr_Base_>>,
 ) {
@@ -1875,7 +1871,7 @@ pub fn static_pointer_cast_7(
     );
     return;
 }
-pub fn dynamic_pointer_cast_8(
+pub fn dynamic_pointer_cast_7(
     __return: Ptr<std_shared_ptr_Der_>,
     p: LvalueRef<Const<std_shared_ptr_Base_>>,
 ) {
@@ -1902,7 +1898,7 @@ pub fn dynamic_pointer_cast_8(
     );
     return;
 }
-pub fn operator_eq_9(
+pub fn operator_eq_8(
     a: LvalueRef<Const<std_shared_ptr_A_>>,
     b: LvalueRef<Const<std_shared_ptr_A_>>,
 ) -> bool {
@@ -1912,7 +1908,7 @@ pub fn operator_eq_9(
         { std_shared_ptr_A_::get(LvalueRef::bind((b).clone())) }
     };
 }
-pub fn operator_eq_10(p: LvalueRef<Const<std_shared_ptr_A_>>, mut _a1: AnyPtr) -> bool {
+pub fn operator_eq_9(p: LvalueRef<Const<std_shared_ptr_A_>>, mut _a1: AnyPtr) -> bool {
     let p = p.const_cast();
     return !({ std_shared_ptr_A_::to_bool(LvalueRef::bind((p).clone())) });
 }
@@ -2156,17 +2152,17 @@ impl Destructible for Der {
         Self::delete_virtual(this)
     }
 }
-pub fn by_11(p: ParameterObject<std_shared_ptr_A_>) {
+pub fn by_10(p: ParameterObject<std_shared_ptr_A_>) {
     let p = p.as_pointer();
     printf!(b"c%ld ", {
         std_shared_ptr_A_::use_count(LvalueRef::bind((p).clone()))
     });
 }
-pub fn mk_12(__return: Ptr<std_shared_ptr_A_>, i: i32) {
+pub fn mk_11(__return: Ptr<std_shared_ptr_A_>, i: i32) {
     let i: Value<i32> = Rc::new(RefCell::new(i));
     let p: Ptr<std_shared_ptr_A_> = __return.clone();
     {
-        make_shared_4(__return.clone(), LvalueRef::bind(i.as_pointer()))
+        make_shared_3(__return.clone(), LvalueRef::bind(i.as_pointer()))
     };
     let _returned_p = ::libcc2rs::ReturnGuard::new({
         let __object = __return.clone();
@@ -2214,7 +2210,7 @@ fn main_0() -> i32 {
                         LvalueRef::bind(p.as_pointer())
                     )
                 );
-                by_11(ParameterObject::bind(__tmp_9.as_pointer()))
+                by_10(ParameterObject::bind(__tmp_9.as_pointer()))
             }
         };
         {
@@ -2227,19 +2223,19 @@ fn main_0() -> i32 {
                         RvalueRef::bind(q.as_pointer())
                     )
                 );
-                by_11(ParameterObject::bind(__tmp_10.as_pointer()))
+                by_10(ParameterObject::bind(__tmp_10.as_pointer()))
             }
         };
         printf!(
             b"%ld %d ",
             { std_shared_ptr_A_::use_count(LvalueRef::bind(p.as_pointer()),) },
-            ({ operator_eq_10(LvalueRef::bind(q.as_pointer()), Ptr::<()>::null().to_any(),) })
+            ({ operator_eq_9(LvalueRef::bind(q.as_pointer()), Ptr::<()>::null().to_any(),) })
                 as i32
         );
         {
             temporary!(__tmp_11: Value<std_shared_ptr_A_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
-                temporary!(__tmp_11, { mk_12(__tmp_11.as_pointer(), 2,) });
+                temporary!(__tmp_11, { mk_11(__tmp_11.as_pointer(), 2,) });
                 assign!(p = RvalueRef(__tmp_11))
             }
         };
@@ -2273,7 +2269,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_12: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_12 = Rc::new(RefCell::new(1)));
-                make_shared_5(a.clone(), RvalueRef::bind(__tmp_12.as_pointer()))
+                make_shared_4(a.clone(), RvalueRef::bind(__tmp_12.as_pointer()))
             }
         });
         {
@@ -2282,7 +2278,7 @@ fn main_0() -> i32 {
             {
                 temporary!(__tmp_13, {
                     temporary!(__tmp_14 = Rc::new(RefCell::new(2)));
-                    make_shared_5(
+                    make_shared_4(
                         __tmp_13.as_pointer(),
                         RvalueRef::bind(__tmp_14.as_pointer()),
                     )
@@ -2377,7 +2373,7 @@ fn main_0() -> i32 {
             std_shared_ptr_Base_::constructor_12_2(
                 b.clone(),
                 RvalueRef::bind(temporary!(__tmp_16, {
-                    make_shared_6(__tmp_16.as_pointer())
+                    make_shared_5(__tmp_16.as_pointer())
                 })),
             )
         });
@@ -2387,7 +2383,7 @@ fn main_0() -> i32 {
             }))
         });
         object!(d, std_shared_ptr_Der_, |d| ({
-            dynamic_pointer_cast_8(d.clone(), LvalueRef::bind(b.as_pointer()))
+            dynamic_pointer_cast_7(d.clone(), LvalueRef::bind(b.as_pointer()))
         }));
         printf!(
             b"%d %ld ",
@@ -2399,7 +2395,7 @@ fn main_0() -> i32 {
             { std_shared_ptr_Base_::use_count(LvalueRef::bind(b.as_pointer()),) }
         );
         object!(s, std_shared_ptr_Der_, |s| ({
-            static_pointer_cast_7(s.clone(), LvalueRef::bind(b.as_pointer()))
+            static_pointer_cast_6(s.clone(), LvalueRef::bind(b.as_pointer()))
         }));
         field!(
             { std_shared_ptr_Der_::operator_arrow(LvalueRef::bind(s.as_pointer()),) },
@@ -2436,7 +2432,7 @@ fn main_0() -> i32 {
                         CxxVector::push_back(
                             (v.as_pointer()).bind_lvalue(),
                             (temporary!(__tmp_17, {
-                                make_shared_4(
+                                make_shared_3(
                                     __tmp_17.as_pointer(),
                                     LvalueRef::bind(i.as_pointer()),
                                 )
@@ -2484,7 +2480,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_19: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_19 = Rc::new(RefCell::new(7)));
-                make_unique_2(u.clone(), RvalueRef::bind(__tmp_19.as_pointer()))
+                make_unique_1(u.clone(), RvalueRef::bind(__tmp_19.as_pointer()))
             }
         });
         object!(
@@ -2511,7 +2507,7 @@ fn main_0() -> i32 {
         printf!(
             b"%d ",
             ({
-                operator_eq_9(
+                operator_eq_8(
                     LvalueRef::bind(s.as_pointer()),
                     LvalueRef::bind(t.as_pointer()),
                 )
@@ -2533,12 +2529,12 @@ fn main_0() -> i32 {
     printf!(b"\n");
     0
 }
-pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
+pub fn type_info_of_2(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: Ptr<Node_13> = (*first_14.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_12> = (*first_13.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if {
@@ -2566,31 +2562,31 @@ pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_13 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_12 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_14.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_13.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_14.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!(*first_14.with(Value::clone).borrow(), info));
+    first_13.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!(*first_13.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_13 {
+pub struct Node_12 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_13>,
+    pub next: Ptr<Node_12>,
 }
 thread_local!(
-    static first_14: Value<Ptr<Node_13>> = Rc::new(RefCell::new(Ptr::<Node_13>::null()));
+    static first_13: Value<Ptr<Node_12>> = Rc::new(RefCell::new(Ptr::<Node_12>::null()));
 );
 impl Constructor<(RvalueRef<Self>,)> for std_shared_ptr_A_ {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
@@ -2634,19 +2630,6 @@ libcc2rs::foreign_struct!(std_is_array_Base_);
 #[byte_size(1)]
 pub struct std_is_array_Der_ {}
 libcc2rs::foreign_struct!(std_is_array_Der_);
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_shared_ptr_Base_ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_Base_::move_assign is never defined")
@@ -2682,6 +2665,4 @@ impl MoveAssignable for std_weak_ptr_Node_ {
         unreachable!("std_weak_ptr_Node_::move_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

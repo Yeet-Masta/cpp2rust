@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -45,7 +41,7 @@ impl p2_push_back_nothrow_move_Element {
         field!(this, copies).write(field!(other, copies).read());
     }
 }
-pub fn test_1() {
+pub fn test_0() {
     object!(mut v, CxxVector<p2_push_back_nothrow_move_Element>, |v| {
         CxxVector::construct(v, ())
     });
@@ -119,7 +115,7 @@ impl p2_push_back_throwing_move_copyable_Element {
         field!(this, copies).write(field!(other, copies).read());
     }
 }
-pub fn test_2() {
+pub fn test_1() {
     object!(
         mut v,
         CxxVector<p2_push_back_throwing_move_copyable_Element>,
@@ -180,7 +176,7 @@ impl p2_push_back_throwing_move_not_copyable_Element {
         field!(this, moves).write(field!(other, moves).read() + 1);
     }
 }
-pub fn test_3() {
+pub fn test_2() {
     object!(
         mut v,
         CxxVector<p2_push_back_throwing_move_not_copyable_Element>,
@@ -255,7 +251,7 @@ impl Default for p2_push_back_vector_of_vectors_Element {
         { p2_push_back_vector_of_vectors_Element { copies: 0 } }
     }
 }
-pub fn test_4() {
+pub fn test_3() {
     object!(
         inner,
         CxxVector<p2_push_back_vector_of_vectors_Element>,
@@ -286,10 +282,10 @@ pub fn test_4() {
     );
 }
 thread_local!(
-    pub static destructions_5: Value<i32> = Rc::new(RefCell::new(0));
+    pub static destructions_4: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static assignments_6: Value<i32> = Rc::new(RefCell::new(0));
+    pub static assignments_5: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -316,17 +312,17 @@ impl CopyAssignable for p5_erase_range_counts_Element {
         let this = this.as_pointer();
         let other = other.const_cast();
         field!(this, value).write(field!(other, value).read());
-        (*assignments_6.with(Value::clone).borrow_mut()).prefix_inc();
+        (*assignments_5.with(Value::clone).borrow_mut()).prefix_inc();
         return LvalueRef::bind((this).clone());
     }
 }
 impl Destructible for p5_erase_range_counts_Element {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        (*destructions_5.with(Value::clone).borrow_mut()).prefix_inc();
+        (*destructions_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-pub fn test_7() {
+pub fn test_6() {
     object!(v, CxxVector<p5_erase_range_counts_Element>, |v| {
         CxxVector::construct(v.clone(), ())
     });
@@ -350,8 +346,8 @@ pub fn test_7() {
             i.prefix_inc();
         }
     }
-    destructions_5.with(|rc| *rc.borrow_mut() = 0);
-    assignments_6.with(|rc| *rc.borrow_mut() = 0);
+    destructions_4.with(|rc| *rc.borrow_mut() = 0);
+    assignments_5.with(|rc| *rc.borrow_mut() = 0);
     {
         temporary!(__tmp_9: Value<RandomAccessIterator<p5_erase_range_counts_Element> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_8: Value<RandomAccessIterator<p5_erase_range_counts_Element> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -397,8 +393,8 @@ pub fn test_7() {
             .bind_parameter_object(),
         )
     };
-    assert!(destructions_5.with(|rc| *rc.borrow()) == 2);
-    assert!(assignments_6.with(|rc| *rc.borrow()) == 2);
+    assert!(destructions_4.with(|rc| *rc.borrow()) == 2);
+    assert!(assignments_5.with(|rc| *rc.borrow()) == 2);
     assert!({
         ((*v.borrow()).size() == 3_usize)
             && (field!({ (*v.borrow()).element(0_usize) }, value).read() == 0)
@@ -412,6 +408,9 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
+        test_0()
+    };
+    {
         test_1()
     };
     {
@@ -421,10 +420,7 @@ fn main_0() -> i32 {
         test_3()
     };
     {
-        test_4()
-    };
-    {
-        test_7()
+        test_6()
     };
     return 0;
 }
@@ -514,21 +510,7 @@ impl Constructor<(RvalueRef<Self>,)> for p2_push_back_vector_of_vectors_Element 
         );
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = destructions_5.with(|_| ());
-    let _ = assignments_6.with(|_| ());
+    let _ = destructions_4.with(|_| ());
+    let _ = assignments_5.with(|_| ());
 }

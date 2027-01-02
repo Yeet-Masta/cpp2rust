@@ -7,11 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-thread_local!(
-    pub static destroyed_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static destroyed_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -26,7 +22,7 @@ pub struct Counted {
 impl Destructible for Counted {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        (*destroyed_1.with(Value::clone).borrow_mut()).postfix_inc();
+        (*destroyed_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
 #[derive(TypeTraits)]
@@ -52,36 +48,36 @@ impl Holder {
         CxxVector::construct(field_ptr!(this, items), ());
     }
 }
-pub fn test_2() {
-    destroyed_1.with(|rc| *rc.borrow_mut() = 0);
+pub fn test_1() {
+    destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
         object!(mut v, CxxVector<Counted>, |v| CxxVector::construct(
             v,
             (3_usize,)
         ));
-        assert!(destroyed_1.with(|rc| *rc.borrow()) == 0);
+        assert!(destroyed_0.with(|rc| *rc.borrow()) == 0);
     }
-    assert!(destroyed_1.with(|rc| *rc.borrow()) == 3);
+    assert!(destroyed_0.with(|rc| *rc.borrow()) == 3);
 }
-pub fn test_3() {
+pub fn test_2() {
     {
         object!(h, Holder, |h| {
             CxxVector::construct(field_ptr!(h.clone(), items), (2_usize,));
         });
-        destroyed_1.with(|rc| *rc.borrow_mut() = 0);
+        destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     }
-    assert!(destroyed_1.with(|rc| *rc.borrow()) == 2);
+    assert!(destroyed_0.with(|rc| *rc.borrow()) == 2);
 }
-pub fn test_4() {
-    destroyed_1.with(|rc| *rc.borrow_mut() = 0);
+pub fn test_3() {
+    destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     let mut p: Ptr<CxxVector<Counted>> = {
         let __p = Ptr::alloc(<CxxVector<Counted> as ZeroInitialization>::zero_init());
         CxxVector::construct(__p.clone(), (4_usize,));
         __p
     };
-    assert!(destroyed_1.with(|rc| *rc.borrow()) == 0);
+    assert!(destroyed_0.with(|rc| *rc.borrow()) == 0);
     Destructible::destroy(ReferenceBinding::bind_lvalue((p).clone()));
-    assert!(destroyed_1.with(|rc| *rc.borrow()) == 4);
+    assert!(destroyed_0.with(|rc| *rc.borrow()) == 4);
     libcc2rs::c_free((p).to_any());
 }
 pub fn main() {
@@ -90,13 +86,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
+        test_1()
+    };
+    {
         test_2()
     };
     {
         test_3()
-    };
-    {
-        test_4()
     };
     return 0;
 }
@@ -120,20 +116,6 @@ impl Constructor<(RvalueRef<Self>,)> for Counted {
         __return.write((*args.upgrade().deref()).clone());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = destroyed_1.with(|_| ());
+    let _ = destroyed_0.with(|_| ());
 }

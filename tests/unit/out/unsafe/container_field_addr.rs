@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -30,14 +28,14 @@ impl S {
         Constructor::construct(&raw mut (*this).v, ());
     }
 }
-pub unsafe fn add_1(mut v: *mut CxxVector<i32>, mut k: i32) {
+pub unsafe fn add_0(mut v: *mut CxxVector<i32>, mut k: i32) {
     CxxVector::push_back((v).bind_lvalue(), k);
 }
-pub unsafe fn run_2(mut h: *mut S) {
+pub unsafe fn run_1(mut h: *mut S) {
     {
         let _v: *mut CxxVector<i32> = &mut (*h).v as *mut CxxVector<i32>;
         let _k: i32 = (*h).tag;
-        add_1(_v, _k)
+        add_0(_v, _k)
     };
     let mut pv: *mut CxxVector<i32> = &mut (*h).v as *mut CxxVector<i32>;
     CxxVector::push_back((pv).bind_lvalue(), ((*(pv).cast_const()).size()) as i32);
@@ -57,14 +55,14 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(local, S::constructor_1());
     local.tag = 7;
-    run_2(&mut local as *mut S);
+    run_1(&mut local as *mut S);
     let mut heap: *mut S = {
         let __p: *mut S = Box::leak(Box::new(<S>::zero_init()));
         S::constructor_1(__p);
         __p
     };
     (*heap).tag = 7;
-    run_2(heap);
+    run_1(heap);
     {
         let __p = heap;
         if !__p.is_null() {
@@ -74,8 +72,4 @@ unsafe fn main_0() -> i32 {
     };
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

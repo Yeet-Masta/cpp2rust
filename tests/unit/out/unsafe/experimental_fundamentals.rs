@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn make_array_1(
+pub unsafe fn make_array_0(
     __return: *mut [i32; 3],
     t__0: RvalueRef<i32>,
     t__1: RvalueRef<i32>,
@@ -21,7 +19,7 @@ pub unsafe fn make_array_1(
     __return.write([*t__0, *t__1, *t__2]);
     return;
 }
-pub unsafe fn gcd_2(mut m: i32, mut n: i32) -> i32 {
+pub unsafe fn gcd_1(mut m: i32, mut n: i32) -> i32 {
     const _: () = assert!(true, "is_integral<M>::value && is_integral<N>::value");;
     const _: () = assert!(
         true,
@@ -36,17 +34,17 @@ pub unsafe fn gcd_2(mut m: i32, mut n: i32) -> i32 {
     }
     return a;
 }
-pub unsafe fn lcm_3(mut m: i32, mut n: i32) -> i32 {
+pub unsafe fn lcm_2(mut m: i32, mut n: i32) -> i32 {
     if ((m) == (0)) || ((n) == (0)) {
         return 0;
     }
-    let mut product: i32 = ((m as i32) / (gcd_2(m, n))) * (n);
+    let mut product: i32 = ((m as i32) / (gcd_1(m, n))) * (n);
     return if (product) < (0) { -product } else { product };
 }
 impl std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     pub unsafe fn constructor_2_1(this: *mut Self, t_: RvalueRef<Vec<libc::c_char>>) {
         let t_ = t_.as_ptr() as *mut Vec<libc::c_char>;
-        std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::constructor_3_1(&raw mut (*this).__base,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_4)  , RvalueRef::bind(t_ )) ;
+        std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::constructor_3_1(&raw mut (*this).__base,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_3)  , RvalueRef::bind(t_ )) ;
     }
 }
 #[repr(C)]
@@ -124,7 +122,7 @@ return ;
 pub struct std_experimental_in_place_t {
     __empty: EmptyObject,
 }
-pub static mut in_place_4: std::cell::LazyCell<std_experimental_in_place_t> =
+pub static mut in_place_3: std::cell::LazyCell<std_experimental_in_place_t> =
     std::cell::LazyCell::new(|| unsafe { <std_experimental_in_place_t>::default() });
 pub type std_experimental_nullopt_t__Construct = i32;
 pub const std_experimental_nullopt_t__Construct__Token: std_experimental_nullopt_t__Construct = 0;
@@ -139,7 +137,7 @@ pub struct std_experimental_nullopt_t {
 impl std_experimental_nullopt_t {
     pub unsafe fn constructor_1(this: *mut Self, mut _a0: std_experimental_nullopt_t__Construct) {}
 }
-pub static mut nullopt_7: std::cell::LazyCell<std_experimental_nullopt_t> =
+pub static mut nullopt_6: std::cell::LazyCell<std_experimental_nullopt_t> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let mut __v: std_experimental_nullopt_t = ZeroInitialization::zero_init();
@@ -150,7 +148,7 @@ pub static mut nullopt_7: std::cell::LazyCell<std_experimental_nullopt_t> =
             __v
         }
     });
-impl std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ { pub unsafe fn constructor_3_1(this: *mut Self, mut _a0: std_experimental_in_place_t , args_: RvalueRef<Vec<libc::c_char> >, ) { let args_ =  args_.as_ptr() as *mut Vec<libc::c_char>  ; (&raw mut (*this).anon_5).write(anon_5 { _M_payload : ::std::mem::ManuallyDrop::new ( std::mem::replace( &mut ( * args_ )  , vec![0]) ) } ); (&raw mut (*this)._M_engaged).write(true ); } }
+impl std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ { pub unsafe fn constructor_3_1(this: *mut Self, mut _a0: std_experimental_in_place_t , args_: RvalueRef<Vec<libc::c_char> >, ) { let args_ =  args_.as_ptr() as *mut Vec<libc::c_char>  ; (&raw mut (*this).anon_4).write(anon_4 { _M_payload : ::std::mem::ManuallyDrop::new ( std::mem::replace( &mut ( * args_ )  , vec![0]) ) } ); (&raw mut (*this)._M_engaged).write(true ); } }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -161,11 +159,11 @@ pub struct std_experimental__Optional_base_std_basic_string_char____Empty_byte {
 }
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible)]
-pub union anon_5 {
+pub union anon_4 {
     pub _M_empty: std_experimental__Optional_base_std_basic_string_char____Empty_byte,
     pub _M_payload: ::std::mem::ManuallyDrop<Vec<libc::c_char>>,
 }
-impl Default for anon_5 {
+impl Default for anon_4 {
     fn default() -> Self {
         unsafe { std::mem::zeroed() }
     }
@@ -177,21 +175,21 @@ impl Default for anon_5 {
 #[derive(CppRecord)]
 pub struct std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_
 {
-    anon_5: anon_5,
+    anon_4: anon_4,
     _M_engaged: bool,
 }
-impl std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).anon_5).write(anon_5 { _M_empty : <std_experimental__Optional_base_std_basic_string_char____Empty_byte >::default() } ); (&raw mut (*this)._M_engaged).write(false ); } pub unsafe fn constructor_5(this: *mut Self, other_: LvalueRef<Const<std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ >>, ) { let other_ =  other_.as_ptr() as *const std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; (&raw mut (*this).anon_5).write(<anon_5 >::default() ); (&raw mut (*this)._M_engaged).write(false ); if ( * other_ ) . _M_engaged { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_construct_13_const_class_std_basic_string_char__ref ( LvalueRef::bind(this ) , LvalueRef ::bind (  (std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_get_12 ( LvalueRef::bind(&raw const ( * other_ ) ) , ) ).as_ptr() as *const Vec<libc::c_char>   ) , ) ;
-} } pub unsafe fn constructor_6(this: *mut Self, other_: RvalueRef<std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ >, ) { let other_ =  other_.as_ptr() as *mut std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; (&raw mut (*this).anon_5).write(<anon_5 >::default() ); (&raw mut (*this)._M_engaged).write(false ); if ( * other_ ) . _M_engaged { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_construct_13_class_std_basic_string_char_ ( LvalueRef::bind(this ) , RvalueRef ::bind (  (std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_get_11 ( LvalueRef::bind(&raw mut ( * other_ ) ) , ) ).as_ptr() as *mut Vec<libc::c_char>   ) , ) ;
+impl std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).anon_4).write(anon_4 { _M_empty : <std_experimental__Optional_base_std_basic_string_char____Empty_byte >::default() } ); (&raw mut (*this)._M_engaged).write(false ); } pub unsafe fn constructor_5(this: *mut Self, other_: LvalueRef<Const<std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ >>, ) { let other_ =  other_.as_ptr() as *const std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; (&raw mut (*this).anon_4).write(<anon_4 >::default() ); (&raw mut (*this)._M_engaged).write(false ); if ( * other_ ) . _M_engaged { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_construct_13_const_class_std_basic_string_char__ref ( LvalueRef::bind(this ) , LvalueRef ::bind (  (std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_get_12 ( LvalueRef::bind(&raw const ( * other_ ) ) , ) ).as_ptr() as *const Vec<libc::c_char>   ) , ) ;
+} } pub unsafe fn constructor_6(this: *mut Self, other_: RvalueRef<std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ >, ) { let other_ =  other_.as_ptr() as *mut std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; (&raw mut (*this).anon_4).write(<anon_4 >::default() ); (&raw mut (*this)._M_engaged).write(false ); if ( * other_ ) . _M_engaged { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_construct_13_class_std_basic_string_char_ ( LvalueRef::bind(this ) , RvalueRef ::bind (  (std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_get_11 ( LvalueRef::bind(&raw mut ( * other_ ) ) , ) ).as_ptr() as *mut Vec<libc::c_char>   ) , ) ;
 } } unsafe fn _M_is_engaged ( this: LvalueRef<Const<Self>> , ) -> bool { let this =  this.as_ptr() as *const std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; return ( * this ) . _M_engaged ;
-} unsafe fn _M_get_11 ( this: LvalueRef<Self> , ) -> LvalueRef<Vec<libc::c_char> > { let this =  this.as_ptr() as *mut std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; return LvalueRef ::bind ( & mut (*(&raw const ( * this ) . anon_5 . _M_payload ).cast_mut().cast::<Vec<libc::c_char> >()) ) ;
-} unsafe fn _M_get_12 ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<Vec<libc::c_char> >> { let this =  this.as_ptr() as *const std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; return LvalueRef ::bind ( & (*(&raw const ( * this ) . anon_5 . _M_payload ).cast_mut().cast::<Vec<libc::c_char> >()) ) ;
+} unsafe fn _M_get_11 ( this: LvalueRef<Self> , ) -> LvalueRef<Vec<libc::c_char> > { let this =  this.as_ptr() as *mut std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; return LvalueRef ::bind ( & mut (*(&raw const ( * this ) . anon_4 . _M_payload ).cast_mut().cast::<Vec<libc::c_char> >()) ) ;
+} unsafe fn _M_get_12 ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<Vec<libc::c_char> >> { let this =  this.as_ptr() as *const std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; return LvalueRef ::bind ( & (*(&raw const ( * this ) . anon_4 . _M_payload ).cast_mut().cast::<Vec<libc::c_char> >()) ) ;
 } unsafe fn _M_destruct ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; ( * this ) . _M_engaged = false ;
-Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_5 . _M_payload ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
+Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_4 . _M_payload ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
 } unsafe fn _M_reset ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; if ( * this ) . _M_engaged { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_destruct ( LvalueRef::bind(this ) , ) ;
-} } unsafe fn _M_construct_13_const_class_std_basic_string_char__ref ( this: LvalueRef<Self> , args_: LvalueRef<Const<Vec<libc::c_char> >>, ) { let this =  this.as_ptr() as *mut std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; let args_ =  args_.as_ptr() as *const Vec<libc::c_char>  ; { let __p: *mut Vec<libc::c_char>  = (  (&raw mut (*(&raw const ( * this ) . anon_5 . _M_payload ).cast_mut().cast::<Vec<libc::c_char> >()) ) as *mut ::libc::c_void   ).cast(); (__p).write((  * args_   ).clone() ) ;
+} } unsafe fn _M_construct_13_const_class_std_basic_string_char__ref ( this: LvalueRef<Self> , args_: LvalueRef<Const<Vec<libc::c_char> >>, ) { let this =  this.as_ptr() as *mut std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; let args_ =  args_.as_ptr() as *const Vec<libc::c_char>  ; { let __p: *mut Vec<libc::c_char>  = (  (&raw mut (*(&raw const ( * this ) . anon_4 . _M_payload ).cast_mut().cast::<Vec<libc::c_char> >()) ) as *mut ::libc::c_void   ).cast(); (__p).write((  * args_   ).clone() ) ;
 __p } ;
 ( * this ) . _M_engaged = true ;
-} unsafe fn _M_construct_13_class_std_basic_string_char_ ( this: LvalueRef<Self> , args_: RvalueRef<Vec<libc::c_char> >, ) { let this =  this.as_ptr() as *mut std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; let args_ =  args_.as_ptr() as *mut Vec<libc::c_char>  ; { let __p: *mut Vec<libc::c_char>  = (  (&raw mut (*(&raw const ( * this ) . anon_5 . _M_payload ).cast_mut().cast::<Vec<libc::c_char> >()) ) as *mut ::libc::c_void   ).cast(); (__p).write(std::mem::replace( &mut ( * args_ )  , vec![0]) ) ;
+} unsafe fn _M_construct_13_class_std_basic_string_char_ ( this: LvalueRef<Self> , args_: RvalueRef<Vec<libc::c_char> >, ) { let this =  this.as_ptr() as *mut std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; let args_ =  args_.as_ptr() as *mut Vec<libc::c_char>  ; { let __p: *mut Vec<libc::c_char>  = (  (&raw mut (*(&raw const ( * this ) . anon_4 . _M_payload ).cast_mut().cast::<Vec<libc::c_char> >()) ) as *mut ::libc::c_void   ).cast(); (__p).write(std::mem::replace( &mut ( * args_ )  , vec![0]) ) ;
 __p } ;
 ( * this ) . _M_engaged = true ;
 } }
@@ -207,11 +205,11 @@ impl MoveAssignable for std_experimental__Optional_base_std_basic_string_char__s
 } else { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_reset ( LvalueRef::bind(this ) , ) ;
 } } return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-impl Destructible for std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; if ( * this ) . _M_engaged { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_5 . _M_payload ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
-} Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_5));
+impl Destructible for std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  ; if ( * this ) . _M_engaged { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_4 . _M_payload ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
+} Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_4));
 } }
 impl std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {}
-pub unsafe fn operator_eq_8(
+pub unsafe fn operator_eq_7(
     lhs_: LvalueRef<Const<std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ >>,
     rhs_: LvalueRef<Const<std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ >>,
 ) -> bool {
@@ -219,7 +217,7 @@ pub unsafe fn operator_eq_8(
     let rhs_ =  rhs_.as_ptr() as *const std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
     return (   (   std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::to_bool ( LvalueRef::bind(&raw const ( * lhs_ ) ) , ) as i32   ) == (   std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::to_bool ( LvalueRef::bind(&raw const ( * rhs_ ) ) , ) as i32   )   ) && (   ( ! ( std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::to_bool ( LvalueRef::bind(&raw const ( * lhs_ ) ) , ) ) ) || ( (&( * ((std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_17 ( LvalueRef::bind(&raw const ( * lhs_ ) ) , ) ).as_ptr() as *const Vec<libc::c_char> ) ) ) == (&( * ((std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_17 ( LvalueRef::bind(&raw const ( * rhs_ ) ) , ) ).as_ptr() as *const Vec<libc::c_char> ) ) ) )   ) ;
 }
-pub unsafe fn operator_ne_9(
+pub unsafe fn operator_ne_8(
     lhs_: LvalueRef<Const<std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ >>,
     rhs_: LvalueRef<Const<std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ >>,
 ) -> bool {
@@ -227,7 +225,7 @@ pub unsafe fn operator_ne_9(
     let rhs_ =  rhs_.as_ptr() as *const std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
     return !({
         let _lhs_: *const std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  = lhs_ ;
-        operator_eq_8(LvalueRef::bind(_lhs_), LvalueRef::bind(rhs_))
+        operator_eq_7(LvalueRef::bind(_lhs_), LvalueRef::bind(rhs_))
     });
 }
 #[repr(C)]
@@ -530,7 +528,7 @@ impl MoveAssignable for std_unique_ptr_S__std_default_delete_S__ {
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn make_unique_10(__return: *mut std_unique_ptr_S__std_default_delete_S__) {
+pub unsafe fn make_unique_9(__return: *mut std_unique_ptr_S__std_default_delete_S__) {
     std_unique_ptr_S__std_default_delete_S__::constructor_3_2(
         __return,
         Box::leak(Box::<S>::new(<S>::default())) as *mut S,
@@ -612,7 +610,7 @@ unsafe fn main_0() -> i32 {
             let mut __tmp_11 = {
                 {
                     let _lhs_: *const std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  = & o ;
-                    operator_eq_8(LvalueRef::bind(_lhs_), LvalueRef::bind(&p))
+                    operator_eq_7(LvalueRef::bind(_lhs_), LvalueRef::bind(&p))
                 }
             };
             (*libcc2rs::cout_unsafe()).put(__tmp_11);
@@ -621,13 +619,13 @@ unsafe fn main_0() -> i32 {
             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
-    std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_8 ( LvalueRef::bind(&raw mut p ) ,  *std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_7)  , ) ;
+    std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_8 ( LvalueRef::bind(&raw mut p ) ,  *std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_6)  , ) ;
     {
         match ({
             let mut __tmp_13 = {
                 {
                     let _lhs_: *const std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  = & o ;
-                    operator_ne_9(LvalueRef::bind(_lhs_), LvalueRef::bind(&p))
+                    operator_ne_8(LvalueRef::bind(_lhs_), LvalueRef::bind(&p))
                 }
             };
             {
@@ -652,7 +650,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_14 = 1);
             temporary!(__tmp_15 = 2);
             temporary!(__tmp_16 = 3);
-            make_array_1(
+            make_array_0(
                 a,
                 RvalueRef::bind(&mut __tmp_14),
                 RvalueRef::bind(&mut __tmp_15),
@@ -673,13 +671,13 @@ unsafe fn main_0() -> i32 {
         } as *mut Stream,)
         {
             (__tmp_18,) => {
-                (*__tmp_18).put(gcd_2(12, 18));
+                (*__tmp_18).put(gcd_1(12, 18));
                 &raw mut (*__tmp_18)
             }
         } as *mut Stream,)
         {
             (__tmp_17,) => {
-                (*__tmp_17).put(lcm_3(4, 6));
+                (*__tmp_17).put(lcm_2(4, 6));
             }
         };
         {
@@ -691,7 +689,7 @@ unsafe fn main_0() -> i32 {
         std_experimental_propagate_const_std_unique_ptr_S__std_default_delete_S___,
         |q| {
             temporary!(__tmp_20: std_unique_ptr_S__std_default_delete_S__ = ZeroInitialization::zero_init());
-            std_experimental_propagate_const_std_unique_ptr_S__std_default_delete_S___::constructor_6_1(q, RvalueRef::bind(temporary!(__tmp_20, make_unique_10 ( &raw mut __tmp_20 , ) ) ))
+            std_experimental_propagate_const_std_unique_ptr_S__std_default_delete_S___::constructor_6_1(q, RvalueRef::bind(temporary!(__tmp_20, make_unique_9 ( &raw mut __tmp_20 , ) ) ))
         }
     );
     let cq: *const std_experimental_propagate_const_std_unique_ptr_S__std_default_delete_S___ = &q;
@@ -750,10 +748,7 @@ pub struct std___and__std_is_copy_constructible_std_basic_string_char__std_char_
 {
     __empty: EmptyObject,
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const in_place_4);
-    std::cell::LazyCell::force(&*&raw const nullopt_7);
+    std::cell::LazyCell::force(&*&raw const in_place_3);
+    std::cell::LazyCell::force(&*&raw const nullopt_6);
 }

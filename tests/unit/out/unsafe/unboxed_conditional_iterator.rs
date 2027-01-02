@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn median_1(mut w: i32, mut n: i32, mut nw: i32) -> i32 {
+pub unsafe fn median_0(mut w: i32, mut n: i32, mut nw: i32) -> i32 {
     let mx: i32 = if (w) > (n) { w } else { n };
     let mn: i32 = ((w) + (n)) - (mx);
     if (nw) > (mx) {
@@ -19,11 +17,11 @@ pub unsafe fn median_1(mut w: i32, mut n: i32, mut nw: i32) -> i32 {
     }
     return ((n) + (w)) - (nw);
 }
-pub unsafe fn at_least_2(mut w: i32, mut lo: i32) -> i32 {
+pub unsafe fn at_least_1(mut w: i32, mut lo: i32) -> i32 {
     let bound: i32 = lo;
     return if (w) > (bound) { w } else { bound };
 }
-pub unsafe fn assign_3(mut c: bool, mut v: i32) -> i32 {
+pub unsafe fn assign_2(mut c: bool, mut v: i32) -> i32 {
     let mut a: i32 = 1;
     let mut b: i32 = 2;
     (*if c {
@@ -39,7 +37,7 @@ pub unsafe fn assign_3(mut c: bool, mut v: i32) -> i32 {
     .prefix_inc();
     return ((a) * (10)) + (b);
 }
-pub unsafe fn lehmer_4(mut sigma: *const u32, mut len: u32, mut code: *mut u32) {
+pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) {
     object!(items, CxxVector<u32>, |items| Constructor::construct(
         items,
         (len as usize,)
@@ -119,7 +117,7 @@ pub unsafe fn lehmer_4(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
         }
     }
 }
-pub unsafe fn sum_5(v: LvalueRef<CxxVector<i32>>) -> i32 {
+pub unsafe fn sum_4(v: LvalueRef<CxxVector<i32>>) -> i32 {
     let v = v.as_ptr() as *mut CxxVector<i32>;
     let mut s: i32 = 0;
     {
@@ -144,16 +142,16 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!((median_1(1, 5, 7,)) == (1));
-    assert!((median_1(1, 5, 0,)) == (5));
-    assert!((median_1(1, 5, 3,)) == (3));
-    assert!((at_least_2(1, 3,)) == (3));
-    assert!((at_least_2(4, 3,)) == (4));
-    assert!((assign_3(true, 5,)) == (62));
-    assert!((assign_3(false, 5,)) == (16));
+    assert!((median_0(1, 5, 7,)) == (1));
+    assert!((median_0(1, 5, 0,)) == (5));
+    assert!((median_0(1, 5, 3,)) == (3));
+    assert!((at_least_1(1, 3,)) == (3));
+    assert!((at_least_1(4, 3,)) == (4));
+    assert!((assign_2(true, 5,)) == (62));
+    assert!((assign_2(false, 5,)) == (16));
     let mut sigma: [u32; 4] = [2_u32, 0_u32, 3_u32, 1_u32];
     let mut code: [u32; 4] = [0_u32; 4];
-    lehmer_4((sigma.as_mut_ptr()).cast_const(), 4_u32, code.as_mut_ptr());
+    lehmer_3((sigma.as_mut_ptr()).cast_const(), 4_u32, code.as_mut_ptr());
     assert!(
         ((code[(0) as usize]) == (2_u32))
             && ((code[(1) as usize]) == (0_u32))
@@ -167,11 +165,7 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
         )
     ));
-    assert!((sum_5(LvalueRef::bind(&mut v),)) == (6));
+    assert!((sum_4(LvalueRef::bind(&mut v),)) == (6));
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

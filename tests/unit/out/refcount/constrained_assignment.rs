@@ -12,10 +12,6 @@ use std::rc::{Rc, Weak};
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_in_place_t {}
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -41,19 +37,19 @@ pub struct std_ranges___access__Size {}
 #[byte_size(1)]
 pub struct std_ranges___access__Empty {}
 thread_local!(
-    pub static begin_1: Value<std_ranges___access__Begin> =
+    pub static begin_0: Value<std_ranges___access__Begin> =
         Rc::new(RefCell::new(<std_ranges___access__Begin>::default()));
 );
 thread_local!(
-    pub static end_2: Value<std_ranges___access__End> =
+    pub static end_1: Value<std_ranges___access__End> =
         Rc::new(RefCell::new(<std_ranges___access__End>::default()));
 );
 thread_local!(
-    pub static size_3: Value<std_ranges___access__Size> =
+    pub static size_2: Value<std_ranges___access__Size> =
         Rc::new(RefCell::new(<std_ranges___access__Size>::default()));
 );
 thread_local!(
-    pub static empty_4: Value<std_ranges___access__Empty> =
+    pub static empty_3: Value<std_ranges___access__Empty> =
         Rc::new(RefCell::new(<std_ranges___access__Empty>::default()));
 );
 #[derive(TypeTraits)]
@@ -69,7 +65,7 @@ pub struct std_ranges_view_interface_std_ranges_single_view_S__ {}
 #[byte_size(1)]
 pub struct std_ranges___advance_fn {}
 thread_local!(
-    pub static advance_5: Value<std_ranges___advance_fn> =
+    pub static advance_4: Value<std_ranges___advance_fn> =
         Rc::new(RefCell::new(<std_ranges___advance_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -79,7 +75,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_ranges___prev_fn {}
 thread_local!(
-    pub static prev_6: Value<std_ranges___prev_fn> =
+    pub static prev_5: Value<std_ranges___prev_fn> =
         Rc::new(RefCell::new(<std_ranges___prev_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -212,16 +208,8 @@ impl std_ranges_views__Single {
     }
 }
 thread_local!(
-    pub static single_7: Value<std_ranges_views__Single> =
+    pub static single_6: Value<std_ranges_views__Single> =
         Rc::new(RefCell::new(<std_ranges_views__Single>::default()));
-);
-thread_local!(
-    pub static elements_8: Value<std_ranges_views__Elements_0_> =
-        Rc::new(RefCell::new(<std_ranges_views__Elements_0_>::default()));
-);
-thread_local!(
-    pub static elements_9: Value<std_ranges_views__Elements_1_> =
-        Rc::new(RefCell::new(<std_ranges_views__Elements_1_>::default()));
 );
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -339,7 +327,7 @@ fn main_0() -> i32 {
     let obj: Value<S> = Rc::new(RefCell::new(<S>::default()));
     object!(x, std_ranges_single_view_S_, |x| {
         std_ranges_views__Single::operator_call_1_struct_S_ref(
-            LvalueRef::bind(single_7.with(|v| v.as_pointer())),
+            LvalueRef::bind(single_6.with(|v| v.as_pointer())),
             x.clone(),
             LvalueRef::bind(obj.as_pointer()),
         )
@@ -356,54 +344,12 @@ fn main_0() -> i32 {
     );
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_ranges_views__Elements_1_;
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_ranges_views__Elements_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = begin_1.with(|_| ());
-    let _ = end_2.with(|_| ());
-    let _ = size_3.with(|_| ());
-    let _ = empty_4.with(|_| ());
-    let _ = advance_5.with(|_| ());
-    let _ = prev_6.with(|_| ());
-    let _ = single_7.with(|_| ());
-    let _ = elements_8.with(|_| ());
-    let _ = elements_9.with(|_| ());
+    let _ = begin_0.with(|_| ());
+    let _ = end_1.with(|_| ());
+    let _ = size_2.with(|_| ());
+    let _ = empty_3.with(|_| ());
+    let _ = advance_4.with(|_| ());
+    let _ = prev_5.with(|_| ());
+    let _ = single_6.with(|_| ());
 }

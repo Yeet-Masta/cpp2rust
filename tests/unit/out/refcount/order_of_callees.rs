@@ -411,33 +411,29 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
         field!(this, f_).write((*_a0.upgrade().deref()).f_.move_from());
     }
 }
-thread_local!(
-    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn f_2(mut i: i32) -> i32 {
+pub fn f_1(mut i: i32) -> i32 {
     printf!(b"f%d ", i);
     return i;
 }
-pub fn add_3(mut a: i32, mut b: i32) -> i32 {
+pub fn add_2(mut a: i32, mut b: i32) -> i32 {
     return a + b;
 }
-pub fn addr_4(a: LvalueRef<Const<i32>>, b: RvalueRef<i32>) -> i32 {
+pub fn addr_3(a: LvalueRef<Const<i32>>, b: RvalueRef<i32>) -> i32 {
     let a = a.const_cast();
     let b = b.as_pointer();
     return { a.read() } - { b.read() };
 }
-pub fn get_5(mut i: i32) -> FnPtr<fn(i32, i32) -> i32> {
+pub fn get_4(mut i: i32) -> FnPtr<fn(i32, i32) -> i32> {
     {
-        f_2(i)
+        f_1(i)
     };
-    return FnPtr::<fn(i32, i32) -> i32>::new(add_3);
+    return FnPtr::<fn(i32, i32) -> i32>::new(add_2);
 }
-pub fn getr_6(mut i: i32) -> FnPtr<fn(LvalueRef<Const<i32>>, RvalueRef<i32>) -> i32> {
+pub fn getr_5(mut i: i32) -> FnPtr<fn(LvalueRef<Const<i32>>, RvalueRef<i32>) -> i32> {
     {
-        f_2(i)
+        f_1(i)
     };
-    return FnPtr::<fn(LvalueRef<Const<i32>>, RvalueRef<i32>) -> i32>::new(addr_4);
+    return FnPtr::<fn(LvalueRef<Const<i32>>, RvalueRef<i32>) -> i32>::new(addr_3);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -448,7 +444,7 @@ pub struct Fn_ {}
 impl Fn_ {
     pub fn constructor_1(this: Ptr<Self>, mut i: i32) {
         {
-            f_2(i)
+            f_1(i)
         };
     }
     pub fn operator_call(this: LvalueRef<Self>, mut a: i32, mut b: i32) -> i32 {
@@ -457,10 +453,10 @@ impl Fn_ {
     }
 }
 thread_local!(
-    pub static table_7: Value<Box<[FnPtr<fn(i32, i32) -> i32>]>> =
+    pub static table_6: Value<Box<[FnPtr<fn(i32, i32) -> i32>]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
-            FnPtr::<fn(i32, i32) -> i32>::new(add_3),
-            FnPtr::<fn(i32, i32) -> i32>::new(add_3),
+            FnPtr::<fn(i32, i32) -> i32>::new(add_2),
+            FnPtr::<fn(i32, i32) -> i32>::new(add_2),
         ])));
 );
 pub fn main() {
@@ -469,16 +465,16 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     printf!(b"%d\n", {
-        let __callee = { get_5(1) };
-        __callee.call({ f_2(2) }, { f_2(3) })
+        let __callee = { get_4(1) };
+        __callee.call({ f_1(2) }, { f_1(3) })
     });
     {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(b"%d\n", {
-            let __callee = { getr_6(1) };
-            temporary!(__tmp_0 = Rc::new(RefCell::new({ f_2(2,) })));
-            temporary!(__tmp_1 = Rc::new(RefCell::new({ f_2(3,) })));
+            let __callee = { getr_5(1) };
+            temporary!(__tmp_0 = Rc::new(RefCell::new({ f_1(2,) })));
+            temporary!(__tmp_1 = Rc::new(RefCell::new({ f_1(3,) })));
             __callee.call(
                 LvalueRef::bind(__tmp_0.as_pointer()),
                 RvalueRef::bind(__tmp_1.as_pointer()),
@@ -493,8 +489,8 @@ fn main_0() -> i32 {
                     __tmp_2,
                     Fn_::constructor_1(__tmp_2.as_pointer(), 1)
                 )),
-                { f_2(2) },
-                { f_2(3) },
+                { f_1(2) },
+                { f_1(3) },
             )
         })
     };
@@ -502,13 +498,13 @@ fn main_0() -> i32 {
     printf!(b"%d\n", {
         let __callee = {
             let __idx0 = (i.postfix_inc()) as usize;
-            table_7.with(|rc| rc.borrow()[__idx0].clone())
+            table_6.with(|rc| rc.borrow()[__idx0].clone())
         };
         __callee.call(i, i.postfix_inc())
     });
     printf!(b"%d\n", {
-        let __callee = { get_5(4) };
-        __callee.call({ f_2(5) }, { f_2(6) })
+        let __callee = { get_4(4) };
+        __callee.call({ f_1(5) }, { f_1(6) })
     });
     let l: Value<FnPtr<fn(i32) -> FnPtr<fn(i32) -> i32>>> =
         Rc::new(RefCell::new(
@@ -516,7 +512,7 @@ fn main_0() -> i32 {
                 {
                     let x: Value<i32> = Rc::new(RefCell::new(x));
                     {
-                        f_2({ *x.borrow() })
+                        f_1({ *x.borrow() })
                     };
                     return lambda!(
                         {
@@ -530,7 +526,7 @@ fn main_0() -> i32 {
             }),
         ));
     printf!(b"%d\n", {
-        ({ ({ (*l.borrow()).call(7) }).clone() }).call({ f_2(8) })
+        ({ ({ (*l.borrow()).call(7) }).clone() }).call({ f_1(8) })
     });
     object!(g, std_function_int__int__, |g| {
         temporary!(__tmp_3: Value<FnPtr<fn(i32 ,) -> i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -554,7 +550,7 @@ fn main_0() -> i32 {
             },
             |mut x: i32| -> LvalueRef<std_function_int__int__> {
                 {
-                    f_2(x)
+                    f_1(x)
                 };
                 return LvalueRef::bind((g).clone());
             }
@@ -562,7 +558,7 @@ fn main_0() -> i32 {
     printf!(b"%d\n", {
         std_function_int__int__::operator_call(
             LvalueRef::bind({ ({ (*gg.borrow()).call(9) }).as_pointer() }),
-            { f_2(10) },
+            { f_1(10) },
         )
     });
     0
@@ -572,7 +568,7 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         std::process::abort();
     }
     {
-        let mut node: Ptr<Node_8> = (*first_9.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_7> = (*first_8.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if {
@@ -600,45 +596,32 @@ pub fn type_info_of_0(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_8 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_7 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_9.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_8.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_9.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!(*first_9.with(Value::clone).borrow(), info));
+    first_8.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!(*first_8.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_8 {
+pub struct Node_7 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_8>,
+    pub next: Ptr<Node_7>,
 }
 thread_local!(
-    static first_9: Value<Ptr<Node_8>> = Rc::new(RefCell::new(Ptr::<Node_8>::null()));
+    static first_8: Value<Ptr<Node_7>> = Rc::new(RefCell::new(Ptr::<Node_7>::null()));
 );
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_function_int__int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__int__::copy_assign is never defined")
@@ -650,6 +633,5 @@ impl MoveAssignable for std_function_int__int__ {
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_1.with(|_| ());
-    let _ = table_7.with(|_| ());
+    let _ = table_6.with(|_| ());
 }

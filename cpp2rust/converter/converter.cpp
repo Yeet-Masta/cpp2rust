@@ -2016,7 +2016,9 @@ bool Converter::VisitFunctionTemplateDecl(clang::FunctionTemplateDecl *decl) {
 
 bool Converter::VisitVarTemplateDecl(clang::VarTemplateDecl *decl) {
   for (auto *var_decl : decl->specializations()) {
-    VisitVarDecl(var_decl);
+    if (!IsUnusedLibraryDecl(var_decl)) {
+      VisitVarDecl(var_decl);
+    }
   }
   return false;
 }
@@ -2105,6 +2107,23 @@ bool Converter::ConvertVarDeclSkipInit(clang::VarDecl *decl) {
 }
 
 void Converter::ConvertVarDeclInitializer(clang::VarDecl *decl) {
+  if (IsLibraryConstant(decl)) {
+    const auto &value = *decl->evaluateValue();
+    auto type = decl->getType().getUnqualifiedType();
+    clang::Expr *literal;
+    if (type->isBooleanType()) {
+      literal = new (ctx_) clang::CXXBoolLiteralExpr(!value.getInt().isZero(),
+                                                     type, decl->getLocation());
+    } else if (value.isInt()) {
+      literal = clang::IntegerLiteral::Create(ctx_, value.getInt(), type,
+                                              decl->getLocation());
+    } else {
+      literal = clang::FloatingLiteral::Create(
+          ctx_, value.getFloat(), /*isexact=*/true, type, decl->getLocation());
+    }
+    ConvertVarInit(type, literal);
+    return;
+  }
   if (is_undefined_) {
     auto value = ConvertVarZeroInit(decl);
     StrCat(EmitsReprCForRecords() && ConstructsStaticInPlace(decl)
@@ -2739,7 +2758,18 @@ void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
     }
     auto arg = GetReferredObjectPointer(
         "src", ctx_.getLValueReferenceType(source_type));
-    if (!param_type->isReferenceType()) {
+    if (!param_type->isReferenceType() && !UsesReturnSlot(param_type)) {
+      if (auto *ctor = GetConvertedCopyOrMoveConstructor(
+              decl, trait == &kMoveAssignable)) {
+        arg = std::format("{{ {} {}::{}({}, {}::bind({})); {} }}",
+                          CreatePlacementStorage(param_type), record_name,
+                          GetCtorName(ctor), GetPlacementReceiver(),
+                          GetReferenceMarker(ctor->isMoveConstructor()), arg,
+                          TakePlacementValue(param_type));
+      } else {
+        arg = ConvertCloneThroughPointer(arg);
+      }
+    } else if (!param_type->isReferenceType()) {
       if (auto *ctor = GetConvertedCopyOrMoveConstructor(
               decl, trait == &kMoveAssignable)) {
         StrCat(std::format("object!(__o, {}::{}({}::bind({})));", record_name,
@@ -2750,10 +2780,8 @@ void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
                            record_name, GetStorageReceiver("__o"),
                            ConvertCloneThroughPointer(arg)));
       }
-      arg = GetReturnSlotArg(GetPlacementReceiver("__o"));
-      if (UsesReturnSlot(param_type)) {
-        arg = std::format("{}::bind({})", GetParameterObjectMarker(), arg);
-      }
+      arg = std::format("{}::bind({})", GetParameterObjectMarker(),
+                        GetReturnSlotArg(GetPlacementReceiver("__o")));
     } else {
       arg = std::format("{}::bind({})",
                         GetReferenceMarker(param_type->isRValueReferenceType()),
@@ -3726,6 +3754,24 @@ bool Converter::VisitDeclStmt(clang::DeclStmt *stmt) {
   return false;
 }
 
+void Converter::HoistLocalClasses(const clang::Stmt *stmt) {
+  if (!stmt) {
+    return;
+  }
+  if (auto *decls = clang::dyn_cast<clang::DeclStmt>(stmt)) {
+    for (auto *decl : decls->decls()) {
+      if (clang::isa<clang::CXXRecordDecl>(decl)) {
+        Buffer buf(*this);
+        Convert(decl);
+        hoisted_records_ += std::move(buf).str();
+      }
+    }
+  }
+  for (auto *child : stmt->children()) {
+    HoistLocalClasses(child);
+  }
+}
+
 bool Converter::VisitReturnStmt(clang::ReturnStmt *stmt) {
   ScopedValue return_value(return_value_, stmt->getRetValue());
   auto return_type = curr_function_->getReturnType();
@@ -3896,7 +3942,7 @@ void Converter::ConvertTry(clang::CXXTryStmt *stmt,
         bool may_throw = var->getInit() &&
                          sema_->canThrow(var->getInit()) != clang::CT_Cannot;
         if (may_throw) {
-          StrCat("let _noexcept = ::libcc2rs::NoExcept::new();");
+          StrCat("let _noexcept = ::libcc2rs::NoExcept::copying();");
         }
         VisitVarDecl(var);
         if (may_throw) {
@@ -4168,6 +4214,7 @@ bool Converter::VisitIfStmt(clang::IfStmt *stmt) {
       stmt->getCond()->EvaluateAsBooleanCondition(taken, ctx_) &&
       stmt->getCond()->EvaluateAsRValue(constant, ctx_) &&
       !constant.HasSideEffects) {
+    HoistLocalClasses(taken ? stmt->getElse() : stmt->getThen());
     ConvertBody(taken ? stmt->getThen() : stmt->getElse());
     return false;
   }
@@ -5846,7 +5893,55 @@ void Converter::EmitCall(CallInfo &&info) {
   EmitArgList(info);
 }
 
+// A lambda with an explicit object parameter is both called and an argument.
+bool Converter::ConvertCallOfOwnArgument(clang::CallExpr *expr) {
+  auto *op_call = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr);
+  auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(
+      op_call ? op_call->getDirectCallee() : nullptr);
+  if (!method || !method->isExplicitObjectMemberFunction() ||
+      !method->getParent()->isLambda()) {
+    return false;
+  }
+  auto *object = op_call->getArg(0);
+  auto type = object->getType().getUnqualifiedType();
+  auto *record = type->getAsCXXRecordDecl();
+  auto *source = object->IgnoreImplicit();
+  if (auto *copy = clang::dyn_cast<clang::CXXConstructExpr>(source);
+      copy && copy->getConstructor()->isCopyOrMoveConstructor()) {
+    source = copy->getArg(0)->IgnoreImplicit();
+  }
+  if (!record ||
+      GetCallee(expr)->IgnoreParenCasts() != object->IgnoreParenCasts() ||
+      clang::isa<clang::DeclRefExpr, clang::MemberExpr>(
+          source->IgnoreParenCasts())) {
+    return false;
+  }
+  bool by_value = object->isPRValue();
+  auto *copy =
+      by_value
+          ? sema_->LookupCopyingConstructor(record, clang::Qualifiers::Const)
+          : nullptr;
+  if (by_value && !copy) {
+    return false;
+  }
+  ConvertInFullExpression([&] {
+    PushParen outer(*this);
+    PushBrace block(*this);
+    auto *bound = BindObject(object);
+    if (copy) {
+      bound = MakeConstructExpr(ctx_, type, copy, bound);
+    }
+    op_call->setArg(0, bound);
+    ConvertGenericCallExpr(op_call);
+    op_call->setArg(0, object);
+  });
+  return true;
+}
+
 void Converter::ConvertGenericCallExpr(clang::CallExpr *expr) {
+  if (ConvertCallOfOwnArgument(expr)) {
+    return;
+  }
   auto info = CollectCallInfo(expr);
   // The refcount model ends the borrows of the arguments with the call.
   bool block = !*keyword_unsafe_ || HoistsArgs(info);
@@ -7892,6 +7987,23 @@ void Converter::TruncateBitIntResult(const clang::Expr *expr, size_t start) {
   EmitFresh(TruncateToBitInt(expr->getType(), std::move(value)));
 }
 
+// The function that the pointer is to, if the expression names it.
+static clang::Expr *GetPointeeFunction(clang::Expr *pointer) {
+  if (!pointer->getType()->isFunctionPointerType()) {
+    return nullptr;
+  }
+  pointer = pointer->IgnoreParenImpCasts();
+  while (auto *unary = clang::dyn_cast<clang::UnaryOperator>(pointer)) {
+    if (unary->getOpcode() != clang::UO_Deref &&
+        unary->getOpcode() != clang::UO_AddrOf) {
+      return nullptr;
+    }
+    pointer = unary->getSubExpr()->IgnoreParenImpCasts();
+  }
+  auto *ref = clang::dyn_cast<clang::DeclRefExpr>(pointer);
+  return ref && clang::isa<clang::FunctionDecl>(ref->getDecl()) ? ref : nullptr;
+}
+
 bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {
   // Like an assignment.
   std::optional<PushExprKind> result;
@@ -7913,6 +8025,11 @@ bool Converter::VisitUnaryOperator(clang::UnaryOperator *expr) {
   auto opcode = expr->getOpcode();
   auto *sub_expr = expr->getSubExpr();
   if (opcode == clang::UO_Deref) {
+    // The callee `*F` of a template parameter F is the function `*&f`.
+    if (auto *function = GetPointeeFunction(sub_expr); function && isCallee()) {
+      Convert(function);
+      return false;
+    }
     HideNullPointer(sub_expr);
   }
   switch (opcode) {
@@ -8079,6 +8196,35 @@ bool Converter::ConvertLValueConditional(clang::ConditionalOperator *expr) {
   return false;
 }
 
+// Declares a reference to the object, which is evaluated once, and returns an
+// expression of it. A temporary ends with the full expression.
+clang::Expr *Converter::BindObject(clang::Expr *object) {
+  auto type = object->getType();
+  auto reference = ctx_.getLValueReferenceType(type);
+  auto loc = object->getExprLoc();
+  clang::DeclContext *context = curr_function_;
+  if (!context) {
+    context =
+        clang::BlockDecl::Create(ctx_, ctx_.getTranslationUnitDecl(), loc);
+  }
+  if (object->isPRValue()) {
+    object = new (ctx_) clang::MaterializeTemporaryExpr(type, object, false);
+  }
+  auto *var = clang::VarDecl::Create(
+      ctx_, context, loc, loc, &ctx_.Idents.get(NewTempName()), reference,
+      ctx_.getTrivialTypeSourceInfo(reference, loc), clang::SC_None);
+  bound_vars_[var] = {.by_value = false};
+  std::string pointer;
+  {
+    PushExprKind push(*this, ExprKind::Object);
+    pointer = MakeFresh(ConvertPointerReceiver(
+        object, ToString(ctx_.getPointerType(type)), {}));
+  }
+  StrCat(std::format("let {} = {};", GetNamedDeclAsString(var), pointer));
+  return clang::DeclRefExpr::Create(ctx_, {}, {}, var, false, loc, type,
+                                    clang::VK_LValue);
+}
+
 // `a ?: b` of GNU C evaluates a once.
 bool Converter::VisitBinaryConditionalOperator(
     clang::BinaryConditionalOperator *expr) {
@@ -8091,12 +8237,31 @@ bool Converter::VisitBinaryConditionalOperator(
     Convert(conditional);
     return false;
   }
+  // The place is that of a pointer, which the block can have as its value.
+  if (expr->isLValue() && !isAddrOf() && !isVoid() &&
+      (isLValue() || (expr->getType()->isRecordType() &&
+                      !expr->getType().isTriviallyCopyableType(ctx_)))) {
+    Convert(MakeDeref(ctx_, clang::UnaryOperator::Create(
+                                ctx_, expr, clang::UO_AddrOf,
+                                ctx_.getPointerType(expr->getType()),
+                                clang::VK_PRValue, clang::OK_Ordinary,
+                                expr->getExprLoc(), false,
+                                clang::FPOptionsOverride())));
+    return false;
+  }
+  auto *value = expr->getOpaqueValue();
+  if (common->isGLValue() && common->getType()->isRecordType()) {
+    PushBrace block(*this);
+    opaque_objects_[value] = BindObject(common);
+    value->setValueKind(clang::VK_LValue);
+    Convert(conditional);
+    return false;
+  }
   PushBrace block(*this);
   auto name = NewTempName();
   StrCat(std::format("let {}{} = {};",
                      common->getType()->isRecordType() ? "mut " : "", name,
                      ConvertFreshRValue(common)));
-  auto *value = expr->getOpaqueValue();
   opaque_values_[value] =
       common->getType()->isPointerType() ? name + ".clone()" : name;
   Convert(conditional);
@@ -8238,7 +8403,10 @@ std::string Converter::ConvertDeclRef(clang::Expr *expr,
   }
 
   if (auto *var = clang::dyn_cast<clang::VarDecl>(decl);
-      var && IsGlobalVar(var)) {
+      var && IsLibraryConstant(var)) {
+    references_.insert(var);
+    library_constants_.insert(var);
+  } else if (var && IsGlobalVar(var)) {
     WarnIfUnmapped(var);
   }
   if (auto *var = clang::dyn_cast<clang::VarDecl>(decl);
@@ -8786,6 +8954,10 @@ bool Converter::VisitOpaqueValueExpr(clang::OpaqueValueExpr *expr) {
   }
   if (auto value = opaque_values_.find(expr); value != opaque_values_.end()) {
     EmitFresh(value->second);
+    return false;
+  }
+  if (auto *object = opaque_objects_.lookup(expr)) {
+    Convert(object);
     return false;
   }
   // The common expression of an array init loop uses the indices of the
@@ -9482,7 +9654,8 @@ bool Converter::VisitGNUNullExpr(clang::GNUNullExpr *expr) {
 
 bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
   auto pointee = std::exchange(new_pointee_, std::nullopt);
-  if (ConvertOwnNew(expr) || ConvertNewInStorage(expr)) {
+  if (ConvertOwnNew(expr) || ConvertNewOfList(expr) ||
+      ConvertNewInStorage(expr)) {
     return false;
   }
   if (expr->isArray()) {
@@ -9492,7 +9665,7 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
       StrCat("libcc2rs::leak_array(");
     }
     if (auto *init = llvm::dyn_cast_or_null<clang::InitListExpr>(
-            expr->getInitializer())) {
+            GetNewInitializer(ctx_, expr))) {
       StrCat(std::format("Box::leak(Box::new({}))", ConvertFreshRValue(init)));
     } else if (auto *construct = GetArrayNewElementConstruct(ctx_, expr);
                construct &&
@@ -10660,6 +10833,15 @@ bool Converter::VisitCXXDefaultInitExpr(clang::CXXDefaultInitExpr *expr) {
 bool Converter::VisitPredefinedExpr(clang::PredefinedExpr *expr) {
   Convert(expr->getFunctionName());
   return false;
+}
+
+bool Converter::TraverseClassTemplateSpecializationDecl(
+    clang::ClassTemplateSpecializationDecl *decl) {
+  if (decl->isExplicitSpecialization() && IsUserDefinedDecl(decl) &&
+      !IsUserDefinedDecl(decl->getSpecializedTemplate())) {
+    VisitCXXRecordDecl(decl);
+  }
+  return true;
 }
 
 bool Converter::VisitClassTemplateDecl(clang::ClassTemplateDecl *decl) {
@@ -11976,7 +12158,18 @@ void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
 std::vector<const char *>
 Converter::GetMemberwiseMethods(const clang::RecordDecl *decl) {
   auto methods = GetDerivedCopyOrMoves(decl);
-  if (RecordDerivesTriviallyCopyable(decl)) {
+  // An assignment that calls a pure one of a base can't be used.
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
+  bool pure = cxx && cxx->hasDefinition() &&
+              llvm::any_of(cxx->bases(), [](const auto &base) {
+                auto *record = base.getType()->getAsCXXRecordDecl();
+                return record &&
+                       llvm::any_of(record->methods(), [](const auto *method) {
+                         return method->isCopyAssignmentOperator() &&
+                                method->isPureVirtual() && !method->hasBody();
+                       });
+              });
+  if (pure || RecordDerivesTriviallyCopyable(decl)) {
     // Which has the assignments.
     std::erase_if(methods, [](llvm::StringRef method) {
       return method == kCopyAssignable.method ||
@@ -12178,7 +12371,7 @@ void Converter::ConvertAddrOf(clang::Expr *expr, clang::QualType pointer_type) {
     }
   }
   auto *cond =
-      clang::dyn_cast<clang::ConditionalOperator>(expr->IgnoreParens());
+      clang::dyn_cast<clang::AbstractConditionalOperator>(expr->IgnoreParens());
   if (IsReferenceType(expr) || IsStringLiteralExpr(expr) ||
       pointer_type->isFunctionPointerType() || (cond && cond->isLValue())) {
     PushExprKind push(*this, ExprKind::AddrOf);

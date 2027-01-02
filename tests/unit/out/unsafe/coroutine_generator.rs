@@ -188,8 +188,6 @@ impl std_bad_alloc {
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
     }
 }
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -402,7 +400,7 @@ impl Gen {
             temporary!(__tmp_0: *mut ::libc::c_void = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_0 = std::ptr::null_mut());
-                exchange_1(LvalueRef::bind(&mut (*o).h), RvalueRef::bind(&mut __tmp_0))
+                exchange_0(LvalueRef::bind(&mut (*o).h), RvalueRef::bind(&mut __tmp_0))
             }
         });
     }
@@ -445,7 +443,7 @@ impl Destructible for T {
         libc::printf(c"-%s ".as_ptr() as *const libc::c_char, (*this).n);
     }
 }
-pub unsafe fn g_2(__return: *mut Gen, mut n: i32) {
+pub unsafe fn g_1(__return: *mut Gen, mut n: i32) {
     let __promise = Box::leak(Box::new(Gen_promise_type { v: n })) as *mut Gen_promise_type;
     let __frame = ::libcc2rs::coroutine::Handle::create((__promise) as *mut ::libc::c_void);
     Gen_promise_type::get_return_object(LvalueRef::bind(&raw mut (*__promise)), __return);
@@ -544,7 +542,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        object!(x, Gen, |x| g_2(x, 3,));
+        object!(x, Gen, |x| g_1(x, 3,));
         'loop_: while Gen::next(LvalueRef::bind(&raw mut x)) {
             libc::printf(
                 c"%d ".as_ptr() as *const libc::c_char,
@@ -558,13 +556,13 @@ unsafe fn main_0() -> i32 {
         libc::printf(c"\n".as_ptr() as *const libc::c_char);
     }
     {
-        object!(x, Gen, |x| g_2(x, 3,));
+        object!(x, Gen, |x| g_1(x, 3,));
         Gen::next(LvalueRef::bind(&raw mut x));
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     0
 }
-pub unsafe fn exchange_1(
+pub unsafe fn exchange_0(
     object: LvalueRef<std_coroutine_handle_Gen_promise_type_>,
     value: RvalueRef<*mut ::libc::c_void>,
 ) -> std_coroutine_handle_Gen_promise_type_ {
@@ -577,16 +575,16 @@ pub unsafe fn exchange_1(
     );
     return old;
 }
-pub unsafe fn current_new_handler_3() -> LvalueRef<Option<unsafe fn()>> {
-    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut handler_4)));
+pub unsafe fn current_new_handler_2() -> LvalueRef<Option<unsafe fn()>> {
+    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut handler_3)));
 }
-pub unsafe fn get_new_handler_5() -> Option<unsafe fn()> {
+pub unsafe fn get_new_handler_4() -> Option<unsafe fn()> {
     let _noexcept = ::libcc2rs::NoExcept::new();
-    return *((current_new_handler_3()).as_ptr() as *mut Option<unsafe fn()>);
+    return *((current_new_handler_2()).as_ptr() as *mut Option<unsafe fn()>);
 }
-static mut handler_4: std::cell::LazyCell<Option<unsafe fn()>> =
+static mut handler_3: std::cell::LazyCell<Option<unsafe fn()>> =
     std::cell::LazyCell::new(|| unsafe { None });
-pub unsafe fn throwing___throw_bad_alloc_6() {
+pub unsafe fn throwing___throw_bad_alloc_5() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
@@ -602,7 +600,7 @@ pub unsafe fn throwing___throw_bad_alloc_6() {
         ],
     );
 }
-pub unsafe fn throwing_operator_New_7(mut size: usize) -> *mut ::libc::c_void {
+pub unsafe fn throwing_operator_New_6(mut size: usize) -> *mut ::libc::c_void {
     'loop_: while true {
         let mut p: *mut ::libc::c_void = if ((size) >> (47)) == (0_usize) {
             c_malloc(if (size) != (0_usize) { size } else { 1_usize })
@@ -612,16 +610,12 @@ pub unsafe fn throwing_operator_New_7(mut size: usize) -> *mut ::libc::c_void {
         if !((p).is_null()) {
             return p;
         }
-        let mut handler: Option<unsafe fn()> = get_new_handler_5();
+        let mut handler: Option<unsafe fn()> = get_new_handler_4();
         if (handler).is_none() {
-            throwing___throw_bad_alloc_6();
+            throwing___throw_bad_alloc_5();
         }
         (handler).unwrap()();
     }
     panic!("ub: non-void function does not return a value")
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

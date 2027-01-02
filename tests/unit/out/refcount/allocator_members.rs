@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -317,12 +313,12 @@ impl Destructible for std___control_block {
         Self::delete_virtual(this)
     }
 }
-pub fn __destroy_shared_1(allocator: LvalueRef<MyAlloc_int_>, mut p: Ptr<i32>) {
+pub fn __destroy_shared_0(allocator: LvalueRef<MyAlloc_int_>, mut p: Ptr<i32>) {
     let allocator = allocator.as_pointer();
     {
         {
             {
-                allocator_traits_destroy_2(LvalueRef::bind((allocator).clone()), (p).clone())
+                allocator_traits_destroy_1(LvalueRef::bind((allocator).clone()), (p).clone())
             };
         }
     }
@@ -341,13 +337,13 @@ impl std___allocated_block_int__MyAlloc_int___std___value_initialize_ {
         ));
         field!(this, allocator_).write((*allocator.upgrade().deref()).clone());
         field!(this, pointer_).write({
-            allocator_traits_allocate_3(LvalueRef::bind(field_ptr!(this, allocator_)), 1_usize)
+            allocator_traits_allocate_2(LvalueRef::bind(field_ptr!(this, allocator_)), 1_usize)
         });
         field!(this, size_).write(0_usize);
         field!(this, capacity_).write(1_usize);
         match ::libcc2rs::catch::<()>(&["..."], || {
             {
-                allocator_traits_construct_4(LvalueRef::bind(field_ptr!(this, allocator_)), {
+                allocator_traits_construct_3(LvalueRef::bind(field_ptr!(this, allocator_)), {
                     std___allocated_block_int__MyAlloc_int___std___value_initialize_::get(
                         LvalueRef::bind(this.clone()),
                     )
@@ -369,6 +365,11 @@ impl std___allocated_block_int__MyAlloc_int___std___value_initialize_ {
         };
     }
 }
+thread_local!(
+    static units_4: Value<usize> = Rc::new(RefCell::new(
+        (::std::mem::size_of::<i32>() as usize).wrapping_div(::std::mem::size_of::<i32>() as usize),
+    ));
+);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -480,14 +481,14 @@ impl std___allocated_block_int__MyAlloc_int___std___value_initialize_ {
     }
     pub fn get(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
         let this = this.const_cast();
-        return {
-            std___allocated_block_int__MyAlloc_int___std___value_initialize_::__address(
-                field!(this, pointer_).cloned(),
-            )
-        };
-    }
-    fn __address(mut pointer: Ptr<i32>) -> Ptr<i32> {
-        return pointer;
+        {
+            return {
+                std___allocated_block_int__MyAlloc_int___std___value_initialize_::__address_5_int(
+                    field!(this, pointer_).cloned(),
+                )
+            };
+        }
+        panic!("ub: non-void function does not return a value")
     }
     fn clear(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -496,7 +497,7 @@ impl std___allocated_block_int__MyAlloc_int___std___value_initialize_ {
                 __v.prefix_dec();
             });
             {
-                __destroy_shared_1(
+                __destroy_shared_0(
                     LvalueRef::bind(field_ptr!(this, allocator_)),
                     ({
                         std___allocated_block_int__MyAlloc_int___std___value_initialize_::get(
@@ -511,7 +512,7 @@ impl std___allocated_block_int__MyAlloc_int___std___value_initialize_ {
             allocator_traits_deallocate_5(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 field!(this, pointer_).cloned(),
-                field!(this, capacity_).read(),
+                (field!(this, capacity_).read()).wrapping_mul(1 as usize),
             )
         });
     }
@@ -548,6 +549,9 @@ impl std___allocated_block_int__MyAlloc_int___std___value_initialize_ {
         field!(this, pointer_).write({ (*_a0.upgrade().deref()).pointer_.clone() });
         field!(this, size_).write({ (*_a0.upgrade().deref()).size_ });
         field!(this, capacity_).write({ (*_a0.upgrade().deref()).capacity_ });
+    }
+    fn __address_5_int(mut pointer: Ptr<i32>) -> Ptr<i32> {
+        return pointer;
     }
 }
 pub fn allocate_shared_6(
@@ -689,7 +693,7 @@ pub fn allocator_max_size_9(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
     return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
         .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
 }
-pub fn allocator_traits_allocate_3(
+pub fn allocator_traits_allocate_2(
     allocator: LvalueRef<MyAlloc_int_>,
     mut size: usize,
 ) -> Ptr<i32> {
@@ -750,7 +754,7 @@ pub fn __allocator_construct_12(
         MyAlloc_int_::construct(LvalueRef::bind((allocator).clone()), (object).clone())
     };
 }
-pub fn allocator_traits_construct_4(allocator: LvalueRef<MyAlloc_int_>, mut object: Ptr<i32>) {
+pub fn allocator_traits_construct_3(allocator: LvalueRef<MyAlloc_int_>, mut object: Ptr<i32>) {
     let allocator = allocator.as_pointer();
     {
         __allocator_construct_12(0, LvalueRef::bind((allocator).clone()), (object).clone())
@@ -766,25 +770,12 @@ pub fn __allocator_destroy_13(
         MyAlloc_int_::destroy(LvalueRef::bind((allocator).clone()), (object).clone())
     };
 }
-pub fn allocator_traits_destroy_2(allocator: LvalueRef<MyAlloc_int_>, mut object: Ptr<i32>) {
+pub fn allocator_traits_destroy_1(allocator: LvalueRef<MyAlloc_int_>, mut object: Ptr<i32>) {
     let allocator = allocator.as_pointer();
     {
         __allocator_destroy_13(0, LvalueRef::bind((allocator).clone()), (object).clone())
     };
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_shared_ptr_int_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_int_::copy_assign is never defined")
@@ -796,5 +787,5 @@ impl MoveAssignable for std_shared_ptr_int_ {
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
+    let _ = units_4.with(|_| ());
 }

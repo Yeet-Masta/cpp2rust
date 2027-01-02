@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -21,7 +17,7 @@ pub struct p3_arrow_star_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
-pub fn test_1() {
+pub fn test_0() {
     let mut pm: DataMemberPointer =
         DataMemberPointer::from_offset(offset_of_field!(p3_arrow_star_HasTwoInts, second) as isize);
     let obj: Value<p3_arrow_star_HasTwoInts> = Rc::new(RefCell::new(p3_arrow_star_HasTwoInts {
@@ -45,43 +41,43 @@ pub struct p4_object_expression_sequenced_first_HasValue {
     pub value: i32,
 }
 thread_local!(
-    pub static sequence_2: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static sequence_1: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static object_stamp_3: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static object_stamp_2: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static member_stamp_4: Value<i32> = Rc::new(RefCell::new(0_i32));
+    pub static member_stamp_3: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 thread_local!(
-    pub static object_5: Value<p4_object_expression_sequenced_first_HasValue> = Rc::new(
+    pub static object_4: Value<p4_object_expression_sequenced_first_HasValue> = Rc::new(
         RefCell::new(p4_object_expression_sequenced_first_HasValue { value: 7 }),
     );
 );
-pub fn select_object_6() -> LvalueRef<p4_object_expression_sequenced_first_HasValue> {
-    object_stamp_3.with(|rc| {
-        *rc.borrow_mut() = { *(*sequence_2.with(Value::clone).borrow_mut()).prefix_inc() }
+pub fn select_object_5() -> LvalueRef<p4_object_expression_sequenced_first_HasValue> {
+    object_stamp_2.with(|rc| {
+        *rc.borrow_mut() = { *(*sequence_1.with(Value::clone).borrow_mut()).prefix_inc() }
     });
-    return LvalueRef::bind(object_5.with(|v| v.as_pointer()));
+    return LvalueRef::bind(object_4.with(|v| v.as_pointer()));
 }
-pub fn select_member_7() -> DataMemberPointer {
-    member_stamp_4.with(|rc| {
-        *rc.borrow_mut() = { *(*sequence_2.with(Value::clone).borrow_mut()).prefix_inc() }
+pub fn select_member_6() -> DataMemberPointer {
+    member_stamp_3.with(|rc| {
+        *rc.borrow_mut() = { *(*sequence_1.with(Value::clone).borrow_mut()).prefix_inc() }
     });
     return DataMemberPointer::from_offset(offset_of_field!(
         p4_object_expression_sequenced_first_HasValue,
         value
     ) as isize);
 }
-pub fn test_8() {
+pub fn test_7() {
     assert!(
-        ((({ select_object_6() }).as_pointer())
-            .member::<i32>({ select_member_7() })
+        ((({ select_object_5() }).as_pointer())
+            .member::<i32>({ select_member_6() })
             .read())
             == 7
     );
-    assert!(object_stamp_3.with(|rc| *rc.borrow()) == 1);
-    assert!(member_stamp_4.with(|rc| *rc.borrow()) == 2);
+    assert!(object_stamp_2.with(|rc| *rc.borrow()) == 1);
+    assert!(member_stamp_3.with(|rc| *rc.borrow()) == 2);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -94,7 +90,7 @@ pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
     #[offset(4)]
     pub second: i32,
 }
-pub fn test_9() {
+pub fn test_8() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
         p6_data_member_of_lvalue_is_lvalue_HasTwoInts,
         second
@@ -112,10 +108,10 @@ pub fn test_9() {
     assert!({ (*obj.borrow()).first } == 3);
 }
 thread_local!(
-    pub static copyCount_10: Value<i32> = Rc::new(RefCell::new(0));
+    pub static copyCount_9: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static moveCount_11: Value<i32> = Rc::new(RefCell::new(0));
+    pub static moveCount_10: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -128,14 +124,14 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
     ) {
         let _a0 = _a0.const_cast();
-        (*copyCount_10.with(Value::clone).borrow_mut()).prefix_inc();
+        (*copyCount_9.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(
         this: Ptr<Self>,
         _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
     ) {
         let _a0 = _a0.as_pointer();
-        (*moveCount_11.with(Value::clone).borrow_mut()).prefix_inc();
+        (*moveCount_10.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 #[derive(TypeTraits)]
@@ -169,7 +165,7 @@ impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
         );
     }
 }
-pub fn test_12() {
+pub fn test_11() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
         p6_data_member_of_rvalue_is_xvalue_HoldsCounted,
         member
@@ -184,8 +180,8 @@ pub fn test_12() {
                 .member::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>(pm)
         ))
     );
-    assert!(copyCount_10.with(|rc| *rc.borrow()) == 1);
-    assert!(moveCount_11.with(|rc| *rc.borrow()) == 0);
+    assert!(copyCount_9.with(|rc| *rc.borrow()) == 1);
+    assert!(moveCount_10.with(|rc| *rc.borrow()) == 0);
     object!(
         from_xvalue,
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(RvalueRef::bind(
@@ -193,8 +189,8 @@ pub fn test_12() {
                 .member::<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>(pm)
         ))
     );
-    assert!(copyCount_10.with(|rc| *rc.borrow()) == 1);
-    assert!(moveCount_11.with(|rc| *rc.borrow()) == 1);
+    assert!(copyCount_9.with(|rc| *rc.borrow()) == 1);
+    assert!(moveCount_10.with(|rc| *rc.borrow()) == 1);
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -202,42 +198,24 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_1()
+        test_0()
+    };
+    {
+        test_7()
     };
     {
         test_8()
     };
     {
-        test_9()
-    };
-    {
-        test_12()
+        test_11()
     };
     return 0;
 }
-thread_local!(
-    pub static disable_sized_range_13: Value<bool> = Rc::new(RefCell::new(false));
-);
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = sequence_2.with(|_| ());
-    let _ = object_stamp_3.with(|_| ());
-    let _ = member_stamp_4.with(|_| ());
-    let _ = object_5.with(|_| ());
-    let _ = copyCount_10.with(|_| ());
-    let _ = moveCount_11.with(|_| ());
-    let _ = disable_sized_range_13.with(|_| ());
+    let _ = sequence_1.with(|_| ());
+    let _ = object_stamp_2.with(|_| ());
+    let _ = member_stamp_3.with(|_| ());
+    let _ = object_4.with(|_| ());
+    let _ = copyCount_9.with(|_| ());
+    let _ = moveCount_10.with(|_| ());
 }

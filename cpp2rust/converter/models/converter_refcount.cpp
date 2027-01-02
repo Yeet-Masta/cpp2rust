@@ -2663,12 +2663,13 @@ std::string ConverterRefCount::ReadPlace(std::string_view ptr,
 
 bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
   auto pointee = std::exchange(new_pointee_, std::nullopt);
-  if (ConvertOwnNew(expr) || ConvertNewInStorage(expr)) {
+  if (ConvertOwnNew(expr) || ConvertNewOfList(expr) ||
+      ConvertNewInStorage(expr)) {
     return false;
   }
   if (expr->isArray()) {
     if (auto *init = llvm::dyn_cast_or_null<clang::InitListExpr>(
-            expr->getInitializer())) {
+            GetNewInitializer(ctx_, expr))) {
       StrCat("Ptr::alloc_array(");
       PushConversionKind push(*this, ConversionKind::FullRefCount);
       StrCat(ConvertFreshRValue(init));
@@ -2766,6 +2767,15 @@ std::string ConverterRefCount::GetReinterpretCast(clang::QualType pointee,
 
 std::string ConverterRefCount::ConvertReinterpretCast(clang::QualType type) {
   return GetReinterpretCast(type->getPointeeType(), ConvertPointeeType(type));
+}
+
+std::string ConverterRefCount::AllocateElements(clang::QualType type) {
+  PushConversionKind push(*this, type->isArrayType() ? ConversionKind::Pointee
+                                                     : ConversionKind::Unboxed);
+  return std::format(
+      "Ptr::alloc_array((0..__n).map(|_| <{0} as ZeroInitialization>"
+      "::zero_init()).collect::<Box<[{0}]>>())",
+      ToString(type));
 }
 
 std::string ConverterRefCount::CreateNewStorage(clang::CXXNewExpr *expr) {

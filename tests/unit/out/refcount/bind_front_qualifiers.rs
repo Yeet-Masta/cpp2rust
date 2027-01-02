@@ -174,10 +174,6 @@ impl std_ranges_greater_equal {
         };
     }
 }
-thread_local!(
-    pub static in_place_index_4: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -265,7 +261,7 @@ impl std___cpp2rust_partial_true__F_ {
     ) -> i32 {
         let self_ = self_.as_pointer();
         {
-            return { invoke_5(LvalueRef::bind(field_ptr!(self_, __f))) };
+            return { invoke_4(LvalueRef::bind(field_ptr!(self_, __f))) };
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -275,7 +271,7 @@ impl std___cpp2rust_partial_true__F_ {
     ) -> i32 {
         let self_ = self_.const_cast();
         {
-            return { invoke_6(LvalueRef::bind(field_ptr!(self_, __f))) };
+            return { invoke_5(LvalueRef::bind(field_ptr!(self_, __f))) };
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -285,7 +281,7 @@ impl std___cpp2rust_partial_true__F_ {
     ) -> i32 {
         let self_ = self_.as_pointer();
         {
-            return { invoke_7(RvalueRef::bind(field_ptr!(self_, __f))) };
+            return { invoke_6(RvalueRef::bind(field_ptr!(self_, __f))) };
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -295,7 +291,7 @@ impl std___cpp2rust_partial_true__F_ {
     ) -> i32 {
         let self_ = self_.const_cast();
         {
-            return { invoke_8(RvalueRef::bind(field_ptr!(self_, __f))) };
+            return { invoke_7(RvalueRef::bind(field_ptr!(self_, __f))) };
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -327,7 +323,7 @@ impl std___cpp2rust_partial_true__F_ {
         };
     }
 }
-pub fn bind_front_9(f: RvalueRef<F>) -> std___cpp2rust_partial_true__F_ {
+pub fn bind_front_8(f: RvalueRef<F>) -> std___cpp2rust_partial_true__F_ {
     let f = f.as_pointer();
     return {
         let __v: Value<std___cpp2rust_partial_true__F_> =
@@ -600,7 +596,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_26: Value<F > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_26 = Rc::new(RefCell::new(<F>::default())));
-            bind_front_9(RvalueRef::bind(__tmp_26.as_pointer()))
+            bind_front_8(RvalueRef::bind(__tmp_26.as_pointer()))
         }
     }));
     let cg: Value<std___cpp2rust_partial_true__F_> = Rc::new(RefCell::new(*g.borrow()));
@@ -697,16 +693,16 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let __decomp_10: Ptr<(Value<Ptr<Node>>, Value<i32>)> =
+            let __decomp_9: Ptr<(Value<Ptr<Node>>, Value<i32>)> =
                 (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer();
             let node: Ptr<Ptr<Node>> = {
-                (*__decomp_10.upgrade().deref())
+                (*__decomp_9.upgrade().deref())
                     .get_value::<0>()
                     .as_pointer()
             };
             let k: Ptr<i32> = {
-                (*__decomp_10.upgrade().deref())
+                (*__decomp_9.upgrade().deref())
                     .get_value::<1>()
                     .as_pointer()
             };
@@ -733,19 +729,19 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn invoke_5(f: LvalueRef<F>) -> i32 {
+pub fn invoke_4(f: LvalueRef<F>) -> i32 {
     let f = f.as_pointer();
     return { __invoke_0(LvalueRef::bind((f).clone())) };
 }
-pub fn invoke_6(f: LvalueRef<Const<F>>) -> i32 {
+pub fn invoke_5(f: LvalueRef<Const<F>>) -> i32 {
     let f = f.const_cast();
     return { __invoke_1(LvalueRef::bind((f).clone())) };
 }
-pub fn invoke_7(f: RvalueRef<F>) -> i32 {
+pub fn invoke_6(f: RvalueRef<F>) -> i32 {
     let f = f.as_pointer();
     return { __invoke_2(RvalueRef::bind((f).clone())) };
 }
-pub fn invoke_8(f: RvalueRef<Const<F>>) -> i32 {
+pub fn invoke_7(f: RvalueRef<Const<F>>) -> i32 {
     let f = f.const_cast();
     return { __invoke_3(RvalueRef::bind((f).clone())) };
 }
@@ -776,19 +772,4 @@ impl
         });
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_4.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

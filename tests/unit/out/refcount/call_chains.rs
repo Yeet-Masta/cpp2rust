@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -21,7 +17,7 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
-pub fn operator_shl_1(out: LvalueRef<Stream>, p: LvalueRef<Const<Point>>) -> LvalueRef<Stream> {
+pub fn operator_shl_0(out: LvalueRef<Stream>, p: LvalueRef<Const<Point>>) -> LvalueRef<Stream> {
     let out = out.as_pointer();
     let p = p.const_cast();
     return LvalueRef::bind({
@@ -64,18 +60,18 @@ pub struct Line {
     #[array_len(7)]
     pub points: Box<[Point]>,
 }
-pub fn operator_shl_2(out: LvalueRef<Stream>, line: LvalueRef<Const<Line>>) -> LvalueRef<Stream> {
+pub fn operator_shl_1(out: LvalueRef<Stream>, line: LvalueRef<Const<Line>>) -> LvalueRef<Stream> {
     let out = out.as_pointer();
     let line = line.const_cast();
     {
         let __chain0: Ptr<Stream> = ({
-            operator_shl_1(
+            operator_shl_0(
                 LvalueRef::bind(
                     match (({
-                        operator_shl_1(
+                        operator_shl_0(
                             LvalueRef::bind(
                                 match (({
-                                    operator_shl_1(
+                                    operator_shl_0(
                                         LvalueRef::bind((out).clone()),
                                         LvalueRef::bind(
                                             array_field_ptr!(line, points).offset((0) as isize),
@@ -112,13 +108,13 @@ pub fn operator_shl_2(out: LvalueRef<Stream>, line: LvalueRef<Const<Line>>) -> L
         })
         .as_pointer();
         let __chain1: Ptr<Stream> = ({
-            operator_shl_1(
+            operator_shl_0(
                 LvalueRef::bind(
                     match (({
-                        operator_shl_1(
+                        operator_shl_0(
                             LvalueRef::bind(
                                 match (({
-                                    operator_shl_1(
+                                    operator_shl_0(
                                         LvalueRef::bind({
                                             __chain0.with_mut(|__v: &mut Stream| {
                                                 __v.put_c_string(
@@ -163,7 +159,7 @@ pub fn operator_shl_2(out: LvalueRef<Stream>, line: LvalueRef<Const<Line>>) -> L
         .as_pointer();
         return LvalueRef::bind(
             ({
-                operator_shl_1(
+                operator_shl_0(
                     LvalueRef::bind({
                         __chain1.with_mut(|__v: &mut Stream| {
                             __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"->")))
@@ -335,7 +331,7 @@ impl Destructible for Noisy {
         };
     }
 }
-pub fn operator_shl_4(out: LvalueRef<Stream>, noisy: LvalueRef<Const<Noisy>>) -> LvalueRef<Stream> {
+pub fn operator_shl_3(out: LvalueRef<Stream>, noisy: LvalueRef<Const<Noisy>>) -> LvalueRef<Stream> {
     let out = out.as_pointer();
     let noisy = noisy.const_cast();
     return LvalueRef::bind({
@@ -349,7 +345,7 @@ pub fn operator_shl_4(out: LvalueRef<Stream>, noisy: LvalueRef<Const<Noisy>>) ->
         }
     });
 }
-pub fn next_5(i: LvalueRef<i32>) -> i32 {
+pub fn next_4(i: LvalueRef<i32>) -> i32 {
     let i = i.as_pointer();
     return i.with_mut(|__v| __v.prefix_inc().clone());
 }
@@ -370,7 +366,7 @@ fn main_0() -> i32 {
         ]),
     }));
     match (({
-        operator_shl_2(
+        operator_shl_1(
             LvalueRef::bind(libcc2rs::cout()),
             LvalueRef::bind(line.as_pointer()),
         )
@@ -392,11 +388,11 @@ fn main_0() -> i32 {
                     let _out: Ptr<Stream> = match (({
                         temporary!(
                             __tmp_18 = Rc::new(RefCell::new(Point {
-                                x: ({ next_5(LvalueRef::bind(i.as_pointer()),) }),
+                                x: ({ next_4(LvalueRef::bind(i.as_pointer()),) }),
                                 y: 0,
                             }))
                         );
-                        operator_shl_1(
+                        operator_shl_0(
                             LvalueRef::bind(libcc2rs::cout()),
                             LvalueRef::bind(__tmp_18.as_pointer()),
                         )
@@ -410,11 +406,11 @@ fn main_0() -> i32 {
                     };
                     temporary!(
                         __tmp_19 = Rc::new(RefCell::new(Point {
-                            x: ({ next_5(LvalueRef::bind(i.as_pointer()),) }),
+                            x: ({ next_4(LvalueRef::bind(i.as_pointer()),) }),
                             y: 0,
                         }))
                     );
-                    operator_shl_1(
+                    operator_shl_0(
                         LvalueRef::bind(_out),
                         LvalueRef::bind(__tmp_19.as_pointer()),
                     )
@@ -428,11 +424,11 @@ fn main_0() -> i32 {
                 };
                 temporary!(
                     __tmp_20 = Rc::new(RefCell::new(Point {
-                        x: ({ next_5(LvalueRef::bind(i.as_pointer()),) }),
+                        x: ({ next_4(LvalueRef::bind(i.as_pointer()),) }),
                         y: 0,
                     }))
                 );
-                operator_shl_1(
+                operator_shl_0(
                     LvalueRef::bind(_out),
                     LvalueRef::bind(__tmp_20.as_pointer()),
                 )
@@ -452,11 +448,11 @@ fn main_0() -> i32 {
                         };
                         temporary!(
                             __tmp_24 = Rc::new(RefCell::new(Point {
-                                x: ({ next_5(LvalueRef::bind(i.as_pointer()),) }),
+                                x: ({ next_4(LvalueRef::bind(i.as_pointer()),) }),
                                 y: 0,
                             }))
                         );
-                        operator_shl_1(
+                        operator_shl_0(
                             LvalueRef::bind(_out),
                             LvalueRef::bind(__tmp_24.as_pointer()),
                         )
@@ -470,11 +466,11 @@ fn main_0() -> i32 {
                     };
                     temporary!(
                         __tmp_25 = Rc::new(RefCell::new(Point {
-                            x: ({ next_5(LvalueRef::bind(i.as_pointer()),) }),
+                            x: ({ next_4(LvalueRef::bind(i.as_pointer()),) }),
                             y: 0,
                         }))
                     );
-                    operator_shl_1(
+                    operator_shl_0(
                         LvalueRef::bind(_out),
                         LvalueRef::bind(__tmp_25.as_pointer()),
                     )
@@ -488,11 +484,11 @@ fn main_0() -> i32 {
                 };
                 temporary!(
                     __tmp_26 = Rc::new(RefCell::new(Point {
-                        x: ({ next_5(LvalueRef::bind(i.as_pointer()),) }),
+                        x: ({ next_4(LvalueRef::bind(i.as_pointer()),) }),
                         y: 0,
                     }))
                 );
-                operator_shl_1(
+                operator_shl_0(
                     LvalueRef::bind(_out),
                     LvalueRef::bind(__tmp_26.as_pointer()),
                 )
@@ -739,14 +735,14 @@ fn main_0() -> i32 {
         match (({
             let _out: Ptr<Stream> = ({
                 temporary!(__tmp_40 = Rc::new(RefCell::new(Noisy { id: 1 })));
-                operator_shl_4(
+                operator_shl_3(
                     LvalueRef::bind(libcc2rs::cout()),
                     LvalueRef::bind(__tmp_40.as_pointer()),
                 )
             })
             .as_pointer();
             temporary!(__tmp_41 = Rc::new(RefCell::new(Noisy { id: 2 })));
-            operator_shl_4(
+            operator_shl_3(
                 LvalueRef::bind(_out),
                 LvalueRef::bind(__tmp_41.as_pointer()),
             )
@@ -760,19 +756,4 @@ fn main_0() -> i32 {
     };
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

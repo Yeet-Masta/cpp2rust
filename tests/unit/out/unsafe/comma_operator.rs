@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -35,11 +33,11 @@ impl Counted {
         (&raw mut (*this).value).write(((*other).value) + (100));
     }
 }
-pub unsafe fn twice_1(v: LvalueRef<Const<i64>>) -> i64 {
+pub unsafe fn twice_0(v: LvalueRef<Const<i64>>) -> i64 {
     let v = v.as_ptr() as *const i64;
     return (*v) * (2_i64);
 }
-pub unsafe fn sum_2(p: LvalueRef<Const<Pair>>) -> i32 {
+pub unsafe fn sum_1(p: LvalueRef<Const<Pair>>) -> i32 {
     let p = p.as_ptr() as *const Pair;
     return ((*p).first) + ((*p).second);
 }
@@ -122,12 +120,12 @@ unsafe fn main_0() -> i32 {
         assert!(
             ({
                 temporary!(__tmp_0 = a as i64);
-                twice_1(LvalueRef::bind(&mut __tmp_0))
+                twice_0(LvalueRef::bind(&mut __tmp_0))
             }) == (10_i64)
         )
     };
     assert!(
-        (sum_2(LvalueRef::bind(
+        (sum_1(LvalueRef::bind(
             &(*({
                 a = 7;
                 &mut p1
@@ -143,8 +141,4 @@ unsafe fn main_0() -> i32 {
     assert!((c.value) == (4));
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

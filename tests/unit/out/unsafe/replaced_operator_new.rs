@@ -170,16 +170,14 @@ impl std_bad_alloc {
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
     }
 }
-pub static mut in_place_index_1: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub static mut news_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut deletes_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut bytes_4: std::cell::LazyCell<usize> =
+pub static mut news_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut deletes_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut bytes_3: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { 0_usize });
-pub unsafe fn operator_new_5(mut n: usize) -> *mut ::libc::c_void {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut news_2)).prefix_inc();
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut bytes_4)) =
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut bytes_4)).wrapping_add(n);
+pub unsafe fn operator_new_4(mut n: usize) -> *mut ::libc::c_void {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut news_1)).prefix_inc();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut bytes_3)) =
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut bytes_3)).wrapping_add(n);
     {
         let mut p: *mut ::libc::c_void = c_malloc(n);
         if !(p).is_null() {
@@ -203,7 +201,7 @@ pub unsafe fn operator_new_5(mut n: usize) -> *mut ::libc::c_void {
     panic!("ub: non-void function does not return a value")
 }
 pub unsafe fn operator_delete_0(mut p: *mut ::libc::c_void) {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut deletes_3)).prefix_inc();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut deletes_2)).prefix_inc();
     c_free(p);
 }
 #[repr(C)]
@@ -405,11 +403,11 @@ impl D {
         (&raw mut (*this).q).write([1, 2, 3, 4]);
     }
 }
-pub unsafe fn insert_6(n: LvalueRef<*mut N>, mut v: i32) {
+pub unsafe fn insert_5(n: LvalueRef<*mut N>, mut v: i32) {
     let n = n.as_ptr() as *mut *mut N;
     if !(!(*n).is_null()) {
         (*n) = {
-            let __m = operator_new_5((24_usize) as usize);
+            let __m = operator_new_4((24_usize) as usize);
             let __p = __m as *mut N;
             N::constructor_1(__p, v);
             __p
@@ -422,16 +420,16 @@ pub unsafe fn insert_6(n: LvalueRef<*mut N>, mut v: i32) {
                 &mut (*(*n)).r as *mut *mut N
             };
             let _v: i32 = v;
-            insert_6(LvalueRef::bind(_n), _v)
+            insert_5(LvalueRef::bind(_n), _v)
         };
     }
 }
-pub unsafe fn depth_7(mut n: *const N) -> i32 {
+pub unsafe fn depth_6(mut n: *const N) -> i32 {
     return if !(n).is_null() {
-        (1) + (if (depth_7(((*n).l).cast_const())) > (depth_7(((*n).r).cast_const())) {
-            depth_7(((*n).l).cast_const())
+        (1) + (if (depth_6(((*n).l).cast_const())) > (depth_6(((*n).r).cast_const())) {
+            depth_6(((*n).l).cast_const())
         } else {
-            depth_7(((*n).r).cast_const())
+            depth_6(((*n).r).cast_const())
         })
     } else {
         0
@@ -449,16 +447,16 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i) < (50) {
             'for_body: {
-                insert_6(LvalueRef::bind(&mut root), ((i) * (37)) % (50));
+                insert_5(LvalueRef::bind(&mut root), ((i) * (37)) % (50));
             }
             i.prefix_inc();
         }
     }
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        depth_7((root).cast_const()),
-        *std::cell::LazyCell::force_mut(&mut *&raw mut news_2),
-        *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_3),
+        depth_6((root).cast_const()),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut news_1),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_2),
     );
     {
         let __p = root;
@@ -469,13 +467,13 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d %zu\n".as_ptr() as *const libc::c_char,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut news_2),
-        *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_3),
-        *std::cell::LazyCell::force_mut(&mut *&raw mut bytes_4),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut news_1),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_2),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut bytes_3),
     );
     let mut a: *mut i32 = {
         let __n = (10_usize) as usize;
-        let __m = operator_new_5((__n * 4) as usize);
+        let __m = operator_new_4((__n * 4) as usize);
         __m as *mut i32
     };
     {
@@ -490,7 +488,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         *a.offset((9) as isize),
-        *std::cell::LazyCell::force_mut(&mut *&raw mut news_2),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut news_1),
     );
     {
         let __p = a;
@@ -501,11 +499,11 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_3),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_2),
     );
     let mut b: *mut B = base_ptr!(
         {
-            let __m = operator_new_5((24_usize) as usize);
+            let __m = operator_new_4((24_usize) as usize);
             let __p = __m as *mut D;
             D::constructor_1(__p);
             __p
@@ -526,19 +524,19 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut news_2),
-        *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_3),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut news_1),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_2),
     );
-    let mut p: *mut ::libc::c_void = operator_new_5(40_usize);
+    let mut p: *mut ::libc::c_void = operator_new_4(40_usize);
     operator_delete_0(p);
     libc::printf(
         c"%d %d %zu\n".as_ptr() as *const libc::c_char,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut news_2),
-        *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_3),
-        *std::cell::LazyCell::force_mut(&mut *&raw mut bytes_4),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut news_1),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_2),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut bytes_3),
     );
     let mut d: *mut f64 = {
-        let __m = operator_new_5((8_usize) as usize);
+        let __m = operator_new_4((8_usize) as usize);
         if __m.is_null() {
             __m as *mut f64
         } else {
@@ -550,7 +548,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%g %d\n".as_ptr() as *const libc::c_char,
         *d,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut news_2),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut news_1),
     );
     {
         let __p = d;
@@ -560,13 +558,13 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_3),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_2),
     );
     let mut pp: *mut *mut i32 = {
-        let __m = operator_new_5((8_usize) as usize);
+        let __m = operator_new_4((8_usize) as usize);
         let __p = __m as *mut *mut i32;
         (__p).write({
-            let __m = operator_new_5((4_usize) as usize);
+            let __m = operator_new_4((4_usize) as usize);
             let __p = __m as *mut i32;
             (__p).write(6);
             __p
@@ -588,16 +586,13 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut news_2),
-        *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_3),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut news_1),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut deletes_2),
     );
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_1);
-    std::cell::LazyCell::force(&*&raw const news_2);
-    std::cell::LazyCell::force(&*&raw const deletes_3);
-    std::cell::LazyCell::force(&*&raw const bytes_4);
+    std::cell::LazyCell::force(&*&raw const news_1);
+    std::cell::LazyCell::force(&*&raw const deletes_2);
+    std::cell::LazyCell::force(&*&raw const bytes_3);
 }

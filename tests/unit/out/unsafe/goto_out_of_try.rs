@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -35,7 +33,7 @@ impl Destructible for T {
         libc::printf(c"-%d ".as_ptr() as *const libc::c_char, (*this).v);
     }
 }
-pub unsafe fn f_1(mut x: i32) -> i32 {
+pub unsafe fn f_0(mut x: i32) -> i32 {
     goto_block!({
         '__entry: {
             {
@@ -97,7 +95,7 @@ pub unsafe fn f_1(mut x: i32) -> i32 {
     });
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn g_2(mut n: i32) -> i32 {
+pub unsafe fn g_1(mut n: i32) -> i32 {
     let mut k: i32 = 0_i32;
     goto_block!({
         '__entry: {
@@ -128,7 +126,7 @@ pub unsafe fn g_2(mut n: i32) -> i32 {
     });
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn h_3(mut n: i32) -> i32 {
+pub unsafe fn h_2(mut n: i32) -> i32 {
     let mut k: i32 = 0_i32;
     let mut a: T = unsafe { <T>::zero_init() };
     let mut _dtor_a = None;
@@ -169,7 +167,7 @@ pub unsafe fn h_3(mut n: i32) -> i32 {
     });
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn two_4(mut n: i32) -> i32 {
+pub unsafe fn two_3(mut n: i32) -> i32 {
     goto_block!({
         '__entry: {
             match ::libcc2rs::catch::<()>(&["..."], || unsafe {
@@ -231,22 +229,18 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        f_1(1),
-        f_1(7),
-        f_1(8),
+        f_0(1),
+        f_0(7),
+        f_0(8),
     );
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, g_2(3));
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, h_3(3));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, g_1(3));
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, h_2(3));
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
-        two_4(0),
-        two_4(1),
-        two_4(2),
+        two_3(0),
+        two_3(1),
+        two_3(2),
     );
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

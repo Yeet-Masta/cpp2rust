@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -162,7 +158,7 @@ impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn make_unique_1(
+pub fn make_unique_0(
     __return: Ptr<std_unique_ptr_intarrarr__std_default_delete_intarrarr__>,
     mut size: usize,
 ) {
@@ -172,7 +168,7 @@ pub fn make_unique_1(
     );
     return;
 }
-pub fn All_2(
+pub fn All_1(
     arr: LvalueRef<std_unique_ptr_intarrarr__std_default_delete_intarrarr__>,
     mut N: i32,
     mut element: i32,
@@ -181,7 +177,7 @@ pub fn All_2(
     object!(
         all,
         std_unique_ptr_intarrarr__std_default_delete_intarrarr__,
-        |all| ({ make_unique_1(all.clone(), N as usize,) })
+        |all| ({ make_unique_0(all.clone(), N as usize,) })
     );
     {
         let mut i: i32 = 0;
@@ -201,7 +197,7 @@ pub fn All_2(
     }
     assign!(arr = RvalueRef(all));
 }
-pub fn Consume_3(
+pub fn Consume_2(
     arr: ParameterObject<std_unique_ptr_intarrarr__std_default_delete_intarrarr__>,
     mut N: i32,
 ) -> i32 {
@@ -229,10 +225,10 @@ fn main_0() -> i32 {
     object!(
         arr,
         std_unique_ptr_intarrarr__std_default_delete_intarrarr__,
-        |arr| ({ make_unique_1(arr.clone(), N as usize,) })
+        |arr| ({ make_unique_0(arr.clone(), N as usize,) })
     );
     {
-        All_2(LvalueRef::bind(arr.as_pointer()), N, 1)
+        All_1(LvalueRef::bind(arr.as_pointer()), N, 1)
     };
     {
         temporary!(__tmp_0: Value<std_unique_ptr_intarrarr__std_default_delete_intarrarr__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -245,25 +241,10 @@ fn main_0() -> i32 {
                         RvalueRef::bind(arr.as_pointer())
                     )
                 );
-                Consume_3(ParameterObject::bind(__tmp_0.as_pointer()), N)
+                Consume_2(ParameterObject::bind(__tmp_0.as_pointer()), N)
             }) == 10
         )
     };
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

@@ -124,10 +124,6 @@ pub fn operator_sub_4(
         }) as i64
     } as isize;
 }
-thread_local!(
-    pub static in_place_index_6: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -146,7 +142,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_7: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_7 = Rc::new(RefCell::new(false)));
-            vector_emplace_back_7(
+            vector_emplace_back_6(
                 LvalueRef::bind(x.as_pointer()),
                 RvalueRef::bind(__tmp_7.as_pointer()),
             )
@@ -204,8 +200,8 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let a : Value<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ > = Rc::new(RefCell::new(  { vector_rbegin_8 ( LvalueRef ::bind ( w .as_pointer() ) , ) }   )) ;
-    object!(b,  std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____  , |b| { temporary!(__tmp_9: Value<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____::constructor_3_1(b.clone(), LvalueRef::bind(temporary!(__tmp_9 = Rc::new(RefCell::new(  { vector_rend_9 ( LvalueRef ::bind ( w .as_pointer() ) , ) }   ))) ))  });
+    let a : Value<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ > = Rc::new(RefCell::new(  { vector_rbegin_7 ( LvalueRef ::bind ( w .as_pointer() ) , ) }   )) ;
+    object!(b,  std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____  , |b| { temporary!(__tmp_9: Value<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____::constructor_3_1(b.clone(), LvalueRef::bind(temporary!(__tmp_9 = Rc::new(RefCell::new(  { vector_rend_8 ( LvalueRef ::bind ( w .as_pointer() ) , ) }   ))) ))  });
     printf!(
         b"%d %d %d\n",
         ({
@@ -327,7 +323,7 @@ pub fn __normal_iterator_operator_Minus_5(
         }
     };
 }
-pub fn vector_rbegin_8(
+pub fn vector_rbegin_7(
     self_: LvalueRef<CxxVector<i32>>,
 ) -> std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____
 {
@@ -341,7 +337,7 @@ pub fn vector_rbegin_8(
         };
     };
 }
-pub fn vector_rend_9(
+pub fn vector_rend_8(
     self_: LvalueRef<CxxVector<i32>>,
 ) -> std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____
 {
@@ -355,7 +351,7 @@ pub fn vector_rend_9(
         };
     };
 }
-pub fn vector_emplace_back_7(
+pub fn vector_emplace_back_6(
     self_: LvalueRef<CxxVector<bool>>,
     args: RvalueRef<bool>,
 ) -> Ptr<bool> {
@@ -364,19 +360,4 @@ pub fn vector_emplace_back_7(
     CxxVector::push_back(((self_).clone()).bind_lvalue(), args.read());
     return { (*self_.upgrade().deref()).back() };
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_6.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

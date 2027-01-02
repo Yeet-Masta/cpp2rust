@@ -116,12 +116,6 @@ pub unsafe fn make_reverse_iterator_3(
 pub struct std_in_place_t {
     __empty: EmptyObject,
 }
-pub static mut in_place_index_4: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub static mut disable_sized_range_5: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-pub static mut disable_sized_range_6: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -445,13 +439,13 @@ impl std_ranges___access__Size {
 pub struct std_ranges___access__Empty {
     __empty: EmptyObject,
 }
-pub static mut begin_7: std::cell::LazyCell<std_ranges___access__Begin> =
+pub static mut begin_4: std::cell::LazyCell<std_ranges___access__Begin> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__Begin>::default() });
-pub static mut end_8: std::cell::LazyCell<std_ranges___access__End> =
+pub static mut end_5: std::cell::LazyCell<std_ranges___access__End> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__End>::default() });
-pub static mut size_9: std::cell::LazyCell<std_ranges___access__Size> =
+pub static mut size_6: std::cell::LazyCell<std_ranges___access__Size> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__Size>::default() });
-pub static mut empty_10: std::cell::LazyCell<std_ranges___access__Empty> =
+pub static mut empty_7: std::cell::LazyCell<std_ranges___access__Empty> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__Empty>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -479,10 +473,6 @@ pub struct std_ranges_view_interface_std_ranges_take_view_std_ranges_reverse_vie
 {
     __empty: EmptyObject,
 }
-pub static mut enable_view_11: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { (false) || (true) });
-pub static mut enable_view_12: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { (false) || (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -491,7 +481,7 @@ pub static mut enable_view_12: std::cell::LazyCell<bool> =
 pub struct std_ranges___advance_fn {
     __empty: EmptyObject,
 }
-pub static mut advance_13: std::cell::LazyCell<std_ranges___advance_fn> =
+pub static mut advance_8: std::cell::LazyCell<std_ranges___advance_fn> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___advance_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -501,7 +491,7 @@ pub static mut advance_13: std::cell::LazyCell<std_ranges___advance_fn> =
 pub struct std_ranges___distance_fn {
     __empty: EmptyObject,
 }
-pub static mut distance_14: std::cell::LazyCell<std_ranges___distance_fn> =
+pub static mut distance_9: std::cell::LazyCell<std_ranges___distance_fn> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___distance_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -511,7 +501,7 @@ pub static mut distance_14: std::cell::LazyCell<std_ranges___distance_fn> =
 pub struct std_ranges___prev_fn {
     __empty: EmptyObject,
 }
-pub static mut prev_15: std::cell::LazyCell<std_ranges___prev_fn> =
+pub static mut prev_10: std::cell::LazyCell<std_ranges___prev_fn> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___prev_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -583,7 +573,7 @@ impl Default for std__Optional_base_std_ranges_iota_view_unsigned_long__unsigned
         }
     }
 }
-pub static mut __is_span_16: std::cell::LazyCell<bool> =
+pub static mut __is_span_11: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 pub type std_ranges_subrange_kind = bool;
 pub const std_ranges_subrange_kind_unsized: std_ranges_subrange_kind = false;
@@ -622,7 +612,7 @@ pub unsafe fn operator_eq_2(
     let y_ = y_.as_ptr() as *const std_ranges_iota_view_unsigned_long__unsigned_long___Iterator;
     return ((*x_)._M_value) == ((*y_)._M_value);
 }
-pub unsafe fn operator_cmp_17(
+pub unsafe fn operator_cmp_12(
     x_: LvalueRef<Const<std_ranges_iota_view_unsigned_long__unsigned_long___Iterator>>,
     y_: LvalueRef<Const<std_ranges_iota_view_unsigned_long__unsigned_long___Iterator>>,
 ) -> libcc2rs::StrongOrdering {
@@ -812,7 +802,7 @@ impl std_ranges_views__Iota {
         };
     }
 }
-pub static mut iota_18: std::cell::LazyCell<std_ranges_views__Iota> =
+pub static mut iota_13: std::cell::LazyCell<std_ranges_views__Iota> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Iota>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -864,7 +854,7 @@ pub struct std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___ad
 {
     __empty: EmptyObject,
 }
-pub unsafe fn operator_bitor_20(
+pub unsafe fn operator_bitor_15(
     r_: LvalueRef<std_ranges_iota_view_unsigned_long__unsigned_long_>,
     self__: LvalueRef<Const<std_ranges_views__Reverse>>,
 ) -> std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ {
@@ -872,7 +862,7 @@ pub unsafe fn operator_bitor_20(
     let self__ = self__.as_ptr() as *const std_ranges_views__Reverse;
     return std_ranges_views__Reverse :: operator_call_1_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(&raw const ( * self__ ) ) , LvalueRef ::bind ( r_ ) , ) ;
 }
-pub unsafe fn operator_bitor_21(
+pub unsafe fn operator_bitor_16(
     r_: RvalueRef<std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__>,
     self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_>,
 ) -> std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___
@@ -974,24 +964,24 @@ impl Default
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ { pub __base : EmptyBase< std_ranges_view_interface_std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long____ > , _M_base : std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ , _M_count : i128 , }
-impl std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn constructor_2(this: *mut Self, mut base_: std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ , mut count_: i128 , ) { (&raw mut (*this)._M_base).write(base_ ); (&raw mut (*this)._M_count).write(count_ ); } pub unsafe fn begin_6 ( this: LvalueRef<Const<Self>> , ) -> std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ { let this =  this.as_ptr() as *const std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___  ; { { return std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_iota_view_unsigned_long__unsigned_long____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_7)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) ;
-} } panic!("ub: non-void function does not return a value") } pub unsafe fn end_8 ( this: LvalueRef<Const<Self>> , ) -> std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ { let this =  this.as_ptr() as *const std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___  ; { { return { temporary!(__tmp_3: std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ = ZeroInitialization::zero_init());  { let __object = & ( * (temporary!(__tmp_3 = std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_iota_view_unsigned_long__unsigned_long____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_7)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) ) ) ) ; let _n: i128  =   std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___::size_10 ( LvalueRef::bind(this ) , ) as i128   ; std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ :: operator_add ( LvalueRef::bind(__object) , _n , ) }   } ;
-} } panic!("ub: non-void function does not return a value") } pub unsafe fn size_10 ( this: LvalueRef<Const<Self>> , ) -> u64 { let this =  this.as_ptr() as *const std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___  ; let mut n_ : u64 = std_ranges___access__Size :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_iota_view_unsigned_long__unsigned_long____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut size_9)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) ;
+impl std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ { pub unsafe fn constructor_1(this: *mut Self, ) { this.write(<Self as Default>::default()); } pub unsafe fn constructor_2(this: *mut Self, mut base_: std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ , mut count_: i128 , ) { (&raw mut (*this)._M_base).write(base_ ); (&raw mut (*this)._M_count).write(count_ ); } pub unsafe fn begin_6 ( this: LvalueRef<Const<Self>> , ) -> std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ { let this =  this.as_ptr() as *const std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___  ; { { return std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_iota_view_unsigned_long__unsigned_long____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_4)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) ;
+} } panic!("ub: non-void function does not return a value") } pub unsafe fn end_8 ( this: LvalueRef<Const<Self>> , ) -> std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ { let this =  this.as_ptr() as *const std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___  ; { { return { temporary!(__tmp_3: std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ = ZeroInitialization::zero_init());  { let __object = & ( * (temporary!(__tmp_3 = std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_iota_view_unsigned_long__unsigned_long____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_4)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) ) ) ) ; let _n: i128  =   std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___::size_10 ( LvalueRef::bind(this ) , ) as i128   ; std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ :: operator_add ( LvalueRef::bind(__object) , _n , ) }   } ;
+} } panic!("ub: non-void function does not return a value") } pub unsafe fn size_10 ( this: LvalueRef<Const<Self>> , ) -> u64 { let this =  this.as_ptr() as *const std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___  ; let mut n_ : u64 = std_ranges___access__Size :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_iota_view_unsigned_long__unsigned_long____ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut size_6)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) ;
 ;
 ;
 return { temporary!(__tmp_4: u64 = ZeroInitialization::zero_init());{ temporary!(__tmp_4 =   ( * this ) . _M_count as u64   );   * {let __a: *const _ =  & mut n_  ; let __b: *const _ =  & mut __tmp_4 ; if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) { __b } else { __a }}    } } ;
 } }
 impl Default for std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ { fn default() -> Self { unsafe { std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ { __base : EmptyBase::new ( <std_ranges_view_interface_std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long____ >::default() ) , _M_base : <std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ >::default() , _M_count : 0_i128 , } } } }
-pub static mut __is_empty_view_22: std::cell::LazyCell<bool> =
+pub static mut __is_empty_view_17: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut __is_basic_string_view_23: std::cell::LazyCell<bool> =
+pub static mut __is_basic_string_view_18: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut __is_iota_view_24: std::cell::LazyCell<bool> =
+pub static mut __is_iota_view_19: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut __is_repeat_view_25: std::cell::LazyCell<bool> =
+pub static mut __is_repeat_view_20: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut _S_arity_26: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
-pub static mut _S_has_simple_extra_args_27: std::cell::LazyCell<bool> =
+pub static mut _S_arity_21: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
+pub static mut _S_has_simple_extra_args_22: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1021,9 +1011,9 @@ impl std_ranges_views__Take {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut take_28: std::cell::LazyCell<std_ranges_views__Take> =
+pub static mut take_23: std::cell::LazyCell<std_ranges_views__Take> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Take>::default() });
-static mut _S_needs_cached_begin_29: std::cell::LazyCell<bool> =
+static mut _S_needs_cached_begin_24: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (!(true)) && (!((true) && (true))) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1047,38 +1037,38 @@ impl std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__
     ) -> std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ {
         let this = this.as_ptr()
             as *mut std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__;
-        return make_reverse_iterator_3 ( std_ranges___access__End :: operator_call_2_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_8)) ) , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) , ) ;
+        return make_reverse_iterator_3 ( std_ranges___access__End :: operator_call_2_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_5)) ) , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) , ) ;
     }
     pub unsafe fn begin_7(
         this: LvalueRef<Const<Self>>,
     ) -> std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ {
         let this = this.as_ptr()
             as *const std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__;
-        return make_reverse_iterator_3 ( std_ranges___access__End :: operator_call_2_const_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_8)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) , ) ;
+        return make_reverse_iterator_3 ( std_ranges___access__End :: operator_call_2_const_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut end_5)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) , ) ;
     }
     pub unsafe fn end_8(
         this: LvalueRef<Self>,
     ) -> std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ {
         let this = this.as_ptr()
             as *mut std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__;
-        return make_reverse_iterator_3 ( std_ranges___access__Begin :: operator_call_2_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_7)) ) , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) , ) ;
+        return make_reverse_iterator_3 ( std_ranges___access__Begin :: operator_call_2_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_4)) ) , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) , ) ;
     }
     pub unsafe fn end_9(
         this: LvalueRef<Const<Self>>,
     ) -> std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ {
         let this = this.as_ptr()
             as *const std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__;
-        return make_reverse_iterator_3 ( std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_7)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) , ) ;
+        return make_reverse_iterator_3 ( std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut begin_4)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) , ) ;
     }
     pub unsafe fn size_10(this: LvalueRef<Self>) -> u64 {
         let this = this.as_ptr()
             as *mut std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__;
-        return std_ranges___access__Size :: operator_call_2_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut size_9)) ) , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) ;
+        return std_ranges___access__Size :: operator_call_2_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut size_6)) ) , LvalueRef ::bind ( & mut ( * this ) . _M_base ) , ) ;
     }
     pub unsafe fn size_11(this: LvalueRef<Const<Self>>) -> u64 {
         let this = this.as_ptr()
             as *const std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__;
-        return std_ranges___access__Size :: operator_call_2_const_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut size_9)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) ;
+        return std_ranges___access__Size :: operator_call_2_const_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut size_6)) ) , LvalueRef ::bind ( & ( * this ) . _M_base ) , ) ;
     }
 }
 impl Default for std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ {
@@ -1088,11 +1078,11 @@ impl Default for std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__uns
         }
     }
 }
-pub static mut __is_reversible_subrange_30: std::cell::LazyCell<bool> =
+pub static mut __is_reversible_subrange_25: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut __is_reverse_view_31: std::cell::LazyCell<bool> =
+pub static mut __is_reverse_view_26: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
-pub static mut _S_has_simple_call_op_32: std::cell::LazyCell<bool> =
+pub static mut _S_has_simple_call_op_27: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1123,12 +1113,8 @@ impl std_ranges_views__Reverse {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut reverse_33: std::cell::LazyCell<std_ranges_views__Reverse> =
+pub static mut reverse_28: std::cell::LazyCell<std_ranges_views__Reverse> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Reverse>::default() });
-pub static mut elements_34: std::cell::LazyCell<std_ranges_views__Elements_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Elements_0_>::default() });
-pub static mut elements_35: std::cell::LazyCell<std_ranges_views__Elements_1_> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Elements_1_>::default() });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -1144,7 +1130,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_6 = 5_usize as u64);
             std_ranges_views__Iota::operator_call_2_unsigned_long_unsigned_long(
                 LvalueRef::bind(
-                    &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut iota_18)),
+                    &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut iota_13)),
                 ),
                 RvalueRef::bind(&mut __tmp_5),
                 RvalueRef::bind(&mut __tmp_6),
@@ -1158,7 +1144,7 @@ unsafe fn main_0() -> i32 {
     const _: () = assert!(true, "std::ranges::range<R>");;
     {
         temporary!(__tmp_7: std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ = ZeroInitialization::zero_init());
-        let __range1 : *mut std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ = { temporary!(__tmp_8: std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ = ZeroInitialization::zero_init());temporary!(__tmp_10: i32 = ZeroInitialization::zero_init());temporary!(__tmp_9: std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_ = ZeroInitialization::zero_init());temporary!(__tmp_7 =   { temporary!(__tmp_8 =   { let _r_: *mut std_ranges_iota_view_unsigned_long__unsigned_long_  = & mut v ; operator_bitor_20 ( LvalueRef ::bind ( _r_ ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut reverse_33)) ) , ) }   ); temporary!(__tmp_9 =   { temporary!(__tmp_10 = 2 ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ :: operator_call_1_int ( LvalueRef::bind(&raw const (*(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut take_28)) . __base ).cast_mut().cast::<std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ >()) ) , RvalueRef ::bind ( & mut __tmp_10 ) , ) }   ); operator_bitor_21 ( RvalueRef ::bind ( & mut __tmp_8 ) , RvalueRef ::bind ( & mut __tmp_9 ) , ) }   ) } ;
+        let __range1 : *mut std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ = { temporary!(__tmp_8: std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ = ZeroInitialization::zero_init());temporary!(__tmp_10: i32 = ZeroInitialization::zero_init());temporary!(__tmp_9: std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_ = ZeroInitialization::zero_init());temporary!(__tmp_7 =   { temporary!(__tmp_8 =   { let _r_: *mut std_ranges_iota_view_unsigned_long__unsigned_long_  = & mut v ; operator_bitor_15 ( LvalueRef ::bind ( _r_ ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut reverse_28)) ) , ) }   ); temporary!(__tmp_9 =   { temporary!(__tmp_10 = 2 ); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ :: operator_call_1_int ( LvalueRef::bind(&raw const (*(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut take_23)) . __base ).cast_mut().cast::<std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ >()) ) , RvalueRef ::bind ( & mut __tmp_10 ) , ) }   ); operator_bitor_16 ( RvalueRef ::bind ( & mut __tmp_8 ) , RvalueRef ::bind ( & mut __tmp_9 ) , ) }   ) } ;
         let mut __begin1 : std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ = std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___::begin_6 ( LvalueRef::bind(&raw const ( * __range1 ) ) , ) ;
         let mut __end1 : std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ = std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___::end_8 ( LvalueRef::bind(&raw const ( * __range1 ) ) , ) ;
         'loop_: while !({
@@ -1175,39 +1161,26 @@ unsafe fn main_0() -> i32 {
     libc::puts(c"".as_ptr());
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_ranges_views__Elements_0_;
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_ranges_views__Elements_1_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_4);
-    std::cell::LazyCell::force(&*&raw const disable_sized_range_5);
-    std::cell::LazyCell::force(&*&raw const disable_sized_range_6);
-    std::cell::LazyCell::force(&*&raw const begin_7);
-    std::cell::LazyCell::force(&*&raw const end_8);
-    std::cell::LazyCell::force(&*&raw const size_9);
-    std::cell::LazyCell::force(&*&raw const empty_10);
-    std::cell::LazyCell::force(&*&raw const enable_view_11);
-    std::cell::LazyCell::force(&*&raw const enable_view_12);
-    std::cell::LazyCell::force(&*&raw const advance_13);
-    std::cell::LazyCell::force(&*&raw const distance_14);
-    std::cell::LazyCell::force(&*&raw const prev_15);
-    std::cell::LazyCell::force(&*&raw const __is_span_16);
-    std::cell::LazyCell::force(&*&raw const iota_18);
-    std::cell::LazyCell::force(&*&raw const __is_empty_view_22);
-    std::cell::LazyCell::force(&*&raw const __is_basic_string_view_23);
-    std::cell::LazyCell::force(&*&raw const __is_iota_view_24);
-    std::cell::LazyCell::force(&*&raw const __is_repeat_view_25);
-    std::cell::LazyCell::force(&*&raw const _S_arity_26);
-    std::cell::LazyCell::force(&*&raw const _S_has_simple_extra_args_27);
-    std::cell::LazyCell::force(&*&raw const take_28);
-    std::cell::LazyCell::force(&*&raw const _S_needs_cached_begin_29);
-    std::cell::LazyCell::force(&*&raw const __is_reversible_subrange_30);
-    std::cell::LazyCell::force(&*&raw const __is_reverse_view_31);
-    std::cell::LazyCell::force(&*&raw const _S_has_simple_call_op_32);
-    std::cell::LazyCell::force(&*&raw const reverse_33);
-    std::cell::LazyCell::force(&*&raw const elements_34);
-    std::cell::LazyCell::force(&*&raw const elements_35);
+    std::cell::LazyCell::force(&*&raw const begin_4);
+    std::cell::LazyCell::force(&*&raw const end_5);
+    std::cell::LazyCell::force(&*&raw const size_6);
+    std::cell::LazyCell::force(&*&raw const empty_7);
+    std::cell::LazyCell::force(&*&raw const advance_8);
+    std::cell::LazyCell::force(&*&raw const distance_9);
+    std::cell::LazyCell::force(&*&raw const prev_10);
+    std::cell::LazyCell::force(&*&raw const __is_span_11);
+    std::cell::LazyCell::force(&*&raw const iota_13);
+    std::cell::LazyCell::force(&*&raw const __is_empty_view_17);
+    std::cell::LazyCell::force(&*&raw const __is_basic_string_view_18);
+    std::cell::LazyCell::force(&*&raw const __is_iota_view_19);
+    std::cell::LazyCell::force(&*&raw const __is_repeat_view_20);
+    std::cell::LazyCell::force(&*&raw const _S_arity_21);
+    std::cell::LazyCell::force(&*&raw const _S_has_simple_extra_args_22);
+    std::cell::LazyCell::force(&*&raw const take_23);
+    std::cell::LazyCell::force(&*&raw const _S_needs_cached_begin_24);
+    std::cell::LazyCell::force(&*&raw const __is_reversible_subrange_25);
+    std::cell::LazyCell::force(&*&raw const __is_reverse_view_26);
+    std::cell::LazyCell::force(&*&raw const _S_has_simple_call_op_27);
+    std::cell::LazyCell::force(&*&raw const reverse_28);
 }

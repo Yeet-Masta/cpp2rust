@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -31,7 +27,7 @@ impl Default for Foo {
         { Foo { v: 0_i32, w: 7 } }
     }
 }
-pub fn test_1() {
+pub fn test_0() {
     object!(mut v, CxxVector<Foo>, |v| CxxVector::construct(
         v,
         (2_usize,)
@@ -51,7 +47,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_1()
+        test_0()
     };
     return 0;
 }
@@ -61,19 +57,4 @@ impl Constructor<()> for Foo {
         __return.write(<Self>::default());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

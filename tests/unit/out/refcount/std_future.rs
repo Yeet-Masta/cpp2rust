@@ -55,27 +55,6 @@ libcc2rs::shared_static!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ratio_1__1_ {}
-libcc2rs::shared_static!(
-    pub static __is_ratio_v_10: Value<bool> = Rc::new(RefCell::new(true));
-);
-libcc2rs::shared_static!(
-    pub static __is_ratio_v_11: Value<bool> = Rc::new(RefCell::new(true));
-);
-libcc2rs::shared_static!(
-    pub static __is_ratio_v_12: Value<bool> = Rc::new(RefCell::new(true));
-);
-libcc2rs::shared_static!(
-    pub static __is_ratio_v_13: Value<bool> = Rc::new(RefCell::new(true));
-);
-libcc2rs::shared_static!(
-    pub static __is_ratio_v_14: Value<bool> = Rc::new(RefCell::new(true));
-);
-libcc2rs::shared_static!(
-    pub static __is_ratio_v_15: Value<bool> = Rc::new(RefCell::new(true));
-);
-libcc2rs::shared_static!(
-    pub static __is_ratio_v_16: Value<bool> = Rc::new(RefCell::new(true));
-);
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
     pub fn constructor_3_1(this: Ptr<Self>, count: LvalueRef<Const<i64>>) {
         let count = count.const_cast();
@@ -88,7 +67,7 @@ impl std_chrono_duration_long__std_ratio_1__1000000000__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
     ) {
         let other = other.const_cast();
-        field!(this, count_).write({ temporary!(__tmp_0: Value<std_chrono_duration_long__std_ratio_1__1000000000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(  { duration_cast_17 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
+        field!(this, count_).write({ temporary!(__tmp_0: Value<std_chrono_duration_long__std_ratio_1__1000000000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(  { duration_cast_10 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
     }
 }
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -97,7 +76,7 @@ impl std_chrono_duration_long__std_ratio_1__1000000000__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
     ) {
         let other = other.const_cast();
-        field!(this, count_).write({ temporary!(__tmp_1: Value<std_chrono_duration_long__std_ratio_1__1000000000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(  { duration_cast_18 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
+        field!(this, count_).write({ temporary!(__tmp_1: Value<std_chrono_duration_long__std_ratio_1__1000000000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(  { duration_cast_11 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
     }
 }
 #[derive(TypeTraits)]
@@ -259,7 +238,7 @@ impl std_chrono_duration_values_long_ {
         return 0_i64;
     }
 }
-pub fn duration_cast_19(
+pub fn duration_cast_12(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.const_cast();
@@ -306,7 +285,7 @@ pub fn duration_cast_19(
         }
     };
 }
-pub fn duration_cast_17(
+pub fn duration_cast_10(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.const_cast();
@@ -353,7 +332,7 @@ pub fn duration_cast_17(
         }
     };
 }
-pub fn duration_cast_20(
+pub fn duration_cast_13(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.const_cast();
@@ -400,7 +379,7 @@ pub fn duration_cast_20(
         }
     };
 }
-pub fn duration_cast_18(
+pub fn duration_cast_11(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.const_cast();
@@ -454,7 +433,7 @@ impl std_chrono_duration_long__std_ratio_1__1000__ {}
 impl std_chrono_duration_long__std_ratio_1__1000__ {}
 impl std_chrono_duration_long__std_ratio_1__1__ {}
 impl std_chrono_duration_long__std_ratio_1__1__ {}
-pub fn operator_add_21(
+pub fn operator_add_14(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -495,7 +474,7 @@ pub fn operator_add_21(
         }
     };
 }
-pub fn operator_sub_22(
+pub fn operator_sub_15(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -536,7 +515,7 @@ pub fn operator_sub_22(
         }
     };
 }
-pub fn operator_cmp_23(
+pub fn operator_cmp_16(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> libcc2rs::StrongOrdering {
@@ -559,7 +538,7 @@ pub fn operator_cmp_23(
         ))
     };
 }
-pub fn operator_cmp_24(
+pub fn operator_cmp_17(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> libcc2rs::StrongOrdering {
@@ -582,7 +561,7 @@ pub fn operator_cmp_24(
         ))
     };
 }
-pub fn operator_cmp_25(
+pub fn operator_cmp_18(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> libcc2rs::StrongOrdering {
@@ -611,7 +590,7 @@ pub fn operator_cmp_25(
         ))
     };
 }
-pub fn operator_cmp_26(
+pub fn operator_cmp_19(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) -> libcc2rs::StrongOrdering {
@@ -640,15 +619,15 @@ pub fn operator_cmp_26(
         ))
     };
 }
-pub fn ceil_27(
+pub fn ceil_20(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.const_cast();
     let t: Value<std_chrono_duration_long__std_ratio_1__1000000000__> = Rc::new(RefCell::new({
-        duration_cast_17(LvalueRef::bind((d).clone()))
+        duration_cast_10(LvalueRef::bind((d).clone()))
     }));
     if libcc2rs::is_lt({
-        operator_cmp_25(
+        operator_cmp_18(
             LvalueRef::bind(t.as_pointer()),
             LvalueRef::bind((d).clone()),
         )
@@ -676,15 +655,15 @@ pub fn ceil_27(
     }
     return *t.borrow();
 }
-pub fn ceil_28(
+pub fn ceil_21(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.const_cast();
     let t: Value<std_chrono_duration_long__std_ratio_1__1000000000__> = Rc::new(RefCell::new({
-        duration_cast_18(LvalueRef::bind((d).clone()))
+        duration_cast_11(LvalueRef::bind((d).clone()))
     }));
     if libcc2rs::is_lt({
-        operator_cmp_26(
+        operator_cmp_19(
             LvalueRef::bind(t.as_pointer()),
             LvalueRef::bind((d).clone()),
         )
@@ -711,7 +690,7 @@ pub fn ceil_28(
         };
     }
     return *t.borrow();
-}pub fn operator_add_29 ( t: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__ >>, ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
+}pub fn operator_add_22 ( t: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__ >>, ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
     let t = t.const_cast();
     let d = d.const_cast();
     return {
@@ -719,12 +698,12 @@ pub fn ceil_28(
         temporary!(__tmp_24: Value<std_chrono_duration_long__std_ratio_1__1000000000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_24 = Rc::new(RefCell::new(  { temporary!(__tmp_25 = Rc::new(RefCell::new(  { std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind((t ).clone()) , ) }   ))); operator_add_21 ( LvalueRef ::bind ( __tmp_25.as_pointer() ) , LvalueRef ::bind ( (d ).clone() ) , ) }   ))) )) ;
+            std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_24 = Rc::new(RefCell::new(  { temporary!(__tmp_25 = Rc::new(RefCell::new(  { std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind((t ).clone()) , ) }   ))); operator_add_14 ( LvalueRef ::bind ( __tmp_25.as_pointer() ) , LvalueRef ::bind ( (d ).clone() ) , ) }   ))) )) ;
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     };
 }
-pub fn operator_sub_30(
+pub fn operator_sub_23(
     a: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
     b: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -744,14 +723,14 @@ pub fn operator_sub_30(
                     std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind((b ).clone()) , )
                 }))
             );
-            operator_sub_22(
+            operator_sub_15(
                 LvalueRef::bind(__tmp_26.as_pointer()),
                 LvalueRef::bind(__tmp_27.as_pointer()),
             )
         }
     };
 }
-pub fn operator_cmp_31(
+pub fn operator_cmp_24(
     a: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
     b: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
 ) -> libcc2rs::StrongOrdering {
@@ -771,14 +750,14 @@ pub fn operator_cmp_31(
                     std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind((b ).clone()) , )
                 }))
             );
-            operator_cmp_23(
+            operator_cmp_16(
                 LvalueRef::bind(__tmp_28.as_pointer()),
                 LvalueRef::bind(__tmp_29.as_pointer()),
             )
         }
     };
 }
-pub fn __read_clock_32(mut id: i32) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
+pub fn __read_clock_25(mut id: i32) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let time: Value<libcc2rs::Timespec> = Rc::new(RefCell::new(Default::default()));
     {
         let mut __tmp_30 = { time.as_pointer() };
@@ -816,7 +795,7 @@ pub fn __read_clock_32(mut id: i32) -> std_chrono_duration_long__std_ratio_1__10
     };
 }
 libcc2rs::shared_static!(
-    pub static is_steady_33: Value<bool> = Rc::new(RefCell::new(false));
+    pub static is_steady_26: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -831,7 +810,7 @@ impl std_chrono_system_clock {
             temporary!(__tmp_32: Value<std_chrono_duration_long__std_ratio_1__1000000000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __v: Value<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_32 = Rc::new(RefCell::new(  { __read_clock_32 ( libc::CLOCK_REALTIME , ) }   ))) )) ;
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_32 = Rc::new(RefCell::new(  { __read_clock_25 ( libc::CLOCK_REALTIME , ) }   ))) )) ;
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -852,7 +831,7 @@ impl std_chrono_system_clock {
                                 std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind((t ).clone()) , )
                             }))
                         );
-                        duration_cast_19(LvalueRef::bind(__tmp_34.as_pointer()))
+                        duration_cast_12(LvalueRef::bind(__tmp_34.as_pointer()))
                     }))
                 )))
             }) as ::libc::time_t
@@ -872,7 +851,7 @@ impl std_chrono_system_clock {
     }
 }
 libcc2rs::shared_static!(
-    pub static is_steady_34: Value<bool> = Rc::new(RefCell::new(true));
+    pub static is_steady_27: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -887,7 +866,7 @@ impl std_chrono_steady_clock {
             temporary!(__tmp_37: Value<std_chrono_duration_long__std_ratio_1__1000000000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __v: Value<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_37 = Rc::new(RefCell::new(  { __read_clock_32 ( libc::CLOCK_MONOTONIC , ) }   ))) )) ;
+                std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_37 = Rc::new(RefCell::new(  { __read_clock_25 ( libc::CLOCK_MONOTONIC , ) }   ))) )) ;
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -974,7 +953,7 @@ impl Destructible for std_exception {
         Self::delete_virtual(this)
     }
 }
-pub fn __cpp2rust_invoke_memfun_deref_35(
+pub fn __cpp2rust_invoke_memfun_deref_28(
     f: RvalueRef<MemberFunctionPointer< FnPtr<fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__ >,)> > >,
     object: RvalueRef<
         Ptr<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__>,
@@ -987,7 +966,7 @@ pub fn __cpp2rust_invoke_memfun_deref_35(
     };
     return;
 }
-pub fn __cpp2rust_invoke_memfun_deref_36(
+pub fn __cpp2rust_invoke_memfun_deref_29(
     f: RvalueRef<MemberFunctionPointer< FnPtr<fn(LvalueRef<std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ >,)> > >,
     object: RvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >,
 ) {
@@ -998,7 +977,7 @@ pub fn __cpp2rust_invoke_memfun_deref_36(
     };
     return;
 }
-pub fn __cpp2rust_invoke_memfun_deref_37(
+pub fn __cpp2rust_invoke_memfun_deref_30(
     f: RvalueRef<MemberFunctionPointer< FnPtr<fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ >,)> > >,
     object: RvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >,
 ) {
@@ -1009,7 +988,7 @@ pub fn __cpp2rust_invoke_memfun_deref_37(
     };
     return;
 }
-pub fn __cpp2rust_invoke_memfun_deref_38(
+pub fn __cpp2rust_invoke_memfun_deref_31(
     f: RvalueRef<MemberFunctionPointer< FnPtr<fn(LvalueRef<std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ >,)> > >,
     object: RvalueRef<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >,
 ) {
@@ -1020,7 +999,7 @@ pub fn __cpp2rust_invoke_memfun_deref_38(
     };
     return;
 }
-pub fn __invoke_39(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
+pub fn __invoke_32(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
@@ -1028,7 +1007,7 @@ pub fn __invoke_39(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) ->
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_40(
+pub fn __invoke_33(
     f: RvalueRef<MemberFunctionPointer< FnPtr<fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__ >,)> > >,
     args: RvalueRef<
         Ptr<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__>,
@@ -1040,7 +1019,7 @@ pub fn __invoke_40(
         {
             {
                 {
-                    __cpp2rust_invoke_memfun_deref_35(
+                    __cpp2rust_invoke_memfun_deref_28(
                         RvalueRef::bind((f).clone()),
                         RvalueRef::bind((args).clone()),
                     )
@@ -1050,7 +1029,7 @@ pub fn __invoke_40(
         }
     }
 }
-pub fn __invoke_41(
+pub fn __invoke_34(
     __return: Ptr<Vec<i8>>,
     f: RvalueRef<FnPtr<fn(Ptr<Vec<i8>>, i32, ParameterObject<Vec<i8>>)>>,
     args_1: RvalueRef<i32>,
@@ -1081,7 +1060,7 @@ pub fn __invoke_41(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_42(
+pub fn __invoke_35(
     f: RvalueRef<MemberFunctionPointer< FnPtr<fn(LvalueRef<std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ >,)> > >,
     args: RvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >,
 ) {
@@ -1091,7 +1070,7 @@ pub fn __invoke_42(
         {
             {
                 {
-                    __cpp2rust_invoke_memfun_deref_36(
+                    __cpp2rust_invoke_memfun_deref_29(
                         RvalueRef::bind((f).clone()),
                         RvalueRef::bind((args).clone()),
                     )
@@ -1101,7 +1080,7 @@ pub fn __invoke_42(
         }
     }
 }
-pub fn __invoke_43(f: RvalueRef<FnPtr<fn()>>) {
+pub fn __invoke_36(f: RvalueRef<FnPtr<fn()>>) {
     let f = f.as_pointer();
     {
         {
@@ -1110,14 +1089,14 @@ pub fn __invoke_43(f: RvalueRef<FnPtr<fn()>>) {
         return;
     }
 }
-pub fn __invoke_44(f: RvalueRef<FnPtr<fn() -> i32>>) -> i32 {
+pub fn __invoke_37(f: RvalueRef<FnPtr<fn() -> i32>>) -> i32 {
     let f = f.as_pointer();
     {
         return { ({ (*f.upgrade().deref()).clone() }).call() };
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_45(
+pub fn __invoke_38(
     f: RvalueRef<MemberFunctionPointer< FnPtr<fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ >,)> > >,
     args: RvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >,
 ) {
@@ -1127,7 +1106,7 @@ pub fn __invoke_45(
         {
             {
                 {
-                    __cpp2rust_invoke_memfun_deref_37(
+                    __cpp2rust_invoke_memfun_deref_30(
                         RvalueRef::bind((f).clone()),
                         RvalueRef::bind((args).clone()),
                     )
@@ -1137,7 +1116,7 @@ pub fn __invoke_45(
         }
     }
 }
-pub fn __invoke_46(
+pub fn __invoke_39(
     f: LvalueRef<FnPtr<fn(i32, i32) -> i32>>,
     args_1: RvalueRef<i32>,
     args_2: RvalueRef<i32>,
@@ -1150,7 +1129,7 @@ pub fn __invoke_46(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_47(
+pub fn __invoke_40(
     f: RvalueRef<std_packaged_task_int__int__int__>,
     args_1: RvalueRef<i32>,
     args_2: RvalueRef<i32>,
@@ -1167,7 +1146,7 @@ pub fn __invoke_47(
         return;
     }
 }
-pub fn __invoke_48(f: RvalueRef<FnPtr<fn()>>) {
+pub fn __invoke_41(f: RvalueRef<FnPtr<fn()>>) {
     let f = f.as_pointer();
     {
         {
@@ -1176,7 +1155,7 @@ pub fn __invoke_48(f: RvalueRef<FnPtr<fn()>>) {
         return;
     }
 }
-pub fn __invoke_49(f: RvalueRef<FnPtr<fn()>>) {
+pub fn __invoke_42(f: RvalueRef<FnPtr<fn()>>) {
     let f = f.as_pointer();
     {
         {
@@ -1185,7 +1164,7 @@ pub fn __invoke_49(f: RvalueRef<FnPtr<fn()>>) {
         return;
     }
 }
-pub fn __invoke_50(
+pub fn __invoke_43(
     f: RvalueRef<FnPtr<fn(ParameterObject<std_stop_token>)>>,
     args: RvalueRef<std_stop_token>,
 ) {
@@ -1209,14 +1188,14 @@ pub fn __invoke_50(
         return;
     }
 }
-pub fn __invoke_51(f: RvalueRef<FnPtr<fn() -> i64>>) -> i64 {
+pub fn __invoke_44(f: RvalueRef<FnPtr<fn() -> i64>>) -> i64 {
     let f = f.as_pointer();
     {
         return { ({ (*f.upgrade().deref()).clone() }).call() };
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_52(
+pub fn __invoke_45(
     f: RvalueRef<MemberFunctionPointer< FnPtr<fn(LvalueRef<std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ >,)> > >,
     args: RvalueRef<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >,
 ) {
@@ -1226,7 +1205,7 @@ pub fn __invoke_52(
         {
             {
                 {
-                    __cpp2rust_invoke_memfun_deref_38(
+                    __cpp2rust_invoke_memfun_deref_31(
                         RvalueRef::bind((f).clone()),
                         RvalueRef::bind((args).clone()),
                     )
@@ -1236,7 +1215,7 @@ pub fn __invoke_52(
         }
     }
 }
-pub fn __invoke_r_53(
+pub fn __invoke_r_46(
     f: LvalueRef<FnPtr<fn(i32, i32) -> i32>>,
     args_1: RvalueRef<i32>,
     args_2: RvalueRef<i32>,
@@ -1246,7 +1225,7 @@ pub fn __invoke_r_53(
     let args_2 = args_2.as_pointer();
     {
         return {
-            __invoke_46(
+            __invoke_39(
                 LvalueRef::bind((f).clone()),
                 RvalueRef::bind((args_1).clone()),
                 RvalueRef::bind((args_2).clone()),
@@ -1260,7 +1239,7 @@ pub fn __invoke_r_53(
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
-pub struct anon_54 {
+pub struct anon_47 {
     #[offset(0)]
     pub __low: u32,
     #[offset(4)]
@@ -1281,7 +1260,7 @@ impl __atomic_wide_counter {
     pub fn __value64(this: Ptr<Self>) -> Ptr<u64> {
         this.reinterpret_cast()
     }
-    pub fn __value32(this: Ptr<Self>) -> Ptr<anon_54> {
+    pub fn __value32(this: Ptr<Self>) -> Ptr<anon_47> {
         this.reinterpret_cast()
     }
 }
@@ -1420,10 +1399,6 @@ impl std_type_info {
         return { ((a.read()) as u8) as i32 } - { ((b.read()) as u8) as i32 };
     }
 }
-libcc2rs::shared_static!(
-    pub static in_place_index_55: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1721,13 +1696,13 @@ pub struct std___cpp2rust_indices_0_ {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_indices_0__1_ {}
-pub fn __cpp2rust_element_56(
+pub fn __cpp2rust_element_48(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_57(
+pub fn __cpp2rust_element_49(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >,
 ) -> LvalueRef<
     Ptr<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__>,
@@ -1735,46 +1710,46 @@ pub fn __cpp2rust_element_57(
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_58(
+pub fn __cpp2rust_element_50(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__const_char_ptr_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_59(
+pub fn __cpp2rust_element_51(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__const_char_ptr_>,
 ) -> LvalueRef<Ptr<i8>> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
-}pub fn __cpp2rust_element_60 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >{
+}pub fn __cpp2rust_element_52 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >{
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
-}pub fn __cpp2rust_element_61 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >{
+}pub fn __cpp2rust_element_53 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >{
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_62(
+pub fn __cpp2rust_element_54(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_63(
+pub fn __cpp2rust_element_55(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_64(
+pub fn __cpp2rust_element_56(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__std_stop_token_>,
 ) -> LvalueRef<std_stop_token> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
-}pub fn __cpp2rust_element_65 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >{
+}pub fn __cpp2rust_element_57 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >{
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_66(
+pub fn __cpp2rust_element_58(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >>,
 ) -> LvalueRef<
     Const<
@@ -1783,13 +1758,13 @@ pub fn __cpp2rust_element_66(
 > {
     let elements = elements.const_cast();
     return LvalueRef::bind(field_ptr!(elements, element));
-}pub fn __cpp2rust_element_67 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >>, ) -> LvalueRef<Const<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >>{
+}pub fn __cpp2rust_element_59 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >>, ) -> LvalueRef<Const<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >>{
     let elements = elements.const_cast();
     return LvalueRef::bind(field_ptr!(elements, element));
-}pub fn __cpp2rust_element_68 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >>, ) -> LvalueRef<Const<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >>{
+}pub fn __cpp2rust_element_60 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >>, ) -> LvalueRef<Const<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >>{
     let elements = elements.const_cast();
     return LvalueRef::bind(field_ptr!(elements, element));
-}pub fn __cpp2rust_element_69 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >>, ) -> LvalueRef<Const<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >>{
+}pub fn __cpp2rust_element_61 ( elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >>, ) -> LvalueRef<Const<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >>{
     let elements = elements.const_cast();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
@@ -1855,10 +1830,10 @@ pub struct std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_i
 #[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
 pub struct std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { #[offset(0)] #[byte_size(8)] pub __elements : std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ , }
-impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { fn __assign_28_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs =  (  { __cpp2rust_element_66 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).const_cast().read()  ;
-(  { __cpp2rust_element_57 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
-} fn __assign_moved_30_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs =  (  { __cpp2rust_element_57 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).as_pointer().read()  ;
-(  { __cpp2rust_element_57 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
+impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { fn __assign_28_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs =  (  { __cpp2rust_element_58 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).const_cast().read()  ;
+(  { __cpp2rust_element_49 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
+} fn __assign_moved_30_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs =  (  { __cpp2rust_element_49 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).as_pointer().read()  ;
+(  { __cpp2rust_element_49 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
 } }
 impl CopyAssignable for std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >>, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ > { let this = this.as_pointer(); let other = other.const_cast();   { std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_::__assign_28_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__int__ptr__int___int____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) }   ;
 return LvalueRef ::bind ( (this ).clone() ) ;
@@ -1910,10 +1885,10 @@ pub struct std_tuple_std___cpp2rust_async_state_std_basic_string_char___std___cp
 #[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
 pub struct std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { #[offset(0)] #[byte_size(8)] pub __elements : std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ , }
-impl std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { fn __assign_28_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs =  (  { __cpp2rust_element_67 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).const_cast().read()  ;
-(  { __cpp2rust_element_60 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
-} fn __assign_moved_30_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs =  (  { __cpp2rust_element_60 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).as_pointer().read()  ;
-(  { __cpp2rust_element_60 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
+impl std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { fn __assign_28_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs =  (  { __cpp2rust_element_59 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).const_cast().read()  ;
+(  { __cpp2rust_element_52 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
+} fn __assign_moved_30_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs =  (  { __cpp2rust_element_52 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).as_pointer().read()  ;
+(  { __cpp2rust_element_52 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
 } }
 impl CopyAssignable for std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >>, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ > { let this = this.as_pointer(); let other = other.const_cast();   { std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::__assign_28_class_std___cpp2rust_async_state_class_std_basic_string_char___class_std___cpp2rust_async_call_class_std_basic_string_char___class__lambda_at_std_future_cpp_20_7___int__const_char_ptr____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) }   ;
 return LvalueRef ::bind ( (this ).clone() ) ;
@@ -1937,10 +1912,10 @@ pub struct std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_i
 #[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
 pub struct std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { #[offset(0)] #[byte_size(8)] pub __elements : std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ , }
-impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { fn __assign_28_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs =  (  { __cpp2rust_element_68 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).const_cast().read()  ;
-(  { __cpp2rust_element_61 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
-} fn __assign_moved_30_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs =  (  { __cpp2rust_element_61 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).as_pointer().read()  ;
-(  { __cpp2rust_element_61 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
+impl std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { fn __assign_28_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs =  (  { __cpp2rust_element_60 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).const_cast().read()  ;
+(  { __cpp2rust_element_53 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
+} fn __assign_moved_30_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs =  (  { __cpp2rust_element_53 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).as_pointer().read()  ;
+(  { __cpp2rust_element_53 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
 } }
 impl CopyAssignable for std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >>, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ > { let this = this.as_pointer(); let other = other.const_cast();   { std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_::__assign_28_class_std___cpp2rust_async_state_int__class_std___cpp2rust_async_call_int__class__lambda_at_std_future_cpp_30_23_____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) }   ;
 return LvalueRef ::bind ( (this ).clone() ) ;
@@ -1986,14 +1961,14 @@ impl std_tuple_int__int_ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         {
-            let __rhs = ({ __cpp2rust_element_62(LvalueRef::bind(field_ptr!(other, __elements))) })
+            let __rhs = ({ __cpp2rust_element_54(LvalueRef::bind(field_ptr!(other, __elements))) })
                 .as_pointer()
                 .read();
-            ({ __cpp2rust_element_62(LvalueRef::bind(field_ptr!(this, __elements))) })
+            ({ __cpp2rust_element_54(LvalueRef::bind(field_ptr!(this, __elements))) })
                 .as_pointer()
                 .write(__rhs);
             let __rhs = ({
-                __cpp2rust_element_63(LvalueRef::bind(field_ptr!(
+                __cpp2rust_element_55(LvalueRef::bind(field_ptr!(
                     field_ptr!(other, __elements),
                     __base
                 )))
@@ -2001,7 +1976,7 @@ impl std_tuple_int__int_ {
             .as_pointer()
             .read();
             ({
-                __cpp2rust_element_63(LvalueRef::bind(field_ptr!(
+                __cpp2rust_element_55(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __elements),
                     __base
                 )))
@@ -2105,10 +2080,10 @@ pub struct std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_
 #[derive(Clone, CppRecord, VaArg, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
 pub struct std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { #[offset(0)] #[byte_size(8)] pub __elements : std___cpp2rust_tuple_elements_0__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ , }
-impl std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { fn __assign_28_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs =  (  { __cpp2rust_element_69 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).const_cast().read()  ;
-(  { __cpp2rust_element_65 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
-} fn __assign_moved_30_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs =  (  { __cpp2rust_element_65 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).as_pointer().read()  ;
-(  { __cpp2rust_element_65 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
+impl std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { fn __assign_28_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >>, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.const_cast(); let __rhs =  (  { __cpp2rust_element_61 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).const_cast().read()  ;
+(  { __cpp2rust_element_57 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
+} fn __assign_moved_30_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____ptr_0 ( this: LvalueRef<Self> , other: LvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer(); let other = other.as_pointer(); let __rhs =  (  { __cpp2rust_element_57 ( LvalueRef ::bind ( field_ptr!(other , __elements) ) , ) }   ).as_pointer().read()  ;
+(  { __cpp2rust_element_57 ( LvalueRef ::bind ( field_ptr!(this , __elements) ) , ) }   ).as_pointer() .write( __rhs ) ;
 } }
 impl CopyAssignable for std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >>, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ > { let this = this.as_pointer(); let other = other.const_cast();   { std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_::__assign_28_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) }   ;
 return LvalueRef ::bind ( (this ).clone() ) ;
@@ -2116,77 +2091,77 @@ return LvalueRef ::bind ( (this ).clone() ) ;
 impl MoveAssignable for std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, ) -> LvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ > { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); let other = other.as_pointer();   { std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_::__assign_moved_30_class_std___cpp2rust_async_state_long__class_std___cpp2rust_async_call_long__class__lambda_at_std_future_cpp_101_49_____ptr_0 ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , <std___cpp2rust_indices_0_ >::default() , ) }   ;
 return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-pub fn get_70(t: LvalueRef<std_tuple_int_>) -> LvalueRef<i32> {
+pub fn get_62(t: LvalueRef<std_tuple_int_>) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
-        ({ __cpp2rust_element_56(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+        ({ __cpp2rust_element_48(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
-pub fn get_71(
+pub fn get_63(
     t: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >,
 ) -> LvalueRef<
     Ptr<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int__>,
 > {
     let t = t.as_pointer();
     return LvalueRef::bind(
+        ({ __cpp2rust_element_49(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}
+pub fn get_64(t: LvalueRef<std_tuple_int__const_char_ptr_>) -> LvalueRef<i32> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_50(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}
+pub fn get_65(t: LvalueRef<std_tuple_int__const_char_ptr_>) -> LvalueRef<Ptr<i8>> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({
+            __cpp2rust_element_51(LvalueRef::bind(field_ptr!(
+                field_ptr!(t, __elements),
+                __base
+            )))
+        })
+        .as_pointer(),
+    );
+}pub fn get_66 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >{
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_52(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}pub fn get_67 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >{
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_53(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}
+pub fn get_68(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_54(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}
+pub fn get_69(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({
+            __cpp2rust_element_55(LvalueRef::bind(field_ptr!(
+                field_ptr!(t, __elements),
+                __base
+            )))
+        })
+        .as_pointer(),
+    );
+}
+pub fn get_70(t: LvalueRef<std_tuple_std_stop_token_>) -> LvalueRef<std_stop_token> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_56(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}pub fn get_71 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >{
+    let t = t.as_pointer();
+    return LvalueRef::bind(
         ({ __cpp2rust_element_57(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}
-pub fn get_72(t: LvalueRef<std_tuple_int__const_char_ptr_>) -> LvalueRef<i32> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_58(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}
-pub fn get_73(t: LvalueRef<std_tuple_int__const_char_ptr_>) -> LvalueRef<Ptr<i8>> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({
-            __cpp2rust_element_59(LvalueRef::bind(field_ptr!(
-                field_ptr!(t, __elements),
-                __base
-            )))
-        })
-        .as_pointer(),
-    );
-}pub fn get_74 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >{
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_60(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}pub fn get_75 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > >{
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_61(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}
-pub fn get_76(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_62(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}
-pub fn get_77(t: LvalueRef<std_tuple_int__int_>) -> LvalueRef<i32> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({
-            __cpp2rust_element_63(LvalueRef::bind(field_ptr!(
-                field_ptr!(t, __elements),
-                __base
-            )))
-        })
-        .as_pointer(),
-    );
-}
-pub fn get_78(t: LvalueRef<std_tuple_std_stop_token_>) -> LvalueRef<std_stop_token> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_64(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}pub fn get_79 ( t: LvalueRef<std_tuple_std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, ) -> LvalueRef<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > >{
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_65(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
 pub type std_memory_order = i32;
@@ -2197,13 +2172,13 @@ pub const std_memory_order_release: std_memory_order = 3;
 pub const std_memory_order_acq_rel: std_memory_order = 4;
 pub const std_memory_order_seq_cst: std_memory_order = 5;
 libcc2rs::shared_static!(
-    pub static memory_order_seq_cst_80: Value<std_memory_order> =
+    pub static memory_order_seq_cst_72: Value<std_memory_order> =
         Rc::new(RefCell::new(std_memory_order_seq_cst));
 );
-pub fn __cpp2rust_clear_padding_81(_a0: LvalueRef<bool>) {
+pub fn __cpp2rust_clear_padding_73(_a0: LvalueRef<bool>) {
     let _a0 = _a0.as_pointer();
 }
-pub fn __cpp2rust_clear_padding_82(_a0: LvalueRef<i32>) {
+pub fn __cpp2rust_clear_padding_74(_a0: LvalueRef<i32>) {
     let _a0 = _a0.as_pointer();
 }
 impl std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__ {
@@ -2296,7 +2271,7 @@ impl std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__ {
         return {
             std___cpp2rust_atomic_scalar_int__std___cpp2rust_atomic_object_int__::load(
                 LvalueRef::bind(this.clone()),
-                memory_order_seq_cst_80.with(|rc| *rc.borrow()),
+                memory_order_seq_cst_72.with(|rc| *rc.borrow()),
             )
         };
     }
@@ -2353,7 +2328,7 @@ impl std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ {
             std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__::fetch_add(
                 LvalueRef::bind(this.clone()),
                 1,
-                memory_order_seq_cst_80.with(|rc| *rc.borrow()),
+                memory_order_seq_cst_72.with(|rc| *rc.borrow()),
             )
         };
     }
@@ -2400,7 +2375,7 @@ impl std___cpp2rust_atomic_object_bool_ {
         field!(this, value_).write(value.read());
         {
             {
-                __cpp2rust_clear_padding_81(LvalueRef::bind(field_ptr!(this, value_)))
+                __cpp2rust_clear_padding_73(LvalueRef::bind(field_ptr!(this, value_)))
             };
         }
     }
@@ -2432,7 +2407,7 @@ impl std___cpp2rust_atomic_object_int_ {
         field!(this, value_).write(value.read());
         {
             {
-                __cpp2rust_clear_padding_82(LvalueRef::bind(field_ptr!(this, value_)))
+                __cpp2rust_clear_padding_74(LvalueRef::bind(field_ptr!(this, value_)))
             };
         }
     }
@@ -3046,7 +3021,7 @@ impl std_error_category {
 }
 impl std_error_condition {
     pub fn constructor_3_1(this: Ptr<Self>, mut e: std_errc) {
-        this.write({ make_error_condition_88(e) });
+        this.write({ make_error_condition_80(e) });
     }
 }
 #[derive(TypeTraits)]
@@ -3091,7 +3066,7 @@ impl std_error_condition {
             std_error_condition::assign(
                 LvalueRef::bind(this.clone()),
                 0,
-                LvalueRef::bind(({ generic_category_89() }).const_cast()),
+                LvalueRef::bind(({ generic_category_81() }).const_cast()),
             )
         };
     }
@@ -3124,14 +3099,14 @@ impl Default for std_error_condition {
         {
             std_error_condition {
                 value_: 0,
-                category_: (({ generic_category_89() }).const_cast()),
+                category_: (({ generic_category_81() }).const_cast()),
             }
         }
     }
 }
 impl std_error_code {
     pub fn constructor_3_1(this: Ptr<Self>, mut e: std_future_errc) {
-        this.write({ make_error_code_90(e) });
+        this.write({ make_error_code_82(e) });
     }
 }
 #[derive(TypeTraits)]
@@ -3176,7 +3151,7 @@ impl std_error_code {
             std_error_code::assign(
                 LvalueRef::bind(this.clone()),
                 0,
-                LvalueRef::bind(({ system_category_91() }).const_cast()),
+                LvalueRef::bind(({ system_category_83() }).const_cast()),
             )
         };
     }
@@ -3218,24 +3193,24 @@ impl Default for std_error_code {
         {
             std_error_code {
                 value_: 0,
-                category_: (({ system_category_91() }).const_cast()),
+                category_: (({ system_category_83() }).const_cast()),
             }
         }
     }
 }
-pub fn make_error_condition_88(mut e: std_errc) -> std_error_condition {
+pub fn make_error_condition_80(mut e: std_errc) -> std_error_condition {
     return {
         let __v: Value<std_error_condition> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_error_condition::constructor_2(
             __v.as_pointer(),
             e as i32,
-            LvalueRef::bind(({ generic_category_89() }).const_cast()),
+            LvalueRef::bind(({ generic_category_81() }).const_cast()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn operator_eq_92(
+pub fn operator_eq_84(
     a: LvalueRef<Const<std_error_code>>,
     b: LvalueRef<Const<std_error_code>>,
 ) -> bool {
@@ -3254,7 +3229,7 @@ pub fn operator_eq_92(
         { std_error_code::value(LvalueRef::bind((b).clone())) }
     });
 }
-pub fn operator_eq_93(
+pub fn operator_eq_85(
     a: LvalueRef<Const<std_error_condition>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -3273,7 +3248,7 @@ pub fn operator_eq_93(
         { std_error_condition::value(LvalueRef::bind((b).clone())) }
     });
 }
-pub fn operator_eq_94(
+pub fn operator_eq_86(
     a: LvalueRef<Const<std_error_code>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -3334,7 +3309,7 @@ impl std_error_category {
                         )
                     }))
                 );
-                operator_eq_93(
+                operator_eq_85(
                     LvalueRef::bind(__tmp_40.as_pointer()),
                     LvalueRef::bind((condition).clone()),
                 )
@@ -3626,7 +3601,7 @@ impl std___cpp2rust_system_category {
                 std_error_condition::constructor_2(
                     __v.as_pointer(),
                     code,
-                    LvalueRef::bind(({ generic_category_89() }).const_cast()),
+                    LvalueRef::bind(({ generic_category_81() }).const_cast()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             };
@@ -3648,13 +3623,13 @@ impl std___cpp2rust_system_category {
             .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
     }
 }
-pub fn generic_category_89() -> LvalueRef<Const<std_error_category>> {
-    let _ = category_95.with(|_| ());
-    return LvalueRef::bind(field_ptr!(category_95.with(|v| v.as_pointer()), __base));
+pub fn generic_category_81() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_87.with(|_| ());
+    return LvalueRef::bind(field_ptr!(category_87.with(|v| v.as_pointer()), __base));
 }
-pub fn system_category_91() -> LvalueRef<Const<std_error_category>> {
-    let _ = category_96.with(|_| ());
-    return LvalueRef::bind(field_ptr!(category_96.with(|v| v.as_pointer()), __base));
+pub fn system_category_83() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_88.with(|_| ());
+    return LvalueRef::bind(field_ptr!(category_88.with(|v| v.as_pointer()), __base));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -3944,7 +3919,7 @@ impl std_system_error {
     }
 }
 libcc2rs::shared_static!(
-    static category_95: Value<std___cpp2rust_generic_category> = {
+    static category_87: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -3953,14 +3928,14 @@ libcc2rs::shared_static!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_95.with(Value::clone).as_pointer(),
+                category_87.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
 libcc2rs::shared_static!(
-    static category_96: Value<std___cpp2rust_system_category> = {
+    static category_88: Value<std___cpp2rust_system_category> = {
         let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_system_category> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -3969,7 +3944,7 @@ libcc2rs::shared_static!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_96.with(Value::clone).as_pointer(),
+                category_88.with(Value::clone).as_pointer(),
             ))
         });
         __static
@@ -6858,7 +6833,7 @@ impl std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_
 impl std_shared_ptr_std___cpp2rust_future_state_long__ {}
 impl std_shared_ptr_std___cpp2rust_future_state_long__ {}
 impl std_shared_ptr_std___cpp2rust_future_state_int_ref__ {}
-pub fn make_shared_97(__return: Ptr<std_shared_ptr_std___cpp2rust_stop_state_>) {
+pub fn make_shared_89(__return: Ptr<std_shared_ptr_std___cpp2rust_stop_state_>) {
     let mut p: Ptr<std___cpp2rust_stop_state> = {
         let __p = Ptr::alloc(<std___cpp2rust_stop_state as ZeroInitialization>::zero_init());
         std___cpp2rust_stop_state::constructor_1(__p.clone());
@@ -6867,7 +6842,7 @@ pub fn make_shared_97(__return: Ptr<std_shared_ptr_std___cpp2rust_stop_state_>) 
     std_shared_ptr_std___cpp2rust_stop_state_::constructor_3_1(__return.clone(), (p).clone());
     return;
 }
-pub fn make_shared_98(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_int__>) {
+pub fn make_shared_90(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_int__>) {
     let mut p: Ptr<std___cpp2rust_future_state_int_> = {
         let __p = Ptr::alloc(<std___cpp2rust_future_state_int_ as ZeroInitialization>::zero_init());
         std___cpp2rust_future_state_int_::constructor_1(__p.clone());
@@ -6879,7 +6854,7 @@ pub fn make_shared_98(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_i
     );
     return;
 }
-pub fn make_shared_99(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_void__>) {
+pub fn make_shared_91(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_void__>) {
     let mut p: Ptr<std___cpp2rust_future_state_void_> = {
         let __p =
             Ptr::alloc(<std___cpp2rust_future_state_void_ as ZeroInitialization>::zero_init());
@@ -6892,7 +6867,7 @@ pub fn make_shared_99(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_v
     );
     return;
 }
-pub fn make_shared_100(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_int_ref__>) {
+pub fn make_shared_92(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_int_ref__>) {
     let mut p: Ptr<std___cpp2rust_future_state_int_ref_> = {
         let __p =
             Ptr::alloc(<std___cpp2rust_future_state_int_ref_ as ZeroInitialization>::zero_init());
@@ -6905,7 +6880,7 @@ pub fn make_shared_100(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_
     );
     return;
 }
-pub fn operator_eq_101(
+pub fn operator_eq_93(
     a: LvalueRef<Const<std_shared_ptr_std___cpp2rust_stop_state_>>,
     b: LvalueRef<Const<std_shared_ptr_std___cpp2rust_stop_state_>>,
 ) -> bool {
@@ -6914,14 +6889,14 @@ pub fn operator_eq_101(
     return { { std_shared_ptr_std___cpp2rust_stop_state_::get(LvalueRef::bind((a).clone())) } }
         == { { std_shared_ptr_std___cpp2rust_stop_state_::get(LvalueRef::bind((b).clone())) } };
 }
-pub fn operator_eq_102(
+pub fn operator_eq_94(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_stop_state_>>,
     mut _a1: AnyPtr,
 ) -> bool {
     let p = p.const_cast();
     return !({ std_shared_ptr_std___cpp2rust_stop_state_::to_bool(LvalueRef::bind((p).clone())) });
 }
-pub fn operator_eq_103(
+pub fn operator_eq_95(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_void__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -6930,7 +6905,7 @@ pub fn operator_eq_103(
         std_shared_ptr_std___cpp2rust_future_state_void__::to_bool(LvalueRef::bind((p).clone()))
     });
 }
-pub fn operator_eq_104(
+pub fn operator_eq_96(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_int__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -6939,7 +6914,7 @@ pub fn operator_eq_104(
         std_shared_ptr_std___cpp2rust_future_state_int__::to_bool(LvalueRef::bind((p).clone()))
     });
 }
-pub fn operator_eq_105(
+pub fn operator_eq_97(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ >>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -6948,7 +6923,7 @@ pub fn operator_eq_105(
         std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____::to_bool ( LvalueRef::bind((p ).clone()) , )
     });
 }
-pub fn operator_eq_106(
+pub fn operator_eq_98(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_long__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -6957,7 +6932,7 @@ pub fn operator_eq_106(
         std_shared_ptr_std___cpp2rust_future_state_long__::to_bool(LvalueRef::bind((p).clone()))
     });
 }
-pub fn operator_eq_107(
+pub fn operator_eq_99(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_int_ref__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -6966,7 +6941,7 @@ pub fn operator_eq_107(
         std_shared_ptr_std___cpp2rust_future_state_int_ref__::to_bool(LvalueRef::bind((p).clone()))
     });
 }
-pub fn __cpp2rust_check_thread_108(mut error: i32) {
+pub fn __cpp2rust_check_thread_100(mut error: i32) {
     if error != 0 {
         ::libcc2rs::throw(
             {
@@ -6974,7 +6949,7 @@ pub fn __cpp2rust_check_thread_108(mut error: i32) {
                 std_system_error::constructor_4(
                     __p.clone(),
                     error,
-                    LvalueRef::bind(({ generic_category_89() }).const_cast()),
+                    LvalueRef::bind(({ generic_category_81() }).const_cast()),
                 );
                 __p
             },
@@ -6991,7 +6966,7 @@ pub fn __cpp2rust_check_thread_108(mut error: i32) {
         );
     }
 }
-pub fn __cpp2rust_system_time_109(
+pub fn __cpp2rust_system_time_101(
     time: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
 ) -> libcc2rs::Timespec {
     let time = time.const_cast();
@@ -7004,13 +6979,13 @@ pub fn __cpp2rust_system_time_109(
                     temporary!(
                         __tmp_67 = Rc::new(RefCell::new({ std_chrono_steady_clock::now() }))
                     );
-                    operator_sub_30(
+                    operator_sub_23(
                         LvalueRef::bind((time).clone()),
                         LvalueRef::bind(__tmp_67.as_pointer()),
                     )
                 }))
             );
-            duration_cast_20(LvalueRef::bind(__tmp_66.as_pointer()))
+            duration_cast_13(LvalueRef::bind(__tmp_66.as_pointer()))
         }
     }));
     let ns: Value<std_chrono_duration_long__std_ratio_1__1000000000__> = Rc::new(RefCell::new({
@@ -7022,7 +6997,7 @@ pub fn __cpp2rust_system_time_109(
                     std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(temporary!(__tmp_69 = Rc::new(RefCell::new(  { std_chrono_system_clock::now ( ) }   )))) , )
                 }))
             );
-            duration_cast_20(LvalueRef::bind(__tmp_68.as_pointer()))
+            duration_cast_13(LvalueRef::bind(__tmp_68.as_pointer()))
         }
     }));
     if {
@@ -7033,7 +7008,7 @@ pub fn __cpp2rust_system_time_109(
                     std_chrono_duration_long__std_ratio_1__1000000000__::zero()
                 }))
             );
-            operator_cmp_23(
+            operator_cmp_16(
                 LvalueRef::bind(left.as_pointer()),
                 LvalueRef::bind(__tmp_70.as_pointer()),
             )
@@ -7054,7 +7029,7 @@ pub fn __cpp2rust_system_time_109(
     }) % 1000000000_i64;
     (*result.borrow_mut()).tv_nsec = __rhs;
     return (*result.borrow()).clone();
-}pub fn __cpp2rust_deadline_110 ( time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__ >>, ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
+}pub fn __cpp2rust_deadline_102 ( time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__ >>, ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
     let time = time.const_cast();
     return {
         temporary!(__tmp_71: Value<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -7062,15 +7037,15 @@ pub fn __cpp2rust_system_time_109(
         {
             temporary!(__tmp_71 = Rc::new(RefCell::new({ std_chrono_steady_clock::now() })));
             temporary!(
-                __tmp_72 = Rc::new(RefCell::new({ ceil_27(LvalueRef::bind((time).clone()),) }))
+                __tmp_72 = Rc::new(RefCell::new({ ceil_20(LvalueRef::bind((time).clone()),) }))
             );
-            operator_add_29(
+            operator_add_22(
                 LvalueRef::bind(__tmp_71.as_pointer()),
                 LvalueRef::bind(__tmp_72.as_pointer()),
             )
         }
     };
-}pub fn __cpp2rust_deadline_111 ( time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__ >>, ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
+}pub fn __cpp2rust_deadline_103 ( time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__ >>, ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
     let time = time.const_cast();
     return {
         temporary!(__tmp_73: Value<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -7078,9 +7053,9 @@ pub fn __cpp2rust_system_time_109(
         {
             temporary!(__tmp_73 = Rc::new(RefCell::new({ std_chrono_steady_clock::now() })));
             temporary!(
-                __tmp_74 = Rc::new(RefCell::new({ ceil_28(LvalueRef::bind((time).clone()),) }))
+                __tmp_74 = Rc::new(RefCell::new({ ceil_21(LvalueRef::bind((time).clone()),) }))
             );
-            operator_add_29(
+            operator_add_22(
                 LvalueRef::bind(__tmp_73.as_pointer()),
                 LvalueRef::bind(__tmp_74.as_pointer()),
             )
@@ -7119,7 +7094,7 @@ impl std_mutex {
     pub fn lock(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_check_thread_108(libcc2rs::c_pthread_mutex_lock(field_ptr!(this, mutex_)))
+            __cpp2rust_check_thread_100(libcc2rs::c_pthread_mutex_lock(field_ptr!(this, mutex_)))
         };
     }
     pub fn try_lock(this: LvalueRef<Self>) -> bool {
@@ -7388,21 +7363,21 @@ impl Default for std___cpp2rust_thread_exit_actions {
         }
     }
 }
-pub fn __cpp2rust_at_thread_exit_112(f: FnPtr<fn()>) {
+pub fn __cpp2rust_at_thread_exit_104(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
-    let _ = actions_113.with(|_| ());
+    let _ = actions_105.with(|_| ());
     let mut action : Ptr< std___cpp2rust_thread_exit_action > = ({ let __p = Ptr::alloc(<std___cpp2rust_thread_exit_call__lambda_at_future_400_31__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_exit_call__lambda_at_future_400_31__::constructor_1(__p.clone(), RvalueRef::bind(f .as_pointer() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
-    field!(action, next).write({ (*actions_113.with(Value::clone).borrow()).first.clone() });
-    (*actions_113.with(Value::clone).borrow_mut()).first = (action).clone();
+    field!(action, next).write({ (*actions_105.with(Value::clone).borrow()).first.clone() });
+    (*actions_105.with(Value::clone).borrow_mut()).first = (action).clone();
 }
 libcc2rs::thread_static!(
-    static actions_113: Value<std___cpp2rust_thread_exit_actions> = {
+    static actions_105: Value<std___cpp2rust_thread_exit_actions> = {
         let __static: Value<std___cpp2rust_thread_exit_actions> =
             Rc::new(RefCell::new(<std___cpp2rust_thread_exit_actions>::default()));
         libcc2rs::register_thread_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                actions_113.with(Value::clone).as_pointer(),
+                actions_105.with(Value::clone).as_pointer(),
             ))
         });
         __static
@@ -7442,7 +7417,7 @@ impl std_unique_lock_std_mutex_ {
         let this = this.as_pointer();
         if !(field!(this, owns_).read()) {
             {
-                __cpp2rust_check_thread_108(libc::EPERM)
+                __cpp2rust_check_thread_100(libc::EPERM)
             };
         }
         ({ std_mutex::unlock(LvalueRef::bind(field!(this, mutex_).cloned())) });
@@ -7463,12 +7438,12 @@ impl std_unique_lock_std_mutex_ {
         let this = this.const_cast();
         if (field!(this, mutex_).cloned()).is_null() {
             {
-                __cpp2rust_check_thread_108(libc::EPERM)
+                __cpp2rust_check_thread_100(libc::EPERM)
             };
         }
         if field!(this, owns_).read() {
             {
-                __cpp2rust_check_thread_108(libc::EDEADLK)
+                __cpp2rust_check_thread_100(libc::EDEADLK)
             };
         }
     }
@@ -7561,7 +7536,7 @@ impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2
 impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ { pub fn run ( this: LvalueRef<Self> , ) { let this = this.as_pointer();   { std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_::call_3_0 ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0_ >::default() , ) }   ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_::__VTABLE_0)); field!(this, f_).write(field!(_a0, f_).cloned() ); field!(this, args_).write(field!(_a0, args_).cloned() ); } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
-field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer();   { __invoke_40 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (  { get_71 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) }   ).as_pointer() ) , ) }   ;
+field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer();   { __invoke_33 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (  { get_63 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) }   ).as_pointer() ) , ) }   ;
 } }
 impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { pub  fn constructor_1_1(this: Ptr<Self>, f: RvalueRef<MemberFunctionPointer< FnPtr<fn(LvalueRef<std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ >,)> > >, values: RvalueRef<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > >, ) { let f = f.as_pointer(); let values = values.as_pointer(); std___cpp2rust_thread_main::constructor_1(field_ptr!(this, __base)) ;
 field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::__VTABLE_0)); field!(this, f_).write( f.read()  ); std_tuple_std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::constructor_3_1(field_ptr!(this, args_), RvalueRef::bind((values ).clone() )) ;
@@ -7580,7 +7555,7 @@ impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_strin
 impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ { pub fn run ( this: LvalueRef<Self> , ) { let this = this.as_pointer();   { std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::call_3_0 ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0_ >::default() , ) }   ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::__VTABLE_0)); field!(this, f_).write(field!(_a0, f_).cloned() ); field!(this, args_).write(field!(_a0, args_).cloned() ); } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
-field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer();   { __invoke_42 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (  { get_74 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) }   ).as_pointer() ) , ) }   ;
+field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer();   { __invoke_35 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (  { get_66 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) }   ).as_pointer() ) , ) }   ;
 } }
 impl std___cpp2rust_thread_call__lambda_at_std_future_cpp_27_17__ {
     pub fn constructor_1_1(this: Ptr<Self>, f: RvalueRef<FnPtr<fn()>>) {
@@ -7735,7 +7710,7 @@ impl std___cpp2rust_thread_call__lambda_at_std_future_cpp_27_17__ {
     fn call_3(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices__) {
         let this = this.as_pointer();
         {
-            __invoke_43(RvalueRef::bind(field_ptr!(this, f_)))
+            __invoke_36(RvalueRef::bind(field_ptr!(this, f_)))
         };
     }
 }
@@ -7756,7 +7731,7 @@ impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2
 impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ { pub fn run ( this: LvalueRef<Self> , ) { let this = this.as_pointer();   { std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_::call_3_0 ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0_ >::default() , ) }   ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_::__VTABLE_0)); field!(this, f_).write(field!(_a0, f_).cloned() ); field!(this, args_).write(field!(_a0, args_).cloned() ); } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
-field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer();   { __invoke_45 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (  { get_75 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) }   ).as_pointer() ) , ) }   ;
+field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer();   { __invoke_38 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (  { get_67 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) }   ).as_pointer() ) , ) }   ;
 } }
 impl std___cpp2rust_thread_call_std_packaged_task_int__int__int____int__int_ {
     pub fn constructor_1_1(
@@ -7902,13 +7877,13 @@ impl std___cpp2rust_thread_call_std_packaged_task_int__int__int____int__int_ {
     fn call_3_0_1(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices_0__1_) {
         let this = this.as_pointer();
         {
-            __invoke_47(
+            __invoke_40(
                 RvalueRef::bind(field_ptr!(this, f_)),
                 RvalueRef::bind(
-                    ({ get_76(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
+                    ({ get_68(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
                 ),
                 RvalueRef::bind(
-                    ({ get_77(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
+                    ({ get_69(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
                 ),
             )
         };
@@ -8086,7 +8061,7 @@ impl std___cpp2rust_thread_call__lambda_at_std_future_cpp_58_21__ {
     fn call_3(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices__) {
         let this = this.as_pointer();
         {
-            __invoke_48(RvalueRef::bind(field_ptr!(this, f_)))
+            __invoke_41(RvalueRef::bind(field_ptr!(this, f_)))
         };
     }
 }
@@ -8243,7 +8218,7 @@ impl std___cpp2rust_thread_call__lambda_at_std_future_cpp_72_22__ {
     fn call_3(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices__) {
         let this = this.as_pointer();
         {
-            __invoke_49(RvalueRef::bind(field_ptr!(this, f_)))
+            __invoke_42(RvalueRef::bind(field_ptr!(this, f_)))
         };
     }
 }
@@ -8411,10 +8386,10 @@ impl std___cpp2rust_thread_call__lambda_at_std_future_cpp_86_20___std_stop_token
     fn call_3_0(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices_0_) {
         let this = this.as_pointer();
         {
-            __invoke_50(
+            __invoke_43(
                 RvalueRef::bind(field_ptr!(this, f_)),
                 RvalueRef::bind(
-                    ({ get_78(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
+                    ({ get_70(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
                 ),
             )
         };
@@ -8437,9 +8412,9 @@ impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp
 impl std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ { pub fn run ( this: LvalueRef<Self> , ) { let this = this.as_pointer();   { std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_::call_3_0 ( LvalueRef::bind(this.clone()) , <std___cpp2rust_indices_0_ >::default() , ) }   ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >>, ) { let _a0 = _a0.const_cast(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_::__VTABLE_0)); field!(this, f_).write(field!(_a0, f_).cloned() ); field!(this, args_).write(field!(_a0, args_).cloned() ); } pub  fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_thread_main::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
-field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer();   { __invoke_52 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (  { get_79 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) }   ).as_pointer() ) , ) }   ;
+field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_::__VTABLE_0)); field!(this, f_).write({ (*_a0.upgrade().deref()) . f_ .clone() } ); field!(this, args_).write({ (*_a0.upgrade().deref()) . args_ .clone() } ); } fn call_3_0 ( this: LvalueRef<Self> , mut _a0 : std___cpp2rust_indices_0_ , ) { let this = this.as_pointer();   { __invoke_45 ( RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (  { get_71 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) }   ).as_pointer() ) , ) }   ;
 } }
-pub fn __cpp2rust_run_thread_114(mut main: AnyPtr) -> AnyPtr {
+pub fn __cpp2rust_run_thread_106(mut main: AnyPtr) -> AnyPtr {
     object!(owner, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(main .reinterpret_cast::<std___cpp2rust_thread_main>() ));
     {
         std___cpp2rust_thread_main::run_virtual(LvalueRef::bind({
@@ -8455,7 +8430,7 @@ impl std_thread {
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_future_cpp_27_17__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call__lambda_at_std_future_cpp_27_17__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         {
-            __cpp2rust_check_thread_108 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_114)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
+            __cpp2rust_check_thread_100 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_106)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
         };
         {
             std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(main .as_pointer() ) , )
@@ -8476,7 +8451,7 @@ impl std_thread {
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_std_packaged_task_int__int__int____int__int_  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call_std_packaged_task_int__int__int____int__int_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args_1 ).clone() ), RvalueRef::bind((args_2 ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         {
-            __cpp2rust_check_thread_108 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_114)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
+            __cpp2rust_check_thread_100 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_106)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
         };
         {
             std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(main .as_pointer() ) , )
@@ -8495,7 +8470,7 @@ impl std_thread {
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__int___int___ptr_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         {
-            __cpp2rust_check_thread_108 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_114)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
+            __cpp2rust_check_thread_100 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_106)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
         };
         {
             std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(main .as_pointer() ) , )
@@ -8514,7 +8489,7 @@ impl std_thread {
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call_void__std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_____std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr___ptr_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         {
-            __cpp2rust_check_thread_108 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_114)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
+            __cpp2rust_check_thread_100 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_106)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
         };
         {
             std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(main .as_pointer() ) , )
@@ -8533,7 +8508,7 @@ impl std_thread {
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call_void__std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_____std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23____ptr_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         {
-            __cpp2rust_check_thread_108 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_114)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
+            __cpp2rust_check_thread_100 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_106)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
         };
         {
             std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(main .as_pointer() ) , )
@@ -8547,7 +8522,7 @@ impl std_thread {
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_future_cpp_58_21__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call__lambda_at_std_future_cpp_58_21__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         {
-            __cpp2rust_check_thread_108 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_114)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
+            __cpp2rust_check_thread_100 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_106)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
         };
         {
             std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(main .as_pointer() ) , )
@@ -8561,7 +8536,7 @@ impl std_thread {
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_future_cpp_72_22__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call__lambda_at_std_future_cpp_72_22__::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         {
-            __cpp2rust_check_thread_108 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_114)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
+            __cpp2rust_check_thread_100 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_106)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
         };
         {
             std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(main .as_pointer() ) , )
@@ -8580,7 +8555,7 @@ impl std_thread {
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call__lambda_at_std_future_cpp_86_20___std_stop_token_  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call__lambda_at_std_future_cpp_86_20___std_stop_token_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         {
-            __cpp2rust_check_thread_108 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_114)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
+            __cpp2rust_check_thread_100 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_106)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
         };
         {
             std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(main .as_pointer() ) , )
@@ -8599,17 +8574,17 @@ impl std_thread {
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call_void__std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_____std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49____ptr_::constructor_1_1(__p.clone(), RvalueRef::bind((f ).clone() ), RvalueRef::bind((args ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         {
-            __cpp2rust_check_thread_108 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_114)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
+            __cpp2rust_check_thread_100 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_106)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
         };
         {
             std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(main .as_pointer() ) , )
         };
     }
 }
-pub fn operator_eq_115(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+pub fn operator_eq_107(mut a: std_thread_id, mut b: std_thread_id) -> bool {
     return a.thread_ == b.thread_;
 }
-pub fn operator_cmp_116(mut a: std_thread_id, mut b: std_thread_id) -> libcc2rs::StrongOrdering {
+pub fn operator_cmp_108(mut a: std_thread_id, mut b: std_thread_id) -> libcc2rs::StrongOrdering {
     return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(a.thread_), &(b.thread_)));
 }
 #[derive(TypeTraits)]
@@ -8668,12 +8643,12 @@ impl std_thread {
     }
     pub fn joinable(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !({ operator_eq_115(field!(this, id_).read(), <std_thread_id>::default()) });
+        return !({ operator_eq_107(field!(this, id_).read(), <std_thread_id>::default()) });
     }
     pub fn join(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_check_thread_108(
+            __cpp2rust_check_thread_100(
                 if { std_thread::joinable(LvalueRef::bind(this.clone())) } {
                     libcc2rs::c_pthread_join(
                         field!(field!(this, id_), thread_).read(),
@@ -8690,7 +8665,7 @@ impl std_thread {
     pub fn detach(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_check_thread_108(
+            __cpp2rust_check_thread_100(
                 if { std_thread::joinable(LvalueRef::bind(this.clone())) } {
                     libcc2rs::c_pthread_detach(field!(field!(this, id_), thread_).read())
                 } else {
@@ -8746,14 +8721,14 @@ impl Default for std_thread {
         }
     }
 }
-pub fn get_id_117() -> std_thread_id {
+pub fn get_id_109() -> std_thread_id {
     return {
         let __v: Value<std_thread_id> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_thread_id::constructor_2(__v.as_pointer(), libcc2rs::thread_id());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn yield_118() {
+pub fn yield_110() {
     {
         libcc2rs::yield_turn();
         0
@@ -8766,7 +8741,7 @@ pub fn yield_118() {
 #[byte_size(1)]
 pub struct std_nostopstate_t {}
 libcc2rs::shared_static!(
-    pub static nostopstate_119: Value<std_nostopstate_t> =
+    pub static nostopstate_111: Value<std_nostopstate_t> =
         Rc::new(RefCell::new(<std_nostopstate_t>::default()));
 );
 #[derive(
@@ -8861,7 +8836,7 @@ impl std___cpp2rust_stop_state {
             return false;
         }
         field!(this, requested).write(true);
-        let __rhs = { get_id_117() };
+        let __rhs = { get_id_109() };
         field!(this, requester).write(__rhs);
         'loop_: while !((field!(this, first).cloned()).is_null()) {
             let mut callback: Ptr<std___cpp2rust_stop_callback> = field!(this, first).cloned();
@@ -8916,13 +8891,13 @@ impl std___cpp2rust_stop_state {
             };
         }
         'loop_: while ({ field!(this, running).cloned() } == { (callback).clone() })
-            && (!({ operator_eq_115(field!(this, requester).read(), { get_id_117() }) }))
+            && (!({ operator_eq_107(field!(this, requester).read(), { get_id_109() }) }))
         {
             {
                 std_mutex::unlock(LvalueRef::bind(field_ptr!(this, mutex_)))
             };
             {
-                yield_118()
+                yield_110()
             };
             {
                 std_mutex::lock(LvalueRef::bind(field_ptr!(this, mutex_)))
@@ -9014,7 +8989,7 @@ impl std_stop_callback__lambda_at_std_future_cpp_87_33__ {
             }
         });
         if (!({
-            operator_eq_102(
+            operator_eq_94(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -9097,7 +9072,7 @@ impl Destructible for std_stop_callback__lambda_at_std_future_cpp_87_33__ {
             &std_stop_callback__lambda_at_std_future_cpp_87_33__::__VTABLE_0,
         ));
         if !({
-            operator_eq_102(
+            operator_eq_94(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -9144,7 +9119,7 @@ impl std_stop_token {
     pub fn stop_requested(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return (!({
-            operator_eq_102(
+            operator_eq_94(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -9159,7 +9134,7 @@ impl std_stop_token {
     pub fn stop_possible(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return (!({
-            operator_eq_102(
+            operator_eq_94(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -9178,7 +9153,7 @@ impl std_stop_token {
         let this = this.const_cast();
         let other = other.const_cast();
         return {
-            operator_eq_101(
+            operator_eq_93(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 LvalueRef::bind(field_ptr!(other, state_)),
             )
@@ -9249,7 +9224,7 @@ pub struct std_stop_source {
 impl std_stop_source {
     pub fn constructor_1(this: Ptr<Self>) {
         {
-            make_shared_97(field_ptr!(this, state_))
+            make_shared_89(field_ptr!(this, state_))
         };
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -9290,7 +9265,7 @@ impl std_stop_source {
             }
         });
         if !({
-            operator_eq_102(
+            operator_eq_94(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -9338,7 +9313,7 @@ impl std_stop_source {
     pub fn stop_possible(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return !({
-            operator_eq_102(
+            operator_eq_94(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -9347,7 +9322,7 @@ impl std_stop_source {
     pub fn stop_requested(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return (!({
-            operator_eq_102(
+            operator_eq_94(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -9362,7 +9337,7 @@ impl std_stop_source {
     pub fn request_stop(this: LvalueRef<Self>) -> bool {
         let this = this.as_pointer();
         return (!({
-            operator_eq_102(
+            operator_eq_94(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -9381,7 +9356,7 @@ impl std_stop_source {
         let this = this.const_cast();
         let other = other.const_cast();
         return {
-            operator_eq_101(
+            operator_eq_93(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 LvalueRef::bind(field_ptr!(other, state_)),
             )
@@ -9392,7 +9367,7 @@ impl Destructible for std_stop_source {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if !({
-            operator_eq_102(
+            operator_eq_94(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -9506,7 +9481,7 @@ impl std_condition_variable {
         let lock = lock.as_pointer();
         let time = time.const_cast();
         let end: Value<libcc2rs::Timespec> = Rc::new(RefCell::new({
-            __cpp2rust_system_time_109(LvalueRef::bind((time).clone()))
+            __cpp2rust_system_time_101(LvalueRef::bind((time).clone()))
         }));
         libcc2rs::c_pthread_cond_timedwait(
             field_ptr!(this, cond_),
@@ -9521,7 +9496,7 @@ impl std_condition_variable {
             temporary!(__tmp_77: Value<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             libcc2rs::is_lt({
                 temporary!(__tmp_77 = Rc::new(RefCell::new({ std_chrono_steady_clock::now() })));
-                operator_cmp_31(
+                operator_cmp_24(
                     LvalueRef::bind(__tmp_77.as_pointer()),
                     LvalueRef::bind((time).clone()),
                 )
@@ -9741,7 +9716,7 @@ impl std_jthread {
     pub fn constructor_1(this: Ptr<Self>) {
         std_stop_source::constructor_2(
             field_ptr!(this, stop_),
-            nostopstate_119.with(|rc| *rc.borrow()),
+            nostopstate_111.with(|rc| *rc.borrow()),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -10103,17 +10078,17 @@ impl std___cpp2rust_future_category {
             .write(VPtr::new(&std___cpp2rust_future_category::__VTABLE_0));
     }
 }
-pub fn future_category_120() -> LvalueRef<Const<std_error_category>> {
-    let _ = category_121.with(|_| ());
-    return LvalueRef::bind(field_ptr!(category_121.with(|v| v.as_pointer()), __base));
+pub fn future_category_112() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_113.with(|_| ());
+    return LvalueRef::bind(field_ptr!(category_113.with(|v| v.as_pointer()), __base));
 }
-pub fn make_error_code_90(mut e: std_future_errc) -> std_error_code {
+pub fn make_error_code_82(mut e: std_future_errc) -> std_error_code {
     return {
         let __v: Value<std_error_code> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_error_code::constructor_2(
             __v.as_pointer(),
             e as i32,
-            LvalueRef::bind(({ future_category_120() }).const_cast()),
+            LvalueRef::bind(({ future_category_112() }).const_cast()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
@@ -10206,7 +10181,7 @@ impl std_future_error {
                                 std_error_code::message(
                                     LvalueRef::bind(temporary!(
                                         __tmp_82 =
-                                            Rc::new(RefCell::new({ make_error_code_90(e,) }))
+                                            Rc::new(RefCell::new({ make_error_code_82(e,) }))
                                     )),
                                     __tmp_81.as_pointer(),
                                 )
@@ -10227,7 +10202,7 @@ impl std_future_error {
         });
         field!(field!(field!(this, __base), __base), __vptr)
             .write(VPtr::new(&std_future_error::__VTABLE_0));
-        field!(this, code_).write({ make_error_code_90(e) });
+        field!(this, code_).write({ make_error_code_82(e) });
     }
     pub fn code(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_code>> {
         let this = this.const_cast();
@@ -10273,10 +10248,10 @@ pub const std_future_status_deferred: std_future_status = 2;
 pub type std_launch = i32;
 pub const std_launch_async: std_launch = 1;
 pub const std_launch_deferred: std_launch = 2;
-pub fn operator_bitand_122(mut a: std_launch, mut b: std_launch) -> std_launch {
+pub fn operator_bitand_114(mut a: std_launch, mut b: std_launch) -> std_launch {
     return ((a as i32) & (b as i32)) as std_launch;
 }
-pub fn operator_bitor_123(mut a: std_launch, mut b: std_launch) -> std_launch {
+pub fn operator_bitor_115(mut a: std_launch, mut b: std_launch) -> std_launch {
     return ((a as i32) | (b as i32)) as std_launch;
 }
 #[derive(TypeTraits)]
@@ -11214,7 +11189,7 @@ impl std_packaged_task_int__int__int__ {
     pub fn constructor_2_1(this: Ptr<Self>, f: RvalueRef<FnPtr<fn(i32, i32) -> i32>>) {
         let f = f.as_pointer();
         {
-            make_shared_98(field_ptr!(this, state_))
+            make_shared_90(field_ptr!(this, state_))
         };
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -11363,7 +11338,7 @@ impl std_packaged_task_int__int__int__ {
     fn check(this: LvalueRef<Const<Self>>) {
         let this = this.const_cast();
         if {
-            operator_eq_104(
+            operator_eq_96(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -11395,7 +11370,7 @@ impl Destructible for std_packaged_task_int__int__int__ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         if !({
-            operator_eq_104(
+            operator_eq_96(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -11690,7 +11665,7 @@ impl std___cpp2rust_future_base {
                             std_future_errc_broken_promise
                         )
                     );
-                    make_exception_ptr_124(ParameterObject::bind(__tmp_93.as_pointer()))
+                    make_exception_ptr_116(ParameterObject::bind(__tmp_93.as_pointer()))
                 }))
             ))
             .with_mut(|__b0| {
@@ -12457,7 +12432,7 @@ impl std___cpp2rust_future_state_int_ref_ {
         field!(this, value_).write(Ptr::<i32>::null());
     }
 }
-pub fn __cpp2rust_set_result_125(
+pub fn __cpp2rust_set_result_117(
     state: LvalueRef<std___cpp2rust_future_state_int_>,
     f: LvalueRef<std___cpp2rust_async_call_int__int__ptr__int___int_>,
 ) {
@@ -12481,7 +12456,7 @@ pub fn __cpp2rust_set_result_125(
         _ => unreachable!(),
     };
 }
-pub fn __cpp2rust_set_result_126(
+pub fn __cpp2rust_set_result_118(
     state: LvalueRef<std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___ >,
     f: LvalueRef<std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr_ >,
 ) {
@@ -12505,7 +12480,7 @@ pub fn __cpp2rust_set_result_126(
         _ => unreachable!(),
     };
 }
-pub fn __cpp2rust_set_result_127(
+pub fn __cpp2rust_set_result_119(
     state: LvalueRef<std___cpp2rust_future_state_int_>,
     f: LvalueRef<std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23__>,
 ) {
@@ -12529,7 +12504,7 @@ pub fn __cpp2rust_set_result_127(
         _ => unreachable!(),
     };
 }
-pub fn __cpp2rust_set_result_128(
+pub fn __cpp2rust_set_result_120(
     state: LvalueRef<std___cpp2rust_future_state_int_>,
     f: RvalueRef<FnPtr<fn() -> i32>>,
 ) {
@@ -12556,7 +12531,7 @@ pub fn __cpp2rust_set_result_128(
         _ => unreachable!(),
     };
 }
-pub fn __cpp2rust_set_result_129(
+pub fn __cpp2rust_set_result_121(
     state: LvalueRef<std___cpp2rust_future_state_long_>,
     f: LvalueRef<std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49__>,
 ) {
@@ -12624,7 +12599,7 @@ impl std___cpp2rust_future_void_ {
     fn state(this: LvalueRef<Const<Self>>) -> LvalueRef<std___cpp2rust_future_state_void_> {
         let this = this.const_cast();
         if {
-            operator_eq_103(
+            operator_eq_95(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -12709,7 +12684,7 @@ impl std___cpp2rust_future_int_ {
     pub fn valid(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
         return !({
-            operator_eq_104(
+            operator_eq_96(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -12737,7 +12712,7 @@ impl std___cpp2rust_future_int_ {
     fn state(this: LvalueRef<Const<Self>>) -> LvalueRef<std___cpp2rust_future_state_int_> {
         let this = this.const_cast();
         if {
-            operator_eq_104(
+            operator_eq_96(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -12833,7 +12808,7 @@ impl std___cpp2rust_future_std_basic_string_char__std_char_traits_char___std_all
     }    fn state ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___ >{
         let this = this.const_cast();
         if {
-            operator_eq_105(
+            operator_eq_97(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -12900,7 +12875,7 @@ impl std___cpp2rust_future_std_basic_string_char__std_char_traits_char___std_all
                         std_chrono_duration_long__std_ratio_1__1__::zero()
                     }))
                 );
-                operator_cmp_24(
+                operator_cmp_17(
                     LvalueRef::bind((time).clone()),
                     LvalueRef::bind(__tmp_101.as_pointer()),
                 )
@@ -12921,7 +12896,7 @@ impl std___cpp2rust_future_std_basic_string_char__std_char_traits_char___std_all
                 let __object = field_ptr!((  { std___cpp2rust_future_std_basic_string_char__std_char_traits_char___std_allocator_char___::state ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() , __base) ;
                 temporary!(
                     __tmp_103 = Rc::new(RefCell::new({
-                        __cpp2rust_deadline_110(LvalueRef::bind((time).clone()))
+                        __cpp2rust_deadline_102(LvalueRef::bind((time).clone()))
                     }))
                 );
                 std___cpp2rust_future_base::wait_until_8_struct_std_chrono_steady_clock_class_std_chrono_duration_long__struct_std_ratio_1__1000000000___ ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_103.as_pointer() ) , )
@@ -12972,7 +12947,7 @@ impl std___cpp2rust_future_long_ {
     fn state(this: LvalueRef<Const<Self>>) -> LvalueRef<std___cpp2rust_future_state_long_> {
         let this = this.const_cast();
         if {
-            operator_eq_106(
+            operator_eq_98(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -13076,7 +13051,7 @@ impl std___cpp2rust_future_int_ref_ {
     fn state(this: LvalueRef<Const<Self>>) -> LvalueRef<std___cpp2rust_future_state_int_ref_> {
         let this = this.const_cast();
         if {
-            operator_eq_107(
+            operator_eq_99(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -13165,7 +13140,7 @@ pub struct std___cpp2rust_promise_void_ {
 impl std___cpp2rust_promise_void_ {
     pub fn constructor_1(this: Ptr<Self>) {
         {
-            make_shared_99(field_ptr!(this, state_))
+            make_shared_91(field_ptr!(this, state_))
         };
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -13214,7 +13189,7 @@ impl std___cpp2rust_promise_void_ {
     fn state(this: LvalueRef<Self>) -> LvalueRef<std___cpp2rust_future_state_void_> {
         let this = this.as_pointer();
         if {
-            operator_eq_103(
+            operator_eq_95(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -13257,7 +13232,7 @@ impl std___cpp2rust_promise_void_ {
             ))
         );
         {
-            __cpp2rust_at_thread_exit_112(lambda!(
+            __cpp2rust_at_thread_exit_104(lambda!(
                 {
                     #[copy_constructor(
                         std_shared_ptr_std___cpp2rust_future_state_void__::constructor_10
@@ -13298,7 +13273,7 @@ impl Destructible for std___cpp2rust_promise_void_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         if !({
-            operator_eq_103(
+            operator_eq_95(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -13329,7 +13304,7 @@ pub struct std___cpp2rust_promise_int_ {
 impl std___cpp2rust_promise_int_ {
     pub fn constructor_1(this: Ptr<Self>) {
         {
-            make_shared_98(field_ptr!(this, state_))
+            make_shared_90(field_ptr!(this, state_))
         };
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -13378,7 +13353,7 @@ impl std___cpp2rust_promise_int_ {
     fn state(this: LvalueRef<Self>) -> LvalueRef<std___cpp2rust_future_state_int_> {
         let this = this.as_pointer();
         if {
-            operator_eq_104(
+            operator_eq_96(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -13418,7 +13393,7 @@ impl Destructible for std___cpp2rust_promise_int_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         if !({
-            operator_eq_104(
+            operator_eq_96(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -13449,7 +13424,7 @@ pub struct std___cpp2rust_promise_int_ref_ {
 impl std___cpp2rust_promise_int_ref_ {
     pub fn constructor_1(this: Ptr<Self>) {
         {
-            make_shared_100(field_ptr!(this, state_))
+            make_shared_92(field_ptr!(this, state_))
         };
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
@@ -13498,7 +13473,7 @@ impl std___cpp2rust_promise_int_ref_ {
     fn state(this: LvalueRef<Self>) -> LvalueRef<std___cpp2rust_future_state_int_ref_> {
         let this = this.as_pointer();
         if {
-            operator_eq_107(
+            operator_eq_99(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -13538,7 +13513,7 @@ impl Destructible for std___cpp2rust_promise_int_ref_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_pointer();
         if !({
-            operator_eq_107(
+            operator_eq_99(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -13744,7 +13719,7 @@ impl std___cpp2rust_task_function__lambda_at_std_future_cpp_36_42___int__int__in
                         },
                         || -> i32 {
                             return {
-                                __invoke_r_53(
+                                __invoke_r_46(
                                     LvalueRef::bind({ field_ptr!(*this_.borrow(), f_) }),
                                     RvalueRef::bind((args_1).clone()),
                                     RvalueRef::bind((args_2).clone()),
@@ -13753,7 +13728,7 @@ impl std___cpp2rust_task_function__lambda_at_std_future_cpp_36_42___int__int__in
                         }
                     )))
                 );
-                __cpp2rust_set_result_128(
+                __cpp2rust_set_result_120(
                     LvalueRef::bind((state).clone()),
                     RvalueRef::bind(__tmp_107.as_pointer()),
                 )
@@ -13899,7 +13874,7 @@ impl std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int__int__ptr_
         return !({
             std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::load(
                 LvalueRef::bind(field_ptr!(field_ptr!(this, called_), __base)),
-                memory_order_seq_cst_80.with(|rc| *rc.borrow()),
+                memory_order_seq_cst_72.with(|rc| *rc.borrow()),
             )
         });
     }
@@ -13909,11 +13884,11 @@ impl std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int__int__ptr_
             std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::exchange(
                 LvalueRef::bind(field_ptr!(field_ptr!(this, called_), __base)),
                 true,
-                memory_order_seq_cst_80.with(|rc| *rc.borrow()),
+                memory_order_seq_cst_72.with(|rc| *rc.borrow()),
             )
         }) {
             {
-                __cpp2rust_set_result_125(
+                __cpp2rust_set_result_117(
                     LvalueRef::bind(field_ptr!(this, __base)),
                     LvalueRef::bind(field_ptr!(this, f_)),
                 )
@@ -13937,8 +13912,8 @@ impl std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char__
 impl std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ { pub  fn constructor_1(this: Ptr<Self>, f: RvalueRef<std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr_ >, ) { let f = f.as_pointer(); std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(field_ptr!(this, __base)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
  } }); field!(field!(field!(this, __base), __base), __vptr).write(VPtr::new(&std___cpp2rust_deferred_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__::__VTABLE_0)); field!(this, f_).write(( *f.upgrade().deref()  ).clone() ); std_atomic_bool_::constructor_2(field_ptr!(this, called_), false ) ;
-} pub fn is_deferred ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! (   { std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::load ( LvalueRef::bind(field_ptr!(field_ptr!(this , called_) , __base) ) , memory_order_seq_cst_80 .with(|rc| *rc.borrow()) , ) }   ) ;
-} pub fn complete ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! (   { std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::exchange ( LvalueRef::bind(field_ptr!(field_ptr!(this , called_) , __base) ) , true , memory_order_seq_cst_80 .with(|rc| *rc.borrow()) , ) }   ) {   { __cpp2rust_set_result_126 ( LvalueRef ::bind ( field_ptr!(this , __base) ) , LvalueRef ::bind ( field_ptr!(this , f_) ) , ) }   ;
+} pub fn is_deferred ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! (   { std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::load ( LvalueRef::bind(field_ptr!(field_ptr!(this , called_) , __base) ) , memory_order_seq_cst_72 .with(|rc| *rc.borrow()) , ) }   ) ;
+} pub fn complete ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! (   { std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::exchange ( LvalueRef::bind(field_ptr!(field_ptr!(this , called_) , __base) ) , true , memory_order_seq_cst_72 .with(|rc| *rc.borrow()) , ) }   ) {   { __cpp2rust_set_result_118 ( LvalueRef ::bind ( field_ptr!(this , __base) ) , LvalueRef ::bind ( field_ptr!(this , f_) ) , ) }   ;
   { std___cpp2rust_future_base::finish ( LvalueRef::bind(field_ptr!(field_ptr!(this , __base) , __base) ) , ) }   ;
 } } }
 #[derive(TypeTraits, CppRecord, Destructible)]
@@ -13962,8 +13937,8 @@ impl std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_a
 impl std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ { pub  fn constructor_1(this: Ptr<Self>, f: RvalueRef<std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23__ >, ) { let f = f.as_pointer(); std___cpp2rust_future_state_int_::constructor_1(field_ptr!(this, __base)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
  } }); field!(field!(field!(this, __base), __base), __vptr).write(VPtr::new(&std___cpp2rust_deferred_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___::__VTABLE_0)); field!(this, f_).write(( *f.upgrade().deref()  ).clone() ); std_atomic_bool_::constructor_2(field_ptr!(this, called_), false ) ;
-} pub fn is_deferred ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! (   { std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::load ( LvalueRef::bind(field_ptr!(field_ptr!(this , called_) , __base) ) , memory_order_seq_cst_80 .with(|rc| *rc.borrow()) , ) }   ) ;
-} pub fn complete ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! (   { std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::exchange ( LvalueRef::bind(field_ptr!(field_ptr!(this , called_) , __base) ) , true , memory_order_seq_cst_80 .with(|rc| *rc.borrow()) , ) }   ) {   { __cpp2rust_set_result_127 ( LvalueRef ::bind ( field_ptr!(this , __base) ) , LvalueRef ::bind ( field_ptr!(this , f_) ) , ) }   ;
+} pub fn is_deferred ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! (   { std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::load ( LvalueRef::bind(field_ptr!(field_ptr!(this , called_) , __base) ) , memory_order_seq_cst_72 .with(|rc| *rc.borrow()) , ) }   ) ;
+} pub fn complete ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! (   { std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::exchange ( LvalueRef::bind(field_ptr!(field_ptr!(this , called_) , __base) ) , true , memory_order_seq_cst_72 .with(|rc| *rc.borrow()) , ) }   ) {   { __cpp2rust_set_result_119 ( LvalueRef ::bind ( field_ptr!(this , __base) ) , LvalueRef ::bind ( field_ptr!(this , f_) ) , ) }   ;
   { std___cpp2rust_future_base::finish ( LvalueRef::bind(field_ptr!(field_ptr!(this , __base) , __base) ) , ) }   ;
 } } }
 #[derive(TypeTraits, CppRecord, Destructible)]
@@ -13987,8 +13962,8 @@ impl std___cpp2rust_deferred_state_long__std___cpp2rust_async_call_long___lambda
 impl std___cpp2rust_deferred_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ { pub  fn constructor_1(this: Ptr<Self>, f: RvalueRef<std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49__ >, ) { let f = f.as_pointer(); std___cpp2rust_future_state_long_::constructor_1(field_ptr!(this, __base)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
  } }); field!(field!(field!(this, __base), __base), __vptr).write(VPtr::new(&std___cpp2rust_deferred_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___::__VTABLE_0)); field!(this, f_).write(( *f.upgrade().deref()  ).clone() ); std_atomic_bool_::constructor_2(field_ptr!(this, called_), false ) ;
-} pub fn is_deferred ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! (   { std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::load ( LvalueRef::bind(field_ptr!(field_ptr!(this , called_) , __base) ) , memory_order_seq_cst_80 .with(|rc| *rc.borrow()) , ) }   ) ;
-} pub fn complete ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! (   { std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::exchange ( LvalueRef::bind(field_ptr!(field_ptr!(this , called_) , __base) ) , true , memory_order_seq_cst_80 .with(|rc| *rc.borrow()) , ) }   ) {   { __cpp2rust_set_result_129 ( LvalueRef ::bind ( field_ptr!(this , __base) ) , LvalueRef ::bind ( field_ptr!(this , f_) ) , ) }   ;
+} pub fn is_deferred ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ! (   { std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::load ( LvalueRef::bind(field_ptr!(field_ptr!(this , called_) , __base) ) , memory_order_seq_cst_72 .with(|rc| *rc.borrow()) , ) }   ) ;
+} pub fn complete ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! (   { std___cpp2rust_atomic_scalar_bool__std___cpp2rust_atomic_object_bool__::exchange ( LvalueRef::bind(field_ptr!(field_ptr!(this , called_) , __base) ) , true , memory_order_seq_cst_72 .with(|rc| *rc.borrow()) , ) }   ) {   { __cpp2rust_set_result_121 ( LvalueRef ::bind ( field_ptr!(this , __base) ) , LvalueRef ::bind ( field_ptr!(this , f_) ) , ) }   ;
   { std___cpp2rust_future_base::finish ( LvalueRef::bind(field_ptr!(field_ptr!(this , __base) , __base) ) , ) }   ;
 } } }
 #[derive(TypeTraits, CppRecord)]
@@ -14097,7 +14072,7 @@ impl std___cpp2rust_async_state_int__std___cpp2rust_async_call_int__int__ptr__in
     fn run(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_set_result_125(
+            __cpp2rust_set_result_117(
                 LvalueRef::bind(field_ptr!(this, __base)),
                 LvalueRef::bind(field_ptr!(this, f_)),
             )
@@ -14137,7 +14112,7 @@ impl std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___st
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
  } }); field!(field!(field!(this, __base), __base), __vptr).write(VPtr::new(&std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__::__VTABLE_0)); field!(this, f_).write(( *f.upgrade().deref()  ).clone() ); field!(this, thread_).write(<std_thread >::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, thread_)));
  } }); { temporary!(__tmp_112: Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ >,)> > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_113: Value<Ptr< std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_111: Value<std_thread > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_111, std_thread::constructor_2_4(__tmp_111.as_pointer(), RvalueRef::bind(temporary!(__tmp_112 = Rc::new(RefCell::new(MemberFunctionPointer::new ( FnPtr::<fn(LvalueRef<std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ >,)>::new(std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__::run) ) ))) ), RvalueRef::bind(temporary!(__tmp_113 = Rc::new(RefCell::new((this ).clone()))) )) ); assign!(*field_ptr!(this , thread_)  = RvalueRef(__tmp_111)) }   } ;
-} fn run ( this: LvalueRef<Self> , ) { let this = this.as_pointer();   { __cpp2rust_set_result_126 ( LvalueRef ::bind ( field_ptr!(this , __base) ) , LvalueRef ::bind ( field_ptr!(this , f_) ) , ) }   ;
+} fn run ( this: LvalueRef<Self> , ) { let this = this.as_pointer();   { __cpp2rust_set_result_118 ( LvalueRef ::bind ( field_ptr!(this , __base) ) , LvalueRef ::bind ( field_ptr!(this , f_) ) , ) }   ;
   { std___cpp2rust_future_base::finish ( LvalueRef::bind(field_ptr!(field_ptr!(this , __base) , __base) ) , ) }   ;
 } }
 impl Destructible for std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); field!(field!(field!(this, __base), __base), __vptr).write(VPtr::new(&std___cpp2rust_async_state_std_basic_string_char__std_char_traits_char___std_allocator_char____std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr__::__VTABLE_0));   { std_thread::join ( LvalueRef::bind(field_ptr!(this , thread_) ) , ) }   ;
@@ -14165,7 +14140,7 @@ impl std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_s
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
  } }); field!(field!(field!(this, __base), __base), __vptr).write(VPtr::new(&std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___::__VTABLE_0)); field!(this, f_).write(( *f.upgrade().deref()  ).clone() ); field!(this, thread_).write(<std_thread >::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, thread_)));
  } }); { temporary!(__tmp_115: Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ >,)> > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_116: Value<Ptr< std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_114: Value<std_thread > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_114, std_thread::constructor_2_5(__tmp_114.as_pointer(), RvalueRef::bind(temporary!(__tmp_115 = Rc::new(RefCell::new(MemberFunctionPointer::new ( FnPtr::<fn(LvalueRef<std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ >,)>::new(std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___::run) ) ))) ), RvalueRef::bind(temporary!(__tmp_116 = Rc::new(RefCell::new((this ).clone()))) )) ); assign!(*field_ptr!(this , thread_)  = RvalueRef(__tmp_114)) }   } ;
-} fn run ( this: LvalueRef<Self> , ) { let this = this.as_pointer();   { __cpp2rust_set_result_127 ( LvalueRef ::bind ( field_ptr!(this , __base) ) , LvalueRef ::bind ( field_ptr!(this , f_) ) , ) }   ;
+} fn run ( this: LvalueRef<Self> , ) { let this = this.as_pointer();   { __cpp2rust_set_result_119 ( LvalueRef ::bind ( field_ptr!(this , __base) ) , LvalueRef ::bind ( field_ptr!(this , f_) ) , ) }   ;
   { std___cpp2rust_future_base::finish ( LvalueRef::bind(field_ptr!(field_ptr!(this , __base) , __base) ) , ) }   ;
 } }
 impl Destructible for std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); field!(field!(field!(this, __base), __base), __vptr).write(VPtr::new(&std___cpp2rust_async_state_int__std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23___::__VTABLE_0));   { std_thread::join ( LvalueRef::bind(field_ptr!(this , thread_) ) , ) }   ;
@@ -14193,7 +14168,7 @@ impl std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, __base)));
  } }); field!(field!(field!(this, __base), __base), __vptr).write(VPtr::new(&std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___::__VTABLE_0)); field!(this, f_).write(( *f.upgrade().deref()  ).clone() ); field!(this, thread_).write(<std_thread >::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, thread_)));
  } }); { temporary!(__tmp_118: Value<MemberFunctionPointer< FnPtr<fn(LvalueRef<std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ >,)> > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_119: Value<Ptr< std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_117: Value<std_thread > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_117, std_thread::constructor_2_9(__tmp_117.as_pointer(), RvalueRef::bind(temporary!(__tmp_118 = Rc::new(RefCell::new(MemberFunctionPointer::new ( FnPtr::<fn(LvalueRef<std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ >,)>::new(std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___::run) ) ))) ), RvalueRef::bind(temporary!(__tmp_119 = Rc::new(RefCell::new((this ).clone()))) )) ); assign!(*field_ptr!(this , thread_)  = RvalueRef(__tmp_117)) }   } ;
-} fn run ( this: LvalueRef<Self> , ) { let this = this.as_pointer();   { __cpp2rust_set_result_129 ( LvalueRef ::bind ( field_ptr!(this , __base) ) , LvalueRef ::bind ( field_ptr!(this , f_) ) , ) }   ;
+} fn run ( this: LvalueRef<Self> , ) { let this = this.as_pointer();   { __cpp2rust_set_result_121 ( LvalueRef ::bind ( field_ptr!(this , __base) ) , LvalueRef ::bind ( field_ptr!(this , f_) ) , ) }   ;
   { std___cpp2rust_future_base::finish ( LvalueRef::bind(field_ptr!(field_ptr!(this , __base) , __base) ) , ) }   ;
 } }
 impl Destructible for std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___ { fn destroy ( this: LvalueRef<Self> , ) { let _noexcept = ::libcc2rs::NoExcept::new(); let this = this.as_pointer(); field!(field!(field!(this, __base), __base), __vptr).write(VPtr::new(&std___cpp2rust_async_state_long__std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49___::__VTABLE_0));   { std_thread::join ( LvalueRef::bind(field_ptr!(this , thread_) ) , ) }   ;
@@ -14241,10 +14216,10 @@ impl std___cpp2rust_async_call_int__int__ptr__int___int_ {
     fn call_3_0(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices_0_) -> i32 {
         let this = this.as_pointer();
         return {
-            __invoke_39(
+            __invoke_32(
                 RvalueRef::bind(field_ptr!(this, f_)),
                 RvalueRef::bind(
-                    ({ get_70(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
+                    ({ get_62(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer(),
                 ),
             )
         };
@@ -14272,7 +14247,7 @@ pub struct std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char
 impl std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr_ { pub fn operator_call ( this: LvalueRef<Self> , __return: Ptr< Vec<i8> > , ) { let this = this.as_pointer();   { std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr_::call_3_0_1 ( LvalueRef::bind(this.clone()) , __return.clone() , <std___cpp2rust_indices_0__1_ >::default() , ) }   ;
 return ;
 ;
-} fn call_3_0_1 ( this: LvalueRef<Self> , __return: Ptr< Vec<i8> > , mut _a0 : std___cpp2rust_indices_0__1_ , ) { let this = this.as_pointer();   { __invoke_41 ( __return.clone() , RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (  { get_72 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) }   ).as_pointer() ) , RvalueRef ::bind ( (  { get_73 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) }   ).as_pointer() ) , ) }   ;
+} fn call_3_0_1 ( this: LvalueRef<Self> , __return: Ptr< Vec<i8> > , mut _a0 : std___cpp2rust_indices_0__1_ , ) { let this = this.as_pointer();   { __invoke_34 ( __return.clone() , RvalueRef ::bind ( field_ptr!(this , f_) ) , RvalueRef ::bind ( (  { get_64 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) }   ).as_pointer() ) , RvalueRef ::bind ( (  { get_65 ( LvalueRef ::bind ( field_ptr!(this , args_) ) , ) }   ).as_pointer() ) , ) }   ;
 return ;
 ;
 } }
@@ -14309,7 +14284,7 @@ impl std___cpp2rust_async_call_int___lambda_at_std_future_cpp_30_23__ {
     }
     fn call_3(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices__) -> i32 {
         let this = this.as_pointer();
-        return { __invoke_44(RvalueRef::bind(field_ptr!(this, f_))) };
+        return { __invoke_37(RvalueRef::bind(field_ptr!(this, f_))) };
     }
 }
 impl std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49__ {
@@ -14345,10 +14320,10 @@ impl std___cpp2rust_async_call_long___lambda_at_std_future_cpp_101_49__ {
     }
     fn call_3(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices__) -> i64 {
         let this = this.as_pointer();
-        return { __invoke_51(RvalueRef::bind(field_ptr!(this, f_))) };
+        return { __invoke_44(RvalueRef::bind(field_ptr!(this, f_))) };
     }
 }
-pub fn async_130(
+pub fn async_122(
     __return: Ptr<std_future_int_>,
     mut policy: std_launch,
     f: FnPtr<fn(i32) -> i32>,
@@ -14359,7 +14334,7 @@ pub fn async_130(
         <std_shared_ptr_std___cpp2rust_future_state_int__>::default(),
     ));
     let _dtor_state = DestroyGuard::new(&state);
-    if ({ operator_bitand_122(policy, std_launch_async) }) == std_launch_async {
+    if ({ operator_bitand_114(policy, std_launch_async) }) == std_launch_async {
         match ::libcc2rs::catch::<()>(&["St12system_error"], || {
             object!(
                 call,
@@ -14406,14 +14381,14 @@ __p } , )
                                     std_errc_resource_unavailable_try_again
                                 )
                             );
-                            operator_eq_94(
+                            operator_eq_86(
                                 LvalueRef::bind(
                                     ({ std_system_error::code(LvalueRef::bind((error).clone())) })
                                         .const_cast(),
                                 ),
                                 LvalueRef::bind(__tmp_121.as_pointer()),
                             )
-                        })) || (({ operator_bitand_122(policy, std_launch_deferred) })
+                        })) || (({ operator_bitand_114(policy, std_launch_deferred) })
                             != std_launch_deferred)
                     } {
                         ::libcc2rs::rethrow();
@@ -14452,7 +14427,7 @@ __p } , )
     };
     return;
 }
-pub fn async_131(
+pub fn async_123(
     __return: Ptr<std_future_std_basic_string_char__std_char_traits_char___std_allocator_char___>,
     mut policy: std_launch,
     f: RvalueRef<FnPtr<fn(Ptr<Vec<i8>>, i32, ParameterObject<Vec<i8>>)>>,
@@ -14463,7 +14438,7 @@ pub fn async_131(
     let args_2 = args_2.as_pointer();
     let state : Value<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ > = Rc::new(RefCell::new(<std_shared_ptr_std___cpp2rust_future_state_std_basic_string_char__std_char_traits_char___std_allocator_char____ >::default() )) ;
     let _dtor_state = DestroyGuard::new(&state);
-    if ({ operator_bitand_122(policy, std_launch_async) }) == std_launch_async {
+    if ({ operator_bitand_114(policy, std_launch_async) }) == std_launch_async {
         match ::libcc2rs::catch::<()>(&["St12system_error"], || {
             object!(call, std___cpp2rust_async_call_std_basic_string_char__std_char_traits_char___std_allocator_char_____lambda_at_std_future_cpp_20_7___int__const_char_ptr_::constructor_1_1(TrueType , RvalueRef::bind((f ).clone() ), RvalueRef::bind((args_2 ).clone() ), (args_3 ).clone() ));
             {
@@ -14494,14 +14469,14 @@ __p } , )
                                     std_errc_resource_unavailable_try_again
                                 )
                             );
-                            operator_eq_94(
+                            operator_eq_86(
                                 LvalueRef::bind(
                                     ({ std_system_error::code(LvalueRef::bind((error).clone())) })
                                         .const_cast(),
                                 ),
                                 LvalueRef::bind(__tmp_124.as_pointer()),
                             )
-                        })) || (({ operator_bitand_122(policy, std_launch_deferred) })
+                        })) || (({ operator_bitand_114(policy, std_launch_deferred) })
                             != std_launch_deferred)
                     } {
                         ::libcc2rs::rethrow();
@@ -14524,7 +14499,7 @@ __p } , )
     };
     return;
 }
-pub fn async_132(
+pub fn async_124(
     __return: Ptr<std_future_long_>,
     mut policy: std_launch,
     f: RvalueRef<FnPtr<fn() -> i64>>,
@@ -14534,7 +14509,7 @@ pub fn async_132(
         <std_shared_ptr_std___cpp2rust_future_state_long__>::default(),
     ));
     let _dtor_state = DestroyGuard::new(&state);
-    if ({ operator_bitand_122(policy, std_launch_async) }) == std_launch_async {
+    if ({ operator_bitand_114(policy, std_launch_async) }) == std_launch_async {
         match ::libcc2rs::catch::<()>(&["St12system_error"], || {
             object!(
                 call,
@@ -14580,14 +14555,14 @@ __p } , )
                                     std_errc_resource_unavailable_try_again
                                 )
                             );
-                            operator_eq_94(
+                            operator_eq_86(
                                 LvalueRef::bind(
                                     ({ std_system_error::code(LvalueRef::bind((error).clone())) })
                                         .const_cast(),
                                 ),
                                 LvalueRef::bind(__tmp_127.as_pointer()),
                             )
-                        })) || (({ operator_bitand_122(policy, std_launch_deferred) })
+                        })) || (({ operator_bitand_114(policy, std_launch_deferred) })
                             != std_launch_deferred)
                     } {
                         ::libcc2rs::rethrow();
@@ -14625,7 +14600,7 @@ __p } , )
     };
     return;
 }
-pub fn async_133(
+pub fn async_125(
     __return: Ptr<std_future_int_>,
     mut policy: std_launch,
     f: RvalueRef<FnPtr<fn() -> i32>>,
@@ -14635,7 +14610,7 @@ pub fn async_133(
         <std_shared_ptr_std___cpp2rust_future_state_int__>::default(),
     ));
     let _dtor_state = DestroyGuard::new(&state);
-    if ({ operator_bitand_122(policy, std_launch_async) }) == std_launch_async {
+    if ({ operator_bitand_114(policy, std_launch_async) }) == std_launch_async {
         match ::libcc2rs::catch::<()>(&["St12system_error"], || {
             object!(
                 call,
@@ -14681,14 +14656,14 @@ __p } , )
                                     std_errc_resource_unavailable_try_again
                                 )
                             );
-                            operator_eq_94(
+                            operator_eq_86(
                                 LvalueRef::bind(
                                     ({ std_system_error::code(LvalueRef::bind((error).clone())) })
                                         .const_cast(),
                                 ),
                                 LvalueRef::bind(__tmp_130.as_pointer()),
                             )
-                        })) || (({ operator_bitand_122(policy, std_launch_deferred) })
+                        })) || (({ operator_bitand_114(policy, std_launch_deferred) })
                             != std_launch_deferred)
                     } {
                         ::libcc2rs::rethrow();
@@ -14726,19 +14701,19 @@ __p } , )
     };
     return;
 }
-pub fn async_134(__return: Ptr<std_future_int_>, f: RvalueRef<FnPtr<fn() -> i32>>) {
+pub fn async_126(__return: Ptr<std_future_int_>, f: RvalueRef<FnPtr<fn() -> i32>>) {
     let f = f.as_pointer();
     {
-        async_133(
+        async_125(
             __return.clone(),
-            { operator_bitor_123(std_launch_async, std_launch_deferred) },
+            { operator_bitor_115(std_launch_async, std_launch_deferred) },
             RvalueRef::bind((f).clone()),
         )
     };
     return;
 }
 libcc2rs::shared_static!(
-    static category_121: Value<std___cpp2rust_future_category> = {
+    static category_113: Value<std___cpp2rust_future_category> = {
         let __static: Value<std___cpp2rust_future_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_future_category> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -14747,7 +14722,7 @@ libcc2rs::shared_static!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_121.with(Value::clone).as_pointer(),
+                category_113.with(Value::clone).as_pointer(),
             ))
         });
         __static
@@ -14877,7 +14852,7 @@ impl std_counting_semaphore_1_ {
                 let __object = this.clone();
                 temporary!(
                     __tmp_132 = Rc::new(RefCell::new({
-                        __cpp2rust_deadline_111(LvalueRef::bind((time).clone()))
+                        __cpp2rust_deadline_103(LvalueRef::bind((time).clone()))
                     }))
                 );
                 std_counting_semaphore_1_::try_acquire_until_9_struct_std_chrono_steady_clock_class_std_chrono_duration_long__struct_std_ratio_1__1000000000___ ( LvalueRef::bind(__object) , LvalueRef ::bind ( __tmp_132.as_pointer() ) , )
@@ -14986,11 +14961,11 @@ impl std_counting_semaphore_4_ {
         return true;
     }
 }
-pub fn fib_135(mut n: i32) -> i32 {
+pub fn fib_127(mut n: i32) -> i32 {
     return if n < 2 {
         n
     } else {
-        ({ fib_135(n - 1) }) + ({ fib_135(n - 2) })
+        ({ fib_127(n - 1) }) + ({ fib_127(n - 2) })
     };
 }
 pub fn main() {
@@ -15002,10 +14977,10 @@ fn main_0() -> i32 {
         temporary!(__tmp_133: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_133 = Rc::new(RefCell::new(10)));
-            async_130(
+            async_122(
                 f.clone(),
                 std_launch_async,
-                FnPtr::<fn(i32) -> i32>::new(fib_135),
+                FnPtr::<fn(i32) -> i32>::new(fib_127),
                 RvalueRef::bind(__tmp_133.as_pointer()),
             )
         }
@@ -15031,7 +15006,7 @@ fn main_0() -> i32 {
                     )))
                 );
                 temporary!(__tmp_136 = Rc::new(RefCell::new(4)));
-                async_131(
+                async_123(
                     g.clone(),
                     std_launch_deferred,
                     RvalueRef::bind(__tmp_134.as_pointer()),
@@ -15192,7 +15167,7 @@ fn main_0() -> i32 {
                     }
                 })))
             );
-            async_134(e.clone(), RvalueRef::bind(__tmp_149.as_pointer()))
+            async_126(e.clone(), RvalueRef::bind(__tmp_149.as_pointer()))
         }
     });
     match ::libcc2rs::catch::<()>(&["St9exception"], || {
@@ -15324,7 +15299,7 @@ fn main_0() -> i32 {
                                             std_future_errc_broken_promise
                                         )
                                     );
-                                    operator_eq_92(
+                                    operator_eq_84(
                                         LvalueRef::bind(
                                             ({
                                                 std_future_error::code(LvalueRef::bind((x).clone()))
@@ -15566,7 +15541,7 @@ fn main_0() -> i32 {
                             }) {
                                 std___cpp2rust_atomic_integer_int__std___cpp2rust_atomic_object_int__ :: operator_post_inc_8 ( LvalueRef::bind(field_ptr!(loops , __base) ) , 0 , ) ;
                                 {
-                                    yield_118()
+                                    yield_110()
                                 };
                             }
                         }
@@ -15581,7 +15556,7 @@ fn main_0() -> i32 {
         }) < 3
         {
             {
-                yield_118()
+                yield_110()
             };
         }
     }
@@ -15610,7 +15585,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_172 = Rc::new(RefCell::new((*data.borrow()).begin())));
             temporary!(__tmp_173 = Rc::new(RefCell::new((*data.borrow()).end())));
-            iota_136(
+            iota_128(
                 ParameterObject::bind(__tmp_172.as_pointer()),
                 ParameterObject::bind(__tmp_173.as_pointer()),
                 1,
@@ -15629,8 +15604,8 @@ fn main_0() -> i32 {
                     temporary!(__tmp_174: Value<std_future_long_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     CxxVector::push_back( &mut fs  , (temporary!(__tmp_174,   { temporary!(__tmp_175 = Rc::new(RefCell::new(lambda! ( { let data : Ptr< CxxVector<i32> > = data .as_pointer() ;
 let i : Value<i32 > = Rc::new(RefCell::new( *i.borrow()  )) ;
-} , | | -> i64 { return { temporary!(__tmp_177: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_176: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_179: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_178: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_176, {let __n: Value<isize> = Rc::new(RefCell::new( {   (   (*i.borrow()) * 250   ) as isize    } )); Addition::addition( __tmp_176.as_pointer() , (temporary!(__tmp_177 = Rc::new(RefCell::new(( *data.upgrade().deref()  ).begin() )))).bind_lvalue_const(), __n.as_pointer().bind_lvalue_const())} ); temporary!(__tmp_178, {let __n: Value<isize> = Rc::new(RefCell::new( {   (   (   (*i.borrow()) + 1   ) * 250   ) as isize    } )); Addition::addition( __tmp_178.as_pointer() , (temporary!(__tmp_179 = Rc::new(RefCell::new(( *data.upgrade().deref()  ).begin() )))).bind_lvalue_const(), __n.as_pointer().bind_lvalue_const())} ); accumulate_137 ( ParameterObject::bind(__tmp_176.as_pointer()) , ParameterObject::bind(__tmp_178.as_pointer()) , 0_i64 , ) }   } ;
-} ) ))); async_132 ( __tmp_174.as_pointer() , std_launch_async , RvalueRef ::bind ( __tmp_175.as_pointer() ) , ) }   )).bind_rvalue())
+} , | | -> i64 { return { temporary!(__tmp_177: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_176: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_179: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_178: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_176, {let __n: Value<isize> = Rc::new(RefCell::new( {   (   (*i.borrow()) * 250   ) as isize    } )); Addition::addition( __tmp_176.as_pointer() , (temporary!(__tmp_177 = Rc::new(RefCell::new(( *data.upgrade().deref()  ).begin() )))).bind_lvalue_const(), __n.as_pointer().bind_lvalue_const())} ); temporary!(__tmp_178, {let __n: Value<isize> = Rc::new(RefCell::new( {   (   (   (*i.borrow()) + 1   ) * 250   ) as isize    } )); Addition::addition( __tmp_178.as_pointer() , (temporary!(__tmp_179 = Rc::new(RefCell::new(( *data.upgrade().deref()  ).begin() )))).bind_lvalue_const(), __n.as_pointer().bind_lvalue_const())} ); accumulate_129 ( ParameterObject::bind(__tmp_176.as_pointer()) , ParameterObject::bind(__tmp_178.as_pointer()) , 0_i64 , ) }   } ;
+} ) ))); async_124 ( __tmp_174.as_pointer() , std_launch_async , RvalueRef ::bind ( __tmp_175.as_pointer() ) , ) }   )).bind_rvalue())
                 };
             }
             (*i.borrow_mut()).postfix_inc();
@@ -15691,7 +15666,7 @@ let i : Value<i32 > = Rc::new(RefCell::new( *i.borrow()  )) ;
     };
     0
 }
-pub fn accumulate_137(
+pub fn accumulate_129(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut init: i64,
@@ -15712,7 +15687,7 @@ pub fn accumulate_137(
     }
     return init;
 }
-pub fn iota_136(
+pub fn iota_128(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut value: i32,
@@ -15732,7 +15707,7 @@ pub fn iota_136(
         PrefixIncrement::prefix_increment(((first).clone()).bind_lvalue()).as_pointer();
     }
 }
-pub fn make_exception_ptr_124(object: ParameterObject<std_future_error>) -> ExceptionPtr {
+pub fn make_exception_ptr_116(object: ParameterObject<std_future_error>) -> ExceptionPtr {
     let object = object.as_pointer();
     match ::libcc2rs::catch::<()>(&["..."], || {
         ::libcc2rs::throw(
@@ -15875,20 +15850,7 @@ pub struct std_is_array_std___cpp2rust_future_state_int_ref__ {}
 libcc2rs::foreign_struct!(std_is_array_std___cpp2rust_future_state_int_ref__);
 libcc2rs::foreign_struct!(__pthread_cond_s);
 libcc2rs::foreign_struct!(__atomic_wide_counter);
-libcc2rs::foreign_struct!(anon_54);
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
+libcc2rs::foreign_struct!(anon_47);
 impl MoveAssignable for std_future_int_ref_ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_future_int_ref_::move_assign is never defined")
@@ -15988,16 +15950,8 @@ pub fn __cpp2rust_init_globals() {
     let _ = den_7.with(|_| ());
     let _ = num_8.with(|_| ());
     let _ = den_9.with(|_| ());
-    let _ = __is_ratio_v_10.with(|_| ());
-    let _ = __is_ratio_v_11.with(|_| ());
-    let _ = __is_ratio_v_12.with(|_| ());
-    let _ = __is_ratio_v_13.with(|_| ());
-    let _ = __is_ratio_v_14.with(|_| ());
-    let _ = __is_ratio_v_15.with(|_| ());
-    let _ = __is_ratio_v_16.with(|_| ());
-    let _ = is_steady_33.with(|_| ());
-    let _ = is_steady_34.with(|_| ());
-    let _ = in_place_index_55.with(|_| ());
-    let _ = memory_order_seq_cst_80.with(|_| ());
-    let _ = nostopstate_119.with(|_| ());
+    let _ = is_steady_26.with(|_| ());
+    let _ = is_steady_27.with(|_| ());
+    let _ = memory_order_seq_cst_72.with(|_| ());
+    let _ = nostopstate_111.with(|_| ());
 }

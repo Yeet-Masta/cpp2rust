@@ -87,10 +87,6 @@ impl Destructible for std_exception {
         Self::delete_virtual(this)
     }
 }
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -257,7 +253,7 @@ impl Destructible for std_runtime_error {
         Self::delete_virtual(this)
     }
 }
-pub fn pass_2(mut p: Ptr<i32>, mut fail: bool) -> Ptr<i32> {
+pub fn pass_1(mut p: Ptr<i32>, mut fail: bool) -> Ptr<i32> {
     if fail {
         ::libcc2rs::throw(
             {
@@ -279,9 +275,9 @@ pub fn pass_2(mut p: Ptr<i32>, mut fail: bool) -> Ptr<i32> {
     }
     return p;
 }
-pub fn run_3(mut p: Ptr<i32>, mut fail: bool) -> Ptr<i32> {
+pub fn run_2(mut p: Ptr<i32>, mut fail: bool) -> Ptr<i32> {
     match ::libcc2rs::catch::<Ptr<i32>>(&["St9exception"], || {
-        return ::libcc2rs::Flow::Return({ pass_2((p).clone(), fail) });
+        return ::libcc2rs::Flow::Return({ pass_1((p).clone(), fail) });
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -305,7 +301,7 @@ pub fn run_3(mut p: Ptr<i32>, mut fail: bool) -> Ptr<i32> {
     };
     panic!("ub: non-void function does not return a value")
 }
-pub fn text_4(__return: Ptr<Vec<i8>>, s: ParameterObject<Vec<i8>>, mut fail: bool) {
+pub fn text_3(__return: Ptr<Vec<i8>>, s: ParameterObject<Vec<i8>>, mut fail: bool) {
     let s = s.as_pointer();
     let mut c: Ptr<i8> = s.decay();
     match ::libcc2rs::catch::<()>(&["..."], || {
@@ -352,8 +348,8 @@ fn main_0() -> i32 {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2])));
     printf!(
         b"%d %d\n",
-        ({ run_3(a.decay(), false,) }).read(),
-        ({ run_3(a.decay(), true,) }).read()
+        ({ run_2(a.decay(), false,) }).read(),
+        ({ run_2(a.decay(), true,) }).read()
     );
     {
         temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -370,7 +366,7 @@ fn main_0() -> i32 {
                         __bytes
                     }))
                 );
-                text_4(
+                text_3(
                     __tmp_0.as_pointer(),
                     ParameterObject::bind(__tmp_1.as_pointer()),
                     false,
@@ -385,7 +381,7 @@ fn main_0() -> i32 {
                         __bytes
                     }))
                 );
-                text_4(
+                text_3(
                     __tmp_2.as_pointer(),
                     ParameterObject::bind(__tmp_3.as_pointer()),
                     true,
@@ -396,19 +392,4 @@ fn main_0() -> i32 {
     };
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

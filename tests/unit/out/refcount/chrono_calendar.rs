@@ -176,51 +176,6 @@ thread_local!(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ratio_3600000000000__1_ {}
-thread_local!(
-    pub static __is_ratio_v_34: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_35: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_36: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_37: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_38: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_39: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_40: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_41: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_42: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_43: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_44: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_45: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_46: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_47: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_48: Value<bool> = Rc::new(RefCell::new(true));
-);
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
     pub fn constructor_3_1(this: Ptr<Self>, count: LvalueRef<Const<i64>>) {
         let count = count.const_cast();
@@ -233,7 +188,7 @@ impl std_chrono_duration_long__std_ratio_1__1000000000__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
     ) {
         let other = other.const_cast();
-        field!(this, count_).write({ temporary!(__tmp_0: Value<std_chrono_duration_long__std_ratio_1__1000000000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(  { duration_cast_49 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
+        field!(this, count_).write({ temporary!(__tmp_0: Value<std_chrono_duration_long__std_ratio_1__1000000000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(  { duration_cast_34 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
     }
 }
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -242,7 +197,7 @@ impl std_chrono_duration_long__std_ratio_1__1000000000__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
     ) {
         let other = other.const_cast();
-        field!(this, count_).write({ temporary!(__tmp_1: Value<std_chrono_duration_long__std_ratio_1__1000000000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(  { duration_cast_50 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
+        field!(this, count_).write({ temporary!(__tmp_1: Value<std_chrono_duration_long__std_ratio_1__1000000000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(  { duration_cast_35 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
     }
 }
 #[derive(TypeTraits)]
@@ -302,7 +257,7 @@ impl std_chrono_duration_long__std_ratio_1__1000__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
     ) {
         let other = other.const_cast();
-        field!(this, count_).write({ temporary!(__tmp_3: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1000__::count ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(  { duration_cast_51 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
+        field!(this, count_).write({ temporary!(__tmp_3: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1000__::count ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(  { duration_cast_36 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
     }
 }
 impl std_chrono_duration_long__std_ratio_1__1000__ {
@@ -311,7 +266,7 @@ impl std_chrono_duration_long__std_ratio_1__1000__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
     ) {
         let other = other.const_cast();
-        field!(this, count_).write({ temporary!(__tmp_4: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1000__::count ( LvalueRef::bind(temporary!(__tmp_4 = Rc::new(RefCell::new(  { duration_cast_52 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
+        field!(this, count_).write({ temporary!(__tmp_4: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1000__::count ( LvalueRef::bind(temporary!(__tmp_4 = Rc::new(RefCell::new(  { duration_cast_37 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
     }
 }
 impl std_chrono_duration_long__std_ratio_1__1000__ {
@@ -320,7 +275,7 @@ impl std_chrono_duration_long__std_ratio_1__1000__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
     ) {
         let other = other.const_cast();
-        field!(this, count_).write({ temporary!(__tmp_5: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1000__::count ( LvalueRef::bind(temporary!(__tmp_5 = Rc::new(RefCell::new(  { duration_cast_53 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
+        field!(this, count_).write({ temporary!(__tmp_5: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1000__::count ( LvalueRef::bind(temporary!(__tmp_5 = Rc::new(RefCell::new(  { duration_cast_38 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
     }
 }
 #[derive(TypeTraits)]
@@ -374,7 +329,7 @@ impl std_chrono_duration_long__std_ratio_1__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
     ) {
         let other = other.const_cast();
-        field!(this, count_).write({ temporary!(__tmp_7: Value<std_chrono_duration_long__std_ratio_1__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(temporary!(__tmp_7 = Rc::new(RefCell::new(  { duration_cast_54 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
+        field!(this, count_).write({ temporary!(__tmp_7: Value<std_chrono_duration_long__std_ratio_1__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(temporary!(__tmp_7 = Rc::new(RefCell::new(  { duration_cast_39 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
     }
 }
 impl std_chrono_duration_long__std_ratio_1__1__ {
@@ -383,7 +338,7 @@ impl std_chrono_duration_long__std_ratio_1__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
     ) {
         let other = other.const_cast();
-        field!(this, count_).write({ temporary!(__tmp_8: Value<std_chrono_duration_long__std_ratio_1__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(temporary!(__tmp_8 = Rc::new(RefCell::new(  { duration_cast_55 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
+        field!(this, count_).write({ temporary!(__tmp_8: Value<std_chrono_duration_long__std_ratio_1__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(temporary!(__tmp_8 = Rc::new(RefCell::new(  { duration_cast_40 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
     }
 }
 impl std_chrono_duration_long__std_ratio_1__1__ {
@@ -392,7 +347,7 @@ impl std_chrono_duration_long__std_ratio_1__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
     ) {
         let other = other.const_cast();
-        field!(this, count_).write({ temporary!(__tmp_9: Value<std_chrono_duration_long__std_ratio_1__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(temporary!(__tmp_9 = Rc::new(RefCell::new(  { duration_cast_56 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
+        field!(this, count_).write({ temporary!(__tmp_9: Value<std_chrono_duration_long__std_ratio_1__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(temporary!(__tmp_9 = Rc::new(RefCell::new(  { duration_cast_41 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
     }
 }
 #[derive(TypeTraits)]
@@ -489,7 +444,7 @@ impl std_chrono_duration_long__std_ratio_60__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
     ) {
         let other = other.const_cast();
-        field!(this, count_).write({ temporary!(__tmp_13: Value<std_chrono_duration_long__std_ratio_60__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_60__1__::count ( LvalueRef::bind(temporary!(__tmp_13 = Rc::new(RefCell::new(  { duration_cast_57 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
+        field!(this, count_).write({ temporary!(__tmp_13: Value<std_chrono_duration_long__std_ratio_60__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_long__std_ratio_60__1__::count ( LvalueRef::bind(temporary!(__tmp_13 = Rc::new(RefCell::new(  { duration_cast_42 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
     }
 }
 #[derive(TypeTraits)]
@@ -702,7 +657,7 @@ impl std_chrono_duration_double__std_ratio_1__1000__ {
         other: LvalueRef<Const<std_chrono_duration_long_double__std_ratio_1__1__>>,
     ) {
         let other = other.const_cast();
-        field!(this, count_).write({ temporary!(__tmp_15: Value<std_chrono_duration_double__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_double__std_ratio_1__1000__::count ( LvalueRef::bind(temporary!(__tmp_15 = Rc::new(RefCell::new(  { duration_cast_58 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
+        field!(this, count_).write({ temporary!(__tmp_15: Value<std_chrono_duration_double__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_chrono_duration_double__std_ratio_1__1000__::count ( LvalueRef::bind(temporary!(__tmp_15 = Rc::new(RefCell::new(  { duration_cast_43 ( LvalueRef ::bind ( (other ).clone() ) , ) }   )))) , ) }   } );
     }
 }
 #[derive(TypeTraits)]
@@ -874,7 +829,7 @@ impl std_chrono_duration_values_long_ {
         return -9223372036854775808 as i64;
     }
 }
-pub fn duration_cast_59(
+pub fn duration_cast_44(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.const_cast();
@@ -921,7 +876,7 @@ pub fn duration_cast_59(
         }
     };
 }
-pub fn duration_cast_49(
+pub fn duration_cast_34(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.const_cast();
@@ -968,7 +923,7 @@ pub fn duration_cast_49(
         }
     };
 }
-pub fn duration_cast_57(
+pub fn duration_cast_42(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
 ) -> std_chrono_duration_long__std_ratio_60__1__ {
     let d = d.const_cast();
@@ -1015,7 +970,7 @@ pub fn duration_cast_57(
         }
     };
 }
-pub fn duration_cast_54(
+pub fn duration_cast_39(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.const_cast();
@@ -1062,7 +1017,7 @@ pub fn duration_cast_54(
         }
     };
 }
-pub fn duration_cast_55(
+pub fn duration_cast_40(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.const_cast();
@@ -1109,7 +1064,7 @@ pub fn duration_cast_55(
         }
     };
 }
-pub fn duration_cast_60(
+pub fn duration_cast_45(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> std_chrono_duration_long__std_ratio_86400__1__ {
     let d = d.const_cast();
@@ -1156,7 +1111,7 @@ pub fn duration_cast_60(
         }
     };
 }
-pub fn duration_cast_56(
+pub fn duration_cast_41(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.const_cast();
@@ -1203,7 +1158,7 @@ pub fn duration_cast_56(
         }
     };
 }
-pub fn duration_cast_51(
+pub fn duration_cast_36(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000__ {
     let d = d.const_cast();
@@ -1250,7 +1205,7 @@ pub fn duration_cast_51(
         }
     };
 }
-pub fn duration_cast_61(
+pub fn duration_cast_46(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) -> std_chrono_duration_long__std_ratio_3600__1__ {
     let d = d.const_cast();
@@ -1297,7 +1252,7 @@ pub fn duration_cast_61(
         }
     };
 }
-pub fn duration_cast_52(
+pub fn duration_cast_37(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000__ {
     let d = d.const_cast();
@@ -1344,7 +1299,7 @@ pub fn duration_cast_52(
         }
     };
 }
-pub fn duration_cast_62(
+pub fn duration_cast_47(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) -> std_chrono_duration_long__std_ratio_60__1__ {
     let d = d.const_cast();
@@ -1391,7 +1346,7 @@ pub fn duration_cast_62(
         }
     };
 }
-pub fn duration_cast_53(
+pub fn duration_cast_38(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000__ {
     let d = d.const_cast();
@@ -1438,7 +1393,7 @@ pub fn duration_cast_53(
         }
     };
 }
-pub fn duration_cast_63(
+pub fn duration_cast_48(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.const_cast();
@@ -1485,7 +1440,7 @@ pub fn duration_cast_63(
         }
     };
 }
-pub fn duration_cast_64(
+pub fn duration_cast_49(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000__ {
     let d = d.const_cast();
@@ -1532,7 +1487,7 @@ pub fn duration_cast_64(
         }
     };
 }
-pub fn duration_cast_50(
+pub fn duration_cast_35(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.const_cast();
@@ -1579,7 +1534,7 @@ pub fn duration_cast_50(
         }
     };
 }
-pub fn duration_cast_58(
+pub fn duration_cast_43(
     d: LvalueRef<Const<std_chrono_duration_long_double__std_ratio_1__1__>>,
 ) -> std_chrono_duration_double__std_ratio_1__1000__ {
     let d = d.const_cast();
@@ -1653,7 +1608,7 @@ impl std_chrono_duration_long__std_ratio_2629746__1__ {}
 impl std_chrono_duration_long_double__std_ratio_1__1__ {}
 impl std_chrono_duration_double__std_ratio_1__1000__ {}
 impl std_chrono_duration_double__std_ratio_1__1000__ {}
-pub fn operator_add_65(
+pub fn operator_add_50(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
 ) -> std_chrono_duration_long__std_ratio_86400__1__ {
@@ -1694,7 +1649,7 @@ pub fn operator_add_65(
         }
     };
 }
-pub fn operator_add_66(
+pub fn operator_add_51(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000__ {
@@ -1731,7 +1686,7 @@ pub fn operator_add_66(
         }
     };
 }
-pub fn operator_add_67(
+pub fn operator_add_52(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -1768,7 +1723,7 @@ pub fn operator_add_67(
         }
     };
 }
-pub fn operator_add_68(
+pub fn operator_add_53(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -1809,7 +1764,7 @@ pub fn operator_add_68(
         }
     };
 }
-pub fn operator_sub_69(
+pub fn operator_sub_54(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000__ {
@@ -1846,7 +1801,7 @@ pub fn operator_sub_69(
         }
     };
 }
-pub fn operator_sub_70(
+pub fn operator_sub_55(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000__ {
@@ -1883,7 +1838,7 @@ pub fn operator_sub_70(
         }
     };
 }
-pub fn operator_sub_71(
+pub fn operator_sub_56(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000__ {
@@ -1920,7 +1875,7 @@ pub fn operator_sub_71(
         }
     };
 }
-pub fn operator_sub_72(
+pub fn operator_sub_57(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000__ {
@@ -1957,7 +1912,7 @@ pub fn operator_sub_72(
         }
     };
 }
-pub fn operator_eq_73(
+pub fn operator_eq_58(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) -> bool {
@@ -1981,7 +1936,7 @@ pub fn operator_eq_73(
         })
     };
 }
-pub fn operator_cmp_74(
+pub fn operator_cmp_59(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> libcc2rs::StrongOrdering {
@@ -2004,7 +1959,7 @@ pub fn operator_cmp_74(
         ))
     };
 }
-pub fn operator_cmp_75(
+pub fn operator_cmp_60(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> libcc2rs::StrongOrdering {
@@ -2031,7 +1986,7 @@ pub fn operator_cmp_75(
         ))
     };
 }
-pub fn operator_cmp_76(
+pub fn operator_cmp_61(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) -> libcc2rs::StrongOrdering {
@@ -2054,7 +2009,7 @@ pub fn operator_cmp_76(
         ))
     };
 }
-pub fn operator_cmp_77(
+pub fn operator_cmp_62(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) -> libcc2rs::StrongOrdering {
@@ -2081,15 +2036,15 @@ pub fn operator_cmp_77(
         ))
     };
 }
-pub fn floor_78(
+pub fn floor_63(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> std_chrono_duration_long__std_ratio_86400__1__ {
     let d = d.const_cast();
     let t: Value<std_chrono_duration_long__std_ratio_86400__1__> = Rc::new(RefCell::new({
-        duration_cast_60(LvalueRef::bind((d).clone()))
+        duration_cast_45(LvalueRef::bind((d).clone()))
     }));
     if libcc2rs::is_gt({
-        operator_cmp_75(
+        operator_cmp_60(
             LvalueRef::bind(t.as_pointer()),
             LvalueRef::bind((d).clone()),
         )
@@ -2117,15 +2072,15 @@ pub fn floor_78(
     }
     return *t.borrow();
 }
-pub fn floor_79(
+pub fn floor_64(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.const_cast();
     let t: Value<std_chrono_duration_long__std_ratio_1__1__> = Rc::new(RefCell::new({
-        duration_cast_63(LvalueRef::bind((d).clone()))
+        duration_cast_48(LvalueRef::bind((d).clone()))
     }));
     if libcc2rs::is_gt({
-        operator_cmp_77(
+        operator_cmp_62(
             LvalueRef::bind(t.as_pointer()),
             LvalueRef::bind((d).clone()),
         )
@@ -2153,12 +2108,12 @@ pub fn floor_79(
     }
     return *t.borrow();
 }
-pub fn round_80(
+pub fn round_65(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.const_cast();
     let below: Value<std_chrono_duration_long__std_ratio_1__1__> =
-        Rc::new(RefCell::new({ floor_79(LvalueRef::bind((d).clone())) }));
+        Rc::new(RefCell::new({ floor_64(LvalueRef::bind((d).clone())) }));
     object!(above, std_chrono_duration_long__std_ratio_1__1__, |above| {
         temporary!(__tmp_70: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
@@ -2175,19 +2130,19 @@ pub fn round_80(
         )
     });
     let to_below: Value<std_chrono_duration_long__std_ratio_1__1000__> = Rc::new(RefCell::new({
-        operator_sub_71(
+        operator_sub_56(
             LvalueRef::bind((d).clone()),
             LvalueRef::bind(below.as_pointer()),
         )
     }));
     let to_above: Value<std_chrono_duration_long__std_ratio_1__1000__> = Rc::new(RefCell::new({
-        operator_sub_72(
+        operator_sub_57(
             LvalueRef::bind(above.as_pointer()),
             LvalueRef::bind((d).clone()),
         )
     }));
     if {
-        operator_eq_73(
+        operator_eq_58(
             LvalueRef::bind(to_below.as_pointer()),
             LvalueRef::bind(to_above.as_pointer()),
         )
@@ -2203,7 +2158,7 @@ pub fn round_80(
         };
     }
     return if libcc2rs::is_lt({
-        operator_cmp_76(
+        operator_cmp_61(
             LvalueRef::bind(to_below.as_pointer()),
             LvalueRef::bind(to_above.as_pointer()),
         )
@@ -2213,7 +2168,7 @@ pub fn round_80(
         *above.borrow()
     };
 }
-pub fn abs_81(
+pub fn abs_66(
     d: std_chrono_duration_long__std_ratio_1__1000__,
 ) -> std_chrono_duration_long__std_ratio_1__1000__ {
     let d: Value<std_chrono_duration_long__std_ratio_1__1000__> = Rc::new(RefCell::new(d));
@@ -2227,7 +2182,7 @@ pub fn abs_81(
                         std_chrono_duration_long__std_ratio_1__1000__::zero()
                     }))
                 );
-                operator_cmp_76(
+                operator_cmp_61(
                     LvalueRef::bind(d.as_pointer()),
                     LvalueRef::bind(__tmp_71.as_pointer()),
                 )
@@ -2255,7 +2210,7 @@ pub fn abs_81(
         }
     };
 }
-pub fn floor_82(
+pub fn floor_67(
     t: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ >>,
 ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___
 {
@@ -2265,12 +2220,12 @@ pub fn floor_82(
         temporary!(__tmp_73: Value<std_chrono_duration_long__std_ratio_86400__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_73 = Rc::new(RefCell::new(  { temporary!(__tmp_74 = Rc::new(RefCell::new(  { std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::time_since_epoch ( LvalueRef::bind((t ).clone()) , ) }   ))); floor_78 ( LvalueRef ::bind ( __tmp_74.as_pointer() ) , ) }   ))) )) ;
+            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_73 = Rc::new(RefCell::new(  { temporary!(__tmp_74 = Rc::new(RefCell::new(  { std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::time_since_epoch ( LvalueRef::bind((t ).clone()) , ) }   ))); floor_63 ( LvalueRef ::bind ( __tmp_74.as_pointer() ) , ) }   ))) )) ;
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     };
 }
-pub fn operator_add_83(
+pub fn operator_add_68(
     t: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >>,
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
 ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___
@@ -2282,11 +2237,11 @@ pub fn operator_add_83(
         temporary!(__tmp_75: Value<std_chrono_duration_long__std_ratio_86400__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_75 = Rc::new(RefCell::new(  { temporary!(__tmp_76 = Rc::new(RefCell::new(  { std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind((t ).clone()) , ) }   ))); operator_add_65 ( LvalueRef ::bind ( __tmp_76.as_pointer() ) , LvalueRef ::bind ( (d ).clone() ) , ) }   ))) )) ;
+            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_75 = Rc::new(RefCell::new(  { temporary!(__tmp_76 = Rc::new(RefCell::new(  { std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind((t ).clone()) , ) }   ))); operator_add_50 ( LvalueRef ::bind ( __tmp_76.as_pointer() ) , LvalueRef ::bind ( (d ).clone() ) , ) }   ))) )) ;
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     };
-}pub fn operator_add_84 ( t: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__ >>, ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
+}pub fn operator_add_69 ( t: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__ >>, ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
     let t = t.const_cast();
     let d = d.const_cast();
     return {
@@ -2294,11 +2249,11 @@ pub fn operator_add_83(
         temporary!(__tmp_77: Value<std_chrono_duration_long__std_ratio_1__1000000000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_77 = Rc::new(RefCell::new(  { temporary!(__tmp_78 = Rc::new(RefCell::new(  { std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind((t ).clone()) , ) }   ))); operator_add_67 ( LvalueRef ::bind ( __tmp_78.as_pointer() ) , LvalueRef ::bind ( (d ).clone() ) , ) }   ))) )) ;
+            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_77 = Rc::new(RefCell::new(  { temporary!(__tmp_78 = Rc::new(RefCell::new(  { std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind((t ).clone()) , ) }   ))); operator_add_52 ( LvalueRef ::bind ( __tmp_78.as_pointer() ) , LvalueRef ::bind ( (d ).clone() ) , ) }   ))) )) ;
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     };
-}pub fn operator_add_85 ( t: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__ >>, ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
+}pub fn operator_add_70 ( t: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__ >>, ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
     let t = t.const_cast();
     let d = d.const_cast();
     return {
@@ -2306,12 +2261,12 @@ pub fn operator_add_83(
         temporary!(__tmp_79: Value<std_chrono_duration_long__std_ratio_1__1000000000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_79 = Rc::new(RefCell::new(  { temporary!(__tmp_80 = Rc::new(RefCell::new(  { std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind((t ).clone()) , ) }   ))); operator_add_68 ( LvalueRef ::bind ( __tmp_80.as_pointer() ) , LvalueRef ::bind ( (d ).clone() ) , ) }   ))) )) ;
+            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_79 = Rc::new(RefCell::new(  { temporary!(__tmp_80 = Rc::new(RefCell::new(  { std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind((t ).clone()) , ) }   ))); operator_add_53 ( LvalueRef ::bind ( __tmp_80.as_pointer() ) , LvalueRef ::bind ( (d ).clone() ) , ) }   ))) )) ;
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
     };
 }
-pub fn operator_cmp_86(
+pub fn operator_cmp_71(
     a: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
     b: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
 ) -> libcc2rs::StrongOrdering {
@@ -2331,14 +2286,14 @@ pub fn operator_cmp_86(
                     std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind((b ).clone()) , )
                 }))
             );
-            operator_cmp_74(
+            operator_cmp_59(
                 LvalueRef::bind(__tmp_81.as_pointer()),
                 LvalueRef::bind(__tmp_82.as_pointer()),
             )
         }
     };
 }
-pub fn __read_clock_87(mut id: i32) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
+pub fn __read_clock_72(mut id: i32) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let time: Value<libcc2rs::Timespec> = Rc::new(RefCell::new(Default::default()));
     {
         let mut __tmp_83 = { time.as_pointer() };
@@ -2376,7 +2331,7 @@ pub fn __read_clock_87(mut id: i32) -> std_chrono_duration_long__std_ratio_1__10
     };
 }
 thread_local!(
-    pub static is_steady_88: Value<bool> = Rc::new(RefCell::new(false));
+    pub static is_steady_73: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2390,7 +2345,7 @@ impl std_chrono_system_clock {
             temporary!(__tmp_85: Value<std_chrono_duration_long__std_ratio_1__1000000000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __v: Value<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_85 = Rc::new(RefCell::new(  { __read_clock_87 ( libc::CLOCK_REALTIME , ) }   ))) )) ;
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_85 = Rc::new(RefCell::new(  { __read_clock_72 ( libc::CLOCK_REALTIME , ) }   ))) )) ;
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
@@ -2410,7 +2365,7 @@ impl std_chrono_system_clock {
                                 std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind((t ).clone()) , )
                             }))
                         );
-                        duration_cast_59(LvalueRef::bind(__tmp_87.as_pointer()))
+                        duration_cast_44(LvalueRef::bind(__tmp_87.as_pointer()))
                     }))
                 )))
             }) as ::libc::time_t
@@ -2428,7 +2383,7 @@ impl std_chrono_system_clock {
         };
     }
 }
-pub fn operator_literal_h_89(mut n: u64) -> std_chrono_duration_long__std_ratio_3600__1__ {
+pub fn operator_literal_h_74(mut n: u64) -> std_chrono_duration_long__std_ratio_3600__1__ {
     return {
         temporary!(__tmp_90: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
@@ -2442,7 +2397,7 @@ pub fn operator_literal_h_89(mut n: u64) -> std_chrono_duration_long__std_ratio_
         }
     };
 }
-pub fn operator_literal_min_90(mut n: u64) -> std_chrono_duration_long__std_ratio_60__1__ {
+pub fn operator_literal_min_75(mut n: u64) -> std_chrono_duration_long__std_ratio_60__1__ {
     return {
         temporary!(__tmp_91: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
@@ -2456,7 +2411,7 @@ pub fn operator_literal_min_90(mut n: u64) -> std_chrono_duration_long__std_rati
         }
     };
 }
-pub fn operator_literal_s_91(mut n: u64) -> std_chrono_duration_long__std_ratio_1__1__ {
+pub fn operator_literal_s_76(mut n: u64) -> std_chrono_duration_long__std_ratio_1__1__ {
     return {
         temporary!(__tmp_92: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
@@ -2470,7 +2425,7 @@ pub fn operator_literal_s_91(mut n: u64) -> std_chrono_duration_long__std_ratio_
         }
     };
 }
-pub fn operator_literal_s_92(n: f64) -> std_chrono_duration_long_double__std_ratio_1__1__ {
+pub fn operator_literal_s_77(n: f64) -> std_chrono_duration_long_double__std_ratio_1__1__ {
     let n: Value<f64> = Rc::new(RefCell::new(n));
     return {
         let __v: Value<std_chrono_duration_long_double__std_ratio_1__1__> =
@@ -2482,7 +2437,7 @@ pub fn operator_literal_s_92(n: f64) -> std_chrono_duration_long_double__std_rat
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn operator_literal_ms_93(mut n: u64) -> std_chrono_duration_long__std_ratio_1__1000__ {
+pub fn operator_literal_ms_78(mut n: u64) -> std_chrono_duration_long__std_ratio_1__1000__ {
     return {
         temporary!(__tmp_93: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
@@ -2496,7 +2451,7 @@ pub fn operator_literal_ms_93(mut n: u64) -> std_chrono_duration_long__std_ratio
         }
     };
 }
-pub fn operator_literal_ns_94(mut n: u64) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
+pub fn operator_literal_ns_79(mut n: u64) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     return {
         temporary!(__tmp_94: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
@@ -2510,10 +2465,6 @@ pub fn operator_literal_ns_94(mut n: u64) -> std_chrono_duration_long__std_ratio
         }
     };
 }
-thread_local!(
-    pub static in_place_index_95: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -2527,7 +2478,7 @@ pub struct std_chrono_local_t {}
 #[byte_size(1)]
 pub struct std_chrono_last_spec {}
 thread_local!(
-    pub static last_96: Value<std_chrono_last_spec> =
+    pub static last_80: Value<std_chrono_last_spec> =
         Rc::new(RefCell::new(<std_chrono_last_spec>::default()));
 );
 #[derive(TypeTraits)]
@@ -3058,7 +3009,7 @@ impl std_chrono_year {
         ));
     }
 }
-pub fn operator_add_97(
+pub fn operator_add_81(
     a: LvalueRef<Const<std_chrono_year>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
 ) -> std_chrono_year {
@@ -3533,7 +3484,7 @@ impl std_chrono_year_month {
         };
     }
 }
-pub fn operator_add_98(
+pub fn operator_add_82(
     a: LvalueRef<Const<std_chrono_year_month>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
 ) -> std_chrono_year_month {
@@ -3599,7 +3550,7 @@ pub fn operator_add_98(
         }
     };
 }
-pub fn operator_add_99(
+pub fn operator_add_83(
     a: LvalueRef<Const<std_chrono_year_month>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
 ) -> std_chrono_year_month {
@@ -3621,7 +3572,7 @@ pub fn operator_add_99(
                                 std_chrono_year_month::year(LvalueRef::bind((a).clone()))
                             }))
                         );
-                        operator_add_97(
+                        operator_add_81(
                             LvalueRef::bind(__tmp_136.as_pointer()),
                             LvalueRef::bind((n).clone()),
                         )
@@ -3637,7 +3588,7 @@ pub fn operator_add_99(
         }
     };
 }
-pub fn operator_sub_100(
+pub fn operator_sub_84(
     a: LvalueRef<Const<std_chrono_year_month>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
 ) -> std_chrono_year_month {
@@ -3662,14 +3613,14 @@ pub fn operator_sub_100(
                     ))
                 )
             );
-            operator_add_98(
+            operator_add_82(
                 LvalueRef::bind((a).clone()),
                 LvalueRef::bind(__tmp_138.as_pointer()),
             )
         }
     };
 }
-pub fn operator_sub_101(
+pub fn operator_sub_85(
     a: LvalueRef<Const<std_chrono_year_month>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
 ) -> std_chrono_year_month {
@@ -3694,7 +3645,7 @@ pub fn operator_sub_101(
                     ))
                 )
             );
-            operator_add_99(
+            operator_add_83(
                 LvalueRef::bind((a).clone()),
                 LvalueRef::bind(__tmp_140.as_pointer()),
             )
@@ -3709,7 +3660,7 @@ impl std_chrono_year_month {
         let this = this.as_pointer();
         let n = n.const_cast();
         let __rhs = {
-            operator_add_98(
+            operator_add_82(
                 LvalueRef::bind((this).clone()),
                 LvalueRef::bind((n).clone()),
             )
@@ -3726,7 +3677,7 @@ impl std_chrono_year_month {
         let this = this.as_pointer();
         let n = n.const_cast();
         let __rhs = {
-            operator_sub_100(
+            operator_sub_84(
                 LvalueRef::bind((this).clone()),
                 LvalueRef::bind((n).clone()),
             )
@@ -3743,7 +3694,7 @@ impl std_chrono_year_month {
         let this = this.as_pointer();
         let n = n.const_cast();
         let __rhs = {
-            operator_add_99(
+            operator_add_83(
                 LvalueRef::bind((this).clone()),
                 LvalueRef::bind((n).clone()),
             )
@@ -3760,7 +3711,7 @@ impl std_chrono_year_month {
         let this = this.as_pointer();
         let n = n.const_cast();
         let __rhs = {
-            operator_sub_101(
+            operator_sub_85(
                 LvalueRef::bind((this).clone()),
                 LvalueRef::bind((n).clone()),
             )
@@ -4012,7 +3963,7 @@ impl std_chrono_year_month_day {
         };
     }
 }
-pub fn operator_add_102(
+pub fn operator_add_86(
     a: LvalueRef<Const<std_chrono_year_month_day>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
 ) -> std_chrono_year_month_day {
@@ -4039,7 +3990,7 @@ pub fn operator_add_102(
                     ))
                 )
             );
-            operator_add_98(
+            operator_add_82(
                 LvalueRef::bind(__tmp_151.as_pointer()),
                 LvalueRef::bind((n).clone()),
             )
@@ -4074,7 +4025,7 @@ pub fn operator_add_102(
         }
     };
 }
-pub fn operator_add_103(
+pub fn operator_add_87(
     a: LvalueRef<Const<std_chrono_year_month_day>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
 ) -> std_chrono_year_month_day {
@@ -4097,7 +4048,7 @@ pub fn operator_add_103(
                                 std_chrono_year_month_day::year(LvalueRef::bind((a).clone()))
                             }))
                         );
-                        operator_add_97(
+                        operator_add_81(
                             LvalueRef::bind(__tmp_158.as_pointer()),
                             LvalueRef::bind((n).clone()),
                         )
@@ -4118,7 +4069,7 @@ pub fn operator_add_103(
         }
     };
 }
-pub fn operator_sub_104(
+pub fn operator_sub_88(
     a: LvalueRef<Const<std_chrono_year_month_day>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
 ) -> std_chrono_year_month_day {
@@ -4143,14 +4094,14 @@ pub fn operator_sub_104(
                     ))
                 )
             );
-            operator_add_102(
+            operator_add_86(
                 LvalueRef::bind((a).clone()),
                 LvalueRef::bind(__tmp_161.as_pointer()),
             )
         }
     };
 }
-pub fn operator_sub_105(
+pub fn operator_sub_89(
     a: LvalueRef<Const<std_chrono_year_month_day>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
 ) -> std_chrono_year_month_day {
@@ -4175,7 +4126,7 @@ pub fn operator_sub_105(
                     ))
                 )
             );
-            operator_add_103(
+            operator_add_87(
                 LvalueRef::bind((a).clone()),
                 LvalueRef::bind(__tmp_163.as_pointer()),
             )
@@ -4190,7 +4141,7 @@ impl std_chrono_year_month_day {
         let this = this.as_pointer();
         let n = n.const_cast();
         let __rhs = {
-            operator_add_102(
+            operator_add_86(
                 LvalueRef::bind((this).clone()),
                 LvalueRef::bind((n).clone()),
             )
@@ -4207,7 +4158,7 @@ impl std_chrono_year_month_day {
         let this = this.as_pointer();
         let n = n.const_cast();
         let __rhs = {
-            operator_sub_104(
+            operator_sub_88(
                 LvalueRef::bind((this).clone()),
                 LvalueRef::bind((n).clone()),
             )
@@ -4224,7 +4175,7 @@ impl std_chrono_year_month_day {
         let this = this.as_pointer();
         let n = n.const_cast();
         let __rhs = {
-            operator_add_103(
+            operator_add_87(
                 LvalueRef::bind((this).clone()),
                 LvalueRef::bind((n).clone()),
             )
@@ -4241,7 +4192,7 @@ impl std_chrono_year_month_day {
         let this = this.as_pointer();
         let n = n.const_cast();
         let __rhs = {
-            operator_sub_105(
+            operator_sub_89(
                 LvalueRef::bind((this).clone()),
                 LvalueRef::bind((n).clone()),
             )
@@ -4387,7 +4338,7 @@ impl std_chrono_year_month_day_last {
         };
     }
 }
-pub fn operator_add_106(
+pub fn operator_add_90(
     a: LvalueRef<Const<std_chrono_year_month_day_last>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
 ) -> std_chrono_year_month_day_last {
@@ -4414,7 +4365,7 @@ pub fn operator_add_106(
                     ))
                 )
             );
-            operator_add_98(
+            operator_add_82(
                 LvalueRef::bind(__tmp_171.as_pointer()),
                 LvalueRef::bind((n).clone()),
             )
@@ -4450,7 +4401,7 @@ pub fn operator_add_106(
         }
     };
 }
-pub fn operator_add_107(
+pub fn operator_add_91(
     a: LvalueRef<Const<std_chrono_year_month_day_last>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
 ) -> std_chrono_year_month_day_last {
@@ -4473,7 +4424,7 @@ pub fn operator_add_107(
                                 std_chrono_year_month_day_last::year(LvalueRef::bind((a).clone()))
                             }))
                         );
-                        operator_add_97(
+                        operator_add_81(
                             LvalueRef::bind(__tmp_178.as_pointer()),
                             LvalueRef::bind((n).clone()),
                         )
@@ -4495,7 +4446,7 @@ pub fn operator_add_107(
         }
     };
 }
-pub fn operator_sub_108(
+pub fn operator_sub_92(
     a: LvalueRef<Const<std_chrono_year_month_day_last>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
 ) -> std_chrono_year_month_day_last {
@@ -4520,14 +4471,14 @@ pub fn operator_sub_108(
                     ))
                 )
             );
-            operator_add_106(
+            operator_add_90(
                 LvalueRef::bind((a).clone()),
                 LvalueRef::bind(__tmp_181.as_pointer()),
             )
         }
     };
 }
-pub fn operator_sub_109(
+pub fn operator_sub_93(
     a: LvalueRef<Const<std_chrono_year_month_day_last>>,
     n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
 ) -> std_chrono_year_month_day_last {
@@ -4552,7 +4503,7 @@ pub fn operator_sub_109(
                     ))
                 )
             );
-            operator_add_107(
+            operator_add_91(
                 LvalueRef::bind((a).clone()),
                 LvalueRef::bind(__tmp_183.as_pointer()),
             )
@@ -4567,7 +4518,7 @@ impl std_chrono_year_month_day_last {
         let this = this.as_pointer();
         let n = n.const_cast();
         let __rhs = {
-            operator_add_106(
+            operator_add_90(
                 LvalueRef::bind((this).clone()),
                 LvalueRef::bind((n).clone()),
             )
@@ -4584,7 +4535,7 @@ impl std_chrono_year_month_day_last {
         let this = this.as_pointer();
         let n = n.const_cast();
         let __rhs = {
-            operator_sub_108(
+            operator_sub_92(
                 LvalueRef::bind((this).clone()),
                 LvalueRef::bind((n).clone()),
             )
@@ -4601,7 +4552,7 @@ impl std_chrono_year_month_day_last {
         let this = this.as_pointer();
         let n = n.const_cast();
         let __rhs = {
-            operator_add_107(
+            operator_add_91(
                 LvalueRef::bind((this).clone()),
                 LvalueRef::bind((n).clone()),
             )
@@ -4618,7 +4569,7 @@ impl std_chrono_year_month_day_last {
         let this = this.as_pointer();
         let n = n.const_cast();
         let __rhs = {
-            operator_sub_109(
+            operator_sub_93(
                 LvalueRef::bind((this).clone()),
                 LvalueRef::bind((n).clone()),
             )
@@ -4627,7 +4578,7 @@ impl std_chrono_year_month_day_last {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn operator_div_110(
+pub fn operator_div_94(
     a: LvalueRef<Const<std_chrono_year>>,
     b: LvalueRef<Const<std_chrono_month>>,
 ) -> std_chrono_year_month {
@@ -4644,7 +4595,7 @@ pub fn operator_div_110(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn operator_div_111(a: LvalueRef<Const<std_chrono_year>>, mut b: i32) -> std_chrono_year_month {
+pub fn operator_div_95(a: LvalueRef<Const<std_chrono_year>>, mut b: i32) -> std_chrono_year_month {
     let a = a.const_cast();
     return {
         temporary!(__tmp_185: Value<std_chrono_month > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4663,7 +4614,7 @@ pub fn operator_div_111(a: LvalueRef<Const<std_chrono_year>>, mut b: i32) -> std
         }
     };
 }
-pub fn operator_div_112(
+pub fn operator_div_96(
     a: LvalueRef<Const<std_chrono_year_month>>,
     mut b: i32,
 ) -> std_chrono_year_month_day {
@@ -4696,7 +4647,7 @@ pub fn operator_div_112(
         }
     };
 }
-pub fn operator_div_113(
+pub fn operator_div_97(
     a: LvalueRef<Const<std_chrono_year_month>>,
     mut _a1: std_chrono_last_spec,
 ) -> std_chrono_year_month_day_last {
@@ -4731,7 +4682,7 @@ pub fn operator_div_113(
         }
     };
 }
-pub fn __fractional_width_114(mut den: i64) -> u32 {
+pub fn __fractional_width_98(mut den: i64) -> u32 {
     let mut twos: u32 = 0_u32;
     let mut fives: u32 = 0_u32;
     'loop_: while (den % 2_i64) == 0_i64 {
@@ -4753,7 +4704,7 @@ pub fn __fractional_width_114(mut den: i64) -> u32 {
         if width > 18_u32 { 18_u32 } else { width }
     };
 }
-pub fn __pow10_115(mut n: u32) -> i64 {
+pub fn __pow10_99(mut n: u32) -> i64 {
     let mut value: i64 = 1_i64;
     'loop_: while n != 0_u32 {
         'for_body: {
@@ -4764,8 +4715,8 @@ pub fn __pow10_115(mut n: u32) -> i64 {
     return value;
 }
 thread_local!(
-    pub static fractional_width_116: Value<u32> =
-        Rc::new(RefCell::new({ __fractional_width_114(1000 as i64) }));
+    pub static fractional_width_100: Value<u32> =
+        Rc::new(RefCell::new({ __fractional_width_98(1000 as i64) }));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -4791,11 +4742,11 @@ pub struct std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___ {
 impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___ {
     pub fn constructor_2(this: Ptr<Self>, d: std_chrono_duration_long__std_ratio_1__1000__) {
         let d: Value<std_chrono_duration_long__std_ratio_1__1000__> = Rc::new(RefCell::new(d));
-        field!(this, negative_).write({ temporary!(__tmp_192: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));libcc2rs::is_lt(   { temporary!(__tmp_192 = Rc::new(RefCell::new(  { std_chrono_duration_long__std_ratio_1__1000__::zero ( ) }   ))); operator_cmp_76 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( __tmp_192.as_pointer() ) , ) }    ) } );
-        field!(this, hours_).write({ temporary!(__tmp_193: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_193 = Rc::new(RefCell::new(  { std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___::__abs ( {  *d.borrow()   } , ) }   ))); duration_cast_61 ( LvalueRef ::bind ( __tmp_193.as_pointer() ) , ) }   } );
-        field!(this, minutes_).write({ temporary!(__tmp_195: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_194: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_194 = Rc::new(RefCell::new(  { temporary!(__tmp_195 = Rc::new(RefCell::new(  { std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___::__abs ( {  *d.borrow()   } , ) }   ))); operator_sub_69 ( LvalueRef ::bind ( __tmp_195.as_pointer() ) , LvalueRef ::bind ( field_ptr!(this , hours_) ) , ) }   ))); duration_cast_62 ( LvalueRef ::bind ( __tmp_194.as_pointer() ) , ) }   } );
-        field!(this, seconds_).write({ temporary!(__tmp_198: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_197: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_196: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_196 = Rc::new(RefCell::new(  { temporary!(__tmp_197 = Rc::new(RefCell::new(  { temporary!(__tmp_198 = Rc::new(RefCell::new(  { std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___::__abs ( {  *d.borrow()   } , ) }   ))); operator_sub_69 ( LvalueRef ::bind ( __tmp_198.as_pointer() ) , LvalueRef ::bind ( field_ptr!(this , hours_) ) , ) }   ))); operator_sub_70 ( LvalueRef ::bind ( __tmp_197.as_pointer() ) , LvalueRef ::bind ( field_ptr!(this , minutes_) ) , ) }   ))); duration_cast_63 ( LvalueRef ::bind ( __tmp_196.as_pointer() ) , ) }   } );
-        field!(this, subseconds_).write({ temporary!(__tmp_202: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_201: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_200: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_199: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_199 = Rc::new(RefCell::new(  { temporary!(__tmp_200 = Rc::new(RefCell::new(  { temporary!(__tmp_201 = Rc::new(RefCell::new(  { temporary!(__tmp_202 = Rc::new(RefCell::new(  { std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___::__abs ( {  *d.borrow()   } , ) }   ))); operator_sub_69 ( LvalueRef ::bind ( __tmp_202.as_pointer() ) , LvalueRef ::bind ( field_ptr!(this , hours_) ) , ) }   ))); operator_sub_70 ( LvalueRef ::bind ( __tmp_201.as_pointer() ) , LvalueRef ::bind ( field_ptr!(this , minutes_) ) , ) }   ))); operator_sub_71 ( LvalueRef ::bind ( __tmp_200.as_pointer() ) , LvalueRef ::bind ( field_ptr!(this , seconds_) ) , ) }   ))); duration_cast_64 ( LvalueRef ::bind ( __tmp_199.as_pointer() ) , ) }   } );
+        field!(this, negative_).write({ temporary!(__tmp_192: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));libcc2rs::is_lt(   { temporary!(__tmp_192 = Rc::new(RefCell::new(  { std_chrono_duration_long__std_ratio_1__1000__::zero ( ) }   ))); operator_cmp_61 ( LvalueRef ::bind ( d .as_pointer() ) , LvalueRef ::bind ( __tmp_192.as_pointer() ) , ) }    ) } );
+        field!(this, hours_).write({ temporary!(__tmp_193: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_193 = Rc::new(RefCell::new(  { std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___::__abs ( {  *d.borrow()   } , ) }   ))); duration_cast_46 ( LvalueRef ::bind ( __tmp_193.as_pointer() ) , ) }   } );
+        field!(this, minutes_).write({ temporary!(__tmp_195: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_194: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_194 = Rc::new(RefCell::new(  { temporary!(__tmp_195 = Rc::new(RefCell::new(  { std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___::__abs ( {  *d.borrow()   } , ) }   ))); operator_sub_54 ( LvalueRef ::bind ( __tmp_195.as_pointer() ) , LvalueRef ::bind ( field_ptr!(this , hours_) ) , ) }   ))); duration_cast_47 ( LvalueRef ::bind ( __tmp_194.as_pointer() ) , ) }   } );
+        field!(this, seconds_).write({ temporary!(__tmp_198: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_197: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_196: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_196 = Rc::new(RefCell::new(  { temporary!(__tmp_197 = Rc::new(RefCell::new(  { temporary!(__tmp_198 = Rc::new(RefCell::new(  { std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___::__abs ( {  *d.borrow()   } , ) }   ))); operator_sub_54 ( LvalueRef ::bind ( __tmp_198.as_pointer() ) , LvalueRef ::bind ( field_ptr!(this , hours_) ) , ) }   ))); operator_sub_55 ( LvalueRef ::bind ( __tmp_197.as_pointer() ) , LvalueRef ::bind ( field_ptr!(this , minutes_) ) , ) }   ))); duration_cast_48 ( LvalueRef ::bind ( __tmp_196.as_pointer() ) , ) }   } );
+        field!(this, subseconds_).write({ temporary!(__tmp_202: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_201: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_200: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_199: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_199 = Rc::new(RefCell::new(  { temporary!(__tmp_200 = Rc::new(RefCell::new(  { temporary!(__tmp_201 = Rc::new(RefCell::new(  { temporary!(__tmp_202 = Rc::new(RefCell::new(  { std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___::__abs ( {  *d.borrow()   } , ) }   ))); operator_sub_54 ( LvalueRef ::bind ( __tmp_202.as_pointer() ) , LvalueRef ::bind ( field_ptr!(this , hours_) ) , ) }   ))); operator_sub_55 ( LvalueRef ::bind ( __tmp_201.as_pointer() ) , LvalueRef ::bind ( field_ptr!(this , minutes_) ) , ) }   ))); operator_sub_56 ( LvalueRef ::bind ( __tmp_200.as_pointer() ) , LvalueRef ::bind ( field_ptr!(this , seconds_) ) , ) }   ))); duration_cast_49 ( LvalueRef ::bind ( __tmp_199.as_pointer() ) , ) }   } );
     }
     pub fn hours(this: LvalueRef<Const<Self>>) -> std_chrono_duration_long__std_ratio_3600__1__ {
         let this = this.const_cast();
@@ -4819,26 +4770,26 @@ impl std_chrono_hh_mm_ss_std_chrono_duration_long__std_ratio_1__1000___ {
         mut d: std_chrono_duration_long__std_ratio_1__1000__,
     ) -> std_chrono_duration_long__std_ratio_1__1000__ {
         {
-            return { abs_81(d) };
+            return { abs_66(d) };
         }
         panic!("ub: non-void function does not return a value")
     }
 }
 thread_local!(
-    pub static February_117: Value<std_chrono_month> = Rc::new(RefCell::new({
+    pub static February_101: Value<std_chrono_month> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_month> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_month::constructor_2(__v.as_pointer(), 2_u32);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
 thread_local!(
-    pub static Thursday_118: Value<std_chrono_weekday> = Rc::new(RefCell::new({
+    pub static Thursday_102: Value<std_chrono_weekday> = Rc::new(RefCell::new({
         let __v: Value<std_chrono_weekday> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_weekday::constructor_2(__v.as_pointer(), 4_u32);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-pub fn operator_literal_y_119(mut n: u64) -> std_chrono_year {
+pub fn operator_literal_y_103(mut n: u64) -> std_chrono_year {
     return {
         let __v: Value<std_chrono_year> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_chrono_year::constructor_2(__v.as_pointer(), n as i32);
@@ -4857,12 +4808,12 @@ fn main_0() -> i32 {
             temporary!(
                 __tmp_203 = Rc::new(RefCell::new({
                     temporary!(
-                        __tmp_204 = Rc::new(RefCell::new({ operator_literal_y_119(2024_u64,) }))
+                        __tmp_204 = Rc::new(RefCell::new({ operator_literal_y_103(2024_u64,) }))
                     );
-                    operator_div_111(LvalueRef::bind(__tmp_204.as_pointer()), 2)
+                    operator_div_95(LvalueRef::bind(__tmp_204.as_pointer()), 2)
                 }))
             );
-            operator_div_112(LvalueRef::bind(__tmp_203.as_pointer()), 29)
+            operator_div_96(LvalueRef::bind(__tmp_203.as_pointer()), 29)
         }
     }));
     let s : Value<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ > = Rc::new(RefCell::new(  { std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(d .as_pointer() ) , ) }   )) ;
@@ -4895,7 +4846,7 @@ fn main_0() -> i32 {
                             LvalueRef::bind(temporary!(__tmp_208 = Rc::new(RefCell::new(366))))
                         )
                     );
-                    operator_add_83(
+                    operator_add_68(
                         LvalueRef::bind(s.as_pointer()),
                         LvalueRef::bind(__tmp_207.as_pointer()),
                     )
@@ -4949,17 +4900,17 @@ fn main_0() -> i32 {
             temporary!(
                 __tmp_213 = Rc::new(RefCell::new({
                     temporary!(
-                        __tmp_214 = Rc::new(RefCell::new({ operator_literal_y_119(2023_u64,) }))
+                        __tmp_214 = Rc::new(RefCell::new({ operator_literal_y_103(2023_u64,) }))
                     );
-                    operator_div_110(
+                    operator_div_94(
                         LvalueRef::bind(__tmp_214.as_pointer()),
-                        LvalueRef::bind(February_117.with(|v| v.as_pointer())),
+                        LvalueRef::bind(February_101.with(|v| v.as_pointer())),
                     )
                 }))
             );
-            operator_div_113(
+            operator_div_97(
                 LvalueRef::bind(__tmp_213.as_pointer()),
-                last_96.with(|rc| *rc.borrow()),
+                last_80.with(|rc| *rc.borrow()),
             )
         }
     }));
@@ -4999,7 +4950,7 @@ fn main_0() -> i32 {
                             LvalueRef::bind(s.as_pointer())
                         )
                     )),
-                    LvalueRef::bind(Thursday_118.with(|v| v.as_pointer())),
+                    LvalueRef::bind(Thursday_102.with(|v| v.as_pointer())),
                 )
             }) as i32
         )
@@ -5014,12 +4965,12 @@ fn main_0() -> i32 {
                 h.clone(),
                 {
                     temporary!(
-                        __tmp_218 = Rc::new(RefCell::new({ operator_literal_s_91(3723_u64,) }))
+                        __tmp_218 = Rc::new(RefCell::new({ operator_literal_s_76(3723_u64,) }))
                     );
                     temporary!(
-                        __tmp_219 = Rc::new(RefCell::new({ operator_literal_ms_93(5_u64,) }))
+                        __tmp_219 = Rc::new(RefCell::new({ operator_literal_ms_78(5_u64,) }))
                     );
-                    operator_add_66(
+                    operator_add_51(
                         LvalueRef::bind(__tmp_218.as_pointer()),
                         LvalueRef::bind(__tmp_219.as_pointer()),
                     )
@@ -5070,7 +5021,7 @@ fn main_0() -> i32 {
             }) as i64
         )
     };
-    let t : Value<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ > = Rc::new(RefCell::new({ temporary!(__tmp_225: Value<std_chrono_duration_long__std_ratio_1__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_224: Value<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_224, std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(__tmp_224.as_pointer(), LvalueRef::bind(temporary!(__tmp_225 = Rc::new(RefCell::new(  { operator_literal_s_91 ( 100000_u64 , ) }   ))) )) ); floor_82 ( LvalueRef ::bind ( __tmp_224.as_pointer() ) , ) }   } )) ;
+    let t : Value<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ > = Rc::new(RefCell::new({ temporary!(__tmp_225: Value<std_chrono_duration_long__std_ratio_1__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_224: Value<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_224, std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(__tmp_224.as_pointer(), LvalueRef::bind(temporary!(__tmp_225 = Rc::new(RefCell::new(  { operator_literal_s_76 ( 100000_u64 , ) }   ))) )) ); floor_67 ( LvalueRef ::bind ( __tmp_224.as_pointer() ) , ) }   } )) ;
     {
         temporary!(__tmp_226: Value<std_chrono_duration_long__std_ratio_86400__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_228: Value<std_chrono_duration_long__std_ratio_1__1000__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -5089,9 +5040,9 @@ fn main_0() -> i32 {
                     __tmp_227 = Rc::new(RefCell::new({
                         temporary!(
                             __tmp_228 =
-                                Rc::new(RefCell::new({ operator_literal_ms_93(1500_u64,) }))
+                                Rc::new(RefCell::new({ operator_literal_ms_78(1500_u64,) }))
                         );
-                        round_80(LvalueRef::bind(__tmp_228.as_pointer()))
+                        round_65(LvalueRef::bind(__tmp_228.as_pointer()))
                     }))
                 )))
             }) as i64
@@ -5108,7 +5059,7 @@ fn main_0() -> i32 {
                     LvalueRef::bind(temporary!(__tmp_230 = Rc::new(RefCell::new(12))))
                 )
             );
-            operator_add_102(
+            operator_add_86(
                 LvalueRef::bind(d.as_pointer()),
                 LvalueRef::bind(__tmp_229.as_pointer()),
             )
@@ -5140,9 +5091,9 @@ fn main_0() -> i32 {
                 temporary!(
                     __tmp_232 = Rc::new(RefCell::new({
                         temporary!(
-                            __tmp_233 = Rc::new(RefCell::new({ operator_literal_h_89(1_u64,) }))
+                            __tmp_233 = Rc::new(RefCell::new({ operator_literal_h_74(1_u64,) }))
                         );
-                        operator_add_84(
+                        operator_add_69(
                             LvalueRef::bind(p.as_pointer()),
                             LvalueRef::bind(__tmp_233.as_pointer()),
                         )
@@ -5154,15 +5105,15 @@ fn main_0() -> i32 {
                 temporary!(
                     __tmp_234 = Rc::new(RefCell::new({
                         temporary!(
-                            __tmp_235 = Rc::new(RefCell::new({ operator_literal_ns_94(1_u64,) }))
+                            __tmp_235 = Rc::new(RefCell::new({ operator_literal_ns_79(1_u64,) }))
                         );
-                        operator_add_85(
+                        operator_add_70(
                             LvalueRef::bind(p.as_pointer()),
                             LvalueRef::bind(__tmp_235.as_pointer()),
                         )
                     }))
                 );
-                operator_cmp_86(
+                operator_cmp_71(
                     LvalueRef::bind(p.as_pointer()),
                     LvalueRef::bind(__tmp_234.as_pointer()),
                 )
@@ -5170,7 +5121,7 @@ fn main_0() -> i32 {
         )
     };
     let mi: Value<std_chrono_duration_long__std_ratio_60__1__> =
-        Rc::new(RefCell::new({ operator_literal_min_90(90_u64) }));
+        Rc::new(RefCell::new({ operator_literal_min_75(90_u64) }));
     {
         temporary!(__tmp_238: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_237: Value<std_chrono_duration_long__std_ratio_3600__1__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -5211,7 +5162,7 @@ fn main_0() -> i32 {
                     std_chrono_duration_double__std_ratio_1__1000__::constructor_4_2(
                         __tmp_239.as_pointer(),
                         LvalueRef::bind(temporary!(
-                            __tmp_240 = Rc::new(RefCell::new({ operator_literal_s_92(1.5_f64,) }))
+                            __tmp_240 = Rc::new(RefCell::new({ operator_literal_s_77(1.5_f64,) }))
                         ))
                     )
                 )))
@@ -5220,19 +5171,6 @@ fn main_0() -> i32 {
     };
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
     let _ = num_0.with(|_| ());
     let _ = den_2.with(|_| ());
@@ -5262,25 +5200,9 @@ pub fn __cpp2rust_init_globals() {
     let _ = den_31.with(|_| ());
     let _ = num_32.with(|_| ());
     let _ = den_33.with(|_| ());
-    let _ = __is_ratio_v_34.with(|_| ());
-    let _ = __is_ratio_v_35.with(|_| ());
-    let _ = __is_ratio_v_36.with(|_| ());
-    let _ = __is_ratio_v_37.with(|_| ());
-    let _ = __is_ratio_v_38.with(|_| ());
-    let _ = __is_ratio_v_39.with(|_| ());
-    let _ = __is_ratio_v_40.with(|_| ());
-    let _ = __is_ratio_v_41.with(|_| ());
-    let _ = __is_ratio_v_42.with(|_| ());
-    let _ = __is_ratio_v_43.with(|_| ());
-    let _ = __is_ratio_v_44.with(|_| ());
-    let _ = __is_ratio_v_45.with(|_| ());
-    let _ = __is_ratio_v_46.with(|_| ());
-    let _ = __is_ratio_v_47.with(|_| ());
-    let _ = __is_ratio_v_48.with(|_| ());
-    let _ = is_steady_88.with(|_| ());
-    let _ = in_place_index_95.with(|_| ());
-    let _ = last_96.with(|_| ());
-    let _ = fractional_width_116.with(|_| ());
-    let _ = February_117.with(|_| ());
-    let _ = Thursday_118.with(|_| ());
+    let _ = is_steady_73.with(|_| ());
+    let _ = last_80.with(|_| ());
+    let _ = fractional_width_100.with(|_| ());
+    let _ = February_101.with(|_| ());
+    let _ = Thursday_102.with(|_| ());
 }

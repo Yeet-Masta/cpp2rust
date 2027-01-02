@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -41,7 +39,7 @@ impl X___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ {
                         __tmp_1,
                         Constructor::construct(&raw mut __tmp_1, ((b).bind_lvalue_const(),))
                     );
-                    distance_1(
+                    distance_0(
                         ParameterObject::bind(&mut __tmp_0),
                         ParameterObject::bind(&mut __tmp_1),
                     )
@@ -76,7 +74,7 @@ impl X_const_char_ptr_ {
         mut b: *const libc::c_char,
     ) {
         Constructor::construct(&raw mut (*this).v, (3_usize,));
-        (&raw mut (*this).n).write(distance_2(a, b) as i64);
+        (&raw mut (*this).n).write(distance_1(a, b) as i64);
     }
     pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<X_const_char_ptr_>) {
         let _a0 = _a0.as_ptr() as *mut X_const_char_ptr_;
@@ -142,7 +140,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"%ld\n".as_ptr() as *const libc::c_char, y.n);
     0
 }
-pub unsafe fn distance_between_3(
+pub unsafe fn distance_between_2(
     first: ParameterObject<RandomAccessIterator<libc::c_char>>,
     last: ParameterObject<RandomAccessIterator<libc::c_char>>,
     mut _a2: RandomAccessIteratorTag,
@@ -159,7 +157,7 @@ pub unsafe fn distance_between_3(
         __r
     };
 }
-pub unsafe fn distance_between_4(
+pub unsafe fn distance_between_3(
     mut first: *const libc::c_char,
     mut last: *const libc::c_char,
     mut _a2: RandomAccessIteratorTag,
@@ -167,7 +165,7 @@ pub unsafe fn distance_between_4(
     return ((last as usize).wrapping_sub(first as usize).cast_signed()
         / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64 as isize;
 }
-pub unsafe fn distance_1(
+pub unsafe fn distance_0(
     first: ParameterObject<RandomAccessIterator<libc::c_char>>,
     last: ParameterObject<RandomAccessIterator<libc::c_char>>,
 ) -> isize {
@@ -185,7 +183,7 @@ pub unsafe fn distance_1(
                 __tmp_5,
                 Constructor::construct(&raw mut __tmp_5, ((last).bind_lvalue_const(),))
             );
-            distance_between_3(
+            distance_between_2(
                 ParameterObject::bind(&mut __tmp_4),
                 ParameterObject::bind(&mut __tmp_5),
                 RandomAccessIteratorTag,
@@ -193,11 +191,7 @@ pub unsafe fn distance_1(
         };
     };
 }
-pub unsafe fn distance_2(mut first: *const libc::c_char, mut last: *const libc::c_char) -> isize {
-    return distance_between_4(first, last, RandomAccessIteratorTag);
+pub unsafe fn distance_1(mut first: *const libc::c_char, mut last: *const libc::c_char) -> isize {
+    return distance_between_3(first, last, RandomAccessIteratorTag);
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

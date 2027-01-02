@@ -340,8 +340,6 @@ pub struct Node_2 {
 }
 static mut first_3: std::cell::LazyCell<*mut Node_2> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
-pub static mut in_place_index_4: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 impl std___unique_ptr_data_char_ptr__void__ptr__void_ptr___false_ {
     pub unsafe fn constructor_3_1(
         this: *mut Self,
@@ -729,7 +727,7 @@ impl Destructible for app_Widget_app_Widget_const_char_ptr__ {
         let this = this.as_ptr() as *mut app_Widget_app_Widget_const_char_ptr__;
     }
 }
-pub unsafe fn demangle_6(__return: *mut Vec<libc::c_char>, mut name: *const libc::c_char) {
+pub unsafe fn demangle_5(__return: *mut Vec<libc::c_char>, mut name: *const libc::c_char) {
     let mut status: i32 = -4_i32;
     object!(res, std_unique_ptr_char__void__ptr__void_ptr__, |res| {
         temporary!(__tmp_0: Option<unsafe fn(*mut ::libc::c_void ,)> = ZeroInitialization::zero_init());
@@ -777,10 +775,10 @@ unsafe fn main_0() -> i32 {
             c"%s\n".as_ptr() as *const libc::c_char,
             (*temporary!(
                 __tmp_2,
-                demangle_6(
+                demangle_5(
                     &raw mut __tmp_2,
                     std_type_info::name(LvalueRef::bind(
-                        &raw const (*((type_info_of_8(c"i".as_ptr(),)).as_ptr()
+                        &raw const (*((type_info_of_7(c"i".as_ptr(),)).as_ptr()
                             as *const std_type_info))
                     ),),
                 )
@@ -794,10 +792,10 @@ unsafe fn main_0() -> i32 {
             c"%s\n".as_ptr() as *const libc::c_char,
             (*temporary!(
                 __tmp_3,
-                demangle_6(
+                demangle_5(
                     &raw mut __tmp_3,
                     std_type_info::name(LvalueRef::bind(
-                        &raw const (*((type_info_of_8(c"N3app6WidgetIjEE".as_ptr(),)).as_ptr()
+                        &raw const (*((type_info_of_7(c"N3app6WidgetIjEE".as_ptr(),)).as_ptr()
                             as *const std_type_info))
                     ),),
                 )
@@ -811,10 +809,10 @@ unsafe fn main_0() -> i32 {
             c"%s\n".as_ptr() as *const libc::c_char,
             (*temporary!(
                 __tmp_4,
-                demangle_6(
+                demangle_5(
                     &raw mut __tmp_4,
                     std_type_info::name(LvalueRef::bind(
-                        &raw const (*((type_info_of_8(c"N3app6WidgetINS0_IPKcEEEE".as_ptr(),))
+                        &raw const (*((type_info_of_7(c"N3app6WidgetINS0_IPKcEEEE".as_ptr(),))
                             .as_ptr()
                             as *const std_type_info))
                     ),),
@@ -829,10 +827,10 @@ unsafe fn main_0() -> i32 {
             c"%s\n".as_ptr() as *const libc::c_char,
             (*temporary!(
                 __tmp_5,
-                demangle_6(
+                demangle_5(
                     &raw mut __tmp_5,
                     std_type_info::name(LvalueRef::bind(
-                        &raw const (*((type_info_of_8(c"St13runtime_error".as_ptr(),)).as_ptr()
+                        &raw const (*((type_info_of_7(c"St13runtime_error".as_ptr(),)).as_ptr()
                             as *const std_type_info))
                     ),),
                 )
@@ -846,7 +844,7 @@ unsafe fn main_0() -> i32 {
             c"%s\n".as_ptr() as *const libc::c_char,
             (*temporary!(
                 __tmp_6,
-                demangle_6(&raw mut __tmp_6, c"_ZN3app6WidgetIjED1Ev".as_ptr(),)
+                demangle_5(&raw mut __tmp_6, c"_ZN3app6WidgetIjED1Ev".as_ptr(),)
             ))
             .as_ptr(),
         )
@@ -857,7 +855,7 @@ unsafe fn main_0() -> i32 {
             c"%s\n".as_ptr() as *const libc::c_char,
             (*temporary!(
                 __tmp_7,
-                demangle_6(&raw mut __tmp_7, c"_Z3fooiPKcRSt6vectorIiSaIiEE".as_ptr(),)
+                demangle_5(&raw mut __tmp_7, c"_Z3fooiPKcRSt6vectorIiSaIiEE".as_ptr(),)
             ))
             .as_ptr(),
         )
@@ -868,7 +866,7 @@ unsafe fn main_0() -> i32 {
             c"%s\n".as_ptr() as *const libc::c_char,
             (*temporary!(
                 __tmp_8,
-                demangle_6(&raw mut __tmp_8, c"not mangled".as_ptr(),)
+                demangle_5(&raw mut __tmp_8, c"not mangled".as_ptr(),)
             ))
             .as_ptr(),
         )
@@ -920,7 +918,7 @@ unsafe fn main_0() -> i32 {
                     c"%s\n".as_ptr() as *const libc::c_char,
                     (*temporary!(
                         __tmp_9,
-                        demangle_6(
+                        demangle_5(
                             &raw mut __tmp_9,
                             std_type_info::name(LvalueRef::bind(
                                 &raw const (*(__cxa_current_exception_type_1()).cast_const())
@@ -935,12 +933,12 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn type_info_of_8(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
+pub unsafe fn type_info_of_7(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
-        throwing___throw_bad_typeid_11();
+        throwing___throw_bad_typeid_10();
     }
     {
-        let mut node: *mut Node_9 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_10);
+        let mut node: *mut Node_8 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_9);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -954,17 +952,17 @@ pub unsafe fn type_info_of_8(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_10)) = {
-        let __p: *mut Node_9 = Box::leak(Box::new(<Node_9>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_9)) = {
+        let __p: *mut Node_8 = Box::leak(Box::new(<Node_8>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_10));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_9));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_10))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_9))).info);
 }
-pub unsafe fn throwing___throw_bad_typeid_11() {
+pub unsafe fn throwing___throw_bad_typeid_10() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_typeid = Box::leak(Box::new(<std_bad_typeid>::zero_init()));
@@ -985,19 +983,15 @@ pub unsafe fn throwing___throw_bad_typeid_11() {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_9 {
+pub struct Node_8 {
     pub info: std_type_info,
-    pub next: *mut Node_9,
+    pub next: *mut Node_8,
 }
-static mut first_10: std::cell::LazyCell<*mut Node_9> =
+static mut first_9: std::cell::LazyCell<*mut Node_8> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_char__void__ptr__void_ptr__ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_char__void__ptr__void_ptr__::move_assign is never defined")
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_4);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

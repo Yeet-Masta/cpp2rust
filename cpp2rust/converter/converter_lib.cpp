@@ -148,6 +148,16 @@ bool IsGlobalVar(const clang::Expr *expr) {
   return false;
 }
 
+bool IsLibraryConstant(const clang::VarDecl *decl) {
+  return decl->isStaticDataMember() && !IsUserDefinedDecl(decl) &&
+         !decl->getType()->isDependentType() && decl->getAnyInitializer() &&
+         !decl->getAnyInitializer()->isValueDependent() &&
+         decl->getType().isConstQualified() &&
+         (decl->getType()->isIntegerType() ||
+          decl->getType()->isRealFloatingType()) &&
+         !decl->getType()->isEnumeralType() && decl->evaluateValue();
+}
+
 const clang::ValueDecl *GetBuiltinDecl(const clang::Expr *expr) {
   const auto *cast = clang::dyn_cast<clang::ImplicitCastExpr>(expr);
   if (!cast || cast->getCastKind() != clang::CK_BuiltinFnToFnPtr) {
@@ -1108,17 +1118,30 @@ std::vector<clang::FieldDecl *> GetAllFields(const clang::RecordDecl *decl) {
   return fields;
 }
 
-// Whether objects of a type have the bases of a class with virtual bases more
-// than once, unlike in C++, as each such class has storage for them.
-static bool HasStorageOfVirtualBases(clang::QualType type) {
-  auto *record = type->getBaseElementTypeUnsafe()->getAsCXXRecordDecl();
-  if (!record || !record->hasDefinition() || !IsUserDefinedDecl(record)) {
+bool HasStorageOfVirtualBases(const clang::CXXRecordDecl *record) {
+  if (!IsUserDefinedDecl(record)) {
     return false;
   }
+  auto has_storage = [](clang::QualType type) {
+    auto *part = type.getNonReferenceType()
+                     ->getBaseElementTypeUnsafe()
+                     ->getAsCXXRecordDecl();
+    return !type->isReferenceType() && part && part->hasDefinition() &&
+           HasStorageOfVirtualBases(part->getDefinition());
+  };
   return record->getNumVBases() != 0 ||
-         llvm::any_of(GetAllFields(record), [](const auto *field) {
-           return HasStorageOfVirtualBases(field->getType());
+         llvm::any_of(
+             record->bases(),
+             [&](const auto &base) { return has_storage(base.getType()); }) ||
+         llvm::any_of(record->fields(), [&](const auto *field) {
+           return has_storage(field->getType());
          });
+}
+
+static bool HasStorageOfVirtualBases(clang::QualType type) {
+  auto *record = type->getBaseElementTypeUnsafe()->getAsCXXRecordDecl();
+  return record && record->hasDefinition() &&
+         HasStorageOfVirtualBases(record->getDefinition());
 }
 
 std::optional<uint64_t> GetPackedAlignment(const clang::RecordDecl *decl) {
@@ -1296,8 +1319,7 @@ std::vector<BitStorage> GetBitStorages(const clang::RecordDecl *decl) {
   return storages;
 }
 
-// The offset of the end of record, or of one of its fields, in the layout of a
-// record with storage of virtual bases.
+// The offset of a field of a record with storage of virtual bases.
 static uint64_t GetStorageOffset(const clang::CXXRecordDecl *record,
                                  const clang::FieldDecl *until) {
   auto &ctx = record->getASTContext();
@@ -1310,27 +1332,15 @@ static uint64_t GetStorageOffset(const clang::CXXRecordDecl *record,
     offset = llvm::alignTo(
         offset, ctx.getTypeAlignInChars(field->getType()).getQuantity());
     if (field == until) {
-      return offset;
+      break;
     }
     offset += GetByteSize(ctx, field->getType());
   }
-  return llvm::alignTo(
-      std::max<uint64_t>(offset, 1),
-      ctx.getTypeAlignInChars(ctx.getCanonicalTagType(record)).getQuantity());
+  return offset;
 }
 
 uint64_t GetByteSize(clang::ASTContext &ctx, clang::QualType type) {
-  if (!HasStorageOfVirtualBases(type)) {
-    return ctx.getTypeSizeInChars(type).getQuantity();
-  }
-  if (auto *array = ctx.getAsConstantArrayType(type)) {
-    return array->getSize().getZExtValue() *
-           GetByteSize(ctx, array->getElementType());
-  }
-  return type->isArrayType()
-             ? 0
-             : GetStorageOffset(type->getAsCXXRecordDecl()->getDefinition(),
-                                nullptr);
+  return ctx.getTypeSizeInChars(type).getQuantity();
 }
 
 uint64_t GetFieldByteOffset(const clang::FieldDecl *field) {
@@ -2060,7 +2070,7 @@ static bool HasFieldWithMoveAssign(const clang::RecordDecl *decl) {
 // Whether a defaulted move assignment of decl isn't a copy assignment.
 static bool NeedsDefaultedMoveAssignment(const clang::CXXRecordDecl *decl) {
   return !decl->canPassInRegisters() || !HasDefaultedCopyAssignment(decl) ||
-         HasFieldWithMoveAssign(decl);
+         !HasCallableCopyConstructor(decl) || HasFieldWithMoveAssign(decl);
 }
 
 bool IsConvertibleMoveAssignment(const clang::CXXMethodDecl *method) {
@@ -2110,10 +2120,11 @@ bool HasMoveAssignOperator(const clang::RecordDecl *decl) {
 
 // Whether a defaulted copy assignment of decl isn't an assignment of a clone
 // of the source, which runs the copy constructors of the record and of its
-// fields: when the record has a copy constructor, or a field (or element of
-// an array field) has a copy assignment operator.
+// fields: when the record has a copy constructor or none that can be called, or
+// a field (or element of an array field) has a copy assignment operator.
 static bool NeedsDefaultedCopyAssignment(const clang::CXXRecordDecl *decl) {
   return !decl->canPassInRegisters() || GetUserDefinedCopyConstructor(decl) ||
+         !HasCallableCopyConstructor(decl) ||
          llvm::any_of(GetAllFields(decl), [](const clang::FieldDecl *field) {
            auto *record =
                field->getType()->getBaseElementTypeUnsafe()->getAsRecordDecl();
@@ -3551,6 +3562,8 @@ const char *GetOverloadedOperator(const clang::FunctionDecl *decl) {
     return "operator_comma";
   case clang::OO_Arrow:
     return "operator_arrow";
+  case clang::OO_ArrowStar:
+    return "operator_arrow_star";
   case clang::OO_Call:
     return "operator_call";
   case clang::OO_Subscript:
@@ -4524,6 +4537,57 @@ bool IsPlacementNew(const clang::CXXNewExpr *expr) {
   return operator_new && operator_new->isReservedGlobalPlacementOperator();
 }
 
+clang::Expr *GetNewInitializer(clang::ASTContext &ctx,
+                               clang::CXXNewExpr *expr) {
+  auto *init = expr->getInitializer();
+  if (!init || !expr->isArray()) {
+    return init;
+  }
+  auto loc = init->getBeginLoc();
+  auto make_list = [&](clang::QualType type,
+                       llvm::ArrayRef<clang::Expr *> inits) {
+    auto *list = new (ctx) clang::InitListExpr(ctx, loc, inits, loc, true);
+    list->setType(type);
+    return list;
+  };
+  if (auto *paren = clang::dyn_cast<clang::CXXParenListInitExpr>(init)) {
+    auto *list = make_list(paren->getType(), paren->getInitExprs());
+    if (auto *filler = paren->getArrayFiller()) {
+      list->setArrayFiller(filler);
+    }
+    return list;
+  }
+  auto *first = init;
+  if (auto *list = clang::dyn_cast<clang::InitListExpr>(init);
+      list && list->getNumInits() == 1) {
+    first = list->getInit(0);
+  }
+  auto *string = clang::dyn_cast<clang::StringLiteral>(first->IgnoreParens());
+  auto element = expr->getAllocatedType().getUnqualifiedType();
+  if (!string || !element->isAnyCharacterType()) {
+    return init;
+  }
+  std::vector<clang::Expr *> units;
+  for (unsigned i = 0; i < string->getLength(); ++i) {
+    auto *unit = clang::IntegerLiteral::Create(
+        ctx, llvm::APInt(ctx.getIntWidth(ctx.IntTy), string->getCodeUnit(i)),
+        ctx.IntTy, loc);
+    units.push_back(clang::ImplicitCastExpr::Create(
+        ctx, element, clang::CK_IntegralCast, unit, nullptr, clang::VK_PRValue,
+        clang::FPOptionsOverride()));
+  }
+  auto length = expr->getArraySize();
+  auto constant =
+      length && *length ? (*length)->getIntegerConstantExpr(ctx) : std::nullopt;
+  auto size = constant ? constant->getZExtValue() : units.size() + 1;
+  auto *list = make_list(
+      ctx.getConstantArrayType(element, llvm::APInt(64, size), nullptr,
+                               clang::ArraySizeModifier::Normal, 0),
+      units);
+  list->setArrayFiller(new (ctx) clang::ImplicitValueInitExpr(element));
+  return list;
+}
+
 clang::CXXConstructExpr *GetArrayNewElementConstruct(clang::ASTContext &ctx,
                                                      clang::CXXNewExpr *expr) {
   auto *record = expr->getAllocatedType()->getAsCXXRecordDecl();
@@ -5218,6 +5282,26 @@ static clang::Expr *GetCalledLambda(clang::CXXOperatorCallExpr *expr) {
   auto &ctx = method->getASTContext();
   clang::CXXBasePaths paths;
   if (!record->isDerivedFrom(method->getParent(), paths)) {
+    // The lambda may be converted to the type of the parameter.
+    auto is_lambda = [&](const clang::Expr *expr) {
+      return declaresSameEntity(expr->getType()->getAsCXXRecordDecl(),
+                                method->getParent());
+    };
+    for (clang::Expr *source = object; !is_lambda(object);) {
+      source = source->IgnoreImplicit();
+      if (is_lambda(source)) {
+        return source;
+      }
+      if (auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(source);
+          construct && construct->getNumArgs() != 0) {
+        source = construct->getArg(0);
+      } else if (auto *call =
+                     clang::dyn_cast<clang::CXXMemberCallExpr>(source)) {
+        source = call->getImplicitObjectArgument();
+      } else {
+        break;
+      }
+    }
     return object;
   }
   clang::CXXCastPath path;

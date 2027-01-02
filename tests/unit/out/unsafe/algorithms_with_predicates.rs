@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -89,27 +87,27 @@ impl std_less_int_ {
         return (*a) < (*b);
     }
 }
-pub unsafe fn cbegin_1(cont_: LvalueRef<Const<CxxInitializerList<i32>>>) -> *const i32 {
+pub unsafe fn cbegin_0(cont_: LvalueRef<Const<CxxInitializerList<i32>>>) -> *const i32 {
     let cont_ = cont_.as_ptr() as *const CxxInitializerList<i32>;
     {
         temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         return {
             temporary!(__tmp_0 = (*cont_).clone());
-            begin_2(ParameterObject::bind(&mut __tmp_0))
+            begin_1(ParameterObject::bind(&mut __tmp_0))
         };
     };
 }
-pub unsafe fn cend_3(cont_: LvalueRef<Const<CxxInitializerList<i32>>>) -> *const i32 {
+pub unsafe fn cend_2(cont_: LvalueRef<Const<CxxInitializerList<i32>>>) -> *const i32 {
     let cont_ = cont_.as_ptr() as *const CxxInitializerList<i32>;
     {
         temporary!(__tmp_1: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         return {
             temporary!(__tmp_1 = (*cont_).clone());
-            end_4(ParameterObject::bind(&mut __tmp_1))
+            end_3(ParameterObject::bind(&mut __tmp_1))
         };
     };
 }
-pub unsafe fn rbegin_5(
+pub unsafe fn rbegin_4(
     il_: ParameterObject<CxxInitializerList<i32>>,
 ) -> std_reverse_iterator_const_int_ptr_ {
     let il_ = il_.as_ptr() as *mut CxxInitializerList<i32>;
@@ -119,7 +117,7 @@ pub unsafe fn rbegin_5(
         __v
     };
 }
-pub unsafe fn rend_6(
+pub unsafe fn rend_5(
     il_: ParameterObject<CxxInitializerList<i32>>,
 ) -> std_reverse_iterator_const_int_ptr_ {
     let il_ = il_.as_ptr() as *mut CxxInitializerList<i32>;
@@ -129,15 +127,15 @@ pub unsafe fn rend_6(
         __v
     };
 }
-pub unsafe fn size_7(cont_: LvalueRef<Const<CxxInitializerList<i32>>>) -> usize {
+pub unsafe fn size_6(cont_: LvalueRef<Const<CxxInitializerList<i32>>>) -> usize {
     let cont_ = cont_.as_ptr() as *const CxxInitializerList<i32>;
     return (*cont_).size();
 }
-pub unsafe fn empty_8(il_: ParameterObject<CxxInitializerList<i32>>) -> bool {
+pub unsafe fn empty_7(il_: ParameterObject<CxxInitializerList<i32>>) -> bool {
     let il_ = il_.as_ptr() as *mut CxxInitializerList<i32>;
     return ((*il_).size()) == (0_usize);
 }
-pub unsafe fn data_9(il_: ParameterObject<CxxInitializerList<i32>>) -> *const i32 {
+pub unsafe fn data_8(il_: ParameterObject<CxxInitializerList<i32>>) -> *const i32 {
     let il_ = il_.as_ptr() as *mut CxxInitializerList<i32>;
     return (*il_).begin();
 }
@@ -157,11 +155,11 @@ pub struct std_execution_sequenced_policy {
 pub struct std_execution_parallel_policy {
     __empty: EmptyObject,
 }
-pub static mut seq_10: std::cell::LazyCell<std_execution_sequenced_policy> =
+pub static mut seq_9: std::cell::LazyCell<std_execution_sequenced_policy> =
     std::cell::LazyCell::new(|| unsafe { <std_execution_sequenced_policy>::default() });
-pub static mut par_11: std::cell::LazyCell<std_execution_parallel_policy> =
+pub static mut par_10: std::cell::LazyCell<std_execution_parallel_policy> =
     std::cell::LazyCell::new(|| unsafe { <std_execution_parallel_policy>::default() });
-pub unsafe fn minmax_element_12(
+pub unsafe fn minmax_element_11(
     __return: *mut (RandomAccessIterator<i32>, RandomAccessIterator<i32>),
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
@@ -184,7 +182,7 @@ pub unsafe fn minmax_element_12(
                 __tmp_3,
                 Constructor::construct(&raw mut __tmp_3, ((args_2).bind_rvalue(),))
             );
-            minmax_element_13(
+            minmax_element_12(
                 __return,
                 ParameterObject::bind(&mut __tmp_2),
                 ParameterObject::bind(&mut __tmp_3),
@@ -194,7 +192,7 @@ pub unsafe fn minmax_element_12(
     };
     return;
 }
-pub unsafe fn mismatch_14(
+pub unsafe fn mismatch_13(
     __return: *mut (RandomAccessIterator<i32>, RandomAccessIterator<i32>),
     _a0: LvalueRef<Const<std_execution_sequenced_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
@@ -231,7 +229,7 @@ pub unsafe fn mismatch_14(
                 __tmp_7,
                 Constructor::construct(&raw mut __tmp_7, ((args_4).bind_rvalue(),))
             );
-            mismatch_15(
+            mismatch_14(
                 __return,
                 ParameterObject::bind(&mut __tmp_4),
                 ParameterObject::bind(&mut __tmp_5),
@@ -243,7 +241,7 @@ pub unsafe fn mismatch_14(
     };
     return;
 }
-pub unsafe fn set_intersection_16(
+pub unsafe fn set_intersection_15(
     __return: *mut RandomAccessIterator<i32>,
     _a0: LvalueRef<Const<std_execution_parallel_policy>>,
     args_1: RvalueRef<RandomAccessIterator<i32>>,
@@ -287,7 +285,7 @@ pub unsafe fn set_intersection_16(
                 __tmp_12,
                 Constructor::construct(&raw mut __tmp_12, ((args_5).bind_rvalue(),))
             );
-            set_intersection_17(
+            set_intersection_16(
                 __return,
                 ParameterObject::bind(&mut __tmp_8),
                 ParameterObject::bind(&mut __tmp_9),
@@ -335,7 +333,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_14 = (a).end());
                 temporary!(__tmp_15 = (b).begin());
                 temporary!(__tmp_16 = (b).end());
-                mismatch_15(
+                mismatch_14(
                     p,
                     ParameterObject::bind(&mut __tmp_13),
                     ParameterObject::bind(&mut __tmp_14),
@@ -381,9 +379,9 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_20 = (b).begin());
                 temporary!(__tmp_21 = (b).end());
                 temporary!(__tmp_22 = <std_equal_to_int_>::default());
-                mismatch_14(
+                mismatch_13(
                     q,
-                    LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut seq_10))),
+                    LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut seq_9))),
                     RvalueRef::bind(&mut __tmp_18),
                     RvalueRef::bind(&mut __tmp_19),
                     RvalueRef::bind(&mut __tmp_20),
@@ -427,9 +425,9 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_27 = (b).end());
             temporary!(__tmp_28 = (o).begin());
             temporary!(__tmp_29 = <std_less_int_>::default());
-            set_intersection_16(
+            set_intersection_15(
                 e,
-                LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_11))),
+                LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_10))),
                 RvalueRef::bind(&mut __tmp_24),
                 RvalueRef::bind(&mut __tmp_25),
                 RvalueRef::bind(&mut __tmp_26),
@@ -485,9 +483,9 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_34 = (a).begin());
                 temporary!(__tmp_35 = (a).end());
                 temporary!(__tmp_36 = <std_less_int_>::default());
-                minmax_element_12(
+                minmax_element_11(
                     m,
-                    LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_11))),
+                    LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut par_10))),
                     RvalueRef::bind(&mut __tmp_34),
                     RvalueRef::bind(&mut __tmp_35),
                     RvalueRef::bind(&mut __tmp_36),
@@ -526,7 +524,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_49: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         {
             match (match (match (match (match ({
-                let mut __tmp_44 = { *cbegin_1(LvalueRef::bind(&il)) };
+                let mut __tmp_44 = { *cbegin_0(LvalueRef::bind(&il)) };
                 {
                     (*libcc2rs::cout_unsafe()).put(__tmp_44);
                     &raw mut (*libcc2rs::cout_unsafe())
@@ -535,11 +533,11 @@ unsafe fn main_0() -> i32 {
             {
                 (__tmp_43,) => {
                     (*__tmp_43).put(
-                        ((cend_3(LvalueRef::bind(&il)) as usize)
+                        ((cend_2(LvalueRef::bind(&il)) as usize)
                             .wrapping_sub(
                                 ({
                                     temporary!(__tmp_45 = il.clone());
-                                    begin_2(ParameterObject::bind(&mut __tmp_45))
+                                    begin_1(ParameterObject::bind(&mut __tmp_45))
                                 }) as usize,
                             )
                             .cast_signed()
@@ -556,7 +554,7 @@ unsafe fn main_0() -> i32 {
                             &(*(temporary!(
                                 __tmp_46 = {
                                     temporary!(__tmp_47 = il.clone());
-                                    rbegin_18(ParameterObject::bind(&mut __tmp_47))
+                                    rbegin_17(ParameterObject::bind(&mut __tmp_47))
                                 }
                             ))),
                         )))
@@ -567,7 +565,7 @@ unsafe fn main_0() -> i32 {
             } as *mut Stream,)
             {
                 (__tmp_41,) => {
-                    (*__tmp_41).put(size_7(LvalueRef::bind(&il)) as u64);
+                    (*__tmp_41).put(size_6(LvalueRef::bind(&il)) as u64);
                     &raw mut (*__tmp_41)
                 }
             } as *mut Stream,)
@@ -575,7 +573,7 @@ unsafe fn main_0() -> i32 {
                 (__tmp_40,) => {
                     (*__tmp_40).put({
                         temporary!(__tmp_48 = il.clone());
-                        empty_8(ParameterObject::bind(&mut __tmp_48))
+                        empty_7(ParameterObject::bind(&mut __tmp_48))
                     });
                     &raw mut (*__tmp_40)
                 }
@@ -585,7 +583,7 @@ unsafe fn main_0() -> i32 {
                     (*__tmp_39).put(
                         *({
                             temporary!(__tmp_49 = il.clone());
-                            data_9(ParameterObject::bind(&mut __tmp_49))
+                            data_8(ParameterObject::bind(&mut __tmp_49))
                         }),
                     );
                 }
@@ -602,7 +600,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_54: std_reverse_iterator_const_int_ptr_ = ZeroInitialization::zero_init());
         {
             match (match ({
-                let mut __tmp_52 = { *cbegin_1(LvalueRef::bind(cil)) };
+                let mut __tmp_52 = { *cbegin_0(LvalueRef::bind(cil)) };
                 {
                     (*libcc2rs::cout_unsafe()).put(__tmp_52);
                     &raw mut (*libcc2rs::cout_unsafe())
@@ -612,7 +610,7 @@ unsafe fn main_0() -> i32 {
                 (__tmp_51,) => {
                     (*__tmp_51).put(
                         *((std_reverse_iterator_const_int_ptr_::operator_deref(LvalueRef::bind(
-                            &(*(temporary!(__tmp_53 = crbegin_19(LvalueRef::bind(cil),)))),
+                            &(*(temporary!(__tmp_53 = crbegin_18(LvalueRef::bind(cil),)))),
                         )))
                         .as_ptr() as *const i32),
                     );
@@ -627,7 +625,7 @@ unsafe fn main_0() -> i32 {
                                 __tmp_54 = std_reverse_iterator_const_int_ptr_::operator_sub(
                                     LvalueRef::bind(
                                         &(*(temporary!(
-                                            __tmp_55 = crend_20(LvalueRef::bind(cil),)
+                                            __tmp_55 = crend_19(LvalueRef::bind(cil),)
                                         )))
                                     ),
                                     1_isize,
@@ -645,7 +643,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn mismatch_15(
+pub unsafe fn mismatch_14(
     __return: *mut (RandomAccessIterator<i32>, RandomAccessIterator<i32>),
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
@@ -680,7 +678,7 @@ pub unsafe fn mismatch_15(
     __return.write(((*first1).clone(), (*first2).clone()));
     return;
 }
-pub unsafe fn set_intersection_17(
+pub unsafe fn set_intersection_16(
     __return: *mut RandomAccessIterator<i32>,
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
@@ -736,7 +734,7 @@ pub unsafe fn set_intersection_17(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
-pub unsafe fn minmax_element_13(
+pub unsafe fn minmax_element_12(
     __return: *mut (RandomAccessIterator<i32>, RandomAccessIterator<i32>),
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -923,7 +921,7 @@ pub unsafe fn minmax_element_13(
     __return.write(((low).clone(), (high).clone()));
     return;
 }
-pub unsafe fn rbegin_18(
+pub unsafe fn rbegin_17(
     list: ParameterObject<CxxInitializerList<i32>>,
 ) -> std_reverse_iterator_const_int_ptr_ {
     let list = list.as_ptr() as *mut CxxInitializerList<i32>;
@@ -933,7 +931,7 @@ pub unsafe fn rbegin_18(
         __v
     };
 }
-pub unsafe fn crbegin_19(
+pub unsafe fn crbegin_18(
     c: LvalueRef<Const<CxxInitializerList<i32>>>,
 ) -> std_reverse_iterator_const_int_ptr_ {
     let c = c.as_ptr() as *const CxxInitializerList<i32>;
@@ -941,19 +939,19 @@ pub unsafe fn crbegin_19(
         temporary!(__tmp_56: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         return {
             temporary!(__tmp_56 = (*c).clone());
-            rbegin_18(ParameterObject::bind(&mut __tmp_56))
+            rbegin_17(ParameterObject::bind(&mut __tmp_56))
         };
     };
 }
-pub unsafe fn begin_2(list: ParameterObject<CxxInitializerList<i32>>) -> *const i32 {
+pub unsafe fn begin_1(list: ParameterObject<CxxInitializerList<i32>>) -> *const i32 {
     let list = list.as_ptr() as *mut CxxInitializerList<i32>;
     return (*list).begin();
 }
-pub unsafe fn end_4(list: ParameterObject<CxxInitializerList<i32>>) -> *const i32 {
+pub unsafe fn end_3(list: ParameterObject<CxxInitializerList<i32>>) -> *const i32 {
     let list = list.as_ptr() as *mut CxxInitializerList<i32>;
     return (*list).end();
 }
-pub unsafe fn rend_21(
+pub unsafe fn rend_20(
     list: ParameterObject<CxxInitializerList<i32>>,
 ) -> std_reverse_iterator_const_int_ptr_ {
     let list = list.as_ptr() as *mut CxxInitializerList<i32>;
@@ -963,7 +961,7 @@ pub unsafe fn rend_21(
         __v
     };
 }
-pub unsafe fn crend_20(
+pub unsafe fn crend_19(
     c: LvalueRef<Const<CxxInitializerList<i32>>>,
 ) -> std_reverse_iterator_const_int_ptr_ {
     let c = c.as_ptr() as *const CxxInitializerList<i32>;
@@ -971,14 +969,11 @@ pub unsafe fn crend_20(
         temporary!(__tmp_57: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         return {
             temporary!(__tmp_57 = (*c).clone());
-            rend_21(ParameterObject::bind(&mut __tmp_57))
+            rend_20(ParameterObject::bind(&mut __tmp_57))
         };
     };
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const seq_10);
-    std::cell::LazyCell::force(&*&raw const par_11);
+    std::cell::LazyCell::force(&*&raw const seq_9);
+    std::cell::LazyCell::force(&*&raw const par_10);
 }

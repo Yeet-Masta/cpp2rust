@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -54,7 +52,7 @@ impl T {
         Constructor::construct(&raw mut (*this).v, ());
     }
 }
-pub unsafe fn sum_1(s: LvalueRef<Const<S>>) -> i32 {
+pub unsafe fn sum_0(s: LvalueRef<Const<S>>) -> i32 {
     let s = s.as_ptr() as *const S;
     return (((((*s).v).size()) as i32) + ((*s).n[(0) as usize])) + ((*s).n[(1) as usize]);
 }
@@ -66,8 +64,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1(2));
-    assert!((sum_1(LvalueRef::bind(&s),)) == (7));
-    assert!((shuffle_2(3,)) == (10));
+    assert!((sum_0(LvalueRef::bind(&s),)) == (7));
+    assert!((shuffle_1(3,)) == (10));
     object!(t, T, |t| {
         Constructor::construct(
             &raw mut (*t).v,
@@ -80,7 +78,7 @@ unsafe fn main_0() -> i32 {
     assert!((T::size(LvalueRef::bind(&raw const t),)) == (2));
     return 0;
 }
-pub unsafe fn shuffle_2(mut x: i32) -> i32 {
+pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     object!(a, S::constructor_1(x));
     object!(b, S::constructor_3(RvalueRef::bind(&mut a)));
     assert!((a.v).empty());
@@ -104,10 +102,6 @@ pub unsafe fn shuffle_2(mut x: i32) -> i32 {
             && ((T::size(LvalueRef::bind(&raw const u),)) == (0))
             && ((T::size(LvalueRef::bind(&raw const w),)) == (1))
     );
-    return sum_1(LvalueRef::bind(&c));
+    return sum_0(LvalueRef::bind(&c));
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

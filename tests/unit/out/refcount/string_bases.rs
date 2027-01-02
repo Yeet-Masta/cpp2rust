@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -30,7 +26,7 @@ impl A {
             {
                 temporary!(__tmp_0 = Rc::new(RefCell::new((*s.upgrade().deref()).clone())));
                 temporary!(__tmp_1 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                basic_string_construct_2(
+                basic_string_construct_1(
                     field_ptr!(this, __base),
                     ParameterObject::bind(__tmp_0.as_pointer()),
                     LvalueRef::bind(__tmp_1.as_pointer()),
@@ -61,7 +57,7 @@ impl B {
             temporary!(__tmp_2: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_2 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                basic_string_construct_3(
+                basic_string_construct_2(
                     field_ptr!(this, __base),
                     (p).clone(),
                     (q).clone(),
@@ -103,7 +99,7 @@ fn main_0() -> i32 {
     printf!(b"%s\n", field_ref!(b.as_pointer(), __base).decay());
     0
 }
-pub fn basic_string_construct_3(
+pub fn basic_string_construct_2(
     __return: Ptr<Vec<i8>>,
     mut first: Ptr<i8>,
     mut last: Ptr<i8>,
@@ -128,7 +124,7 @@ pub fn basic_string_construct_3(
     __return.write((*string.borrow_mut()).take_chars());
     return;
 }
-pub fn basic_string_construct_2(
+pub fn basic_string_construct_1(
     __return: Ptr<Vec<i8>>,
     list: ParameterObject<CxxInitializerList<i8>>,
     _a1: LvalueRef<Const<CxxAllocator<i8>>>,
@@ -145,19 +141,4 @@ pub fn basic_string_construct_2(
     });
     return;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

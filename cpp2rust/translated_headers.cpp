@@ -75,6 +75,7 @@ constexpr Part kParts[] = {
      "  template<"},
     {"bits/stl_iterator.h", "  // [iterators.common] Common iterators",
      "#endif // C++20"},
+    {"memory", "enum class pointer_safety {", "_GLIBCXX_END_NAMESPACE_VERSION"},
 };
 // What is written in another way in a header that is translated whole.
 struct Replacement {

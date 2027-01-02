@@ -6,11 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn test_1(c: ParameterObject<CxxVector<i32>>) {
+pub fn test_0(c: ParameterObject<CxxVector<i32>>) {
     let c = c.as_pointer();
     object!(i, RandomAccessIterator<i32>, |i| {
         temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -84,7 +80,7 @@ pub fn test_1(c: ParameterObject<CxxVector<i32>>) {
                                     },
                                     {
                                         libcc2rs::is_lt({
-                                            __normal_iterator_operator_Spaceship_2(
+                                            __normal_iterator_operator_Spaceship_1(
                                                 LvalueRef::bind(i.as_pointer()),
                                                 LvalueRef::bind(j.as_pointer()),
                                             )
@@ -98,7 +94,7 @@ pub fn test_1(c: ParameterObject<CxxVector<i32>>) {
                                 },
                                 {
                                     libcc2rs::is_lt({
-                                        __normal_iterator_operator_Spaceship_3(
+                                        __normal_iterator_operator_Spaceship_2(
                                             LvalueRef::bind(j.as_pointer()),
                                             LvalueRef::bind(i.as_pointer()),
                                         )
@@ -112,7 +108,7 @@ pub fn test_1(c: ParameterObject<CxxVector<i32>>) {
                             },
                             {
                                 libcc2rs::is_gt({
-                                    __normal_iterator_operator_Spaceship_2(
+                                    __normal_iterator_operator_Spaceship_1(
                                         LvalueRef::bind(i.as_pointer()),
                                         LvalueRef::bind(j.as_pointer()),
                                     )
@@ -126,7 +122,7 @@ pub fn test_1(c: ParameterObject<CxxVector<i32>>) {
                         },
                         {
                             libcc2rs::is_lteq({
-                                __normal_iterator_operator_Spaceship_2(
+                                __normal_iterator_operator_Spaceship_1(
                                     LvalueRef::bind(i.as_pointer()),
                                     LvalueRef::bind(j.as_pointer()),
                                 )
@@ -140,7 +136,7 @@ pub fn test_1(c: ParameterObject<CxxVector<i32>>) {
                     },
                     {
                         libcc2rs::is_gteq({
-                            __normal_iterator_operator_Spaceship_3(
+                            __normal_iterator_operator_Spaceship_2(
                                 LvalueRef::bind(j.as_pointer()),
                                 LvalueRef::bind(i.as_pointer()),
                             )
@@ -154,7 +150,7 @@ pub fn test_1(c: ParameterObject<CxxVector<i32>>) {
                 },
                 {
                     ({
-                        __normal_iterator_operator_Minus_4(
+                        __normal_iterator_operator_Minus_3(
                             LvalueRef::bind(j.as_pointer()),
                             LvalueRef::bind(i.as_pointer()),
                         )
@@ -168,7 +164,7 @@ pub fn test_1(c: ParameterObject<CxxVector<i32>>) {
             },
             {
                 ({
-                    __normal_iterator_operator_Minus_5(
+                    __normal_iterator_operator_Minus_4(
                         LvalueRef::bind(i.as_pointer()),
                         LvalueRef::bind(j.as_pointer()),
                     )
@@ -184,7 +180,7 @@ pub fn test_1(c: ParameterObject<CxxVector<i32>>) {
         }
     };
 }
-pub fn test_6(c: ParameterObject<Vec<i8>>) {
+pub fn test_5(c: ParameterObject<Vec<i8>>) {
     let c = c.as_pointer();
     object!(i, RandomAccessIterator<i8>, |i| {
         temporary!(__tmp_21: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -262,7 +258,7 @@ pub fn test_6(c: ParameterObject<Vec<i8>>) {
                                     },
                                     {
                                         libcc2rs::is_lt({
-                                            __normal_iterator_operator_Spaceship_7(
+                                            __normal_iterator_operator_Spaceship_6(
                                                 LvalueRef::bind(i.as_pointer()),
                                                 LvalueRef::bind(j.as_pointer()),
                                             )
@@ -276,7 +272,7 @@ pub fn test_6(c: ParameterObject<Vec<i8>>) {
                                 },
                                 {
                                     libcc2rs::is_lt({
-                                        __normal_iterator_operator_Spaceship_8(
+                                        __normal_iterator_operator_Spaceship_7(
                                             LvalueRef::bind(j.as_pointer()),
                                             LvalueRef::bind(i.as_pointer()),
                                         )
@@ -290,7 +286,7 @@ pub fn test_6(c: ParameterObject<Vec<i8>>) {
                             },
                             {
                                 libcc2rs::is_gt({
-                                    __normal_iterator_operator_Spaceship_7(
+                                    __normal_iterator_operator_Spaceship_6(
                                         LvalueRef::bind(i.as_pointer()),
                                         LvalueRef::bind(j.as_pointer()),
                                     )
@@ -304,7 +300,7 @@ pub fn test_6(c: ParameterObject<Vec<i8>>) {
                         },
                         {
                             libcc2rs::is_lteq({
-                                __normal_iterator_operator_Spaceship_7(
+                                __normal_iterator_operator_Spaceship_6(
                                     LvalueRef::bind(i.as_pointer()),
                                     LvalueRef::bind(j.as_pointer()),
                                 )
@@ -318,7 +314,7 @@ pub fn test_6(c: ParameterObject<Vec<i8>>) {
                     },
                     {
                         libcc2rs::is_gteq({
-                            __normal_iterator_operator_Spaceship_8(
+                            __normal_iterator_operator_Spaceship_7(
                                 LvalueRef::bind(j.as_pointer()),
                                 LvalueRef::bind(i.as_pointer()),
                             )
@@ -332,7 +328,7 @@ pub fn test_6(c: ParameterObject<Vec<i8>>) {
                 },
                 {
                     ({
-                        __normal_iterator_operator_Minus_9(
+                        __normal_iterator_operator_Minus_8(
                             LvalueRef::bind(j.as_pointer()),
                             LvalueRef::bind(i.as_pointer()),
                         )
@@ -346,7 +342,7 @@ pub fn test_6(c: ParameterObject<Vec<i8>>) {
             },
             {
                 ({
-                    __normal_iterator_operator_Minus_10(
+                    __normal_iterator_operator_Minus_9(
                         LvalueRef::bind(i.as_pointer()),
                         LvalueRef::bind(j.as_pointer()),
                     )
@@ -362,7 +358,7 @@ pub fn test_6(c: ParameterObject<Vec<i8>>) {
         }
     };
 }
-pub fn test_11(c: ParameterObject<CxxVector<Vec<i8>>>) {
+pub fn test_10(c: ParameterObject<CxxVector<Vec<i8>>>) {
     let c = c.as_pointer();
     object!(i, RandomAccessIterator<Vec<i8>>, |i| {
         temporary!(__tmp_42: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -436,7 +432,7 @@ pub fn test_11(c: ParameterObject<CxxVector<Vec<i8>>>) {
                                     },
                                     {
                                         libcc2rs::is_lt({
-                                            __normal_iterator_operator_Spaceship_12(
+                                            __normal_iterator_operator_Spaceship_11(
                                                 LvalueRef::bind(i.as_pointer()),
                                                 LvalueRef::bind(j.as_pointer()),
                                             )
@@ -450,7 +446,7 @@ pub fn test_11(c: ParameterObject<CxxVector<Vec<i8>>>) {
                                 },
                                 {
                                     libcc2rs::is_lt({
-                                        __normal_iterator_operator_Spaceship_13(
+                                        __normal_iterator_operator_Spaceship_12(
                                             LvalueRef::bind(j.as_pointer()),
                                             LvalueRef::bind(i.as_pointer()),
                                         )
@@ -464,7 +460,7 @@ pub fn test_11(c: ParameterObject<CxxVector<Vec<i8>>>) {
                             },
                             {
                                 libcc2rs::is_gt({
-                                    __normal_iterator_operator_Spaceship_12(
+                                    __normal_iterator_operator_Spaceship_11(
                                         LvalueRef::bind(i.as_pointer()),
                                         LvalueRef::bind(j.as_pointer()),
                                     )
@@ -478,7 +474,7 @@ pub fn test_11(c: ParameterObject<CxxVector<Vec<i8>>>) {
                         },
                         {
                             libcc2rs::is_lteq({
-                                __normal_iterator_operator_Spaceship_12(
+                                __normal_iterator_operator_Spaceship_11(
                                     LvalueRef::bind(i.as_pointer()),
                                     LvalueRef::bind(j.as_pointer()),
                                 )
@@ -492,7 +488,7 @@ pub fn test_11(c: ParameterObject<CxxVector<Vec<i8>>>) {
                     },
                     {
                         libcc2rs::is_gteq({
-                            __normal_iterator_operator_Spaceship_13(
+                            __normal_iterator_operator_Spaceship_12(
                                 LvalueRef::bind(j.as_pointer()),
                                 LvalueRef::bind(i.as_pointer()),
                             )
@@ -506,7 +502,7 @@ pub fn test_11(c: ParameterObject<CxxVector<Vec<i8>>>) {
                 },
                 {
                     ({
-                        __normal_iterator_operator_Minus_14(
+                        __normal_iterator_operator_Minus_13(
                             LvalueRef::bind(j.as_pointer()),
                             LvalueRef::bind(i.as_pointer()),
                         )
@@ -520,7 +516,7 @@ pub fn test_11(c: ParameterObject<CxxVector<Vec<i8>>>) {
             },
             {
                 ({
-                    __normal_iterator_operator_Minus_15(
+                    __normal_iterator_operator_Minus_14(
                         LvalueRef::bind(i.as_pointer()),
                         LvalueRef::bind(j.as_pointer()),
                     )
@@ -556,7 +552,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),)
                 )
             );
-            test_1(ParameterObject::bind(__tmp_63.as_pointer()))
+            test_0(ParameterObject::bind(__tmp_63.as_pointer()))
         }
     };
     {
@@ -569,7 +565,7 @@ fn main_0() -> i32 {
                     __bytes
                 }))
             );
-            test_6(ParameterObject::bind(__tmp_64.as_pointer()))
+            test_5(ParameterObject::bind(__tmp_64.as_pointer()))
         }
     };
     {
@@ -610,28 +606,12 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),)
                 )
             );
-            test_11(ParameterObject::bind(__tmp_65.as_pointer()))
+            test_10(ParameterObject::bind(__tmp_65.as_pointer()))
         }
     };
     0
 }
-pub fn __normal_iterator_operator_Spaceship_2(
-    a: LvalueRef<Const<RandomAccessIterator<i32>>>,
-    b: LvalueRef<Const<RandomAccessIterator<i32>>>,
-) -> libcc2rs::StrongOrdering {
-    let a = a.const_cast();
-    let b = b.const_cast();
-    return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-        &(({
-            __normal_iterator_operator_Minus_5(
-                LvalueRef::bind((a).clone()),
-                LvalueRef::bind((b).clone()),
-            )
-        }) as i64),
-        &(0_i64),
-    ));
-}
-pub fn __normal_iterator_operator_Spaceship_3(
+pub fn __normal_iterator_operator_Spaceship_1(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> libcc2rs::StrongOrdering {
@@ -647,15 +627,15 @@ pub fn __normal_iterator_operator_Spaceship_3(
         &(0_i64),
     ));
 }
-pub fn __normal_iterator_operator_Spaceship_7(
-    a: LvalueRef<Const<RandomAccessIterator<i8>>>,
-    b: LvalueRef<Const<RandomAccessIterator<i8>>>,
+pub fn __normal_iterator_operator_Spaceship_2(
+    a: LvalueRef<Const<RandomAccessIterator<i32>>>,
+    b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> libcc2rs::StrongOrdering {
     let a = a.const_cast();
     let b = b.const_cast();
     return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
         &(({
-            __normal_iterator_operator_Minus_10(
+            __normal_iterator_operator_Minus_3(
                 LvalueRef::bind((a).clone()),
                 LvalueRef::bind((b).clone()),
             )
@@ -663,7 +643,7 @@ pub fn __normal_iterator_operator_Spaceship_7(
         &(0_i64),
     ));
 }
-pub fn __normal_iterator_operator_Spaceship_8(
+pub fn __normal_iterator_operator_Spaceship_6(
     a: LvalueRef<Const<RandomAccessIterator<i8>>>,
     b: LvalueRef<Const<RandomAccessIterator<i8>>>,
 ) -> libcc2rs::StrongOrdering {
@@ -679,15 +659,15 @@ pub fn __normal_iterator_operator_Spaceship_8(
         &(0_i64),
     ));
 }
-pub fn __normal_iterator_operator_Spaceship_12(
-    a: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
-    b: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
+pub fn __normal_iterator_operator_Spaceship_7(
+    a: LvalueRef<Const<RandomAccessIterator<i8>>>,
+    b: LvalueRef<Const<RandomAccessIterator<i8>>>,
 ) -> libcc2rs::StrongOrdering {
     let a = a.const_cast();
     let b = b.const_cast();
     return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
         &(({
-            __normal_iterator_operator_Minus_15(
+            __normal_iterator_operator_Minus_8(
                 LvalueRef::bind((a).clone()),
                 LvalueRef::bind((b).clone()),
             )
@@ -695,7 +675,7 @@ pub fn __normal_iterator_operator_Spaceship_12(
         &(0_i64),
     ));
 }
-pub fn __normal_iterator_operator_Spaceship_13(
+pub fn __normal_iterator_operator_Spaceship_11(
     a: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
     b: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
 ) -> libcc2rs::StrongOrdering {
@@ -711,7 +691,23 @@ pub fn __normal_iterator_operator_Spaceship_13(
         &(0_i64),
     ));
 }
-pub fn __normal_iterator_operator_Minus_4(
+pub fn __normal_iterator_operator_Spaceship_12(
+    a: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
+    b: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
+) -> libcc2rs::StrongOrdering {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+        &(({
+            __normal_iterator_operator_Minus_13(
+                LvalueRef::bind((a).clone()),
+                LvalueRef::bind((b).clone()),
+            )
+        }) as i64),
+        &(0_i64),
+    ));
+}
+pub fn __normal_iterator_operator_Minus_3(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> isize {
@@ -743,7 +739,7 @@ pub fn __normal_iterator_operator_Minus_4(
         }
     };
 }
-pub fn __normal_iterator_operator_Minus_5(
+pub fn __normal_iterator_operator_Minus_4(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> isize {
@@ -775,7 +771,7 @@ pub fn __normal_iterator_operator_Minus_5(
         }
     };
 }
-pub fn __normal_iterator_operator_Minus_9(
+pub fn __normal_iterator_operator_Minus_8(
     a: LvalueRef<Const<RandomAccessIterator<i8>>>,
     b: LvalueRef<Const<RandomAccessIterator<i8>>>,
 ) -> isize {
@@ -807,7 +803,7 @@ pub fn __normal_iterator_operator_Minus_9(
         }
     };
 }
-pub fn __normal_iterator_operator_Minus_10(
+pub fn __normal_iterator_operator_Minus_9(
     a: LvalueRef<Const<RandomAccessIterator<i8>>>,
     b: LvalueRef<Const<RandomAccessIterator<i8>>>,
 ) -> isize {
@@ -839,7 +835,7 @@ pub fn __normal_iterator_operator_Minus_10(
         }
     };
 }
-pub fn __normal_iterator_operator_Minus_14(
+pub fn __normal_iterator_operator_Minus_13(
     a: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
     b: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
 ) -> isize {
@@ -871,7 +867,7 @@ pub fn __normal_iterator_operator_Minus_14(
         }
     };
 }
-pub fn __normal_iterator_operator_Minus_15(
+pub fn __normal_iterator_operator_Minus_14(
     a: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
     b: LvalueRef<Const<RandomAccessIterator<Vec<i8>>>>,
 ) -> isize {
@@ -903,19 +899,4 @@ pub fn __normal_iterator_operator_Minus_15(
         }
     };
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

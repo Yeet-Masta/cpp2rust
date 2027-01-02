@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -365,47 +363,47 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     libc::printf(
         c"%.9g %.9g %.6g\n".as_ptr() as *const libc::c_char,
-        laguerre_2(4_u32, 1.5_f64),
-        assoc_laguerre_3(4_u32, 2_u32, 1.5_f64),
-        laguerref_4(3_u32, 0.5_f32) as f64,
+        laguerre_1(4_u32, 1.5_f64),
+        assoc_laguerre_2(4_u32, 2_u32, 1.5_f64),
+        laguerref_3(3_u32, 0.5_f32) as f64,
     );
     libc::printf(
         c"%.9g %.9g %.9g\n".as_ptr() as *const libc::c_char,
-        legendre_5(5_u32, 0.3_f64),
-        assoc_legendre_6(5_u32, 2_u32, 0.3_f64),
-        sph_legendre_7(5_u32, 2_u32, 0.3_f64),
+        legendre_4(5_u32, 0.3_f64),
+        assoc_legendre_5(5_u32, 2_u32, 0.3_f64),
+        sph_legendre_6(5_u32, 2_u32, 0.3_f64),
     );
     libc::printf(
         c"%.9g %.9g %.9g\n".as_ptr() as *const libc::c_char,
-        hermite_8(7_u32, 1.1_f64),
-        beta_9(2.5_f64, 3.5_f64),
-        beta_10(120, 90.5_f64),
+        hermite_7(7_u32, 1.1_f64),
+        beta_8(2.5_f64, 3.5_f64),
+        beta_9(120, 90.5_f64),
     );
     libc::printf(
         c"%.9g %.9g %.9g\n".as_ptr() as *const libc::c_char,
-        comp_ellint_1_11(0.5_f64),
-        comp_ellint_2_12(0.5_f64),
-        comp_ellint_3_13(0.5_f64, 0.25_f64),
+        comp_ellint_1_10(0.5_f64),
+        comp_ellint_2_11(0.5_f64),
+        comp_ellint_3_12(0.5_f64, 0.25_f64),
     );
     libc::printf(
         c"%.9g %.9g %.9g\n".as_ptr() as *const libc::c_char,
-        ellint_1_14(0.5_f64, 2_f64),
-        ellint_2_15(0.5_f64, 2_f64),
-        ellint_3_16(0.5_f64, 0.25_f64, 2_f64),
+        ellint_1_13(0.5_f64, 2_f64),
+        ellint_2_14(0.5_f64, 2_f64),
+        ellint_3_15(0.5_f64, 0.25_f64, 2_f64),
     );
     libc::printf(
         c"%.9g %.9g %.9g %.9g\n".as_ptr() as *const libc::c_char,
-        expint_17(-3_f64),
-        expint_17(0.5_f64),
-        expint_17(50_f64),
-        expint_18(3),
+        expint_16(-3_f64),
+        expint_16(0.5_f64),
+        expint_16(50_f64),
+        expint_17(3),
     );
     libc::printf(
         c"%.9g %.9g %.9g %.9g\n".as_ptr() as *const libc::c_char,
-        riemann_zeta_19(2),
-        riemann_zeta_20(-3.5_f64),
-        riemann_zeta_20(0.5_f64),
-        riemann_zeta_20(0_f64),
+        riemann_zeta_18(2),
+        riemann_zeta_19(-3.5_f64),
+        riemann_zeta_19(0.5_f64),
+        riemann_zeta_19(0_f64),
     );
     {
         temporary!(__tmp_1: [ f64 ; 4] = ZeroInitialization::zero_init());
@@ -425,30 +423,30 @@ unsafe fn main_0() -> i32 {
             let mut x: f64 = *__begin1;
             libc::printf(
                 c"%.9g %.9g %.9g %.9g\n".as_ptr() as *const libc::c_char,
-                cyl_bessel_j_21(1.25_f64, x),
-                cyl_neumann_22(1.25_f64, x),
-                cyl_bessel_i_23(1.25_f64, x),
-                cyl_bessel_k_24(1.25_f64, x),
+                cyl_bessel_j_20(1.25_f64, x),
+                cyl_neumann_21(1.25_f64, x),
+                cyl_bessel_i_22(1.25_f64, x),
+                cyl_bessel_k_23(1.25_f64, x),
             );
             libc::printf(
                 c"%.9g %.9g\n".as_ptr() as *const libc::c_char,
-                sph_bessel_25(3_u32, x),
-                sph_neumann_26(3_u32, x),
+                sph_bessel_24(3_u32, x),
+                sph_neumann_25(3_u32, x),
             );
         }
     }
     libc::printf(
         c"%d %g %g\n".as_ptr() as *const libc::c_char,
-        ((expint_17(f64::NAN)).is_nan()) as i32,
-        cyl_neumann_27(1, 0_f64),
-        cyl_bessel_kl_28(0_f64, 2_f64),
+        ((expint_16(f64::NAN)).is_nan()) as i32,
+        cyl_neumann_26(1, 0_f64),
+        cyl_bessel_kl_27(0_f64, 2_f64),
     );
     match ::libcc2rs::catch::<()>(&["St12domain_error"], || unsafe {
         libc::printf(
             c"%g\n".as_ptr() as *const libc::c_char,
-            legendre_5(2_u32, 1.5_f64),
+            legendre_4(2_u32, 1.5_f64),
         );
-        comp_ellint_1_11(1.5_f64);
+        comp_ellint_1_10(1.5_f64);
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -463,19 +461,19 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub static mut __pi_29: std::cell::LazyCell<f64> =
+pub static mut __pi_28: std::cell::LazyCell<f64> =
     std::cell::LazyCell::new(|| unsafe { 3.141592653589793_f64 });
-pub static mut __euler_30: std::cell::LazyCell<f64> =
+pub static mut __euler_29: std::cell::LazyCell<f64> =
     std::cell::LazyCell::new(|| unsafe { 0.5772156649015329_f64 });
-pub static mut __epsilon_31: std::cell::LazyCell<f64> =
+pub static mut __epsilon_30: std::cell::LazyCell<f64> =
     std::cell::LazyCell::new(|| unsafe { 2.220446049250313e-16_f64 as f64 });
-pub static mut __infinity_32: std::cell::LazyCell<f64> =
+pub static mut __infinity_31: std::cell::LazyCell<f64> =
     std::cell::LazyCell::new(|| unsafe { f64::INFINITY });
-pub static mut __nan_33: std::cell::LazyCell<f64> =
+pub static mut __nan_32: std::cell::LazyCell<f64> =
     std::cell::LazyCell::new(|| unsafe { f64::NAN });
-pub unsafe fn __assoc_laguerre_34(mut n: u32, mut m: u32, mut x: f64) -> f64 {
+pub unsafe fn __assoc_laguerre_33(mut n: u32, mut m: u32, mut x: f64) -> f64 {
     if (x) < (0_f64) {
-        throwing___throw_domain_error_35(c"negative argument of a Laguerre polynomial".as_ptr());
+        throwing___throw_domain_error_34(c"negative argument of a Laguerre polynomial".as_ptr());
     }
     if (x).is_nan() {
         return f64::NAN;
@@ -498,7 +496,7 @@ pub unsafe fn __assoc_laguerre_34(mut n: u32, mut m: u32, mut x: f64) -> f64 {
     }
     return value;
 }
-pub unsafe fn __hermite_36(mut n: u32, mut x: f64) -> f64 {
+pub unsafe fn __hermite_35(mut n: u32, mut x: f64) -> f64 {
     if (x).is_nan() {
         return f64::NAN;
     }
@@ -517,7 +515,7 @@ pub unsafe fn __hermite_36(mut n: u32, mut x: f64) -> f64 {
     }
     return value;
 }
-pub unsafe fn __assoc_legendre_37(mut l: u32, mut m: u32, mut x: f64) -> f64 {
+pub unsafe fn __assoc_legendre_36(mut l: u32, mut m: u32, mut x: f64) -> f64 {
     if (x).is_nan() {
         return f64::NAN;
     }
@@ -551,7 +549,7 @@ pub unsafe fn __assoc_legendre_37(mut l: u32, mut m: u32, mut x: f64) -> f64 {
     }
     return value;
 }
-pub unsafe fn __sph_legendre_38(mut l: u32, mut m: u32, mut theta: f64) -> f64 {
+pub unsafe fn __sph_legendre_37(mut l: u32, mut m: u32, mut theta: f64) -> f64 {
     if (theta).is_nan() {
         return f64::NAN;
     }
@@ -597,7 +595,7 @@ pub unsafe fn __sph_legendre_38(mut l: u32, mut m: u32, mut theta: f64) -> f64 {
     }
     return value;
 }
-pub unsafe fn __stirling_rest_39(mut x: f64) -> f64 {
+pub unsafe fn __stirling_rest_38(mut x: f64) -> f64 {
     let r: f64 = (1_f64) / ((x) * (x));
     return (((1_f64) / (12_f64))
         - ((r)
@@ -607,7 +605,7 @@ pub unsafe fn __stirling_rest_39(mut x: f64) -> f64 {
                         - ((r) * (((1_f64) / (1680_f64)) - ((r) * ((1_f64) / (1188_f64))))))))))
         / (x);
 }
-pub unsafe fn __beta_40(mut x: f64, mut y: f64) -> f64 {
+pub unsafe fn __beta_39(mut x: f64, mut y: f64) -> f64 {
     if ((x).is_nan()) || ((y).is_nan()) {
         return f64::NAN;
     }
@@ -621,18 +619,18 @@ pub unsafe fn __beta_40(mut x: f64, mut y: f64) -> f64 {
     if (a) < (15_f64) {
         return (((libcc2rs::math::tgamma(a)) * (((b) / (sum)).powf((b) - (0.5_f64))))
             * ((sum).powf(-a)))
-            * ((((a) + (__stirling_rest_39(b))) - (__stirling_rest_39(sum))).exp());
+            * ((((a) + (__stirling_rest_38(b))) - (__stirling_rest_38(sum))).exp());
     }
     return ((((((2_f64) * (3.141592653589793_f64 as f64)) / (b)).sqrt())
         * (((a) / (sum)).powf((a) - (0.5_f64))))
         * (((b) / (sum)).powf(b)))
-        * ((((__stirling_rest_39(a)) + (__stirling_rest_39(b))) - (__stirling_rest_39(sum)))
+        * ((((__stirling_rest_38(a)) + (__stirling_rest_38(b))) - (__stirling_rest_38(sum)))
             .exp());
 }
-pub unsafe fn __max_of_3_41(mut x: f64, mut y: f64, mut z: f64) -> f64 {
+pub unsafe fn __max_of_3_40(mut x: f64, mut y: f64, mut z: f64) -> f64 {
     return ((x).abs()).max(((y).abs()).max((z).abs()));
 }
-pub unsafe fn __carlson_rc_42(mut x: f64, mut y: f64) -> f64 {
+pub unsafe fn __carlson_rc_41(mut x: f64, mut y: f64) -> f64 {
     'loop_: while true {
         let mean: f64 = ((x) + ((2_f64) * (y))) / (3_f64);
         let s: f64 = ((y) - (mean)) / (mean);
@@ -655,13 +653,13 @@ pub unsafe fn __carlson_rc_42(mut x: f64, mut y: f64) -> f64 {
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __carlson_rf_43(mut x: f64, mut y: f64, mut z: f64) -> f64 {
+pub unsafe fn __carlson_rf_42(mut x: f64, mut y: f64, mut z: f64) -> f64 {
     'loop_: while true {
         let mean: f64 = (((x) + (y)) + (z)) / (3_f64);
         let dx: f64 = (1_f64) - ((x) / (mean));
         let dy: f64 = (1_f64) - ((y) / (mean));
         let dz: f64 = (1_f64) - ((z) / (mean));
-        if (__max_of_3_41(dx, dy, dz)) < (0.001_f64) {
+        if (__max_of_3_40(dx, dy, dz)) < (0.001_f64) {
             let e2: f64 = ((dx) * (dy)) - ((dz) * (dz));
             let e3: f64 = ((dx) * (dy)) * (dz);
             return (((((1_f64) - ((e2) / (10_f64))) + ((e3) / (14_f64)))
@@ -677,7 +675,7 @@ pub unsafe fn __carlson_rf_43(mut x: f64, mut y: f64, mut z: f64) -> f64 {
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __carlson_rj_44(mut x: f64, mut y: f64, mut z: f64, mut p: f64) -> f64 {
+pub unsafe fn __carlson_rj_43(mut x: f64, mut y: f64, mut z: f64, mut p: f64) -> f64 {
     let mut sum: f64 = 0_f64;
     let mut scale: f64 = 1_f64;
     'loop_: while true {
@@ -686,7 +684,7 @@ pub unsafe fn __carlson_rj_44(mut x: f64, mut y: f64, mut z: f64, mut p: f64) ->
         let dy: f64 = (1_f64) - ((y) / (mean));
         let dz: f64 = (1_f64) - ((z) / (mean));
         let dp: f64 = (-(((dx) + (dy)) + (dz))) / (2_f64);
-        if (__max_of_3_41(dx, dy, ((dz).abs()).max((dp).abs()))) < (0.001_f64) {
+        if (__max_of_3_40(dx, dy, ((dz).abs()).max((dp).abs()))) < (0.001_f64) {
             let e2: f64 =
                 ((((dx) * (dy)) + ((dx) * (dz))) + ((dy) * (dz))) - (((3_f64) * (dp)) * (dp));
             let e3: f64 = ((((dx) * (dy)) * (dz)) + (((2_f64) * (e2)) * (dp)))
@@ -710,7 +708,7 @@ pub unsafe fn __carlson_rj_44(mut x: f64, mut y: f64, mut z: f64, mut p: f64) ->
         let lambda: f64 = (((rx) * (ry)) + ((rx) * (rz))) + ((ry) * (rz));
         let alpha: f64 = ((p) * (((rx) + (ry)) + (rz))) + (((rx) * (ry)) * (rz));
         let beta: f64 = ((p) * ((p) + (lambda))) * ((p) + (lambda));
-        sum += (scale) * (__carlson_rc_42((alpha) * (alpha), beta));
+        sum += (scale) * (__carlson_rc_41((alpha) * (alpha), beta));
         scale /= 4_f64;
         x = ((x) + (lambda)) / (4_f64);
         y = ((y) + (lambda)) / (4_f64);
@@ -719,83 +717,83 @@ pub unsafe fn __carlson_rj_44(mut x: f64, mut y: f64, mut z: f64, mut p: f64) ->
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __check_modulus_45(mut k: f64) {
+pub unsafe fn __check_modulus_44(mut k: f64) {
     if ((k).abs()) > (1_f64) {
-        throwing___throw_domain_error_35(c"modulus of an elliptic integral out of range".as_ptr());
+        throwing___throw_domain_error_34(c"modulus of an elliptic integral out of range".as_ptr());
     }
 }
-pub unsafe fn __comp_ellint_1_46(mut k: f64) -> f64 {
+pub unsafe fn __comp_ellint_1_45(mut k: f64) -> f64 {
     if ((k).is_nan()) || (((k).abs()) >= (1_f64)) {
         return f64::NAN;
     }
-    return __carlson_rf_43(0_f64, ((1_f64) - (k)) * ((1_f64) + (k)), 1_f64);
+    return __carlson_rf_42(0_f64, ((1_f64) - (k)) * ((1_f64) + (k)), 1_f64);
 }
-pub unsafe fn __comp_ellint_2_47(mut k: f64) -> f64 {
+pub unsafe fn __comp_ellint_2_46(mut k: f64) -> f64 {
     if (k).is_nan() {
         return f64::NAN;
     }
     if ((k).abs()) == (1_f64) {
         return 1_f64;
     }
-    __check_modulus_45(k);
+    __check_modulus_44(k);
     let y: f64 = ((1_f64) - (k)) * ((1_f64) + (k));
-    return (__carlson_rf_43(0_f64, y, 1_f64))
-        - ((((k) * (k)) / (3_f64)) * (__carlson_rj_44(0_f64, y, 1_f64, 1_f64)));
+    return (__carlson_rf_42(0_f64, y, 1_f64))
+        - ((((k) * (k)) / (3_f64)) * (__carlson_rj_43(0_f64, y, 1_f64, 1_f64)));
 }
-pub unsafe fn __comp_ellint_3_48(mut k: f64, mut nu: f64) -> f64 {
+pub unsafe fn __comp_ellint_3_47(mut k: f64, mut nu: f64) -> f64 {
     if ((k).is_nan()) || ((nu).is_nan()) {
         return f64::NAN;
     }
     if (nu) == (1_f64) {
         return f64::INFINITY;
     }
-    __check_modulus_45(k);
+    __check_modulus_44(k);
     if (nu) > (1_f64) {
-        throwing___throw_domain_error_35(c"argument of an elliptic integral out of range".as_ptr());
+        throwing___throw_domain_error_34(c"argument of an elliptic integral out of range".as_ptr());
     }
     let y: f64 = ((1_f64) - (k)) * ((1_f64) + (k));
-    return (__carlson_rf_43(0_f64, y, 1_f64))
-        + (((nu) / (3_f64)) * (__carlson_rj_44(0_f64, y, 1_f64, (1_f64) - (nu))));
+    return (__carlson_rf_42(0_f64, y, 1_f64))
+        + (((nu) / (3_f64)) * (__carlson_rj_43(0_f64, y, 1_f64, (1_f64) - (nu))));
 }
-pub unsafe fn __ellint_49(mut kind: i32, mut k: f64, mut nu: f64, mut phi: f64) -> f64 {
+pub unsafe fn __ellint_48(mut kind: i32, mut k: f64, mut nu: f64, mut phi: f64) -> f64 {
     if ((k).is_nan()) || ((nu).is_nan()) || ((phi).is_nan()) {
         return f64::NAN;
     }
-    __check_modulus_45(k);
+    __check_modulus_44(k);
     let periods: f64 = (((phi) / (3.141592653589793_f64 as f64)) + (0.5_f64)).floor();
     let rest: f64 = (phi) - ((periods) * (3.141592653589793_f64 as f64));
     let s: f64 = (rest).sin();
     let c: f64 = (rest).cos();
     let y: f64 = ((1_f64) - ((k) * (s))) * ((1_f64) + ((k) * (s)));
-    let mut value: f64 = (s) * (__carlson_rf_43((c) * (c), y, 1_f64));
+    let mut value: f64 = (s) * (__carlson_rf_42((c) * (c), y, 1_f64));
     if (kind) == (2) {
         value -= ((((((k) * (k)) * (s)) * (s)) * (s)) / (3_f64))
-            * (__carlson_rj_44((c) * (c), y, 1_f64, 1_f64));
+            * (__carlson_rj_43((c) * (c), y, 1_f64, 1_f64));
     } else if (kind) == (3) {
         let p: f64 = (1_f64) - (((nu) * (s)) * (s));
         if (p) <= (0_f64) {
-            throwing___throw_domain_error_35(
+            throwing___throw_domain_error_34(
                 c"argument of an elliptic integral out of range".as_ptr(),
             );
         }
         value +=
-            (((((nu) * (s)) * (s)) * (s)) / (3_f64)) * (__carlson_rj_44((c) * (c), y, 1_f64, p));
+            (((((nu) * (s)) * (s)) * (s)) / (3_f64)) * (__carlson_rj_43((c) * (c), y, 1_f64, p));
     }
     if (periods) != (0_f64) {
         value += ((2_f64) * (periods))
             * (if (kind) == (1) {
-                __comp_ellint_1_46(k)
+                __comp_ellint_1_45(k)
             } else {
                 if (kind) == (2) {
-                    __comp_ellint_2_47(k)
+                    __comp_ellint_2_46(k)
                 } else {
-                    __comp_ellint_3_48(k, nu)
+                    __comp_ellint_3_47(k, nu)
                 }
             });
     }
     return value;
 }
-pub unsafe fn __expint_50(mut x: f64) -> f64 {
+pub unsafe fn __expint_49(mut x: f64) -> f64 {
     if (x).is_nan() {
         return f64::NAN;
     }
@@ -865,7 +863,7 @@ pub unsafe fn __expint_50(mut x: f64) -> f64 {
     }
     return ((0.5772156649015329_f64 as f64) + (((x).abs()).ln())) + (sum);
 }
-pub unsafe fn __riemann_zeta_51(mut s: f64) -> f64 {
+pub unsafe fn __riemann_zeta_50(mut s: f64) -> f64 {
     if (s).is_nan() {
         return f64::NAN;
     }
@@ -881,7 +879,7 @@ pub unsafe fn __riemann_zeta_51(mut s: f64) -> f64 {
         } as f64;
         let value: f64 = (((2_f64) * (sign))
             * ((((3.141592653589793_f64 as f64) / (2_f64)) * (rest)).sin()))
-            * (__riemann_zeta_51((1_f64) - (s)));
+            * (__riemann_zeta_50((1_f64) - (s)));
         return if (s) > (-150_i32 as f64) {
             ((value) * (((2_f64) * (3.141592653589793_f64 as f64)).powf((s) - (1_f64))))
                 * (libcc2rs::math::tgamma((1_f64) - (s)))
@@ -922,9 +920,9 @@ pub unsafe fn __riemann_zeta_51(mut s: f64) -> f64 {
     }
     return (-value) / ((((1_f64) - (s)) * ((2_f64).ln())).exp_m1());
 }
-pub unsafe fn __check_bessel_52(mut nu: f64, mut x: f64) {
+pub unsafe fn __check_bessel_51(mut nu: f64, mut x: f64) {
     if ((nu) < (0_f64)) || ((x) < (0_f64)) {
-        throwing___throw_domain_error_35(c"argument of a Bessel function out of range".as_ptr());
+        throwing___throw_domain_error_34(c"argument of a Bessel function out of range".as_ptr());
     }
 }
 #[repr(C)]
@@ -936,7 +934,7 @@ pub struct cpp2rust_library___bessel_pair {
     pub first: f64,
     pub second: f64,
 }
-pub unsafe fn __temme_53(
+pub unsafe fn __temme_52(
     mut mu: f64,
     mut x: f64,
     mut modified: bool,
@@ -1061,7 +1059,7 @@ pub struct cpp2rust_library___bessel_values {
     pub regular: f64,
     pub irregular: f64,
 }
-pub unsafe fn __bessel_of_big_54(mut nu: f64, mut x: f64) -> cpp2rust_library___bessel_values {
+pub unsafe fn __bessel_of_big_53(mut nu: f64, mut x: f64) -> cpp2rust_library___bessel_values {
     let mu: f64 = ((4_f64) * (nu)) * (nu);
     let mut term: f64 = 1_f64;
     let mut p: f64 = 1_f64;
@@ -1099,9 +1097,9 @@ pub unsafe fn __bessel_of_big_54(mut nu: f64, mut x: f64) -> cpp2rust_library___
         irregular: ((scale) * (((p) * (s)) + ((q) * (c)))),
     };
 }
-pub unsafe fn __bessel_55(mut nu: f64, mut x: f64) -> cpp2rust_library___bessel_values {
+pub unsafe fn __bessel_54(mut nu: f64, mut x: f64) -> cpp2rust_library___bessel_values {
     if ((x) > (25_f64)) && ((x) > (((nu) * (nu)) / (8_f64))) {
-        return __bessel_of_big_54(nu, x);
+        return __bessel_of_big_53(nu, x);
     }
     let count: i32 = if (x) < (2_f64) {
         (nu) + (0.5_f64)
@@ -1168,7 +1166,7 @@ pub unsafe fn __bessel_55(mut nu: f64, mut x: f64) -> cpp2rust_library___bessel_
     let mut y: f64 = 0_f64;
     let mut y1: f64 = 0_f64;
     if (x) < (2_f64) {
-        let pair: cpp2rust_library___bessel_pair = __temme_53(mu, x, false);
+        let pair: cpp2rust_library___bessel_pair = __temme_52(mu, x, false);
         y = pair.first;
         y1 = pair.second;
         j_mu = (wronskian) / (((((mu) / (x)) * (y)) - (y1)) - ((f_mu) * (y)));
@@ -1245,7 +1243,7 @@ pub unsafe fn __bessel_55(mut nu: f64, mut x: f64) -> cpp2rust_library___bessel_
         irregular: y,
     };
 }
-pub unsafe fn __modified_bessel_56(mut nu: f64, mut x: f64) -> cpp2rust_library___bessel_values {
+pub unsafe fn __modified_bessel_55(mut nu: f64, mut x: f64) -> cpp2rust_library___bessel_values {
     let count: i32 = ((nu) + (0.5_f64)) as i32;
     let mu: f64 = (nu) - (count as f64);
     if ((x) > (700_f64)) && ((x) > ((nu) * (nu))) {
@@ -1323,7 +1321,7 @@ pub unsafe fn __modified_bessel_56(mut nu: f64, mut x: f64) -> cpp2rust_library_
     let mut k0: f64 = 0_f64;
     let mut k1: f64 = 0_f64;
     if (x) < (2_f64) {
-        let pair: cpp2rust_library___bessel_pair = __temme_53(mu, x, true);
+        let pair: cpp2rust_library___bessel_pair = __temme_52(mu, x, true);
         k0 = pair.first;
         k1 = pair.second;
     } else {
@@ -1383,52 +1381,52 @@ pub unsafe fn __modified_bessel_56(mut nu: f64, mut x: f64) -> cpp2rust_library_
         irregular: k0,
     };
 }
-pub unsafe fn __cyl_bessel_j_57(mut nu: f64, mut x: f64) -> f64 {
-    __check_bessel_52(nu, x);
+pub unsafe fn __cyl_bessel_j_56(mut nu: f64, mut x: f64) -> f64 {
+    __check_bessel_51(nu, x);
     if ((nu).is_nan()) || ((x).is_nan()) {
         return f64::NAN;
     }
     return if (x) == (0_f64) {
         (if (nu) == (0_f64) { 1 } else { 0 }) as f64
     } else {
-        __bessel_55(nu, x).regular
+        __bessel_54(nu, x).regular
     };
 }
-pub unsafe fn __cyl_neumann_58(mut nu: f64, mut x: f64) -> f64 {
-    __check_bessel_52(nu, x);
+pub unsafe fn __cyl_neumann_57(mut nu: f64, mut x: f64) -> f64 {
+    __check_bessel_51(nu, x);
     if ((nu).is_nan()) || ((x).is_nan()) {
         return f64::NAN;
     }
     return if (x) == (0_f64) {
         -(f64::INFINITY)
     } else {
-        __bessel_55(nu, x).irregular
+        __bessel_54(nu, x).irregular
     };
 }
-pub unsafe fn __cyl_bessel_i_59(mut nu: f64, mut x: f64) -> f64 {
-    __check_bessel_52(nu, x);
+pub unsafe fn __cyl_bessel_i_58(mut nu: f64, mut x: f64) -> f64 {
+    __check_bessel_51(nu, x);
     if ((nu).is_nan()) || ((x).is_nan()) {
         return f64::NAN;
     }
     return if (x) == (0_f64) {
         (if (nu) == (0_f64) { 1 } else { 0 }) as f64
     } else {
-        __modified_bessel_56(nu, x).regular
+        __modified_bessel_55(nu, x).regular
     };
 }
-pub unsafe fn __cyl_bessel_k_60(mut nu: f64, mut x: f64) -> f64 {
-    __check_bessel_52(nu, x);
+pub unsafe fn __cyl_bessel_k_59(mut nu: f64, mut x: f64) -> f64 {
+    __check_bessel_51(nu, x);
     if ((nu).is_nan()) || ((x).is_nan()) {
         return f64::NAN;
     }
     return if (x) == (0_f64) {
         f64::INFINITY
     } else {
-        __modified_bessel_56(nu, x).irregular
+        __modified_bessel_55(nu, x).irregular
     };
 }
-pub unsafe fn __sph_bessel_61(mut n: u32, mut x: f64) -> f64 {
-    __check_bessel_52(0_f64, x);
+pub unsafe fn __sph_bessel_60(mut n: u32, mut x: f64) -> f64 {
+    __check_bessel_51(0_f64, x);
     if (x).is_nan() {
         return f64::NAN;
     }
@@ -1436,11 +1434,11 @@ pub unsafe fn __sph_bessel_61(mut n: u32, mut x: f64) -> f64 {
         (if (n) == (0_u32) { 1 } else { 0 }) as f64
     } else {
         (((3.141592653589793_f64 as f64) / ((2_f64) * (x))).sqrt())
-            * (__bessel_55((n as f64) + (0.5_f64), x).regular)
+            * (__bessel_54((n as f64) + (0.5_f64), x).regular)
     };
 }
-pub unsafe fn __sph_neumann_62(mut n: u32, mut x: f64) -> f64 {
-    __check_bessel_52(0_f64, x);
+pub unsafe fn __sph_neumann_61(mut n: u32, mut x: f64) -> f64 {
+    __check_bessel_51(0_f64, x);
     if (x).is_nan() {
         return f64::NAN;
     }
@@ -1448,91 +1446,91 @@ pub unsafe fn __sph_neumann_62(mut n: u32, mut x: f64) -> f64 {
         -(f64::INFINITY)
     } else {
         (((3.141592653589793_f64 as f64) / ((2_f64) * (x))).sqrt())
-            * (__bessel_55((n as f64) + (0.5_f64), x).irregular)
+            * (__bessel_54((n as f64) + (0.5_f64), x).irregular)
     };
 }
-pub unsafe fn assoc_laguerre_3(mut n: u32, mut m: u32, mut x: f64) -> f64 {
-    return __assoc_laguerre_34(n, m, x) as f64;
+pub unsafe fn assoc_laguerre_2(mut n: u32, mut m: u32, mut x: f64) -> f64 {
+    return __assoc_laguerre_33(n, m, x) as f64;
 }
-pub unsafe fn assoc_legendre_6(mut l: u32, mut m: u32, mut x: f64) -> f64 {
-    return __assoc_legendre_37(l, m, x) as f64;
+pub unsafe fn assoc_legendre_5(mut l: u32, mut m: u32, mut x: f64) -> f64 {
+    return __assoc_legendre_36(l, m, x) as f64;
 }
-pub unsafe fn beta_9(mut x: f64, mut y: f64) -> f64 {
-    return __beta_40(x, y) as f64;
+pub unsafe fn beta_8(mut x: f64, mut y: f64) -> f64 {
+    return __beta_39(x, y) as f64;
 }
-pub unsafe fn beta_10(mut x: i32, mut y: f64) -> f64 {
-    return __beta_40(x as f64, y) as f64;
+pub unsafe fn beta_9(mut x: i32, mut y: f64) -> f64 {
+    return __beta_39(x as f64, y) as f64;
 }
-pub unsafe fn comp_ellint_1_11(mut k: f64) -> f64 {
-    return __comp_ellint_1_46(k) as f64;
+pub unsafe fn comp_ellint_1_10(mut k: f64) -> f64 {
+    return __comp_ellint_1_45(k) as f64;
 }
-pub unsafe fn comp_ellint_2_12(mut k: f64) -> f64 {
-    return __comp_ellint_2_47(k) as f64;
+pub unsafe fn comp_ellint_2_11(mut k: f64) -> f64 {
+    return __comp_ellint_2_46(k) as f64;
 }
-pub unsafe fn comp_ellint_3_13(mut k: f64, mut nu: f64) -> f64 {
-    return __comp_ellint_3_48(k, nu) as f64;
+pub unsafe fn comp_ellint_3_12(mut k: f64, mut nu: f64) -> f64 {
+    return __comp_ellint_3_47(k, nu) as f64;
 }
-pub unsafe fn cyl_bessel_i_23(mut nu: f64, mut x: f64) -> f64 {
-    return __cyl_bessel_i_59(nu, x) as f64;
+pub unsafe fn cyl_bessel_i_22(mut nu: f64, mut x: f64) -> f64 {
+    return __cyl_bessel_i_58(nu, x) as f64;
 }
-pub unsafe fn cyl_bessel_j_21(mut nu: f64, mut x: f64) -> f64 {
-    return __cyl_bessel_j_57(nu, x) as f64;
+pub unsafe fn cyl_bessel_j_20(mut nu: f64, mut x: f64) -> f64 {
+    return __cyl_bessel_j_56(nu, x) as f64;
 }
-pub unsafe fn cyl_bessel_kl_28(mut nu: f64, mut x: f64) -> f64 {
-    return __cyl_bessel_k_60(nu, x);
+pub unsafe fn cyl_bessel_kl_27(mut nu: f64, mut x: f64) -> f64 {
+    return __cyl_bessel_k_59(nu, x);
 }
-pub unsafe fn cyl_bessel_k_24(mut nu: f64, mut x: f64) -> f64 {
-    return __cyl_bessel_k_60(nu, x) as f64;
+pub unsafe fn cyl_bessel_k_23(mut nu: f64, mut x: f64) -> f64 {
+    return __cyl_bessel_k_59(nu, x) as f64;
 }
-pub unsafe fn cyl_neumann_22(mut nu: f64, mut x: f64) -> f64 {
-    return __cyl_neumann_58(nu, x) as f64;
+pub unsafe fn cyl_neumann_21(mut nu: f64, mut x: f64) -> f64 {
+    return __cyl_neumann_57(nu, x) as f64;
 }
-pub unsafe fn cyl_neumann_27(mut nu: i32, mut x: f64) -> f64 {
-    return __cyl_neumann_58(nu as f64, x) as f64;
+pub unsafe fn cyl_neumann_26(mut nu: i32, mut x: f64) -> f64 {
+    return __cyl_neumann_57(nu as f64, x) as f64;
 }
-pub unsafe fn ellint_1_14(mut k: f64, mut phi: f64) -> f64 {
-    return __ellint_49(1, k, 0_f64, phi) as f64;
+pub unsafe fn ellint_1_13(mut k: f64, mut phi: f64) -> f64 {
+    return __ellint_48(1, k, 0_f64, phi) as f64;
 }
-pub unsafe fn ellint_2_15(mut k: f64, mut phi: f64) -> f64 {
-    return __ellint_49(2, k, 0_f64, phi) as f64;
+pub unsafe fn ellint_2_14(mut k: f64, mut phi: f64) -> f64 {
+    return __ellint_48(2, k, 0_f64, phi) as f64;
 }
-pub unsafe fn ellint_3_16(mut k: f64, mut nu: f64, mut phi: f64) -> f64 {
-    return __ellint_49(3, k, nu, phi) as f64;
+pub unsafe fn ellint_3_15(mut k: f64, mut nu: f64, mut phi: f64) -> f64 {
+    return __ellint_48(3, k, nu, phi) as f64;
 }
-pub unsafe fn expint_17(mut x: f64) -> f64 {
-    return __expint_50(x) as f64;
+pub unsafe fn expint_16(mut x: f64) -> f64 {
+    return __expint_49(x) as f64;
 }
-pub unsafe fn expint_18(mut x: i32) -> f64 {
-    return __expint_50(x as f64) as f64;
+pub unsafe fn expint_17(mut x: i32) -> f64 {
+    return __expint_49(x as f64) as f64;
 }
-pub unsafe fn hermite_8(mut n: u32, mut x: f64) -> f64 {
-    return __hermite_36(n, x) as f64;
+pub unsafe fn hermite_7(mut n: u32, mut x: f64) -> f64 {
+    return __hermite_35(n, x) as f64;
 }
-pub unsafe fn laguerref_4(mut n: u32, mut x: f32) -> f32 {
-    return __assoc_laguerre_34(n, 0_u32, x as f64) as f32;
+pub unsafe fn laguerref_3(mut n: u32, mut x: f32) -> f32 {
+    return __assoc_laguerre_33(n, 0_u32, x as f64) as f32;
 }
-pub unsafe fn laguerre_2(mut n: u32, mut x: f64) -> f64 {
-    return __assoc_laguerre_34(n, 0_u32, x) as f64;
+pub unsafe fn laguerre_1(mut n: u32, mut x: f64) -> f64 {
+    return __assoc_laguerre_33(n, 0_u32, x) as f64;
 }
-pub unsafe fn legendre_5(mut l: u32, mut x: f64) -> f64 {
-    return __assoc_legendre_37(l, 0_u32, x) as f64;
+pub unsafe fn legendre_4(mut l: u32, mut x: f64) -> f64 {
+    return __assoc_legendre_36(l, 0_u32, x) as f64;
 }
-pub unsafe fn riemann_zeta_19(mut s: i32) -> f64 {
-    return __riemann_zeta_51(s as f64) as f64;
+pub unsafe fn riemann_zeta_18(mut s: i32) -> f64 {
+    return __riemann_zeta_50(s as f64) as f64;
 }
-pub unsafe fn riemann_zeta_20(mut s: f64) -> f64 {
-    return __riemann_zeta_51(s) as f64;
+pub unsafe fn riemann_zeta_19(mut s: f64) -> f64 {
+    return __riemann_zeta_50(s) as f64;
 }
-pub unsafe fn sph_bessel_25(mut n: u32, mut x: f64) -> f64 {
-    return __sph_bessel_61(n, x) as f64;
+pub unsafe fn sph_bessel_24(mut n: u32, mut x: f64) -> f64 {
+    return __sph_bessel_60(n, x) as f64;
 }
-pub unsafe fn sph_legendre_7(mut l: u32, mut m: u32, mut theta: f64) -> f64 {
-    return __sph_legendre_38(l, m, theta) as f64;
+pub unsafe fn sph_legendre_6(mut l: u32, mut m: u32, mut theta: f64) -> f64 {
+    return __sph_legendre_37(l, m, theta) as f64;
 }
-pub unsafe fn sph_neumann_26(mut n: u32, mut x: f64) -> f64 {
-    return __sph_neumann_62(n, x) as f64;
+pub unsafe fn sph_neumann_25(mut n: u32, mut x: f64) -> f64 {
+    return __sph_neumann_61(n, x) as f64;
 }
-pub unsafe fn throwing___throw_domain_error_35(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_domain_error_34(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_domain_error = Box::leak(Box::new(<std_domain_error>::zero_init()));
@@ -1551,13 +1549,10 @@ pub unsafe fn throwing___throw_domain_error_35(mut what: *const libc::c_char) {
         ],
     );
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const __pi_29);
-    std::cell::LazyCell::force(&*&raw const __euler_30);
-    std::cell::LazyCell::force(&*&raw const __epsilon_31);
-    std::cell::LazyCell::force(&*&raw const __infinity_32);
-    std::cell::LazyCell::force(&*&raw const __nan_33);
+    std::cell::LazyCell::force(&*&raw const __pi_28);
+    std::cell::LazyCell::force(&*&raw const __euler_29);
+    std::cell::LazyCell::force(&*&raw const __epsilon_30);
+    std::cell::LazyCell::force(&*&raw const __infinity_31);
+    std::cell::LazyCell::force(&*&raw const __nan_32);
 }

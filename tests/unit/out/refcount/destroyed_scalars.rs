@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -28,17 +24,17 @@ pub struct Plain {
 pub struct Counted {}
 impl Counted {
     pub fn constructor_1(this: Ptr<Self>) {
-        (*live_1.with(Value::clone).borrow_mut()).prefix_inc();
+        (*live_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Destructible for Counted {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        (*live_1.with(Value::clone).borrow_mut()).prefix_dec();
+        (*live_0.with(Value::clone).borrow_mut()).prefix_dec();
     }
 }
 thread_local!(
-    pub static live_1: Value<i32> = Rc::new(RefCell::new(0));
+    pub static live_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -274,7 +270,7 @@ impl Stack_Counted_ {
         field!(this, size).write(4);
     }
 }
-pub fn test_2(mut name: Ptr<i8>) {
+pub fn test_1(mut name: Ptr<i8>) {
     let mut stack: Ptr<Stack_int_> = Ptr::alloc(<Stack_int_>::default());
     {
         Stack_int_::pop(LvalueRef::bind((stack).clone()))
@@ -324,7 +320,7 @@ pub fn test_2(mut name: Ptr<i8>) {
         *calls.borrow()
     );
 }
-pub fn test_3(mut name: Ptr<i8>) {
+pub fn test_2(mut name: Ptr<i8>) {
     let mut stack: Ptr<Stack_double_> = Ptr::alloc(<Stack_double_>::default());
     {
         Stack_double_::pop(LvalueRef::bind((stack).clone()))
@@ -374,7 +370,7 @@ pub fn test_3(mut name: Ptr<i8>) {
         *calls.borrow()
     );
 }
-pub fn test_4(mut name: Ptr<i8>) {
+pub fn test_3(mut name: Ptr<i8>) {
     let mut stack: Ptr<Stack_int_ptr_> = Ptr::alloc(<Stack_int_ptr_>::default());
     {
         Stack_int_ptr_::pop(LvalueRef::bind((stack).clone()))
@@ -424,7 +420,7 @@ pub fn test_4(mut name: Ptr<i8>) {
         *calls.borrow()
     );
 }
-pub fn test_5(mut name: Ptr<i8>) {
+pub fn test_4(mut name: Ptr<i8>) {
     let mut stack: Ptr<Stack_Plain_> = Ptr::alloc(<Stack_Plain_>::default());
     {
         Stack_Plain_::pop(LvalueRef::bind((stack).clone()))
@@ -474,7 +470,7 @@ pub fn test_5(mut name: Ptr<i8>) {
         *calls.borrow()
     );
 }
-pub fn test_6(mut name: Ptr<i8>) {
+pub fn test_5(mut name: Ptr<i8>) {
     let mut stack: Ptr<Stack_Counted_> = {
         let __p = Ptr::alloc(<Stack_Counted_ as ZeroInitialization>::zero_init());
         Stack_Counted_::constructor_1(__p.clone());
@@ -544,51 +540,37 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_2(Ptr::<i8>::from_string_literal(b"int"))
+        test_1(Ptr::<i8>::from_string_literal(b"int"))
     };
     {
-        test_3(Ptr::<i8>::from_string_literal(b"double"))
+        test_2(Ptr::<i8>::from_string_literal(b"double"))
     };
     {
-        test_4(Ptr::<i8>::from_string_literal(b"pointer"))
+        test_3(Ptr::<i8>::from_string_literal(b"pointer"))
     };
     {
-        test_5(Ptr::<i8>::from_string_literal(b"struct"))
+        test_4(Ptr::<i8>::from_string_literal(b"struct"))
     };
     {
-        test_6(Ptr::<i8>::from_string_literal(b"counted"))
+        test_5(Ptr::<i8>::from_string_literal(b"counted"))
     };
-    printf!(b"%d\n", live_1.with(|rc| *rc.borrow()));
+    printf!(b"%d\n", live_0.with(|rc| *rc.borrow()));
     let numbers: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let mut p: Ptr<i32> = numbers.decay();
     {
-        destroy_at_7(p.postfix_inc())
+        destroy_at_6(p.postfix_inc())
     };
     printf!(b"%d\n", p.read());
     0
 }
-pub fn destroy_object_8(mut location: Ptr<i32>) {
+pub fn destroy_object_7(mut location: Ptr<i32>) {
     {}
 }
-pub fn destroy_at_7(mut location: Ptr<i32>) {
+pub fn destroy_at_6(mut location: Ptr<i32>) {
     {
-        destroy_object_8((location).clone())
+        destroy_object_7((location).clone())
     };
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = live_1.with(|_| ());
+    let _ = live_0.with(|_| ());
 }

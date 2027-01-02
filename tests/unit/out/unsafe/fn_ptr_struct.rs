@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -18,10 +16,10 @@ pub struct Handler {
     pub tag: i32,
     pub cb: Option<unsafe fn(i32) -> i32>,
 }
-pub unsafe fn double_it_1(mut x: i32) -> i32 {
+pub unsafe fn double_it_0(mut x: i32) -> i32 {
     return (x) * (2);
 }
-pub unsafe fn negate_2(mut x: i32) -> i32 {
+pub unsafe fn negate_1(mut x: i32) -> i32 {
     return -x;
 }
 #[repr(C)]
@@ -62,11 +60,11 @@ impl MoveOnly {
         return (*this).data_;
     }
 }
-pub unsafe fn make_move_only_3(__return: *mut MoveOnly) {
+pub unsafe fn make_move_only_2(__return: *mut MoveOnly) {
     MoveOnly::constructor_1(__return, 4);
     return;
 }
-pub unsafe fn scale_move_only_4(__return: *mut MoveOnly, x: ParameterObject<MoveOnly>) {
+pub unsafe fn scale_move_only_3(__return: *mut MoveOnly, x: ParameterObject<MoveOnly>) {
     let x = x.as_ptr() as *mut MoveOnly;
     MoveOnly::constructor_1(
         __return,
@@ -93,24 +91,24 @@ unsafe fn main_0() -> i32 {
     assert!(((h3.cb).unwrap()(1,)) == (2));
     let mut h1: Handler = Handler {
         tag: 1,
-        cb: Some(double_it_1 as unsafe fn(i32) -> i32),
+        cb: Some(double_it_0 as unsafe fn(i32) -> i32),
     };
     let mut h2: Handler = Handler {
         tag: 2,
-        cb: Some(negate_2 as unsafe fn(i32) -> i32),
+        cb: Some(negate_1 as unsafe fn(i32) -> i32),
     };
     assert!(!((h1.cb).is_none()));
     assert!(((h1.cb).unwrap()(5,)) == (10));
     assert!(((h2.cb).unwrap()(7,)) == (-7_i32));
-    (h1.cb) = Some(negate_2 as unsafe fn(i32) -> i32);
+    (h1.cb) = Some(negate_1 as unsafe fn(i32) -> i32);
     assert!(((h1.cb).unwrap()(3,)) == (-3_i32));
     assert!((h1.cb) == (h2.cb));
     let mut mk: Option<unsafe fn(*mut MoveOnly)> =
-        Some(make_move_only_3 as unsafe fn(*mut MoveOnly));
+        Some(make_move_only_2 as unsafe fn(*mut MoveOnly));
     object!(m, MoveOnly, |m| (mk).unwrap()(m,));
     assert!((MoveOnly::get(LvalueRef::bind(&raw const m),)) == (4));
     let mut sc: Option<unsafe fn(*mut MoveOnly, ParameterObject<MoveOnly>)> =
-        Some(scale_move_only_4 as unsafe fn(*mut MoveOnly, ParameterObject<MoveOnly>));
+        Some(scale_move_only_3 as unsafe fn(*mut MoveOnly, ParameterObject<MoveOnly>));
     object!(n, MoveOnly, |n| {
         temporary!(__tmp_0: MoveOnly = ZeroInitialization::zero_init());
         {
@@ -126,8 +124,4 @@ unsafe fn main_0() -> i32 {
     assert!((MoveOnly::get(LvalueRef::bind(&raw const m),)) == (0));
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

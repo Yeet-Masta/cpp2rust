@@ -38,8 +38,6 @@ pub unsafe fn __invoke_1(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub static mut in_place_index_2: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -66,7 +64,7 @@ impl std___cpp2rust_mem_fn_unsigned_long__std_basic_string_char__ptr____const_no
         return __invoke_1(LvalueRef::bind(&(*this).member_), LvalueRef::bind(args));
     }
 }
-pub unsafe fn mem_fn_3(
+pub unsafe fn mem_fn_2(
     mut member: MemberFunctionPointer<
         Option<unsafe fn(LvalueRef<Const<Vec<libc::c_char>>>) -> u64>,
     >,
@@ -193,7 +191,7 @@ impl D {
         (&raw mut (*this).b).write((*_a0).b);
     }
 }
-pub unsafe fn sum_4(mut n: i32, __args: Box<[VaArg]>) -> i32 {
+pub unsafe fn sum_3(mut n: i32, __args: Box<[VaArg]>) -> i32 {
     let mut ap: *const VaArg = ::std::ptr::null();
     ap = __args.as_ptr();
     let mut s: i32 = 0;
@@ -245,18 +243,18 @@ unsafe fn main_0() -> i32 {
         *(b).wrapping_byte_offset((pm).offset()).cast::<i32>(),
     );
     let mut ps: Option<unsafe fn(i32, Box<[VaArg]>) -> i32> =
-        Some(sum_4 as unsafe fn(i32, Box<[VaArg]>) -> i32);
+        Some(sum_3 as unsafe fn(i32, Box<[VaArg]>) -> i32);
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         (ps).unwrap()(3, Box::new([(1).into(), (2).into(), (3).into()])),
     );
     let mut pp: Option<unsafe fn(*const libc::c_char, Box<[VaArg]>) -> i32> =
-        Some(printf_pointer_5 as unsafe fn(*const libc::c_char, Box<[VaArg]>) -> i32);
+        Some(printf_pointer_4 as unsafe fn(*const libc::c_char, Box<[VaArg]>) -> i32);
     (pp).unwrap()(c"%s\n".as_ptr(), Box::new([(c"hi".as_ptr()).into()]));
     let mut sz: MemberFunctionPointer<
         Option<unsafe fn(LvalueRef<Const<Vec<libc::c_char>>>) -> usize>,
     > = MemberFunctionPointer::new(Some(
-        size_pointer_6 as unsafe fn(LvalueRef<Const<Vec<libc::c_char>>>) -> usize,
+        size_pointer_5 as unsafe fn(LvalueRef<Const<Vec<libc::c_char>>>) -> usize,
     ));
     let mut s: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"abc".as_ptr(),
@@ -274,7 +272,7 @@ unsafe fn main_0() -> i32 {
     let mut pb: MemberFunctionPointer<
         Option<unsafe fn(LvalueRef<CxxVector<i32>>, LvalueRef<Const<i32>>)>,
     > = MemberFunctionPointer::new(Some(
-        push_back_pointer_7 as unsafe fn(LvalueRef<CxxVector<i32>>, LvalueRef<Const<i32>>),
+        push_back_pointer_6 as unsafe fn(LvalueRef<CxxVector<i32>>, LvalueRef<Const<i32>>),
     ));
     object!(v, CxxVector<i32>, |v| Constructor::construct(v, ()));
     {
@@ -289,9 +287,9 @@ unsafe fn main_0() -> i32 {
         *(v).element(0_usize),
     );
     let mut mf: std___cpp2rust_mem_fn_unsigned_long__std_basic_string_char__ptr____const_noexcept_ =
-        mem_fn_3(
+        mem_fn_2(
             (MemberFunctionPointer::new(Some(
-                length_pointer_8 as unsafe fn(LvalueRef<Const<Vec<libc::c_char>>>) -> usize,
+                length_pointer_7 as unsafe fn(LvalueRef<Const<Vec<libc::c_char>>>) -> usize,
             )))
             .convert::<unsafe fn(LvalueRef<Const<Vec<libc::c_char>>>) -> u64>(0),
         );
@@ -306,27 +304,23 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
-pub unsafe fn printf_pointer_5(mut arg0: *const libc::c_char, __args: Box<[VaArg]>) -> i32 {
+pub unsafe fn printf_pointer_4(mut arg0: *const libc::c_char, __args: Box<[VaArg]>) -> i32 {
     let mut list: *const VaArg = ::std::ptr::null();
     list = __args.as_ptr();
     return libcc2rs::unsafe_va::vprintf(arg0, list);
 }
-pub unsafe fn size_pointer_6(arg0: LvalueRef<Const<Vec<libc::c_char>>>) -> usize {
+pub unsafe fn size_pointer_5(arg0: LvalueRef<Const<Vec<libc::c_char>>>) -> usize {
     let arg0 = arg0.as_ptr() as *const Vec<libc::c_char>;
     return (*arg0).len() - 1;
 }
-pub unsafe fn push_back_pointer_7(arg0: LvalueRef<CxxVector<i32>>, arg1: LvalueRef<Const<i32>>) {
+pub unsafe fn push_back_pointer_6(arg0: LvalueRef<CxxVector<i32>>, arg1: LvalueRef<Const<i32>>) {
     let arg0 = arg0.as_ptr() as *mut CxxVector<i32>;
     let arg1 = arg1.as_ptr() as *const i32;
     CxxVector::push_back((arg0).bind_lvalue(), *arg1);
     return;
 }
-pub unsafe fn length_pointer_8(arg0: LvalueRef<Const<Vec<libc::c_char>>>) -> usize {
+pub unsafe fn length_pointer_7(arg0: LvalueRef<Const<Vec<libc::c_char>>>) -> usize {
     let arg0 = arg0.as_ptr() as *const Vec<libc::c_char>;
     return (*arg0).len() - 1;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_2);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

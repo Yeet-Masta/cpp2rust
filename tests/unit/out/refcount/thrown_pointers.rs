@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -25,7 +21,7 @@ impl S {
         return field!(this, n).read();
     }
 }
-pub fn test_1(mut name: Ptr<i8>) {
+pub fn test_0(mut name: Ptr<i8>) {
     match ::libcc2rs::catch::<()>(&["Pi"], || {
         ::libcc2rs::throw(
             Ptr::alloc(Ptr::<()>::null().to_any()),
@@ -90,7 +86,7 @@ pub fn test_1(mut name: Ptr<i8>) {
         _ => unreachable!(),
     };
 }
-pub fn test_2(mut name: Ptr<i8>) {
+pub fn test_1(mut name: Ptr<i8>) {
     match ::libcc2rs::catch::<()>(&["PKc"], || {
         ::libcc2rs::throw(
             Ptr::alloc(Ptr::<()>::null().to_any()),
@@ -155,7 +151,7 @@ pub fn test_2(mut name: Ptr<i8>) {
         _ => unreachable!(),
     };
 }
-pub fn test_3(mut name: Ptr<i8>) {
+pub fn test_2(mut name: Ptr<i8>) {
     match ::libcc2rs::catch::<()>(&["Pv"], || {
         ::libcc2rs::throw(
             Ptr::alloc(Ptr::<()>::null().to_any()),
@@ -220,7 +216,7 @@ pub fn test_3(mut name: Ptr<i8>) {
         _ => unreachable!(),
     };
 }
-pub fn test_4(mut name: Ptr<i8>) {
+pub fn test_3(mut name: Ptr<i8>) {
     match ::libcc2rs::catch::<()>(&["P1S"], || {
         ::libcc2rs::throw(
             Ptr::alloc(Ptr::<()>::null().to_any()),
@@ -285,7 +281,7 @@ pub fn test_4(mut name: Ptr<i8>) {
         _ => unreachable!(),
     };
 }
-pub fn test_5(mut name: Ptr<i8>) {
+pub fn test_4(mut name: Ptr<i8>) {
     match ::libcc2rs::catch::<()>(&["M1Si"], || {
         ::libcc2rs::throw(
             Ptr::alloc(Ptr::<()>::null().to_any()),
@@ -350,7 +346,7 @@ pub fn test_5(mut name: Ptr<i8>) {
         _ => unreachable!(),
     };
 }
-pub fn test_6(mut name: Ptr<i8>) {
+pub fn test_5(mut name: Ptr<i8>) {
     match ::libcc2rs::catch::<()>(&["M1SFivE"], || {
         ::libcc2rs::throw(
             Ptr::alloc(Ptr::<()>::null().to_any()),
@@ -417,7 +413,7 @@ pub fn test_6(mut name: Ptr<i8>) {
         _ => unreachable!(),
     };
 }
-pub fn test_7(mut name: Ptr<i8>) {
+pub fn test_6(mut name: Ptr<i8>) {
     match ::libcc2rs::catch::<()>(&["PFiiE"], || {
         ::libcc2rs::throw(
             Ptr::alloc(Ptr::<()>::null().to_any()),
@@ -482,7 +478,7 @@ pub fn test_7(mut name: Ptr<i8>) {
         _ => unreachable!(),
     };
 }
-pub fn test_8(mut name: Ptr<i8>) {
+pub fn test_7(mut name: Ptr<i8>) {
     match ::libcc2rs::catch::<()>(&["Dn"], || {
         ::libcc2rs::throw(
             Ptr::alloc(Ptr::<()>::null().to_any()),
@@ -553,28 +549,28 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_1(Ptr::<i8>::from_string_literal(b"int"))
+        test_0(Ptr::<i8>::from_string_literal(b"int"))
     };
     {
-        test_2(Ptr::<i8>::from_string_literal(b"char"))
+        test_1(Ptr::<i8>::from_string_literal(b"char"))
     };
     {
-        test_3(Ptr::<i8>::from_string_literal(b"void"))
+        test_2(Ptr::<i8>::from_string_literal(b"void"))
     };
     {
-        test_4(Ptr::<i8>::from_string_literal(b"S"))
+        test_3(Ptr::<i8>::from_string_literal(b"S"))
     };
     {
-        test_5(Ptr::<i8>::from_string_literal(b"member"))
+        test_4(Ptr::<i8>::from_string_literal(b"member"))
     };
     {
-        test_6(Ptr::<i8>::from_string_literal(b"method"))
+        test_5(Ptr::<i8>::from_string_literal(b"method"))
     };
     {
-        test_7(Ptr::<i8>::from_string_literal(b"function"))
+        test_6(Ptr::<i8>::from_string_literal(b"function"))
     };
     {
-        test_8(Ptr::<i8>::from_string_literal(b"nullptr"))
+        test_7(Ptr::<i8>::from_string_literal(b"nullptr"))
     };
     match ::libcc2rs::catch::<()>(&["i", "PK1S", "..."], || {
         ::libcc2rs::throw(
@@ -721,19 +717,4 @@ fn main_0() -> i32 {
     };
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

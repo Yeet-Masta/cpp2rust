@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -29,15 +25,9 @@ impl IteratorTraits for std_reverse_iterator_const_char_ptr_ {
     type Reference = LvalueRef<Const<i8>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-pub fn end_1(arr_: Ptr<std_text_encoding__Rep>) -> Ptr<std_text_encoding__Rep> {
+pub fn end_0(arr_: Ptr<std_text_encoding__Rep>) -> Ptr<std_text_encoding__Rep> {
     return arr_.offset((897_u64) as isize);
 }
-thread_local!(
-    pub static disable_sized_range_2: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static enable_borrowed_range_3: Value<bool> = Rc::new(RefCell::new(true));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -161,23 +151,23 @@ impl std_ranges___access__Data {
     }
 }
 thread_local!(
-    pub static begin_4: Value<std_ranges___access__Begin> =
+    pub static begin_1: Value<std_ranges___access__Begin> =
         Rc::new(RefCell::new(<std_ranges___access__Begin>::default()));
 );
 thread_local!(
-    pub static end_5: Value<std_ranges___access__End> =
+    pub static end_2: Value<std_ranges___access__End> =
         Rc::new(RefCell::new(<std_ranges___access__End>::default()));
 );
 thread_local!(
-    pub static size_6: Value<std_ranges___access__Size> =
+    pub static size_3: Value<std_ranges___access__Size> =
         Rc::new(RefCell::new(<std_ranges___access__Size>::default()));
 );
 thread_local!(
-    pub static empty_7: Value<std_ranges___access__Empty> =
+    pub static empty_4: Value<std_ranges___access__Empty> =
         Rc::new(RefCell::new(<std_ranges___access__Empty>::default()));
 );
 thread_local!(
-    pub static data_8: Value<std_ranges___access__Data> =
+    pub static data_5: Value<std_ranges___access__Data> =
         Rc::new(RefCell::new(<std_ranges___access__Data>::default()));
 );
 #[derive(TypeTraits)]
@@ -199,11 +189,11 @@ pub struct std_ranges___access__CBegin {}
 #[byte_size(1)]
 pub struct std_ranges___access__CEnd {}
 thread_local!(
-    pub static cbegin_9: Value<std_ranges___access__CBegin> =
+    pub static cbegin_6: Value<std_ranges___access__CBegin> =
         Rc::new(RefCell::new(<std_ranges___access__CBegin>::default()));
 );
 thread_local!(
-    pub static cend_10: Value<std_ranges___access__CEnd> =
+    pub static cend_7: Value<std_ranges___access__CEnd> =
         Rc::new(RefCell::new(<std_ranges___access__CEnd>::default()));
 );
 #[derive(TypeTraits)]
@@ -213,7 +203,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_ranges___advance_fn {}
 thread_local!(
-    pub static advance_11: Value<std_ranges___advance_fn> =
+    pub static advance_8: Value<std_ranges___advance_fn> =
         Rc::new(RefCell::new(<std_ranges___advance_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -223,7 +213,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_ranges___prev_fn {}
 thread_local!(
-    pub static prev_12: Value<std_ranges___prev_fn> =
+    pub static prev_9: Value<std_ranges___prev_fn> =
         Rc::new(RefCell::new(<std_ranges___prev_fn>::default()));
 );
 impl std_basic_string_view_char__std_char_traits_char__ {
@@ -237,7 +227,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
     }
 }
 thread_local!(
-    pub static npos_13: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
+    pub static npos_10: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -307,7 +297,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
             )
         };
         {
-            char_traits_copy_14((to).clone(), (from.data_).clone(), from.size_)
+            char_traits_copy_11((to).clone(), (from.data_).clone(), from.size_)
         };
         return from.size_;
     }
@@ -345,7 +335,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
             'loop_: while (i < field!(this, size_).read()) && (i < other.size_) {
                 'for_body: {
                     if {
-                        char_traits_lt_15(
+                        char_traits_lt_12(
                             LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize)),
                             LvalueRef::bind(other.data_.offset((i) as isize)),
                         )
@@ -353,7 +343,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
                         return -1_i32;
                     }
                     if {
-                        char_traits_lt_15(
+                        char_traits_lt_12(
                             LvalueRef::bind(other.data_.offset((i) as isize)),
                             LvalueRef::bind(field!(this, data_).cloned().offset((i) as isize)),
                         )
@@ -380,7 +370,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         'loop_: while pos < field!(this, size_).read() {
             'for_body: {
                 if {
-                    char_traits_eq_16(
+                    char_traits_eq_13(
                         LvalueRef::bind(field!(this, data_).cloned().offset((pos) as isize)),
                         LvalueRef::bind(c.as_pointer()),
                     )
@@ -398,7 +388,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
             temporary!(__tmp_0: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             !({
                 temporary!(__tmp_0 = Rc::new(RefCell::new(0_i8)));
-                char_traits_eq_16(
+                char_traits_eq_13(
                     LvalueRef::bind(chars.offset((n) as isize)),
                     LvalueRef::bind(__tmp_0.as_pointer()),
                 )
@@ -419,7 +409,7 @@ impl Default for std_basic_string_view_char__std_char_traits_char__ {
         }
     }
 }
-pub fn operator_eq_17(
+pub fn operator_eq_14(
     a: std_basic_string_view_char__std_char_traits_char__,
     b: std_basic_string_view_char__std_char_traits_char__,
 ) -> bool {
@@ -436,7 +426,7 @@ pub fn operator_eq_17(
         )
     }) == 0);
 }
-pub fn operator_eq_18(
+pub fn operator_eq_15(
     a: std_basic_string_view_char__std_char_traits_char__,
     b: std_basic_string_view_char__std_char_traits_char__,
 ) -> bool {
@@ -453,7 +443,7 @@ pub fn operator_eq_18(
         )
     }) == 0);
 }
-pub fn __cpp2rust_next_of_encoding_19(
+pub fn __cpp2rust_next_of_encoding_16(
     name: std_basic_string_view_char__std_char_traits_char__,
     pos: LvalueRef<usize>,
     after_digit: LvalueRef<bool>,
@@ -496,7 +486,7 @@ pub fn __cpp2rust_next_of_encoding_19(
     }
     return 0_i8;
 }
-pub fn __cpp2rust_same_encoding_20(
+pub fn __cpp2rust_same_encoding_17(
     mut a: std_basic_string_view_char__std_char_traits_char__,
     mut b: std_basic_string_view_char__std_char_traits_char__,
 ) -> bool {
@@ -506,7 +496,7 @@ pub fn __cpp2rust_same_encoding_20(
     let digit_b: Value<bool> = Rc::new(RefCell::new(false));
     'loop_: while true {
         let mut c: i8 = {
-            __cpp2rust_next_of_encoding_19(
+            __cpp2rust_next_of_encoding_16(
                 (a).clone(),
                 LvalueRef::bind(i.as_pointer()),
                 LvalueRef::bind(digit_a.as_pointer()),
@@ -514,7 +504,7 @@ pub fn __cpp2rust_same_encoding_20(
         };
         if (c as i32)
             != (({
-                __cpp2rust_next_of_encoding_19(
+                __cpp2rust_next_of_encoding_16(
                     (b).clone(),
                     LvalueRef::bind(j.as_pointer()),
                     LvalueRef::bind(digit_b.as_pointer()),
@@ -529,7 +519,7 @@ pub fn __cpp2rust_same_encoding_20(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_environment_encoding_21() -> std_basic_string_view_char__std_char_traits_char__ {
+pub fn __cpp2rust_environment_encoding_18() -> std_basic_string_view_char__std_char_traits_char__ {
     let mut name: std_basic_string_view_char__std_char_traits_char__ =
         <std_basic_string_view_char__std_char_traits_char__>::default();
     {
@@ -554,7 +544,7 @@ pub fn __cpp2rust_environment_encoding_21() -> std_basic_string_view_char__std_c
     return name;
 }
 thread_local!(
-    pub static max_name_length_22: Value<usize> = Rc::new(RefCell::new(63_usize));
+    pub static max_name_length_19: Value<usize> = Rc::new(RefCell::new(63_usize));
 );
 pub type std_text_encoding_id = i32;
 pub const std_text_encoding_id_other: std_text_encoding_id = 1;
@@ -815,7 +805,7 @@ pub const std_text_encoding_id_windows1257: std_text_encoding_id = 2257;
 pub const std_text_encoding_id_windows1258: std_text_encoding_id = 2258;
 pub const std_text_encoding_id_TIS620: std_text_encoding_id = 2259;
 pub const std_text_encoding_id_CP50220: std_text_encoding_id = 2260;
-pub fn operator_eq_23(
+pub fn operator_eq_20(
     a_: LvalueRef<Const<std_text_encoding>>,
     b_: LvalueRef<Const<std_text_encoding>>,
 ) -> bool {
@@ -855,7 +845,7 @@ pub fn operator_eq_23(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn operator_eq_24(
+pub fn operator_eq_21(
     encoding_: LvalueRef<Const<std_text_encoding>>,
     mut i_: std_text_encoding_id,
 ) -> bool {
@@ -863,7 +853,7 @@ pub fn operator_eq_24(
     return { { std_text_encoding::mib(LvalueRef::bind((encoding_).clone())) } } == { i_ };
 }
 thread_local!(
-    static _S_reps_25: Value<Box<[std_text_encoding__Rep]>> =
+    static _S_reps_22: Value<Box<[std_text_encoding__Rep]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
             std_text_encoding__Rep {
                 _M_id: 1,
@@ -4459,17 +4449,17 @@ thread_local!(
             },
         ])));
 );
-pub fn operator_lt_26(r_: LvalueRef<Const<std_text_encoding__Rep>>, mut m_: i32) -> bool {
+pub fn operator_lt_23(r_: LvalueRef<Const<std_text_encoding__Rep>>, mut m_: i32) -> bool {
     let r_ = r_.const_cast();
     return { field!(r_, _M_id).read() } < { m_ };
 }
-pub fn operator_eq_27(
+pub fn operator_eq_24(
     r_: LvalueRef<Const<std_text_encoding__Rep>>,
     mut name_: std_basic_string_view_char__std_char_traits_char__,
 ) -> bool {
     let r_ = r_.const_cast();
     return {
-        operator_eq_18(
+        operator_eq_15(
             {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -4640,7 +4630,7 @@ impl std_text_encoding {
             let __v: Value<std_text_encoding> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             std_text_encoding::constructor_2(__v.as_pointer(), {
-                __cpp2rust_environment_encoding_21()
+                __cpp2rust_environment_encoding_18()
             });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
@@ -4651,7 +4641,7 @@ impl std_text_encoding {
             temporary!(__tmp_1: Value<std_text_encoding > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_1 = Rc::new(RefCell::new({ std_text_encoding::environment() })));
-                operator_eq_23(
+                operator_eq_20(
                     LvalueRef::bind((this).clone()),
                     LvalueRef::bind(__tmp_1.as_pointer()),
                 )
@@ -4662,13 +4652,13 @@ impl std_text_encoding {
         mut a_: std_basic_string_view_char__std_char_traits_char__,
         mut b_: std_basic_string_view_char__std_char_traits_char__,
     ) -> bool {
-        return { __cpp2rust_same_encoding_20(a_, b_) };
+        return { __cpp2rust_same_encoding_17(a_, b_) };
     }
     fn _S_find_name(
         mut name_: std_basic_string_view_char__std_char_traits_char__,
     ) -> Ptr<std_text_encoding__Rep> {
         if {
-            operator_eq_17((name_).clone(), {
+            operator_eq_14((name_).clone(), {
                 let __v: Value<std_basic_string_view_char__std_char_traits_char__> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 std_basic_string_view_char__std_char_traits_char__::constructor_4(
@@ -4678,15 +4668,15 @@ impl std_text_encoding {
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
         } {
-            return _S_reps_25
+            return _S_reps_22
                 .with(|v| v.decay())
                 .offset((2) as isize)
                 .offset((414) as isize);
         }
         let mut first_: Ptr<std_text_encoding__Rep> =
-            _S_reps_25.with(|v| v.decay()).offset((2) as isize);
+            _S_reps_22.with(|v| v.decay()).offset((2) as isize);
         let mut end_: Ptr<std_text_encoding__Rep> =
-            ({ end_1(_S_reps_25.with(|v| v.decay())) }).offset(-((1) as isize));
+            ({ end_0(_S_reps_22.with(|v| v.decay())) }).offset(-((1) as isize));
         {
             let mut r_: Ptr<std_text_encoding__Rep> = (first_).clone();
             'loop_: while { (r_).clone() } != { (end_).clone() } {
@@ -4715,14 +4705,14 @@ impl std_text_encoding {
                 r_.prefix_inc();
             }
         }
-        return _S_reps_25.with(|v| v.decay());
+        return _S_reps_22.with(|v| v.decay());
     }
     fn _S_find_id(mut id_: std_text_encoding_id) -> Ptr<std_text_encoding__Rep> {
         let i_: Value<i32> = Rc::new(RefCell::new(id_ as i32));
         let mut r_: Ptr<std_text_encoding__Rep> = {
-            lower_bound_28(
-                _S_reps_25.with(|v| v.decay()),
-                ({ end_1(_S_reps_25.with(|v| v.decay())) }).offset(-((1) as isize)),
+            lower_bound_25(
+                _S_reps_22.with(|v| v.decay()),
+                ({ end_0(_S_reps_22.with(|v| v.decay())) }).offset(-((1) as isize)),
                 LvalueRef::bind(i_.as_pointer()),
             )
         };
@@ -4735,7 +4725,7 @@ impl std_text_encoding {
                 __do_while = false;
                 {}
             }
-            return _S_reps_25.with(|v| v.decay()).offset((1) as isize);
+            return _S_reps_22.with(|v| v.decay()).offset((1) as isize);
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -4744,13 +4734,13 @@ impl Default for std_text_encoding {
     fn default() -> Self {
         {
             std_text_encoding {
-                _M_rep: _S_reps_25.with(|v| v.decay()).offset((1) as isize),
+                _M_rep: _S_reps_22.with(|v| v.decay()).offset((1) as isize),
                 _M_name: Box::<[_]>::from([0_i8; 64]),
             }
         }
     }
 }
-pub fn operator_add_29(
+pub fn operator_add_26(
     i_: std_text_encoding_aliases_view__Iterator,
     mut n_: i32,
 ) -> std_text_encoding_aliases_view__Iterator {
@@ -4761,7 +4751,7 @@ pub fn operator_add_29(
     );
     return (*i_.borrow()).clone();
 }
-pub fn operator_add_30(
+pub fn operator_add_27(
     mut n_: i32,
     i_: std_text_encoding_aliases_view__Iterator,
 ) -> std_text_encoding_aliases_view__Iterator {
@@ -4772,7 +4762,7 @@ pub fn operator_add_30(
     );
     return (*i_.borrow()).clone();
 }
-pub fn operator_sub_31(
+pub fn operator_sub_28(
     i_: std_text_encoding_aliases_view__Iterator,
     mut n_: i32,
 ) -> std_text_encoding_aliases_view__Iterator {
@@ -4907,7 +4897,7 @@ impl std_text_encoding_aliases_view__Iterator {
                 std_text_encoding_aliases_view__Iterator::operator_deref(LvalueRef::bind(
                     temporary!(
                         __tmp_2 = Rc::new(RefCell::new({
-                            operator_add_29({ (*this.upgrade().deref()).clone() }, n_)
+                            operator_add_26({ (*this.upgrade().deref()).clone() }, n_)
                         }))
                     ),
                 ))
@@ -4922,7 +4912,7 @@ impl std_text_encoding_aliases_view__Iterator {
         if !((field!(this, _M_rep).cloned()).is_null()) {
             if n_ > 0 {
                 if ({ n_ as i64 } < {
-                    (({ end_1(_S_reps_25.with(|v| v.decay())) }) - field!(this, _M_rep).cloned())
+                    (({ end_0(_S_reps_22.with(|v| v.decay())) }) - field!(this, _M_rep).cloned())
                         as i64
                 }) && ({ field!(elem!(field!(this, _M_rep).cloned(), n_ - 1), _M_id).read() }
                     == { field!(this, _M_id).read() })
@@ -4951,7 +4941,7 @@ impl std_text_encoding_aliases_view__Iterator {
                 }
             } else if n_ < 0 {
                 if ({ n_ as i64 } > {
-                    (_S_reps_25.with(|v| v.decay()) - field!(this, _M_rep).cloned()) as i64
+                    (_S_reps_22.with(|v| v.decay()) - field!(this, _M_rep).cloned()) as i64
                 }) && ({ field!(elem!(field!(this, _M_rep).cloned(), n_), _M_id).read() } == {
                     field!(this, _M_id).read()
                 }) {
@@ -5114,7 +5104,7 @@ impl std_text_encoding_aliases_view {
         };
     }
 }
-pub fn show_32(e: LvalueRef<Const<std_text_encoding>>) {
+pub fn show_29(e: LvalueRef<Const<std_text_encoding>>) {
     let e = e.const_cast();
     printf!(
         b"%d \'%s\'",
@@ -5167,7 +5157,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_6: Value<std_text_encoding > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_6 = Rc::new(RefCell::new(<std_text_encoding>::default())));
-            show_32(LvalueRef::bind(__tmp_6.as_pointer()))
+            show_29(LvalueRef::bind(__tmp_6.as_pointer()))
         }
     };
     {
@@ -5185,7 +5175,7 @@ fn main_0() -> i32 {
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
             );
-            show_32(LvalueRef::bind(__tmp_7.as_pointer()))
+            show_29(LvalueRef::bind(__tmp_7.as_pointer()))
         }
     };
     {
@@ -5203,7 +5193,7 @@ fn main_0() -> i32 {
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
             );
-            show_32(LvalueRef::bind(__tmp_8.as_pointer()))
+            show_29(LvalueRef::bind(__tmp_8.as_pointer()))
         }
     };
     {
@@ -5221,7 +5211,7 @@ fn main_0() -> i32 {
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
             );
-            show_32(LvalueRef::bind(__tmp_9.as_pointer()))
+            show_29(LvalueRef::bind(__tmp_9.as_pointer()))
         }
     };
     {
@@ -5239,7 +5229,7 @@ fn main_0() -> i32 {
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
             );
-            show_32(LvalueRef::bind(__tmp_10.as_pointer()))
+            show_29(LvalueRef::bind(__tmp_10.as_pointer()))
         }
     };
     {
@@ -5257,7 +5247,7 @@ fn main_0() -> i32 {
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 })
             );
-            show_32(LvalueRef::bind(__tmp_11.as_pointer()))
+            show_29(LvalueRef::bind(__tmp_11.as_pointer()))
         }
     };
     {
@@ -5267,19 +5257,19 @@ fn main_0() -> i32 {
                 __tmp_12,
                 std_text_encoding::constructor_3(__tmp_12.as_pointer(), std_text_encoding_id_UTF16)
             );
-            show_32(LvalueRef::bind(__tmp_12.as_pointer()))
+            show_29(LvalueRef::bind(__tmp_12.as_pointer()))
         }
     };
     let literal: Value<std_text_encoding> = Rc::new(RefCell::new({ std_text_encoding::literal() }));
     {
-        show_32(LvalueRef::bind(literal.as_pointer()))
+        show_29(LvalueRef::bind(literal.as_pointer()))
     };
     {
         temporary!(__tmp_13: Value<std_text_encoding > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"%d%d\n",
             ({
-                operator_eq_24(
+                operator_eq_21(
                     LvalueRef::bind(literal.as_pointer()),
                     std_text_encoding_id_UTF8,
                 )
@@ -5297,7 +5287,7 @@ fn main_0() -> i32 {
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     })
                 );
-                operator_eq_23(
+                operator_eq_20(
                     LvalueRef::bind(__tmp_13.as_pointer()),
                     LvalueRef::bind(literal.as_pointer()),
                 )
@@ -5326,7 +5316,7 @@ fn main_0() -> i32 {
                 std_text_encoding_aliases_view__Iterator::operator_deref(LvalueRef::bind(
                     temporary!(
                         __tmp_15 = Rc::new(RefCell::new({
-                            operator_add_29(
+                            operator_add_26(
                                 {
                                     std_text_encoding_aliases_view::begin(LvalueRef::bind(
                                         a.as_pointer(),
@@ -5342,7 +5332,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn advance_by_33(
+pub fn advance_by_30(
     it: LvalueRef<Ptr<std_text_encoding__Rep>>,
     mut n: i64,
     _a2: RandomAccessIteratorTag,
@@ -5354,13 +5344,13 @@ pub fn advance_by_33(
         _ptr.write(_ptr.read() + n)
     };
 }
-pub fn advance_34(it: LvalueRef<Ptr<std_text_encoding__Rep>>, mut n: i64) {
+pub fn advance_31(it: LvalueRef<Ptr<std_text_encoding__Rep>>, mut n: i64) {
     let it = it.as_pointer();
     {
-        advance_by_33(LvalueRef::bind((it).clone()), n, RandomAccessIteratorTag)
+        advance_by_30(LvalueRef::bind((it).clone()), n, RandomAccessIteratorTag)
     };
 }
-pub fn distance_between_35(
+pub fn distance_between_32(
     mut first: Ptr<std_text_encoding__Rep>,
     mut last: Ptr<std_text_encoding__Rep>,
     _a2: RandomAccessIteratorTag,
@@ -5368,27 +5358,27 @@ pub fn distance_between_35(
     let _a2: Value<RandomAccessIteratorTag> = Rc::new(RefCell::new(_a2));
     return (last - first) as i64 as isize;
 }
-pub fn distance_36(
+pub fn distance_33(
     mut first: Ptr<std_text_encoding__Rep>,
     mut last: Ptr<std_text_encoding__Rep>,
 ) -> isize {
-    return { distance_between_35(first, last, RandomAccessIteratorTag) };
+    return { distance_between_32(first, last, RandomAccessIteratorTag) };
 }
-pub fn lower_bound_28(
+pub fn lower_bound_25(
     mut first: Ptr<std_text_encoding__Rep>,
     mut last: Ptr<std_text_encoding__Rep>,
     value: LvalueRef<Const<i32>>,
 ) -> Ptr<std_text_encoding__Rep> {
     let value = value.const_cast();
-    let mut n: isize = { distance_36((first).clone(), (last).clone()) };
+    let mut n: isize = { distance_33((first).clone(), (last).clone()) };
     'loop_: while n > 0_isize {
         let mut half: isize = n / 2_isize;
         let middle: Value<Ptr<std_text_encoding__Rep>> = Rc::new(RefCell::new((first).clone()));
         {
-            advance_34(LvalueRef::bind(middle.as_pointer()), half as i64)
+            advance_31(LvalueRef::bind(middle.as_pointer()), half as i64)
         };
         if {
-            operator_lt_26(
+            operator_lt_23(
                 LvalueRef::bind({ (*middle.borrow()).clone() }),
                 value.read(),
             )
@@ -5402,12 +5392,12 @@ pub fn lower_bound_28(
     }
     return (first).clone();
 }
-pub fn char_traits_eq_16(a: LvalueRef<Const<i8>>, b: LvalueRef<Const<i8>>) -> bool {
+pub fn char_traits_eq_13(a: LvalueRef<Const<i8>>, b: LvalueRef<Const<i8>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return { (a.read()) as i32 } == { (b.read()) as i32 };
 }
-pub fn char_traits_lt_15(a: LvalueRef<Const<i8>>, b: LvalueRef<Const<i8>>) -> bool {
+pub fn char_traits_lt_12(a: LvalueRef<Const<i8>>, b: LvalueRef<Const<i8>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     {
@@ -5415,7 +5405,7 @@ pub fn char_traits_lt_15(a: LvalueRef<Const<i8>>, b: LvalueRef<Const<i8>>) -> bo
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn char_traits_copy_14(mut to: Ptr<i8>, mut from: Ptr<i8>, mut n: usize) -> Ptr<i8> {
+pub fn char_traits_copy_11(mut to: Ptr<i8>, mut from: Ptr<i8>, mut n: usize) -> Ptr<i8> {
     {
         let mut i: usize = 0_usize;
         'loop_: while i < n {
@@ -5469,34 +5459,18 @@ impl Constructor<(RvalueRef<Self>,)> for std_text_encoding_aliases_view__Iterato
         __return.write(args.read());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 ::libcc2rs::foreign_function!(nl_langinfo_l_foreign = nl_langinfo_l(a0: i32 , a1: Ptr< CLocale > , ) -> Ptr< i8 > );
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = disable_sized_range_2.with(|_| ());
-    let _ = enable_borrowed_range_3.with(|_| ());
-    let _ = begin_4.with(|_| ());
-    let _ = end_5.with(|_| ());
-    let _ = size_6.with(|_| ());
-    let _ = empty_7.with(|_| ());
-    let _ = data_8.with(|_| ());
-    let _ = cbegin_9.with(|_| ());
-    let _ = cend_10.with(|_| ());
-    let _ = advance_11.with(|_| ());
-    let _ = prev_12.with(|_| ());
-    let _ = npos_13.with(|_| ());
-    let _ = max_name_length_22.with(|_| ());
-    let _ = _S_reps_25.with(|_| ());
+    let _ = begin_1.with(|_| ());
+    let _ = end_2.with(|_| ());
+    let _ = size_3.with(|_| ());
+    let _ = empty_4.with(|_| ());
+    let _ = data_5.with(|_| ());
+    let _ = cbegin_6.with(|_| ());
+    let _ = cend_7.with(|_| ());
+    let _ = advance_8.with(|_| ());
+    let _ = prev_9.with(|_| ());
+    let _ = npos_10.with(|_| ());
+    let _ = max_name_length_19.with(|_| ());
+    let _ = _S_reps_22.with(|_| ());
 }

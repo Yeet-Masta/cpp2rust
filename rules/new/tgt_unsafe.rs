@@ -76,11 +76,11 @@ fn f15() -> u8 {
 }
 
 fn f16(a0: *mut ::libc::c_void, a1: *mut ::libc::c_void) {
-    let _ = (a0, a1);
+    let _: (*mut ::libc::c_void, *mut ::libc::c_void) = (a0, a1);
 }
 
 fn f17(a0: *mut ::libc::c_void, a1: *mut ::libc::c_void) {
-    let _ = (a0, a1);
+    let _: (*mut ::libc::c_void, *mut ::libc::c_void) = (a0, a1);
 }
 
 unsafe fn f18(a0: *mut ::libc::c_void, a1: usize, a2: usize) {

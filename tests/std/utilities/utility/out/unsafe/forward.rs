@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn test_1() {
+pub unsafe fn test_0() {
     let mut source: i32 = 1;
     let mut target: i32 = source;
     assert!((target) == (1));
@@ -24,7 +22,7 @@ pub struct p9_move_trivially_copyable_Point {
     pub x: i32,
     pub y: i32,
 }
-pub unsafe fn test_2() {
+pub unsafe fn test_1() {
     let mut source: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 1, y: 2 };
     let mut target: p9_move_trivially_copyable_Point = source;
@@ -63,7 +61,7 @@ impl p10_move_constructor_A {
         (*other).value = 0;
     }
 }
-pub unsafe fn test_3() {
+pub unsafe fn test_2() {
     object!(source, p10_move_constructor_A::constructor_1(1));
     object!(
         target,
@@ -86,13 +84,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
+    test_0();
     test_1();
     test_2();
-    test_3();
     return 0;
 }
-pub static mut disable_sized_range_4: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
 impl Constructor<(RvalueRef<Self>,)> for p9_move_trivially_copyable_Point {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
@@ -107,9 +103,4 @@ impl Constructor<(RvalueRef<Self>,)> for p10_move_constructor_A {
         p10_move_constructor_A::constructor_2(__return, RvalueRef::bind(args));
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const disable_sized_range_4);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

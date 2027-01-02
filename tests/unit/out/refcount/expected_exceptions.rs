@@ -97,79 +97,75 @@ thread_local!(
     pub static in_place_0: Value<std_in_place_t> =
         Rc::new(RefCell::new(<std_in_place_t>::default()));
 );
-thread_local!(
-    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn __cpp2rust_construct_2(
+pub fn __cpp2rust_construct_1(
     object: LvalueRef<Obj_1__true_>,
     args: LvalueRef<Const<Obj_1__true_>>,
 ) {
     let object = object.as_pointer();
     let args = args.const_cast();
     {
-        construct_at_3((object).clone(), LvalueRef::bind((args).clone()))
+        construct_at_2((object).clone(), LvalueRef::bind((args).clone()))
     };
 }
-pub fn __cpp2rust_construct_4(
+pub fn __cpp2rust_construct_3(
     object: LvalueRef<Obj_2__true_>,
     args: LvalueRef<Const<Obj_2__true_>>,
 ) {
     let object = object.as_pointer();
     let args = args.const_cast();
     {
-        construct_at_5((object).clone(), LvalueRef::bind((args).clone()))
+        construct_at_4((object).clone(), LvalueRef::bind((args).clone()))
     };
 }
-pub fn __cpp2rust_construct_6(object: LvalueRef<Obj_1__true_>, args: RvalueRef<Obj_1__true_>) {
+pub fn __cpp2rust_construct_5(object: LvalueRef<Obj_1__true_>, args: RvalueRef<Obj_1__true_>) {
     let object = object.as_pointer();
     let args = args.as_pointer();
     {
-        construct_at_7((object).clone(), RvalueRef::bind((args).clone()))
+        construct_at_6((object).clone(), RvalueRef::bind((args).clone()))
     };
 }
-pub fn __cpp2rust_construct_8(object: LvalueRef<Obj_2__true_>, args: RvalueRef<Obj_2__true_>) {
+pub fn __cpp2rust_construct_7(object: LvalueRef<Obj_2__true_>, args: RvalueRef<Obj_2__true_>) {
     let object = object.as_pointer();
     let args = args.as_pointer();
     {
-        construct_at_9((object).clone(), RvalueRef::bind((args).clone()))
+        construct_at_8((object).clone(), RvalueRef::bind((args).clone()))
     };
 }
-pub fn __cpp2rust_construct_10(
+pub fn __cpp2rust_construct_9(
     object: LvalueRef<Obj_1__false_>,
     args: LvalueRef<Const<Obj_1__false_>>,
 ) {
     let object = object.as_pointer();
     let args = args.const_cast();
     {
-        construct_at_11((object).clone(), LvalueRef::bind((args).clone()))
+        construct_at_10((object).clone(), LvalueRef::bind((args).clone()))
     };
 }
-pub fn __cpp2rust_construct_12(object: LvalueRef<Obj_1__false_>, args: RvalueRef<Obj_1__false_>) {
+pub fn __cpp2rust_construct_11(object: LvalueRef<Obj_1__false_>, args: RvalueRef<Obj_1__false_>) {
     let object = object.as_pointer();
     let args = args.as_pointer();
     {
-        construct_at_13((object).clone(), RvalueRef::bind((args).clone()))
+        construct_at_12((object).clone(), RvalueRef::bind((args).clone()))
     };
 }
-pub fn __cpp2rust_construct_14(
+pub fn __cpp2rust_construct_13(
     object: LvalueRef<Obj_2__false_>,
     args: LvalueRef<Const<Obj_2__false_>>,
 ) {
     let object = object.as_pointer();
     let args = args.const_cast();
     {
-        construct_at_15((object).clone(), LvalueRef::bind((args).clone()))
+        construct_at_14((object).clone(), LvalueRef::bind((args).clone()))
     };
 }
-pub fn __cpp2rust_construct_16(object: LvalueRef<Obj_2__false_>, args: RvalueRef<Obj_2__false_>) {
+pub fn __cpp2rust_construct_15(object: LvalueRef<Obj_2__false_>, args: RvalueRef<Obj_2__false_>) {
     let object = object.as_pointer();
     let args = args.as_pointer();
     {
-        construct_at_17((object).clone(), RvalueRef::bind((args).clone()))
+        construct_at_16((object).clone(), RvalueRef::bind((args).clone()))
     };
 }
-pub fn __invoke_18(
+pub fn __invoke_17(
     __return: Ptr<Obj_1__true_>,
     f: RvalueRef<FnPtr<fn(Ptr<Obj_1__true_>, RvalueRef<Obj_1__true_>)>>,
     args: RvalueRef<Obj_1__true_>,
@@ -185,7 +181,7 @@ pub fn __invoke_18(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_19(
+pub fn __invoke_18(
     __return: Ptr<Obj_2__true_>,
     f: RvalueRef<FnPtr<fn(Ptr<Obj_2__true_>, LvalueRef<Const<Obj_2__true_>>)>>,
     args: LvalueRef<Obj_2__true_>,
@@ -201,7 +197,7 @@ pub fn __invoke_19(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_20(
+pub fn __invoke_19(
     __return: Ptr<Obj_1__false_>,
     f: RvalueRef<FnPtr<fn(Ptr<Obj_1__false_>, RvalueRef<Obj_1__false_>)>>,
     args: RvalueRef<Obj_1__false_>,
@@ -217,7 +213,7 @@ pub fn __invoke_20(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_21(
+pub fn __invoke_20(
     __return: Ptr<Obj_2__true_>,
     f: RvalueRef<FnPtr<fn(Ptr<Obj_2__true_>, LvalueRef<Const<Obj_2__true_>>)>>,
     args: LvalueRef<Obj_2__true_>,
@@ -233,7 +229,7 @@ pub fn __invoke_21(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_22(
+pub fn __invoke_21(
     __return: Ptr<Obj_1__true_>,
     f: RvalueRef<FnPtr<fn(Ptr<Obj_1__true_>, RvalueRef<Obj_1__true_>)>>,
     args: RvalueRef<Obj_1__true_>,
@@ -249,7 +245,7 @@ pub fn __invoke_22(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_23(
+pub fn __invoke_22(
     __return: Ptr<Obj_2__false_>,
     f: RvalueRef<FnPtr<fn(Ptr<Obj_2__false_>, LvalueRef<Const<Obj_2__false_>>)>>,
     args: LvalueRef<Obj_2__false_>,
@@ -306,7 +302,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         let args = args.as_pointer();
         std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___false_::constructor_4_3(
             field_ptr!(this, __base),
-            unexpect_24.with(|rc| *rc.borrow()),
+            unexpect_23.with(|rc| *rc.borrow()),
             RvalueRef::bind((args).clone()),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -326,7 +322,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         let args = args.as_pointer();
         std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___false_::constructor_4_4(
             field_ptr!(this, __base),
-            unexpect_24.with(|rc| *rc.borrow()),
+            unexpect_23.with(|rc| *rc.borrow()),
             RvalueRef::bind((args).clone()),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -384,21 +380,21 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
     }
 }
 thread_local!(
-    static trivial__26: Value<bool> = Rc::new(RefCell::new((false) && (false)));
+    static trivial__25: Value<bool> = Rc::new(RefCell::new((false) && (false)));
 );
 thread_local!(
-    static copies__29: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static copies__28: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static moves__32: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static moves__31: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static copy_assigns__35: Value<bool> = Rc::new(RefCell::new(
+    static copy_assigns__34: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
 thread_local!(
-    static move_assigns__40: Value<bool> = Rc::new(RefCell::new(
+    static move_assigns__39: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (true)),
     ));
 );
@@ -430,11 +426,11 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         if { std_expected_Obj_1__true___Obj_2__true__::has_value(LvalueRef::bind((other).clone())) }
         {
             {
-                std_expected_Obj_1__true___Obj_2__true__::construct_value_61_const_struct_Obj_1__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_25::value_(field_ptr!(field_ptr!(other , __base) , anon_25) ) ).clone() ) , )
+                std_expected_Obj_1__true___Obj_2__true__::construct_value_61_const_struct_Obj_1__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_24::value_(field_ptr!(field_ptr!(other , __base) , anon_24) ) ).clone() ) , )
             };
         } else {
             {
-                std_expected_Obj_1__true___Obj_2__true__::construct_error_62_const_struct_Obj_2__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_25::error_(field_ptr!(field_ptr!(other , __base) , anon_25) ) ).clone() ) , )
+                std_expected_Obj_1__true___Obj_2__true__::construct_error_62_const_struct_Obj_2__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_24::error_(field_ptr!(field_ptr!(other , __base) , anon_24) ) ).clone() ) , )
             };
         }
     }
@@ -450,9 +446,9 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
             })
         {
             swap(
-                ((anon_25::value_(field_ptr!(field_ptr!(this, __base), anon_25))).clone())
+                ((anon_24::value_(field_ptr!(field_ptr!(this, __base), anon_24))).clone())
                     .bind_lvalue(),
-                ((anon_25::value_(field_ptr!(field_ptr!(other, __base), anon_25))).clone())
+                ((anon_24::value_(field_ptr!(field_ptr!(other, __base), anon_24))).clone())
                     .bind_lvalue(),
             );
         } else if (!({
@@ -461,9 +457,9 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
             std_expected_Obj_1__true___Obj_2__true__::has_value(LvalueRef::bind((other).clone()))
         })) {
             swap(
-                ((anon_25::error_(field_ptr!(field_ptr!(this, __base), anon_25))).clone())
+                ((anon_24::error_(field_ptr!(field_ptr!(this, __base), anon_24))).clone())
                     .bind_lvalue(),
-                ((anon_25::error_(field_ptr!(field_ptr!(other, __base), anon_25))).clone())
+                ((anon_24::error_(field_ptr!(field_ptr!(other, __base), anon_24))).clone())
                     .bind_lvalue(),
             );
         } else if !({
@@ -479,7 +475,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
             object!(
                 error,
                 Obj_2__true_::constructor_3(RvalueRef::bind(
-                    (anon_25::error_(field_ptr!(field_ptr!(other, __base), anon_25))).clone()
+                    (anon_24::error_(field_ptr!(field_ptr!(other, __base), anon_24))).clone()
                 ))
             );
             {
@@ -490,7 +486,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
                     std_expected_Obj_1__true___Obj_2__true__::construct_value_61_struct_Obj_1__true_(
                         LvalueRef::bind((other).clone()),
                         RvalueRef::bind(
-                            (anon_25::value_(field_ptr!(field_ptr!(this, __base), anon_25)))
+                            (anon_24::value_(field_ptr!(field_ptr!(this, __base), anon_24)))
                                 .clone(),
                         ),
                     )
@@ -519,7 +515,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
     }
     pub fn operator_arrow_25(this: LvalueRef<Const<Self>>) -> Ptr<Obj_1__true_> {
         let this = this.const_cast();
-        return (anon_25::value_(field_ptr!(field_ptr!(this, __base), anon_25))).clone();
+        return (anon_24::value_(field_ptr!(field_ptr!(this, __base), anon_24))).clone();
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
@@ -534,7 +530,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
     pub fn error_37(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Obj_2__true_>> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            (anon_25::error_(field_ptr!(field_ptr!(this, __base), anon_25))).clone(),
+            (anon_24::error_(field_ptr!(field_ptr!(this, __base), anon_24))).clone(),
         );
     }
     fn clear(this: LvalueRef<Self>) {
@@ -545,13 +541,13 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         if (state as i32) == (std_cpp2rust_expected_state_cpp2rust_expected_value as i32) {
             {
                 <Obj_1__true_ as Destructible>::destroy(LvalueRef::bind(
-                    (anon_25::value_(field_ptr!(field_ptr!(this, __base), anon_25))).clone(),
+                    (anon_24::value_(field_ptr!(field_ptr!(this, __base), anon_24))).clone(),
                 ))
             };
         } else {
             {
                 <Obj_2__true_ as Destructible>::destroy(LvalueRef::bind(
-                    (anon_25::error_(field_ptr!(field_ptr!(this, __base), anon_25))).clone(),
+                    (anon_24::error_(field_ptr!(field_ptr!(this, __base), anon_24))).clone(),
                 ))
             };
         }
@@ -568,7 +564,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
                 __return.clone(),
                 in_place_0.with(|rc| *rc.borrow()),
                 LvalueRef::bind(
-                    (anon_25::value_(field_ptr!(field_ptr!(this, __base), anon_25))).clone(),
+                    (anon_24::value_(field_ptr!(field_ptr!(this, __base), anon_24))).clone(),
                 ),
             );
             return;
@@ -578,7 +574,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
             <std_cpp2rust_invoke_error_t>::default(),
             RvalueRef::bind((f).clone()),
             LvalueRef::bind(
-                (anon_25::error_(field_ptr!(field_ptr!(this, __base), anon_25))).clone(),
+                (anon_24::error_(field_ptr!(field_ptr!(this, __base), anon_24))).clone(),
             ),
         );
         return;
@@ -596,16 +592,16 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
                 <std_cpp2rust_invoke_value_t>::default(),
                 RvalueRef::bind((f).clone()),
                 RvalueRef::bind(
-                    (anon_25::value_(field_ptr!(field_ptr!(this, __base), anon_25))).clone(),
+                    (anon_24::value_(field_ptr!(field_ptr!(this, __base), anon_24))).clone(),
                 ),
             );
             return;
         }
         std_expected_Obj_1__true___Obj_2__true__::constructor_12_4(
             __return.clone(),
-            unexpect_24.with(|rc| *rc.borrow()),
+            unexpect_23.with(|rc| *rc.borrow()),
             RvalueRef::bind(
-                (anon_25::error_(field_ptr!(field_ptr!(this, __base), anon_25))).clone(),
+                (anon_24::error_(field_ptr!(field_ptr!(this, __base), anon_24))).clone(),
             ),
         );
         return;
@@ -617,9 +613,9 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         let this = this.as_pointer();
         let args = args.const_cast();
         {
-            __cpp2rust_construct_2(
+            __cpp2rust_construct_1(
                 LvalueRef::bind(
-                    (anon_25::value_(field_ptr!(field_ptr!(this, __base), anon_25))).clone(),
+                    (anon_24::value_(field_ptr!(field_ptr!(this, __base), anon_24))).clone(),
                 ),
                 LvalueRef::bind((args).clone()),
             )
@@ -634,9 +630,9 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         let this = this.as_pointer();
         let args = args.as_pointer();
         {
-            __cpp2rust_construct_6(
+            __cpp2rust_construct_5(
                 LvalueRef::bind(
-                    (anon_25::value_(field_ptr!(field_ptr!(this, __base), anon_25))).clone(),
+                    (anon_24::value_(field_ptr!(field_ptr!(this, __base), anon_24))).clone(),
                 ),
                 RvalueRef::bind((args).clone()),
             )
@@ -651,9 +647,9 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         let this = this.as_pointer();
         let args = args.const_cast();
         {
-            __cpp2rust_construct_4(
+            __cpp2rust_construct_3(
                 LvalueRef::bind(
-                    (anon_25::error_(field_ptr!(field_ptr!(this, __base), anon_25))).clone(),
+                    (anon_24::error_(field_ptr!(field_ptr!(this, __base), anon_24))).clone(),
                 ),
                 LvalueRef::bind((args).clone()),
             )
@@ -668,9 +664,9 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         let this = this.as_pointer();
         let args = args.as_pointer();
         {
-            __cpp2rust_construct_8(
+            __cpp2rust_construct_7(
                 LvalueRef::bind(
-                    (anon_25::error_(field_ptr!(field_ptr!(this, __base), anon_25))).clone(),
+                    (anon_24::error_(field_ptr!(field_ptr!(this, __base), anon_24))).clone(),
                 ),
                 RvalueRef::bind((args).clone()),
             )
@@ -685,7 +681,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         let this = this.as_pointer();
         let value = value.const_cast();
         if { std_expected_Obj_1__true___Obj_2__true__::has_value(LvalueRef::bind(this.clone())) } {
-            assign!(*anon_25::value_(field_ptr!(field_ptr!(this, __base), anon_25)) = value);
+            assign!(*anon_24::value_(field_ptr!(field_ptr!(this, __base), anon_24)) = value);
         } else {
             {
                 object!(
@@ -709,7 +705,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         let value = value.as_pointer();
         if { std_expected_Obj_1__true___Obj_2__true__::has_value(LvalueRef::bind(this.clone())) } {
             assign!(
-                *anon_25::value_(field_ptr!(field_ptr!(this, __base), anon_25)) = RvalueRef(value)
+                *anon_24::value_(field_ptr!(field_ptr!(this, __base), anon_24)) = RvalueRef(value)
             );
         } else {
             {
@@ -731,7 +727,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         let error = error.const_cast();
         if !({ std_expected_Obj_1__true___Obj_2__true__::has_value(LvalueRef::bind(this.clone())) })
         {
-            assign!(*anon_25::error_(field_ptr!(field_ptr!(this, __base), anon_25)) = error);
+            assign!(*anon_24::error_(field_ptr!(field_ptr!(this, __base), anon_24)) = error);
         } else {
             {
                 object!(
@@ -756,7 +752,7 @@ impl std_expected_Obj_1__true___Obj_2__true__ {
         if !({ std_expected_Obj_1__true___Obj_2__true__::has_value(LvalueRef::bind(this.clone())) })
         {
             assign!(
-                *anon_25::error_(field_ptr!(field_ptr!(this, __base), anon_25)) = RvalueRef(error)
+                *anon_24::error_(field_ptr!(field_ptr!(this, __base), anon_24)) = RvalueRef(error)
             );
         } else {
             {
@@ -784,11 +780,11 @@ impl CopyAssignable for std_expected_Obj_1__true___Obj_2__true__ {
         if { std_expected_Obj_1__true___Obj_2__true__::has_value(LvalueRef::bind((other).clone())) }
         {
             {
-                std_expected_Obj_1__true___Obj_2__true__::assign_value_64_const_struct_Obj_1__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_25::value_(field_ptr!(field_ptr!(other , __base) , anon_25) ) ).clone() ) , )
+                std_expected_Obj_1__true___Obj_2__true__::assign_value_64_const_struct_Obj_1__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_24::value_(field_ptr!(field_ptr!(other , __base) , anon_24) ) ).clone() ) , )
             };
         } else {
             {
-                std_expected_Obj_1__true___Obj_2__true__::assign_error_65_const_struct_Obj_2__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_25::error_(field_ptr!(field_ptr!(other , __base) , anon_25) ) ).clone() ) , )
+                std_expected_Obj_1__true___Obj_2__true__::assign_error_65_const_struct_Obj_2__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_24::error_(field_ptr!(field_ptr!(other , __base) , anon_24) ) ).clone() ) , )
             };
         }
         return LvalueRef::bind((this).clone());
@@ -811,7 +807,7 @@ impl MoveAssignable for std_expected_Obj_1__true___Obj_2__true__ {
                 std_expected_Obj_1__true___Obj_2__true__::assign_value_64_struct_Obj_1__true_(
                     LvalueRef::bind(this.clone()),
                     RvalueRef::bind(
-                        (anon_25::value_(field_ptr!(field_ptr!(other, __base), anon_25))).clone(),
+                        (anon_24::value_(field_ptr!(field_ptr!(other, __base), anon_24))).clone(),
                     ),
                 )
             };
@@ -820,7 +816,7 @@ impl MoveAssignable for std_expected_Obj_1__true___Obj_2__true__ {
                 std_expected_Obj_1__true___Obj_2__true__::assign_error_65_struct_Obj_2__true_(
                     LvalueRef::bind(this.clone()),
                     RvalueRef::bind(
-                        (anon_25::error_(field_ptr!(field_ptr!(other, __base), anon_25))).clone(),
+                        (anon_24::error_(field_ptr!(field_ptr!(other, __base), anon_24))).clone(),
                     ),
                 )
             };
@@ -869,7 +865,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         let args = args.as_pointer();
         std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true___false_::constructor_4_3(
             field_ptr!(this, __base),
-            unexpect_24.with(|rc| *rc.borrow()),
+            unexpect_23.with(|rc| *rc.borrow()),
             RvalueRef::bind((args).clone()),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -889,7 +885,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         let args = args.as_pointer();
         std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true___false_::constructor_4_4(
             field_ptr!(this, __base),
-            unexpect_24.with(|rc| *rc.borrow()),
+            unexpect_23.with(|rc| *rc.borrow()),
             RvalueRef::bind((args).clone()),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -947,21 +943,21 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
     }
 }
 thread_local!(
-    static trivial__44: Value<bool> = Rc::new(RefCell::new((false) && (false)));
+    static trivial__43: Value<bool> = Rc::new(RefCell::new((false) && (false)));
 );
 thread_local!(
-    static copies__46: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static copies__45: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static moves__48: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static moves__47: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static copy_assigns__50: Value<bool> = Rc::new(RefCell::new(
+    static copy_assigns__49: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((false) || (true)),
     ));
 );
 thread_local!(
-    static move_assigns__53: Value<bool> = Rc::new(RefCell::new(
+    static move_assigns__52: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((false) || (true)),
     ));
 );
@@ -993,11 +989,11 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
             std_expected_Obj_1__false___Obj_2__true__::has_value(LvalueRef::bind((other).clone()))
         } {
             {
-                std_expected_Obj_1__false___Obj_2__true__::construct_value_61_const_struct_Obj_1__false__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_43::value_(field_ptr!(field_ptr!(other , __base) , anon_43) ) ).clone() ) , )
+                std_expected_Obj_1__false___Obj_2__true__::construct_value_61_const_struct_Obj_1__false__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_42::value_(field_ptr!(field_ptr!(other , __base) , anon_42) ) ).clone() ) , )
             };
         } else {
             {
-                std_expected_Obj_1__false___Obj_2__true__::construct_error_62_const_struct_Obj_2__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_43::error_(field_ptr!(field_ptr!(other , __base) , anon_43) ) ).clone() ) , )
+                std_expected_Obj_1__false___Obj_2__true__::construct_error_62_const_struct_Obj_2__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_42::error_(field_ptr!(field_ptr!(other , __base) , anon_42) ) ).clone() ) , )
             };
         }
     }
@@ -1015,9 +1011,9 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
             })
         {
             swap(
-                ((anon_43::value_(field_ptr!(field_ptr!(this, __base), anon_43))).clone())
+                ((anon_42::value_(field_ptr!(field_ptr!(this, __base), anon_42))).clone())
                     .bind_lvalue(),
-                ((anon_43::value_(field_ptr!(field_ptr!(other, __base), anon_43))).clone())
+                ((anon_42::value_(field_ptr!(field_ptr!(other, __base), anon_42))).clone())
                     .bind_lvalue(),
             );
         } else if (!({
@@ -1026,9 +1022,9 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
             std_expected_Obj_1__false___Obj_2__true__::has_value(LvalueRef::bind((other).clone()))
         })) {
             swap(
-                ((anon_43::error_(field_ptr!(field_ptr!(this, __base), anon_43))).clone())
+                ((anon_42::error_(field_ptr!(field_ptr!(this, __base), anon_42))).clone())
                     .bind_lvalue(),
-                ((anon_43::error_(field_ptr!(field_ptr!(other, __base), anon_43))).clone())
+                ((anon_42::error_(field_ptr!(field_ptr!(other, __base), anon_42))).clone())
                     .bind_lvalue(),
             );
         } else if !({
@@ -1044,7 +1040,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
             object!(
                 error,
                 Obj_2__true_::constructor_3(RvalueRef::bind(
-                    (anon_43::error_(field_ptr!(field_ptr!(other, __base), anon_43))).clone()
+                    (anon_42::error_(field_ptr!(field_ptr!(other, __base), anon_42))).clone()
                 ))
             );
             {
@@ -1052,7 +1048,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
             };
             match ::libcc2rs::catch::<()>(&["..."], || {
                 {
-                    std_expected_Obj_1__false___Obj_2__true__::construct_value_61_struct_Obj_1__false_ ( LvalueRef::bind((other ).clone()) , RvalueRef ::bind ( (anon_43::value_(field_ptr!(field_ptr!(this , __base) , anon_43) ) ).clone() ) , )
+                    std_expected_Obj_1__false___Obj_2__true__::construct_value_61_struct_Obj_1__false_ ( LvalueRef::bind((other ).clone()) , RvalueRef ::bind ( (anon_42::value_(field_ptr!(field_ptr!(this , __base) , anon_42) ) ).clone() ) , )
                 };
                 ::libcc2rs::Flow::Next
             }) {
@@ -1078,7 +1074,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
     }
     pub fn operator_arrow_25(this: LvalueRef<Const<Self>>) -> Ptr<Obj_1__false_> {
         let this = this.const_cast();
-        return (anon_43::value_(field_ptr!(field_ptr!(this, __base), anon_43))).clone();
+        return (anon_42::value_(field_ptr!(field_ptr!(this, __base), anon_42))).clone();
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
@@ -1093,7 +1089,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
     pub fn error_37(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Obj_2__true_>> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            (anon_43::error_(field_ptr!(field_ptr!(this, __base), anon_43))).clone(),
+            (anon_42::error_(field_ptr!(field_ptr!(this, __base), anon_42))).clone(),
         );
     }
     fn clear(this: LvalueRef<Self>) {
@@ -1104,13 +1100,13 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         if (state as i32) == (std_cpp2rust_expected_state_cpp2rust_expected_value as i32) {
             {
                 <Obj_1__false_ as Destructible>::destroy(LvalueRef::bind(
-                    (anon_43::value_(field_ptr!(field_ptr!(this, __base), anon_43))).clone(),
+                    (anon_42::value_(field_ptr!(field_ptr!(this, __base), anon_42))).clone(),
                 ))
             };
         } else {
             {
                 <Obj_2__true_ as Destructible>::destroy(LvalueRef::bind(
-                    (anon_43::error_(field_ptr!(field_ptr!(this, __base), anon_43))).clone(),
+                    (anon_42::error_(field_ptr!(field_ptr!(this, __base), anon_42))).clone(),
                 ))
             };
         }
@@ -1127,7 +1123,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
                 __return.clone(),
                 in_place_0.with(|rc| *rc.borrow()),
                 LvalueRef::bind(
-                    (anon_43::value_(field_ptr!(field_ptr!(this, __base), anon_43))).clone(),
+                    (anon_42::value_(field_ptr!(field_ptr!(this, __base), anon_42))).clone(),
                 ),
             );
             return;
@@ -1137,7 +1133,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
             <std_cpp2rust_invoke_error_t>::default(),
             RvalueRef::bind((f).clone()),
             LvalueRef::bind(
-                (anon_43::error_(field_ptr!(field_ptr!(this, __base), anon_43))).clone(),
+                (anon_42::error_(field_ptr!(field_ptr!(this, __base), anon_42))).clone(),
             ),
         );
         return;
@@ -1155,16 +1151,16 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
                 <std_cpp2rust_invoke_value_t>::default(),
                 RvalueRef::bind((f).clone()),
                 RvalueRef::bind(
-                    (anon_43::value_(field_ptr!(field_ptr!(this, __base), anon_43))).clone(),
+                    (anon_42::value_(field_ptr!(field_ptr!(this, __base), anon_42))).clone(),
                 ),
             );
             return;
         }
         std_expected_Obj_1__false___Obj_2__true__::constructor_12_4(
             __return.clone(),
-            unexpect_24.with(|rc| *rc.borrow()),
+            unexpect_23.with(|rc| *rc.borrow()),
             RvalueRef::bind(
-                (anon_43::error_(field_ptr!(field_ptr!(this, __base), anon_43))).clone(),
+                (anon_42::error_(field_ptr!(field_ptr!(this, __base), anon_42))).clone(),
             ),
         );
         return;
@@ -1176,9 +1172,9 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         let this = this.as_pointer();
         let args = args.const_cast();
         {
-            __cpp2rust_construct_10(
+            __cpp2rust_construct_9(
                 LvalueRef::bind(
-                    (anon_43::value_(field_ptr!(field_ptr!(this, __base), anon_43))).clone(),
+                    (anon_42::value_(field_ptr!(field_ptr!(this, __base), anon_42))).clone(),
                 ),
                 LvalueRef::bind((args).clone()),
             )
@@ -1193,9 +1189,9 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         let this = this.as_pointer();
         let args = args.as_pointer();
         {
-            __cpp2rust_construct_12(
+            __cpp2rust_construct_11(
                 LvalueRef::bind(
-                    (anon_43::value_(field_ptr!(field_ptr!(this, __base), anon_43))).clone(),
+                    (anon_42::value_(field_ptr!(field_ptr!(this, __base), anon_42))).clone(),
                 ),
                 RvalueRef::bind((args).clone()),
             )
@@ -1210,9 +1206,9 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         let this = this.as_pointer();
         let args = args.const_cast();
         {
-            __cpp2rust_construct_4(
+            __cpp2rust_construct_3(
                 LvalueRef::bind(
-                    (anon_43::error_(field_ptr!(field_ptr!(this, __base), anon_43))).clone(),
+                    (anon_42::error_(field_ptr!(field_ptr!(this, __base), anon_42))).clone(),
                 ),
                 LvalueRef::bind((args).clone()),
             )
@@ -1227,9 +1223,9 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         let this = this.as_pointer();
         let args = args.as_pointer();
         {
-            __cpp2rust_construct_8(
+            __cpp2rust_construct_7(
                 LvalueRef::bind(
-                    (anon_43::error_(field_ptr!(field_ptr!(this, __base), anon_43))).clone(),
+                    (anon_42::error_(field_ptr!(field_ptr!(this, __base), anon_42))).clone(),
                 ),
                 RvalueRef::bind((args).clone()),
             )
@@ -1244,13 +1240,13 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         let this = this.as_pointer();
         let value = value.const_cast();
         if { std_expected_Obj_1__false___Obj_2__true__::has_value(LvalueRef::bind(this.clone())) } {
-            assign!(*anon_43::value_(field_ptr!(field_ptr!(this, __base), anon_43)) = value);
+            assign!(*anon_42::value_(field_ptr!(field_ptr!(this, __base), anon_42)) = value);
         } else {
             {
                 object!(
                     saved,
                     Obj_2__true_::constructor_3(RvalueRef::bind(
-                        (anon_43::error_(field_ptr!(field_ptr!(this, __base), anon_43))).clone()
+                        (anon_42::error_(field_ptr!(field_ptr!(this, __base), anon_42))).clone()
                     ))
                 );
                 {
@@ -1282,14 +1278,14 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         let value = value.as_pointer();
         if { std_expected_Obj_1__false___Obj_2__true__::has_value(LvalueRef::bind(this.clone())) } {
             assign!(
-                *anon_43::value_(field_ptr!(field_ptr!(this, __base), anon_43)) = RvalueRef(value)
+                *anon_42::value_(field_ptr!(field_ptr!(this, __base), anon_42)) = RvalueRef(value)
             );
         } else {
             {
                 object!(
                     saved,
                     Obj_2__true_::constructor_3(RvalueRef::bind(
-                        (anon_43::error_(field_ptr!(field_ptr!(this, __base), anon_43))).clone()
+                        (anon_42::error_(field_ptr!(field_ptr!(this, __base), anon_42))).clone()
                     ))
                 );
                 {
@@ -1322,7 +1318,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
         if !({
             std_expected_Obj_1__false___Obj_2__true__::has_value(LvalueRef::bind(this.clone()))
         }) {
-            assign!(*anon_43::error_(field_ptr!(field_ptr!(this, __base), anon_43)) = error);
+            assign!(*anon_42::error_(field_ptr!(field_ptr!(this, __base), anon_42)) = error);
         } else {
             {
                 object!(
@@ -1345,7 +1341,7 @@ impl std_expected_Obj_1__false___Obj_2__true__ {
             std_expected_Obj_1__false___Obj_2__true__::has_value(LvalueRef::bind(this.clone()))
         }) {
             assign!(
-                *anon_43::error_(field_ptr!(field_ptr!(this, __base), anon_43)) = RvalueRef(error)
+                *anon_42::error_(field_ptr!(field_ptr!(this, __base), anon_42)) = RvalueRef(error)
             );
         } else {
             {
@@ -1374,11 +1370,11 @@ impl CopyAssignable for std_expected_Obj_1__false___Obj_2__true__ {
             std_expected_Obj_1__false___Obj_2__true__::has_value(LvalueRef::bind((other).clone()))
         } {
             {
-                std_expected_Obj_1__false___Obj_2__true__::assign_value_64_const_struct_Obj_1__false__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_43::value_(field_ptr!(field_ptr!(other , __base) , anon_43) ) ).clone() ) , )
+                std_expected_Obj_1__false___Obj_2__true__::assign_value_64_const_struct_Obj_1__false__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_42::value_(field_ptr!(field_ptr!(other , __base) , anon_42) ) ).clone() ) , )
             };
         } else {
             {
-                std_expected_Obj_1__false___Obj_2__true__::assign_error_65_const_struct_Obj_2__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_43::error_(field_ptr!(field_ptr!(other , __base) , anon_43) ) ).clone() ) , )
+                std_expected_Obj_1__false___Obj_2__true__::assign_error_65_const_struct_Obj_2__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_42::error_(field_ptr!(field_ptr!(other , __base) , anon_42) ) ).clone() ) , )
             };
         }
         return LvalueRef::bind((this).clone());
@@ -1401,7 +1397,7 @@ impl MoveAssignable for std_expected_Obj_1__false___Obj_2__true__ {
                 std_expected_Obj_1__false___Obj_2__true__::assign_value_64_struct_Obj_1__false_(
                     LvalueRef::bind(this.clone()),
                     RvalueRef::bind(
-                        (anon_43::value_(field_ptr!(field_ptr!(other, __base), anon_43))).clone(),
+                        (anon_42::value_(field_ptr!(field_ptr!(other, __base), anon_42))).clone(),
                     ),
                 )
             };
@@ -1410,7 +1406,7 @@ impl MoveAssignable for std_expected_Obj_1__false___Obj_2__true__ {
                 std_expected_Obj_1__false___Obj_2__true__::assign_error_65_struct_Obj_2__true_(
                     LvalueRef::bind(this.clone()),
                     RvalueRef::bind(
-                        (anon_43::error_(field_ptr!(field_ptr!(other, __base), anon_43))).clone(),
+                        (anon_42::error_(field_ptr!(field_ptr!(other, __base), anon_42))).clone(),
                     ),
                 )
             };
@@ -1459,7 +1455,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         let args = args.as_pointer();
         std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false___false_::constructor_4_3(
             field_ptr!(this, __base),
-            unexpect_24.with(|rc| *rc.borrow()),
+            unexpect_23.with(|rc| *rc.borrow()),
             RvalueRef::bind((args).clone()),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1479,7 +1475,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         let args = args.as_pointer();
         std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false___false_::constructor_4_4(
             field_ptr!(this, __base),
-            unexpect_24.with(|rc| *rc.borrow()),
+            unexpect_23.with(|rc| *rc.borrow()),
             RvalueRef::bind((args).clone()),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1537,21 +1533,21 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
     }
 }
 thread_local!(
-    static trivial__56: Value<bool> = Rc::new(RefCell::new((false) && (false)));
+    static trivial__55: Value<bool> = Rc::new(RefCell::new((false) && (false)));
 );
 thread_local!(
-    static copies__58: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static copies__57: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static moves__60: Value<bool> = Rc::new(RefCell::new((true) && (true)));
+    static moves__59: Value<bool> = Rc::new(RefCell::new((true) && (true)));
 );
 thread_local!(
-    static copy_assigns__62: Value<bool> = Rc::new(RefCell::new(
+    static copy_assigns__61: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (false)),
     ));
 );
 thread_local!(
-    static move_assigns__65: Value<bool> = Rc::new(RefCell::new(
+    static move_assigns__64: Value<bool> = Rc::new(RefCell::new(
         (true) && (true) && (true) && ((true) || (false)),
     ));
 );
@@ -1583,11 +1579,11 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
             std_expected_Obj_1__true___Obj_2__false__::has_value(LvalueRef::bind((other).clone()))
         } {
             {
-                std_expected_Obj_1__true___Obj_2__false__::construct_value_61_const_struct_Obj_1__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_55::value_(field_ptr!(field_ptr!(other , __base) , anon_55) ) ).clone() ) , )
+                std_expected_Obj_1__true___Obj_2__false__::construct_value_61_const_struct_Obj_1__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_54::value_(field_ptr!(field_ptr!(other , __base) , anon_54) ) ).clone() ) , )
             };
         } else {
             {
-                std_expected_Obj_1__true___Obj_2__false__::construct_error_62_const_struct_Obj_2__false__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_55::error_(field_ptr!(field_ptr!(other , __base) , anon_55) ) ).clone() ) , )
+                std_expected_Obj_1__true___Obj_2__false__::construct_error_62_const_struct_Obj_2__false__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_54::error_(field_ptr!(field_ptr!(other , __base) , anon_54) ) ).clone() ) , )
             };
         }
     }
@@ -1605,9 +1601,9 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
             })
         {
             swap(
-                ((anon_55::value_(field_ptr!(field_ptr!(this, __base), anon_55))).clone())
+                ((anon_54::value_(field_ptr!(field_ptr!(this, __base), anon_54))).clone())
                     .bind_lvalue(),
-                ((anon_55::value_(field_ptr!(field_ptr!(other, __base), anon_55))).clone())
+                ((anon_54::value_(field_ptr!(field_ptr!(other, __base), anon_54))).clone())
                     .bind_lvalue(),
             );
         } else if (!({
@@ -1616,9 +1612,9 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
             std_expected_Obj_1__true___Obj_2__false__::has_value(LvalueRef::bind((other).clone()))
         })) {
             swap(
-                ((anon_55::error_(field_ptr!(field_ptr!(this, __base), anon_55))).clone())
+                ((anon_54::error_(field_ptr!(field_ptr!(this, __base), anon_54))).clone())
                     .bind_lvalue(),
-                ((anon_55::error_(field_ptr!(field_ptr!(other, __base), anon_55))).clone())
+                ((anon_54::error_(field_ptr!(field_ptr!(other, __base), anon_54))).clone())
                     .bind_lvalue(),
             );
         } else if !({
@@ -1634,7 +1630,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
             object!(
                 value,
                 Obj_1__true_::constructor_3(RvalueRef::bind(
-                    (anon_55::value_(field_ptr!(field_ptr!(this, __base), anon_55))).clone()
+                    (anon_54::value_(field_ptr!(field_ptr!(this, __base), anon_54))).clone()
                 ))
             );
             {
@@ -1642,7 +1638,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
             };
             match ::libcc2rs::catch::<()>(&["..."], || {
                 {
-                    std_expected_Obj_1__true___Obj_2__false__::construct_error_62_struct_Obj_2__false_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (anon_55::error_(field_ptr!(field_ptr!(other , __base) , anon_55) ) ).clone() ) , )
+                    std_expected_Obj_1__true___Obj_2__false__::construct_error_62_struct_Obj_2__false_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (anon_54::error_(field_ptr!(field_ptr!(other , __base) , anon_54) ) ).clone() ) , )
                 };
                 ::libcc2rs::Flow::Next
             }) {
@@ -1668,7 +1664,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
     }
     pub fn operator_arrow_25(this: LvalueRef<Const<Self>>) -> Ptr<Obj_1__true_> {
         let this = this.const_cast();
-        return (anon_55::value_(field_ptr!(field_ptr!(this, __base), anon_55))).clone();
+        return (anon_54::value_(field_ptr!(field_ptr!(this, __base), anon_54))).clone();
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
@@ -1683,7 +1679,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
     pub fn error_37(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Obj_2__false_>> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            (anon_55::error_(field_ptr!(field_ptr!(this, __base), anon_55))).clone(),
+            (anon_54::error_(field_ptr!(field_ptr!(this, __base), anon_54))).clone(),
         );
     }
     fn clear(this: LvalueRef<Self>) {
@@ -1694,13 +1690,13 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         if (state as i32) == (std_cpp2rust_expected_state_cpp2rust_expected_value as i32) {
             {
                 <Obj_1__true_ as Destructible>::destroy(LvalueRef::bind(
-                    (anon_55::value_(field_ptr!(field_ptr!(this, __base), anon_55))).clone(),
+                    (anon_54::value_(field_ptr!(field_ptr!(this, __base), anon_54))).clone(),
                 ))
             };
         } else {
             {
                 <Obj_2__false_ as Destructible>::destroy(LvalueRef::bind(
-                    (anon_55::error_(field_ptr!(field_ptr!(this, __base), anon_55))).clone(),
+                    (anon_54::error_(field_ptr!(field_ptr!(this, __base), anon_54))).clone(),
                 ))
             };
         }
@@ -1717,7 +1713,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
                 __return.clone(),
                 in_place_0.with(|rc| *rc.borrow()),
                 LvalueRef::bind(
-                    (anon_55::value_(field_ptr!(field_ptr!(this, __base), anon_55))).clone(),
+                    (anon_54::value_(field_ptr!(field_ptr!(this, __base), anon_54))).clone(),
                 ),
             );
             return;
@@ -1727,7 +1723,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
             <std_cpp2rust_invoke_error_t>::default(),
             RvalueRef::bind((f).clone()),
             LvalueRef::bind(
-                (anon_55::error_(field_ptr!(field_ptr!(this, __base), anon_55))).clone(),
+                (anon_54::error_(field_ptr!(field_ptr!(this, __base), anon_54))).clone(),
             ),
         );
         return;
@@ -1745,16 +1741,16 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
                 <std_cpp2rust_invoke_value_t>::default(),
                 RvalueRef::bind((f).clone()),
                 RvalueRef::bind(
-                    (anon_55::value_(field_ptr!(field_ptr!(this, __base), anon_55))).clone(),
+                    (anon_54::value_(field_ptr!(field_ptr!(this, __base), anon_54))).clone(),
                 ),
             );
             return;
         }
         std_expected_Obj_1__true___Obj_2__false__::constructor_12_4(
             __return.clone(),
-            unexpect_24.with(|rc| *rc.borrow()),
+            unexpect_23.with(|rc| *rc.borrow()),
             RvalueRef::bind(
-                (anon_55::error_(field_ptr!(field_ptr!(this, __base), anon_55))).clone(),
+                (anon_54::error_(field_ptr!(field_ptr!(this, __base), anon_54))).clone(),
             ),
         );
         return;
@@ -1766,9 +1762,9 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         let this = this.as_pointer();
         let args = args.const_cast();
         {
-            __cpp2rust_construct_2(
+            __cpp2rust_construct_1(
                 LvalueRef::bind(
-                    (anon_55::value_(field_ptr!(field_ptr!(this, __base), anon_55))).clone(),
+                    (anon_54::value_(field_ptr!(field_ptr!(this, __base), anon_54))).clone(),
                 ),
                 LvalueRef::bind((args).clone()),
             )
@@ -1783,9 +1779,9 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         let this = this.as_pointer();
         let args = args.as_pointer();
         {
-            __cpp2rust_construct_6(
+            __cpp2rust_construct_5(
                 LvalueRef::bind(
-                    (anon_55::value_(field_ptr!(field_ptr!(this, __base), anon_55))).clone(),
+                    (anon_54::value_(field_ptr!(field_ptr!(this, __base), anon_54))).clone(),
                 ),
                 RvalueRef::bind((args).clone()),
             )
@@ -1800,9 +1796,9 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         let this = this.as_pointer();
         let args = args.const_cast();
         {
-            __cpp2rust_construct_14(
+            __cpp2rust_construct_13(
                 LvalueRef::bind(
-                    (anon_55::error_(field_ptr!(field_ptr!(this, __base), anon_55))).clone(),
+                    (anon_54::error_(field_ptr!(field_ptr!(this, __base), anon_54))).clone(),
                 ),
                 LvalueRef::bind((args).clone()),
             )
@@ -1817,9 +1813,9 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         let this = this.as_pointer();
         let args = args.as_pointer();
         {
-            __cpp2rust_construct_16(
+            __cpp2rust_construct_15(
                 LvalueRef::bind(
-                    (anon_55::error_(field_ptr!(field_ptr!(this, __base), anon_55))).clone(),
+                    (anon_54::error_(field_ptr!(field_ptr!(this, __base), anon_54))).clone(),
                 ),
                 RvalueRef::bind((args).clone()),
             )
@@ -1834,7 +1830,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         let this = this.as_pointer();
         let value = value.const_cast();
         if { std_expected_Obj_1__true___Obj_2__false__::has_value(LvalueRef::bind(this.clone())) } {
-            assign!(*anon_55::value_(field_ptr!(field_ptr!(this, __base), anon_55)) = value);
+            assign!(*anon_54::value_(field_ptr!(field_ptr!(this, __base), anon_54)) = value);
         } else {
             {
                 object!(
@@ -1855,7 +1851,7 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         let value = value.as_pointer();
         if { std_expected_Obj_1__true___Obj_2__false__::has_value(LvalueRef::bind(this.clone())) } {
             assign!(
-                *anon_55::value_(field_ptr!(field_ptr!(this, __base), anon_55)) = RvalueRef(value)
+                *anon_54::value_(field_ptr!(field_ptr!(this, __base), anon_54)) = RvalueRef(value)
             );
         } else {
             {
@@ -1878,13 +1874,13 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
         if !({
             std_expected_Obj_1__true___Obj_2__false__::has_value(LvalueRef::bind(this.clone()))
         }) {
-            assign!(*anon_55::error_(field_ptr!(field_ptr!(this, __base), anon_55)) = error);
+            assign!(*anon_54::error_(field_ptr!(field_ptr!(this, __base), anon_54)) = error);
         } else {
             {
                 object!(
                     saved,
                     Obj_1__true_::constructor_3(RvalueRef::bind(
-                        (anon_55::value_(field_ptr!(field_ptr!(this, __base), anon_55))).clone()
+                        (anon_54::value_(field_ptr!(field_ptr!(this, __base), anon_54))).clone()
                     ))
                 );
                 {
@@ -1918,14 +1914,14 @@ impl std_expected_Obj_1__true___Obj_2__false__ {
             std_expected_Obj_1__true___Obj_2__false__::has_value(LvalueRef::bind(this.clone()))
         }) {
             assign!(
-                *anon_55::error_(field_ptr!(field_ptr!(this, __base), anon_55)) = RvalueRef(error)
+                *anon_54::error_(field_ptr!(field_ptr!(this, __base), anon_54)) = RvalueRef(error)
             );
         } else {
             {
                 object!(
                     saved,
                     Obj_1__true_::constructor_3(RvalueRef::bind(
-                        (anon_55::value_(field_ptr!(field_ptr!(this, __base), anon_55))).clone()
+                        (anon_54::value_(field_ptr!(field_ptr!(this, __base), anon_54))).clone()
                     ))
                 );
                 {
@@ -1964,11 +1960,11 @@ impl CopyAssignable for std_expected_Obj_1__true___Obj_2__false__ {
             std_expected_Obj_1__true___Obj_2__false__::has_value(LvalueRef::bind((other).clone()))
         } {
             {
-                std_expected_Obj_1__true___Obj_2__false__::assign_value_64_const_struct_Obj_1__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_55::value_(field_ptr!(field_ptr!(other , __base) , anon_55) ) ).clone() ) , )
+                std_expected_Obj_1__true___Obj_2__false__::assign_value_64_const_struct_Obj_1__true__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_54::value_(field_ptr!(field_ptr!(other , __base) , anon_54) ) ).clone() ) , )
             };
         } else {
             {
-                std_expected_Obj_1__true___Obj_2__false__::assign_error_65_const_struct_Obj_2__false__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_55::error_(field_ptr!(field_ptr!(other , __base) , anon_55) ) ).clone() ) , )
+                std_expected_Obj_1__true___Obj_2__false__::assign_error_65_const_struct_Obj_2__false__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (anon_54::error_(field_ptr!(field_ptr!(other , __base) , anon_54) ) ).clone() ) , )
             };
         }
         return LvalueRef::bind((this).clone());
@@ -1991,7 +1987,7 @@ impl MoveAssignable for std_expected_Obj_1__true___Obj_2__false__ {
                 std_expected_Obj_1__true___Obj_2__false__::assign_value_64_struct_Obj_1__true_(
                     LvalueRef::bind(this.clone()),
                     RvalueRef::bind(
-                        (anon_55::value_(field_ptr!(field_ptr!(other, __base), anon_55))).clone(),
+                        (anon_54::value_(field_ptr!(field_ptr!(other, __base), anon_54))).clone(),
                     ),
                 )
             };
@@ -2000,7 +1996,7 @@ impl MoveAssignable for std_expected_Obj_1__true___Obj_2__false__ {
                 std_expected_Obj_1__true___Obj_2__false__::assign_error_65_struct_Obj_2__false_(
                     LvalueRef::bind(this.clone()),
                     RvalueRef::bind(
-                        (anon_55::error_(field_ptr!(field_ptr!(other, __base), anon_55))).clone(),
+                        (anon_54::error_(field_ptr!(field_ptr!(other, __base), anon_54))).clone(),
                     ),
                 )
             };
@@ -2015,7 +2011,7 @@ impl MoveAssignable for std_expected_Obj_1__true___Obj_2__false__ {
 #[byte_size(1)]
 pub struct std_unexpect_t {}
 thread_local!(
-    pub static unexpect_24: Value<std_unexpect_t> =
+    pub static unexpect_23: Value<std_unexpect_t> =
         Rc::new(RefCell::new(<std_unexpect_t>::default()));
 );
 #[derive(TypeTraits)]
@@ -2038,22 +2034,22 @@ pub struct std_cpp2rust_invoke_value_t {}
 #[byte_size(1)]
 pub struct std_cpp2rust_invoke_error_t {}
 thread_local!(
+    pub static cpp2rust_is_trivial_in_expected_26: Value<bool> = Rc::new(RefCell::new(
+        (false) && (false) && (false) && (false) && (false),
+    ));
+);
+thread_local!(
     pub static cpp2rust_is_trivial_in_expected_27: Value<bool> = Rc::new(RefCell::new(
         (false) && (false) && (false) && (false) && (false),
     ));
 );
 thread_local!(
-    pub static cpp2rust_is_trivial_in_expected_28: Value<bool> = Rc::new(RefCell::new(
+    pub static cpp2rust_is_trivial_in_expected_44: Value<bool> = Rc::new(RefCell::new(
         (false) && (false) && (false) && (false) && (false),
     ));
 );
 thread_local!(
-    pub static cpp2rust_is_trivial_in_expected_45: Value<bool> = Rc::new(RefCell::new(
-        (false) && (false) && (false) && (false) && (false),
-    ));
-);
-thread_local!(
-    pub static cpp2rust_is_trivial_in_expected_57: Value<bool> = Rc::new(RefCell::new(
+    pub static cpp2rust_is_trivial_in_expected_56: Value<bool> = Rc::new(RefCell::new(
         (false) && (false) && (false) && (false) && (false),
     ));
 );
@@ -2064,12 +2060,12 @@ pub const std_cpp2rust_expected_state_cpp2rust_expected_none: std_cpp2rust_expec
 impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___false_ {
     pub fn constructor_2_1(this: Ptr<Self>, mut _a0: std_in_place_t, args: RvalueRef<i32>) {
         let args = args.as_pointer();
-        field!(this, anon_25).write(<anon_25 as ZeroInitialization>::zero_init());
-        Obj_1__true_::constructor_1(anon_25::value_(field_ptr!(this, anon_25)), args.read());
+        field!(this, anon_24).write(<anon_24 as ZeroInitialization>::zero_init());
+        Obj_1__true_::constructor_1(anon_24::value_(field_ptr!(this, anon_24)), args.read());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_25)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_24)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_value);
@@ -2082,15 +2078,15 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___false_ {
         args: LvalueRef<Obj_1__true_>,
     ) {
         let args = args.as_pointer();
-        field!(this, anon_25).write(<anon_25 as ZeroInitialization>::zero_init());
+        field!(this, anon_24).write(<anon_24 as ZeroInitialization>::zero_init());
         Obj_1__true_::constructor_2(
-            anon_25::value_(field_ptr!(this, anon_25)),
+            anon_24::value_(field_ptr!(this, anon_24)),
             LvalueRef::bind((args).clone()),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_25)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_24)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_value);
@@ -2105,10 +2101,10 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___false_ {
     ) {
         let f = f.as_pointer();
         let args = args.as_pointer();
-        field!(this, anon_25).write(<anon_25 as ZeroInitialization>::zero_init());
+        field!(this, anon_24).write(<anon_24 as ZeroInitialization>::zero_init());
         {
-            __invoke_18(
-                anon_25::value_(field_ptr!(this, anon_25)),
+            __invoke_17(
+                anon_24::value_(field_ptr!(this, anon_24)),
                 RvalueRef::bind((f).clone()),
                 RvalueRef::bind((args).clone()),
             )
@@ -2116,7 +2112,7 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___false_ {
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_25)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_24)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_value);
@@ -2125,12 +2121,12 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___false_ {
 impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___false_ {
     pub fn constructor_4_3(this: Ptr<Self>, mut _a0: std_unexpect_t, args: RvalueRef<i32>) {
         let args = args.as_pointer();
-        field!(this, anon_25).write(<anon_25 as ZeroInitialization>::zero_init());
-        Obj_2__true_::constructor_1(anon_25::error_(field_ptr!(this, anon_25)), args.read());
+        field!(this, anon_24).write(<anon_24 as ZeroInitialization>::zero_init());
+        Obj_2__true_::constructor_1(anon_24::error_(field_ptr!(this, anon_24)), args.read());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_25)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_24)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_error);
@@ -2143,15 +2139,15 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___false_ {
         args: RvalueRef<Obj_2__true_>,
     ) {
         let args = args.as_pointer();
-        field!(this, anon_25).write(<anon_25 as ZeroInitialization>::zero_init());
+        field!(this, anon_24).write(<anon_24 as ZeroInitialization>::zero_init());
         Obj_2__true_::constructor_3(
-            anon_25::error_(field_ptr!(this, anon_25)),
+            anon_24::error_(field_ptr!(this, anon_24)),
             RvalueRef::bind((args).clone()),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_25)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_24)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_error);
@@ -2166,10 +2162,10 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___false_ {
     ) {
         let f = f.as_pointer();
         let error = error.as_pointer();
-        field!(this, anon_25).write(<anon_25 as ZeroInitialization>::zero_init());
+        field!(this, anon_24).write(<anon_24 as ZeroInitialization>::zero_init());
         {
-            __invoke_19(
-                anon_25::error_(field_ptr!(this, anon_25)),
+            __invoke_18(
+                anon_24::error_(field_ptr!(this, anon_24)),
                 RvalueRef::bind((f).clone()),
                 LvalueRef::bind((error).clone()),
             )
@@ -2177,7 +2173,7 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___false_ {
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_25)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_24)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_error);
@@ -2185,7 +2181,7 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___false_ {
 }
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[byte_size(4)]
-pub struct anon_25 {
+pub struct anon_24 {
     #[offset(0)]
     #[byte_size(4)]
     #[array_len(4)]
@@ -2201,7 +2197,7 @@ pub struct anon_25 {
     #[object]
     __active: ::libcc2rs::ActiveMember,
 }
-impl anon_25 {
+impl anon_24 {
     pub fn none_(this: Ptr<Self>) -> Ptr<i8> {
         this.reinterpret_cast()
     }
@@ -2214,9 +2210,9 @@ impl anon_25 {
         field_ptr!(this, error_)
     }
 }
-impl Default for anon_25 {
+impl Default for anon_24 {
     fn default() -> Self {
-        <anon_25 as ZeroInitialization>::zero_init()
+        <anon_24 as ZeroInitialization>::zero_init()
     }
 }
 #[derive(TypeTraits, CppRecord)]
@@ -2224,22 +2220,22 @@ impl Default for anon_25 {
 pub struct std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___false_ {
     #[offset(0)]
     #[byte_size(4)]
-    pub anon_25: anon_25,
+    pub anon_24: anon_24,
     #[offset(4)]
     pub state_: std_cpp2rust_expected_state,
 }
 impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___false_ {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, anon_25).write({
-            let __u: Value<anon_25> =
-                Rc::new(RefCell::new(<anon_25 as ZeroInitialization>::zero_init()));
-            anon_25::none_(__u.as_pointer()).write(0_i8);
+        field!(this, anon_24).write({
+            let __u: Value<anon_24> =
+                Rc::new(RefCell::new(<anon_24 as ZeroInitialization>::zero_init()));
+            anon_24::none_(__u.as_pointer()).write(0_i8);
             Rc::try_unwrap(__u).ok().unwrap().into_inner()
         });
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_25)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_24)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_none);
@@ -2253,7 +2249,7 @@ impl Destructible for std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___
         {
             {
                 <Obj_1__true_ as Destructible>::destroy(LvalueRef::bind(
-                    (anon_25::value_(field_ptr!(this, anon_25))).clone(),
+                    (anon_24::value_(field_ptr!(this, anon_24))).clone(),
                 ))
             };
         } else if (field!(this, state_).read() as i32)
@@ -2261,22 +2257,22 @@ impl Destructible for std_cpp2rust_expected_storage_Obj_1__true___Obj_2__true___
         {
             {
                 <Obj_2__true_ as Destructible>::destroy(LvalueRef::bind(
-                    (anon_25::error_(field_ptr!(this, anon_25))).clone(),
+                    (anon_24::error_(field_ptr!(this, anon_24))).clone(),
                 ))
             };
         }
-        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_25)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_24)));
     }
 }
 impl std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true___false_ {
     pub fn constructor_2_1(this: Ptr<Self>, mut _a0: std_in_place_t, args: RvalueRef<i32>) {
         let args = args.as_pointer();
-        field!(this, anon_43).write(<anon_43 as ZeroInitialization>::zero_init());
-        Obj_1__false_::constructor_1(anon_43::value_(field_ptr!(this, anon_43)), args.read());
+        field!(this, anon_42).write(<anon_42 as ZeroInitialization>::zero_init());
+        Obj_1__false_::constructor_1(anon_42::value_(field_ptr!(this, anon_42)), args.read());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_43)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_42)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_value);
@@ -2289,15 +2285,15 @@ impl std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true___false_ {
         args: LvalueRef<Obj_1__false_>,
     ) {
         let args = args.as_pointer();
-        field!(this, anon_43).write(<anon_43 as ZeroInitialization>::zero_init());
+        field!(this, anon_42).write(<anon_42 as ZeroInitialization>::zero_init());
         Obj_1__false_::constructor_2(
-            anon_43::value_(field_ptr!(this, anon_43)),
+            anon_42::value_(field_ptr!(this, anon_42)),
             LvalueRef::bind((args).clone()),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_43)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_42)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_value);
@@ -2312,10 +2308,10 @@ impl std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true___false_ {
     ) {
         let f = f.as_pointer();
         let args = args.as_pointer();
-        field!(this, anon_43).write(<anon_43 as ZeroInitialization>::zero_init());
+        field!(this, anon_42).write(<anon_42 as ZeroInitialization>::zero_init());
         {
-            __invoke_20(
-                anon_43::value_(field_ptr!(this, anon_43)),
+            __invoke_19(
+                anon_42::value_(field_ptr!(this, anon_42)),
                 RvalueRef::bind((f).clone()),
                 RvalueRef::bind((args).clone()),
             )
@@ -2323,7 +2319,7 @@ impl std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true___false_ {
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_43)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_42)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_value);
@@ -2332,12 +2328,12 @@ impl std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true___false_ {
 impl std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true___false_ {
     pub fn constructor_4_3(this: Ptr<Self>, mut _a0: std_unexpect_t, args: RvalueRef<i32>) {
         let args = args.as_pointer();
-        field!(this, anon_43).write(<anon_43 as ZeroInitialization>::zero_init());
-        Obj_2__true_::constructor_1(anon_43::error_(field_ptr!(this, anon_43)), args.read());
+        field!(this, anon_42).write(<anon_42 as ZeroInitialization>::zero_init());
+        Obj_2__true_::constructor_1(anon_42::error_(field_ptr!(this, anon_42)), args.read());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_43)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_42)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_error);
@@ -2350,15 +2346,15 @@ impl std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true___false_ {
         args: RvalueRef<Obj_2__true_>,
     ) {
         let args = args.as_pointer();
-        field!(this, anon_43).write(<anon_43 as ZeroInitialization>::zero_init());
+        field!(this, anon_42).write(<anon_42 as ZeroInitialization>::zero_init());
         Obj_2__true_::constructor_3(
-            anon_43::error_(field_ptr!(this, anon_43)),
+            anon_42::error_(field_ptr!(this, anon_42)),
             RvalueRef::bind((args).clone()),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_43)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_42)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_error);
@@ -2373,10 +2369,10 @@ impl std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true___false_ {
     ) {
         let f = f.as_pointer();
         let error = error.as_pointer();
-        field!(this, anon_43).write(<anon_43 as ZeroInitialization>::zero_init());
+        field!(this, anon_42).write(<anon_42 as ZeroInitialization>::zero_init());
         {
-            __invoke_21(
-                anon_43::error_(field_ptr!(this, anon_43)),
+            __invoke_20(
+                anon_42::error_(field_ptr!(this, anon_42)),
                 RvalueRef::bind((f).clone()),
                 LvalueRef::bind((error).clone()),
             )
@@ -2384,7 +2380,7 @@ impl std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true___false_ {
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_43)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_42)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_error);
@@ -2392,7 +2388,7 @@ impl std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true___false_ {
 }
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[byte_size(4)]
-pub struct anon_43 {
+pub struct anon_42 {
     #[offset(0)]
     #[byte_size(4)]
     #[array_len(4)]
@@ -2408,7 +2404,7 @@ pub struct anon_43 {
     #[object]
     __active: ::libcc2rs::ActiveMember,
 }
-impl anon_43 {
+impl anon_42 {
     pub fn none_(this: Ptr<Self>) -> Ptr<i8> {
         this.reinterpret_cast()
     }
@@ -2421,9 +2417,9 @@ impl anon_43 {
         field_ptr!(this, error_)
     }
 }
-impl Default for anon_43 {
+impl Default for anon_42 {
     fn default() -> Self {
-        <anon_43 as ZeroInitialization>::zero_init()
+        <anon_42 as ZeroInitialization>::zero_init()
     }
 }
 #[derive(TypeTraits, CppRecord)]
@@ -2431,22 +2427,22 @@ impl Default for anon_43 {
 pub struct std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true___false_ {
     #[offset(0)]
     #[byte_size(4)]
-    pub anon_43: anon_43,
+    pub anon_42: anon_42,
     #[offset(4)]
     pub state_: std_cpp2rust_expected_state,
 }
 impl std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true___false_ {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, anon_43).write({
-            let __u: Value<anon_43> =
-                Rc::new(RefCell::new(<anon_43 as ZeroInitialization>::zero_init()));
-            anon_43::none_(__u.as_pointer()).write(0_i8);
+        field!(this, anon_42).write({
+            let __u: Value<anon_42> =
+                Rc::new(RefCell::new(<anon_42 as ZeroInitialization>::zero_init()));
+            anon_42::none_(__u.as_pointer()).write(0_i8);
             Rc::try_unwrap(__u).ok().unwrap().into_inner()
         });
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_43)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_42)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_none);
@@ -2460,7 +2456,7 @@ impl Destructible for std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true__
         {
             {
                 <Obj_1__false_ as Destructible>::destroy(LvalueRef::bind(
-                    (anon_43::value_(field_ptr!(this, anon_43))).clone(),
+                    (anon_42::value_(field_ptr!(this, anon_42))).clone(),
                 ))
             };
         } else if (field!(this, state_).read() as i32)
@@ -2468,22 +2464,22 @@ impl Destructible for std_cpp2rust_expected_storage_Obj_1__false___Obj_2__true__
         {
             {
                 <Obj_2__true_ as Destructible>::destroy(LvalueRef::bind(
-                    (anon_43::error_(field_ptr!(this, anon_43))).clone(),
+                    (anon_42::error_(field_ptr!(this, anon_42))).clone(),
                 ))
             };
         }
-        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_43)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_42)));
     }
 }
 impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false___false_ {
     pub fn constructor_2_1(this: Ptr<Self>, mut _a0: std_in_place_t, args: RvalueRef<i32>) {
         let args = args.as_pointer();
-        field!(this, anon_55).write(<anon_55 as ZeroInitialization>::zero_init());
-        Obj_1__true_::constructor_1(anon_55::value_(field_ptr!(this, anon_55)), args.read());
+        field!(this, anon_54).write(<anon_54 as ZeroInitialization>::zero_init());
+        Obj_1__true_::constructor_1(anon_54::value_(field_ptr!(this, anon_54)), args.read());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_55)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_54)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_value);
@@ -2496,15 +2492,15 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false___false_ {
         args: LvalueRef<Obj_1__true_>,
     ) {
         let args = args.as_pointer();
-        field!(this, anon_55).write(<anon_55 as ZeroInitialization>::zero_init());
+        field!(this, anon_54).write(<anon_54 as ZeroInitialization>::zero_init());
         Obj_1__true_::constructor_2(
-            anon_55::value_(field_ptr!(this, anon_55)),
+            anon_54::value_(field_ptr!(this, anon_54)),
             LvalueRef::bind((args).clone()),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_55)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_54)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_value);
@@ -2519,10 +2515,10 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false___false_ {
     ) {
         let f = f.as_pointer();
         let args = args.as_pointer();
-        field!(this, anon_55).write(<anon_55 as ZeroInitialization>::zero_init());
+        field!(this, anon_54).write(<anon_54 as ZeroInitialization>::zero_init());
         {
-            __invoke_22(
-                anon_55::value_(field_ptr!(this, anon_55)),
+            __invoke_21(
+                anon_54::value_(field_ptr!(this, anon_54)),
                 RvalueRef::bind((f).clone()),
                 RvalueRef::bind((args).clone()),
             )
@@ -2530,7 +2526,7 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false___false_ {
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_55)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_54)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_value);
@@ -2539,12 +2535,12 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false___false_ {
 impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false___false_ {
     pub fn constructor_4_3(this: Ptr<Self>, mut _a0: std_unexpect_t, args: RvalueRef<i32>) {
         let args = args.as_pointer();
-        field!(this, anon_55).write(<anon_55 as ZeroInitialization>::zero_init());
-        Obj_2__false_::constructor_1(anon_55::error_(field_ptr!(this, anon_55)), args.read());
+        field!(this, anon_54).write(<anon_54 as ZeroInitialization>::zero_init());
+        Obj_2__false_::constructor_1(anon_54::error_(field_ptr!(this, anon_54)), args.read());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_55)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_54)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_error);
@@ -2557,15 +2553,15 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false___false_ {
         args: RvalueRef<Obj_2__false_>,
     ) {
         let args = args.as_pointer();
-        field!(this, anon_55).write(<anon_55 as ZeroInitialization>::zero_init());
+        field!(this, anon_54).write(<anon_54 as ZeroInitialization>::zero_init());
         Obj_2__false_::constructor_3(
-            anon_55::error_(field_ptr!(this, anon_55)),
+            anon_54::error_(field_ptr!(this, anon_54)),
             RvalueRef::bind((args).clone()),
         );
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_55)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_54)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_error);
@@ -2580,10 +2576,10 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false___false_ {
     ) {
         let f = f.as_pointer();
         let error = error.as_pointer();
-        field!(this, anon_55).write(<anon_55 as ZeroInitialization>::zero_init());
+        field!(this, anon_54).write(<anon_54 as ZeroInitialization>::zero_init());
         {
-            __invoke_23(
-                anon_55::error_(field_ptr!(this, anon_55)),
+            __invoke_22(
+                anon_54::error_(field_ptr!(this, anon_54)),
                 RvalueRef::bind((f).clone()),
                 LvalueRef::bind((error).clone()),
             )
@@ -2591,7 +2587,7 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false___false_ {
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_55)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_54)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_error);
@@ -2599,7 +2595,7 @@ impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false___false_ {
 }
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[byte_size(4)]
-pub struct anon_55 {
+pub struct anon_54 {
     #[offset(0)]
     #[byte_size(4)]
     #[array_len(4)]
@@ -2615,7 +2611,7 @@ pub struct anon_55 {
     #[object]
     __active: ::libcc2rs::ActiveMember,
 }
-impl anon_55 {
+impl anon_54 {
     pub fn none_(this: Ptr<Self>) -> Ptr<i8> {
         this.reinterpret_cast()
     }
@@ -2628,9 +2624,9 @@ impl anon_55 {
         field_ptr!(this, error_)
     }
 }
-impl Default for anon_55 {
+impl Default for anon_54 {
     fn default() -> Self {
-        <anon_55 as ZeroInitialization>::zero_init()
+        <anon_54 as ZeroInitialization>::zero_init()
     }
 }
 #[derive(TypeTraits, CppRecord)]
@@ -2638,22 +2634,22 @@ impl Default for anon_55 {
 pub struct std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false___false_ {
     #[offset(0)]
     #[byte_size(4)]
-    pub anon_55: anon_55,
+    pub anon_54: anon_54,
     #[offset(4)]
     pub state_: std_cpp2rust_expected_state,
 }
 impl std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false___false_ {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, anon_55).write({
-            let __u: Value<anon_55> =
-                Rc::new(RefCell::new(<anon_55 as ZeroInitialization>::zero_init()));
-            anon_55::none_(__u.as_pointer()).write(0_i8);
+        field!(this, anon_54).write({
+            let __u: Value<anon_54> =
+                Rc::new(RefCell::new(<anon_54 as ZeroInitialization>::zero_init()));
+            anon_54::none_(__u.as_pointer()).write(0_i8);
             Rc::try_unwrap(__u).ok().unwrap().into_inner()
         });
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
-                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_55)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_54)));
             }
         });
         field!(this, state_).write(std_cpp2rust_expected_state_cpp2rust_expected_none);
@@ -2667,7 +2663,7 @@ impl Destructible for std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false__
         {
             {
                 <Obj_1__true_ as Destructible>::destroy(LvalueRef::bind(
-                    (anon_55::value_(field_ptr!(this, anon_55))).clone(),
+                    (anon_54::value_(field_ptr!(this, anon_54))).clone(),
                 ))
             };
         } else if (field!(this, state_).read() as i32)
@@ -2675,11 +2671,11 @@ impl Destructible for std_cpp2rust_expected_storage_Obj_1__true___Obj_2__false__
         {
             {
                 <Obj_2__false_ as Destructible>::destroy(LvalueRef::bind(
-                    (anon_55::error_(field_ptr!(this, anon_55))).clone(),
+                    (anon_54::error_(field_ptr!(this, anon_54))).clone(),
                 ))
             };
         }
-        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_55)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_54)));
     }
 }
 impl std_expected_Obj_1__true___Obj_2__true__ {}
@@ -2700,9 +2696,6 @@ impl std_expected_Obj_1__true___Obj_2__false__ {}
 impl std_expected_Obj_1__true___Obj_2__false__ {}
 impl std_expected_Obj_1__true___Obj_2__false__ {}
 impl std_expected_Obj_1__true___Obj_2__false__ {}
-thread_local!(
-    pub static disable_sized_range_87: Value<bool> = Rc::new(RefCell::new(false));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -2870,7 +2863,7 @@ impl Destructible for std_runtime_error {
     }
 }
 thread_local!(
-    pub static budget_89: Value<i32> = Rc::new(RefCell::new(100));
+    pub static budget_87: Value<i32> = Rc::new(RefCell::new(100));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2911,7 +2904,7 @@ impl Obj_1__true_ {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Obj_1__true_>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        if (*(*budget_89.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
+        if (*(*budget_87.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -3120,7 +3113,7 @@ impl Obj_2__true_ {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Obj_2__true_>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        if (*(*budget_89.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
+        if (*(*budget_87.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -3328,7 +3321,7 @@ impl Obj_1__false_ {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Obj_1__false_>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        if (*(*budget_89.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
+        if (*(*budget_87.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -3374,7 +3367,7 @@ impl Obj_1__false_ {
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Obj_1__false_>) {
         let o = o.as_pointer();
         field!(this, v).write(field!(o, v).read());
-        if (!(false)) && ((*(*budget_89.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
+        if (!(false)) && ((*(*budget_87.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -3552,7 +3545,7 @@ impl Obj_2__false_ {
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Obj_2__false_>>) {
         let o = o.const_cast();
         field!(this, v).write(field!(o, v).read());
-        if (*(*budget_89.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
+        if (*(*budget_87.with(Value::clone).borrow_mut()).prefix_dec()) < 0 {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -3598,7 +3591,7 @@ impl Obj_2__false_ {
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Obj_2__false_>) {
         let o = o.as_pointer();
         field!(this, v).write(field!(o, v).read());
-        if (!(false)) && ((*(*budget_89.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
+        if (!(false)) && ((*(*budget_87.with(Value::clone).borrow_mut()).prefix_dec()) < 0) {
             ::libcc2rs::throw(
                 {
                     let __p = Ptr::alloc(<std_runtime_error as ZeroInitialization>::zero_init());
@@ -3738,7 +3731,7 @@ impl Destructible for Obj_2__false_ {
         };
     }
 }
-pub fn show_90(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
+pub fn show_88(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
     let x = x.const_cast();
     if { std_expected_Obj_1__true___Obj_2__true__::to_bool(LvalueRef::bind((x).clone())) } {
         {
@@ -3805,7 +3798,7 @@ pub fn show_90(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__true__>>) {
         };
     }
 }
-pub fn show_91(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
+pub fn show_89(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
     let x = x.const_cast();
     if { std_expected_Obj_1__false___Obj_2__true__::to_bool(LvalueRef::bind((x).clone())) } {
         {
@@ -3872,7 +3865,7 @@ pub fn show_91(x: LvalueRef<Const<std_expected_Obj_1__false___Obj_2__true__>>) {
         };
     }
 }
-pub fn show_92(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
+pub fn show_90(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
     let x = x.const_cast();
     if { std_expected_Obj_1__true___Obj_2__false__::to_bool(LvalueRef::bind((x).clone())) } {
         {
@@ -3939,7 +3932,7 @@ pub fn show_92(x: LvalueRef<Const<std_expected_Obj_1__true___Obj_2__false__>>) {
         };
     }
 }
-pub fn run_93() {
+pub fn run_91() {
     {
         {
             {
@@ -3974,7 +3967,7 @@ pub fn run_93() {
         temporary!(__tmp_37: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_expected_Obj_1__true___Obj_2__true__::constructor_12_3(
             b.clone(),
-            unexpect_24.with(|rc| *rc.borrow()),
+            unexpect_23.with(|rc| *rc.borrow()),
             RvalueRef::bind(temporary!(__tmp_37 = Rc::new(RefCell::new(6)))),
         )
     });
@@ -3997,10 +3990,10 @@ pub fn run_93() {
             ))
         );
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_88(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_90(LvalueRef::bind(d.as_pointer()))
+            show_88(LvalueRef::bind(d.as_pointer()))
         };
     }
     {
@@ -4017,11 +4010,11 @@ pub fn run_93() {
         );
         assign!(c = b);
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_88(LvalueRef::bind(c.as_pointer()))
         };
         assign!(c = a);
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_88(LvalueRef::bind(c.as_pointer()))
         };
         assign!(c = a);
     }
@@ -4045,10 +4038,10 @@ pub fn run_93() {
         );
         assign!(c = RvalueRef(d));
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_88(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_90(LvalueRef::bind(d.as_pointer()))
+            show_88(LvalueRef::bind(d.as_pointer()))
         };
         {
             temporary!(__tmp_39: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4066,7 +4059,7 @@ pub fn run_93() {
             }
         };
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_88(LvalueRef::bind(c.as_pointer()))
         };
     }
     {
@@ -4094,10 +4087,10 @@ pub fn run_93() {
             )
         };
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_88(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_90(LvalueRef::bind(d.as_pointer()))
+            show_88(LvalueRef::bind(d.as_pointer()))
         };
         {
             std_expected_Obj_1__true___Obj_2__true__::swap(
@@ -4106,10 +4099,10 @@ pub fn run_93() {
             )
         };
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_88(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_90(LvalueRef::bind(d.as_pointer()))
+            show_88(LvalueRef::bind(d.as_pointer()))
         };
     }
     {
@@ -4124,7 +4117,7 @@ pub fn run_93() {
                 a.as_pointer()
             ))
         );
-        budget_89.with(|rc| *rc.borrow_mut() = 0);
+        budget_87.with(|rc| *rc.borrow_mut() = 0);
         match ::libcc2rs::catch::<()>(&["St9exception"], || {
             assign!(c = b);
             {
@@ -4157,9 +4150,9 @@ pub fn run_93() {
             }
             _ => unreachable!(),
         };
-        budget_89.with(|rc| *rc.borrow_mut() = 100);
+        budget_87.with(|rc| *rc.borrow_mut() = 100);
         {
-            show_90(LvalueRef::bind(c.as_pointer()))
+            show_88(LvalueRef::bind(c.as_pointer()))
         };
     }
     {
@@ -4199,7 +4192,7 @@ pub fn run_93() {
             }
         });
         {
-            show_90(LvalueRef::bind(r.as_pointer()))
+            show_88(LvalueRef::bind(r.as_pointer()))
         };
         object!(s, std_expected_Obj_1__true___Obj_2__true__, |s| {
             temporary!(__tmp_43: Value<FnPtr<fn(Ptr< Obj_2__true_ > ,LvalueRef<Const<Obj_2__true_ >>,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4225,7 +4218,7 @@ pub fn run_93() {
             }
         });
         {
-            show_90(LvalueRef::bind(s.as_pointer()))
+            show_88(LvalueRef::bind(s.as_pointer()))
         };
     }
     {
@@ -4234,7 +4227,7 @@ pub fn run_93() {
         });
     };
 }
-pub fn run_94() {
+pub fn run_92() {
     {
         {
             {
@@ -4269,7 +4262,7 @@ pub fn run_94() {
         temporary!(__tmp_45: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_expected_Obj_1__false___Obj_2__true__::constructor_12_3(
             b.clone(),
-            unexpect_24.with(|rc| *rc.borrow()),
+            unexpect_23.with(|rc| *rc.borrow()),
             RvalueRef::bind(temporary!(__tmp_45 = Rc::new(RefCell::new(6)))),
         )
     });
@@ -4292,10 +4285,10 @@ pub fn run_94() {
             ))
         );
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_89(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_91(LvalueRef::bind(d.as_pointer()))
+            show_89(LvalueRef::bind(d.as_pointer()))
         };
     }
     {
@@ -4312,11 +4305,11 @@ pub fn run_94() {
         );
         assign!(c = b);
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_89(LvalueRef::bind(c.as_pointer()))
         };
         assign!(c = a);
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_89(LvalueRef::bind(c.as_pointer()))
         };
         assign!(c = a);
     }
@@ -4340,10 +4333,10 @@ pub fn run_94() {
         );
         assign!(c = RvalueRef(d));
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_89(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_91(LvalueRef::bind(d.as_pointer()))
+            show_89(LvalueRef::bind(d.as_pointer()))
         };
         {
             temporary!(__tmp_47: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4361,7 +4354,7 @@ pub fn run_94() {
             }
         };
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_89(LvalueRef::bind(c.as_pointer()))
         };
     }
     {
@@ -4389,10 +4382,10 @@ pub fn run_94() {
             )
         };
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_89(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_91(LvalueRef::bind(d.as_pointer()))
+            show_89(LvalueRef::bind(d.as_pointer()))
         };
         {
             std_expected_Obj_1__false___Obj_2__true__::swap(
@@ -4401,10 +4394,10 @@ pub fn run_94() {
             )
         };
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_89(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_91(LvalueRef::bind(d.as_pointer()))
+            show_89(LvalueRef::bind(d.as_pointer()))
         };
     }
     {
@@ -4419,7 +4412,7 @@ pub fn run_94() {
                 a.as_pointer()
             ))
         );
-        budget_89.with(|rc| *rc.borrow_mut() = 0);
+        budget_87.with(|rc| *rc.borrow_mut() = 0);
         match ::libcc2rs::catch::<()>(&["St9exception"], || {
             assign!(c = b);
             {
@@ -4452,9 +4445,9 @@ pub fn run_94() {
             }
             _ => unreachable!(),
         };
-        budget_89.with(|rc| *rc.borrow_mut() = 100);
+        budget_87.with(|rc| *rc.borrow_mut() = 100);
         {
-            show_91(LvalueRef::bind(c.as_pointer()))
+            show_89(LvalueRef::bind(c.as_pointer()))
         };
     }
     {
@@ -4494,7 +4487,7 @@ pub fn run_94() {
             }
         });
         {
-            show_91(LvalueRef::bind(r.as_pointer()))
+            show_89(LvalueRef::bind(r.as_pointer()))
         };
         object!(s, std_expected_Obj_1__false___Obj_2__true__, |s| {
             temporary!(__tmp_51: Value<FnPtr<fn(Ptr< Obj_2__true_ > ,LvalueRef<Const<Obj_2__true_ >>,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4520,7 +4513,7 @@ pub fn run_94() {
             }
         });
         {
-            show_91(LvalueRef::bind(s.as_pointer()))
+            show_89(LvalueRef::bind(s.as_pointer()))
         };
     }
     {
@@ -4529,7 +4522,7 @@ pub fn run_94() {
         });
     };
 }
-pub fn run_95() {
+pub fn run_93() {
     {
         {
             {
@@ -4564,7 +4557,7 @@ pub fn run_95() {
         temporary!(__tmp_53: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_expected_Obj_1__true___Obj_2__false__::constructor_12_3(
             b.clone(),
-            unexpect_24.with(|rc| *rc.borrow()),
+            unexpect_23.with(|rc| *rc.borrow()),
             RvalueRef::bind(temporary!(__tmp_53 = Rc::new(RefCell::new(6)))),
         )
     });
@@ -4587,10 +4580,10 @@ pub fn run_95() {
             ))
         );
         {
-            show_92(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_92(LvalueRef::bind(d.as_pointer()))
+            show_90(LvalueRef::bind(d.as_pointer()))
         };
     }
     {
@@ -4607,11 +4600,11 @@ pub fn run_95() {
         );
         assign!(c = b);
         {
-            show_92(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
         assign!(c = a);
         {
-            show_92(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
         assign!(c = a);
     }
@@ -4635,10 +4628,10 @@ pub fn run_95() {
         );
         assign!(c = RvalueRef(d));
         {
-            show_92(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_92(LvalueRef::bind(d.as_pointer()))
+            show_90(LvalueRef::bind(d.as_pointer()))
         };
         {
             temporary!(__tmp_55: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4656,7 +4649,7 @@ pub fn run_95() {
             }
         };
         {
-            show_92(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
     }
     {
@@ -4684,10 +4677,10 @@ pub fn run_95() {
             )
         };
         {
-            show_92(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_92(LvalueRef::bind(d.as_pointer()))
+            show_90(LvalueRef::bind(d.as_pointer()))
         };
         {
             std_expected_Obj_1__true___Obj_2__false__::swap(
@@ -4696,10 +4689,10 @@ pub fn run_95() {
             )
         };
         {
-            show_92(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
         {
-            show_92(LvalueRef::bind(d.as_pointer()))
+            show_90(LvalueRef::bind(d.as_pointer()))
         };
     }
     {
@@ -4714,7 +4707,7 @@ pub fn run_95() {
                 a.as_pointer()
             ))
         );
-        budget_89.with(|rc| *rc.borrow_mut() = 0);
+        budget_87.with(|rc| *rc.borrow_mut() = 0);
         match ::libcc2rs::catch::<()>(&["St9exception"], || {
             assign!(c = b);
             {
@@ -4747,9 +4740,9 @@ pub fn run_95() {
             }
             _ => unreachable!(),
         };
-        budget_89.with(|rc| *rc.borrow_mut() = 100);
+        budget_87.with(|rc| *rc.borrow_mut() = 100);
         {
-            show_92(LvalueRef::bind(c.as_pointer()))
+            show_90(LvalueRef::bind(c.as_pointer()))
         };
     }
     {
@@ -4789,7 +4782,7 @@ pub fn run_95() {
             }
         });
         {
-            show_92(LvalueRef::bind(r.as_pointer()))
+            show_90(LvalueRef::bind(r.as_pointer()))
         };
         object!(s, std_expected_Obj_1__true___Obj_2__false__, |s| {
             temporary!(__tmp_59: Value<FnPtr<fn(Ptr< Obj_2__false_ > ,LvalueRef<Const<Obj_2__false_ >>,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -4815,7 +4808,7 @@ pub fn run_95() {
             }
         });
         {
-            show_92(LvalueRef::bind(s.as_pointer()))
+            show_90(LvalueRef::bind(s.as_pointer()))
         };
     }
     {
@@ -4830,13 +4823,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
+        run_91()
+    };
+    {
+        run_92()
+    };
+    {
         run_93()
-    };
-    {
-        run_94()
-    };
-    {
-        run_95()
     };
     {
         libcc2rs::cout().with_mut(|__v: &mut Stream| {
@@ -4845,30 +4838,30 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn raw_address_96(object: LvalueRef<Obj_1__true_>) -> AnyPtr {
+pub fn raw_address_94(object: LvalueRef<Obj_1__true_>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_97(object: LvalueRef<Obj_2__true_>) -> AnyPtr {
+pub fn raw_address_95(object: LvalueRef<Obj_2__true_>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_98(object: LvalueRef<Obj_1__false_>) -> AnyPtr {
+pub fn raw_address_96(object: LvalueRef<Obj_1__false_>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_99(object: LvalueRef<Obj_2__false_>) -> AnyPtr {
+pub fn raw_address_97(object: LvalueRef<Obj_2__false_>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn construct_at_3(
+pub fn construct_at_2(
     mut location: Ptr<Obj_1__true_>,
     args: LvalueRef<Const<Obj_1__true_>>,
 ) -> Ptr<Obj_1__true_> {
     let args = args.const_cast();
     {
         return {
-            let __p = ({ raw_address_96(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_94(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_1__true_>();
             Obj_1__true_::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
             __p
@@ -4876,14 +4869,14 @@ pub fn construct_at_3(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn construct_at_5(
+pub fn construct_at_4(
     mut location: Ptr<Obj_2__true_>,
     args: LvalueRef<Const<Obj_2__true_>>,
 ) -> Ptr<Obj_2__true_> {
     let args = args.const_cast();
     {
         return {
-            let __p = ({ raw_address_97(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_95(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_2__true_>();
             Obj_2__true_::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
             __p
@@ -4891,14 +4884,14 @@ pub fn construct_at_5(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn construct_at_7(
+pub fn construct_at_6(
     mut location: Ptr<Obj_1__true_>,
     args: RvalueRef<Obj_1__true_>,
 ) -> Ptr<Obj_1__true_> {
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_96(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_94(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_1__true_>();
             Obj_1__true_::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
             __p
@@ -4906,14 +4899,14 @@ pub fn construct_at_7(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn construct_at_9(
+pub fn construct_at_8(
     mut location: Ptr<Obj_2__true_>,
     args: RvalueRef<Obj_2__true_>,
 ) -> Ptr<Obj_2__true_> {
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_97(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_95(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_2__true_>();
             Obj_2__true_::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
             __p
@@ -4921,14 +4914,14 @@ pub fn construct_at_9(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn construct_at_11(
+pub fn construct_at_10(
     mut location: Ptr<Obj_1__false_>,
     args: LvalueRef<Const<Obj_1__false_>>,
 ) -> Ptr<Obj_1__false_> {
     let args = args.const_cast();
     {
         return {
-            let __p = ({ raw_address_98(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_96(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_1__false_>();
             Obj_1__false_::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
             __p
@@ -4936,14 +4929,14 @@ pub fn construct_at_11(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn construct_at_13(
+pub fn construct_at_12(
     mut location: Ptr<Obj_1__false_>,
     args: RvalueRef<Obj_1__false_>,
 ) -> Ptr<Obj_1__false_> {
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_98(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_96(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_1__false_>();
             Obj_1__false_::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
             __p
@@ -4951,14 +4944,14 @@ pub fn construct_at_13(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn construct_at_15(
+pub fn construct_at_14(
     mut location: Ptr<Obj_2__false_>,
     args: LvalueRef<Const<Obj_2__false_>>,
 ) -> Ptr<Obj_2__false_> {
     let args = args.const_cast();
     {
         return {
-            let __p = ({ raw_address_99(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_97(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_2__false_>();
             Obj_2__false_::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
             __p
@@ -4966,14 +4959,14 @@ pub fn construct_at_15(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn construct_at_17(
+pub fn construct_at_16(
     mut location: Ptr<Obj_2__false_>,
     args: RvalueRef<Obj_2__false_>,
 ) -> Ptr<Obj_2__false_> {
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_99(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_97(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<Obj_2__false_>();
             Obj_2__false_::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
             __p
@@ -5009,42 +5002,27 @@ impl Constructor<(RvalueRef<Self>,)> for Obj_2__false_ {
         Obj_2__false_::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
     let _ = in_place_0.with(|_| ());
-    let _ = in_place_index_1.with(|_| ());
-    let _ = trivial__26.with(|_| ());
-    let _ = copies__29.with(|_| ());
-    let _ = moves__32.with(|_| ());
-    let _ = copy_assigns__35.with(|_| ());
-    let _ = move_assigns__40.with(|_| ());
-    let _ = trivial__44.with(|_| ());
-    let _ = copies__46.with(|_| ());
-    let _ = moves__48.with(|_| ());
-    let _ = copy_assigns__50.with(|_| ());
-    let _ = move_assigns__53.with(|_| ());
-    let _ = trivial__56.with(|_| ());
-    let _ = copies__58.with(|_| ());
-    let _ = moves__60.with(|_| ());
-    let _ = copy_assigns__62.with(|_| ());
-    let _ = move_assigns__65.with(|_| ());
-    let _ = unexpect_24.with(|_| ());
+    let _ = trivial__25.with(|_| ());
+    let _ = copies__28.with(|_| ());
+    let _ = moves__31.with(|_| ());
+    let _ = copy_assigns__34.with(|_| ());
+    let _ = move_assigns__39.with(|_| ());
+    let _ = trivial__43.with(|_| ());
+    let _ = copies__45.with(|_| ());
+    let _ = moves__47.with(|_| ());
+    let _ = copy_assigns__49.with(|_| ());
+    let _ = move_assigns__52.with(|_| ());
+    let _ = trivial__55.with(|_| ());
+    let _ = copies__57.with(|_| ());
+    let _ = moves__59.with(|_| ());
+    let _ = copy_assigns__61.with(|_| ());
+    let _ = move_assigns__64.with(|_| ());
+    let _ = unexpect_23.with(|_| ());
+    let _ = cpp2rust_is_trivial_in_expected_26.with(|_| ());
     let _ = cpp2rust_is_trivial_in_expected_27.with(|_| ());
-    let _ = cpp2rust_is_trivial_in_expected_28.with(|_| ());
-    let _ = cpp2rust_is_trivial_in_expected_45.with(|_| ());
-    let _ = cpp2rust_is_trivial_in_expected_57.with(|_| ());
-    let _ = disable_sized_range_87.with(|_| ());
-    let _ = budget_89.with(|_| ());
+    let _ = cpp2rust_is_trivial_in_expected_44.with(|_| ());
+    let _ = cpp2rust_is_trivial_in_expected_56.with(|_| ());
+    let _ = budget_87.with(|_| ());
 }

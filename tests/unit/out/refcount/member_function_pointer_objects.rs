@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
@@ -381,7 +377,7 @@ impl Derived {
         field!(field!(this, __base_1), __vptr).write(VPtr::new(&Derived::__VTABLE_1));
     }
 }
-pub fn invoke_1(
+pub fn invoke_0(
     __return: Ptr<N>,
     mut f: MemberFunctionPointer<FnPtr<fn(LvalueRef<Derived>, Ptr<N>)>>,
     t: LvalueRef<Derived>,
@@ -392,7 +388,7 @@ pub fn invoke_1(
     };
     return;
 }
-pub fn invoke_2(
+pub fn invoke_1(
     __return: Ptr<Vec<i8>>,
     mut f: MemberFunctionPointer<FnPtr<fn(LvalueRef<Base>, Ptr<Vec<i8>>, i32)>>,
     t: LvalueRef<Base>,
@@ -405,7 +401,7 @@ pub fn invoke_2(
     };
     return;
 }
-pub fn invoke_3(
+pub fn invoke_2(
     __return: Ptr<N>,
     mut f: MemberFunctionPointer<FnPtr<fn(RvalueRef<Base>, Ptr<N>)>>,
     t: RvalueRef<Base>,
@@ -521,7 +517,7 @@ fn main_0() -> i32 {
             b"%d %s\n",
             field!(
                 temporary!(__tmp_4, {
-                    invoke_1(
+                    invoke_0(
                         __tmp_4.as_pointer(),
                         MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<Derived>, Ptr<N>)>::new(
                             Derived::own,
@@ -534,7 +530,7 @@ fn main_0() -> i32 {
             .read(),
             temporary!(__tmp_5, {
                 temporary!(__tmp_6 = Rc::new(RefCell::new(3)));
-                invoke_2(
+                invoke_1(
                     __tmp_5.as_pointer(),
                     MemberFunctionPointer::new(
                         FnPtr::<fn(LvalueRef<Base>, Ptr<Vec<i8>>, i32)>::new(Base::text),
@@ -554,7 +550,7 @@ fn main_0() -> i32 {
             field!(
                 temporary!(__tmp_7, {
                     temporary!(__tmp_8, Base::constructor_1(__tmp_8.as_pointer()));
-                    invoke_3(
+                    invoke_2(
                         __tmp_7.as_pointer(),
                         MemberFunctionPointer::new(FnPtr::<fn(RvalueRef<Base>, Ptr<N>)>::new(
                             Base::next,
@@ -567,7 +563,7 @@ fn main_0() -> i32 {
             .read()
         )
     };
-    let mut s: anon_4 = anon_4 {
+    let mut s: anon_3 = anon_3 {
         m: MemberFunctionPointer::new(FnPtr::<
             fn(LvalueRef<Const<Base>>, Ptr<N>, i32, LvalueRef<Const<N>>),
         >::new(Base::make)),
@@ -630,7 +626,7 @@ fn main_0() -> i32 {
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(32)]
-pub struct anon_4 {
+pub struct anon_3 {
     #[offset(0)]
     #[byte_size(16)]
     pub m:
@@ -639,19 +635,4 @@ pub struct anon_4 {
     #[byte_size(16)]
     pub v: MemberFunctionPointer<FnPtr<fn(LvalueRef<Base>, Ptr<N>, ParameterObject<N>)>>,
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

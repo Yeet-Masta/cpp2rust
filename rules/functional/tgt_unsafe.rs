@@ -34,3 +34,11 @@ fn f4(a0: &StringHash, a1: &Vec<libc::c_char>) -> usize {
 fn f5<T1>(a0: LvalueRef<Const<T1>>) -> *mut T1 {
     a0.as_ptr() as *mut T1
 }
+
+fn f6<T1>(a0: *mut T1) -> *const T1 {
+    a0.cast_const()
+}
+
+fn f7<T1>(a0: *mut T1) -> *const T1 {
+    a0.cast_const()
+}

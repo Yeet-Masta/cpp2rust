@@ -16,10 +16,6 @@ thread_local!(
     pub static in_place_0: Value<std_in_place_t> =
         Rc::new(RefCell::new(<std_in_place_t>::default()));
 );
-thread_local!(
-    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -615,7 +611,7 @@ impl std_ranges___swap__Swap {
     }
 }
 thread_local!(
-    pub static swap_2: Value<std_ranges___swap__Swap> =
+    pub static swap_1: Value<std_ranges___swap__Swap> =
         Rc::new(RefCell::new(<std_ranges___swap__Swap>::default()));
 );
 #[derive(TypeTraits)]
@@ -788,7 +784,7 @@ impl std_ranges_less {
 #[byte_size(1)]
 pub struct std_default_sentinel_t {}
 thread_local!(
-    pub static default_sentinel_3: Value<std_default_sentinel_t> =
+    pub static default_sentinel_2: Value<std_default_sentinel_t> =
         Rc::new(RefCell::new(<std_default_sentinel_t>::default()));
 );
 #[derive(TypeTraits)]
@@ -1419,7 +1415,7 @@ impl std_ranges___imove__IterMove {
     }
 }
 thread_local!(
-    pub static iter_move_4: Value<std_ranges___imove__IterMove> =
+    pub static iter_move_3: Value<std_ranges___imove__IterMove> =
         Rc::new(RefCell::new(<std_ranges___imove__IterMove>::default()));
 );
 #[derive(TypeTraits)]
@@ -1476,7 +1472,7 @@ impl std_ranges___iswap__IterSwap {
         {
             {
                 std_ranges___swap__Swap::operator_call_2_int_ref_int_ref(
-                    LvalueRef::bind(swap_2.with(|v| v.as_pointer())),
+                    LvalueRef::bind(swap_1.with(|v| v.as_pointer())),
                     LvalueRef::bind(
                         (Indirection::indirection(((e1_).clone()).bind_lvalue_const()))
                             .as_pointer(),
@@ -1491,10 +1487,10 @@ impl std_ranges___iswap__IterSwap {
     }
 }
 thread_local!(
-    pub static iter_swap_5: Value<std_ranges___iswap__IterSwap> =
+    pub static iter_swap_4: Value<std_ranges___iswap__IterSwap> =
         Rc::new(RefCell::new(<std_ranges___iswap__IterSwap>::default()));
 );
-pub fn operator_eq_6(
+pub fn operator_eq_5(
     mut _a0: std_unreachable_sentinel_t,
     _a1: LvalueRef<Const<std_ranges_iota_view_int___Iterator>>,
 ) -> bool {
@@ -1508,7 +1504,7 @@ pub fn operator_eq_6(
 #[byte_size(1)]
 pub struct std_unreachable_sentinel_t {}
 thread_local!(
-    pub static unreachable_sentinel_7: Value<std_unreachable_sentinel_t> =
+    pub static unreachable_sentinel_6: Value<std_unreachable_sentinel_t> =
         Rc::new(RefCell::new(<std_unreachable_sentinel_t>::default()));
 );
 #[derive(TypeTraits)]
@@ -1705,7 +1701,7 @@ impl IteratorTraits for std_reverse_iterator_int_ptr_ {
     type Reference = LvalueRef<i32>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-pub fn operator_eq_8(
+pub fn operator_eq_7(
     a: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
     b: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
 ) -> bool {
@@ -1729,14 +1725,14 @@ pub fn operator_eq_8(
                     )
                 }))
             );
-            operator_eq_9(
+            operator_eq_8(
                 LvalueRef::bind(__tmp_0.as_pointer()),
                 LvalueRef::bind(__tmp_1.as_pointer()),
             )
         }
     };
 }
-pub fn operator_sub_10(
+pub fn operator_sub_9(
     a: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
     b: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
 ) -> i64 {
@@ -1760,14 +1756,14 @@ pub fn operator_sub_10(
                     )
                 }))
             );
-            operator_sub_11(
+            operator_sub_10(
                 LvalueRef::bind(__tmp_2.as_pointer()),
                 LvalueRef::bind(__tmp_3.as_pointer()),
             )
         }
     } as i64;
 }
-pub fn make_reverse_iterator_12(
+pub fn make_reverse_iterator_11(
     mut it: std___cpp2rust_deque_iterator_int__false_,
 ) -> std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
     return {
@@ -1780,36 +1776,6 @@ pub fn make_reverse_iterator_12(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-thread_local!(
-    pub static disable_sized_range_13: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_14: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_15: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_16: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_17: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_18: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_19: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_20: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static enable_borrowed_range_21: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static enable_borrowed_range_22: Value<bool> = Rc::new(RefCell::new(true));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -4451,23 +4417,23 @@ impl std_ranges___access__Data {
     }
 }
 thread_local!(
-    pub static begin_23: Value<std_ranges___access__Begin> =
+    pub static begin_12: Value<std_ranges___access__Begin> =
         Rc::new(RefCell::new(<std_ranges___access__Begin>::default()));
 );
 thread_local!(
-    pub static end_24: Value<std_ranges___access__End> =
+    pub static end_13: Value<std_ranges___access__End> =
         Rc::new(RefCell::new(<std_ranges___access__End>::default()));
 );
 thread_local!(
-    pub static size_25: Value<std_ranges___access__Size> =
+    pub static size_14: Value<std_ranges___access__Size> =
         Rc::new(RefCell::new(<std_ranges___access__Size>::default()));
 );
 thread_local!(
-    pub static empty_26: Value<std_ranges___access__Empty> =
+    pub static empty_15: Value<std_ranges___access__Empty> =
         Rc::new(RefCell::new(<std_ranges___access__Empty>::default()));
 );
 thread_local!(
-    pub static data_27: Value<std_ranges___access__Data> =
+    pub static data_16: Value<std_ranges___access__Data> =
         Rc::new(RefCell::new(<std_ranges___access__Data>::default()));
 );
 #[derive(TypeTraits)]
@@ -4558,7 +4524,7 @@ impl std_ranges_view_interface_std_ranges_single_view_char__ {
         let this = this.as_pointer();
         return ({
             std_ranges___access__Size::operator_call_2_class_std_ranges_single_view_char__ref(
-                LvalueRef::bind(size_25.with(|v| v.as_pointer())),
+                LvalueRef::bind(size_14.with(|v| v.as_pointer())),
                 LvalueRef::bind(
                     ({
                         std_ranges_view_interface_std_ranges_single_view_char__::_M_derived_1(
@@ -4701,72 +4667,6 @@ pub struct std_ranges_view_interface_std_ranges_transform_view_std_ranges_ref_vi
 #[byte_size(1)]
 pub struct std_ranges_view_interface_std_ranges_subrange_const_int_ptr__const_int_ptr__std_ranges_subrange_kind_sized__
 {}
-thread_local!(
-    pub static enable_view_28: Value<bool> = Rc::new(RefCell::new((false) || (false)));
-);
-thread_local!(
-    pub static enable_view_29: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
-thread_local!(
-    pub static enable_view_30: Value<bool> = Rc::new(RefCell::new((false) || (false)));
-);
-thread_local!(
-    pub static enable_view_31: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
-thread_local!(
-    pub static enable_view_32: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
-thread_local!(
-    pub static enable_view_33: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
-thread_local!(
-    pub static enable_view_34: Value<bool> = Rc::new(RefCell::new((false) || (false)));
-);
-thread_local!(
-    pub static enable_view_35: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
-thread_local!(
-    pub static enable_view_36: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
-thread_local!(
-    pub static enable_view_37: Value<bool> = Rc::new(RefCell::new((false) || (false)));
-);
-thread_local!(
-    pub static enable_view_38: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
-thread_local!(
-    pub static enable_view_39: Value<bool> = Rc::new(RefCell::new((false) || (false)));
-);
-thread_local!(
-    pub static enable_view_40: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
-thread_local!(
-    pub static enable_view_41: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
-thread_local!(
-    pub static enable_view_42: Value<bool> = Rc::new(RefCell::new((false) || (false)));
-);
-thread_local!(
-    pub static enable_view_43: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
-thread_local!(
-    pub static enable_view_44: Value<bool> = Rc::new(RefCell::new((false) || (false)));
-);
-thread_local!(
-    pub static enable_view_45: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
-thread_local!(
-    pub static enable_view_46: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static enable_view_47: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
-thread_local!(
-    pub static enable_view_48: Value<bool> = Rc::new(RefCell::new((false) || (false)));
-);
-thread_local!(
-    pub static enable_view_49: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -4865,7 +4765,7 @@ impl std_ranges___advance_fn {
             Rc::new(RefCell::new(bound_));
         {
             let mut diff_: i64 = {
-                operator_sub_10(
+                operator_sub_9(
                     LvalueRef::bind(bound_.as_pointer()),
                     LvalueRef::bind((it_).clone()),
                 )
@@ -4896,7 +4796,7 @@ impl std_ranges___advance_fn {
     }
 }
 thread_local!(
-    pub static advance_50: Value<std_ranges___advance_fn> =
+    pub static advance_17: Value<std_ranges___advance_fn> =
         Rc::new(RefCell::new(<std_ranges___advance_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -4933,7 +4833,7 @@ impl std_ranges___distance_fn {
         {
             return ({
                 std_ranges___access__Size::operator_call_2_class_std_span_int__ref(
-                    LvalueRef::bind(size_25.with(|v| v.as_pointer())),
+                    LvalueRef::bind(size_14.with(|v| v.as_pointer())),
                     LvalueRef::bind((r_).clone()),
                 )
             }) as isize;
@@ -4942,7 +4842,7 @@ impl std_ranges___distance_fn {
     }
 }
 thread_local!(
-    pub static distance_51: Value<std_ranges___distance_fn> =
+    pub static distance_18: Value<std_ranges___distance_fn> =
         Rc::new(RefCell::new(<std_ranges___distance_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -4971,7 +4871,7 @@ impl std_ranges___next_fn {
                         (((bound_).clone()).bind_lvalue_const(),)
                     )
                 );
-                std_ranges___advance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_struct_P_ptr__class_std_vector_struct_P____class___gnu_cxx___normal_iterator_struct_P_ptr__class_std_vector_struct_P___ ( LvalueRef::bind(advance_50.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (x_ ).clone() ) , ParameterObject::bind(__tmp_4.as_pointer()) , )
+                std_ranges___advance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_struct_P_ptr__class_std_vector_struct_P____class___gnu_cxx___normal_iterator_struct_P_ptr__class_std_vector_struct_P___ ( LvalueRef::bind(advance_17.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (x_ ).clone() ) , ParameterObject::bind(__tmp_4.as_pointer()) , )
             }
         };
         Constructor::construct(__return.clone(), (((x_).clone()).bind_rvalue(),));
@@ -4996,7 +4896,7 @@ impl std_ranges___next_fn {
                         (((bound_).clone()).bind_lvalue_const(),)
                     )
                 );
-                std_ranges___advance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(advance_50.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (x_ ).clone() ) , ParameterObject::bind(__tmp_5.as_pointer()) , )
+                std_ranges___advance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(advance_17.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (x_ ).clone() ) , ParameterObject::bind(__tmp_5.as_pointer()) , )
             }
         };
         Constructor::construct(__return.clone(), (((x_).clone()).bind_rvalue(),));
@@ -5021,7 +4921,7 @@ impl std_ranges___next_fn {
                         (((bound_).clone()).bind_lvalue_const(),)
                     )
                 );
-                std_ranges___advance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_class_std_unique_ptr_int__ptr__class_std_vector_class_std_unique_ptr_int______class___gnu_cxx___normal_iterator_class_std_unique_ptr_int__ptr__class_std_vector_class_std_unique_ptr_int_____ ( LvalueRef::bind(advance_50.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (x_ ).clone() ) , ParameterObject::bind(__tmp_6.as_pointer()) , )
+                std_ranges___advance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_class_std_unique_ptr_int__ptr__class_std_vector_class_std_unique_ptr_int______class___gnu_cxx___normal_iterator_class_std_unique_ptr_int__ptr__class_std_vector_class_std_unique_ptr_int_____ ( LvalueRef::bind(advance_17.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (x_ ).clone() ) , ParameterObject::bind(__tmp_6.as_pointer()) , )
             }
         };
         Constructor::construct(__return.clone(), (((x_).clone()).bind_rvalue(),));
@@ -5036,12 +4936,12 @@ impl std_ranges___next_fn {
         let this = this.const_cast();
         let x_: Value<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__> =
             Rc::new(RefCell::new(x_));
-        std_ranges___advance_fn :: operator_call_3_class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false____class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false___ ( LvalueRef::bind(advance_50.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( x_ .as_pointer() ) , n_ , (bound_ ).clone() , ) ;
+        std_ranges___advance_fn :: operator_call_3_class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false____class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false___ ( LvalueRef::bind(advance_17.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( x_ .as_pointer() ) , n_ , (bound_ ).clone() , ) ;
         return (*x_.borrow()).clone();
     }
 }
 thread_local!(
-    pub static next_52: Value<std_ranges___next_fn> =
+    pub static next_19: Value<std_ranges___next_fn> =
         Rc::new(RefCell::new(<std_ranges___next_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -5051,10 +4951,10 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_ranges___prev_fn {}
 thread_local!(
-    pub static prev_53: Value<std_ranges___prev_fn> =
+    pub static prev_20: Value<std_ranges___prev_fn> =
         Rc::new(RefCell::new(<std_ranges___prev_fn>::default()));
 );
-pub fn __cpp2rust_invoke_memobj_ref_54(
+pub fn __cpp2rust_invoke_memobj_ref_21(
     f: LvalueRef<DataMemberPointer>,
     object: LvalueRef<P>,
 ) -> LvalueRef<i32> {
@@ -5062,7 +4962,7 @@ pub fn __cpp2rust_invoke_memobj_ref_54(
     let object = object.as_pointer();
     return LvalueRef::bind((object).member::<i32>(f.read()));
 }
-pub fn __cpp2rust_invoke_memobj_ref_55(
+pub fn __cpp2rust_invoke_memobj_ref_22(
     f: LvalueRef<DataMemberPointer>,
     object: LvalueRef<P>,
 ) -> LvalueRef<Vec<i8>> {
@@ -5070,7 +4970,7 @@ pub fn __cpp2rust_invoke_memobj_ref_55(
     let object = object.as_pointer();
     return LvalueRef::bind((object).member::<Vec<i8>>(f.read()));
 }
-pub fn __cpp2rust_invoke_memobj_ref_56(
+pub fn __cpp2rust_invoke_memobj_ref_23(
     f: LvalueRef<DataMemberPointer>,
     object: LvalueRef<Const<P>>,
 ) -> LvalueRef<Const<i32>> {
@@ -5078,7 +4978,7 @@ pub fn __cpp2rust_invoke_memobj_ref_56(
     let object = object.const_cast();
     return LvalueRef::bind((object).member::<i32>(f.read()));
 }
-pub fn __cpp2rust_invoke_memobj_ref_57(
+pub fn __cpp2rust_invoke_memobj_ref_24(
     f: LvalueRef<Const<DataMemberPointer>>,
     object: LvalueRef<P>,
 ) -> LvalueRef<Vec<i8>> {
@@ -5086,7 +4986,7 @@ pub fn __cpp2rust_invoke_memobj_ref_57(
     let object = object.as_pointer();
     return LvalueRef::bind((object).member::<Vec<i8>>(f.read()));
 }
-pub fn __invoke_58(f: LvalueRef<DataMemberPointer>, args: LvalueRef<P>) -> LvalueRef<i32> {
+pub fn __invoke_25(f: LvalueRef<DataMemberPointer>, args: LvalueRef<P>) -> LvalueRef<i32> {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
@@ -5095,7 +4995,7 @@ pub fn __invoke_58(f: LvalueRef<DataMemberPointer>, args: LvalueRef<P>) -> Lvalu
                 {
                     return LvalueRef::bind(
                         ({
-                            __cpp2rust_invoke_memobj_ref_54(
+                            __cpp2rust_invoke_memobj_ref_21(
                                 LvalueRef::bind((f).clone()),
                                 LvalueRef::bind((args).clone()),
                             )
@@ -5108,7 +5008,7 @@ pub fn __invoke_58(f: LvalueRef<DataMemberPointer>, args: LvalueRef<P>) -> Lvalu
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_59(
+pub fn __invoke_26(
     f: LvalueRef<std_ranges_less>,
     args_1: LvalueRef<i32>,
     args_2: LvalueRef<i32>,
@@ -5127,7 +5027,7 @@ pub fn __invoke_59(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_60(f: LvalueRef<DataMemberPointer>, args: LvalueRef<P>) -> LvalueRef<Vec<i8>> {
+pub fn __invoke_27(f: LvalueRef<DataMemberPointer>, args: LvalueRef<P>) -> LvalueRef<Vec<i8>> {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
@@ -5136,7 +5036,7 @@ pub fn __invoke_60(f: LvalueRef<DataMemberPointer>, args: LvalueRef<P>) -> Lvalu
                 {
                     return LvalueRef::bind(
                         ({
-                            __cpp2rust_invoke_memobj_ref_55(
+                            __cpp2rust_invoke_memobj_ref_22(
                                 LvalueRef::bind((f).clone()),
                                 LvalueRef::bind((args).clone()),
                             )
@@ -5149,7 +5049,7 @@ pub fn __invoke_60(f: LvalueRef<DataMemberPointer>, args: LvalueRef<P>) -> Lvalu
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_61(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: LvalueRef<i32>) -> bool {
+pub fn __invoke_28(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: LvalueRef<i32>) -> bool {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
@@ -5157,7 +5057,7 @@ pub fn __invoke_61(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: LvalueRef<i32>) -
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_62(
+pub fn __invoke_29(
     f: LvalueRef<std_ranges_less>,
     args_1: LvalueRef<Vec<i8>>,
     args_2: LvalueRef<Vec<i8>>,
@@ -5172,7 +5072,7 @@ pub fn __invoke_62(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_63(f: LvalueRef<std_identity>, args: RvalueRef<i32>) -> RvalueRef<i32> {
+pub fn __invoke_30(f: LvalueRef<std_identity>, args: RvalueRef<i32>) -> RvalueRef<i32> {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
@@ -5188,12 +5088,12 @@ pub fn __invoke_63(f: LvalueRef<std_identity>, args: RvalueRef<i32>) -> RvalueRe
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_64(f: LvalueRef<Ptr<FnPtr<fn(i32) -> bool>>>, args: RvalueRef<i32>) -> bool {
+pub fn __invoke_31(f: LvalueRef<Ptr<FnPtr<fn(i32) -> bool>>>, args: RvalueRef<i32>) -> bool {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
         return ({
-            reference_wrapper_operator_Call_65(
+            reference_wrapper_operator_Call_32(
                 LvalueRef::bind((f).clone()),
                 RvalueRef::bind((args).clone()),
             )
@@ -5201,7 +5101,7 @@ pub fn __invoke_64(f: LvalueRef<Ptr<FnPtr<fn(i32) -> bool>>>, args: RvalueRef<i3
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_66(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: RvalueRef<i32>) -> bool {
+pub fn __invoke_33(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: RvalueRef<i32>) -> bool {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
@@ -5209,7 +5109,7 @@ pub fn __invoke_66(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: RvalueRef<i32>) -
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_67(f: LvalueRef<std_identity>, args: LvalueRef<i8>) -> LvalueRef<i8> {
+pub fn __invoke_34(f: LvalueRef<std_identity>, args: LvalueRef<i8>) -> LvalueRef<i8> {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
@@ -5225,7 +5125,7 @@ pub fn __invoke_67(f: LvalueRef<std_identity>, args: LvalueRef<i8>) -> LvalueRef
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_68(
+pub fn __invoke_35(
     f: LvalueRef<std_ranges_equal_to>,
     args_1: LvalueRef<i8>,
     args_2: LvalueRef<i8>,
@@ -5244,7 +5144,7 @@ pub fn __invoke_68(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_69(f: LvalueRef<std_identity>, args: LvalueRef<i32>) -> LvalueRef<i32> {
+pub fn __invoke_36(f: LvalueRef<std_identity>, args: LvalueRef<i32>) -> LvalueRef<i32> {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
@@ -5260,12 +5160,12 @@ pub fn __invoke_69(f: LvalueRef<std_identity>, args: LvalueRef<i32>) -> LvalueRe
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_70(f: LvalueRef<Ptr<FnPtr<fn(i32) -> bool>>>, args: LvalueRef<i32>) -> bool {
+pub fn __invoke_37(f: LvalueRef<Ptr<FnPtr<fn(i32) -> bool>>>, args: LvalueRef<i32>) -> bool {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
         return ({
-            reference_wrapper_operator_Call_71(
+            reference_wrapper_operator_Call_38(
                 LvalueRef::bind((f).clone()),
                 LvalueRef::bind((args).clone()),
             )
@@ -5273,7 +5173,7 @@ pub fn __invoke_70(f: LvalueRef<Ptr<FnPtr<fn(i32) -> bool>>>, args: LvalueRef<i3
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_72(f: LvalueRef<Const<FnPtr<fn(i32) -> bool>>>, args: LvalueRef<i32>) -> bool {
+pub fn __invoke_39(f: LvalueRef<Const<FnPtr<fn(i32) -> bool>>>, args: LvalueRef<i32>) -> bool {
     let f = f.const_cast();
     let args = args.as_pointer();
     {
@@ -5281,7 +5181,7 @@ pub fn __invoke_72(f: LvalueRef<Const<FnPtr<fn(i32) -> bool>>>, args: LvalueRef<
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_73(
+pub fn __invoke_40(
     f: LvalueRef<std_identity>,
     args: LvalueRef<(Value<Vec<i8>>, Value<i32>)>,
 ) -> LvalueRef<(Value<Vec<i8>>, Value<i32>)> {
@@ -5292,7 +5192,7 @@ pub fn __invoke_73(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_74(
+pub fn __invoke_41(
     f: LvalueRef<Ptr<FnPtr<Generic>>>,
     args: LvalueRef<(Value<Vec<i8>>, Value<i32>)>,
 ) -> bool {
@@ -5300,7 +5200,7 @@ pub fn __invoke_74(
     let args = args.as_pointer();
     {
         return ({
-            reference_wrapper_operator_Call_75(
+            reference_wrapper_operator_Call_42(
                 LvalueRef::bind((f).clone()),
                 LvalueRef::bind((args).clone()),
             )
@@ -5308,7 +5208,7 @@ pub fn __invoke_74(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_76(
+pub fn __invoke_43(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<(Value<Vec<i8>>, Value<i32>)>,
 ) -> bool {
@@ -5323,7 +5223,7 @@ pub fn __invoke_76(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_77(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: LvalueRef<i32>) -> bool {
+pub fn __invoke_44(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: LvalueRef<i32>) -> bool {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
@@ -5331,7 +5231,7 @@ pub fn __invoke_77(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: LvalueRef<i32>) -
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_78(f: LvalueRef<FnPtr<fn(i32) -> i32>>, args: LvalueRef<i32>) -> i32 {
+pub fn __invoke_45(f: LvalueRef<FnPtr<fn(i32) -> i32>>, args: LvalueRef<i32>) -> i32 {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
@@ -5339,7 +5239,7 @@ pub fn __invoke_78(f: LvalueRef<FnPtr<fn(i32) -> i32>>, args: LvalueRef<i32>) ->
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_79(
+pub fn __invoke_46(
     f: LvalueRef<std_plus_void_>,
     args_1: LvalueRef<i32>,
     args_2: LvalueRef<i32>,
@@ -5358,7 +5258,7 @@ pub fn __invoke_79(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_80(
+pub fn __invoke_47(
     f: LvalueRef<std_ranges_equal_to>,
     args_1: LvalueRef<i32>,
     args_2: LvalueRef<i32>,
@@ -5377,7 +5277,7 @@ pub fn __invoke_80(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_81(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: LvalueRef<i32>) -> bool {
+pub fn __invoke_48(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: LvalueRef<i32>) -> bool {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
@@ -5385,7 +5285,7 @@ pub fn __invoke_81(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: LvalueRef<i32>) -
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_82(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: LvalueRef<i32>) -> bool {
+pub fn __invoke_49(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: LvalueRef<i32>) -> bool {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
@@ -5393,7 +5293,7 @@ pub fn __invoke_82(f: LvalueRef<FnPtr<fn(i32) -> bool>>, args: LvalueRef<i32>) -
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_83(f: LvalueRef<FnPtr<fn(i32) -> i32>>, args: LvalueRef<i32>) -> i32 {
+pub fn __invoke_50(f: LvalueRef<FnPtr<fn(i32) -> i32>>, args: LvalueRef<i32>) -> i32 {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
@@ -5401,7 +5301,7 @@ pub fn __invoke_83(f: LvalueRef<FnPtr<fn(i32) -> i32>>, args: LvalueRef<i32>) ->
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_84(
+pub fn __invoke_51(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<std_unique_ptr_int__std_default_delete_int__>,
 ) -> i32 {
@@ -5416,7 +5316,7 @@ pub fn __invoke_84(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_85(
+pub fn __invoke_52(
     f: LvalueRef<std_ranges_less>,
     args_1: RvalueRef<i32>,
     args_2: RvalueRef<i32>,
@@ -5435,7 +5335,7 @@ pub fn __invoke_85(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_86(
+pub fn __invoke_53(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<std_unique_ptr_int__std_default_delete_int__>,
 ) -> i32 {
@@ -5450,7 +5350,7 @@ pub fn __invoke_86(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_87(f: LvalueRef<Const<FnPtr<fn(i32) -> bool>>>, args: LvalueRef<i32>) -> bool {
+pub fn __invoke_54(f: LvalueRef<Const<FnPtr<fn(i32) -> bool>>>, args: LvalueRef<i32>) -> bool {
     let f = f.const_cast();
     let args = args.as_pointer();
     {
@@ -5458,7 +5358,7 @@ pub fn __invoke_87(f: LvalueRef<Const<FnPtr<fn(i32) -> bool>>>, args: LvalueRef<
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_88(
+pub fn __invoke_55(
     f: LvalueRef<DataMemberPointer>,
     args: LvalueRef<Const<P>>,
 ) -> LvalueRef<Const<i32>> {
@@ -5470,7 +5370,7 @@ pub fn __invoke_88(
                 {
                     return LvalueRef::bind(
                         ({
-                            __cpp2rust_invoke_memobj_ref_56(
+                            __cpp2rust_invoke_memobj_ref_23(
                                 LvalueRef::bind((f).clone()),
                                 LvalueRef::bind((args).clone()),
                             )
@@ -5483,7 +5383,7 @@ pub fn __invoke_88(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_89(
+pub fn __invoke_56(
     f: LvalueRef<std_ranges_less>,
     args_1: LvalueRef<i32>,
     args_2: LvalueRef<Const<i32>>,
@@ -5502,7 +5402,7 @@ pub fn __invoke_89(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_90(
+pub fn __invoke_57(
     f: LvalueRef<std_ranges_less>,
     args_1: LvalueRef<Const<i32>>,
     args_2: LvalueRef<i32>,
@@ -5521,7 +5421,7 @@ pub fn __invoke_90(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_91(
+pub fn __invoke_58(
     f: LvalueRef<std_identity>,
     args: LvalueRef<Const<i32>>,
 ) -> LvalueRef<Const<i32>> {
@@ -5540,7 +5440,7 @@ pub fn __invoke_91(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_92(
+pub fn __invoke_59(
     f: LvalueRef<FnPtr<Generic>>,
     args: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
 ) -> i32 {
@@ -5557,7 +5457,7 @@ pub fn __invoke_92(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_93(
+pub fn __invoke_60(
     f: LvalueRef<Const<DataMemberPointer>>,
     args: LvalueRef<P>,
 ) -> LvalueRef<Vec<i8>> {
@@ -5569,7 +5469,7 @@ pub fn __invoke_93(
                 {
                     return LvalueRef::bind(
                         ({
-                            __cpp2rust_invoke_memobj_ref_57(
+                            __cpp2rust_invoke_memobj_ref_24(
                                 LvalueRef::bind((f).clone()),
                                 LvalueRef::bind((args).clone()),
                             )
@@ -5582,7 +5482,7 @@ pub fn __invoke_93(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_94(
+pub fn __invoke_61(
     f: LvalueRef<Const<FnPtr<Generic>>>,
     args: LvalueRef<std_unique_ptr_int__std_default_delete_int__>,
 ) -> i32 {
@@ -5597,7 +5497,7 @@ pub fn __invoke_94(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __invoke_95(
+pub fn __invoke_62(
     f: LvalueRef<std_ranges_less>,
     args_1: LvalueRef<Const<i32>>,
     args_2: LvalueRef<Const<i32>>,
@@ -5617,7 +5517,7 @@ pub fn __invoke_95(
     panic!("ub: non-void function does not return a value")
 }
 thread_local!(
-    pub static __is_normal_iterator_96: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_normal_iterator_63: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -5648,10 +5548,10 @@ impl std_ranges___equal_fn {
             {
                 {
                     let mut d1_: i64 = {
-                        std_ranges___distance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(distance_51.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (first1_ ).clone() ) , LvalueRef ::bind ( (last1_ ).clone() ) , )
+                        std_ranges___distance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(distance_18.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (first1_ ).clone() ) , LvalueRef ::bind ( (last1_ ).clone() ) , )
                     };
                     let mut d2_: i64 = {
-                        std_ranges___distance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(distance_51.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (first2_ ).clone() ) , LvalueRef ::bind ( (last2_ ).clone() ) , )
+                        std_ranges___distance_fn :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(distance_18.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (first2_ ).clone() ) , LvalueRef ::bind ( (last2_ ).clone() ) , )
                     };
                     if d1_ != d2_ {
                         return false;
@@ -5665,11 +5565,11 @@ impl std_ranges___equal_fn {
                         ) {
                             'for_body: {
                                 if !(({
-                                    __invoke_80(
+                                    __invoke_47(
                                         LvalueRef::bind(pred_.as_pointer()),
                                         LvalueRef::bind(
                                             ({
-                                                __invoke_69(
+                                                __invoke_36(
                                                     LvalueRef::bind(proj1_.as_pointer()),
                                                     LvalueRef::bind(
                                                         (Indirection::indirection(
@@ -5683,7 +5583,7 @@ impl std_ranges___equal_fn {
                                         ),
                                         LvalueRef::bind(
                                             ({
-                                                __invoke_69(
+                                                __invoke_36(
                                                     LvalueRef::bind(proj2_.as_pointer()),
                                                     LvalueRef::bind(
                                                         (Indirection::indirection(
@@ -5740,7 +5640,7 @@ impl std_ranges___equal_fn {
                 temporary!(
                     __tmp_7,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_7.as_pointer(),
                         LvalueRef::bind((r1_).clone()),
                     )
@@ -5748,7 +5648,7 @@ impl std_ranges___equal_fn {
                 temporary!(
                     __tmp_8,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_8.as_pointer(),
                         LvalueRef::bind((r1_).clone()),
                     )
@@ -5756,7 +5656,7 @@ impl std_ranges___equal_fn {
                 temporary!(
                     __tmp_9,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_9.as_pointer(),
                         LvalueRef::bind((r2_).clone()),
                     )
@@ -5764,7 +5664,7 @@ impl std_ranges___equal_fn {
                 temporary!(
                     __tmp_10,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_10.as_pointer(),
                         LvalueRef::bind((r2_).clone()),
                     )
@@ -5775,7 +5675,7 @@ impl std_ranges___equal_fn {
     }
 }
 thread_local!(
-    pub static equal_97: Value<std_ranges___equal_fn> =
+    pub static equal_64: Value<std_ranges___equal_fn> =
         Rc::new(RefCell::new(<std_ranges___equal_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -5836,7 +5736,7 @@ impl std_ranges___fill_n_fn {
     }
 }
 thread_local!(
-    pub static fill_n_98: Value<std_ranges___fill_n_fn> =
+    pub static fill_n_65: Value<std_ranges___fill_n_fn> =
         Rc::new(RefCell::new(<std_ranges___fill_n_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -5877,7 +5777,7 @@ impl std_ranges___fill_fn {
                             (((first_).clone()).bind_lvalue_const(),)
                         )
                     );
-                    std_ranges___fill_n_fn :: operator_call_1_int_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(fill_n_98.with(|v| v.as_pointer()) ) , __return.clone() , ParameterObject::bind(__tmp_11.as_pointer()) ,   len_ as i64   , LvalueRef ::bind ( (value_ ).clone() ) , )
+                    std_ranges___fill_n_fn :: operator_call_1_int_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(fill_n_65.with(|v| v.as_pointer()) ) , __return.clone() , ParameterObject::bind(__tmp_11.as_pointer()) ,   len_ as i64   , LvalueRef ::bind ( (value_ ).clone() ) , )
                 }
             };
             return;
@@ -5901,7 +5801,7 @@ impl std_ranges___fill_fn {
                 temporary!(
                     __tmp_12,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_12.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -5909,7 +5809,7 @@ impl std_ranges___fill_fn {
                 temporary!(
                     __tmp_13,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_13.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -5921,7 +5821,7 @@ impl std_ranges___fill_fn {
     }
 }
 thread_local!(
-    pub static fill_99: Value<std_ranges___fill_fn> =
+    pub static fill_66: Value<std_ranges___fill_fn> =
         Rc::new(RefCell::new(<std_ranges___fill_fn>::default()));
 );
 pub type std_ranges_subrange_kind = bool;
@@ -5932,7 +5832,7 @@ Constructor::construct( field_ptr!(this, _M_end) , (((s_ ).clone()).bind_lvalue_
 std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char_____Size_unsigned_long__false_::constructor_1(field_ptr!(this, _M_size), 0_u64 ) ;
 } }
 thread_local!(
-    static _S_store_size_100: Value<bool> = Rc::new(RefCell::new(
+    static _S_store_size_67: Value<bool> = Rc::new(RefCell::new(
         (((true) as std_ranges_subrange_kind) == std_ranges_subrange_kind_sized) && (!(true)),
     ));
 );
@@ -5963,7 +5863,7 @@ Constructor::construct( field_ptr!(this, _M_end) , (((s_ ).clone()).bind_lvalue_
 std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int_____Size_unsigned_long__false_::constructor_1(field_ptr!(this, _M_size), 0_u64 ) ;
 } }
 thread_local!(
-    static _S_store_size_101: Value<bool> = Rc::new(RefCell::new(
+    static _S_store_size_68: Value<bool> = Rc::new(RefCell::new(
         (((true) as std_ranges_subrange_kind) == std_ranges_subrange_kind_sized) && (!(true)),
     ));
 );
@@ -6000,11 +5900,11 @@ impl std_ranges_subrange_const_int_ptr__const_int_ptr__std_ranges_subrange_kind_
 impl std_ranges_subrange_const_int_ptr__const_int_ptr__std_ranges_subrange_kind_sized_ {
     pub fn constructor_5_2(this: Ptr<Self>, r_: LvalueRef<CxxInitializerList<i32>>) {
         let r_ = r_.as_pointer();
-        std_ranges_subrange_const_int_ptr__const_int_ptr__std_ranges_subrange_kind_sized_::constructor_2_1(this.clone(),   { std_ranges___access__Begin :: operator_call_2_class_std_initializer_list_int__ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r_ ).clone() ) , ) }   ,   { std_ranges___access__End :: operator_call_2_class_std_initializer_list_int__ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r_ ).clone() ) , ) }   ) ;
+        std_ranges_subrange_const_int_ptr__const_int_ptr__std_ranges_subrange_kind_sized_::constructor_2_1(this.clone(),   { std_ranges___access__Begin :: operator_call_2_class_std_initializer_list_int__ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r_ ).clone() ) , ) }   ,   { std_ranges___access__End :: operator_call_2_class_std_initializer_list_int__ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r_ ).clone() ) , ) }   ) ;
     }
 }
 thread_local!(
-    static _S_store_size_102: Value<bool> = Rc::new(RefCell::new(
+    static _S_store_size_69: Value<bool> = Rc::new(RefCell::new(
         (((true) as std_ranges_subrange_kind) == std_ranges_subrange_kind_sized) && (!(true)),
     ));
 );
@@ -6038,7 +5938,7 @@ impl std_ranges_subrange_const_int_ptr__const_int_ptr__std_ranges_subrange_kind_
         return field!(this, _M_end).cloned();
     }
 }
-pub fn get_103(
+pub fn get_70(
     __return: Ptr<RandomAccessIterator<i8>>,
     r_: RvalueRef<std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_ >,
 ) {
@@ -6051,7 +5951,7 @@ pub fn get_103(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn get_104(
+pub fn get_71(
     __return: Ptr<RandomAccessIterator<i8>>,
     r_: RvalueRef<std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_ >,
 ) {
@@ -6064,7 +5964,7 @@ pub fn get_104(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn get_105(
+pub fn get_72(
     __return: Ptr<RandomAccessIterator<i32>>,
     r_: RvalueRef<std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ >,
 ) {
@@ -6077,7 +5977,7 @@ pub fn get_105(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn get_106(
+pub fn get_73(
     __return: Ptr<RandomAccessIterator<i32>>,
     r_: RvalueRef<std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ >,
 ) {
@@ -6113,7 +6013,7 @@ impl std_ranges___find_fn {
             ((first_).clone()).bind_lvalue_const(),
             ((last_).clone()).bind_lvalue_const(),
         )) && (!(match (({
-            __invoke_60(
+            __invoke_27(
                 LvalueRef::bind(proj_.as_pointer()),
                 LvalueRef::bind(
                     (Indirection::indirection(((first_).clone()).bind_lvalue_const())).as_pointer(),
@@ -6149,7 +6049,7 @@ impl std_ranges___find_fn {
                 temporary!(
                     __tmp_15,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_struct_P__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_15.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -6157,7 +6057,7 @@ impl std_ranges___find_fn {
                 temporary!(
                     __tmp_16,
                     std_ranges___access__End::operator_call_2_class_std_vector_struct_P__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_16.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -6169,7 +6069,7 @@ impl std_ranges___find_fn {
     }
 }
 thread_local!(
-    pub static find_107: Value<std_ranges___find_fn> =
+    pub static find_74: Value<std_ranges___find_fn> =
         Rc::new(RefCell::new(<std_ranges___find_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -6192,9 +6092,9 @@ impl std_ranges___find_if_fn {
         let proj_: Value<std_identity> = Rc::new(RefCell::new(proj_));
         'loop_: while {
             temporary!(__tmp_17: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (!({ operator_eq_6(last_, LvalueRef::bind(first_.as_pointer())) }))
+            (!({ operator_eq_5(last_, LvalueRef::bind(first_.as_pointer())) }))
                 && (!(({
-                    __invoke_64(
+                    __invoke_31(
                         LvalueRef::bind(pred_.as_pointer()),
                         RvalueRef::bind(
                             ({
@@ -6205,7 +6105,7 @@ impl std_ranges___find_if_fn {
                                         )
                                     }))
                                 );
-                                __invoke_63(
+                                __invoke_30(
                                     LvalueRef::bind(proj_.as_pointer()),
                                     RvalueRef::bind(__tmp_17.as_pointer()),
                                 )
@@ -6227,12 +6127,12 @@ impl std_ranges___find_if_fn {
         let pred_: Value<Ptr<FnPtr<Generic>>> = Rc::new(RefCell::new(pred_));
         let proj_: Value<std_identity> = Rc::new(RefCell::new(proj_));
         'loop_: while (!({
-            operator_eq_108(
+            operator_eq_75(
                 LvalueRef::bind(first_.as_pointer()),
                 LvalueRef::bind(last_.as_pointer()),
             )
         })) && (!(({
-            __invoke_74 ( LvalueRef ::bind ( pred_ .as_pointer() ) , LvalueRef ::bind ( (  { __invoke_73 ( LvalueRef ::bind ( proj_ .as_pointer() ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ :: operator_deref ( LvalueRef::bind(first_ .as_pointer() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , )
+            __invoke_41 ( LvalueRef ::bind ( pred_ .as_pointer() ) , LvalueRef ::bind ( (  { __invoke_40 ( LvalueRef ::bind ( proj_ .as_pointer() ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ :: operator_deref ( LvalueRef::bind(first_ .as_pointer() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , )
         }) as bool))
         {
             std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ :: operator_inc_6 ( LvalueRef::bind(first_ .as_pointer() ) , ) ;
@@ -6256,11 +6156,11 @@ impl std_ranges___find_if_fn {
             ((first_).clone()).bind_lvalue_const(),
             ((last_).clone()).bind_lvalue_const(),
         )) && (!(({
-            __invoke_77(
+            __invoke_44(
                 LvalueRef::bind(pred_.as_pointer()),
                 LvalueRef::bind(
                     ({
-                        __invoke_69(
+                        __invoke_36(
                             LvalueRef::bind(proj_.as_pointer()),
                             LvalueRef::bind(
                                 (Indirection::indirection(((first_).clone()).bind_lvalue_const()))
@@ -6280,7 +6180,7 @@ impl std_ranges___find_if_fn {
     }
 }
 thread_local!(
-    pub static find_if_109: Value<std_ranges___find_if_fn> =
+    pub static find_if_76: Value<std_ranges___find_if_fn> =
         Rc::new(RefCell::new(<std_ranges___find_if_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -6307,11 +6207,11 @@ impl std_ranges___find_if_not_fn {
             ((first_).clone()).bind_lvalue_const(),
             ((last_).clone()).bind_lvalue_const(),
         )) && (({
-            __invoke_70(
+            __invoke_37(
                 LvalueRef::bind(pred_.as_pointer()),
                 LvalueRef::bind(
                     ({
-                        __invoke_69(
+                        __invoke_36(
                             LvalueRef::bind(proj_.as_pointer()),
                             LvalueRef::bind(
                                 (Indirection::indirection(((first_).clone()).bind_lvalue_const()))
@@ -6331,7 +6231,7 @@ impl std_ranges___find_if_not_fn {
     }
 }
 thread_local!(
-    pub static find_if_not_110: Value<std_ranges___find_if_not_fn> =
+    pub static find_if_not_77: Value<std_ranges___find_if_not_fn> =
         Rc::new(RefCell::new(<std_ranges___find_if_not_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -6380,11 +6280,11 @@ impl std_ranges___search_fn {
                     };
                 }
                 if {
-                    __invoke_68(
+                    __invoke_35(
                         LvalueRef::bind(pred_.as_pointer()),
                         LvalueRef::bind(
                             ({
-                                __invoke_67(
+                                __invoke_34(
                                     LvalueRef::bind(proj1_.as_pointer()),
                                     LvalueRef::bind(
                                         (Indirection::indirection(
@@ -6398,7 +6298,7 @@ impl std_ranges___search_fn {
                         ),
                         LvalueRef::bind(
                             ({
-                                __invoke_67(
+                                __invoke_34(
                                     LvalueRef::bind(proj2_.as_pointer()),
                                     LvalueRef::bind((first2_).clone()),
                                 )
@@ -6444,11 +6344,11 @@ impl std_ranges___search_fn {
                     };
                 }
                 if !(({
-                    __invoke_68(
+                    __invoke_35(
                         LvalueRef::bind(pred_.as_pointer()),
                         LvalueRef::bind(
                             ({
-                                __invoke_67(
+                                __invoke_34(
                                     LvalueRef::bind(proj1_.as_pointer()),
                                     LvalueRef::bind(
                                         (Indirection::indirection(
@@ -6462,7 +6362,7 @@ impl std_ranges___search_fn {
                         ),
                         LvalueRef::bind(
                             ({
-                                __invoke_67(
+                                __invoke_34(
                                     LvalueRef::bind(proj2_.as_pointer()),
                                     LvalueRef::bind((cur2_).clone()),
                                 )
@@ -6488,15 +6388,15 @@ impl std_ranges___search_fn {
             temporary!(__tmp_27: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             return {
                 let __object = (this).clone();
-                temporary!(__tmp_26, std_ranges___access__Begin :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char______ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __tmp_26.as_pointer() , LvalueRef ::bind ( (r1_ ).clone() ) , ) );
-                temporary!(__tmp_27, std_ranges___access__End :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char______ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_27.as_pointer() , LvalueRef ::bind ( (r1_ ).clone() ) , ) );
-                std_ranges___search_fn :: operator_call_1_class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char____class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char____char_ptr_char_ptr_struct_std_ranges_equal_to_struct_std_identity_struct_std_identity ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_26.as_pointer()) , ParameterObject::bind(__tmp_27.as_pointer()) ,   { std_ranges___access__Begin :: operator_call_2_class_std_ranges_single_view_char__ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r2_ ).clone() ) , ) }   ,   { std_ranges___access__End :: operator_call_2_class_std_ranges_single_view_char__ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r2_ ).clone() ) , ) }   , pred_ , proj1_ , proj2_ , )
+                temporary!(__tmp_26, std_ranges___access__Begin :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char______ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __tmp_26.as_pointer() , LvalueRef ::bind ( (r1_ ).clone() ) , ) );
+                temporary!(__tmp_27, std_ranges___access__End :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char______ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_27.as_pointer() , LvalueRef ::bind ( (r1_ ).clone() ) , ) );
+                std_ranges___search_fn :: operator_call_1_class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char____class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char____char_ptr_char_ptr_struct_std_ranges_equal_to_struct_std_identity_struct_std_identity ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_26.as_pointer()) , ParameterObject::bind(__tmp_27.as_pointer()) ,   { std_ranges___access__Begin :: operator_call_2_class_std_ranges_single_view_char__ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r2_ ).clone() ) , ) }   ,   { std_ranges___access__End :: operator_call_2_class_std_ranges_single_view_char__ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r2_ ).clone() ) , ) }   , pred_ , proj1_ , proj2_ , )
             };
         };
     }
 }
 thread_local!(
-    pub static search_111: Value<std_ranges___search_fn> =
+    pub static search_78: Value<std_ranges___search_fn> =
         Rc::new(RefCell::new(<std_ranges___search_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -6518,14 +6418,14 @@ impl std_ranges___min_fn {
         let proj_: Value<std_identity> = Rc::new(RefCell::new(proj_));
         object!(first_, RandomAccessIterator<i32>, |first_| {
             std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                 first_.clone(),
                 LvalueRef::bind((r_).clone()),
             )
         });
         object!(last_, RandomAccessIterator<i32>, |last_| {
             std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                 last_.clone(),
                 LvalueRef::bind((r_).clone()),
             )
@@ -6551,11 +6451,11 @@ impl std_ranges___min_fn {
                     .read(),
             ));
             if {
-                __invoke_59(
+                __invoke_26(
                     LvalueRef::bind(comp_.as_pointer()),
                     LvalueRef::bind(
                         ({
-                            __invoke_69(
+                            __invoke_36(
                                 LvalueRef::bind(proj_.as_pointer()),
                                 LvalueRef::bind(tmp_.as_pointer()),
                             )
@@ -6564,7 +6464,7 @@ impl std_ranges___min_fn {
                     ),
                     LvalueRef::bind(
                         ({
-                            __invoke_69(
+                            __invoke_36(
                                 LvalueRef::bind(proj_.as_pointer()),
                                 LvalueRef::bind(result_.as_pointer()),
                             )
@@ -6580,10 +6480,10 @@ impl std_ranges___min_fn {
     }
 }
 thread_local!(
-    pub static min_112: Value<std_ranges___min_fn> =
+    pub static min_79: Value<std_ranges___min_fn> =
         Rc::new(RefCell::new(<std_ranges___min_fn>::default()));
 );
-pub fn __make_comp_proj_113(
+pub fn __make_comp_proj_80(
     comp_: LvalueRef<std_ranges_less>,
     proj_: LvalueRef<DataMemberPointer>,
 ) -> FnPtr<Generic> {
@@ -6599,11 +6499,11 @@ pub fn __make_comp_proj_113(
             let lhs_ = lhs_.as_pointer();
             let rhs_ = rhs_.as_pointer();
             return {
-                __invoke_59(
+                __invoke_26(
                     LvalueRef::bind((comp_).clone()),
                     LvalueRef::bind(
                         ({
-                            __invoke_58(
+                            __invoke_25(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((lhs_).clone()),
                             )
@@ -6612,7 +6512,7 @@ pub fn __make_comp_proj_113(
                     ),
                     LvalueRef::bind(
                         ({
-                            __invoke_58(
+                            __invoke_25(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((rhs_).clone()),
                             )
@@ -6626,11 +6526,11 @@ pub fn __make_comp_proj_113(
             let lhs_ = lhs_.as_pointer();
             let rhs_ = rhs_.const_cast();
             return {
-                __invoke_89(
+                __invoke_56(
                     LvalueRef::bind((comp_).clone()),
                     LvalueRef::bind(
                         ({
-                            __invoke_58(
+                            __invoke_25(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((lhs_).clone()),
                             )
@@ -6639,7 +6539,7 @@ pub fn __make_comp_proj_113(
                     ),
                     LvalueRef::bind(
                         ({
-                            __invoke_88(
+                            __invoke_55(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((rhs_).clone()),
                             )
@@ -6653,11 +6553,11 @@ pub fn __make_comp_proj_113(
             let lhs_ = lhs_.const_cast();
             let rhs_ = rhs_.as_pointer();
             return {
-                __invoke_90(
+                __invoke_57(
                     LvalueRef::bind((comp_).clone()),
                     LvalueRef::bind(
                         ({
-                            __invoke_88(
+                            __invoke_55(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((lhs_).clone()),
                             )
@@ -6666,7 +6566,7 @@ pub fn __make_comp_proj_113(
                     ),
                     LvalueRef::bind(
                         ({
-                            __invoke_58(
+                            __invoke_25(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((rhs_).clone()),
                             )
@@ -6680,11 +6580,11 @@ pub fn __make_comp_proj_113(
             let lhs_ = lhs_.const_cast();
             let rhs_ = rhs_.const_cast();
             return {
-                __invoke_95(
+                __invoke_62(
                     LvalueRef::bind((comp_).clone()),
                     LvalueRef::bind(
                         ({
-                            __invoke_88(
+                            __invoke_55(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((lhs_).clone()),
                             )
@@ -6693,7 +6593,7 @@ pub fn __make_comp_proj_113(
                     ),
                     LvalueRef::bind(
                         ({
-                            __invoke_88(
+                            __invoke_55(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((rhs_).clone()),
                             )
@@ -6705,7 +6605,7 @@ pub fn __make_comp_proj_113(
         }
     );
 }
-pub fn __make_comp_proj_114(
+pub fn __make_comp_proj_81(
     comp_: LvalueRef<std_ranges_less>,
     proj_: LvalueRef<DataMemberPointer>,
 ) -> FnPtr<Generic> {
@@ -6721,11 +6621,11 @@ pub fn __make_comp_proj_114(
             let lhs_ = lhs_.as_pointer();
             let rhs_ = rhs_.as_pointer();
             return {
-                __invoke_62(
+                __invoke_29(
                     LvalueRef::bind((comp_).clone()),
                     LvalueRef::bind(
                         ({
-                            __invoke_60(
+                            __invoke_27(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((lhs_).clone()),
                             )
@@ -6734,7 +6634,7 @@ pub fn __make_comp_proj_114(
                     ),
                     LvalueRef::bind(
                         ({
-                            __invoke_60(
+                            __invoke_27(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((rhs_).clone()),
                             )
@@ -6746,7 +6646,7 @@ pub fn __make_comp_proj_114(
         }
     );
 }
-pub fn __make_comp_proj_115(
+pub fn __make_comp_proj_82(
     comp_: LvalueRef<std_ranges_less>,
     proj_: LvalueRef<std_identity>,
 ) -> FnPtr<Generic> {
@@ -6762,11 +6662,11 @@ pub fn __make_comp_proj_115(
             let lhs_ = lhs_.as_pointer();
             let rhs_ = rhs_.as_pointer();
             return {
-                __invoke_59(
+                __invoke_26(
                     LvalueRef::bind((comp_).clone()),
                     LvalueRef::bind(
                         ({
-                            __invoke_69(
+                            __invoke_36(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((lhs_).clone()),
                             )
@@ -6775,7 +6675,7 @@ pub fn __make_comp_proj_115(
                     ),
                     LvalueRef::bind(
                         ({
-                            __invoke_69(
+                            __invoke_36(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((rhs_).clone()),
                             )
@@ -6789,11 +6689,11 @@ pub fn __make_comp_proj_115(
             let lhs_ = lhs_.as_pointer();
             let rhs_ = rhs_.const_cast();
             return {
-                __invoke_89(
+                __invoke_56(
                     LvalueRef::bind((comp_).clone()),
                     LvalueRef::bind(
                         ({
-                            __invoke_69(
+                            __invoke_36(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((lhs_).clone()),
                             )
@@ -6802,7 +6702,7 @@ pub fn __make_comp_proj_115(
                     ),
                     LvalueRef::bind(
                         ({
-                            __invoke_91(
+                            __invoke_58(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((rhs_).clone()),
                             )
@@ -6816,11 +6716,11 @@ pub fn __make_comp_proj_115(
             let lhs_ = lhs_.const_cast();
             let rhs_ = rhs_.as_pointer();
             return {
-                __invoke_90(
+                __invoke_57(
                     LvalueRef::bind((comp_).clone()),
                     LvalueRef::bind(
                         ({
-                            __invoke_91(
+                            __invoke_58(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((lhs_).clone()),
                             )
@@ -6829,7 +6729,7 @@ pub fn __make_comp_proj_115(
                     ),
                     LvalueRef::bind(
                         ({
-                            __invoke_69(
+                            __invoke_36(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((rhs_).clone()),
                             )
@@ -6843,11 +6743,11 @@ pub fn __make_comp_proj_115(
             let lhs_ = lhs_.const_cast();
             let rhs_ = rhs_.const_cast();
             return {
-                __invoke_95(
+                __invoke_62(
                     LvalueRef::bind((comp_).clone()),
                     LvalueRef::bind(
                         ({
-                            __invoke_91(
+                            __invoke_58(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((lhs_).clone()),
                             )
@@ -6856,7 +6756,7 @@ pub fn __make_comp_proj_115(
                     ),
                     LvalueRef::bind(
                         ({
-                            __invoke_91(
+                            __invoke_58(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((rhs_).clone()),
                             )
@@ -6868,7 +6768,7 @@ pub fn __make_comp_proj_115(
         }
     );
 }
-pub fn __make_comp_proj_116(
+pub fn __make_comp_proj_83(
     comp_: LvalueRef<std_ranges_less>,
     proj_: LvalueRef<FnPtr<Generic>>,
 ) -> FnPtr<Generic> {
@@ -6891,7 +6791,7 @@ pub fn __make_comp_proj_116(
                 {
                     temporary!(
                         __tmp_28 = Rc::new(RefCell::new({
-                            __invoke_84(
+                            __invoke_51(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((lhs_).clone()),
                             )
@@ -6899,13 +6799,13 @@ pub fn __make_comp_proj_116(
                     );
                     temporary!(
                         __tmp_29 = Rc::new(RefCell::new({
-                            __invoke_84(
+                            __invoke_51(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((rhs_).clone()),
                             )
                         }))
                     );
-                    __invoke_85(
+                    __invoke_52(
                         LvalueRef::bind((comp_).clone()),
                         RvalueRef::bind(__tmp_28.as_pointer()),
                         RvalueRef::bind(__tmp_29.as_pointer()),
@@ -6924,7 +6824,7 @@ pub fn __make_comp_proj_116(
                 {
                     temporary!(
                         __tmp_30 = Rc::new(RefCell::new({
-                            __invoke_84(
+                            __invoke_51(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((lhs_).clone()),
                             )
@@ -6932,13 +6832,13 @@ pub fn __make_comp_proj_116(
                     );
                     temporary!(
                         __tmp_31 = Rc::new(RefCell::new({
-                            __invoke_92(
+                            __invoke_59(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((rhs_).clone()),
                             )
                         }))
                     );
-                    __invoke_85(
+                    __invoke_52(
                         LvalueRef::bind((comp_).clone()),
                         RvalueRef::bind(__tmp_30.as_pointer()),
                         RvalueRef::bind(__tmp_31.as_pointer()),
@@ -6957,7 +6857,7 @@ pub fn __make_comp_proj_116(
                 {
                     temporary!(
                         __tmp_32 = Rc::new(RefCell::new({
-                            __invoke_92(
+                            __invoke_59(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((lhs_).clone()),
                             )
@@ -6965,13 +6865,13 @@ pub fn __make_comp_proj_116(
                     );
                     temporary!(
                         __tmp_33 = Rc::new(RefCell::new({
-                            __invoke_84(
+                            __invoke_51(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((rhs_).clone()),
                             )
                         }))
                     );
-                    __invoke_85(
+                    __invoke_52(
                         LvalueRef::bind((comp_).clone()),
                         RvalueRef::bind(__tmp_32.as_pointer()),
                         RvalueRef::bind(__tmp_33.as_pointer()),
@@ -6990,7 +6890,7 @@ pub fn __make_comp_proj_116(
                 {
                     temporary!(
                         __tmp_34 = Rc::new(RefCell::new({
-                            __invoke_92(
+                            __invoke_59(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((lhs_).clone()),
                             )
@@ -6998,13 +6898,13 @@ pub fn __make_comp_proj_116(
                     );
                     temporary!(
                         __tmp_35 = Rc::new(RefCell::new({
-                            __invoke_92(
+                            __invoke_59(
                                 LvalueRef::bind((proj_).clone()),
                                 LvalueRef::bind((rhs_).clone()),
                             )
                         }))
                     );
-                    __invoke_85(
+                    __invoke_52(
                         LvalueRef::bind((comp_).clone()),
                         RvalueRef::bind(__tmp_34.as_pointer()),
                         RvalueRef::bind(__tmp_35.as_pointer()),
@@ -7039,11 +6939,11 @@ impl std_ranges___all_of_fn {
         ) {
             'for_body: {
                 if !(({
-                    __invoke_82(
+                    __invoke_49(
                         LvalueRef::bind(pred_.as_pointer()),
                         LvalueRef::bind(
                             ({
-                                __invoke_69(
+                                __invoke_36(
                                     LvalueRef::bind(proj_.as_pointer()),
                                     LvalueRef::bind(
                                         (Indirection::indirection(
@@ -7082,7 +6982,7 @@ impl std_ranges___all_of_fn {
                 temporary!(
                     __tmp_36,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_36.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -7090,7 +6990,7 @@ impl std_ranges___all_of_fn {
                 temporary!(
                     __tmp_37,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_37.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -7101,7 +7001,7 @@ impl std_ranges___all_of_fn {
     }
 }
 thread_local!(
-    pub static all_of_117: Value<std_ranges___all_of_fn> =
+    pub static all_of_84: Value<std_ranges___all_of_fn> =
         Rc::new(RefCell::new(<std_ranges___all_of_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -7129,11 +7029,11 @@ impl std_ranges___any_of_fn {
         ) {
             'for_body: {
                 if {
-                    __invoke_81(
+                    __invoke_48(
                         LvalueRef::bind(pred_.as_pointer()),
                         LvalueRef::bind(
                             ({
-                                __invoke_69(
+                                __invoke_36(
                                     LvalueRef::bind(proj_.as_pointer()),
                                     LvalueRef::bind(
                                         (Indirection::indirection(
@@ -7171,7 +7071,7 @@ impl std_ranges___any_of_fn {
                 temporary!(
                     __tmp_38,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_38.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -7179,7 +7079,7 @@ impl std_ranges___any_of_fn {
                 temporary!(
                     __tmp_39,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_39.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -7190,7 +7090,7 @@ impl std_ranges___any_of_fn {
     }
 }
 thread_local!(
-    pub static any_of_118: Value<std_ranges___any_of_fn> =
+    pub static any_of_85: Value<std_ranges___any_of_fn> =
         Rc::new(RefCell::new(<std_ranges___any_of_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -7218,11 +7118,11 @@ impl std_ranges___none_of_fn {
         ) {
             'for_body: {
                 if ({
-                    __invoke_83(
+                    __invoke_50(
                         LvalueRef::bind(pred_.as_pointer()),
                         LvalueRef::bind(
                             ({
-                                __invoke_69(
+                                __invoke_36(
                                     LvalueRef::bind(proj_.as_pointer()),
                                     LvalueRef::bind(
                                         (Indirection::indirection(
@@ -7261,7 +7161,7 @@ impl std_ranges___none_of_fn {
                 temporary!(
                     __tmp_40,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_40.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -7269,7 +7169,7 @@ impl std_ranges___none_of_fn {
                 temporary!(
                     __tmp_41,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_41.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -7280,7 +7180,7 @@ impl std_ranges___none_of_fn {
     }
 }
 thread_local!(
-    pub static none_of_119: Value<std_ranges___none_of_fn> =
+    pub static none_of_86: Value<std_ranges___none_of_fn> =
         Rc::new(RefCell::new(<std_ranges___none_of_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -7309,11 +7209,11 @@ impl std_ranges___count_if_fn {
         ) {
             'for_body: {
                 if {
-                    __invoke_61(
+                    __invoke_28(
                         LvalueRef::bind(pred_.as_pointer()),
                         LvalueRef::bind(
                             ({
-                                __invoke_58(
+                                __invoke_25(
                                     LvalueRef::bind(proj_.as_pointer()),
                                     LvalueRef::bind(
                                         (Indirection::indirection(
@@ -7351,7 +7251,7 @@ impl std_ranges___count_if_fn {
                 temporary!(
                     __tmp_42,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_struct_P__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_42.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -7359,7 +7259,7 @@ impl std_ranges___count_if_fn {
                 temporary!(
                     __tmp_43,
                     std_ranges___access__End::operator_call_2_class_std_vector_struct_P__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_43.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -7370,7 +7270,7 @@ impl std_ranges___count_if_fn {
     }
 }
 thread_local!(
-    pub static count_if_120: Value<std_ranges___count_if_fn> =
+    pub static count_if_87: Value<std_ranges___count_if_fn> =
         Rc::new(RefCell::new(<std_ranges___count_if_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -7411,11 +7311,11 @@ impl std_ranges___transform_fn {
         ) {
             'for_body: {
                 let __rhs = {
-                    __invoke_78(
+                    __invoke_45(
                         LvalueRef::bind(op_.as_pointer()),
                         LvalueRef::bind(
                             ({
-                                __invoke_69(
+                                __invoke_36(
                                     LvalueRef::bind(proj_.as_pointer()),
                                     LvalueRef::bind(
                                         (Indirection::indirection(
@@ -7466,7 +7366,7 @@ impl std_ranges___transform_fn {
                 temporary!(
                     __tmp_44,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_44.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -7474,7 +7374,7 @@ impl std_ranges___transform_fn {
                 temporary!(
                     __tmp_45,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_45.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -7508,11 +7408,11 @@ impl std_ranges___transform_fn {
         )) {
             'for_body: {
                 let __rhs = {
-                    __invoke_79(
+                    __invoke_46(
                         LvalueRef::bind(binary_op_.as_pointer()),
                         LvalueRef::bind(
                             ({
-                                __invoke_69(
+                                __invoke_36(
                                     LvalueRef::bind(proj1_.as_pointer()),
                                     LvalueRef::bind(
                                         (Indirection::indirection(
@@ -7526,7 +7426,7 @@ impl std_ranges___transform_fn {
                         ),
                         LvalueRef::bind(
                             ({
-                                __invoke_69(
+                                __invoke_36(
                                     LvalueRef::bind(proj2_.as_pointer()),
                                     LvalueRef::bind(
                                         (Indirection::indirection(
@@ -7588,7 +7488,7 @@ impl std_ranges___transform_fn {
                 temporary!(
                     __tmp_47,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_47.as_pointer(),
                         LvalueRef::bind((r1_).clone()),
                     )
@@ -7596,7 +7496,7 @@ impl std_ranges___transform_fn {
                 temporary!(
                     __tmp_48,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_48.as_pointer(),
                         LvalueRef::bind((r1_).clone()),
                     )
@@ -7604,7 +7504,7 @@ impl std_ranges___transform_fn {
                 temporary!(
                     __tmp_49,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_49.as_pointer(),
                         LvalueRef::bind((r2_).clone()),
                     )
@@ -7612,7 +7512,7 @@ impl std_ranges___transform_fn {
                 temporary!(
                     __tmp_50,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_50.as_pointer(),
                         LvalueRef::bind((r2_).clone()),
                     )
@@ -7630,7 +7530,7 @@ impl std_ranges___transform_fn {
     }
 }
 thread_local!(
-    pub static transform_121: Value<std_ranges___transform_fn> =
+    pub static transform_88: Value<std_ranges___transform_fn> =
         Rc::new(RefCell::new(<std_ranges___transform_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -7650,7 +7550,7 @@ impl std_ranges___remove_if_fn {
             temporary!(__tmp_53: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_54: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_52: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            MoveAssignable::move_assign(((first_ ).clone()).bind_lvalue(), (temporary!(__tmp_52,   { temporary!(__tmp_53, Constructor::construct( __tmp_53.as_pointer() , (((first_ ).clone()).bind_lvalue_const(),)) ); temporary!(__tmp_54, Constructor::construct( __tmp_54.as_pointer() , (((last_ ).clone()).bind_lvalue_const(),)) ); std_ranges___find_if_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_identity_class__lambda_at_ranges_library_cpp_99_30_ ( LvalueRef::bind(find_if_109.with(|v| v.as_pointer()) ) , __tmp_52.as_pointer() , ParameterObject::bind(__tmp_53.as_pointer()) , ParameterObject::bind(__tmp_54.as_pointer()) , { (*pred_.borrow()) .copy_from()  } , {  *proj_.borrow()   } , ) }   )).bind_rvalue()).as_pointer()
+            MoveAssignable::move_assign(((first_ ).clone()).bind_lvalue(), (temporary!(__tmp_52,   { temporary!(__tmp_53, Constructor::construct( __tmp_53.as_pointer() , (((first_ ).clone()).bind_lvalue_const(),)) ); temporary!(__tmp_54, Constructor::construct( __tmp_54.as_pointer() , (((last_ ).clone()).bind_lvalue_const(),)) ); std_ranges___find_if_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_identity_class__lambda_at_ranges_library_cpp_99_30_ ( LvalueRef::bind(find_if_76.with(|v| v.as_pointer()) ) , __tmp_52.as_pointer() , ParameterObject::bind(__tmp_53.as_pointer()) , ParameterObject::bind(__tmp_54.as_pointer()) , { (*pred_.borrow()) .copy_from()  } , {  *proj_.borrow()   } , ) }   )).bind_rvalue()).as_pointer()
         };
         if Cpp17EqualityComparable::is_equal(
             ((first_).clone()).bind_lvalue_const(),
@@ -7676,11 +7576,11 @@ impl std_ranges___remove_if_fn {
         ) {
             'for_body: {
                 if !({
-                    __invoke_77(
+                    __invoke_44(
                         LvalueRef::bind(pred_.as_pointer()),
                         LvalueRef::bind(
                             ({
-                                __invoke_69(
+                                __invoke_36(
                                     LvalueRef::bind(proj_.as_pointer()),
                                     LvalueRef::bind(
                                         (Indirection::indirection(
@@ -7728,7 +7628,7 @@ impl std_ranges___remove_if_fn {
                 temporary!(
                     __tmp_59,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_59.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -7736,7 +7636,7 @@ impl std_ranges___remove_if_fn {
                 temporary!(
                     __tmp_60,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_60.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -7747,7 +7647,7 @@ impl std_ranges___remove_if_fn {
     }
 }
 thread_local!(
-    pub static remove_if_122: Value<std_ranges___remove_if_fn> =
+    pub static remove_if_89: Value<std_ranges___remove_if_fn> =
         Rc::new(RefCell::new(<std_ranges___remove_if_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -7784,7 +7684,7 @@ impl std_ranges___reverse_fn {
                         (((last_).clone()).bind_lvalue_const(),)
                     )
                 );
-                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(next_52.with(|v| v.as_pointer()) ) , i_.clone() , ParameterObject::bind(__tmp_61.as_pointer()) , ParameterObject::bind(__tmp_62.as_pointer()) , )
+                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(next_19.with(|v| v.as_pointer()) ) , i_.clone() , ParameterObject::bind(__tmp_61.as_pointer()) , ParameterObject::bind(__tmp_62.as_pointer()) , )
             }
         });
         object!(tail_, RandomAccessIterator<i32>, |tail_| {
@@ -7800,7 +7700,7 @@ impl std_ranges___reverse_fn {
                     ((first_).clone()).bind_lvalue_const(),
                     (tail_.as_pointer()).bind_lvalue_const(),
                 ) {
-                    std_ranges___iswap__IterSwap :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(iter_swap_5.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (first_ ).clone() ) , LvalueRef ::bind ( tail_ .as_pointer() ) , ) ;
+                    std_ranges___iswap__IterSwap :: operator_call_2_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(iter_swap_4.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (first_ ).clone() ) , LvalueRef ::bind ( tail_ .as_pointer() ) , ) ;
                     PrefixIncrement::prefix_increment(((first_).clone()).bind_lvalue())
                         .as_pointer();
                     PrefixDecrement::prefix_decrement((tail_.as_pointer()).bind_lvalue())
@@ -7827,7 +7727,7 @@ impl std_ranges___reverse_fn {
                 temporary!(
                     __tmp_63,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_63.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -7835,7 +7735,7 @@ impl std_ranges___reverse_fn {
                 temporary!(
                     __tmp_64,
                     std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_64.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -7847,7 +7747,7 @@ impl std_ranges___reverse_fn {
     }
 }
 thread_local!(
-    pub static reverse_123: Value<std_ranges___reverse_fn> =
+    pub static reverse_90: Value<std_ranges___reverse_fn> =
         Rc::new(RefCell::new(<std_ranges___reverse_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -7888,7 +7788,7 @@ impl std_ranges___sort_fn {
                         (((last_).clone()).bind_lvalue_const(),)
                     )
                 );
-                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_struct_P_ptr__class_std_vector_struct_P____class___gnu_cxx___normal_iterator_struct_P_ptr__class_std_vector_struct_P___ ( LvalueRef::bind(next_52.with(|v| v.as_pointer()) ) , lasti_.clone() , ParameterObject::bind(__tmp_65.as_pointer()) , ParameterObject::bind(__tmp_66.as_pointer()) , )
+                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_struct_P_ptr__class_std_vector_struct_P____class___gnu_cxx___normal_iterator_struct_P_ptr__class_std_vector_struct_P___ ( LvalueRef::bind(next_19.with(|v| v.as_pointer()) ) , lasti_.clone() , ParameterObject::bind(__tmp_65.as_pointer()) , ParameterObject::bind(__tmp_66.as_pointer()) , )
             }
         });
         {
@@ -7909,11 +7809,11 @@ impl std_ranges___sort_fn {
                         ((lasti_.as_pointer()).bind_lvalue_const(),)
                     )
                 );
-                sort_124(
+                sort_91(
                     ParameterObject::bind(__tmp_67.as_pointer()),
                     ParameterObject::bind(__tmp_68.as_pointer()),
                     {
-                        __make_comp_proj_113(
+                        __make_comp_proj_80(
                             LvalueRef::bind(comp_.as_pointer()),
                             LvalueRef::bind(proj_.as_pointer()),
                         )
@@ -7955,7 +7855,7 @@ impl std_ranges___sort_fn {
                         (((last_).clone()).bind_lvalue_const(),)
                     )
                 );
-                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(next_52.with(|v| v.as_pointer()) ) , lasti_.clone() , ParameterObject::bind(__tmp_69.as_pointer()) , ParameterObject::bind(__tmp_70.as_pointer()) , )
+                std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(next_19.with(|v| v.as_pointer()) ) , lasti_.clone() , ParameterObject::bind(__tmp_69.as_pointer()) , ParameterObject::bind(__tmp_70.as_pointer()) , )
             }
         });
         {
@@ -7976,11 +7876,11 @@ impl std_ranges___sort_fn {
                         ((lasti_.as_pointer()).bind_lvalue_const(),)
                     )
                 );
-                sort_125(
+                sort_92(
                     ParameterObject::bind(__tmp_71.as_pointer()),
                     ParameterObject::bind(__tmp_72.as_pointer()),
                     {
-                        __make_comp_proj_115(
+                        __make_comp_proj_82(
                             LvalueRef::bind(comp_.as_pointer()),
                             LvalueRef::bind(proj_.as_pointer()),
                         )
@@ -8025,7 +7925,7 @@ impl std_ranges___sort_fn {
                             (((last_).clone()).bind_lvalue_const(),)
                         )
                     );
-                    std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_class_std_unique_ptr_int__ptr__class_std_vector_class_std_unique_ptr_int______class___gnu_cxx___normal_iterator_class_std_unique_ptr_int__ptr__class_std_vector_class_std_unique_ptr_int_____ ( LvalueRef::bind(next_52.with(|v| v.as_pointer()) ) , lasti_.clone() , ParameterObject::bind(__tmp_73.as_pointer()) , ParameterObject::bind(__tmp_74.as_pointer()) , )
+                    std_ranges___next_fn :: operator_call_3_class___gnu_cxx___normal_iterator_class_std_unique_ptr_int__ptr__class_std_vector_class_std_unique_ptr_int______class___gnu_cxx___normal_iterator_class_std_unique_ptr_int__ptr__class_std_vector_class_std_unique_ptr_int_____ ( LvalueRef::bind(next_19.with(|v| v.as_pointer()) ) , lasti_.clone() , ParameterObject::bind(__tmp_73.as_pointer()) , ParameterObject::bind(__tmp_74.as_pointer()) , )
                 }
             }
         );
@@ -8047,11 +7947,11 @@ impl std_ranges___sort_fn {
                         ((lasti_.as_pointer()).bind_lvalue_const(),)
                     )
                 );
-                sort_126(
+                sort_93(
                     ParameterObject::bind(__tmp_75.as_pointer()),
                     ParameterObject::bind(__tmp_76.as_pointer()),
                     {
-                        __make_comp_proj_116(
+                        __make_comp_proj_83(
                             LvalueRef::bind(comp_.as_pointer()),
                             LvalueRef::bind(proj_.as_pointer()),
                         )
@@ -8079,7 +7979,7 @@ impl std_ranges___sort_fn {
                 temporary!(
                     __tmp_77,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_struct_P__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_77.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -8087,7 +7987,7 @@ impl std_ranges___sort_fn {
                 temporary!(
                     __tmp_78,
                     std_ranges___access__End::operator_call_2_class_std_vector_struct_P__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_78.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -8111,8 +8011,8 @@ impl std_ranges___sort_fn {
             temporary!(__tmp_80: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (this).clone();
-                temporary!(__tmp_79, std_ranges___access__Begin :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int______ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __tmp_79.as_pointer() , LvalueRef ::bind ( (r_ ).clone() ) , ) );
-                temporary!(__tmp_80, std_ranges___access__End :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int______ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_80.as_pointer() , LvalueRef ::bind ( (r_ ).clone() ) , ) );
+                temporary!(__tmp_79, std_ranges___access__Begin :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int______ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __tmp_79.as_pointer() , LvalueRef ::bind ( (r_ ).clone() ) , ) );
+                temporary!(__tmp_80, std_ranges___access__End :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int______ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_80.as_pointer() , LvalueRef ::bind ( (r_ ).clone() ) , ) );
                 std_ranges___sort_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(__object) , __return.clone() , ParameterObject::bind(__tmp_79.as_pointer()) , ParameterObject::bind(__tmp_80.as_pointer()) , comp_ , proj_ , )
             }
         };
@@ -8133,8 +8033,8 @@ impl std_ranges___sort_fn {
             temporary!(__tmp_82: Value<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (this).clone();
-                temporary!(__tmp_81, std_ranges___access__Begin :: operator_call_2_class_std_vector_class_std_unique_ptr_int____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __tmp_81.as_pointer() , LvalueRef ::bind ( (r_ ).clone() ) , ) );
-                temporary!(__tmp_82, std_ranges___access__End :: operator_call_2_class_std_vector_class_std_unique_ptr_int____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_82.as_pointer() , LvalueRef ::bind ( (r_ ).clone() ) , ) );
+                temporary!(__tmp_81, std_ranges___access__Begin :: operator_call_2_class_std_vector_class_std_unique_ptr_int____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __tmp_81.as_pointer() , LvalueRef ::bind ( (r_ ).clone() ) , ) );
+                temporary!(__tmp_82, std_ranges___access__End :: operator_call_2_class_std_vector_class_std_unique_ptr_int____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_82.as_pointer() , LvalueRef ::bind ( (r_ ).clone() ) , ) );
                 std_ranges___sort_fn :: operator_call_1_class___gnu_cxx___normal_iterator_class_std_unique_ptr_int__ptr__class_std_vector_class_std_unique_ptr_int______class___gnu_cxx___normal_iterator_class_std_unique_ptr_int__ptr__class_std_vector_class_std_unique_ptr_int______struct_std_ranges_less_class__lambda_at_ranges_library_cpp_115_18_ ( LvalueRef::bind(__object) , __return.clone() , ParameterObject::bind(__tmp_81.as_pointer()) , ParameterObject::bind(__tmp_82.as_pointer()) , comp_ , { (*proj_.borrow()) .move_from()  } , )
             }
         };
@@ -8142,7 +8042,7 @@ impl std_ranges___sort_fn {
     }
 }
 thread_local!(
-    pub static sort_127: Value<std_ranges___sort_fn> =
+    pub static sort_94: Value<std_ranges___sort_fn> =
         Rc::new(RefCell::new(<std_ranges___sort_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -8180,11 +8080,11 @@ impl std_ranges___is_sorted_fn {
         ) {
             'for_body: {
                 if {
-                    __invoke_59(
+                    __invoke_26(
                         LvalueRef::bind(comp_.as_pointer()),
                         LvalueRef::bind(
                             ({
-                                __invoke_58(
+                                __invoke_25(
                                     LvalueRef::bind(proj_.as_pointer()),
                                     LvalueRef::bind(
                                         (Indirection::indirection(
@@ -8198,7 +8098,7 @@ impl std_ranges___is_sorted_fn {
                         ),
                         LvalueRef::bind(
                             ({
-                                __invoke_58(
+                                __invoke_25(
                                     LvalueRef::bind(proj_.as_pointer()),
                                     LvalueRef::bind(
                                         (Indirection::indirection(
@@ -8243,7 +8143,7 @@ impl std_ranges___is_sorted_fn {
                 temporary!(
                     __tmp_83,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_struct_P__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_83.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -8251,7 +8151,7 @@ impl std_ranges___is_sorted_fn {
                 temporary!(
                     __tmp_84,
                     std_ranges___access__End::operator_call_2_class_std_vector_struct_P__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_84.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -8262,7 +8162,7 @@ impl std_ranges___is_sorted_fn {
     }
 }
 thread_local!(
-    pub static is_sorted_128: Value<std_ranges___is_sorted_fn> =
+    pub static is_sorted_95: Value<std_ranges___is_sorted_fn> =
         Rc::new(RefCell::new(<std_ranges___is_sorted_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -8285,10 +8185,10 @@ impl std_ranges___max_fn {
         let comp_: Value<std_ranges_less> = Rc::new(RefCell::new(comp_));
         let proj_: Value<std_identity> = Rc::new(RefCell::new(proj_));
         let mut first_: Ptr<i32> = {
-            std_ranges___access__Begin :: operator_call_2_class_std_ranges_subrange_const_int_ptr__const_int_ptr__std_ranges_subrange_kind_sized__ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r_ ).clone() ) , )
+            std_ranges___access__Begin :: operator_call_2_class_std_ranges_subrange_const_int_ptr__const_int_ptr__std_ranges_subrange_kind_sized__ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r_ ).clone() ) , )
         };
         let mut last_: Ptr<i32> = {
-            std_ranges___access__End :: operator_call_2_class_std_ranges_subrange_const_int_ptr__const_int_ptr__std_ranges_subrange_kind_sized__ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r_ ).clone() ) , )
+            std_ranges___access__End :: operator_call_2_class_std_ranges_subrange_const_int_ptr__const_int_ptr__std_ranges_subrange_kind_sized__ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r_ ).clone() ) , )
         };
         let mut __do_while = true;
         'loop_: while __do_while || (false) {
@@ -8299,11 +8199,11 @@ impl std_ranges___max_fn {
         'loop_: while { (*first_.prefix_inc()).clone() } != { (last_).clone() } {
             let tmp_: Value<i32> = Rc::new(RefCell::new(first_.read()));
             if {
-                __invoke_59(
+                __invoke_26(
                     LvalueRef::bind(comp_.as_pointer()),
                     LvalueRef::bind(
                         ({
-                            __invoke_69(
+                            __invoke_36(
                                 LvalueRef::bind(proj_.as_pointer()),
                                 LvalueRef::bind(result_.as_pointer()),
                             )
@@ -8312,7 +8212,7 @@ impl std_ranges___max_fn {
                     ),
                     LvalueRef::bind(
                         ({
-                            __invoke_69(
+                            __invoke_36(
                                 LvalueRef::bind(proj_.as_pointer()),
                                 LvalueRef::bind(tmp_.as_pointer()),
                             )
@@ -8345,7 +8245,7 @@ impl std_ranges___max_fn {
     }
 }
 thread_local!(
-    pub static max_129: Value<std_ranges___max_fn> =
+    pub static max_96: Value<std_ranges___max_fn> =
         Rc::new(RefCell::new(<std_ranges___max_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -8407,11 +8307,11 @@ impl std_ranges___max_element_fn {
             ((last_).clone()).bind_lvalue_const(),
         ) {
             if {
-                __invoke_59(
+                __invoke_26(
                     LvalueRef::bind(comp_.as_pointer()),
                     LvalueRef::bind(
                         ({
-                            __invoke_58(
+                            __invoke_25(
                                 LvalueRef::bind(proj_.as_pointer()),
                                 LvalueRef::bind(
                                     (Indirection::indirection(
@@ -8425,7 +8325,7 @@ impl std_ranges___max_element_fn {
                     ),
                     LvalueRef::bind(
                         ({
-                            __invoke_58(
+                            __invoke_25(
                                 LvalueRef::bind(proj_.as_pointer()),
                                 LvalueRef::bind(
                                     (Indirection::indirection(
@@ -8466,7 +8366,7 @@ impl std_ranges___max_element_fn {
                 temporary!(
                     __tmp_86,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_struct_P__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_86.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -8474,7 +8374,7 @@ impl std_ranges___max_element_fn {
                 temporary!(
                     __tmp_87,
                     std_ranges___access__End::operator_call_2_class_std_vector_struct_P__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_87.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -8486,7 +8386,7 @@ impl std_ranges___max_element_fn {
     }
 }
 thread_local!(
-    pub static max_element_130: Value<std_ranges___max_element_fn> =
+    pub static max_element_97: Value<std_ranges___max_element_fn> =
         Rc::new(RefCell::new(<std_ranges___max_element_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -8503,7 +8403,7 @@ impl std_ranges___minmax_element_fn {
         let comp_: Value<std_ranges_less> = Rc::new(RefCell::new(comp_));
         let proj_: Value<DataMemberPointer> = Rc::new(RefCell::new(proj_));
         let comp_proj_: Value<FnPtr<Generic>> = Rc::new(RefCell::new({
-            __make_comp_proj_114(
+            __make_comp_proj_81(
                 LvalueRef::bind(comp_.as_pointer()),
                 LvalueRef::bind(proj_.as_pointer()),
             )
@@ -8733,7 +8633,7 @@ Constructor::construct( field_ptr!(result_.clone(), max) , (((first_ ).clone()).
                 temporary!(
                     __tmp_88,
                     std_ranges___access__Begin::operator_call_2_class_std_vector_struct_P__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         __tmp_88.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -8741,7 +8641,7 @@ Constructor::construct( field_ptr!(result_.clone(), max) , (((first_ ).clone()).
                 temporary!(
                     __tmp_89,
                     std_ranges___access__End::operator_call_2_class_std_vector_struct_P__ref(
-                        LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                        LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                         __tmp_89.as_pointer(),
                         LvalueRef::bind((r_).clone()),
                     )
@@ -8752,7 +8652,7 @@ Constructor::construct( field_ptr!(result_.clone(), max) , (((first_ ).clone()).
     }
 }
 thread_local!(
-    pub static minmax_element_131: Value<std_ranges___minmax_element_fn> =
+    pub static minmax_element_98: Value<std_ranges___minmax_element_fn> =
         Rc::new(RefCell::new(<std_ranges___minmax_element_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -8767,7 +8667,7 @@ pub struct std_allocator_arg_t {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_mapped {}
-pub fn __cpp2rust_new_node_132(
+pub fn __cpp2rust_new_node_99(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     args: LvalueRef<Const<i32>>,
 ) -> Ptr<i32> {
@@ -8777,7 +8677,7 @@ pub fn __cpp2rust_new_node_132(
         return Ptr::alloc(args.read());
     }
     panic!("ub: non-void function does not return a value")
-}pub fn __cpp2rust_new_node_133 ( allocator: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<i32>)> >>, args: LvalueRef<Const<(Value<Vec<i8>>, Value<i32>) >>, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ >{
+}pub fn __cpp2rust_new_node_100 ( allocator: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<i32>)> >>, args: LvalueRef<Const<(Value<Vec<i8>>, Value<i32>) >>, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ >{
     let allocator = allocator.const_cast();
     let args = args.const_cast();
     {
@@ -8788,7 +8688,7 @@ pub fn __cpp2rust_new_node_132(
         };
     }
     panic!("ub: non-void function does not return a value")
-}pub fn __cpp2rust_new_node_134 ( allocator: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<i32>)> >>, args: RvalueRef<(Value<Vec<i8>>, Value<i32>) >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ >{
+}pub fn __cpp2rust_new_node_101 ( allocator: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<i32>)> >>, args: RvalueRef<(Value<Vec<i8>>, Value<i32>) >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ >{
     let allocator = allocator.const_cast();
     let args = args.as_pointer();
     {
@@ -8800,7 +8700,7 @@ pub fn __cpp2rust_new_node_132(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_element_135(
+pub fn __cpp2rust_new_element_102(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     args: LvalueRef<Const<i32>>,
 ) -> Ptr<i32> {
@@ -8808,7 +8708,7 @@ pub fn __cpp2rust_new_element_135(
     let args = args.const_cast();
     {
         return {
-            __cpp2rust_new_node_132(
+            __cpp2rust_new_node_99(
                 LvalueRef::bind((allocator).clone()),
                 LvalueRef::bind((args).clone()),
             )
@@ -8816,13 +8716,13 @@ pub fn __cpp2rust_new_element_135(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_delete_136(allocator: LvalueRef<Const<CxxAllocator<i32>>>, mut object: Ptr<i32>) {
+pub fn __cpp2rust_delete_103(allocator: LvalueRef<Const<CxxAllocator<i32>>>, mut object: Ptr<i32>) {
     let allocator = allocator.const_cast();
     {
         object.delete();
     }
 }
-pub fn __cpp2rust_delete_137(
+pub fn __cpp2rust_delete_104(
     allocator: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>>,
     mut object : Ptr< std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ >,
 ) {
@@ -8837,7 +8737,7 @@ pub fn __cpp2rust_delete_137(
         };
     }
 }
-pub fn __cpp2rust_copied_138(
+pub fn __cpp2rust_copied_105(
     __return: Ptr<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>,
     allocator: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>>,
 ) {
@@ -8848,7 +8748,7 @@ pub fn __cpp2rust_copied_138(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_same_allocator_139(
+pub fn __cpp2rust_same_allocator_106(
     a: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>>,
     b: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>>,
 ) -> bool {
@@ -8859,7 +8759,7 @@ pub fn __cpp2rust_same_allocator_139(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_takes_memory_140(
+pub fn __cpp2rust_takes_memory_107(
     a: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>>,
     b: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>>,
 ) -> bool {
@@ -8870,7 +8770,7 @@ pub fn __cpp2rust_takes_memory_140(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_move_allocator_141(
+pub fn __cpp2rust_move_allocator_108(
     allocator: LvalueRef<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>,
     other: LvalueRef<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>,
 ) {
@@ -8878,7 +8778,7 @@ pub fn __cpp2rust_move_allocator_141(
     let other = other.as_pointer();
     {}
 }
-pub fn __cpp2rust_copy_allocator_142(
+pub fn __cpp2rust_copy_allocator_109(
     allocator: LvalueRef<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>,
     other: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<i32>)>>>,
 ) {
@@ -8958,7 +8858,7 @@ impl MoveAssignable for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_
 if   this != ( other )   {   { std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___::swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( taken .as_pointer() ) , ) }   ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , __node_).cloned() ).is_null() ) {   { __cpp2rust_delete_137 ( LvalueRef ::bind ( field!(this , __allocator_).cloned() ) , field!(this , __node_).cloned() , ) }   ;
+impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , __node_).cloned() ).is_null() ) {   { __cpp2rust_delete_104 ( LvalueRef ::bind ( field!(this , __allocator_).cloned() ) , field!(this , __node_).cloned() , ) }   ;
 } { let __p = field!(this , __allocator_).cloned() ;
 if !__p.is_null() { Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone())); __p.delete(); } } ;
 } }
@@ -9077,7 +8977,7 @@ impl IteratorTraits for std___cpp2rust_deque_iterator_int__true_ {
     type Reference = LvalueRef<Const<i32>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-pub fn operator_sub_11(
+pub fn operator_sub_10(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
 ) -> isize {
@@ -9085,7 +8985,7 @@ pub fn operator_sub_11(
     let b = b.const_cast();
     return ((field!(a, __position_).read()).wrapping_sub(field!(b, __position_).read())) as isize;
 }
-pub fn operator_eq_9(
+pub fn operator_eq_8(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
 ) -> bool {
@@ -9213,7 +9113,7 @@ impl std_deque_int__std_allocator_int__ {
     fn __delete(this: LvalueRef<Self>, mut value: Ptr<i32>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_delete_136(
+            __cpp2rust_delete_103(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 (value).clone(),
             )
@@ -9291,7 +9191,7 @@ impl std_deque_int__std_allocator_int__ {
         let this = this.as_pointer();
         let args = args.const_cast();
         return {
-            __cpp2rust_new_element_135(
+            __cpp2rust_new_element_102(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 LvalueRef::bind((args).clone()),
             )
@@ -9390,7 +9290,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         return field!(this, data_).cloned();
     }
 }
-pub fn operator_shl_144(
+pub fn operator_shl_111(
     out: LvalueRef<Stream>,
     chars: std_basic_string_view_char__std_char_traits_char__,
 ) -> LvalueRef<Stream> {
@@ -9481,7 +9381,7 @@ pub struct std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_ch
 }
 impl std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ { pub  fn constructor_6(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write({ (*_a0.upgrade().deref()) . __base .clone() } ); Constructor::construct( field_ptr!(this, value) , ((field_ptr!(_a0 , value) ).bind_rvalue(),)) ;
 } }
-pub fn __cpp2rust_tree_next_146(
+pub fn __cpp2rust_tree_next_113(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
     if !((field!(link, right).cloned()).is_null()) {
@@ -9502,7 +9402,7 @@ pub fn __cpp2rust_tree_next_146(
         (link).clone()
     };
 }
-pub fn __cpp2rust_tree_previous_147(
+pub fn __cpp2rust_tree_previous_114(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
     if (field!(link, red).read())
@@ -9525,7 +9425,7 @@ pub fn __cpp2rust_tree_previous_147(
     }
     return parent;
 }
-pub fn __cpp2rust_tree_replace_148(
+pub fn __cpp2rust_tree_replace_115(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut from: Ptr<std___cpp2rust_tree_link>,
     mut to: Ptr<std___cpp2rust_tree_link>,
@@ -9542,7 +9442,7 @@ pub fn __cpp2rust_tree_replace_148(
         field!(to, parent).write((parent).clone());
     }
 }
-pub fn __cpp2rust_tree_rotate_left_149(
+pub fn __cpp2rust_tree_rotate_left_116(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) {
@@ -9551,11 +9451,11 @@ pub fn __cpp2rust_tree_rotate_left_149(
     if !((field!(up, left).cloned()).is_null()) {
         field!(field!(up, left).cloned(), parent).write((link).clone());
     }
-    ({ __cpp2rust_tree_replace_148((header).clone(), (link).clone(), (up).clone()) });
+    ({ __cpp2rust_tree_replace_115((header).clone(), (link).clone(), (up).clone()) });
     field!(up, left).write((link).clone());
     field!(link, parent).write((up).clone());
 }
-pub fn __cpp2rust_tree_rotate_right_150(
+pub fn __cpp2rust_tree_rotate_right_117(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) {
@@ -9564,11 +9464,11 @@ pub fn __cpp2rust_tree_rotate_right_150(
     if !((field!(up, right).cloned()).is_null()) {
         field!(field!(up, right).cloned(), parent).write((link).clone());
     }
-    ({ __cpp2rust_tree_replace_148((header).clone(), (link).clone(), (up).clone()) });
+    ({ __cpp2rust_tree_replace_115((header).clone(), (link).clone(), (up).clone()) });
     field!(up, right).write((link).clone());
     field!(link, parent).write((up).clone());
 }
-pub fn __cpp2rust_tree_insert_151(
+pub fn __cpp2rust_tree_insert_118(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut parent: Ptr<std___cpp2rust_tree_link>,
     mut left: bool,
@@ -9614,7 +9514,7 @@ pub fn __cpp2rust_tree_insert_151(
         if parent_left {
             if { (link).clone() } == { field!(parent, right).cloned() } {
                 {
-                    __cpp2rust_tree_rotate_left_149((header).clone(), (parent).clone())
+                    __cpp2rust_tree_rotate_left_116((header).clone(), (parent).clone())
                 };
                 link = (parent).clone();
                 parent = field!(link, parent).cloned();
@@ -9622,12 +9522,12 @@ pub fn __cpp2rust_tree_insert_151(
             field!(parent, red).write(false);
             field!(grandparent, red).write(true);
             {
-                __cpp2rust_tree_rotate_right_150((header).clone(), (grandparent).clone())
+                __cpp2rust_tree_rotate_right_117((header).clone(), (grandparent).clone())
             };
         } else {
             if { (link).clone() } == { field!(parent, left).cloned() } {
                 {
-                    __cpp2rust_tree_rotate_right_150((header).clone(), (parent).clone())
+                    __cpp2rust_tree_rotate_right_117((header).clone(), (parent).clone())
                 };
                 link = (parent).clone();
                 parent = field!(link, parent).cloned();
@@ -9635,7 +9535,7 @@ pub fn __cpp2rust_tree_insert_151(
             field!(parent, red).write(false);
             field!(grandparent, red).write(true);
             {
-                __cpp2rust_tree_rotate_left_149((header).clone(), (grandparent).clone())
+                __cpp2rust_tree_rotate_left_116((header).clone(), (grandparent).clone())
             };
         }
     }
@@ -9653,13 +9553,13 @@ pub struct std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__st
     pub __link_: Ptr<std___cpp2rust_tree_link>,
 }
 impl std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub  fn constructor_2(this: Ptr<Self>, mut link: Ptr< std___cpp2rust_tree_link > , ) { field!(this, __link_).write((link ).clone() ); } pub fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<(Value<Vec<i8>>, Value<i32>) > { let this = this.const_cast(); return LvalueRef ::bind ( field_ptr!((field!(this , __link_).cloned() ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__>(offset_of_field!(std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__, __base))) , value) ) ;
-} pub fn operator_inc_6 ( this: LvalueRef<Self> , ) -> LvalueRef<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ > { let this = this.as_pointer(); let __rhs =   { __cpp2rust_tree_next_146 ( field!(this , __link_).cloned() , ) }   ;
+} pub fn operator_inc_6 ( this: LvalueRef<Self> , ) -> LvalueRef<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ > { let this = this.as_pointer(); let __rhs =   { __cpp2rust_tree_next_113 ( field!(this , __link_).cloned() , ) }   ;
 field!(this , __link_) .write( __rhs ) ;
 return LvalueRef ::bind ( (this ).clone() ) ;
 } pub fn operator_post_inc_7 ( this: LvalueRef<Self> , mut _a0 : i32 , ) -> std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ { let this = this.as_pointer(); let mut old : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ = (  * this .upgrade().deref()   ).clone() ;
 ;
 ;
-let __rhs =   { __cpp2rust_tree_next_146 ( field!(this , __link_).cloned() , ) }   ;
+let __rhs =   { __cpp2rust_tree_next_113 ( field!(this , __link_).cloned() , ) }   ;
 field!(this , __link_) .write( __rhs ) ;
 return old ;
 } }
@@ -9679,7 +9579,7 @@ pub struct std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__st
 }
 impl std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true_ { }
 impl IteratorTraits for std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true_ { type DifferenceType = isize ; type ValueType = (Value<Vec<i8>>, Value<i32>) ; type Pointer = Ptr< (Value<Vec<i8>>, Value<i32>) > ; type Reference = LvalueRef<Const<(Value<Vec<i8>>, Value<i32>) >>; type IteratorCategory = BidirectionalIteratorTag ; }
-pub fn operator_eq_108(
+pub fn operator_eq_75(
     a: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ >>,
     b: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ >>,
 ) -> bool {
@@ -9707,7 +9607,7 @@ pub struct std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std
 }
 impl std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_ { pub  fn constructor_7(this: Ptr<Self>, values: ParameterObject<CxxInitializerList<(Value<Vec<i8>>, Value<i32>)> >, ) { let values = values.as_pointer(); field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(<std_less_std_basic_string_char__std_char_traits_char___std_allocator_char___ >::default() ); field!(this, allocator_).write(CxxAllocator::zero_init() );   { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
   { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::insert_43_const_struct_std_pair_const_class_std_basic_string_char___int__ptr_0 ( LvalueRef::bind(this.clone()) ,  { ( *values.upgrade().deref()  ).begin() }  ,  { ( *values.upgrade().deref()  ).end() }  , ) }   ;
-} pub  fn constructor_10(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_ >>, ) { let other = other.const_cast(); field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(field!(other, compare_).read() );   { __cpp2rust_copied_138 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+} pub  fn constructor_10(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_ >>, ) { let other = other.const_cast(); field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(field!(other, compare_).read() );   { __cpp2rust_copied_105 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
   { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
   { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } pub  fn constructor_12(this: Ptr<Self>, other: RvalueRef<std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_ >, ) { let other = other.as_pointer(); field!(this, header_).write(field!(other, header_).cloned() ); field!(this, size_).write(field!(other, size_).read() ); field!(this, compare_).write(field!(other, compare_).read() ); field!(this, allocator_).write(Default::default() ); let __rhs = Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ;
@@ -9721,8 +9621,8 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
   { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
 } pub fn lower_bound_60 ( this: LvalueRef<Self> , key: LvalueRef<Const<Vec<i8> >>, ) -> std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ { let this = this.as_pointer(); let key = key.const_cast(); return { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_::constructor_2(__v.as_pointer(),   { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::__lower_bound_81_class_std_basic_string_char_ ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (key ).clone() ) , ) }   ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
-} fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ > , ) { let this = this.const_cast();   { __cpp2rust_delete_137 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
-} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if   { __cpp2rust_same_allocator_139 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   { swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
+} fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ > , ) { let this = this.const_cast();   { __cpp2rust_delete_104 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
+} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if   { __cpp2rust_same_allocator_106 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   { swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
 swap(((field_ptr!(this , size_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , size_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
 ;
 return ;
@@ -9730,7 +9630,7 @@ return ;
 } { let position : Value<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ > = Rc::new(RefCell::new(  { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::begin_18 ( LvalueRef::bind((other ).clone()) , ) }   )) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_95: Value<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));! (   { temporary!(__tmp_95 = Rc::new(RefCell::new(  { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::end_21 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_eq_108 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_95.as_pointer() ) , ) }   ) } { 'for_body: { { temporary!(__tmp_96: Value<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::__insert_hint ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_96 = Rc::new(RefCell::new(  { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::end_21 ( LvalueRef::bind(this.clone()) , ) }   ))) )) ;
+'loop_: while { temporary!(__tmp_95: Value<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));! (   { temporary!(__tmp_95 = Rc::new(RefCell::new(  { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::end_21 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_eq_75 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_95.as_pointer() ) , ) }   ) } { 'for_body: { { temporary!(__tmp_96: Value<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::__insert_hint ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_96 = Rc::new(RefCell::new(  { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::end_21 ( LvalueRef::bind(this.clone()) , ) }   ))) )) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ,   { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::__new_77_struct_std_pair_const_class_std_basic_string_char___int_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (  { std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) }   ).as_pointer() ) , ) }   , ) }   } ;
 } std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ :: operator_inc_6 ( LvalueRef::bind(position .as_pointer() ) , ) ;
 } } ( { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::clear ( LvalueRef::bind((other ).clone()) , ) } ) ;
@@ -9751,12 +9651,12 @@ link = if left { field!(link , left).cloned() } else { field!(link , right).clon
 ;
 ;
 if left { if  { (parent ).clone() } == { field!(field!(this , header_).cloned() , left).cloned()  }  { return parent ;
-} previous =   { __cpp2rust_tree_previous_147 ( (parent ).clone() , ) }   ;
+} previous =   { __cpp2rust_tree_previous_114 ( (parent ).clone() , ) }   ;
 } return if   { std_less_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::__key ( previous , ) }   ).const_cast() ) , LvalueRef ::bind ( (key ).clone() ) , ) }   { parent } else { Ptr::<std___cpp2rust_tree_link>::null() } ;
 } fn __attach ( this: LvalueRef<Self> , mut parent : Ptr< std___cpp2rust_tree_link > , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ > , ) -> std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ { let this = this.as_pointer(); let mut left : bool = (  { (parent ).clone() } == { field!(this , header_).cloned()  }  ) || (   { std_less_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast() ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::__key ( (parent ).clone() , ) }   ).const_cast() ) , ) }   ) ;
 ;
 ;
-  { __cpp2rust_tree_insert_151 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
+  { __cpp2rust_tree_insert_118 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
 field!(this , size_) .with_mut(|__v| { __v. prefix_inc (); }) ;
 return { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_::constructor_2(__v.as_pointer(), (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
@@ -9812,8 +9712,8 @@ field!(field!(this , header_).cloned() , left) .write( field!(field!(this , head
 } pub fn insert_43_const_struct_std_pair_const_class_std_basic_string_char___int__ptr_0 ( this: LvalueRef<Self> , mut first : Ptr< (Value<Vec<i8>>, Value<i32>) > , mut last : Ptr< (Value<Vec<i8>>, Value<i32>) > , ) { let this = this.as_pointer(); 'loop_: while  { (first ).clone() } != { (last ).clone() }  { { temporary!(__tmp_98: Value<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::__insert_hint ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_98 = Rc::new(RefCell::new(  { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::end_21 ( LvalueRef::bind(this.clone()) , ) }   ))) )) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ,   { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::__new_77_const_struct_std_pair_const_class_std_basic_string_char___int__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (first ).clone() ) , ) }   , ) }   } ;
 first . prefix_inc () ;
-} } fn __new_77_const_struct_std_pair_const_class_std_basic_string_char___int__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<(Value<Vec<i8>>, Value<i32>) >>, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ > { let this = this.const_cast(); let args = args.const_cast(); return   { __cpp2rust_new_node_133 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
-} fn __new_77_struct_std_pair_const_class_std_basic_string_char___int_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<(Value<Vec<i8>>, Value<i32>) >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_134 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} } fn __new_77_const_struct_std_pair_const_class_std_basic_string_char___int__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<(Value<Vec<i8>>, Value<i32>) >>, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ > { let this = this.const_cast(); let args = args.const_cast(); return   { __cpp2rust_new_node_100 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __new_77_struct_std_pair_const_class_std_basic_string_char___int_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<(Value<Vec<i8>>, Value<i32>) >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_101 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
 } fn __lower_bound_81_class_std_basic_string_char_ ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<Vec<i8> >>, ) -> Ptr< std___cpp2rust_tree_link > { let this = this.const_cast(); let key = key.const_cast(); let mut bound : Ptr< std___cpp2rust_tree_link > = field!(this , header_).cloned() ;
 ;
 ;
@@ -9831,12 +9731,12 @@ Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)
 } }
 impl CopyAssignable for std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_ >>, ) -> LvalueRef<std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_ > { let this = this.as_pointer(); let other = other.const_cast(); if   this != ( other )   {   { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::clear ( LvalueRef::bind(this.clone()) , ) }   ;
 field!(this , compare_) .write( field!(other, compare_).read() ) ;
-  { __cpp2rust_copy_allocator_142 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+  { __cpp2rust_copy_allocator_109 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
   { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 impl MoveAssignable for std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_ >, ) -> LvalueRef<std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_ > { let this = this.as_pointer(); let other = other.as_pointer(); if   this != ( other )   {   { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::clear ( LvalueRef::bind(this.clone()) , ) }   ;
-if   { __cpp2rust_takes_memory_140 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { __cpp2rust_move_allocator_141 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+if   { __cpp2rust_takes_memory_107 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { __cpp2rust_move_allocator_108 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
 swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
 swap(((field_ptr!(this , size_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , size_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
 } else {   { std___cpp2rust_tree_std_basic_string_char__std_char_traits_char___std_allocator_char____std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std___cpp2rust_key_of_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int___std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
@@ -10035,7 +9935,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn swap_152(
+pub fn swap_119(
     a: LvalueRef<std_unique_ptr_int__std_default_delete_int__>,
     b: LvalueRef<std_unique_ptr_int__std_default_delete_int__>,
 ) {
@@ -10048,7 +9948,7 @@ pub fn swap_152(
         )
     };
 }
-pub fn make_unique_153(
+pub fn make_unique_120(
     __return: Ptr<std_unique_ptr_int__std_default_delete_int__>,
     args: RvalueRef<i32>,
 ) {
@@ -10059,14 +9959,14 @@ pub fn make_unique_153(
     );
     return;
 }
-pub fn __cpp2rust_construct_154(
+pub fn __cpp2rust_construct_121(
     object: LvalueRef<RandomAccessIterator<i32>>,
     args: RvalueRef<RandomAccessIterator<i32>>,
 ) {
     let object = object.as_pointer();
     let args = args.as_pointer();
     {
-        construct_at_155((object).clone(), RvalueRef::bind((args).clone()))
+        construct_at_122((object).clone(), RvalueRef::bind((args).clone()))
     };
 }
 #[derive(TypeTraits)]
@@ -10079,7 +9979,7 @@ impl std_nullopt_t {
     pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {}
 }
 thread_local!(
-    static trivial__157: Value<bool> = Rc::new(RefCell::new(true));
+    static trivial__124: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -10103,13 +10003,13 @@ impl std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_alloc
     ) -> LvalueRef<Const<RandomAccessIterator<i32>>> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            (anon_156::value_(field_ptr!(field_ptr!(this, __base), anon_156))).clone(),
+            (anon_123::value_(field_ptr!(field_ptr!(this, __base), anon_123))).clone(),
         );
     }
     pub fn operator_deref_25(this: LvalueRef<Self>) -> LvalueRef<RandomAccessIterator<i32>> {
         let this = this.as_pointer();
         return LvalueRef::bind(
-            (anon_156::value_(field_ptr!(field_ptr!(this, __base), anon_156))).clone(),
+            (anon_123::value_(field_ptr!(field_ptr!(this, __base), anon_123))).clone(),
         );
     }
     pub fn has_value(this: LvalueRef<Const<Self>>) -> bool {
@@ -10126,7 +10026,7 @@ impl std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_alloc
         let value = value.as_pointer();
         if field!(field!(this, __base), has_value_).read() {
             MoveAssignable::move_assign(
-                ((anon_156::value_(field_ptr!(field_ptr!(this, __base), anon_156))).clone())
+                ((anon_123::value_(field_ptr!(field_ptr!(this, __base), anon_123))).clone())
                     .bind_lvalue(),
                 ((value).clone()).bind_rvalue(),
             )
@@ -10145,9 +10045,9 @@ impl std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_alloc
         let this = this.as_pointer();
         let args = args.as_pointer();
         {
-            __cpp2rust_construct_154(
+            __cpp2rust_construct_121(
                 LvalueRef::bind(
-                    (anon_156::value_(field_ptr!(field_ptr!(this, __base), anon_156))).clone(),
+                    (anon_123::value_(field_ptr!(field_ptr!(this, __base), anon_123))).clone(),
                 ),
                 RvalueRef::bind((args).clone()),
             )
@@ -10170,7 +10070,7 @@ impl std_cpp2rust_optional_unusable_true_ {}
 pub struct std_cpp2rust_optional_unusable_false_ {}
 impl std_cpp2rust_optional_unusable_false_ {}
 thread_local!(
-    pub static cpp2rust_is_trivial_optional_158: Value<bool> =
+    pub static cpp2rust_is_trivial_optional_125: Value<bool> =
         Rc::new(RefCell::new((true) && (true) && (true) && (true) && (true)));
 );
 #[derive(TypeTraits)]
@@ -10184,7 +10084,7 @@ pub struct std_cpp2rust_invoke_t {}
 #[is_copy_constructible]
 #[derive(CppRecord, Clone, TriviallyCopyable)]
 #[byte_size(8)]
-pub struct anon_156 {
+pub struct anon_123 {
     #[offset(0)]
     #[byte_size(8)]
     #[array_len(8)]
@@ -10194,7 +10094,7 @@ pub struct anon_156 {
     #[byte_size(8)]
     pub value_: RandomAccessIterator<i32>,
 }
-impl anon_156 {
+impl anon_123 {
     pub fn none_(this: Ptr<Self>) -> Ptr<i8> {
         this.reinterpret_cast()
     }
@@ -10202,9 +10102,9 @@ impl anon_156 {
         field_ptr!(this, value_)
     }
 }
-impl Default for anon_156 {
+impl Default for anon_123 {
     fn default() -> Self {
-        <anon_156 as ZeroInitialization>::zero_init()
+        <anon_123 as ZeroInitialization>::zero_init()
     }
 }
 #[derive(TypeTraits)]
@@ -10216,12 +10116,12 @@ pub struct std_cpp2rust_optional_storage___gnu_cxx___normal_iterator_int_ptr__st
 {
     #[offset(0)]
     #[byte_size(8)]
-    pub anon_156: anon_156,
+    pub anon_123: anon_123,
     #[offset(8)]
     pub has_value_: bool,
 }
-impl std_cpp2rust_optional_storage___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____true_ { pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, anon_156).write({ let __u: Value<anon_156> = Rc::new(RefCell::new(<anon_156 as ZeroInitialization>::zero_init())); anon_156::none_(__u.as_pointer()).write( 0_i8 ); Rc::try_unwrap(__u).ok().unwrap().into_inner() } ); field!(this, has_value_).write(false ); } }
-pub fn operator_eq_164(
+impl std_cpp2rust_optional_storage___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____true_ { pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, anon_123).write({ let __u: Value<anon_123> = Rc::new(RefCell::new(<anon_123 as ZeroInitialization>::zero_init())); anon_123::none_(__u.as_pointer()).write( 0_i8 ); Rc::try_unwrap(__u).ok().unwrap().into_inner() } ); field!(this, has_value_).write(false ); } }
+pub fn operator_eq_131(
     a: LvalueRef<
         Const<
             std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____,
@@ -10237,7 +10137,7 @@ pub fn operator_eq_164(
     let b = b.const_cast();
     return (  {   ( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::has_value ( LvalueRef::bind((a ).clone()) , ) } ) as i32    } == {   ( { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::has_value ( LvalueRef::bind((b ).clone()) , ) } ) as i32    }  ) && (   ( ! (   { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::has_value ( LvalueRef::bind((a ).clone()) , ) }   ) ) || ( Cpp17EqualityComparable::is_equal(((  { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_24 ( LvalueRef::bind((a ).clone()) , ) }   ).const_cast() ).bind_lvalue_const(), ((  { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_24 ( LvalueRef::bind((b ).clone()) , ) }   ).const_cast() ).bind_lvalue_const()) )   ) ;
 }
-pub fn operator_ne_165(
+pub fn operator_ne_132(
     a: LvalueRef<
         Const<
             std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____,
@@ -10250,14 +10150,14 @@ pub fn operator_ne_165(
     return ( ! (   { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::has_value ( LvalueRef::bind((a ).clone()) , ) }   ) ) || ( NotEqualComparable::is_not_equal(((  { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_24 ( LvalueRef::bind((a ).clone()) , ) }   ).const_cast() ).bind_lvalue_const(), ((b ).clone()).bind_lvalue_const()) ) ;
 }
 thread_local!(
-    pub static dynamic_extent_166: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
+    pub static dynamic_extent_133: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_span_int__18446744073709551615_ {
     pub fn constructor_2_1(this: Ptr<Self>, mut first: Ptr<i32>, mut count: usize) {
         field!(this, data_).write(if count == 0_usize {
             Ptr::<i32>::null()
         } else {
-            { to_address_167((first).clone()) }
+            { to_address_134((first).clone()) }
         });
         field!(this, size_).write(count);
         {
@@ -10270,7 +10170,7 @@ impl std_span_int__18446744073709551615_ {
         field!(this, data_).write(if { (first).clone() } == { (last).clone() } {
             Ptr::<i32>::null()
         } else {
-            { to_address_167((first).clone()) }
+            { to_address_134((first).clone()) }
         });
         field!(this, size_).write((((last).clone() - (first).clone()) as i64) as usize);
         {
@@ -10534,13 +10434,13 @@ impl Destructible for std__Optional_base___gnu_cxx___normal_iterator_std_vector_
 } }
 impl Default for std__Optional_base___gnu_cxx___normal_iterator_std_vector_int__std_allocator_int___ptr__std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int______ { fn default() -> Self { { std__Optional_base___gnu_cxx___normal_iterator_std_vector_int__std_allocator_int___ptr__std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int______ { _M_payload : <std___cpp2rust_optional_payload___gnu_cxx___normal_iterator_std_vector_int__std_allocator_int___ptr__std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int______ >::default() , } } } }
 thread_local!(
-    pub static __is_span_169: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_span_136: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_span_170: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_span_137: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_span_171: Value<bool> = Rc::new(RefCell::new(true));
+    pub static __is_span_138: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -10954,7 +10854,7 @@ impl Default for std_ranges_iota_view_int___Sentinel {
         }
     }
 }
-pub fn operator_cmp_172(
+pub fn operator_cmp_139(
     x_: LvalueRef<Const<std_ranges_iota_view_int___Iterator>>,
     y_: LvalueRef<Const<std_ranges_iota_view_int___Iterator>>,
 ) -> libcc2rs::StrongOrdering {
@@ -11069,7 +10969,7 @@ impl std_ranges_iota_view_int__std_unreachable_sentinel_t_ {
     pub fn end_8(this: LvalueRef<Const<Self>>) -> std_unreachable_sentinel_t {
         let this = this.const_cast();
         {
-            return unreachable_sentinel_7.with(|rc| *rc.borrow());
+            return unreachable_sentinel_6.with(|rc| *rc.borrow());
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -11100,7 +11000,7 @@ impl Default for std_ranges_iota_view_int__int___Sentinel {
         { std_ranges_iota_view_int__int___Sentinel { _M_bound: 0_i32 } }
     }
 }
-pub fn operator_eq_173(
+pub fn operator_eq_140(
     x_: LvalueRef<Const<std_ranges_iota_view_int__int___Iterator>>,
     y_: LvalueRef<Const<std_ranges_iota_view_int__int___Iterator>>,
 ) -> bool {
@@ -11108,7 +11008,7 @@ pub fn operator_eq_173(
     let y_ = y_.const_cast();
     return { field!(x_, _M_value).read() } == { field!(y_, _M_value).read() };
 }
-pub fn operator_cmp_174(
+pub fn operator_cmp_141(
     x_: LvalueRef<Const<std_ranges_iota_view_int__int___Iterator>>,
     y_: LvalueRef<Const<std_ranges_iota_view_int__int___Iterator>>,
 ) -> libcc2rs::StrongOrdering {
@@ -11245,7 +11145,7 @@ impl Default for std_ranges_iota_view_int__int_ {
     }
 }
 thread_local!(
-    pub static empty_175: Value<std_ranges_empty_view_int_> =
+    pub static empty_142: Value<std_ranges_empty_view_int_> =
         Rc::new(RefCell::new(<std_ranges_empty_view_int_>::default()));
 );
 #[derive(TypeTraits)]
@@ -11289,7 +11189,7 @@ impl std_ranges_views__Single {
     }
 }
 thread_local!(
-    pub static single_176: Value<std_ranges_views__Single> =
+    pub static single_143: Value<std_ranges_views__Single> =
         Rc::new(RefCell::new(<std_ranges_views__Single>::default()));
 );
 #[derive(TypeTraits)]
@@ -11332,7 +11232,7 @@ impl std_ranges_views__Iota {
     }
 }
 thread_local!(
-    pub static iota_177: Value<std_ranges_views__Iota> =
+    pub static iota_144: Value<std_ranges_views__Iota> =
         Rc::new(RefCell::new(<std_ranges_views__Iota>::default()));
 );
 #[derive(TypeTraits)]
@@ -11621,13 +11521,13 @@ pub struct std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___ad
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Transform___lambda_at_ranges_library_cpp_116_26___
-{}pub fn operator_bitor_187 ( r_: LvalueRef<CxxVector<P> >, self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Transform__std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_ >, ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_{
+{}pub fn operator_bitor_154 ( r_: LvalueRef<CxxVector<P> >, self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Transform__std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_ >, ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_{
     let r_ = r_.as_pointer();
     let self__ = self__.as_pointer();
     return {
         std_ranges_views___adaptor__Partial_std_ranges_views__Transform__std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_ :: operator_call_2_class_std_vector_struct_P__ref ( LvalueRef::bind((self__ ).clone()) , LvalueRef ::bind ( (r_ ).clone() ) , )
     };
-}pub fn operator_bitor_188 ( r_: LvalueRef<CxxVector<CxxVector<i32>> >, self__: LvalueRef<Const<std_ranges_views__Join >>, ) -> std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int______{
+}pub fn operator_bitor_155 ( r_: LvalueRef<CxxVector<CxxVector<i32>> >, self__: LvalueRef<Const<std_ranges_views__Join >>, ) -> std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int______{
     let r_ = r_.as_pointer();
     let self__ = self__.const_cast();
     return {
@@ -11637,7 +11537,7 @@ pub struct std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___ad
         )
     };
 }
-pub fn operator_bitor_189(
+pub fn operator_bitor_156(
     __return: Ptr< std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33__ >,
     r_: RvalueRef<std_ranges_iota_view_int__std_unreachable_sentinel_t_>,
     self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_ranges_library_cpp_54_33__ >,
@@ -11647,7 +11547,7 @@ pub fn operator_bitor_189(
     std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_ranges_library_cpp_54_33__ :: operator_call_2_class_std_ranges_iota_view_int_ ( LvalueRef::bind((self__ ).clone()) , __return.clone() , RvalueRef ::bind ( (r_ ).clone() ) , ) ;
     return;
 }
-pub fn operator_bitor_190(
+pub fn operator_bitor_157(
     __return: Ptr< std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33___ >,
     r_: RvalueRef<std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33__ >,
     self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_>,
@@ -11657,7 +11557,7 @@ pub fn operator_bitor_190(
     std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_ :: operator_call_2_class_std_ranges_filter_view_class_std_ranges_iota_view_int___class__lambda_at_ranges_library_cpp_54_33__ ( LvalueRef::bind((self__ ).clone()) , __return.clone() , RvalueRef ::bind ( (r_ ).clone() ) , ) ;
     return;
 }
-pub fn operator_bitor_191(
+pub fn operator_bitor_158(
     __return: Ptr< std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char__ >,
     r_: LvalueRef<Vec<i8>>,
     self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Split__char_>,
@@ -11666,14 +11566,14 @@ pub fn operator_bitor_191(
     let self__ = self__.as_pointer();
     std_ranges_views___adaptor__Partial_std_ranges_views__Split__char_ :: operator_call_2_class_std_basic_string_char__ref ( LvalueRef::bind((self__ ).clone()) , __return.clone() , LvalueRef ::bind ( (r_ ).clone() ) , ) ;
     return;
-}pub fn operator_bitor_192 ( r_: LvalueRef<CxxVector<i32> >, self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__TakeWhile___lambda_at_ranges_library_cpp_62_27__ >, ) -> std_ranges_take_while_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_library_cpp_62_27__{
+}pub fn operator_bitor_159 ( r_: LvalueRef<CxxVector<i32> >, self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__TakeWhile___lambda_at_ranges_library_cpp_62_27__ >, ) -> std_ranges_take_while_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_library_cpp_62_27__{
     let r_ = r_.as_pointer();
     let self__ = self__.as_pointer();
     return {
         std_ranges_views___adaptor__Partial_std_ranges_views__TakeWhile___lambda_at_ranges_library_cpp_62_27__ :: operator_call_2_class_std_vector_int__ref ( LvalueRef::bind((self__ ).clone()) , LvalueRef ::bind ( (r_ ).clone() ) , )
     };
 }
-pub fn operator_bitor_193(
+pub fn operator_bitor_160(
     __return: Ptr< std_ranges_drop_while_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_library_cpp_63_27__ >,
     r_: LvalueRef<CxxVector<i32>>,
     self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__DropWhile___lambda_at_ranges_library_cpp_63_27__ >,
@@ -11683,7 +11583,7 @@ pub fn operator_bitor_193(
     std_ranges_views___adaptor__Partial_std_ranges_views__DropWhile___lambda_at_ranges_library_cpp_63_27__ :: operator_call_2_class_std_vector_int__ref ( LvalueRef::bind((self__ ).clone()) , __return.clone() , LvalueRef ::bind ( (r_ ).clone() ) , ) ;
     return;
 }
-pub fn operator_bitor_194(
+pub fn operator_bitor_161(
     r_: LvalueRef<std_deque_int__std_allocator_int__>,
     self__: LvalueRef<Const<std_ranges_views__Reverse>>,
 ) -> std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int____ {
@@ -11695,14 +11595,14 @@ pub fn operator_bitor_194(
             LvalueRef::bind((r_).clone()),
         )
     };
-}pub fn operator_bitor_195 ( r_: RvalueRef<std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int____ >, self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Drop__int_ >, ) -> std_ranges_drop_view_std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int_____{
+}pub fn operator_bitor_162 ( r_: RvalueRef<std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int____ >, self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Drop__int_ >, ) -> std_ranges_drop_view_std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int_____{
     let r_ = r_.as_pointer();
     let self__ = self__.as_pointer();
     return {
         std_ranges_views___adaptor__Partial_std_ranges_views__Drop__int_ :: operator_call_2_class_std_ranges_reverse_view_class_std_ranges_ref_view_class_std_deque_int_____ ( LvalueRef::bind((self__ ).clone()) , RvalueRef ::bind ( (r_ ).clone() ) , )
     };
 }
-pub fn operator_bitor_196(
+pub fn operator_bitor_163(
     __return: Ptr< std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_______lambda_at_ranges_library_cpp_73_23__ >,
     r_: LvalueRef<std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___ >,
     self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_ranges_library_cpp_73_23__ >,
@@ -11711,26 +11611,26 @@ pub fn operator_bitor_196(
     let self__ = self__.as_pointer();
     std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_ranges_library_cpp_73_23__ :: operator_call_2_class_std_map_class_std_basic_string_char___int__ref ( LvalueRef::bind((self__ ).clone()) , __return.clone() , LvalueRef ::bind ( (r_ ).clone() ) , ) ;
     return;
-}pub fn operator_bitor_197 ( r_: LvalueRef<std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___ >, self__: LvalueRef<Const<std_ranges_views__Elements_0_ >>, ) -> std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______0_{
+}pub fn operator_bitor_164 ( r_: LvalueRef<std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___ >, self__: LvalueRef<Const<std_ranges_views__Elements_0_ >>, ) -> std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______0_{
     let r_ = r_.as_pointer();
     let self__ = self__.const_cast();
     return {
         std_ranges_views__Elements_0_ :: operator_call_1_class_std_map_class_std_basic_string_char___int__ref ( LvalueRef::bind((self__ ).clone()) , LvalueRef ::bind ( (r_ ).clone() ) , )
     };
-}pub fn operator_bitor_198 ( r_: LvalueRef<std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___ >, self__: LvalueRef<Const<std_ranges_views__Elements_1_ >>, ) -> std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1_{
+}pub fn operator_bitor_165 ( r_: LvalueRef<std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___ >, self__: LvalueRef<Const<std_ranges_views__Elements_1_ >>, ) -> std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1_{
     let r_ = r_.as_pointer();
     let self__ = self__.const_cast();
     return {
         std_ranges_views__Elements_1_ :: operator_call_1_class_std_map_class_std_basic_string_char___int__ref ( LvalueRef::bind((self__ ).clone()) , LvalueRef ::bind ( (r_ ).clone() ) , )
     };
-}pub fn operator_bitor_199 ( r_: LvalueRef<CxxVector<(Value<i32>, Value<Vec<i8>>)> >, self__: LvalueRef<Const<std_ranges_views__Elements_1_ >>, ) -> std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char________1_{
+}pub fn operator_bitor_166 ( r_: LvalueRef<CxxVector<(Value<i32>, Value<Vec<i8>>)> >, self__: LvalueRef<Const<std_ranges_views__Elements_1_ >>, ) -> std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char________1_{
     let r_ = r_.as_pointer();
     let self__ = self__.const_cast();
     return {
         std_ranges_views__Elements_1_ :: operator_call_1_class_std_vector_struct_std_pair_int__class_std_basic_string_char______ref ( LvalueRef::bind((self__ ).clone()) , LvalueRef ::bind ( (r_ ).clone() ) , )
     };
 }
-pub fn operator_bitor_200(
+pub fn operator_bitor_167(
     r_: LvalueRef<std_span_int__18446744073709551615_>,
     self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_>,
 ) -> std_span_int__18446744073709551615_ {
@@ -11740,7 +11640,7 @@ pub fn operator_bitor_200(
         std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_ :: operator_call_2_class_std_span_int__ref ( LvalueRef::bind((self__ ).clone()) , LvalueRef ::bind ( (r_ ).clone() ) , )
     };
 }
-pub fn operator_bitor_201(
+pub fn operator_bitor_168(
     r_: RvalueRef<std_ranges_iota_view_int__int_>,
     self__: LvalueRef<Const<std_ranges_views__Common>>,
 ) -> std_ranges_iota_view_int__int_ {
@@ -11752,7 +11652,7 @@ pub fn operator_bitor_201(
             RvalueRef::bind((r_).clone()),
         )
     };
-}pub fn operator_bitor_202 ( r_: LvalueRef<CxxVector<std_unique_ptr_int__std_default_delete_int__> >, self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Transform___lambda_at_ranges_library_cpp_116_26__ >, ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26__{
+}pub fn operator_bitor_169 ( r_: LvalueRef<CxxVector<std_unique_ptr_int__std_default_delete_int__> >, self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Transform___lambda_at_ranges_library_cpp_116_26__ >, ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26__{
     let r_ = r_.as_pointer();
     let self__ = self__.as_pointer();
     return {
@@ -11957,7 +11857,7 @@ impl std_ranges_ref_view_std_vector_P__std_allocator_P___ {
     pub fn begin(this: LvalueRef<Const<Self>>, __return: Ptr<RandomAccessIterator<P>>) {
         let this = this.const_cast();
         std_ranges___access__Begin::operator_call_2_class_std_vector_struct_P__ref(
-            LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+            LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
             __return.clone(),
             LvalueRef::bind(field!(this, _M_r).cloned()),
         );
@@ -11966,7 +11866,7 @@ impl std_ranges_ref_view_std_vector_P__std_allocator_P___ {
     pub fn end(this: LvalueRef<Const<Self>>, __return: Ptr<RandomAccessIterator<P>>) {
         let this = this.const_cast();
         std_ranges___access__End::operator_call_2_class_std_vector_struct_P__ref(
-            LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+            LvalueRef::bind(end_13.with(|v| v.as_pointer())),
             __return.clone(),
             LvalueRef::bind(field!(this, _M_r).cloned()),
         );
@@ -11980,10 +11880,10 @@ impl std_ranges_ref_view_std_vector_std_vector_int__std_allocator_int____std_all
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_ranges_ref_view_std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int_____ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_ranges_ref_view_std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int______ , #[offset(0)] #[byte_size(8)] _M_r : Ptr< CxxVector<CxxVector<i32>> > , }
-impl std_ranges_ref_view_std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int_____ { pub fn begin ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<CxxVector<i32>> > , ) { let this = this.const_cast(); std_ranges___access__Begin :: operator_call_2_class_std_vector_class_std_vector_int____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) ;
+impl std_ranges_ref_view_std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int_____ { pub fn begin ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<CxxVector<i32>> > , ) { let this = this.const_cast(); std_ranges___access__Begin :: operator_call_2_class_std_vector_class_std_vector_int____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) ;
 return ;
 ;
-} pub fn end ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<CxxVector<i32>> > , ) { let this = this.const_cast(); std_ranges___access__End :: operator_call_2_class_std_vector_class_std_vector_int____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) ;
+} pub fn end ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<CxxVector<i32>> > , ) { let this = this.const_cast(); std_ranges___access__End :: operator_call_2_class_std_vector_class_std_vector_int____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) ;
 return ;
 ;
 } }
@@ -12004,7 +11904,7 @@ impl std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_alloc
     pub fn begin(this: LvalueRef<Const<Self>>, __return: Ptr<RandomAccessIterator<i8>>) {
         let this = this.const_cast();
         std_ranges___access__Begin::operator_call_2_class_std_basic_string_char__ref(
-            LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+            LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
             __return.clone(),
             LvalueRef::bind(field!(this, _M_r).cloned()),
         );
@@ -12013,7 +11913,7 @@ impl std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_alloc
     pub fn end(this: LvalueRef<Const<Self>>, __return: Ptr<RandomAccessIterator<i8>>) {
         let this = this.const_cast();
         std_ranges___access__End::operator_call_2_class_std_basic_string_char__ref(
-            LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+            LvalueRef::bind(end_13.with(|v| v.as_pointer())),
             __return.clone(),
             LvalueRef::bind(field!(this, _M_r).cloned()),
         );
@@ -12044,7 +11944,7 @@ impl std_ranges_ref_view_std_vector_int__std_allocator_int___ {
     pub fn begin(this: LvalueRef<Const<Self>>, __return: Ptr<RandomAccessIterator<i32>>) {
         let this = this.const_cast();
         std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-            LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+            LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
             __return.clone(),
             LvalueRef::bind(field!(this, _M_r).cloned()),
         );
@@ -12053,7 +11953,7 @@ impl std_ranges_ref_view_std_vector_int__std_allocator_int___ {
     pub fn end(this: LvalueRef<Const<Self>>, __return: Ptr<RandomAccessIterator<i32>>) {
         let this = this.const_cast();
         std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-            LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+            LvalueRef::bind(end_13.with(|v| v.as_pointer())),
             __return.clone(),
             LvalueRef::bind(field!(this, _M_r).cloned()),
         );
@@ -12085,7 +11985,7 @@ impl std_ranges_ref_view_std_deque_int__std_allocator_int___ {
         let this = this.const_cast();
         return {
             std_ranges___access__Begin::operator_call_2_class_std_deque_int__ref(
-                LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                 LvalueRef::bind(field!(this, _M_r).cloned()),
             )
         };
@@ -12094,7 +11994,7 @@ impl std_ranges_ref_view_std_deque_int__std_allocator_int___ {
         let this = this.const_cast();
         return {
             std_ranges___access__End::operator_call_2_class_std_deque_int__ref(
-                LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                 LvalueRef::bind(field!(this, _M_r).cloned()),
             )
         };
@@ -12103,7 +12003,7 @@ impl std_ranges_ref_view_std_deque_int__std_allocator_int___ {
         let this = this.const_cast();
         return {
             std_ranges___access__Size::operator_call_2_class_std_deque_int__ref(
-                LvalueRef::bind(size_25.with(|v| v.as_pointer())),
+                LvalueRef::bind(size_14.with(|v| v.as_pointer())),
                 LvalueRef::bind(field!(this, _M_r).cloned()),
             )
         };
@@ -12116,8 +12016,8 @@ impl std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___s
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_____ , #[offset(0)] #[byte_size(8)] _M_r : Ptr< std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___ > , }
-impl std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____ { pub fn begin ( this: LvalueRef<Const<Self>> , ) -> std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ { let this = this.const_cast(); return   { std_ranges___access__Begin :: operator_call_2_class_std_map_class_std_basic_string_char___int__ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) }   ;
-} pub fn end ( this: LvalueRef<Const<Self>> , ) -> std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ { let this = this.const_cast(); return   { std_ranges___access__End :: operator_call_2_class_std_map_class_std_basic_string_char___int__ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) }   ;
+impl std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____ { pub fn begin ( this: LvalueRef<Const<Self>> , ) -> std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ { let this = this.const_cast(); return   { std_ranges___access__Begin :: operator_call_2_class_std_map_class_std_basic_string_char___int__ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) }   ;
+} pub fn end ( this: LvalueRef<Const<Self>> , ) -> std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ { let this = this.const_cast(); return   { std_ranges___access__End :: operator_call_2_class_std_map_class_std_basic_string_char___int__ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) }   ;
 } }
 impl std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char______ { pub  fn constructor_1_1(this: Ptr<Self>, t_: LvalueRef<CxxVector<(Value<i32>, Value<Vec<i8>>)> >, ) { let t_ = t_.as_pointer(); field!(this, __base).write(<std_ranges_view_interface_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_______ >::default() ); field!(this, _M_r).write( (t_ ).clone()  ); } }
 #[derive(TypeTraits)]
@@ -12126,10 +12026,10 @@ impl std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_cha
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char______ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_______ , #[offset(0)] #[byte_size(8)] _M_r : Ptr< CxxVector<(Value<i32>, Value<Vec<i8>>)> > , }
-impl std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char______ { pub fn begin ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<(Value<i32>, Value<Vec<i8>>)> > , ) { let this = this.const_cast(); std_ranges___access__Begin :: operator_call_2_class_std_vector_struct_std_pair_int__class_std_basic_string_char______ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) ;
+impl std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char______ { pub fn begin ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<(Value<i32>, Value<Vec<i8>>)> > , ) { let this = this.const_cast(); std_ranges___access__Begin :: operator_call_2_class_std_vector_struct_std_pair_int__class_std_basic_string_char______ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) ;
 return ;
 ;
-} pub fn end ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<(Value<i32>, Value<Vec<i8>>)> > , ) { let this = this.const_cast(); std_ranges___access__End :: operator_call_2_class_std_vector_struct_std_pair_int__class_std_basic_string_char______ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) ;
+} pub fn end ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<(Value<i32>, Value<Vec<i8>>)> > , ) { let this = this.const_cast(); std_ranges___access__End :: operator_call_2_class_std_vector_struct_std_pair_int__class_std_basic_string_char______ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) ;
 return ;
 ;
 } }
@@ -12140,15 +12040,15 @@ impl std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int__
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int_____ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int______ , #[offset(0)] #[byte_size(8)] _M_r : Ptr< CxxVector<std_unique_ptr_int__std_default_delete_int__> > , }
-impl std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int_____ { pub fn begin ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> > , ) { let this = this.const_cast(); std_ranges___access__Begin :: operator_call_2_class_std_vector_class_std_unique_ptr_int____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) ;
+impl std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int_____ { pub fn begin ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> > , ) { let this = this.const_cast(); std_ranges___access__Begin :: operator_call_2_class_std_vector_class_std_unique_ptr_int____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) ;
 return ;
 ;
-} pub fn end ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> > , ) { let this = this.const_cast(); std_ranges___access__End :: operator_call_2_class_std_vector_class_std_unique_ptr_int____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) ;
+} pub fn end ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> > , ) { let this = this.const_cast(); std_ranges___access__End :: operator_call_2_class_std_vector_class_std_unique_ptr_int____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field!(this , _M_r).cloned() ) , ) ;
 return ;
 ;
 } }
 thread_local!(
-    pub static _S_has_simple_call_op_203: Value<bool> = Rc::new(RefCell::new(true));
+    pub static _S_has_simple_call_op_170: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -12452,7 +12352,7 @@ impl std_ranges_views__All {
     }
 }
 thread_local!(
-    pub static all_204: Value<std_ranges_views__All> =
+    pub static all_171: Value<std_ranges_views__All> =
         Rc::new(RefCell::new(<std_ranges_views__All>::default()));
 );
 #[derive(TypeTraits)]
@@ -12571,7 +12471,7 @@ impl std_ranges___detail__CachedPosition_std_ranges_iota_view_int__std_unreachab
             {}
         }
         ({
-            construct_at_205(
+            construct_at_172(
                 field_ptr!(
                     field_ptr!(field_ptr!(field_ptr!(this, __base), __base), _M_payload),
                     _M_payload
@@ -12657,7 +12557,7 @@ impl std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std
             {
                 let __n: Value<isize> =
                     Rc::new(RefCell::new(field!(this, _M_offset).read() as isize));
-                Addition::addition( __return.clone() , (temporary!(__tmp_109, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __tmp_109.as_pointer() , LvalueRef ::bind ( (r_ ).clone() ) , ) )).bind_lvalue_const(), __n.as_pointer().bind_lvalue_const())
+                Addition::addition( __return.clone() , (temporary!(__tmp_109, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __tmp_109.as_pointer() , LvalueRef ::bind ( (r_ ).clone() ) , ) )).bind_lvalue_const(), __n.as_pointer().bind_lvalue_const())
             }
         };
         return;
@@ -12677,7 +12577,7 @@ impl std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std
         }
         {
             temporary!(__tmp_111: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            let __rhs =   ( match (temporary!(__tmp_111, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __tmp_111.as_pointer() , LvalueRef ::bind ( (r_ ).clone() ) , ) ),) { (tmp_110_,) => { {let __r: Value<isize> = Rc::new(RefCell::new(0)); Subtraction::subtraction(__r.as_pointer(), ((it_ ).clone()).bind_lvalue_const(), ((tmp_110_ ).clone()).bind_lvalue_const()); __r.as_pointer().read()} } } ) as i64   ;
+            let __rhs =   ( match (temporary!(__tmp_111, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __tmp_111.as_pointer() , LvalueRef ::bind ( (r_ ).clone() ) , ) ),) { (tmp_110_,) => { {let __r: Value<isize> = Rc::new(RefCell::new(0)); Subtraction::subtraction(__r.as_pointer(), ((it_ ).clone()).bind_lvalue_const(), ((tmp_110_ ).clone()).bind_lvalue_const()); __r.as_pointer().read()} } } ) as i64   ;
             field!(this, _M_offset).write(__rhs)
         };
     }
@@ -12738,7 +12638,7 @@ impl std_ranges___detail__CachedPosition_std_ranges_ref_view_std_map_std_basic_s
 { } } return ( *(  { std_ranges___detail___non_propagating_cache_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ :: operator_deref_9 ( LvalueRef::bind(field_ptr!(this , __base) ) , ) }   ).const_cast().upgrade().deref()  ).clone() ;
 } pub fn _M_set ( this: LvalueRef<Self> , _a0: LvalueRef<Const<std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____ >>, it_: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ >>, ) { let this = this.as_pointer(); let _a0 = _a0.const_cast(); let it_ = it_.const_cast(); let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
-{ } } ( { construct_at_206 (  field_ptr!(field_ptr!(field_ptr!(field_ptr!(this , __base) , __base) , _M_payload) , _M_payload)   , LvalueRef ::bind ( in_place_0.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (it_ ).clone() ) , ) } ) ;
+{ } } ( { construct_at_173 (  field_ptr!(field_ptr!(field_ptr!(field_ptr!(this , __base) , __base) , _M_payload) , _M_payload)   , LvalueRef ::bind ( in_place_0.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (it_ ).clone() ) , ) } ) ;
 field!(field!(field!(field!(this , __base), __base), _M_payload), _M_engaged) .write( true ) ;
 } pub  fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<std_ranges___detail__CachedPosition_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_____ >>, ) { let _a0 = _a0.const_cast(); std_ranges___detail___non_propagating_cache_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std_ranges___detail__CachedPosition_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_____ >, ) { let _a0 = _a0.as_pointer(); std_ranges___detail___non_propagating_cache_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__::constructor_3(field_ptr!(this, __base), RvalueRef::bind(field_ptr!(_a0 , __base) )) ;
@@ -12766,7 +12666,7 @@ impl std_ranges___detail___filter_view_iter_cat_std_ranges_ref_view_std_map_std_
 ;
 { return BidirectionalIteratorTag ;
 } panic!("ub: non-void function does not return a value") } }
-pub fn operator_eq_207(
+pub fn operator_eq_174(
     x_: LvalueRef<Const<std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33____Iterator >>,
     y_: LvalueRef<Const<std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33____Sentinel >>,
 ) -> bool {
@@ -12787,8 +12687,8 @@ pub struct std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_l
     #[byte_size(1)]
     _M_end: std_unreachable_sentinel_t,
 }
-impl std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33____Sentinel { fn __equal ( this: LvalueRef<Const<Self>> , i_: LvalueRef<Const<std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33____Iterator >>, ) -> bool { let this = this.const_cast(); let i_ = i_.const_cast(); return   { operator_eq_6 ( field!(this , _M_end).read() , LvalueRef ::bind ( field_ptr!(i_ , _M_current) ) , ) }   ;
-} pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub  fn constructor_2(this: Ptr<Self>, mut parent_: Ptr< std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33__ > , ) { field!(this, _M_end).write(  { std_ranges___access__End :: operator_call_2_class_std_ranges_iota_view_int__ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(parent_ , _M_base) ) , ) }   ); } }
+impl std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33____Sentinel { fn __equal ( this: LvalueRef<Const<Self>> , i_: LvalueRef<Const<std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33____Iterator >>, ) -> bool { let this = this.const_cast(); let i_ = i_.const_cast(); return   { operator_eq_5 ( field!(this , _M_end).read() , LvalueRef ::bind ( field_ptr!(i_ , _M_current) ) , ) }   ;
+} pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub  fn constructor_2(this: Ptr<Self>, mut parent_: Ptr< std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33__ > , ) { field!(this, _M_end).write(  { std_ranges___access__End :: operator_call_2_class_std_ranges_iota_view_int__ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(parent_ , _M_base) ) , ) }   ); } }
 impl Default for std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33____Sentinel { fn default() -> Self { { std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33____Sentinel { _M_end : <std_unreachable_sentinel_t >::default() , } } } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -12798,7 +12698,7 @@ impl Default for std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ra
 pub struct std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33____Iterator { #[offset(0)] #[byte_size(1)] pub __base : std_ranges___detail___filter_view_iter_cat_std_ranges_iota_view_int__std_unreachable_sentinel_t__ , #[offset(0)] #[byte_size(4)] _M_current : std_ranges_iota_view_int___Iterator , #[offset(8)] #[byte_size(8)] _M_parent : Ptr< std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33__ > , }
 impl std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33____Iterator { fn _S_iter_concept ( ) -> BidirectionalIteratorTag { { return BidirectionalIteratorTag ;
 } panic!("ub: non-void function does not return a value") } pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub  fn constructor_2(this: Ptr<Self>, mut parent_: Ptr< std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33__ > , mut current_: std_ranges_iota_view_int___Iterator , ) { field!(this, __base).write(<std_ranges___detail___filter_view_iter_cat_std_ranges_iota_view_int__std_unreachable_sentinel_t__ >::default() ); field!(this, _M_current).write(current_ ); field!(this, _M_parent).write((parent_ ).clone() ); } pub fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this = this.const_cast(); return   { std_ranges_iota_view_int___Iterator :: operator_deref ( LvalueRef::bind(field_ptr!(this , _M_current) ) , ) }   ;
-} pub fn operator_inc_8 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33____Iterator > { let this = this.as_pointer(); MoveAssignable::move_assign((field_ptr!(this , _M_current) ).bind_lvalue(), ((Rc::new(RefCell::new(  { std_ranges___find_if_fn :: operator_call_1_struct_std_ranges_iota_view_int___Iterator_struct_std_unreachable_sentinel_t_struct_std_identity_class_std_reference_wrapper_class__lambda_at_ranges_library_cpp_54_33__ ( LvalueRef::bind(find_if_109.with(|v| v.as_pointer()) ) , {  *(  { std_ranges_iota_view_int___Iterator :: operator_inc_5 ( LvalueRef::bind(field_ptr!(this , _M_current) ) , ) }   ).as_pointer().upgrade().deref()   } ,   { std_ranges___access__End :: operator_call_2_class_std_ranges_iota_view_int__ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(field!(this , _M_parent).cloned() , _M_base) ) , ) }   ,   { ref_208 ( LvalueRef ::bind ( (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_54_33__ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(field!(this , _M_parent).cloned() , _M_pred) ) , ) }   ).as_pointer() ) , ) }   , <std_identity >::default() , ) }   ))).as_pointer()).bind_rvalue()).as_pointer() ;
+} pub fn operator_inc_8 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33____Iterator > { let this = this.as_pointer(); MoveAssignable::move_assign((field_ptr!(this , _M_current) ).bind_lvalue(), ((Rc::new(RefCell::new(  { std_ranges___find_if_fn :: operator_call_1_struct_std_ranges_iota_view_int___Iterator_struct_std_unreachable_sentinel_t_struct_std_identity_class_std_reference_wrapper_class__lambda_at_ranges_library_cpp_54_33__ ( LvalueRef::bind(find_if_76.with(|v| v.as_pointer()) ) , {  *(  { std_ranges_iota_view_int___Iterator :: operator_inc_5 ( LvalueRef::bind(field_ptr!(this , _M_current) ) , ) }   ).as_pointer().upgrade().deref()   } ,   { std_ranges___access__End :: operator_call_2_class_std_ranges_iota_view_int__ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(field!(this , _M_parent).cloned() , _M_base) ) , ) }   ,   { ref_175 ( LvalueRef ::bind ( (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_54_33__ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(field!(this , _M_parent).cloned() , _M_pred) ) , ) }   ).as_pointer() ) , ) }   , <std_identity >::default() , ) }   ))).as_pointer()).bind_rvalue()).as_pointer() ;
 return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 impl IteratorTraits for std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33____Iterator { type DifferenceType = i64 ; type ValueType = i32 ; type Pointer = () ; type Reference = i32 ; type IteratorCategory = InputIteratorTag ; }
@@ -12817,7 +12717,7 @@ field!(this, _M_cached_begin).write(<std_ranges___detail__CachedPosition_std_ran
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
-{ } } let it_ : Value<std_ranges_iota_view_int___Iterator > = Rc::new(RefCell::new(  { std_ranges___find_if_fn :: operator_call_1_struct_std_ranges_iota_view_int___Iterator_struct_std_unreachable_sentinel_t_struct_std_identity_class_std_reference_wrapper_class__lambda_at_ranges_library_cpp_54_33__ ( LvalueRef::bind(find_if_109.with(|v| v.as_pointer()) ) ,   { std_ranges___access__Begin :: operator_call_2_class_std_ranges_iota_view_int__ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ,   { std_ranges___access__End :: operator_call_2_class_std_ranges_iota_view_int__ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ,   { ref_208 ( LvalueRef ::bind ( (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_54_33__ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(this , _M_pred) ) , ) }   ).as_pointer() ) , ) }   , <std_identity >::default() , ) }   )) ;
+{ } } let it_ : Value<std_ranges_iota_view_int___Iterator > = Rc::new(RefCell::new(  { std_ranges___find_if_fn :: operator_call_1_struct_std_ranges_iota_view_int___Iterator_struct_std_unreachable_sentinel_t_struct_std_identity_class_std_reference_wrapper_class__lambda_at_ranges_library_cpp_54_33__ ( LvalueRef::bind(find_if_76.with(|v| v.as_pointer()) ) ,   { std_ranges___access__Begin :: operator_call_2_class_std_ranges_iota_view_int__ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ,   { std_ranges___access__End :: operator_call_2_class_std_ranges_iota_view_int__ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ,   { ref_175 ( LvalueRef ::bind ( (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_54_33__ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(this , _M_pred) ) , ) }   ).as_pointer() ) , ) }   , <std_identity >::default() , ) }   )) ;
 ;
 ;
   { std_ranges___detail__CachedPosition_std_ranges_iota_view_int__std_unreachable_sentinel_t__::_M_set ( LvalueRef::bind(field_ptr!(this , _M_cached_begin) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , LvalueRef ::bind ( it_ .as_pointer() ) , ) }   ;
@@ -12828,14 +12728,14 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } panic!("ub: non-void function does not return a value") } pub  fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33__ >>, ) { let _a0 = _a0.const_cast(); field!(this, __base).write(field!(_a0, __base).read() ); field!(this, _M_base).write(field!(_a0, _M_base).read() ); field!(this, _M_pred).write(field!(_a0, _M_pred).cloned() ); std_ranges___detail__CachedPosition_std_ranges_iota_view_int__std_unreachable_sentinel_t__::constructor_2(field_ptr!(this, _M_cached_begin), LvalueRef::bind(field_ptr!(_a0 , _M_cached_begin) )) ;
 } pub  fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33__ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write({ (*_a0.upgrade().deref()) . __base  } ); field!(this, _M_base).write({ (*_a0.upgrade().deref()) . _M_base  } ); field!(this, _M_pred).write({ (*_a0.upgrade().deref()) . _M_pred .clone() } ); std_ranges___detail__CachedPosition_std_ranges_iota_view_int__std_unreachable_sentinel_t__::constructor_3(field_ptr!(this, _M_cached_begin), RvalueRef::bind(field_ptr!(_a0 , _M_cached_begin) )) ;
 } }
-pub fn operator_eq_209(
+pub fn operator_eq_176(
     x_: LvalueRef<Const<std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator >>,
     y_: LvalueRef<Const<std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator >>,
 ) -> bool {
     let x_ = x_.const_cast();
     let y_ = y_.const_cast();
     return {
-        operator_eq_108(
+        operator_eq_75(
             LvalueRef::bind(field_ptr!(x_, _M_current)),
             LvalueRef::bind(field_ptr!(y_, _M_current)),
         )
@@ -12849,7 +12749,7 @@ pub fn operator_eq_209(
 pub struct std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator { #[offset(0)] #[byte_size(1)] pub __base : std_ranges___detail___filter_view_iter_cat_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_____ , #[offset(0)] #[byte_size(8)] _M_current : std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ , #[offset(8)] #[byte_size(8)] _M_parent : Ptr< std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_______lambda_at_ranges_library_cpp_73_23__ > , }
 impl std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator { fn _S_iter_concept ( ) -> BidirectionalIteratorTag { { return BidirectionalIteratorTag ;
 } panic!("ub: non-void function does not return a value") } pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub  fn constructor_2(this: Ptr<Self>, mut parent_: Ptr< std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_______lambda_at_ranges_library_cpp_73_23__ > , mut current_: std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ , ) { field!(this, __base).write(<std_ranges___detail___filter_view_iter_cat_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_____ >::default() ); field!(this, _M_current).write((current_ ).clone() ); field!(this, _M_parent).write((parent_ ).clone() ); } pub fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<(Value<Vec<i8>>, Value<i32>) > { let this = this.const_cast(); return LvalueRef ::bind ( (  { std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ :: operator_deref ( LvalueRef::bind(field_ptr!(this , _M_current) ) , ) }   ).as_pointer() ) ;
-} pub fn operator_inc_8 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator > { let this = this.as_pointer(); MoveAssignable::move_assign((field_ptr!(this , _M_current) ).bind_lvalue(), ((Rc::new(RefCell::new(  { std_ranges___find_if_fn :: operator_call_1_class_std___cpp2rust_tree_iterator_struct_std_pair_const_class_std_basic_string_char___int___false__class_std___cpp2rust_tree_iterator_struct_std_pair_const_class_std_basic_string_char___int___false__struct_std_identity_class_std_reference_wrapper_class__lambda_at_ranges_library_cpp_73_23__ ( LvalueRef::bind(find_if_109.with(|v| v.as_pointer()) ) , { ( *(  { std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ :: operator_inc_6 ( LvalueRef::bind(field_ptr!(this , _M_current) ) , ) }   ).as_pointer().upgrade().deref()  ).clone()  } ,   { std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(field!(this , _M_parent).cloned() , _M_base) ) , ) }   ,   { ref_210 ( LvalueRef ::bind ( (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_73_23__ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(field!(this , _M_parent).cloned() , _M_pred) ) , ) }   ).as_pointer() ) , ) }   , <std_identity >::default() , ) }   ))).as_pointer()).bind_rvalue()).as_pointer() ;
+} pub fn operator_inc_8 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator > { let this = this.as_pointer(); MoveAssignable::move_assign((field_ptr!(this , _M_current) ).bind_lvalue(), ((Rc::new(RefCell::new(  { std_ranges___find_if_fn :: operator_call_1_class_std___cpp2rust_tree_iterator_struct_std_pair_const_class_std_basic_string_char___int___false__class_std___cpp2rust_tree_iterator_struct_std_pair_const_class_std_basic_string_char___int___false__struct_std_identity_class_std_reference_wrapper_class__lambda_at_ranges_library_cpp_73_23__ ( LvalueRef::bind(find_if_76.with(|v| v.as_pointer()) ) , { ( *(  { std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ :: operator_inc_6 ( LvalueRef::bind(field_ptr!(this , _M_current) ) , ) }   ).as_pointer().upgrade().deref()  ).clone()  } ,   { std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(field!(this , _M_parent).cloned() , _M_base) ) , ) }   ,   { ref_177 ( LvalueRef ::bind ( (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_73_23__ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(field!(this , _M_parent).cloned() , _M_pred) ) , ) }   ).as_pointer() ) , ) }   , <std_identity >::default() , ) }   ))).as_pointer()).bind_rvalue()).as_pointer() ;
 return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 impl IteratorTraits for std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator { type DifferenceType = i64 ; type ValueType = (Value<Vec<i8>>, Value<i32>) ; type Pointer = std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ ; type Reference = LvalueRef<(Value<Vec<i8>>, Value<i32>) >; type IteratorCategory = BidirectionalIteratorTag ; }
@@ -12867,22 +12767,22 @@ field!(this, _M_cached_begin).write(<std_ranges___detail__CachedPosition_std_ran
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
-{ } } let it_ : Value<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ > = Rc::new(RefCell::new(  { std_ranges___find_if_fn :: operator_call_1_class_std___cpp2rust_tree_iterator_struct_std_pair_const_class_std_basic_string_char___int___false__class_std___cpp2rust_tree_iterator_struct_std_pair_const_class_std_basic_string_char___int___false__struct_std_identity_class_std_reference_wrapper_class__lambda_at_ranges_library_cpp_73_23__ ( LvalueRef::bind(find_if_109.with(|v| v.as_pointer()) ) ,   { std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ,   { std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ,   { ref_210 ( LvalueRef ::bind ( (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_73_23__ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(this , _M_pred) ) , ) }   ).as_pointer() ) , ) }   , <std_identity >::default() , ) }   )) ;
+{ } } let it_ : Value<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ > = Rc::new(RefCell::new(  { std_ranges___find_if_fn :: operator_call_1_class_std___cpp2rust_tree_iterator_struct_std_pair_const_class_std_basic_string_char___int___false__class_std___cpp2rust_tree_iterator_struct_std_pair_const_class_std_basic_string_char___int___false__struct_std_identity_class_std_reference_wrapper_class__lambda_at_ranges_library_cpp_73_23__ ( LvalueRef::bind(find_if_76.with(|v| v.as_pointer()) ) ,   { std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ,   { std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ,   { ref_177 ( LvalueRef ::bind ( (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_73_23__ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(this , _M_pred) ) , ) }   ).as_pointer() ) , ) }   , <std_identity >::default() , ) }   )) ;
 ;
 ;
   { std_ranges___detail__CachedPosition_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_____::_M_set ( LvalueRef::bind(field_ptr!(this , _M_cached_begin) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , LvalueRef ::bind ( it_ .as_pointer() ) , ) }   ;
 return { let __v: Value<std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator::constructor_2(__v.as_pointer(), (this ).clone() , { ( *it_.borrow()  ).clone()  }) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
-} pub fn end ( this: LvalueRef<Self> , ) -> std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator { let this = this.as_pointer(); { return { let __v: Value<std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator::constructor_2(__v.as_pointer(), (this ).clone() ,   { std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ) ;
+} pub fn end ( this: LvalueRef<Self> , ) -> std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator { let this = this.as_pointer(); { return { let __v: Value<std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator::constructor_2(__v.as_pointer(), (this ).clone() ,   { std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } panic!("ub: non-void function does not return a value") } pub  fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_______lambda_at_ranges_library_cpp_73_23__ >>, ) { let _a0 = _a0.const_cast(); field!(this, __base).write(field!(_a0, __base).read() ); field!(this, _M_base).write(field!(_a0, _M_base).cloned() ); field!(this, _M_pred).write(field!(_a0, _M_pred).cloned() ); std_ranges___detail__CachedPosition_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_____::constructor_2(field_ptr!(this, _M_cached_begin), LvalueRef::bind(field_ptr!(_a0 , _M_cached_begin) )) ;
 } pub  fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_______lambda_at_ranges_library_cpp_73_23__ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write({ (*_a0.upgrade().deref()) . __base  } ); field!(this, _M_base).write({ (*_a0.upgrade().deref()) . _M_base .clone() } ); field!(this, _M_pred).write({ (*_a0.upgrade().deref()) . _M_pred .clone() } ); std_ranges___detail__CachedPosition_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_____::constructor_3(field_ptr!(this, _M_cached_begin), RvalueRef::bind(field_ptr!(_a0 , _M_cached_begin) )) ;
 } }
 thread_local!(
-    pub static _S_arity_211: Value<i32> = Rc::new(RefCell::new(2));
+    pub static _S_arity_178: Value<i32> = Rc::new(RefCell::new(2));
 );
 thread_local!(
-    pub static _S_has_simple_extra_args_212: Value<bool> = Rc::new(RefCell::new(true));
+    pub static _S_has_simple_extra_args_179: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -12922,7 +12822,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , { (*p_.upgrade().deref()) .co
     }
 }
 thread_local!(
-    pub static filter_213: Value<std_ranges_views__Filter> =
+    pub static filter_180: Value<std_ranges_views__Filter> =
         Rc::new(RefCell::new(<std_ranges_views__Filter>::default()));
 );
 #[derive(TypeTraits)]
@@ -12979,7 +12879,7 @@ pub struct std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_bas
     _M_end: RandomAccessIterator<P>,
 }
 impl std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Sentinel_true_ { pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, _M_end).write(RandomAccessIterator::default() ); } }
-pub fn operator_eq_214(
+pub fn operator_eq_181(
     x_: LvalueRef<Const<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ >>,
     y_: LvalueRef<Const<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ >>,
 ) -> bool {
@@ -12990,20 +12890,20 @@ pub fn operator_eq_214(
         (field_ptr!(y_, _M_current)).bind_lvalue_const(),
     );
 }
-pub fn operator_cmp_215(
+pub fn operator_cmp_182(
     x_: LvalueRef<Const<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ >>,
     y_: LvalueRef<Const<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ >>,
 ) -> libcc2rs::StrongOrdering {
     let x_ = x_.const_cast();
     let y_ = y_.const_cast();
     return {
-        __normal_iterator_operator_Spaceship_216(
+        __normal_iterator_operator_Spaceship_183(
             LvalueRef::bind(field_ptr!(x_, _M_current)),
             LvalueRef::bind(field_ptr!(y_, _M_current)),
         )
     };
 }
-pub fn iter_move_217(
+pub fn iter_move_184(
     i_: LvalueRef<Const<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ >>,
 ) -> RvalueRef<Vec<i8>> {
     let i_ = i_.const_cast();
@@ -13021,19 +12921,19 @@ pub fn iter_move_217(
 pub struct std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr____iter_cat_false_ , #[offset(0)] #[byte_size(8)] _M_current : RandomAccessIterator<P> , #[offset(8)] #[byte_size(8)] _M_parent : Ptr< std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_ > , }
 impl std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ { fn _S_iter_concept ( ) -> RandomAccessIteratorTag { { return RandomAccessIteratorTag ;
 } panic!("ub: non-void function does not return a value") } pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, __base).write(<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr____iter_cat_false_ >::default() ); field!(this, _M_current).write(RandomAccessIterator::default() ); field!(this, _M_parent).write(Ptr::<std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_>::null() ); } pub  fn constructor_2(this: Ptr<Self>, mut parent_: Ptr< std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_ > , current_: ParameterObject<RandomAccessIterator<P> >, ) { let current_ = current_.as_pointer(); field!(this, __base).write(<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr____iter_cat_false_ >::default() ); Constructor::construct( field_ptr!(this, _M_current) , (((current_ ).clone()).bind_rvalue(),)) ;
-field!(this, _M_parent).write((parent_ ).clone() ); } pub fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Vec<i8> > { let this = this.const_cast(); return LvalueRef ::bind ( (  { __invoke_60 ( LvalueRef ::bind ( (  { std_ranges___detail___box_std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(field!(this , _M_parent).cloned() , _M_fun) ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (Indirection::indirection((field_ptr!(this , _M_current) ).bind_lvalue_const())).as_pointer() ) , ) }   ).as_pointer() ) ;
+field!(this, _M_parent).write((parent_ ).clone() ); } pub fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Vec<i8> > { let this = this.const_cast(); return LvalueRef ::bind ( (  { __invoke_27 ( LvalueRef ::bind ( (  { std_ranges___detail___box_std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(field!(this , _M_parent).cloned() , _M_fun) ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (Indirection::indirection((field_ptr!(this , _M_current) ).bind_lvalue_const())).as_pointer() ) , ) }   ).as_pointer() ) ;
 } pub fn operator_inc_8 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ > { let this = this.as_pointer(); PrefixIncrement::prefix_increment((field_ptr!(this , _M_current) ).bind_lvalue()).as_pointer() ;
 return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 impl IteratorTraits for std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ { type DifferenceType = i64 ; type ValueType = Vec<i8> ; type Pointer = () ; type Reference = LvalueRef<Vec<i8> >; type IteratorCategory = RandomAccessIteratorTag ; }
-pub fn operator_cmp_218(
+pub fn operator_cmp_185(
     x_: LvalueRef<Const<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_true_ >>,
     y_: LvalueRef<Const<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_true_ >>,
 ) -> libcc2rs::StrongOrdering {
     let x_ = x_.const_cast();
     let y_ = y_.const_cast();
     return {
-        __normal_iterator_operator_Spaceship_216(
+        __normal_iterator_operator_Spaceship_183(
             LvalueRef::bind(field_ptr!(x_, _M_current)),
             LvalueRef::bind(field_ptr!(y_, _M_current)),
         )
@@ -13047,7 +12947,7 @@ pub fn operator_cmp_218(
 #[byte_size(16)]
 pub struct std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_true_ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr____iter_cat_true_ , #[offset(0)] #[byte_size(8)] _M_current : RandomAccessIterator<P> , #[offset(8)] #[byte_size(8)] _M_parent : Ptr< std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_ > , }
 impl std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_true_ { fn _S_iter_concept ( ) -> RandomAccessIteratorTag { { return RandomAccessIteratorTag ;
-} panic!("ub: non-void function does not return a value") } pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, __base).write(<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr____iter_cat_true_ >::default() ); field!(this, _M_current).write(RandomAccessIterator::default() ); field!(this, _M_parent).write(Ptr::<std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_>::null() ); } pub fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Vec<i8> > { let this = this.const_cast(); return LvalueRef ::bind ( (  { __invoke_93 ( LvalueRef ::bind ( (  { std_ranges___detail___box_std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_ :: operator_deref_13 ( LvalueRef::bind(field_ptr!(field!(this , _M_parent).cloned() , _M_fun) ) , ) }   ).const_cast() ) , LvalueRef ::bind ( (Indirection::indirection((field_ptr!(this , _M_current) ).bind_lvalue_const())).as_pointer() ) , ) }   ).as_pointer() ) ;
+} panic!("ub: non-void function does not return a value") } pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, __base).write(<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr____iter_cat_true_ >::default() ); field!(this, _M_current).write(RandomAccessIterator::default() ); field!(this, _M_parent).write(Ptr::<std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_>::null() ); } pub fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Vec<i8> > { let this = this.const_cast(); return LvalueRef ::bind ( (  { __invoke_60 ( LvalueRef ::bind ( (  { std_ranges___detail___box_std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_ :: operator_deref_13 ( LvalueRef::bind(field_ptr!(field!(this , _M_parent).cloned() , _M_fun) ) , ) }   ).const_cast() ) , LvalueRef ::bind ( (Indirection::indirection((field_ptr!(this , _M_current) ).bind_lvalue_const())).as_pointer() ) , ) }   ).as_pointer() ) ;
 } }
 impl IteratorTraits for std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_true_ { type DifferenceType = i64 ; type ValueType = Vec<i8> ; type Pointer = () ; type Reference = LvalueRef<Vec<i8> >; type IteratorCategory = RandomAccessIteratorTag ; }
 #[derive(TypeTraits)]
@@ -13058,9 +12958,9 @@ impl IteratorTraits for std_ranges_transform_view_std_ranges_ref_view_std_vector
 pub struct std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr__ , #[offset(0)] #[byte_size(8)] pub _M_base : std_ranges_ref_view_std_vector_P__std_allocator_P___ , #[offset(8)] #[byte_size(8)] _M_fun : std_ranges___detail___box_std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_ , }
 impl std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_ { pub  fn constructor_2(this: Ptr<Self>, mut base_: std_ranges_ref_view_std_vector_P__std_allocator_P___ , fun_: DataMemberPointer , ) { let fun_ : Value<DataMemberPointer >  = Rc::new(RefCell::new(fun_)) ;
 field!(this, __base).write(<std_ranges_view_interface_std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr__ >::default() ); field!(this, _M_base).write((base_ ).clone() ); std_ranges___detail___box_std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_::constructor_3(field_ptr!(this, _M_fun), RvalueRef::bind(fun_ .as_pointer() )) ;
-} pub fn begin_5 ( this: LvalueRef<Self> , ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ { let this = this.as_pointer(); { temporary!(__tmp_112: Value<RandomAccessIterator<P> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_::constructor_2(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_112, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_struct_P____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __tmp_112.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
+} pub fn begin_5 ( this: LvalueRef<Self> , ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ { let this = this.as_pointer(); { temporary!(__tmp_112: Value<RandomAccessIterator<P> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_::constructor_2(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_112, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_struct_P____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __tmp_112.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } } ;
-} pub fn end_8 ( this: LvalueRef<Self> , ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ { let this = this.as_pointer(); { temporary!(__tmp_113: Value<RandomAccessIterator<P> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_::constructor_2(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_113, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_struct_P____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_113.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
+} pub fn end_8 ( this: LvalueRef<Self> , ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ { let this = this.as_pointer(); { temporary!(__tmp_113: Value<RandomAccessIterator<P> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_::constructor_2(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_113, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_struct_P____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_113.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } } ;
 } }
 #[derive(TypeTraits)]
@@ -13113,7 +13013,7 @@ pub struct std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_p
     _M_end: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__>,
 }
 impl std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Sentinel_true_ { pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, _M_end).write(RandomAccessIterator::default() ); } }
-pub fn operator_eq_219(
+pub fn operator_eq_186(
     x_: LvalueRef<Const<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ >>,
     y_: LvalueRef<Const<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ >>,
 ) -> bool {
@@ -13124,20 +13024,20 @@ pub fn operator_eq_219(
         (field_ptr!(y_, _M_current)).bind_lvalue_const(),
     );
 }
-pub fn operator_cmp_220(
+pub fn operator_cmp_187(
     x_: LvalueRef<Const<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ >>,
     y_: LvalueRef<Const<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ >>,
 ) -> libcc2rs::StrongOrdering {
     let x_ = x_.const_cast();
     let y_ = y_.const_cast();
     return {
-        __normal_iterator_operator_Spaceship_221(
+        __normal_iterator_operator_Spaceship_188(
             LvalueRef::bind(field_ptr!(x_, _M_current)),
             LvalueRef::bind(field_ptr!(y_, _M_current)),
         )
     };
 }
-pub fn iter_move_222(
+pub fn iter_move_189(
     i_: LvalueRef<Const<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ >>,
 ) -> i32 {
     let i_ = i_.const_cast();
@@ -13157,19 +13057,19 @@ pub fn iter_move_222(
 pub struct std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26_____iter_cat_false_ , #[offset(0)] #[byte_size(8)] _M_current : RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> , #[offset(8)] #[byte_size(8)] _M_parent : Ptr< std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26__ > , }
 impl std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ { fn _S_iter_concept ( ) -> RandomAccessIteratorTag { { return RandomAccessIteratorTag ;
 } panic!("ub: non-void function does not return a value") } pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, __base).write(<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26_____iter_cat_false_ >::default() ); field!(this, _M_current).write(RandomAccessIterator::default() ); field!(this, _M_parent).write(Ptr::<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26__>::null() ); } pub  fn constructor_2(this: Ptr<Self>, mut parent_: Ptr< std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26__ > , current_: ParameterObject<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> >, ) { let current_ = current_.as_pointer(); field!(this, __base).write(<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26_____iter_cat_false_ >::default() ); Constructor::construct( field_ptr!(this, _M_current) , (((current_ ).clone()).bind_rvalue(),)) ;
-field!(this, _M_parent).write((parent_ ).clone() ); } pub fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this = this.const_cast(); return   { __invoke_86 ( LvalueRef ::bind ( (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_116_26__ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(field!(this , _M_parent).cloned() , _M_fun) ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (Indirection::indirection((field_ptr!(this , _M_current) ).bind_lvalue_const())).as_pointer() ) , ) }   ;
+field!(this, _M_parent).write((parent_ ).clone() ); } pub fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this = this.const_cast(); return   { __invoke_53 ( LvalueRef ::bind ( (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_116_26__ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(field!(this , _M_parent).cloned() , _M_fun) ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (Indirection::indirection((field_ptr!(this , _M_current) ).bind_lvalue_const())).as_pointer() ) , ) }   ;
 } pub fn operator_inc_8 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ > { let this = this.as_pointer(); PrefixIncrement::prefix_increment((field_ptr!(this , _M_current) ).bind_lvalue()).as_pointer() ;
 return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 impl IteratorTraits for std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ { type DifferenceType = i64 ; type ValueType = i32 ; type Pointer = () ; type Reference = i32 ; type IteratorCategory = InputIteratorTag ; }
-pub fn operator_cmp_223(
+pub fn operator_cmp_190(
     x_: LvalueRef<Const<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_true_ >>,
     y_: LvalueRef<Const<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_true_ >>,
 ) -> libcc2rs::StrongOrdering {
     let x_ = x_.const_cast();
     let y_ = y_.const_cast();
     return {
-        __normal_iterator_operator_Spaceship_221(
+        __normal_iterator_operator_Spaceship_188(
             LvalueRef::bind(field_ptr!(x_, _M_current)),
             LvalueRef::bind(field_ptr!(y_, _M_current)),
         )
@@ -13183,7 +13083,7 @@ pub fn operator_cmp_223(
 #[byte_size(16)]
 pub struct std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_true_ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26_____iter_cat_true_ , #[offset(0)] #[byte_size(8)] _M_current : RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> , #[offset(8)] #[byte_size(8)] _M_parent : Ptr< std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26__ > , }
 impl std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_true_ { fn _S_iter_concept ( ) -> RandomAccessIteratorTag { { return RandomAccessIteratorTag ;
-} panic!("ub: non-void function does not return a value") } pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, __base).write(<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26_____iter_cat_true_ >::default() ); field!(this, _M_current).write(RandomAccessIterator::default() ); field!(this, _M_parent).write(Ptr::<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26__>::null() ); } pub fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this = this.const_cast(); return   { __invoke_94 ( LvalueRef ::bind ( (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_116_26__ :: operator_deref_13 ( LvalueRef::bind(field_ptr!(field!(this , _M_parent).cloned() , _M_fun) ) , ) }   ).const_cast() ) , LvalueRef ::bind ( (Indirection::indirection((field_ptr!(this , _M_current) ).bind_lvalue_const())).as_pointer() ) , ) }   ;
+} panic!("ub: non-void function does not return a value") } pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, __base).write(<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26_____iter_cat_true_ >::default() ); field!(this, _M_current).write(RandomAccessIterator::default() ); field!(this, _M_parent).write(Ptr::<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26__>::null() ); } pub fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> i32 { let this = this.const_cast(); return   { __invoke_61 ( LvalueRef ::bind ( (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_116_26__ :: operator_deref_13 ( LvalueRef::bind(field_ptr!(field!(this , _M_parent).cloned() , _M_fun) ) , ) }   ).const_cast() ) , LvalueRef ::bind ( (Indirection::indirection((field_ptr!(this , _M_current) ).bind_lvalue_const())).as_pointer() ) , ) }   ;
 } }
 impl IteratorTraits for std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_true_ { type DifferenceType = i64 ; type ValueType = i32 ; type Pointer = () ; type Reference = i32 ; type IteratorCategory = InputIteratorTag ; }
 #[derive(TypeTraits)]
@@ -13194,16 +13094,16 @@ impl IteratorTraits for std_ranges_transform_view_std_ranges_ref_view_std_vector
 pub struct std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26__ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26___ , #[offset(0)] #[byte_size(8)] pub _M_base : std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int_____ , #[offset(0)] #[byte_size(1)] _M_fun : std_ranges___detail___box__lambda_at_ranges_library_cpp_116_26__ , }
 impl std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26__ { pub  fn constructor_2(this: Ptr<Self>, mut base_: std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int_____ , fun_: FnPtr<Generic> , ) { let fun_ : Value<FnPtr<Generic> >  = Rc::new(RefCell::new(fun_)) ;
 field!(this, __base).write(<std_ranges_view_interface_std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26___ >::default() ); field!(this, _M_base).write((base_ ).clone() ); std_ranges___detail___box__lambda_at_ranges_library_cpp_116_26__::constructor_3(field_ptr!(this, _M_fun), RvalueRef::bind(fun_ .as_pointer() )) ;
-} pub fn begin_5 ( this: LvalueRef<Self> , ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ { let this = this.as_pointer(); { temporary!(__tmp_114: Value<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_::constructor_2(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_114, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_unique_ptr_int______ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __tmp_114.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
+} pub fn begin_5 ( this: LvalueRef<Self> , ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ { let this = this.as_pointer(); { temporary!(__tmp_114: Value<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_::constructor_2(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_114, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_unique_ptr_int______ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __tmp_114.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } } ;
-} pub fn end_8 ( this: LvalueRef<Self> , ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ { let this = this.as_pointer(); { temporary!(__tmp_115: Value<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_::constructor_2(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_115, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_unique_ptr_int______ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_115.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
+} pub fn end_8 ( this: LvalueRef<Self> , ) -> std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ { let this = this.as_pointer(); { temporary!(__tmp_115: Value<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_::constructor_2(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_115, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_unique_ptr_int______ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_115.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } } ;
 } }
 thread_local!(
-    pub static _S_arity_224: Value<i32> = Rc::new(RefCell::new(2));
+    pub static _S_arity_191: Value<i32> = Rc::new(RefCell::new(2));
 );
 thread_local!(
-    pub static _S_has_simple_extra_args_225: Value<bool> = Rc::new(RefCell::new(true));
+    pub static _S_has_simple_extra_args_192: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -13239,10 +13139,10 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , { (*f_.upgrade().deref()) .co
     }
 }
 thread_local!(
-    pub static transform_226: Value<std_ranges_views__Transform> =
+    pub static transform_193: Value<std_ranges_views__Transform> =
         Rc::new(RefCell::new(<std_ranges_views__Transform>::default()));
 );
-pub fn operator_eq_227(
+pub fn operator_eq_194(
     y_: LvalueRef<Const<std_counted_iterator_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33____Iterator_ >>,
     x_: LvalueRef<Const<std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33_____Sentinel_false_ >>,
 ) -> bool {
@@ -13252,7 +13152,7 @@ pub fn operator_eq_227(
         std_counted_iterator_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33____Iterator_::count ( LvalueRef::bind((y_ ).clone()) , )
     }) == 0_i64)
         || ({
-            operator_eq_207 ( LvalueRef ::bind ( (  { std_counted_iterator_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33____Iterator_::base_5 ( LvalueRef::bind((y_ ).clone()) , ) }   ).const_cast() ) , LvalueRef ::bind ( field_ptr!(x_ , _M_end) ) , )
+            operator_eq_174 ( LvalueRef ::bind ( (  { std_counted_iterator_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33____Iterator_::base_5 ( LvalueRef::bind((y_ ).clone()) , ) }   ).const_cast() ) , LvalueRef ::bind ( field_ptr!(x_ , _M_end) ) , )
         });
 }
 #[derive(TypeTraits)]
@@ -13272,51 +13172,51 @@ impl Default for std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_vie
 pub struct std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33___ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33____ , #[offset(0)] #[byte_size(24)] _M_base : std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33__ , #[offset(24)] _M_count : i64 , }
 impl std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33___ { pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, __base).write(<std_ranges_view_interface_std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33____ >::default() ); std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33__::constructor_1(field_ptr!(this, _M_base)) ;
 field!(this, _M_count).write(0_i64 ); } pub  fn constructor_2(this: Ptr<Self>, base_: ParameterObject<std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33__ >, mut count_: i64 , ) { let base_ = base_.as_pointer(); field!(this, __base).write(<std_ranges_view_interface_std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33____ >::default() ); std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33__::constructor_5(field_ptr!(this, _M_base), RvalueRef::bind((base_ ).clone() )) ;
-field!(this, _M_count).write(count_ ); } pub fn begin_5 ( this: LvalueRef<Self> , ) -> std_counted_iterator_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33____Iterator_ { let this = this.as_pointer(); { return { let __v: Value<std_counted_iterator_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33____Iterator_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_counted_iterator_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33____Iterator_::constructor_2(__v.as_pointer(),   { std_ranges___access__Begin :: operator_call_2_class_std_ranges_filter_view_class_std_ranges_iota_view_int___class__lambda_at_ranges_library_cpp_54_33___ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   , field!(this , _M_count).read() ) ;
+field!(this, _M_count).write(count_ ); } pub fn begin_5 ( this: LvalueRef<Self> , ) -> std_counted_iterator_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33____Iterator_ { let this = this.as_pointer(); { return { let __v: Value<std_counted_iterator_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33____Iterator_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_counted_iterator_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33____Iterator_::constructor_2(__v.as_pointer(),   { std_ranges___access__Begin :: operator_call_2_class_std_ranges_filter_view_class_std_ranges_iota_view_int___class__lambda_at_ranges_library_cpp_54_33___ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   , field!(this , _M_count).read() ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
-} panic!("ub: non-void function does not return a value") } pub fn end_7 ( this: LvalueRef<Self> , ) -> std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33_____Sentinel_false_ { let this = this.as_pointer(); { return { let __v: Value<std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33_____Sentinel_false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33_____Sentinel_false_::constructor_2(__v.as_pointer(),   { std_ranges___access__End :: operator_call_2_class_std_ranges_filter_view_class_std_ranges_iota_view_int___class__lambda_at_ranges_library_cpp_54_33___ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ) ;
+} panic!("ub: non-void function does not return a value") } pub fn end_7 ( this: LvalueRef<Self> , ) -> std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33_____Sentinel_false_ { let this = this.as_pointer(); { return { let __v: Value<std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33_____Sentinel_false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33_____Sentinel_false_::constructor_2(__v.as_pointer(),   { std_ranges___access__End :: operator_call_2_class_std_ranges_filter_view_class_std_ranges_iota_view_int___class__lambda_at_ranges_library_cpp_54_33___ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } panic!("ub: non-void function does not return a value") } pub  fn constructor_4(this: Ptr<Self>, _a0: LvalueRef<Const<std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33___ >>, ) { let _a0 = _a0.const_cast(); field!(this, __base).write(field!(_a0, __base).read() ); std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33__::constructor_4(field_ptr!(this, _M_base), LvalueRef::bind(field_ptr!(_a0 , _M_base) )) ;
 field!(this, _M_count).write(field!(_a0, _M_count).read() ); } pub  fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33___ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write({ (*_a0.upgrade().deref()) . __base  } ); std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33__::constructor_5(field_ptr!(this, _M_base), RvalueRef::bind(field_ptr!(_a0 , _M_base) )) ;
 field!(this, _M_count).write({ (*_a0.upgrade().deref()) . _M_count  } ); } }
 thread_local!(
-    pub static __is_empty_view_228: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_empty_view_195: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_empty_view_229: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_empty_view_196: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_empty_view_230: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_empty_view_197: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_basic_string_view_231: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_basic_string_view_198: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_basic_string_view_232: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_basic_string_view_199: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_basic_string_view_233: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_basic_string_view_200: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_iota_view_234: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_iota_view_201: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_iota_view_235: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_iota_view_202: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_iota_view_236: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_iota_view_203: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_repeat_view_237: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_repeat_view_204: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_repeat_view_238: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_repeat_view_205: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static _S_arity_239: Value<i32> = Rc::new(RefCell::new(2));
+    pub static _S_arity_206: Value<i32> = Rc::new(RefCell::new(2));
 );
 thread_local!(
-    pub static _S_has_simple_extra_args_240: Value<bool> = Rc::new(RefCell::new(true));
+    pub static _S_has_simple_extra_args_207: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -13362,7 +13262,7 @@ impl std_ranges_views__Take {
                 n_ = libcc2rs::min(
                     ({
                         std_ranges___distance_fn::operator_call_3_class_std_span_int__ref(
-                            LvalueRef::bind(distance_51.with(|v| v.as_pointer())),
+                            LvalueRef::bind(distance_18.with(|v| v.as_pointer())),
                             LvalueRef::bind((r_).clone()),
                         )
                     }) as i64,
@@ -13370,7 +13270,7 @@ impl std_ranges_views__Take {
                 );
                 let mut begin_: Ptr<i32> = {
                     std_ranges___access__Begin::operator_call_2_class_std_span_int__ref(
-                        LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                        LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                         LvalueRef::bind((r_).clone()),
                     )
                 };
@@ -13393,10 +13293,10 @@ impl std_ranges_views__Take {
     }
 }
 thread_local!(
-    pub static take_241: Value<std_ranges_views__Take> =
+    pub static take_208: Value<std_ranges_views__Take> =
         Rc::new(RefCell::new(<std_ranges_views__Take>::default()));
 );
-pub fn operator_eq_242(
+pub fn operator_eq_209(
     x_: LvalueRef<Const<RandomAccessIterator<i32>>>,
     y_: LvalueRef<Const<std_ranges_take_while_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_library_cpp_62_27____Sentinel_true_ >>,
 ) -> bool {
@@ -13406,7 +13306,7 @@ pub fn operator_eq_242(
         (field_ptr!(y_, _M_end)).bind_lvalue_const(),
         ((x_).clone()).bind_lvalue_const(),
     )) || (!({
-        __invoke_87(
+        __invoke_54(
             LvalueRef::bind(field!(y_, _M_pred).cloned()),
             LvalueRef::bind(
                 (Indirection::indirection(((x_).clone()).bind_lvalue_const())).as_pointer(),
@@ -13453,17 +13353,17 @@ impl std_ranges_take_while_view_std_ranges_ref_view_std_vector_int_____lambda_at
 pub struct std_ranges_take_while_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_library_cpp_62_27__ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_ranges_take_while_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_library_cpp_62_27___ , #[offset(0)] #[byte_size(8)] pub _M_base : std_ranges_ref_view_std_vector_int__std_allocator_int___ , #[offset(0)] #[byte_size(1)] _M_pred : std_ranges___detail___box__lambda_at_ranges_library_cpp_62_27__ , }
 impl std_ranges_take_while_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_library_cpp_62_27__ { pub  fn constructor_2(this: Ptr<Self>, mut base_: std_ranges_ref_view_std_vector_int__std_allocator_int___ , pred_: FnPtr<fn(i32 ,) -> bool > , ) { let pred_ : Value<FnPtr<fn(i32 ,) -> bool > >  = Rc::new(RefCell::new(pred_)) ;
 field!(this, __base).write(<std_ranges_view_interface_std_ranges_take_while_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_library_cpp_62_27___ >::default() ); field!(this, _M_base).write((base_ ).clone() ); std_ranges___detail___box__lambda_at_ranges_library_cpp_62_27__::constructor_3(field_ptr!(this, _M_pred), RvalueRef::bind(pred_ .as_pointer() )) ;
-} pub fn begin_7 ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<i32> > , ) { let this = this.const_cast(); std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) ;
+} pub fn begin_7 ( this: LvalueRef<Const<Self>> , __return: Ptr< RandomAccessIterator<i32> > , ) { let this = this.const_cast(); std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) ;
 return ;
 ;
-} pub fn end_9 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_take_while_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_library_cpp_62_27____Sentinel_true_ { let this = this.const_cast(); { temporary!(__tmp_117: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_take_while_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_library_cpp_62_27____Sentinel_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_take_while_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_library_cpp_62_27____Sentinel_true_::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_117, std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_117.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ,  (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_62_27__ :: operator_deref_13 ( LvalueRef::bind(field_ptr!(this , _M_pred) ) , ) }   ).const_cast()   ) ;
+} pub fn end_9 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_take_while_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_library_cpp_62_27____Sentinel_true_ { let this = this.const_cast(); { temporary!(__tmp_117: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_take_while_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_library_cpp_62_27____Sentinel_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_take_while_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_library_cpp_62_27____Sentinel_true_::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_117, std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_117.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ,  (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_62_27__ :: operator_deref_13 ( LvalueRef::bind(field_ptr!(this , _M_pred) ) , ) }   ).const_cast()   ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } } ;
 } }
 thread_local!(
-    pub static _S_arity_243: Value<i32> = Rc::new(RefCell::new(2));
+    pub static _S_arity_210: Value<i32> = Rc::new(RefCell::new(2));
 );
 thread_local!(
-    pub static _S_has_simple_extra_args_244: Value<bool> = Rc::new(RefCell::new(true));
+    pub static _S_has_simple_extra_args_211: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -13489,11 +13389,11 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , { (*p_.upgrade().deref()) .co
     }
 }
 thread_local!(
-    pub static take_while_245: Value<std_ranges_views__TakeWhile> =
+    pub static take_while_212: Value<std_ranges_views__TakeWhile> =
         Rc::new(RefCell::new(<std_ranges_views__TakeWhile>::default()));
 );
 thread_local!(
-    static _S_needs_cached_begin_246: Value<bool> = Rc::new(RefCell::new(!((true) && (true))));
+    static _S_needs_cached_begin_213: Value<bool> = Rc::new(RefCell::new(!((true) && (true))));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -13503,14 +13403,14 @@ thread_local!(
 pub struct std_ranges_drop_view_std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int_____ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_ranges_drop_view_std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int______ , #[offset(0)] #[byte_size(8)] pub _M_base : std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int____ , #[offset(8)] _M_count : i64 , #[offset(0)] #[byte_size(1)] _M_cached_begin : std_ranges___detail__Absent_std_ranges___detail__CachedPosition_std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int_______0_ , }
 impl std_ranges_drop_view_std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int_____ { pub  fn constructor_2(this: Ptr<Self>, mut base_: std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int____ , mut count_: i64 , ) { field!(this, __base).write(<std_ranges_view_interface_std_ranges_drop_view_std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int______ >::default() ); field!(this, _M_base).write((base_ ).clone() ); field!(this, _M_count).write(count_ ); field!(this, _M_cached_begin).write(<std_ranges___detail__Absent_std_ranges___detail__CachedPosition_std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int_______0_ >::default() ); let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
-{ } } } pub fn begin_6 ( this: LvalueRef<Const<Self>> , ) -> std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ { let this = this.const_cast(); return   { std_ranges___next_fn :: operator_call_4_class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false____class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false___ ( LvalueRef::bind(next_52.with(|v| v.as_pointer()) ) ,   { std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_ref_view_class_std_deque_int______ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   , field!(this , _M_count).read() ,   { std_ranges___access__End :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_ref_view_class_std_deque_int______ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   , ) }   ;
-} pub fn end_8 ( this: LvalueRef<Const<Self>> , ) -> std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ { let this = this.const_cast(); return   { std_ranges___access__End :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_ref_view_class_std_deque_int______ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ;
+{ } } } pub fn begin_6 ( this: LvalueRef<Const<Self>> , ) -> std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ { let this = this.const_cast(); return   { std_ranges___next_fn :: operator_call_4_class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false____class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false___ ( LvalueRef::bind(next_19.with(|v| v.as_pointer()) ) ,   { std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_ref_view_class_std_deque_int______ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   , field!(this , _M_count).read() ,   { std_ranges___access__End :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_ref_view_class_std_deque_int______ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   , ) }   ;
+} pub fn end_8 ( this: LvalueRef<Const<Self>> , ) -> std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ { let this = this.const_cast(); return   { std_ranges___access__End :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_ref_view_class_std_deque_int______ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ;
 } }
 thread_local!(
-    pub static _S_arity_247: Value<i32> = Rc::new(RefCell::new(2));
+    pub static _S_arity_214: Value<i32> = Rc::new(RefCell::new(2));
 );
 thread_local!(
-    pub static _S_has_simple_extra_args_248: Value<bool> = Rc::new(RefCell::new(true));
+    pub static _S_has_simple_extra_args_215: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -13541,7 +13441,7 @@ impl std_ranges_views__Drop {
     }
 }
 thread_local!(
-    pub static drop_249: Value<std_ranges_views__Drop> =
+    pub static drop_216: Value<std_ranges_views__Drop> =
         Rc::new(RefCell::new(<std_ranges_views__Drop>::default()));
 );
 #[derive(TypeTraits)]
@@ -13558,22 +13458,22 @@ return ;
 ;
 } let mut __do_while = true ;
 'loop_: while __do_while || ( false ) { __do_while = false ;
-{ } } object!(it_,  RandomAccessIterator<i32>  , |it_| { temporary!(__tmp_118: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_119: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { let __object = find_if_not_110.with(|v| v.as_pointer()) ; temporary!(__tmp_118, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __tmp_118.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) ); temporary!(__tmp_119, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_119.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) ); std_ranges___find_if_not_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_identity_class_std_reference_wrapper_const_class__lambda_at_ranges_library_cpp_63_27__ ( LvalueRef::bind(__object) , it_.clone() , ParameterObject::bind(__tmp_118.as_pointer()) , ParameterObject::bind(__tmp_119.as_pointer()) ,   { cref_250 ( LvalueRef ::bind ( (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_63_27__ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(this , _M_pred) ) , ) }   ).as_pointer() ) , ) }   , <std_identity >::default() , ) }    }); ;
+{ } } object!(it_,  RandomAccessIterator<i32>  , |it_| { temporary!(__tmp_118: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_119: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { let __object = find_if_not_77.with(|v| v.as_pointer()) ; temporary!(__tmp_118, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __tmp_118.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) ); temporary!(__tmp_119, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_119.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) ); std_ranges___find_if_not_fn :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_identity_class_std_reference_wrapper_const_class__lambda_at_ranges_library_cpp_63_27__ ( LvalueRef::bind(__object) , it_.clone() , ParameterObject::bind(__tmp_118.as_pointer()) , ParameterObject::bind(__tmp_119.as_pointer()) ,   { cref_217 ( LvalueRef ::bind ( (  { std_ranges___detail___box__lambda_at_ranges_library_cpp_63_27__ :: operator_deref_12 ( LvalueRef::bind(field_ptr!(this , _M_pred) ) , ) }   ).as_pointer() ) , ) }   , <std_identity >::default() , ) }    }); ;
 ;
   { std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____::_M_set ( LvalueRef::bind(field_ptr!(this , _M_cached_begin) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , LvalueRef ::bind ( it_ .as_pointer() ) , ) }   ;
 Constructor::construct( __return.clone() , ((it_ .as_pointer() ).bind_rvalue(),)) ;
 return ;
 ;
-} pub fn end ( this: LvalueRef<Self> , __return: Ptr< RandomAccessIterator<i32> > , ) { let this = this.as_pointer(); std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) ;
+} pub fn end ( this: LvalueRef<Self> , __return: Ptr< RandomAccessIterator<i32> > , ) { let this = this.as_pointer(); std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_int____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __return.clone() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) ;
 return ;
 ;
 } pub  fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std_ranges_drop_while_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_library_cpp_63_27__ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write({ (*_a0.upgrade().deref()) . __base  } ); field!(this, _M_base).write({ (*_a0.upgrade().deref()) . _M_base .clone() } ); field!(this, _M_pred).write({ (*_a0.upgrade().deref()) . _M_pred .clone() } ); std_ranges___detail__CachedPosition_std_ranges_ref_view_std_vector_int__std_allocator_int____::constructor_3(field_ptr!(this, _M_cached_begin), RvalueRef::bind(field_ptr!(_a0 , _M_cached_begin) )) ;
 } }
 thread_local!(
-    pub static _S_arity_251: Value<i32> = Rc::new(RefCell::new(2));
+    pub static _S_arity_218: Value<i32> = Rc::new(RefCell::new(2));
 );
 thread_local!(
-    pub static _S_has_simple_extra_args_252: Value<bool> = Rc::new(RefCell::new(true));
+    pub static _S_has_simple_extra_args_219: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -13601,14 +13501,14 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , { (*p_.upgrade().deref()) .co
     }
 }
 thread_local!(
-    pub static drop_while_253: Value<std_ranges_views__DropWhile> =
+    pub static drop_while_220: Value<std_ranges_views__DropWhile> =
         Rc::new(RefCell::new(<std_ranges_views__DropWhile>::default()));
 );
 thread_local!(
-    static _S_ref_is_glvalue_254: Value<bool> = Rc::new(RefCell::new(true));
+    static _S_ref_is_glvalue_221: Value<bool> = Rc::new(RefCell::new(true));
 );
 thread_local!(
-    static _S_ref_is_glvalue_256: Value<bool> = Rc::new(RefCell::new(true));
+    static _S_ref_is_glvalue_223: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -13641,9 +13541,9 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int_______it
     }
 }
 thread_local!(
-    static _S_ref_is_glvalue_257: Value<bool> = Rc::new(RefCell::new(true));
+    static _S_ref_is_glvalue_224: Value<bool> = Rc::new(RefCell::new(true));
 );
-pub fn operator_eq_258(
+pub fn operator_eq_225(
     x_: LvalueRef<
         Const<
             std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_,
@@ -13661,13 +13561,13 @@ pub fn operator_eq_258(
         (field_ptr!(x_, _M_outer)).bind_lvalue_const(),
         (field_ptr!(y_, _M_outer)).bind_lvalue_const(),
     )) && ({
-        operator_eq_164(
+        operator_eq_131(
             LvalueRef::bind(field_ptr!(x_, _M_inner)),
             LvalueRef::bind(field_ptr!(y_, _M_inner)),
         )
     });
 }
-pub fn iter_move_259(
+pub fn iter_move_226(
     i_: LvalueRef<
         Const<
             std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_,
@@ -13675,7 +13575,7 @@ pub fn iter_move_259(
     >,
 ) -> RvalueRef<i32> {
     let i_ = i_.const_cast();
-    return RvalueRef ::bind ( (  { std_ranges___imove__IterMove :: operator_call_2_const_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(iter_move_4.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (  { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_24 ( LvalueRef::bind(field_ptr!(i_ , _M_inner) ) , ) }   ).const_cast() ) , ) }   ).as_pointer() ) ;
+    return RvalueRef ::bind ( (  { std_ranges___imove__IterMove :: operator_call_2_const_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____ref ( LvalueRef::bind(iter_move_3.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (  { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_24 ( LvalueRef::bind(field_ptr!(i_ , _M_inner) ) , ) }   ).const_cast() ) , ) }   ).as_pointer() ) ;
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -13692,7 +13592,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
         let outer_ : Ptr< RandomAccessIterator<CxxVector<i32>> > = (  { std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_::_M_get_outer_3 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ;
         'loop_: while {
             temporary!(__tmp_120: Value<RandomAccessIterator<CxxVector<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            NotEqualComparable::is_not_equal(((outer_ ).clone()).bind_lvalue_const(), (temporary!(__tmp_120, std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_class_std_vector_int______ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_120.as_pointer() , LvalueRef ::bind ( field_ptr!(field!(this , _M_parent).cloned() , _M_base) ) , ) )).bind_lvalue_const())
+            NotEqualComparable::is_not_equal(((outer_ ).clone()).bind_lvalue_const(), (temporary!(__tmp_120, std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_class_std_vector_int______ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_120.as_pointer() , LvalueRef ::bind ( field_ptr!(field!(this , _M_parent).cloned() , _M_base) ) , ) )).bind_lvalue_const())
         } {
             'for_body: {
                 let inner_: Ptr<CxxVector<i32>> =
@@ -13704,7 +13604,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
                         temporary!(
                             __tmp_121,
                             std_ranges___access__Begin::operator_call_2_class_std_vector_int__ref(
-                                LvalueRef::bind(begin_23.with(|v| v.as_pointer())),
+                                LvalueRef::bind(begin_12.with(|v| v.as_pointer())),
                                 __tmp_121.as_pointer(),
                                 LvalueRef::bind((inner_).clone()),
                             )
@@ -13718,12 +13618,12 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
                         temporary!(
                             __tmp_122,
                             std_ranges___access__End::operator_call_2_class_std_vector_int__ref(
-                                LvalueRef::bind(end_24.with(|v| v.as_pointer())),
+                                LvalueRef::bind(end_13.with(|v| v.as_pointer())),
                                 __tmp_122.as_pointer(),
                                 LvalueRef::bind((inner_).clone()),
                             )
                         );
-                        operator_ne_165(
+                        operator_ne_132(
                             LvalueRef::bind(field_ptr!(this, _M_inner)),
                             LvalueRef::bind(__tmp_122.as_pointer()),
                         )
@@ -13791,7 +13691,7 @@ impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Ite
 } panic!("ub: non-void function does not return a value") } ) .call ( ) }   ).as_pointer() ;
         if {
             temporary!(__tmp_123: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            Cpp17EqualityComparable::is_equal((PrefixIncrement::prefix_increment(((  { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_25 ( LvalueRef::bind(field_ptr!(this , _M_inner) ) , ) }   ).as_pointer() ).bind_lvalue()).as_pointer() ).bind_lvalue_const(), (temporary!(__tmp_123, std_ranges___access__End :: operator_call_2_class_std_vector_int__ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_123.as_pointer() , LvalueRef ::bind ( (inner_range_ ).clone() ) , ) )).bind_lvalue_const())
+            Cpp17EqualityComparable::is_equal((PrefixIncrement::prefix_increment(((  { std_optional___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ :: operator_deref_25 ( LvalueRef::bind(field_ptr!(this , _M_inner) ) , ) }   ).as_pointer() ).bind_lvalue()).as_pointer() ).bind_lvalue_const(), (temporary!(__tmp_123, std_ranges___access__End :: operator_call_2_class_std_vector_int__ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_123.as_pointer() , LvalueRef ::bind ( (inner_range_ ).clone() ) , ) )).bind_lvalue_const())
         } {
             PrefixIncrement::prefix_increment(((  { std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_::_M_get_outer_3 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ).bind_lvalue()).as_pointer() ;
             {
@@ -13811,7 +13711,7 @@ impl IteratorTraits
     type IteratorCategory = BidirectionalIteratorTag;
 }
 thread_local!(
-    static _S_ref_is_glvalue_260: Value<bool> = Rc::new(RefCell::new(true));
+    static _S_ref_is_glvalue_227: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -13855,13 +13755,13 @@ pub struct std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int__s
 impl std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int______ { pub  fn constructor_2(this: Ptr<Self>, mut base_: std_ranges_ref_view_std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int_____ , ) { field!(this, __base).write(<std_ranges_view_interface_std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int_______ >::default() ); field!(this, _M_base).write((base_ ).clone() ); field!(this, _M_outer).write(<std_ranges___detail__Absent_std_ranges___detail___non_propagating_cache___gnu_cxx___normal_iterator_std_vector_int__std_allocator_int___ptr__std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int________0_ >::default() ); field!(this, _M_inner).write(<std_ranges___detail___non_propagating_cache_std_vector_int__std_allocator_int___ref_ >::default() ); } pub fn begin_5 ( this: LvalueRef<Self> , ) -> std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_ { let this = this.as_pointer(); { let mut use_const_ : bool =   ( true ) && ( true )   ;
 ;
 ;
-{ temporary!(__tmp_124: Value<RandomAccessIterator<CxxVector<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_::constructor_1(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_124, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_vector_int______ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __tmp_124.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
+{ temporary!(__tmp_124: Value<RandomAccessIterator<CxxVector<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_::constructor_1(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_124, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_vector_int______ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __tmp_124.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } } ;
-} panic!("ub: non-void function does not return a value") } pub fn end_7 ( this: LvalueRef<Self> , ) -> std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_ { let this = this.as_pointer(); { { temporary!(__tmp_125: Value<RandomAccessIterator<CxxVector<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_::constructor_1(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_125, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_vector_int______ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_125.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
+} panic!("ub: non-void function does not return a value") } pub fn end_7 ( this: LvalueRef<Self> , ) -> std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_ { let this = this.as_pointer(); { { temporary!(__tmp_125: Value<RandomAccessIterator<CxxVector<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int______Iterator_true_::constructor_1(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_125, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_vector_class_std_vector_int______ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_125.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } } ;
 } panic!("ub: non-void function does not return a value") } }
 thread_local!(
-    pub static _S_has_simple_call_op_261: Value<bool> = Rc::new(RefCell::new(true));
+    pub static _S_has_simple_call_op_228: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -13886,14 +13786,14 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ) ;
     }
 }
 thread_local!(
-    pub static join_262: Value<std_ranges_views__Join> =
+    pub static join_229: Value<std_ranges_views__Join> =
         Rc::new(RefCell::new(<std_ranges_views__Join>::default()));
 );
 thread_local!(
-    pub static _S_arity_263: Value<i32> = Rc::new(RefCell::new(2));
+    pub static _S_arity_230: Value<i32> = Rc::new(RefCell::new(2));
 );
 thread_local!(
-    pub static _S_has_simple_extra_args_264: Value<bool> =
+    pub static _S_has_simple_extra_args_231: Value<bool> =
         Rc::new(RefCell::new((true) || ((false) && (true))));
 );
 #[derive(TypeTraits)]
@@ -13907,8 +13807,8 @@ pub struct std_ranges_views__LazySplit {
     pub __base: std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__LazySplit_,
 }
 impl std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char__ { pub  fn constructor_3_1(this: Ptr<Self>, r_: LvalueRef<Vec<i8> >, e_: i8 , ) { let r_ = r_.as_pointer(); let e_ : Value<i8 >  = Rc::new(RefCell::new(e_)) ;
-field!(this, __base).write(<std_ranges_view_interface_std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char___ >::default() ); field!(this, _M_base).write(  { std_ranges_views__All :: operator_call_2_class_std_basic_string_char__ref ( LvalueRef::bind(all_204.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r_ ).clone() ) , ) }   ); field!(this, _M_pattern).write(  { std_ranges_views__Single :: operator_call_1_char ( LvalueRef::bind(single_176.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( e_ .as_pointer() ) , ) }   ); field!(this, _M_cached_begin).write(<std_ranges___detail___non_propagating_cache_std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized__ >::default() ); } }
-pub fn operator_eq_266(
+field!(this, __base).write(<std_ranges_view_interface_std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char___ >::default() ); field!(this, _M_base).write(  { std_ranges_views__All :: operator_call_2_class_std_basic_string_char__ref ( LvalueRef::bind(all_171.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r_ ).clone() ) , ) }   ); field!(this, _M_pattern).write(  { std_ranges_views__Single :: operator_call_1_char ( LvalueRef::bind(single_143.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( e_ .as_pointer() ) , ) }   ); field!(this, _M_cached_begin).write(<std_ranges___detail___non_propagating_cache_std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized__ >::default() ); } }
+pub fn operator_eq_233(
     x_: LvalueRef<Const<std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator >>,
     y_: LvalueRef<Const<std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator >>,
 ) -> bool {
@@ -13932,8 +13832,8 @@ field!(this, _M_trailing_empty).write(false ); } pub  fn constructor_2(this: Ptr
 field!(this, _M_next).write((next_ ).clone() ); field!(this, _M_trailing_empty).write(false ); } pub fn operator_deref ( this: LvalueRef<Const<Self>> , ) -> std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_ { let this = this.const_cast(); { temporary!(__tmp_126: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_127: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::constructor_2_1(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_126, Constructor::construct( __tmp_126.as_pointer() , ((field_ptr!(this , _M_cur) ).bind_lvalue_const(),)) )) , ParameterObject::bind(temporary!(__tmp_127,   { std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::begin_8 ( LvalueRef::bind(field_ptr!(this , _M_next) ) , __tmp_127.as_pointer() , ) }   )) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } } ;
 } pub fn operator_inc_5 ( this: LvalueRef<Self> , ) -> LvalueRef<std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator > { let this = this.as_pointer(); { temporary!(__tmp_128: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));MoveAssignable::move_assign((field_ptr!(this , _M_cur) ).bind_lvalue(), (temporary!(__tmp_128,   { std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::begin_8 ( LvalueRef::bind(field_ptr!(this , _M_next) ) , __tmp_128.as_pointer() , ) }   )).bind_rvalue()).as_pointer() } ;
-if { temporary!(__tmp_129: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));NotEqualComparable::is_not_equal((field_ptr!(this , _M_cur) ).bind_lvalue_const(), (temporary!(__tmp_129, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_basic_string_char____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_129.as_pointer() , LvalueRef ::bind ( field_ptr!(field!(this , _M_parent).cloned() , _M_base) ) , ) )).bind_lvalue_const()) } { { temporary!(__tmp_130: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));MoveAssignable::move_assign((field_ptr!(this , _M_cur) ).bind_lvalue(), (temporary!(__tmp_130,   { std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::end ( LvalueRef::bind(field_ptr!(this , _M_next) ) , __tmp_130.as_pointer() , ) }   )).bind_rvalue()).as_pointer() } ;
-if { temporary!(__tmp_131: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Cpp17EqualityComparable::is_equal((field_ptr!(this , _M_cur) ).bind_lvalue_const(), (temporary!(__tmp_131, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_basic_string_char____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_131.as_pointer() , LvalueRef ::bind ( field_ptr!(field!(this , _M_parent).cloned() , _M_base) ) , ) )).bind_lvalue_const()) } { field!(this , _M_trailing_empty) .write( true ) ;
+if { temporary!(__tmp_129: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));NotEqualComparable::is_not_equal((field_ptr!(this , _M_cur) ).bind_lvalue_const(), (temporary!(__tmp_129, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_basic_string_char____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_129.as_pointer() , LvalueRef ::bind ( field_ptr!(field!(this , _M_parent).cloned() , _M_base) ) , ) )).bind_lvalue_const()) } { { temporary!(__tmp_130: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));MoveAssignable::move_assign((field_ptr!(this , _M_cur) ).bind_lvalue(), (temporary!(__tmp_130,   { std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::end ( LvalueRef::bind(field_ptr!(this , _M_next) ) , __tmp_130.as_pointer() , ) }   )).bind_rvalue()).as_pointer() } ;
+if { temporary!(__tmp_131: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));Cpp17EqualityComparable::is_equal((field_ptr!(this , _M_cur) ).bind_lvalue_const(), (temporary!(__tmp_131, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_basic_string_char____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_131.as_pointer() , LvalueRef ::bind ( field_ptr!(field!(this , _M_parent).cloned() , _M_base) ) , ) )).bind_lvalue_const()) } { field!(this , _M_trailing_empty) .write( true ) ;
 { temporary!(__tmp_132: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_133: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));let __rhs = { let __v: Value<std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::constructor_2_1(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_132, Constructor::construct( __tmp_132.as_pointer() , ((field_ptr!(this , _M_cur) ).bind_lvalue_const(),)) )) , ParameterObject::bind(temporary!(__tmp_133, Constructor::construct( __tmp_133.as_pointer() , ((field_ptr!(this , _M_cur) ).bind_lvalue_const(),)) )) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 field!(this , _M_next) .write( __rhs ) } ;
@@ -13962,18 +13862,18 @@ impl std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_rang
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(32)]
 pub struct std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char__ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char___ , #[offset(0)] #[byte_size(8)] pub _M_base : std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char___ , #[offset(8)] #[byte_size(1)] _M_pattern : std_ranges_single_view_char_ , #[offset(16)] #[byte_size(16)] _M_cached_begin : std_ranges___detail___non_propagating_cache_std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized__ , }
-impl std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char__ { pub fn begin ( this: LvalueRef<Self> , ) -> std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator { let this = this.as_pointer(); if ! (   { std_ranges___detail___non_propagating_cache_std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized__::to_bool ( LvalueRef::bind(field_ptr!(this , _M_cached_begin) ) , ) }   ) { { temporary!(__tmp_135: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_ranges___detail___non_propagating_cache_std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized__ :: operator_assign_6 ( LvalueRef::bind(field_ptr!(this , _M_cached_begin) ) ,   { let __object = this.clone(); temporary!(__tmp_135, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_basic_string_char____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __tmp_135.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) ); std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char__::_M_find_next ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_135.as_pointer()) , ) }   , ) } ;
-} { temporary!(__tmp_136: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator::constructor_2(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_136, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_basic_string_char____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __tmp_136.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) , { ( *(  { std_ranges___detail___non_propagating_cache_std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized__ :: operator_deref_8 ( LvalueRef::bind(field_ptr!(this , _M_cached_begin) ) , ) }   ).as_pointer().upgrade().deref()  ).clone()  }) ;
+impl std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char__ { pub fn begin ( this: LvalueRef<Self> , ) -> std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator { let this = this.as_pointer(); if ! (   { std_ranges___detail___non_propagating_cache_std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized__::to_bool ( LvalueRef::bind(field_ptr!(this , _M_cached_begin) ) , ) }   ) { { temporary!(__tmp_135: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));std_ranges___detail___non_propagating_cache_std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized__ :: operator_assign_6 ( LvalueRef::bind(field_ptr!(this , _M_cached_begin) ) ,   { let __object = this.clone(); temporary!(__tmp_135, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_basic_string_char____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __tmp_135.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) ); std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char__::_M_find_next ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_135.as_pointer()) , ) }   , ) } ;
+} { temporary!(__tmp_136: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator::constructor_2(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_136, std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_basic_string_char____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __tmp_136.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) , { ( *(  { std_ranges___detail___non_propagating_cache_std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized__ :: operator_deref_8 ( LvalueRef::bind(field_ptr!(this , _M_cached_begin) ) , ) }   ).as_pointer().upgrade().deref()  ).clone()  }) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } } ;
-} pub fn end ( this: LvalueRef<Self> , ) -> std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator { let this = this.as_pointer(); { { temporary!(__tmp_137: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator::constructor_2(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_137, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_basic_string_char____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_137.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) , { let __v: Value<std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::constructor_1(__v.as_pointer()) ;
+} pub fn end ( this: LvalueRef<Self> , ) -> std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator { let this = this.as_pointer(); { { temporary!(__tmp_137: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator::constructor_2(__v.as_pointer(), (this ).clone() , ParameterObject::bind(temporary!(__tmp_137, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_basic_string_char____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_137.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) , { let __v: Value<std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::constructor_1(__v.as_pointer()) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } } ;
-} panic!("ub: non-void function does not return a value") } pub fn _M_find_next ( this: LvalueRef<Self> , it_ : ParameterObject<RandomAccessIterator<i8> > , ) -> std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_ { let it_ = it_.as_pointer(); let this = this.as_pointer(); let __decomp_267 : Value<std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_ > = Rc::new(RefCell::new({ temporary!(__tmp_139: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_140: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_138: Value<std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { let __object = search_111.with(|v| v.as_pointer()) ; temporary!(__tmp_138, std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::constructor_2_1(__tmp_138.as_pointer(), ParameterObject::bind(temporary!(__tmp_139, Constructor::construct( __tmp_139.as_pointer() , (((it_ ).clone()).bind_lvalue_const(),)) )) , ParameterObject::bind(temporary!(__tmp_140, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_basic_string_char____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_140.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ); std_ranges___search_fn :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char______class_std_ranges_single_view_char__ref_struct_std_ranges_equal_to_struct_std_identity_struct_std_identity ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_138.as_pointer() ) , LvalueRef ::bind ( field_ptr!(this , _M_pattern) ) , <std_ranges_equal_to >::default() , <std_identity >::default() , <std_identity >::default() , ) }   } )) ;
+} panic!("ub: non-void function does not return a value") } pub fn _M_find_next ( this: LvalueRef<Self> , it_ : ParameterObject<RandomAccessIterator<i8> > , ) -> std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_ { let it_ = it_.as_pointer(); let this = this.as_pointer(); let __decomp_234 : Value<std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_ > = Rc::new(RefCell::new({ temporary!(__tmp_139: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_140: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_138: Value<std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { let __object = search_78.with(|v| v.as_pointer()) ; temporary!(__tmp_138, std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::constructor_2_1(__tmp_138.as_pointer(), ParameterObject::bind(temporary!(__tmp_139, Constructor::construct( __tmp_139.as_pointer() , (((it_ ).clone()).bind_lvalue_const(),)) )) , ParameterObject::bind(temporary!(__tmp_140, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_basic_string_char____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_140.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ); std_ranges___search_fn :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char______class_std_ranges_single_view_char__ref_struct_std_ranges_equal_to_struct_std_identity_struct_std_identity ( LvalueRef::bind(__object) , RvalueRef ::bind ( __tmp_138.as_pointer() ) , LvalueRef ::bind ( field_ptr!(this , _M_pattern) ) , <std_ranges_equal_to >::default() , <std_identity >::default() , <std_identity >::default() , ) }   } )) ;
 ;
-object!(__b,  RandomAccessIterator<i8>  , |__b| ( { get_103 ( __b.clone() , RvalueRef ::bind ( __decomp_267 .as_pointer() ) , ) } ) ); ;
-object!(__e,  RandomAccessIterator<i8>  , |__e| ( { get_104 ( __e.clone() , RvalueRef ::bind ( __decomp_267 .as_pointer() ) , ) } ) ); ;
+object!(__b,  RandomAccessIterator<i8>  , |__b| ( { get_70 ( __b.clone() , RvalueRef ::bind ( __decomp_234 .as_pointer() ) , ) } ) ); ;
+object!(__e,  RandomAccessIterator<i8>  , |__e| ( { get_71 ( __e.clone() , RvalueRef ::bind ( __decomp_234 .as_pointer() ) , ) } ) ); ;
 ;
-if { temporary!(__tmp_141: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( NotEqualComparable::is_not_equal((__b .as_pointer() ).bind_lvalue_const(), (temporary!(__tmp_141, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_basic_string_char____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_141.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )).bind_lvalue_const()) ) && (   { std_ranges___access__Empty :: operator_call_2_class_std_ranges_single_view_char__ref ( LvalueRef::bind(empty_26.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_pattern) ) , ) }   ) } { PrefixIncrement::prefix_increment((__b .as_pointer() ).bind_lvalue()).as_pointer() ;
+if { temporary!(__tmp_141: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));( NotEqualComparable::is_not_equal((__b .as_pointer() ).bind_lvalue_const(), (temporary!(__tmp_141, std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_basic_string_char____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_141.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )).bind_lvalue_const()) ) && (   { std_ranges___access__Empty :: operator_call_2_class_std_ranges_single_view_char__ref ( LvalueRef::bind(empty_15.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_pattern) ) , ) }   ) } { PrefixIncrement::prefix_increment((__b .as_pointer() ).bind_lvalue()).as_pointer() ;
 PrefixIncrement::prefix_increment((__e .as_pointer() ).bind_lvalue()).as_pointer() ;
 } { temporary!(__tmp_142: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_143: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::constructor_2_1(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_142, Constructor::construct( __tmp_142.as_pointer() , ((__b .as_pointer() ).bind_lvalue_const(),)) )) , ParameterObject::bind(temporary!(__tmp_143, Constructor::construct( __tmp_143.as_pointer() , ((__e .as_pointer() ).bind_lvalue_const(),)) )) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } } ;
@@ -13981,10 +13881,10 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } } ;
 } pub  fn constructor_6(this: Ptr<Self>, _a0: RvalueRef<std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char__ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write({ (*_a0.upgrade().deref()) . __base  } ); field!(this, _M_base).write({ (*_a0.upgrade().deref()) . _M_base .clone() } ); field!(this, _M_pattern).write({ (*_a0.upgrade().deref()) . _M_pattern  } ); std_ranges___detail___non_propagating_cache_std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized__::constructor_3(field_ptr!(this, _M_cached_begin), RvalueRef::bind(field_ptr!(_a0 , _M_cached_begin) )) ;
 } }
 thread_local!(
-    pub static _S_arity_268: Value<i32> = Rc::new(RefCell::new(2));
+    pub static _S_arity_235: Value<i32> = Rc::new(RefCell::new(2));
 );
 thread_local!(
-    pub static _S_has_simple_extra_args_269: Value<bool> = Rc::new(RefCell::new(true));
+    pub static _S_has_simple_extra_args_236: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -14011,7 +13911,7 @@ impl std_ranges_views__Split {
     }
 }
 thread_local!(
-    pub static split_270: Value<std_ranges_views__Split> =
+    pub static split_237: Value<std_ranges_views__Split> =
         Rc::new(RefCell::new(<std_ranges_views__Split>::default()));
 );
 #[derive(TypeTraits)]
@@ -14034,7 +13934,7 @@ impl std_ranges_views__Counted {
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 std_span_int__18446744073709551615_::constructor_2_1(
                     __v.as_pointer(),
-                    { __normal_iterator_std___to_address_271(LvalueRef::bind((i_).clone())) },
+                    { __normal_iterator_std___to_address_238(LvalueRef::bind((i_).clone())) },
                     n_ as usize,
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -14044,11 +13944,11 @@ impl std_ranges_views__Counted {
     }
 }
 thread_local!(
-    pub static counted_272: Value<std_ranges_views__Counted> =
+    pub static counted_239: Value<std_ranges_views__Counted> =
         Rc::new(RefCell::new(<std_ranges_views__Counted>::default()));
 );
 thread_local!(
-    pub static _S_has_simple_call_op_273: Value<bool> = Rc::new(RefCell::new(true));
+    pub static _S_has_simple_call_op_240: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -14070,7 +13970,7 @@ impl std_ranges_views__Common {
         {
             return {
                 std_ranges_views__All::operator_call_2_class_std_ranges_iota_view_int__int_(
-                    LvalueRef::bind(all_204.with(|v| v.as_pointer())),
+                    LvalueRef::bind(all_171.with(|v| v.as_pointer())),
                     RvalueRef::bind((r_).clone()),
                 )
             };
@@ -14079,11 +13979,11 @@ impl std_ranges_views__Common {
     }
 }
 thread_local!(
-    pub static common_274: Value<std_ranges_views__Common> =
+    pub static common_241: Value<std_ranges_views__Common> =
         Rc::new(RefCell::new(<std_ranges_views__Common>::default()));
 );
 thread_local!(
-    static _S_needs_cached_begin_275: Value<bool> =
+    static _S_needs_cached_begin_242: Value<bool> =
         Rc::new(RefCell::new((!(true)) && (!((true) && (true)))));
 );
 #[derive(TypeTraits)]
@@ -14106,8 +14006,8 @@ impl std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_in
     ) -> std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
         let this = this.as_pointer();
         return {
-            make_reverse_iterator_12({
-                std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_deque_int____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
+            make_reverse_iterator_11({
+                std_ranges___access__End :: operator_call_2_class_std_ranges_ref_view_class_std_deque_int____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
             })
         };
     }
@@ -14116,8 +14016,8 @@ impl std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_in
     ) -> std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
         let this = this.const_cast();
         return {
-            make_reverse_iterator_12({
-                std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_deque_int____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
+            make_reverse_iterator_11({
+                std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_deque_int____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
             })
         };
     }
@@ -14126,8 +14026,8 @@ impl std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_in
     ) -> std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
         let this = this.as_pointer();
         return {
-            make_reverse_iterator_12({
-                std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_deque_int____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
+            make_reverse_iterator_11({
+                std_ranges___access__Begin :: operator_call_2_class_std_ranges_ref_view_class_std_deque_int____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
             })
         };
     }
@@ -14136,32 +14036,32 @@ impl std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_in
     ) -> std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ {
         let this = this.const_cast();
         return {
-            make_reverse_iterator_12({
-                std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_deque_int____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
+            make_reverse_iterator_11({
+                std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_deque_int____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
             })
         };
     }
     pub fn size_10(this: LvalueRef<Self>) -> usize {
         let this = this.as_pointer();
         return {
-            std_ranges___access__Size :: operator_call_2_class_std_ranges_ref_view_class_std_deque_int____ref ( LvalueRef::bind(size_25.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
+            std_ranges___access__Size :: operator_call_2_class_std_ranges_ref_view_class_std_deque_int____ref ( LvalueRef::bind(size_14.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
         };
     }
     pub fn size_11(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.const_cast();
         return {
-            std_ranges___access__Size :: operator_call_2_const_class_std_ranges_ref_view_class_std_deque_int____ref ( LvalueRef::bind(size_25.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
+            std_ranges___access__Size :: operator_call_2_const_class_std_ranges_ref_view_class_std_deque_int____ref ( LvalueRef::bind(size_14.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
         };
     }
 }
 thread_local!(
-    pub static __is_reversible_subrange_276: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_reversible_subrange_243: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_reverse_view_277: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_reverse_view_244: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static _S_has_simple_call_op_278: Value<bool> = Rc::new(RefCell::new(true));
+    pub static _S_has_simple_call_op_245: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -14194,7 +14094,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ) ;
     }
 }
 thread_local!(
-    pub static reverse_279: Value<std_ranges_views__Reverse> =
+    pub static reverse_246: Value<std_ranges_views__Reverse> =
         Rc::new(RefCell::new(<std_ranges_views__Reverse>::default()));
 );
 #[derive(TypeTraits)]
@@ -14227,14 +14127,14 @@ impl std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char_
 ;
 { { return BidirectionalIteratorTag ;
 } } panic!("ub: non-void function does not return a value") } }
-pub fn operator_eq_280(
+pub fn operator_eq_247(
     x_: LvalueRef<Const<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_ >>,
     y_: LvalueRef<Const<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_ >>,
 ) -> bool {
     let x_ = x_.const_cast();
     let y_ = y_.const_cast();
     return {
-        operator_eq_108(
+        operator_eq_75(
             LvalueRef::bind(field_ptr!(x_, _M_current)),
             LvalueRef::bind(field_ptr!(y_, _M_current)),
         )
@@ -14272,9 +14172,9 @@ impl Default for std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______0_ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______0__ , #[offset(0)] #[byte_size(8)] pub _M_base : std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____ , }
-impl std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______0_ { pub  fn constructor_2(this: Ptr<Self>, mut base_: std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____ , ) { field!(this, __base).write(<std_ranges_view_interface_std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______0__ >::default() ); field!(this, _M_base).write((base_ ).clone() ); } pub fn begin_6 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_ { let this = this.const_cast(); return { let __v: Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_::constructor_2(__v.as_pointer(),   { std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ) ;
+impl std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______0_ { pub  fn constructor_2(this: Ptr<Self>, mut base_: std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____ , ) { field!(this, __base).write(<std_ranges_view_interface_std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______0__ >::default() ); field!(this, _M_base).write((base_ ).clone() ); } pub fn begin_6 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_ { let this = this.const_cast(); return { let __v: Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_::constructor_2(__v.as_pointer(),   { std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
-} pub fn end_10 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_ { let this = this.const_cast(); return { let __v: Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_::constructor_2(__v.as_pointer(),   { std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ) ;
+} pub fn end_10 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_ { let this = this.const_cast(); return { let __v: Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_::constructor_2(__v.as_pointer(),   { std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } }
 #[derive(TypeTraits)]
@@ -14307,14 +14207,14 @@ impl std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char_
 ;
 { { return BidirectionalIteratorTag ;
 } } panic!("ub: non-void function does not return a value") } }
-pub fn operator_eq_281(
+pub fn operator_eq_248(
     x_: LvalueRef<Const<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_ >>,
     y_: LvalueRef<Const<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_ >>,
 ) -> bool {
     let x_ = x_.const_cast();
     let y_ = y_.const_cast();
     return {
-        operator_eq_108(
+        operator_eq_75(
             LvalueRef::bind(field_ptr!(x_, _M_current)),
             LvalueRef::bind(field_ptr!(y_, _M_current)),
         )
@@ -14352,9 +14252,9 @@ impl Default for std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1_ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1__ , #[offset(0)] #[byte_size(8)] pub _M_base : std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____ , }
-impl std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1_ { pub  fn constructor_2(this: Ptr<Self>, mut base_: std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____ , ) { field!(this, __base).write(<std_ranges_view_interface_std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1__ >::default() ); field!(this, _M_base).write((base_ ).clone() ); } pub fn begin_6 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_ { let this = this.const_cast(); return { let __v: Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_::constructor_2(__v.as_pointer(),   { std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ) ;
+impl std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1_ { pub  fn constructor_2(this: Ptr<Self>, mut base_: std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int____ , ) { field!(this, __base).write(<std_ranges_view_interface_std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1__ >::default() ); field!(this, _M_base).write((base_ ).clone() ); } pub fn begin_6 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_ { let this = this.const_cast(); return { let __v: Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_::constructor_2(__v.as_pointer(),   { std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
-} pub fn end_10 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_ { let this = this.const_cast(); return { let __v: Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_::constructor_2(__v.as_pointer(),   { std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ) ;
+} pub fn end_10 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_ { let this = this.const_cast(); return { let __v: Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_::constructor_2(__v.as_pointer(),   { std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_map_class_std_basic_string_char___int____ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } }
 #[derive(TypeTraits)]
@@ -14387,7 +14287,7 @@ impl std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_b
 ;
 { { return RandomAccessIteratorTag ;
 } } panic!("ub: non-void function does not return a value") } }
-pub fn operator_eq_282(
+pub fn operator_eq_249(
     x_: LvalueRef<Const<std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ >>,
     y_: LvalueRef<Const<std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ >>,
 ) -> bool {
@@ -14398,14 +14298,14 @@ pub fn operator_eq_282(
         (field_ptr!(y_, _M_current)).bind_lvalue_const(),
     );
 }
-pub fn operator_cmp_283(
+pub fn operator_cmp_250(
     x_: LvalueRef<Const<std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ >>,
     y_: LvalueRef<Const<std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ >>,
 ) -> libcc2rs::StrongOrdering {
     let x_ = x_.const_cast();
     let y_ = y_.const_cast();
     return {
-        __normal_iterator_operator_Spaceship_284(
+        __normal_iterator_operator_Spaceship_251(
             LvalueRef::bind(field_ptr!(x_, _M_current)),
             LvalueRef::bind(field_ptr!(y_, _M_current)),
         )
@@ -14426,14 +14326,14 @@ impl std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_b
 return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 impl IteratorTraits for std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ { type DifferenceType = i64 ; type ValueType = Vec<i8> ; type Pointer = () ; type Reference = LvalueRef<Vec<i8> >; type IteratorCategory = RandomAccessIteratorTag ; }
-pub fn operator_cmp_285(
+pub fn operator_cmp_252(
     x_: LvalueRef<Const<std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_false_ >>,
     y_: LvalueRef<Const<std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_false_ >>,
 ) -> libcc2rs::StrongOrdering {
     let x_ = x_.const_cast();
     let y_ = y_.const_cast();
     return {
-        __normal_iterator_operator_Spaceship_284(
+        __normal_iterator_operator_Spaceship_251(
             LvalueRef::bind(field_ptr!(x_, _M_current)),
             LvalueRef::bind(field_ptr!(y_, _M_current)),
         )
@@ -14457,9 +14357,9 @@ impl IteratorTraits for std_ranges_elements_view_std_ranges_ref_view_std_vector_
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char________1_ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char________1__ , #[offset(0)] #[byte_size(8)] pub _M_base : std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char______ , }
-impl std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char________1_ { pub  fn constructor_2(this: Ptr<Self>, mut base_: std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char______ , ) { field!(this, __base).write(<std_ranges_view_interface_std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char________1__ >::default() ); field!(this, _M_base).write((base_ ).clone() ); } pub fn begin_6 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ { let this = this.const_cast(); { temporary!(__tmp_144: Value<RandomAccessIterator<(Value<i32>, Value<Vec<i8>>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_144, std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_struct_std_pair_int__class_std_basic_string_char________ref ( LvalueRef::bind(begin_23.with(|v| v.as_pointer()) ) , __tmp_144.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
+impl std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char________1_ { pub  fn constructor_2(this: Ptr<Self>, mut base_: std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char______ , ) { field!(this, __base).write(<std_ranges_view_interface_std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char________1__ >::default() ); field!(this, _M_base).write((base_ ).clone() ); } pub fn begin_6 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ { let this = this.const_cast(); { temporary!(__tmp_144: Value<RandomAccessIterator<(Value<i32>, Value<Vec<i8>>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_144, std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_struct_std_pair_int__class_std_basic_string_char________ref ( LvalueRef::bind(begin_12.with(|v| v.as_pointer()) ) , __tmp_144.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } } ;
-} pub fn end_10 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ { let this = this.const_cast(); { temporary!(__tmp_145: Value<RandomAccessIterator<(Value<i32>, Value<Vec<i8>>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_145, std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_struct_std_pair_int__class_std_basic_string_char________ref ( LvalueRef::bind(end_24.with(|v| v.as_pointer()) ) , __tmp_145.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
+} pub fn end_10 ( this: LvalueRef<Const<Self>> , ) -> std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ { let this = this.const_cast(); { temporary!(__tmp_145: Value<RandomAccessIterator<(Value<i32>, Value<Vec<i8>>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));return { let __v: Value<std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_145, std_ranges___access__End :: operator_call_2_const_class_std_ranges_ref_view_class_std_vector_struct_std_pair_int__class_std_basic_string_char________ref ( LvalueRef::bind(end_13.with(|v| v.as_pointer()) ) , __tmp_145.as_pointer() , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) )) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } } ;
 } }
 #[derive(TypeTraits)]
@@ -14516,20 +14416,20 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ) ;
     }
 }
 thread_local!(
-    pub static elements_288: Value<std_ranges_views__Elements_0_> =
+    pub static elements_255: Value<std_ranges_views__Elements_0_> =
         Rc::new(RefCell::new(<std_ranges_views__Elements_0_>::default()));
 );
 thread_local!(
-    pub static elements_289: Value<std_ranges_views__Elements_1_> =
+    pub static elements_256: Value<std_ranges_views__Elements_1_> =
         Rc::new(RefCell::new(<std_ranges_views__Elements_1_>::default()));
 );
 thread_local!(
-    pub static keys_290: Value<std_ranges_views__Elements_0_> =
-        Rc::new(RefCell::new(elements_288.with(|rc| *rc.borrow())));
+    pub static keys_257: Value<std_ranges_views__Elements_0_> =
+        Rc::new(RefCell::new(elements_255.with(|rc| *rc.borrow())));
 );
 thread_local!(
-    pub static values_291: Value<std_ranges_views__Elements_1_> =
-        Rc::new(RefCell::new(elements_289.with(|rc| *rc.borrow())));
+    pub static values_258: Value<std_ranges_views__Elements_1_> =
+        Rc::new(RefCell::new(elements_256.with(|rc| *rc.borrow())));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -14555,7 +14455,7 @@ impl P {
         field!(this, age).write(0_i32);
     }
 }
-pub fn show_292(
+pub fn show_259(
     x: RvalueRef<std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_ >,
 ) {
     let x = x.as_pointer();
@@ -14563,7 +14463,7 @@ pub fn show_292(
         let __begin0 : Value<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ > = Rc::new(RefCell::new(  { std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_::begin_5 ( LvalueRef::bind((x ).clone()) , ) }   )) ;
         let __end0 : Value<std_ranges_transform_view_std_ranges_ref_view_std_vector_P____std_basic_string_char__P_ptr___Iterator_false_ > = Rc::new(RefCell::new(  { std_ranges_transform_view_std_ranges_ref_view_std_vector_P__std_allocator_P_____std_basic_string_char__std_char_traits_char___std_allocator_char___P_ptr_::end_8 ( LvalueRef::bind((x ).clone()) , ) }   )) ;
         'loop_: while !({
-            operator_eq_214(
+            operator_eq_181(
                 LvalueRef::bind(__begin0.as_pointer()),
                 LvalueRef::bind(__end0.as_pointer()),
             )
@@ -14592,7 +14492,7 @@ pub fn show_292(
         });
     };
 }
-pub fn show_293(
+pub fn show_260(
     x: RvalueRef<std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int______ >,
 ) {
     let x = x.as_pointer();
@@ -14608,7 +14508,7 @@ pub fn show_293(
             std_ranges_join_view_std_ranges_ref_view_std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int______::end_7 ( LvalueRef::bind((x ).clone()) , )
         }));
         'loop_: while !({
-            operator_eq_258(
+            operator_eq_225(
                 LvalueRef::bind(__begin0.as_pointer()),
                 LvalueRef::bind(__end0.as_pointer()),
             )
@@ -14636,7 +14536,7 @@ pub fn show_293(
         });
     };
 }
-pub fn show_294(
+pub fn show_261(
     x: RvalueRef<std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33___ >,
 ) {
     let x = x.as_pointer();
@@ -14644,7 +14544,7 @@ pub fn show_294(
         let __begin0 : Value<std_counted_iterator_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33____Iterator_ > = Rc::new(RefCell::new(  { std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33___::begin_5 ( LvalueRef::bind((x ).clone()) , ) }   )) ;
         let __end0 : Value<std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int____lambda_at_ranges_library_cpp_54_33_____Sentinel_false_ > = Rc::new(RefCell::new(  { std_ranges_take_view_std_ranges_filter_view_std_ranges_iota_view_int__std_unreachable_sentinel_t____lambda_at_ranges_library_cpp_54_33___::end_7 ( LvalueRef::bind((x ).clone()) , ) }   )) ;
         'loop_: while !({
-            operator_eq_227(
+            operator_eq_194(
                 LvalueRef::bind(__begin0.as_pointer()),
                 LvalueRef::bind(__end0.as_pointer()),
             )
@@ -14677,7 +14577,7 @@ pub fn show_294(
         });
     };
 }
-pub fn show_295(x: RvalueRef<std_ranges_single_view_int_>) {
+pub fn show_262(x: RvalueRef<std_ranges_single_view_int_>) {
     let x = x.as_pointer();
     {
         let __begin0: Value<Ptr<i32>> = Rc::new(RefCell::new({
@@ -14710,7 +14610,7 @@ pub fn show_295(x: RvalueRef<std_ranges_single_view_int_>) {
         });
     };
 }
-pub fn show_296(x: LvalueRef<Const<std_ranges_empty_view_int_>>) {
+pub fn show_263(x: LvalueRef<Const<std_ranges_empty_view_int_>>) {
     let x = x.const_cast();
     {
         let __begin0: Value<Ptr<i32>> =
@@ -14740,7 +14640,7 @@ pub fn show_296(x: LvalueRef<Const<std_ranges_empty_view_int_>>) {
         });
     };
 }
-pub fn show_297(
+pub fn show_264(
     x: RvalueRef<std_ranges_take_while_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_library_cpp_62_27__ >,
 ) {
     let x = x.as_pointer();
@@ -14750,7 +14650,7 @@ pub fn show_297(
         }));
         let __end0 : Value<std_ranges_take_while_view_std_ranges_ref_view_std_vector_int_____lambda_at_ranges_library_cpp_62_27____Sentinel_true_ > = Rc::new(RefCell::new(  { std_ranges_take_while_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_library_cpp_62_27__::end_9 ( LvalueRef::bind((x ).clone()) , ) }   )) ;
         'loop_: while !({
-            operator_eq_242(
+            operator_eq_209(
                 LvalueRef::bind(__begin0.as_pointer()),
                 LvalueRef::bind(__end0.as_pointer()),
             )
@@ -14780,7 +14680,7 @@ pub fn show_297(
         });
     };
 }
-pub fn show_298(
+pub fn show_265(
     x: RvalueRef<std_ranges_drop_while_view_std_ranges_ref_view_std_vector_int__std_allocator_int______lambda_at_ranges_library_cpp_63_27__ >,
 ) {
     let x = x.as_pointer();
@@ -14817,7 +14717,7 @@ pub fn show_298(
         });
     };
 }
-pub fn show_299(
+pub fn show_266(
     x: RvalueRef<std_ranges_drop_view_std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int_____ >,
 ) {
     let x = x.as_pointer();
@@ -14831,7 +14731,7 @@ pub fn show_299(
                 std_ranges_drop_view_std_ranges_reverse_view_std_ranges_ref_view_std_deque_int__std_allocator_int_____::end_8 ( LvalueRef::bind((x ).clone()) , )
             }));
         'loop_: while !({
-            operator_eq_8(
+            operator_eq_7(
                 LvalueRef::bind(__begin0.as_pointer()),
                 LvalueRef::bind(__end0.as_pointer()),
             )
@@ -14866,7 +14766,7 @@ pub fn show_299(
         });
     };
 }
-pub fn show_300(
+pub fn show_267(
     x: RvalueRef<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______0_ >,
 ) {
     let x = x.as_pointer();
@@ -14874,7 +14774,7 @@ pub fn show_300(
         let __begin0 : Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_ > = Rc::new(RefCell::new(  { std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______0_::begin_6 ( LvalueRef::bind((x ).clone()) , ) }   )) ;
         let __end0 : Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____0___Iterator_true_ > = Rc::new(RefCell::new(  { std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______0_::end_10 ( LvalueRef::bind((x ).clone()) , ) }   )) ;
         'loop_: while !({
-            operator_eq_280(
+            operator_eq_247(
                 LvalueRef::bind(__begin0.as_pointer()),
                 LvalueRef::bind(__end0.as_pointer()),
             )
@@ -14903,7 +14803,7 @@ pub fn show_300(
         });
     };
 }
-pub fn show_301(
+pub fn show_268(
     x: RvalueRef<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1_ >,
 ) {
     let x = x.as_pointer();
@@ -14911,7 +14811,7 @@ pub fn show_301(
         let __begin0 : Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_ > = Rc::new(RefCell::new(  { std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1_::begin_6 ( LvalueRef::bind((x ).clone()) , ) }   )) ;
         let __end0 : Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_ > = Rc::new(RefCell::new(  { std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1_::end_10 ( LvalueRef::bind((x ).clone()) , ) }   )) ;
         'loop_: while !({
-            operator_eq_281(
+            operator_eq_248(
                 LvalueRef::bind(__begin0.as_pointer()),
                 LvalueRef::bind(__end0.as_pointer()),
             )
@@ -14939,7 +14839,7 @@ pub fn show_301(
         });
     };
 }
-pub fn show_302(
+pub fn show_269(
     x: RvalueRef<std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char________1_ >,
 ) {
     let x = x.as_pointer();
@@ -14947,7 +14847,7 @@ pub fn show_302(
         let __begin0 : Value<std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ > = Rc::new(RefCell::new(  { std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char________1_::begin_6 ( LvalueRef::bind((x ).clone()) , ) }   )) ;
         let __end0 : Value<std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char______1___Iterator_true_ > = Rc::new(RefCell::new(  { std_ranges_elements_view_std_ranges_ref_view_std_vector_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_int__std_basic_string_char__std_char_traits_char___std_allocator_char________1_::end_10 ( LvalueRef::bind((x ).clone()) , ) }   )) ;
         'loop_: while !({
-            operator_eq_282(
+            operator_eq_249(
                 LvalueRef::bind(__begin0.as_pointer()),
                 LvalueRef::bind(__end0.as_pointer()),
             )
@@ -14976,7 +14876,7 @@ pub fn show_302(
         });
     };
 }
-pub fn show_303(x: RvalueRef<std_span_int__18446744073709551615_>) {
+pub fn show_270(x: RvalueRef<std_span_int__18446744073709551615_>) {
     let x = x.as_pointer();
     {
         let __begin0: Value<Ptr<i32>> = Rc::new(RefCell::new({
@@ -15009,7 +14909,7 @@ pub fn show_303(x: RvalueRef<std_span_int__18446744073709551615_>) {
         });
     };
 }
-pub fn show_304(x: LvalueRef<CxxVector<i32>>) {
+pub fn show_271(x: LvalueRef<CxxVector<i32>>) {
     let x = x.as_pointer();
     {
         let __begin0: Value<RandomAccessIterator<i32>> =
@@ -15042,7 +14942,7 @@ pub fn show_304(x: LvalueRef<CxxVector<i32>>) {
         });
     };
 }
-pub fn show_305(
+pub fn show_272(
     x: RvalueRef<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26__ >,
 ) {
     let x = x.as_pointer();
@@ -15050,7 +14950,7 @@ pub fn show_305(
         let __begin0 : Value<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ > = Rc::new(RefCell::new(  { std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26__::begin_5 ( LvalueRef::bind((x ).clone()) , ) }   )) ;
         let __end0 : Value<std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int______lambda_at_ranges_library_cpp_116_26____Iterator_false_ > = Rc::new(RefCell::new(  { std_ranges_transform_view_std_ranges_ref_view_std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int________lambda_at_ranges_library_cpp_116_26__::end_8 ( LvalueRef::bind((x ).clone()) , ) }   )) ;
         'loop_: while !({
-            operator_eq_219(
+            operator_eq_186(
                 LvalueRef::bind(__begin0.as_pointer()),
                 LvalueRef::bind(__end0.as_pointer()),
             )
@@ -15083,7 +14983,7 @@ pub fn show_305(
         });
     };
 }
-pub fn test_c_1_306() {
+pub fn test_c_1_273() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(
         v,
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -15139,7 +15039,7 @@ pub fn test_c_1_306() {
     {
         let __v: Value<RandomAccessIterator<P>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        std_ranges___sort_fn :: operator_call_2_class_std_vector_struct_P__ref_struct_std_ranges_less_int_P_ptr ( LvalueRef::bind(sort_127.with(|v| v.as_pointer()) ) , __v.as_pointer() , LvalueRef ::bind ( p .as_pointer() ) , <std_ranges_less >::default() , DataMemberPointer::from_offset(offset_of_field!(P, age) as isize) , ) ;
+        std_ranges___sort_fn :: operator_call_2_class_std_vector_struct_P__ref_struct_std_ranges_less_int_P_ptr ( LvalueRef::bind(sort_94.with(|v| v.as_pointer()) ) , __v.as_pointer() , LvalueRef ::bind ( p .as_pointer() ) , <std_ranges_less >::default() , DataMemberPointer::from_offset(offset_of_field!(P, age) as isize) , ) ;
     };
     {
         temporary!(__tmp_162: Value<DataMemberPointer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -15155,20 +15055,20 @@ pub fn test_c_1_306() {
                                     offset_of_field!(P, name) as isize
                                 )))
                             );
-                            std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Transform_ :: operator_call_1_class_std_basic_string_char__P_ptr ( LvalueRef::bind(field_ptr!(transform_226.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_162.as_pointer() ) , )
+                            std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Transform_ :: operator_call_1_class_std_basic_string_char__P_ptr ( LvalueRef::bind(field_ptr!(transform_193.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_162.as_pointer() ) , )
                         }))
                     );
-                    operator_bitor_187(
+                    operator_bitor_154(
                         LvalueRef::bind(p.as_pointer()),
                         RvalueRef::bind(__tmp_161.as_pointer()),
                     )
                 }))
             );
-            show_292(RvalueRef::bind(__tmp_160.as_pointer()))
+            show_259(RvalueRef::bind(__tmp_160.as_pointer()))
         }
     };
     object!(it, RandomAccessIterator<P>, |it| {
-        std_ranges___find_fn :: operator_call_2_class_std_vector_struct_P__ref_chararr3arr_class_std_basic_string_char__P_ptr ( LvalueRef::bind(find_107.with(|v| v.as_pointer()) ) , it.clone() , LvalueRef ::bind ( p .as_pointer() ) , Ptr::<i8 >::from_string_literal(b"cy" ) , DataMemberPointer::from_offset(offset_of_field!(P, name) as isize) , )
+        std_ranges___find_fn :: operator_call_2_class_std_vector_struct_P__ref_chararr3arr_class_std_basic_string_char__P_ptr ( LvalueRef::bind(find_74.with(|v| v.as_pointer()) ) , it.clone() , LvalueRef ::bind ( p .as_pointer() ) , Ptr::<i8 >::from_string_literal(b"cy" ) , DataMemberPointer::from_offset(offset_of_field!(P, name) as isize) , )
     });
     {
         {
@@ -15192,7 +15092,7 @@ pub fn test_c_1_306() {
         {
             {
                 let mut __tmp_164 = {
-                    field!(Indirection::indirection((temporary!(__tmp_165, std_ranges___max_element_fn :: operator_call_2_class_std_vector_struct_P__ref_int_P_ptr_struct_std_ranges_less ( LvalueRef::bind(max_element_130.with(|v| v.as_pointer()) ) , __tmp_165.as_pointer() , LvalueRef ::bind ( p .as_pointer() ) , <std_ranges_less >::default() , DataMemberPointer::from_offset(offset_of_field!(P, age) as isize) , ) )).bind_lvalue_const()).as_pointer() , name).cloned()
+                    field!(Indirection::indirection((temporary!(__tmp_165, std_ranges___max_element_fn :: operator_call_2_class_std_vector_struct_P__ref_int_P_ptr_struct_std_ranges_less ( LvalueRef::bind(max_element_97.with(|v| v.as_pointer()) ) , __tmp_165.as_pointer() , LvalueRef ::bind ( p .as_pointer() ) , <std_ranges_less >::default() , DataMemberPointer::from_offset(offset_of_field!(P, age) as isize) , ) )).bind_lvalue_const()).as_pointer() , name).cloned()
                 };
                 libcc2rs::cout()
                     .with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_164)));
@@ -15208,7 +15108,7 @@ pub fn test_c_1_306() {
         {
             let mut __tmp_166 = {
                 {
-                    std_ranges___count_if_fn :: operator_call_2_class_std_vector_struct_P__ref_int_P_ptr_class__lambda_at_ranges_library_cpp_44_23_ ( LvalueRef::bind(count_if_120.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( p .as_pointer() ) , FnPtr::<fn(i32 ,) -> bool >::new ( | mut a : i32 , | -> bool { { return   a > 26   ;
+                    std_ranges___count_if_fn :: operator_call_2_class_std_vector_struct_P__ref_int_P_ptr_class__lambda_at_ranges_library_cpp_44_23_ ( LvalueRef::bind(count_if_87.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( p .as_pointer() ) , FnPtr::<fn(i32 ,) -> bool >::new ( | mut a : i32 , | -> bool { { return   a > 26   ;
 } } ) , DataMemberPointer::from_offset(offset_of_field!(P, age) as isize) , )
                 }
             };
@@ -15218,7 +15118,7 @@ pub fn test_c_1_306() {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.endl());
         }
     };
-    let __decomp_307 : Value<std_ranges_min_max_result___gnu_cxx___normal_iterator_P_ptr__std_vector_P__std_allocator_P____ > = Rc::new(RefCell::new(  { std_ranges___minmax_element_fn :: operator_call_2_class_std_vector_struct_P__ref_class_std_basic_string_char__P_ptr_struct_std_ranges_less ( LvalueRef::bind(minmax_element_131.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( p .as_pointer() ) , <std_ranges_less >::default() , DataMemberPointer::from_offset(offset_of_field!(P, name) as isize) , ) }   )) ;
+    let __decomp_274 : Value<std_ranges_min_max_result___gnu_cxx___normal_iterator_P_ptr__std_vector_P__std_allocator_P____ > = Rc::new(RefCell::new(  { std_ranges___minmax_element_fn :: operator_call_2_class_std_vector_struct_P__ref_class_std_basic_string_char__P_ptr_struct_std_ranges_less ( LvalueRef::bind(minmax_element_98.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( p .as_pointer() ) , <std_ranges_less >::default() , DataMemberPointer::from_offset(offset_of_field!(P, name) as isize) , ) }   )) ;
     {
         match (
             match (
@@ -15226,7 +15126,7 @@ pub fn test_c_1_306() {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| {
                         __v.put_str(&string_bytes(
                             &(*Indirection::indirection(
-                                (field_ptr!(__decomp_307.as_pointer(), min)).bind_lvalue_const(),
+                                (field_ptr!(__decomp_274.as_pointer(), min)).bind_lvalue_const(),
                             )
                             .as_pointer()
                             .upgrade()
@@ -15239,7 +15139,7 @@ pub fn test_c_1_306() {
                 {
                     field!(
                         Indirection::indirection(
-                            (field_ptr!(__decomp_307.as_pointer(), max)).bind_lvalue_const()
+                            (field_ptr!(__decomp_274.as_pointer(), max)).bind_lvalue_const()
                         )
                         .as_pointer(),
                         name
@@ -15254,7 +15154,7 @@ pub fn test_c_1_306() {
             },
             {
                 {
-                    std_ranges___is_sorted_fn :: operator_call_2_class_std_vector_struct_P__ref_int_P_ptr_struct_std_ranges_less ( LvalueRef::bind(is_sorted_128.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( p .as_pointer() ) , <std_ranges_less >::default() , DataMemberPointer::from_offset(offset_of_field!(P, age) as isize) , )
+                    std_ranges___is_sorted_fn :: operator_call_2_class_std_vector_struct_P__ref_int_P_ptr_struct_std_ranges_less ( LvalueRef::bind(is_sorted_95.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( p .as_pointer() ) , <std_ranges_less >::default() , DataMemberPointer::from_offset(offset_of_field!(P, age) as isize) , )
                 }
             },
         ) {
@@ -15269,7 +15169,7 @@ pub fn test_c_1_306() {
         }
     };
 }
-pub fn test_c_2_308() {
+pub fn test_c_2_275() {
     object!(v, CxxVector<i32>, |v| CxxVector::construct(
         v.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -15317,13 +15217,13 @@ pub fn test_c_2_308() {
         {
             temporary!(
                 __tmp_172 = Rc::new(RefCell::new({
-                    operator_bitor_188(
+                    operator_bitor_155(
                         LvalueRef::bind(n.as_pointer()),
-                        LvalueRef::bind(join_262.with(|v| v.as_pointer())),
+                        LvalueRef::bind(join_229.with(|v| v.as_pointer())),
                     )
                 }))
             );
-            show_293(RvalueRef::bind(__tmp_172.as_pointer()))
+            show_260(RvalueRef::bind(__tmp_172.as_pointer()))
         }
     };
     {
@@ -15342,7 +15242,7 @@ pub fn test_c_2_308() {
                         __tmp_175 = Rc::new(RefCell::new({
                             temporary!(__tmp_176 = Rc::new(RefCell::new(1)));
                             std_ranges_views__Iota::operator_call_1_int(
-                                LvalueRef::bind(iota_177.with(|v| v.as_pointer())),
+                                LvalueRef::bind(iota_144.with(|v| v.as_pointer())),
                                 RvalueRef::bind(__tmp_176.as_pointer()),
                             )
                         }))
@@ -15358,10 +15258,10 @@ pub fn test_c_2_308() {
                                     }
                                 )))
                             );
-                            std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Filter_ :: operator_call_1_class__lambda_at_ranges_library_cpp_54_33_ ( LvalueRef::bind(field_ptr!(filter_213.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_178.as_pointer() ) , )
+                            std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Filter_ :: operator_call_1_class__lambda_at_ranges_library_cpp_54_33_ ( LvalueRef::bind(field_ptr!(filter_180.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_178.as_pointer() ) , )
                         }))
                     );
-                    operator_bitor_189(
+                    operator_bitor_156(
                         __tmp_174.as_pointer(),
                         RvalueRef::bind(__tmp_175.as_pointer()),
                         RvalueRef::bind(__tmp_177.as_pointer()),
@@ -15370,16 +15270,16 @@ pub fn test_c_2_308() {
                 temporary!(
                     __tmp_179 = Rc::new(RefCell::new({
                         temporary!(__tmp_180 = Rc::new(RefCell::new(4)));
-                        std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ :: operator_call_1_int ( LvalueRef::bind(field_ptr!(take_241.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_180.as_pointer() ) , )
+                        std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ :: operator_call_1_int ( LvalueRef::bind(field_ptr!(take_208.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_180.as_pointer() ) , )
                     }))
                 );
-                operator_bitor_190(
+                operator_bitor_157(
                     __tmp_173.as_pointer(),
                     RvalueRef::bind(__tmp_174.as_pointer()),
                     RvalueRef::bind(__tmp_179.as_pointer()),
                 )
             });
-            show_294(RvalueRef::bind(__tmp_173.as_pointer()))
+            show_261(RvalueRef::bind(__tmp_173.as_pointer()))
         }
     };
     {
@@ -15390,16 +15290,16 @@ pub fn test_c_2_308() {
                 __tmp_181 = Rc::new(RefCell::new({
                     temporary!(__tmp_182 = Rc::new(RefCell::new(42)));
                     std_ranges_views__Single::operator_call_1_int(
-                        LvalueRef::bind(single_176.with(|v| v.as_pointer())),
+                        LvalueRef::bind(single_143.with(|v| v.as_pointer())),
                         RvalueRef::bind(__tmp_182.as_pointer()),
                     )
                 }))
             );
-            show_295(RvalueRef::bind(__tmp_181.as_pointer()))
+            show_262(RvalueRef::bind(__tmp_181.as_pointer()))
         }
     };
     {
-        show_296(LvalueRef::bind(empty_175.with(|v| v.as_pointer())))
+        show_263(LvalueRef::bind(empty_142.with(|v| v.as_pointer())))
     };
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"a,bb,,c")).to_c_bytes();
@@ -15409,11 +15309,11 @@ pub fn test_c_2_308() {
     let _dtor_s = DestroyGuard::new(&s);
     {
         temporary!(__tmp_183: Value<std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let __range1 : Ptr< std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char__ > = { temporary!(__tmp_185: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_184: Value<std_ranges_views___adaptor__Partial_std_ranges_views__Split__char_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_183,   { temporary!(__tmp_184 = Rc::new(RefCell::new(  { temporary!(__tmp_185 = Rc::new(RefCell::new(  ',' as i8   ))); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Split_ :: operator_call_1_char ( LvalueRef::bind(field_ptr!(split_270.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_185.as_pointer() ) , ) }   ))); operator_bitor_191 ( __tmp_183.as_pointer() , LvalueRef ::bind ( s .as_pointer() ) , RvalueRef ::bind ( __tmp_184.as_pointer() ) , ) }   ) } ;
+        let __range1 : Ptr< std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char__ > = { temporary!(__tmp_185: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_184: Value<std_ranges_views___adaptor__Partial_std_ranges_views__Split__char_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_183,   { temporary!(__tmp_184 = Rc::new(RefCell::new(  { temporary!(__tmp_185 = Rc::new(RefCell::new(  ',' as i8   ))); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Split_ :: operator_call_1_char ( LvalueRef::bind(field_ptr!(split_237.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_185.as_pointer() ) , ) }   ))); operator_bitor_158 ( __tmp_183.as_pointer() , LvalueRef ::bind ( s .as_pointer() ) , RvalueRef ::bind ( __tmp_184.as_pointer() ) , ) }   ) } ;
         let __begin1 : Value<std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator > = Rc::new(RefCell::new(  { std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char__::begin ( LvalueRef::bind((__range1 ).clone()) , ) }   )) ;
         let __end1 : Value<std_ranges_split_view_std_ranges_ref_view_std_basic_string_char____std_ranges_single_view_char____Iterator > = Rc::new(RefCell::new(  { std_ranges_split_view_std_ranges_ref_view_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_single_view_char__::end ( LvalueRef::bind((__range1 ).clone()) , ) }   )) ;
         'loop_: while !({
-            operator_eq_266(
+            operator_eq_233(
                 LvalueRef::bind(__begin1.as_pointer()),
                 LvalueRef::bind(__end1.as_pointer()),
             )
@@ -15423,7 +15323,7 @@ pub fn test_c_2_308() {
                 {
                     temporary!(__tmp_187: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     temporary!(__tmp_188: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    match ((  { operator_shl_144 ( LvalueRef ::bind ( {libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b"[" ) )));libcc2rs::cout() } ) , { let __v: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_char__std_char_traits_char__::constructor_5_1(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_187,   { std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::begin_8 ( LvalueRef::bind(w .as_pointer() ) , __tmp_187.as_pointer() , ) }   )) , ParameterObject::bind(temporary!(__tmp_188,   { std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::end ( LvalueRef::bind(w .as_pointer() ) , __tmp_188.as_pointer() , ) }   )) ) ;
+                    match ((  { operator_shl_111 ( LvalueRef ::bind ( {libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b"[" ) )));libcc2rs::cout() } ) , { let __v: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std_basic_string_view_char__std_char_traits_char__::constructor_5_1(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_187,   { std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::begin_8 ( LvalueRef::bind(w .as_pointer() ) , __tmp_187.as_pointer() , ) }   )) , ParameterObject::bind(temporary!(__tmp_188,   { std_ranges_subrange___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_______gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_ranges_subrange_kind_sized_::end ( LvalueRef::bind(w .as_pointer() ) , __tmp_188.as_pointer() , ) }   )) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ) }   ).as_pointer() ,) { (__tmp_186,) => { {__tmp_186.with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8 >::from_string_literal(b"]" ) )));} } }
                 };
             }
@@ -15448,16 +15348,16 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ) }   ).as_pointer() ,) { (__
                                     }
                                 )))
                             );
-                            std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__TakeWhile_ :: operator_call_1_class__lambda_at_ranges_library_cpp_62_27_ ( LvalueRef::bind(field_ptr!(take_while_245.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_191.as_pointer() ) , )
+                            std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__TakeWhile_ :: operator_call_1_class__lambda_at_ranges_library_cpp_62_27_ ( LvalueRef::bind(field_ptr!(take_while_212.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_191.as_pointer() ) , )
                         }))
                     );
-                    operator_bitor_192(
+                    operator_bitor_159(
                         LvalueRef::bind(v.as_pointer()),
                         RvalueRef::bind(__tmp_190.as_pointer()),
                     )
                 }))
             );
-            show_297(RvalueRef::bind(__tmp_189.as_pointer()))
+            show_264(RvalueRef::bind(__tmp_189.as_pointer()))
         }
     };
     {
@@ -15477,16 +15377,16 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ) }   ).as_pointer() ,) { (__
                                 }
                             )))
                         );
-                        std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__DropWhile_ :: operator_call_1_class__lambda_at_ranges_library_cpp_63_27_ ( LvalueRef::bind(field_ptr!(drop_while_253.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_194.as_pointer() ) , )
+                        std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__DropWhile_ :: operator_call_1_class__lambda_at_ranges_library_cpp_63_27_ ( LvalueRef::bind(field_ptr!(drop_while_220.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_194.as_pointer() ) , )
                     }))
                 );
-                operator_bitor_193(
+                operator_bitor_160(
                     __tmp_192.as_pointer(),
                     LvalueRef::bind(v.as_pointer()),
                     RvalueRef::bind(__tmp_193.as_pointer()),
                 )
             });
-            show_298(RvalueRef::bind(__tmp_192.as_pointer()))
+            show_265(RvalueRef::bind(__tmp_192.as_pointer()))
         }
     };
     object!(d, std_deque_int__std_allocator_int__, |d| {
@@ -15516,32 +15416,32 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ) }   ).as_pointer() ,) { (__
                 __tmp_198 = Rc::new(RefCell::new({
                     temporary!(
                         __tmp_199 = Rc::new(RefCell::new({
-                            operator_bitor_194(
+                            operator_bitor_161(
                                 LvalueRef::bind(d.as_pointer()),
-                                LvalueRef::bind(reverse_279.with(|v| v.as_pointer())),
+                                LvalueRef::bind(reverse_246.with(|v| v.as_pointer())),
                             )
                         }))
                     );
                     temporary!(
                         __tmp_200 = Rc::new(RefCell::new({
                             temporary!(__tmp_201 = Rc::new(RefCell::new(1)));
-                            std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Drop_ :: operator_call_1_int ( LvalueRef::bind(field_ptr!(drop_249.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_201.as_pointer() ) , )
+                            std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Drop_ :: operator_call_1_int ( LvalueRef::bind(field_ptr!(drop_216.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_201.as_pointer() ) , )
                         }))
                     );
-                    operator_bitor_195(
+                    operator_bitor_162(
                         RvalueRef::bind(__tmp_199.as_pointer()),
                         RvalueRef::bind(__tmp_200.as_pointer()),
                     )
                 }))
             );
-            show_299(RvalueRef::bind(__tmp_198.as_pointer()))
+            show_266(RvalueRef::bind(__tmp_198.as_pointer()))
         }
     };
     {
         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.endl());
     };
 }
-pub fn test_c_3_309() {
+pub fn test_c_3_276() {
     object!(v, CxxVector<i32>, |v| CxxVector::construct(
         v.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -15555,24 +15455,24 @@ pub fn test_c_3_309() {
     {
         temporary!(__tmp_204: Value<std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_______lambda_at_ranges_library_cpp_73_23__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __range1 : Ptr< std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_______lambda_at_ranges_library_cpp_73_23__ > = { temporary!(__tmp_206: Value<FnPtr<Generic> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_205: Value<std_ranges_views___adaptor__Partial_std_ranges_views__Filter___lambda_at_ranges_library_cpp_73_23__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_204,   { temporary!(__tmp_205 = Rc::new(RefCell::new(  { temporary!(__tmp_206 = Rc::new(RefCell::new(lambda! ( Generic , { } , | e: LvalueRef<Const<(Value<Vec<i8>>, Value<i32>) >>, | -> bool { let e = e.const_cast(); return   (*( *e.upgrade().deref()  ).1.borrow()) > 1   ;
-} ) ))); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Filter_ :: operator_call_1_class__lambda_at_ranges_library_cpp_73_23_ ( LvalueRef::bind(field_ptr!(filter_213.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_206.as_pointer() ) , ) }   ))); operator_bitor_196 ( __tmp_204.as_pointer() , LvalueRef ::bind ( m .as_pointer() ) , RvalueRef ::bind ( __tmp_205.as_pointer() ) , ) }   ) } ;
+} ) ))); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Filter_ :: operator_call_1_class__lambda_at_ranges_library_cpp_73_23_ ( LvalueRef::bind(field_ptr!(filter_180.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_206.as_pointer() ) , ) }   ))); operator_bitor_163 ( __tmp_204.as_pointer() , LvalueRef ::bind ( m .as_pointer() ) , RvalueRef ::bind ( __tmp_205.as_pointer() ) , ) }   ) } ;
         let __begin1 : Value<std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator > = Rc::new(RefCell::new(  { std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_______lambda_at_ranges_library_cpp_73_23__::begin ( LvalueRef::bind((__range1 ).clone()) , ) }   )) ;
         let __end1 : Value<std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator > = Rc::new(RefCell::new(  { std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int_______lambda_at_ranges_library_cpp_73_23__::end ( LvalueRef::bind((__range1 ).clone()) , ) }   )) ;
         'loop_: while !({
-            operator_eq_209(
+            operator_eq_176(
                 LvalueRef::bind(__begin1.as_pointer()),
                 LvalueRef::bind(__end1.as_pointer()),
             )
         }) {
             'for_body: {
-                let __decomp_310 : Ptr< (Value<Vec<i8>>, Value<i32>) > = (  { std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator :: operator_deref ( LvalueRef::bind(__begin1 .as_pointer() ) , ) }   ).as_pointer() ;
+                let __decomp_277 : Ptr< (Value<Vec<i8>>, Value<i32>) > = (  { std_ranges_filter_view_std_ranges_ref_view_std_map_std_basic_string_char___int_____lambda_at_ranges_library_cpp_73_23____Iterator :: operator_deref ( LvalueRef::bind(__begin1 .as_pointer() ) , ) }   ).as_pointer() ;
                 let k: Ptr<Vec<i8>> = {
-                    (*__decomp_310.upgrade().deref())
+                    (*__decomp_277.upgrade().deref())
                         .get_value::<0>()
                         .as_pointer()
                 };
                 let val: Ptr<i32> = {
-                    (*__decomp_310.upgrade().deref())
+                    (*__decomp_277.upgrade().deref())
                         .get_value::<1>()
                         .as_pointer()
                 };
@@ -15596,13 +15496,13 @@ pub fn test_c_3_309() {
         {
             temporary!(
                 __tmp_208 = Rc::new(RefCell::new({
-                    operator_bitor_197(
+                    operator_bitor_164(
                         LvalueRef::bind(m.as_pointer()),
-                        LvalueRef::bind(keys_290.with(|v| v.as_pointer())),
+                        LvalueRef::bind(keys_257.with(|v| v.as_pointer())),
                     )
                 }))
             );
-            show_300(RvalueRef::bind(__tmp_208.as_pointer()))
+            show_267(RvalueRef::bind(__tmp_208.as_pointer()))
         }
     };
     {
@@ -15610,22 +15510,22 @@ pub fn test_c_3_309() {
         {
             temporary!(
                 __tmp_209 = Rc::new(RefCell::new({
-                    operator_bitor_198(
+                    operator_bitor_165(
                         LvalueRef::bind(m.as_pointer()),
-                        LvalueRef::bind(values_291.with(|v| v.as_pointer())),
+                        LvalueRef::bind(values_258.with(|v| v.as_pointer())),
                     )
                 }))
             );
-            show_301(RvalueRef::bind(__tmp_209.as_pointer()))
+            show_268(RvalueRef::bind(__tmp_209.as_pointer()))
         }
     };
     {
         temporary!(__tmp_210: Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let __range1 : Ptr< std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1_ > = temporary!(__tmp_210 = Rc::new(RefCell::new(  { operator_bitor_198 ( LvalueRef ::bind ( m .as_pointer() ) , LvalueRef ::bind ( values_291.with(|v| v.as_pointer()) ) , ) }   ))) ;
+        let __range1 : Ptr< std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1_ > = temporary!(__tmp_210 = Rc::new(RefCell::new(  { operator_bitor_165 ( LvalueRef ::bind ( m .as_pointer() ) , LvalueRef ::bind ( values_258.with(|v| v.as_pointer()) ) , ) }   ))) ;
         let __begin1 : Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_ > = Rc::new(RefCell::new(  { std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1_::begin_6 ( LvalueRef::bind((__range1 ).clone()) , ) }   )) ;
         let __end1 : Value<std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char___int____1___Iterator_true_ > = Rc::new(RefCell::new(  { std_ranges_elements_view_std_ranges_ref_view_std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int______1_::end_10 ( LvalueRef::bind((__range1 ).clone()) , ) }   )) ;
         'loop_: while !({
-            operator_eq_281(
+            operator_eq_248(
                 LvalueRef::bind(__begin1.as_pointer()),
                 LvalueRef::bind(__end1.as_pointer()),
             )
@@ -15644,10 +15544,10 @@ pub fn test_c_3_309() {
         {
             temporary!(
                 __tmp_211 = Rc::new(RefCell::new({
-                    std_ranges_views__Elements_1_ :: operator_call_1_class_std_map_class_std_basic_string_char___int__ref ( LvalueRef::bind(values_291.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( m .as_pointer() ) , )
+                    std_ranges_views__Elements_1_ :: operator_call_1_class_std_map_class_std_basic_string_char___int__ref ( LvalueRef::bind(values_258.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( m .as_pointer() ) , )
                 }))
             );
-            show_301(RvalueRef::bind(__tmp_211.as_pointer()))
+            show_268(RvalueRef::bind(__tmp_211.as_pointer()))
         }
     };
     object!(pr, CxxVector<(Value<i32>, Value<Vec<i8>>)>, |pr| {
@@ -15689,13 +15589,13 @@ pub fn test_c_3_309() {
         {
             temporary!(
                 __tmp_213 = Rc::new(RefCell::new({
-                    operator_bitor_199(
+                    operator_bitor_166(
                         LvalueRef::bind(pr.as_pointer()),
-                        LvalueRef::bind(elements_289.with(|v| v.as_pointer())),
+                        LvalueRef::bind(elements_256.with(|v| v.as_pointer())),
                     )
                 }))
             );
-            show_302(RvalueRef::bind(__tmp_213.as_pointer()))
+            show_269(RvalueRef::bind(__tmp_213.as_pointer()))
         }
     };
     object!(
@@ -15712,16 +15612,16 @@ pub fn test_c_3_309() {
                     temporary!(
                         __tmp_215 = Rc::new(RefCell::new({
                             temporary!(__tmp_216 = Rc::new(RefCell::new(2)));
-                            std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ :: operator_call_1_int ( LvalueRef::bind(field_ptr!(take_241.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_216.as_pointer() ) , )
+                            std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ :: operator_call_1_int ( LvalueRef::bind(field_ptr!(take_208.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_216.as_pointer() ) , )
                         }))
                     );
-                    operator_bitor_200(
+                    operator_bitor_167(
                         LvalueRef::bind(sp.as_pointer()),
                         RvalueRef::bind(__tmp_215.as_pointer()),
                     )
                 }))
             );
-            show_303(RvalueRef::bind(__tmp_214.as_pointer()))
+            show_270(RvalueRef::bind(__tmp_214.as_pointer()))
         }
     };
     {
@@ -15731,7 +15631,7 @@ pub fn test_c_3_309() {
         {
             temporary!(
                 __tmp_217 = Rc::new(RefCell::new({
-                    let __object = counted_272.with(|v| v.as_pointer());
+                    let __object = counted_239.with(|v| v.as_pointer());
                     temporary!(__tmp_218, {
                         let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
                         Addition::addition(
@@ -15744,7 +15644,7 @@ pub fn test_c_3_309() {
                     std_ranges_views__Counted :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_218.as_pointer()) , 2_i64 , )
                 }))
             );
-            show_303(RvalueRef::bind(__tmp_217.as_pointer()))
+            show_270(RvalueRef::bind(__tmp_217.as_pointer()))
         }
     };
     let c: Value<std_ranges_iota_view_int__int_> = Rc::new(RefCell::new({
@@ -15757,15 +15657,15 @@ pub fn test_c_3_309() {
                     temporary!(__tmp_221 = Rc::new(RefCell::new(0)));
                     temporary!(__tmp_222 = Rc::new(RefCell::new(5)));
                     std_ranges_views__Iota::operator_call_2_int_int(
-                        LvalueRef::bind(iota_177.with(|v| v.as_pointer())),
+                        LvalueRef::bind(iota_144.with(|v| v.as_pointer())),
                         RvalueRef::bind(__tmp_221.as_pointer()),
                         RvalueRef::bind(__tmp_222.as_pointer()),
                     )
                 }))
             );
-            operator_bitor_201(
+            operator_bitor_168(
                 RvalueRef::bind(__tmp_220.as_pointer()),
-                LvalueRef::bind(common_274.with(|v| v.as_pointer())),
+                LvalueRef::bind(common_241.with(|v| v.as_pointer())),
             )
         }
     }));
@@ -15773,7 +15673,7 @@ pub fn test_c_3_309() {
         {
             let mut __tmp_223 = {
                 {
-                    accumulate_311(
+                    accumulate_278(
                         { std_ranges_iota_view_int__int_::begin(LvalueRef::bind(c.as_pointer())) },
                         { std_ranges_iota_view_int__int_::end_9(LvalueRef::bind(c.as_pointer())) },
                         0,
@@ -15787,7 +15687,7 @@ pub fn test_c_3_309() {
         }
     };
 }
-pub fn test_c_4_312() {
+pub fn test_c_4_279() {
     object!(v, CxxVector<i32>, |v| CxxVector::construct(
         v.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -15801,17 +15701,17 @@ pub fn test_c_4_312() {
     {
         let __v: Value<RandomAccessIterator<i32>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        std_ranges___sort_fn :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int______ref_struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(sort_127.with(|v| v.as_pointer()) ) , __v.as_pointer() , LvalueRef ::bind ( sub .as_pointer() ) , <std_ranges_less >::default() , <std_identity >::default() , ) ;
+        std_ranges___sort_fn :: operator_call_2_class_std_ranges_subrange_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int______ref_struct_std_ranges_less_struct_std_identity ( LvalueRef::bind(sort_94.with(|v| v.as_pointer()) ) , __v.as_pointer() , LvalueRef ::bind ( sub .as_pointer() ) , <std_ranges_less >::default() , <std_identity >::default() , ) ;
     };
     {
-        show_304(LvalueRef::bind(v.as_pointer()))
+        show_271(LvalueRef::bind(v.as_pointer()))
     };
-    let __decomp_313 : Value<std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ > = Rc::new(RefCell::new(( *sub.borrow()  ).clone() )) ;
+    let __decomp_280 : Value<std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ > = Rc::new(RefCell::new(( *sub.borrow()  ).clone() )) ;
     object!(b, RandomAccessIterator<i32>, |b| ({
-        get_105(b.clone(), RvalueRef::bind(__decomp_313.as_pointer()))
+        get_72(b.clone(), RvalueRef::bind(__decomp_280.as_pointer()))
     }));
     object!(e, RandomAccessIterator<i32>, |e| ({
-        get_106(e.clone(), RvalueRef::bind(__decomp_313.as_pointer()))
+        get_73(e.clone(), RvalueRef::bind(__decomp_280.as_pointer()))
     }));
     {
         {
@@ -15841,7 +15741,7 @@ pub fn test_c_4_312() {
                     let mut __tmp_230 = {
                         ({
                             std_ranges___access__Size::operator_call_2_class_std_vector_int__ref(
-                                LvalueRef::bind(size_25.with(|v| v.as_pointer())),
+                                LvalueRef::bind(size_14.with(|v| v.as_pointer())),
                                 LvalueRef::bind(v.as_pointer()),
                             )
                         }) as u64
@@ -15852,7 +15752,7 @@ pub fn test_c_4_312() {
                 {
                     {
                         std_ranges___access__Empty::operator_call_2_class_std_vector_int__ref(
-                            LvalueRef::bind(empty_26.with(|v| v.as_pointer())),
+                            LvalueRef::bind(empty_15.with(|v| v.as_pointer())),
                             LvalueRef::bind(v.as_pointer()),
                         )
                     }
@@ -15866,7 +15766,7 @@ pub fn test_c_4_312() {
             {
                 ({
                     std_ranges___access__Data::operator_call_2_class_std_vector_int__ref(
-                        LvalueRef::bind(data_27.with(|v| v.as_pointer())),
+                        LvalueRef::bind(data_16.with(|v| v.as_pointer())),
                         LvalueRef::bind(v.as_pointer()),
                     )
                 })
@@ -15887,15 +15787,15 @@ pub fn test_c_4_312() {
         let __v: Value<RandomAccessIterator<i32>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_ranges___reverse_fn::operator_call_2_class_std_vector_int__ref(
-            LvalueRef::bind(reverse_123.with(|v| v.as_pointer())),
+            LvalueRef::bind(reverse_90.with(|v| v.as_pointer())),
             __v.as_pointer(),
             LvalueRef::bind(v.as_pointer()),
         );
     };
     {
-        show_304(LvalueRef::bind(v.as_pointer()))
+        show_271(LvalueRef::bind(v.as_pointer()))
     };
-    let res : Value<std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ > = Rc::new(RefCell::new(  { std_ranges___remove_if_fn :: operator_call_2_class_std_vector_int__ref_struct_std_identity_class__lambda_at_ranges_library_cpp_99_30_ ( LvalueRef::bind(remove_if_122.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( v .as_pointer() ) , FnPtr::<fn(i32 ,) -> bool >::new ( | mut x : i32 , | -> bool { { return   x < 3   ;
+    let res : Value<std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_ > = Rc::new(RefCell::new(  { std_ranges___remove_if_fn :: operator_call_2_class_std_vector_int__ref_struct_std_identity_class__lambda_at_ranges_library_cpp_99_30_ ( LvalueRef::bind(remove_if_89.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( v .as_pointer() ) , FnPtr::<fn(i32 ,) -> bool >::new ( | mut x : i32 , | -> bool { { return   x < 3   ;
 } } ) , <std_identity >::default() , ) }   )) ;
     {
         temporary!(__tmp_234: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -15905,7 +15805,7 @@ pub fn test_c_4_312() {
         CxxVector::erase_range((v .as_pointer() ).bind_lvalue(), (temporary!(__tmp_233, Constructor::construct( __tmp_233.as_pointer() , ((temporary!(__tmp_234,   { std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::begin_8 ( LvalueRef::bind(res .as_pointer() ) , __tmp_234.as_pointer() , ) }   )).bind_lvalue_const(),)) )).bind_parameter_object(), (temporary!(__tmp_235, Constructor::construct( __tmp_235.as_pointer() , ((temporary!(__tmp_236,   { std_ranges_subrange___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_______gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int_____std_ranges_subrange_kind_sized_::end ( LvalueRef::bind(res .as_pointer() ) , __tmp_236.as_pointer() , ) }   )).bind_lvalue_const(),)) )).bind_parameter_object())
     };
     {
-        show_304(LvalueRef::bind(v.as_pointer()))
+        show_271(LvalueRef::bind(v.as_pointer()))
     };
     {
         temporary!(__tmp_237: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -15915,7 +15815,7 @@ pub fn test_c_4_312() {
             {
                 temporary!(__tmp_237 = Rc::new(RefCell::new(7)));
                 std_ranges___fill_fn::operator_call_2_int_class_std_vector_int__ref(
-                    LvalueRef::bind(fill_99.with(|v| v.as_pointer())),
+                    LvalueRef::bind(fill_66.with(|v| v.as_pointer())),
                     __v.as_pointer(),
                     LvalueRef::bind(v.as_pointer()),
                     LvalueRef::bind(__tmp_237.as_pointer()),
@@ -15924,7 +15824,7 @@ pub fn test_c_4_312() {
         }
     };
     {
-        show_304(LvalueRef::bind(v.as_pointer()))
+        show_271(LvalueRef::bind(v.as_pointer()))
     };
     object!(o, CxxVector<i32>, |o| CxxVector::construct(
         o.clone(),
@@ -15933,25 +15833,25 @@ pub fn test_c_4_312() {
     {
         temporary!(__tmp_238: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __object = transform_121.with(|v| v.as_pointer());
+            let __object = transform_88.with(|v| v.as_pointer());
             temporary!(__tmp_238 = Rc::new(RefCell::new((*o.borrow()).begin())));
             std_ranges___transform_fn :: operator_call_2_class_std_vector_int__ref_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____class__lambda_at_ranges_library_cpp_105_30__struct_std_identity ( LvalueRef::bind(__object) , LvalueRef ::bind ( v .as_pointer() ) , ParameterObject::bind(__tmp_238.as_pointer()) , FnPtr::<fn(i32 ,) -> i32 >::new ( | mut x : i32 , | -> i32 { { return   x + 1   ;
 } } ) , <std_identity >::default() , )
         }
     };
     {
-        show_304(LvalueRef::bind(o.as_pointer()))
+        show_271(LvalueRef::bind(o.as_pointer()))
     };
     {
         temporary!(__tmp_239: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __object = transform_121.with(|v| v.as_pointer());
+            let __object = transform_88.with(|v| v.as_pointer());
             temporary!(__tmp_239 = Rc::new(RefCell::new((*o.borrow()).begin())));
             std_ranges___transform_fn :: operator_call_4_class_std_vector_int__ref_class_std_vector_int__ref_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int____struct_std_plus_void__struct_std_identity_struct_std_identity ( LvalueRef::bind(__object) , LvalueRef ::bind ( v .as_pointer() ) , LvalueRef ::bind ( o .as_pointer() ) , ParameterObject::bind(__tmp_239.as_pointer()) , <std_plus_void_ >::default() , <std_identity >::default() , <std_identity >::default() , )
         }
     };
     {
-        show_304(LvalueRef::bind(o.as_pointer()))
+        show_271(LvalueRef::bind(o.as_pointer()))
     };
     {
         match (
@@ -15960,7 +15860,7 @@ pub fn test_c_4_312() {
                     {
                         let mut __tmp_243 = {
                             {
-                                std_ranges___equal_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_struct_std_ranges_equal_to_struct_std_identity_struct_std_identity ( LvalueRef::bind(equal_97.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( v .as_pointer() ) , LvalueRef ::bind ( o .as_pointer() ) , <std_ranges_equal_to >::default() , <std_identity >::default() , <std_identity >::default() , )
+                                std_ranges___equal_fn :: operator_call_2_class_std_vector_int__ref_class_std_vector_int__ref_struct_std_ranges_equal_to_struct_std_identity_struct_std_identity ( LvalueRef::bind(equal_64.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( v .as_pointer() ) , LvalueRef ::bind ( o .as_pointer() ) , <std_ranges_equal_to >::default() , <std_identity >::default() , <std_identity >::default() , )
                             }
                         };
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_243));
@@ -15968,7 +15868,7 @@ pub fn test_c_4_312() {
                     },
                     {
                         {
-                            std_ranges___any_of_fn :: operator_call_2_class_std_vector_int__ref_struct_std_identity_class__lambda_at_ranges_library_cpp_109_47_ ( LvalueRef::bind(any_of_118.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( v .as_pointer() ) , FnPtr::<fn(i32 ,) -> bool >::new ( | mut x : i32 , | -> bool { { return   x == 7   ;
+                            std_ranges___any_of_fn :: operator_call_2_class_std_vector_int__ref_struct_std_identity_class__lambda_at_ranges_library_cpp_109_47_ ( LvalueRef::bind(any_of_85.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( v .as_pointer() ) , FnPtr::<fn(i32 ,) -> bool >::new ( | mut x : i32 , | -> bool { { return   x == 7   ;
 } } ) , <std_identity >::default() , )
                         }
                     },
@@ -15980,7 +15880,7 @@ pub fn test_c_4_312() {
                 },
                 {
                     {
-                        std_ranges___all_of_fn :: operator_call_2_class_std_vector_int__ref_struct_std_identity_class__lambda_at_ranges_library_cpp_110_29_ ( LvalueRef::bind(all_of_117.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( o .as_pointer() ) , FnPtr::<fn(i32 ,) -> bool >::new ( | mut x : i32 , | -> bool { { return   x > 14   ;
+                        std_ranges___all_of_fn :: operator_call_2_class_std_vector_int__ref_struct_std_identity_class__lambda_at_ranges_library_cpp_110_29_ ( LvalueRef::bind(all_of_84.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( o .as_pointer() ) , FnPtr::<fn(i32 ,) -> bool >::new ( | mut x : i32 , | -> bool { { return   x > 14   ;
 } } ) , <std_identity >::default() , )
                     }
                 },
@@ -15992,7 +15892,7 @@ pub fn test_c_4_312() {
             },
             {
                 {
-                    std_ranges___none_of_fn :: operator_call_2_class_std_vector_int__ref_struct_std_identity_class__lambda_at_ranges_library_cpp_111_30_ ( LvalueRef::bind(none_of_119.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( o .as_pointer() ) , FnPtr::<fn(i32 ,) -> i32 >::new ( | mut x : i32 , | -> i32 { { return x ;
+                    std_ranges___none_of_fn :: operator_call_2_class_std_vector_int__ref_struct_std_identity_class__lambda_at_ranges_library_cpp_111_30_ ( LvalueRef::bind(none_of_86.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( o .as_pointer() ) , FnPtr::<fn(i32 ,) -> i32 >::new ( | mut x : i32 , | -> i32 { { return x ;
 } } ) , <std_identity >::default() , )
                 }
             },
@@ -16017,7 +15917,7 @@ pub fn test_c_4_312() {
             (u.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_247, {
                 temporary!(__tmp_248 = Rc::new(RefCell::new(3)));
-                make_unique_153(
+                make_unique_120(
                     __tmp_247.as_pointer(),
                     RvalueRef::bind(__tmp_248.as_pointer()),
                 )
@@ -16032,7 +15932,7 @@ pub fn test_c_4_312() {
             (u.as_pointer()).bind_lvalue(),
             (temporary!(__tmp_249, {
                 temporary!(__tmp_250 = Rc::new(RefCell::new(1)));
-                make_unique_153(
+                make_unique_120(
                     __tmp_249.as_pointer(),
                     RvalueRef::bind(__tmp_250.as_pointer()),
                 )
@@ -16043,7 +15943,7 @@ pub fn test_c_4_312() {
     {
         let __v: Value<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        std_ranges___sort_fn :: operator_call_2_class_std_vector_class_std_unique_ptr_int____ref_struct_std_ranges_less_class__lambda_at_ranges_library_cpp_115_18_ ( LvalueRef::bind(sort_127.with(|v| v.as_pointer()) ) , __v.as_pointer() , LvalueRef ::bind ( u .as_pointer() ) , <std_ranges_less >::default() , lambda! ( Generic , { } , | x: LvalueRef<std_unique_ptr_int__std_default_delete_int__ >, | -> i32 { let x = x.as_pointer(); return  (  { std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind((x ).clone()) , ) }   ).as_pointer().read()  ;
+        std_ranges___sort_fn :: operator_call_2_class_std_vector_class_std_unique_ptr_int____ref_struct_std_ranges_less_class__lambda_at_ranges_library_cpp_115_18_ ( LvalueRef::bind(sort_94.with(|v| v.as_pointer()) ) , __v.as_pointer() , LvalueRef ::bind ( u .as_pointer() ) , <std_ranges_less >::default() , lambda! ( Generic , { } , | x: LvalueRef<std_unique_ptr_int__std_default_delete_int__ >, | -> i32 { let x = x.as_pointer(); return  (  { std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind((x ).clone()) , ) }   ).as_pointer().read()  ;
 } , | x: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__ >>, | -> i32 { let x = x.const_cast(); return  (  { std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind((x ).clone()) , ) }   ).as_pointer().read()  ;
 } ) , ) ;
     };
@@ -16071,16 +15971,16 @@ pub fn test_c_4_312() {
                                     )
                                 ))
                             );
-                            std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Transform_ :: operator_call_1_class__lambda_at_ranges_library_cpp_116_26_ ( LvalueRef::bind(field_ptr!(transform_226.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_253.as_pointer() ) , )
+                            std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Transform_ :: operator_call_1_class__lambda_at_ranges_library_cpp_116_26_ ( LvalueRef::bind(field_ptr!(transform_193.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_253.as_pointer() ) , )
                         }))
                     );
-                    operator_bitor_202(
+                    operator_bitor_169(
                         LvalueRef::bind(u.as_pointer()),
                         RvalueRef::bind(__tmp_252.as_pointer()),
                     )
                 }))
             );
-            show_305(RvalueRef::bind(__tmp_251.as_pointer()))
+            show_272(RvalueRef::bind(__tmp_251.as_pointer()))
         }
     };
     let mut t: i32 = {
@@ -16098,7 +15998,7 @@ pub fn test_c_4_312() {
                     .bind_parameter_object(),)
                 )
             );
-            std_ranges___min_fn :: operator_call_2_class_std_vector_int__struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(min_112.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( __tmp_254.as_pointer() ) , <std_ranges_less >::default() , <std_identity >::default() , )
+            std_ranges___min_fn :: operator_call_2_class_std_vector_int__struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(min_79.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( __tmp_254.as_pointer() ) , <std_ranges_less >::default() , <std_identity >::default() , )
         }
     };
     {
@@ -16111,7 +16011,7 @@ pub fn test_c_4_312() {
             },)
             {
                 (__tmp_255,) => {
-                    __tmp_255.with_mut(|__v: &mut Stream| __v.put(   { temporary!(__tmp_256 = Rc::new(RefCell::new(CxxInitializerList::new( temporary!(__tmp_257 = Rc::new(RefCell::new(Box::<[_]>::from( [ 3 , 8 , ] ) ))).decay()  , 2) ))); std_ranges___max_fn :: operator_call_3_int_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(max_129.with(|v| v.as_pointer()) ) , ParameterObject::bind(__tmp_256.as_pointer()) , <std_ranges_less >::default() , <std_identity >::default() , ) }    ));
+                    __tmp_255.with_mut(|__v: &mut Stream| __v.put(   { temporary!(__tmp_256 = Rc::new(RefCell::new(CxxInitializerList::new( temporary!(__tmp_257 = Rc::new(RefCell::new(Box::<[_]>::from( [ 3 , 8 , ] ) ))).decay()  , 2) ))); std_ranges___max_fn :: operator_call_3_int_struct_std_identity_struct_std_ranges_less ( LvalueRef::bind(max_96.with(|v| v.as_pointer()) ) , ParameterObject::bind(__tmp_256.as_pointer()) , <std_ranges_less >::default() , <std_identity >::default() , ) }    ));
                 }
             };
             {
@@ -16128,20 +16028,20 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_c_1_306()
+        test_c_1_273()
     };
     {
-        test_c_2_308()
+        test_c_2_275()
     };
     {
-        test_c_3_309()
+        test_c_3_276()
     };
     {
-        test_c_4_312()
+        test_c_4_279()
     };
     return 0;
 }
-pub fn sort_124(
+pub fn sort_91(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
     comp: FnPtr<Generic>,
@@ -16167,7 +16067,7 @@ pub fn sort_124(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            stable_sort_generic_314(
+            stable_sort_generic_281(
                 ParameterObject::bind(__tmp_258.as_pointer()),
                 ParameterObject::bind(__tmp_259.as_pointer()),
                 { (*comp.borrow()).copy_from() },
@@ -16175,7 +16075,7 @@ pub fn sort_124(
         }
     };
 }
-pub fn sort_125(
+pub fn sort_92(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     comp: FnPtr<Generic>,
@@ -16201,7 +16101,7 @@ pub fn sort_125(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            stable_sort_generic_315(
+            stable_sort_generic_282(
                 ParameterObject::bind(__tmp_260.as_pointer()),
                 ParameterObject::bind(__tmp_261.as_pointer()),
                 { (*comp.borrow()).copy_from() },
@@ -16209,7 +16109,7 @@ pub fn sort_125(
         }
     };
 }
-pub fn sort_126(
+pub fn sort_93(
     first: ParameterObject<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__>>,
     last: ParameterObject<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__>>,
     comp: FnPtr<Generic>,
@@ -16235,7 +16135,7 @@ pub fn sort_126(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            stable_sort_generic_316(
+            stable_sort_generic_283(
                 ParameterObject::bind(__tmp_262.as_pointer()),
                 ParameterObject::bind(__tmp_263.as_pointer()),
                 { (*comp.borrow()).copy_from() },
@@ -16243,7 +16143,7 @@ pub fn sort_126(
         }
     };
 }
-pub fn stable_sort_generic_314(
+pub fn stable_sort_generic_281(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
     comp: FnPtr<Generic>,
@@ -16290,7 +16190,7 @@ pub fn stable_sort_generic_314(
         )
     };
 }
-pub fn stable_sort_generic_315(
+pub fn stable_sort_generic_282(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     comp: FnPtr<Generic>,
@@ -16337,7 +16237,7 @@ pub fn stable_sort_generic_315(
         )
     };
 }
-pub fn stable_sort_generic_316(
+pub fn stable_sort_generic_283(
     first: ParameterObject<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__>>,
     last: ParameterObject<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__>>,
     comp: FnPtr<Generic>,
@@ -16389,7 +16289,7 @@ pub fn stable_sort_generic_316(
         )
     };
 }
-pub fn accumulate_311(
+pub fn accumulate_278(
     first: std_ranges_iota_view_int__int___Iterator,
     last: std_ranges_iota_view_int__int___Iterator,
     mut init: i32,
@@ -16397,7 +16297,7 @@ pub fn accumulate_311(
     let first: Value<std_ranges_iota_view_int__int___Iterator> = Rc::new(RefCell::new(first));
     let last: Value<std_ranges_iota_view_int__int___Iterator> = Rc::new(RefCell::new(last));
     'loop_: while !({
-        operator_eq_173(
+        operator_eq_140(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -16416,61 +16316,61 @@ pub fn accumulate_311(
     }
     return init;
 }
-pub fn ref_208(object: LvalueRef<FnPtr<fn(i32) -> bool>>) -> Ptr<FnPtr<fn(i32) -> bool>> {
+pub fn ref_175(object: LvalueRef<FnPtr<fn(i32) -> bool>>) -> Ptr<FnPtr<fn(i32) -> bool>> {
     let object = object.as_pointer();
     return ((object).clone()).bind_lvalue().as_pointer();
 }
-pub fn ref_210(object: LvalueRef<FnPtr<Generic>>) -> Ptr<FnPtr<Generic>> {
+pub fn ref_177(object: LvalueRef<FnPtr<Generic>>) -> Ptr<FnPtr<Generic>> {
     let object = object.as_pointer();
     return ((object).clone()).bind_lvalue().as_pointer();
 }
-pub fn cref_250(object: LvalueRef<Const<FnPtr<fn(i32) -> bool>>>) -> Ptr<FnPtr<fn(i32) -> bool>> {
+pub fn cref_217(object: LvalueRef<Const<FnPtr<fn(i32) -> bool>>>) -> Ptr<FnPtr<fn(i32) -> bool>> {
     let object = object.const_cast();
     return ((object).clone()).bind_lvalue_const().const_cast();
 }
-pub fn reference_wrapper_operator_Call_65(
+pub fn reference_wrapper_operator_Call_32(
     wrapper: LvalueRef<Const<Ptr<FnPtr<fn(i32) -> bool>>>>,
     args: RvalueRef<i32>,
 ) -> bool {
     let wrapper = wrapper.const_cast();
     let args = args.as_pointer();
     return {
-        __invoke_66(
+        __invoke_33(
             LvalueRef::bind({ (*wrapper.upgrade().deref()).clone() }),
             RvalueRef::bind((args).clone()),
         )
     };
 }
-pub fn reference_wrapper_operator_Call_71(
+pub fn reference_wrapper_operator_Call_38(
     wrapper: LvalueRef<Const<Ptr<FnPtr<fn(i32) -> bool>>>>,
     args: LvalueRef<i32>,
 ) -> bool {
     let wrapper = wrapper.const_cast();
     let args = args.as_pointer();
     return {
-        __invoke_72(
+        __invoke_39(
             LvalueRef::bind({ (*wrapper.upgrade().deref()).clone() }),
             LvalueRef::bind((args).clone()),
         )
     };
 }
-pub fn reference_wrapper_operator_Call_75(
+pub fn reference_wrapper_operator_Call_42(
     wrapper: LvalueRef<Const<Ptr<FnPtr<Generic>>>>,
     args: LvalueRef<(Value<Vec<i8>>, Value<i32>)>,
 ) -> bool {
     let wrapper = wrapper.const_cast();
     let args = args.as_pointer();
     return {
-        __invoke_76(
+        __invoke_43(
             LvalueRef::bind({ (*wrapper.upgrade().deref()).clone() }),
             LvalueRef::bind((args).clone()),
         )
     };
 }
-pub fn to_address_167(mut p: Ptr<i32>) -> Ptr<i32> {
+pub fn to_address_134(mut p: Ptr<i32>) -> Ptr<i32> {
     return p;
 }
-pub fn __normal_iterator_operator_Spaceship_216(
+pub fn __normal_iterator_operator_Spaceship_183(
     a: LvalueRef<Const<RandomAccessIterator<P>>>,
     b: LvalueRef<Const<RandomAccessIterator<P>>>,
 ) -> libcc2rs::StrongOrdering {
@@ -16489,7 +16389,7 @@ pub fn __normal_iterator_operator_Spaceship_216(
         &(0_isize),
     ));
 }
-pub fn __normal_iterator_operator_Spaceship_221(
+pub fn __normal_iterator_operator_Spaceship_188(
     a: LvalueRef<Const<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__>>>,
     b: LvalueRef<Const<RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__>>>,
 ) -> libcc2rs::StrongOrdering {
@@ -16508,7 +16408,7 @@ pub fn __normal_iterator_operator_Spaceship_221(
         &(0_isize),
     ));
 }
-pub fn __normal_iterator_operator_Spaceship_284(
+pub fn __normal_iterator_operator_Spaceship_251(
     a: LvalueRef<Const<RandomAccessIterator<(Value<i32>, Value<Vec<i8>>)>>>,
     b: LvalueRef<Const<RandomAccessIterator<(Value<i32>, Value<Vec<i8>>)>>>,
 ) -> libcc2rs::StrongOrdering {
@@ -16527,59 +16427,59 @@ pub fn __normal_iterator_operator_Spaceship_284(
         &(0_isize),
     ));
 }
-pub fn __normal_iterator_std___to_address_271(
+pub fn __normal_iterator_std___to_address_238(
     it: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> Ptr<i32> {
     let it = it.const_cast();
     return (Indirection::indirection(((it).clone()).bind_lvalue_const())).as_pointer();
 }
-pub fn raw_address_317(object: LvalueRef<RandomAccessIterator<i32>>) -> AnyPtr {
+pub fn raw_address_284(object: LvalueRef<RandomAccessIterator<i32>>) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_318(
+pub fn raw_address_285(
     object: LvalueRef<std___cpp2rust_optional_storage_std_ranges_iota_view_int__std_unreachable_sentinel_t___Iterator_ >,
 ) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn raw_address_319(
+pub fn raw_address_286(
     object: LvalueRef<std___cpp2rust_optional_storage_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ >,
 ) -> AnyPtr {
     let object = object.as_pointer();
     return (object).to_any();
 }
-pub fn construct_at_155(
+pub fn construct_at_122(
     mut location: Ptr<RandomAccessIterator<i32>>,
     args: RvalueRef<RandomAccessIterator<i32>>,
 ) -> Ptr<RandomAccessIterator<i32>> {
     let args = args.as_pointer();
     {
         return {
-            let __p = ({ raw_address_317(LvalueRef::bind((location).clone())) })
+            let __p = ({ raw_address_284(LvalueRef::bind((location).clone())) })
                 .reinterpret_cast::<RandomAccessIterator<i32>>();
             Constructor::construct(__p.clone(), (((args).clone()).bind_rvalue(),));
             __p
         };
     }
     panic!("ub: non-void function does not return a value")
-}pub fn construct_at_205 ( mut location : Ptr< std___cpp2rust_optional_storage_std_ranges_iota_view_int__std_unreachable_sentinel_t___Iterator_ > , args_1: LvalueRef<Const<std_in_place_t >>, args_2: LvalueRef<Const<std_ranges_iota_view_int___Iterator >>, ) -> Ptr< std___cpp2rust_optional_storage_std_ranges_iota_view_int__std_unreachable_sentinel_t___Iterator_ >{
+}pub fn construct_at_172 ( mut location : Ptr< std___cpp2rust_optional_storage_std_ranges_iota_view_int__std_unreachable_sentinel_t___Iterator_ > , args_1: LvalueRef<Const<std_in_place_t >>, args_2: LvalueRef<Const<std_ranges_iota_view_int___Iterator >>, ) -> Ptr< std___cpp2rust_optional_storage_std_ranges_iota_view_int__std_unreachable_sentinel_t___Iterator_ >{
     let args_1 = args_1.const_cast();
     let args_2 = args_2.const_cast();
     {
         return {
-            let __p = (  { raw_address_318 ( LvalueRef ::bind ( (location ).clone() ) , ) }   ).reinterpret_cast::<std___cpp2rust_optional_storage_std_ranges_iota_view_int__std_unreachable_sentinel_t___Iterator_ >();
+            let __p = (  { raw_address_285 ( LvalueRef ::bind ( (location ).clone() ) , ) }   ).reinterpret_cast::<std___cpp2rust_optional_storage_std_ranges_iota_view_int__std_unreachable_sentinel_t___Iterator_ >();
             std___cpp2rust_optional_storage_std_ranges_iota_view_int__std_unreachable_sentinel_t___Iterator_::constructor_2_1(__p.clone(), {  *args_1.upgrade().deref()   }, LvalueRef::bind((args_2 ).clone() )) ;
             __p
         };
     }
     panic!("ub: non-void function does not return a value")
-}pub fn construct_at_206 ( mut location : Ptr< std___cpp2rust_optional_storage_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ > , args_1: LvalueRef<Const<std_in_place_t >>, args_2: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ >>, ) -> Ptr< std___cpp2rust_optional_storage_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ >{
+}pub fn construct_at_173 ( mut location : Ptr< std___cpp2rust_optional_storage_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ > , args_1: LvalueRef<Const<std_in_place_t >>, args_2: LvalueRef<Const<std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false_ >>, ) -> Ptr< std___cpp2rust_optional_storage_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ >{
     let args_1 = args_1.const_cast();
     let args_2 = args_2.const_cast();
     {
         return {
-            let __p = (  { raw_address_319 ( LvalueRef ::bind ( (location ).clone() ) , ) }   ).reinterpret_cast::<std___cpp2rust_optional_storage_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ >();
+            let __p = (  { raw_address_286 ( LvalueRef ::bind ( (location ).clone() ) , ) }   ).reinterpret_cast::<std___cpp2rust_optional_storage_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__ >();
             std___cpp2rust_optional_storage_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___false__::constructor_2_1(__p.clone(), {  *args_1.upgrade().deref()   }, LvalueRef::bind((args_2 ).clone() )) ;
             __p
         };
@@ -16756,19 +16656,6 @@ impl Constructor<(RvalueRef<Self>,)> for P {
         P::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_deque_int__std_allocator_int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_deque_int__std_allocator_int__::copy_assign is never defined")
@@ -16793,139 +16680,106 @@ impl CopyAssignable for std_ranges___detail___non_propagating_cache___gnu_cxx___
 impl MoveAssignable for std_ranges___detail___non_propagating_cache___gnu_cxx___normal_iterator_std_vector_int__std_allocator_int___ptr__std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int______ { fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_ranges___detail___non_propagating_cache___gnu_cxx___normal_iterator_std_vector_int__std_allocator_int___ptr__std_vector_std_vector_int__std_allocator_int____std_allocator_std_vector_int__std_allocator_int______::move_assign is never defined") } }
 pub fn __cpp2rust_init_globals() {
     let _ = in_place_0.with(|_| ());
-    let _ = in_place_index_1.with(|_| ());
-    let _ = swap_2.with(|_| ());
-    let _ = default_sentinel_3.with(|_| ());
-    let _ = iter_move_4.with(|_| ());
-    let _ = iter_swap_5.with(|_| ());
-    let _ = unreachable_sentinel_7.with(|_| ());
-    let _ = disable_sized_range_13.with(|_| ());
-    let _ = disable_sized_range_14.with(|_| ());
-    let _ = disable_sized_range_15.with(|_| ());
-    let _ = disable_sized_range_16.with(|_| ());
-    let _ = disable_sized_range_17.with(|_| ());
-    let _ = disable_sized_range_18.with(|_| ());
-    let _ = disable_sized_range_19.with(|_| ());
-    let _ = disable_sized_range_20.with(|_| ());
-    let _ = enable_borrowed_range_21.with(|_| ());
-    let _ = enable_borrowed_range_22.with(|_| ());
-    let _ = begin_23.with(|_| ());
-    let _ = end_24.with(|_| ());
-    let _ = size_25.with(|_| ());
-    let _ = empty_26.with(|_| ());
-    let _ = data_27.with(|_| ());
-    let _ = enable_view_28.with(|_| ());
-    let _ = enable_view_29.with(|_| ());
-    let _ = enable_view_30.with(|_| ());
-    let _ = enable_view_31.with(|_| ());
-    let _ = enable_view_32.with(|_| ());
-    let _ = enable_view_33.with(|_| ());
-    let _ = enable_view_34.with(|_| ());
-    let _ = enable_view_35.with(|_| ());
-    let _ = enable_view_36.with(|_| ());
-    let _ = enable_view_37.with(|_| ());
-    let _ = enable_view_38.with(|_| ());
-    let _ = enable_view_39.with(|_| ());
-    let _ = enable_view_40.with(|_| ());
-    let _ = enable_view_41.with(|_| ());
-    let _ = enable_view_42.with(|_| ());
-    let _ = enable_view_43.with(|_| ());
-    let _ = enable_view_44.with(|_| ());
-    let _ = enable_view_45.with(|_| ());
-    let _ = enable_view_46.with(|_| ());
-    let _ = enable_view_47.with(|_| ());
-    let _ = enable_view_48.with(|_| ());
-    let _ = enable_view_49.with(|_| ());
-    let _ = advance_50.with(|_| ());
-    let _ = distance_51.with(|_| ());
-    let _ = next_52.with(|_| ());
-    let _ = prev_53.with(|_| ());
-    let _ = __is_normal_iterator_96.with(|_| ());
-    let _ = equal_97.with(|_| ());
-    let _ = fill_n_98.with(|_| ());
-    let _ = fill_99.with(|_| ());
-    let _ = _S_store_size_100.with(|_| ());
-    let _ = _S_store_size_101.with(|_| ());
-    let _ = _S_store_size_102.with(|_| ());
-    let _ = find_107.with(|_| ());
-    let _ = find_if_109.with(|_| ());
-    let _ = find_if_not_110.with(|_| ());
-    let _ = search_111.with(|_| ());
-    let _ = min_112.with(|_| ());
-    let _ = all_of_117.with(|_| ());
-    let _ = any_of_118.with(|_| ());
-    let _ = none_of_119.with(|_| ());
-    let _ = count_if_120.with(|_| ());
-    let _ = transform_121.with(|_| ());
-    let _ = remove_if_122.with(|_| ());
-    let _ = reverse_123.with(|_| ());
-    let _ = sort_127.with(|_| ());
-    let _ = is_sorted_128.with(|_| ());
-    let _ = max_129.with(|_| ());
-    let _ = max_element_130.with(|_| ());
-    let _ = minmax_element_131.with(|_| ());
-    let _ = trivial__157.with(|_| ());
-    let _ = cpp2rust_is_trivial_optional_158.with(|_| ());
-    let _ = dynamic_extent_166.with(|_| ());
-    let _ = __is_span_169.with(|_| ());
-    let _ = __is_span_170.with(|_| ());
-    let _ = __is_span_171.with(|_| ());
-    let _ = empty_175.with(|_| ());
-    let _ = single_176.with(|_| ());
-    let _ = iota_177.with(|_| ());
-    let _ = _S_has_simple_call_op_203.with(|_| ());
-    let _ = all_204.with(|_| ());
-    let _ = _S_arity_211.with(|_| ());
-    let _ = _S_has_simple_extra_args_212.with(|_| ());
-    let _ = filter_213.with(|_| ());
-    let _ = _S_arity_224.with(|_| ());
-    let _ = _S_has_simple_extra_args_225.with(|_| ());
-    let _ = transform_226.with(|_| ());
-    let _ = __is_empty_view_228.with(|_| ());
-    let _ = __is_empty_view_229.with(|_| ());
-    let _ = __is_empty_view_230.with(|_| ());
-    let _ = __is_basic_string_view_231.with(|_| ());
-    let _ = __is_basic_string_view_232.with(|_| ());
-    let _ = __is_basic_string_view_233.with(|_| ());
-    let _ = __is_iota_view_234.with(|_| ());
-    let _ = __is_iota_view_235.with(|_| ());
-    let _ = __is_iota_view_236.with(|_| ());
-    let _ = __is_repeat_view_237.with(|_| ());
-    let _ = __is_repeat_view_238.with(|_| ());
-    let _ = _S_arity_239.with(|_| ());
-    let _ = _S_has_simple_extra_args_240.with(|_| ());
-    let _ = take_241.with(|_| ());
-    let _ = _S_arity_243.with(|_| ());
-    let _ = _S_has_simple_extra_args_244.with(|_| ());
-    let _ = take_while_245.with(|_| ());
-    let _ = _S_needs_cached_begin_246.with(|_| ());
-    let _ = _S_arity_247.with(|_| ());
-    let _ = _S_has_simple_extra_args_248.with(|_| ());
-    let _ = drop_249.with(|_| ());
-    let _ = _S_arity_251.with(|_| ());
-    let _ = _S_has_simple_extra_args_252.with(|_| ());
-    let _ = drop_while_253.with(|_| ());
-    let _ = _S_ref_is_glvalue_254.with(|_| ());
-    let _ = _S_ref_is_glvalue_256.with(|_| ());
-    let _ = _S_ref_is_glvalue_257.with(|_| ());
-    let _ = _S_ref_is_glvalue_260.with(|_| ());
-    let _ = _S_has_simple_call_op_261.with(|_| ());
-    let _ = join_262.with(|_| ());
-    let _ = _S_arity_263.with(|_| ());
-    let _ = _S_has_simple_extra_args_264.with(|_| ());
-    let _ = _S_arity_268.with(|_| ());
-    let _ = _S_has_simple_extra_args_269.with(|_| ());
-    let _ = split_270.with(|_| ());
-    let _ = counted_272.with(|_| ());
-    let _ = _S_has_simple_call_op_273.with(|_| ());
-    let _ = common_274.with(|_| ());
-    let _ = _S_needs_cached_begin_275.with(|_| ());
-    let _ = __is_reversible_subrange_276.with(|_| ());
-    let _ = __is_reverse_view_277.with(|_| ());
-    let _ = _S_has_simple_call_op_278.with(|_| ());
-    let _ = reverse_279.with(|_| ());
-    let _ = elements_288.with(|_| ());
-    let _ = elements_289.with(|_| ());
-    let _ = keys_290.with(|_| ());
-    let _ = values_291.with(|_| ());
+    let _ = swap_1.with(|_| ());
+    let _ = default_sentinel_2.with(|_| ());
+    let _ = iter_move_3.with(|_| ());
+    let _ = iter_swap_4.with(|_| ());
+    let _ = unreachable_sentinel_6.with(|_| ());
+    let _ = begin_12.with(|_| ());
+    let _ = end_13.with(|_| ());
+    let _ = size_14.with(|_| ());
+    let _ = empty_15.with(|_| ());
+    let _ = data_16.with(|_| ());
+    let _ = advance_17.with(|_| ());
+    let _ = distance_18.with(|_| ());
+    let _ = next_19.with(|_| ());
+    let _ = prev_20.with(|_| ());
+    let _ = __is_normal_iterator_63.with(|_| ());
+    let _ = equal_64.with(|_| ());
+    let _ = fill_n_65.with(|_| ());
+    let _ = fill_66.with(|_| ());
+    let _ = _S_store_size_67.with(|_| ());
+    let _ = _S_store_size_68.with(|_| ());
+    let _ = _S_store_size_69.with(|_| ());
+    let _ = find_74.with(|_| ());
+    let _ = find_if_76.with(|_| ());
+    let _ = find_if_not_77.with(|_| ());
+    let _ = search_78.with(|_| ());
+    let _ = min_79.with(|_| ());
+    let _ = all_of_84.with(|_| ());
+    let _ = any_of_85.with(|_| ());
+    let _ = none_of_86.with(|_| ());
+    let _ = count_if_87.with(|_| ());
+    let _ = transform_88.with(|_| ());
+    let _ = remove_if_89.with(|_| ());
+    let _ = reverse_90.with(|_| ());
+    let _ = sort_94.with(|_| ());
+    let _ = is_sorted_95.with(|_| ());
+    let _ = max_96.with(|_| ());
+    let _ = max_element_97.with(|_| ());
+    let _ = minmax_element_98.with(|_| ());
+    let _ = trivial__124.with(|_| ());
+    let _ = cpp2rust_is_trivial_optional_125.with(|_| ());
+    let _ = dynamic_extent_133.with(|_| ());
+    let _ = __is_span_136.with(|_| ());
+    let _ = __is_span_137.with(|_| ());
+    let _ = __is_span_138.with(|_| ());
+    let _ = empty_142.with(|_| ());
+    let _ = single_143.with(|_| ());
+    let _ = iota_144.with(|_| ());
+    let _ = _S_has_simple_call_op_170.with(|_| ());
+    let _ = all_171.with(|_| ());
+    let _ = _S_arity_178.with(|_| ());
+    let _ = _S_has_simple_extra_args_179.with(|_| ());
+    let _ = filter_180.with(|_| ());
+    let _ = _S_arity_191.with(|_| ());
+    let _ = _S_has_simple_extra_args_192.with(|_| ());
+    let _ = transform_193.with(|_| ());
+    let _ = __is_empty_view_195.with(|_| ());
+    let _ = __is_empty_view_196.with(|_| ());
+    let _ = __is_empty_view_197.with(|_| ());
+    let _ = __is_basic_string_view_198.with(|_| ());
+    let _ = __is_basic_string_view_199.with(|_| ());
+    let _ = __is_basic_string_view_200.with(|_| ());
+    let _ = __is_iota_view_201.with(|_| ());
+    let _ = __is_iota_view_202.with(|_| ());
+    let _ = __is_iota_view_203.with(|_| ());
+    let _ = __is_repeat_view_204.with(|_| ());
+    let _ = __is_repeat_view_205.with(|_| ());
+    let _ = _S_arity_206.with(|_| ());
+    let _ = _S_has_simple_extra_args_207.with(|_| ());
+    let _ = take_208.with(|_| ());
+    let _ = _S_arity_210.with(|_| ());
+    let _ = _S_has_simple_extra_args_211.with(|_| ());
+    let _ = take_while_212.with(|_| ());
+    let _ = _S_needs_cached_begin_213.with(|_| ());
+    let _ = _S_arity_214.with(|_| ());
+    let _ = _S_has_simple_extra_args_215.with(|_| ());
+    let _ = drop_216.with(|_| ());
+    let _ = _S_arity_218.with(|_| ());
+    let _ = _S_has_simple_extra_args_219.with(|_| ());
+    let _ = drop_while_220.with(|_| ());
+    let _ = _S_ref_is_glvalue_221.with(|_| ());
+    let _ = _S_ref_is_glvalue_223.with(|_| ());
+    let _ = _S_ref_is_glvalue_224.with(|_| ());
+    let _ = _S_ref_is_glvalue_227.with(|_| ());
+    let _ = _S_has_simple_call_op_228.with(|_| ());
+    let _ = join_229.with(|_| ());
+    let _ = _S_arity_230.with(|_| ());
+    let _ = _S_has_simple_extra_args_231.with(|_| ());
+    let _ = _S_arity_235.with(|_| ());
+    let _ = _S_has_simple_extra_args_236.with(|_| ());
+    let _ = split_237.with(|_| ());
+    let _ = counted_239.with(|_| ());
+    let _ = _S_has_simple_call_op_240.with(|_| ());
+    let _ = common_241.with(|_| ());
+    let _ = _S_needs_cached_begin_242.with(|_| ());
+    let _ = __is_reversible_subrange_243.with(|_| ());
+    let _ = __is_reverse_view_244.with(|_| ());
+    let _ = _S_has_simple_call_op_245.with(|_| ());
+    let _ = reverse_246.with(|_| ());
+    let _ = elements_255.with(|_| ());
+    let _ = elements_256.with(|_| ());
+    let _ = keys_257.with(|_| ());
+    let _ = values_258.with(|_| ());
 }

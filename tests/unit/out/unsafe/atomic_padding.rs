@@ -473,36 +473,6 @@ pub static mut den_20: libcc2rs::LazyStatic<i64> =
 pub struct std_ratio_86400__1_ {
     __empty: EmptyObject,
 }
-pub static mut __is_ratio_v_21: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut __is_ratio_v_22: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut __is_ratio_v_23: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut __is_ratio_v_24: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut __is_ratio_v_25: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut __is_ratio_v_26: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut __is_ratio_v_27: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut __is_ratio_v_28: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut __is_ratio_v_29: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut __is_ratio_v_30: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut __is_ratio_v_31: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut __is_ratio_v_32: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut __is_ratio_v_33: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut ratio_less_v_34: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut ratio_less_v_36: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
     pub unsafe fn constructor_3_1(this: *mut Self, count: LvalueRef<Const<i64>>) {
         let count = count.as_ptr() as *const i64;
@@ -515,7 +485,7 @@ impl std_chrono_duration_long__std_ratio_1__1000000000__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_4: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_4 = duration_cast_38 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_4: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_4 = duration_cast_21 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 #[repr(C)]
@@ -576,7 +546,7 @@ impl std_chrono_duration_long__std_ratio_1__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_60__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_6: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_6 = duration_cast_39 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_6: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_6 = duration_cast_22 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 impl std_chrono_duration_long__std_ratio_1__1__ {
@@ -585,7 +555,7 @@ impl std_chrono_duration_long__std_ratio_1__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_7: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_7 = duration_cast_40 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_7: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_7 = duration_cast_23 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 impl std_chrono_duration_long__std_ratio_1__1__ {
@@ -594,7 +564,7 @@ impl std_chrono_duration_long__std_ratio_1__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_8: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_8 = duration_cast_41 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_8: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_8 = duration_cast_24 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 #[repr(C)]
@@ -685,7 +655,7 @@ impl std_chrono_duration_long__std_ratio_60__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_12: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_60__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_12 = duration_cast_42 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_12: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_60__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_12 = duration_cast_25 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 #[repr(C)]
@@ -812,10 +782,6 @@ pub struct std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_lo
 }
 impl std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).since_epoch_).write(std_chrono_duration_long__std_ratio_1__1000000000__::zero ( ) ); } pub unsafe fn constructor_2(this: *mut Self, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__ >>, ) { let d =  d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__  ; (&raw mut (*this).since_epoch_).write(  * d   ); } pub unsafe fn time_since_epoch ( this: LvalueRef<Const<Self>> , ) -> std_chrono_duration_long__std_ratio_1__1000000000__ { let this =  this.as_ptr() as *const std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ; return ( * this ) . since_epoch_ ;
 } }
-pub static mut treat_as_floating_point_v_43: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { true });
-pub static mut treat_as_floating_point_v_44: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -835,7 +801,7 @@ impl std_chrono_duration_values_long_ {
         return -9223372036854775808 as i64;
     }
 }
-pub unsafe fn duration_cast_45(
+pub unsafe fn duration_cast_26(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
@@ -872,7 +838,7 @@ pub unsafe fn duration_cast_45(
         }
     };
 }
-pub unsafe fn duration_cast_38(
+pub unsafe fn duration_cast_21(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
@@ -909,7 +875,7 @@ pub unsafe fn duration_cast_38(
         }
     };
 }
-pub unsafe fn duration_cast_42(
+pub unsafe fn duration_cast_25(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
 ) -> std_chrono_duration_long__std_ratio_60__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
@@ -946,7 +912,7 @@ pub unsafe fn duration_cast_42(
         }
     };
 }
-pub unsafe fn duration_cast_39(
+pub unsafe fn duration_cast_22(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_60__1__;
@@ -983,7 +949,7 @@ pub unsafe fn duration_cast_39(
         }
     };
 }
-pub unsafe fn duration_cast_40(
+pub unsafe fn duration_cast_23(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
@@ -1020,7 +986,7 @@ pub unsafe fn duration_cast_40(
         }
     };
 }
-pub unsafe fn duration_cast_46(
+pub unsafe fn duration_cast_27(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
@@ -1057,7 +1023,7 @@ pub unsafe fn duration_cast_46(
         }
     };
 }
-pub unsafe fn duration_cast_41(
+pub unsafe fn duration_cast_24(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
@@ -1109,7 +1075,7 @@ impl std_chrono_duration_long__std_ratio_3600__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
-pub unsafe fn operator_add_47(
+pub unsafe fn operator_add_28(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -1136,7 +1102,7 @@ pub unsafe fn operator_add_47(
         }
     };
 }
-pub unsafe fn operator_sub_48(
+pub unsafe fn operator_sub_29(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -1163,7 +1129,7 @@ pub unsafe fn operator_sub_48(
         }
     };
 }
-pub unsafe fn operator_cmp_49(
+pub unsafe fn operator_cmp_30(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> libcc2rs::StrongOrdering {
@@ -1182,7 +1148,7 @@ pub unsafe fn operator_cmp_49(
         ))
     };
 }
-pub unsafe fn operator_cmp_50(
+pub unsafe fn operator_cmp_31(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> libcc2rs::StrongOrdering {
@@ -1201,7 +1167,7 @@ pub unsafe fn operator_cmp_50(
         ))
     };
 }
-pub unsafe fn operator_cmp_51(
+pub unsafe fn operator_cmp_32(
     a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
     b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> libcc2rs::StrongOrdering {
@@ -1226,15 +1192,15 @@ pub unsafe fn operator_cmp_51(
         ))
     };
 }
-pub unsafe fn ceil_52(
+pub unsafe fn ceil_33(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
     let mut t: std_chrono_duration_long__std_ratio_1__1000000000__ =
-        duration_cast_38(LvalueRef::bind(d));
+        duration_cast_21(LvalueRef::bind(d));
     if libcc2rs::is_lt({
         let _a: *const std_chrono_duration_long__std_ratio_1__1000000000__ = &t;
-        operator_cmp_51(LvalueRef::bind(_a), LvalueRef::bind(d))
+        operator_cmp_32(LvalueRef::bind(_a), LvalueRef::bind(d))
     }) {
         return {
             temporary!(__tmp_33: i64 = ZeroInitialization::zero_init());
@@ -1254,7 +1220,7 @@ pub unsafe fn ceil_52(
         };
     }
     return t;
-}pub unsafe fn operator_add_53 ( t: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__ >>, ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
+}pub unsafe fn operator_add_34 ( t: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__ >>, ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
     let t =  t.as_ptr() as *const std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
     return {
@@ -1262,12 +1228,12 @@ pub unsafe fn ceil_52(
         temporary!(__tmp_34: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
         {
             let mut __v: std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = ZeroInitialization::zero_init();
-            std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_34 =   { temporary!(__tmp_35 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) ); operator_add_47 ( LvalueRef ::bind ( & mut __tmp_35 ) , LvalueRef ::bind ( d ) , ) }   ) )) ;
+            std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_34 =   { temporary!(__tmp_35 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) ); operator_add_28 ( LvalueRef ::bind ( & mut __tmp_35 ) , LvalueRef ::bind ( d ) , ) }   ) )) ;
             __v
         }
     };
 }
-pub unsafe fn operator_sub_54(
+pub unsafe fn operator_sub_35(
     a: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
     b: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -1279,14 +1245,14 @@ pub unsafe fn operator_sub_54(
         {
             temporary!(__tmp_36 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * a ) ) , ) );
             temporary!(__tmp_37 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * b ) ) , ) );
-            operator_sub_48(
+            operator_sub_29(
                 LvalueRef::bind(&mut __tmp_36),
                 LvalueRef::bind(&mut __tmp_37),
             )
         }
     };
 }
-pub unsafe fn operator_cmp_55(
+pub unsafe fn operator_cmp_36(
     a: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
     b: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
 ) -> libcc2rs::StrongOrdering {
@@ -1298,14 +1264,14 @@ pub unsafe fn operator_cmp_55(
         {
             temporary!(__tmp_38 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * a ) ) , ) );
             temporary!(__tmp_39 = std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * b ) ) , ) );
-            operator_cmp_50(
+            operator_cmp_31(
                 LvalueRef::bind(&mut __tmp_38),
                 LvalueRef::bind(&mut __tmp_39),
             )
         }
     };
 }
-pub unsafe fn __read_clock_56(mut id: i32) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
+pub unsafe fn __read_clock_37(mut id: i32) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let mut time: ::libc::timespec = std::mem::zeroed();
     libc::clock_gettime(id, &mut time as *mut ::libc::timespec);
     return {
@@ -1323,7 +1289,7 @@ pub unsafe fn __read_clock_56(mut id: i32) -> std_chrono_duration_long__std_rati
         }
     };
 }
-pub static mut is_steady_57: libcc2rs::LazyStatic<bool> =
+pub static mut is_steady_38: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1339,7 +1305,7 @@ impl std_chrono_system_clock {
             temporary!(__tmp_41: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
             {
                 let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = ZeroInitialization::zero_init();
-                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_41 = __read_clock_56 ( libc::CLOCK_REALTIME , ) ) )) ;
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_41 = __read_clock_37 ( libc::CLOCK_REALTIME , ) ) )) ;
                 __v
             }
         };
@@ -1355,7 +1321,7 @@ impl std_chrono_system_clock {
                 &(*(temporary!(
                     __tmp_42 = {
                         temporary!(__tmp_43 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) );
-                        duration_cast_45(LvalueRef::bind(&mut __tmp_43))
+                        duration_cast_26(LvalueRef::bind(&mut __tmp_43))
                     }
                 ))),
             )) as ::libc::time_t
@@ -1372,7 +1338,7 @@ impl std_chrono_system_clock {
         };
     }
 }
-pub static mut is_steady_58: libcc2rs::LazyStatic<bool> =
+pub static mut is_steady_39: libcc2rs::LazyStatic<bool> =
     libcc2rs::LazyStatic::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1388,14 +1354,12 @@ impl std_chrono_steady_clock {
             temporary!(__tmp_46: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
             {
                 let mut __v: std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = ZeroInitialization::zero_init();
-                std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_46 = __read_clock_56 ( libc::CLOCK_MONOTONIC , ) ) )) ;
+                std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_46 = __read_clock_37 ( libc::CLOCK_MONOTONIC , ) ) )) ;
                 __v
             }
         };
     }
 }
-pub static mut in_place_index_59: libcc2rs::LazyStatic<std_in_place_index_t_0_> =
-    libcc2rs::LazyStatic::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 pub type std_errc = i32;
 pub const std_errc_address_family_not_supported: std_errc = 97;
 pub const std_errc_address_in_use: std_errc = 98;
@@ -1480,7 +1444,7 @@ pub const std_errc_wrong_protocol_type: std_errc = 91;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct anon_60 {
+pub struct anon_40 {
     pub __low: u32,
     pub __high: u32,
 }
@@ -1491,7 +1455,7 @@ pub struct anon_60 {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub union __atomic_wide_counter {
     pub __value64: u64,
-    pub __value32: anon_60,
+    pub __value32: anon_40,
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1531,14 +1495,14 @@ pub struct __pthread_cond_s {
     pub __wrefs: u32,
     pub __g_signals: [u32; 2],
 }
-pub unsafe fn __invoke_61(f: RvalueRef<FnPtr<fn()>>) {
+pub unsafe fn __invoke_41(f: RvalueRef<FnPtr<fn()>>) {
     let f = f.as_ptr() as *mut FnPtr<fn()>;
     {
         (*f).call();
         return;
     }
 }
-pub unsafe fn __invoke_62(f: RvalueRef<FnPtr<fn()>>) {
+pub unsafe fn __invoke_42(f: RvalueRef<FnPtr<fn()>>) {
     let f = f.as_ptr() as *mut FnPtr<fn()>;
     {
         (*f).call();
@@ -2042,7 +2006,7 @@ impl std_error_condition {
         std_error_condition::assign(
             LvalueRef::bind(this),
             0,
-            LvalueRef::bind((generic_category_64()).as_ptr() as *const std_error_category),
+            LvalueRef::bind((generic_category_44()).as_ptr() as *const std_error_category),
         );
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> i32 {
@@ -2075,7 +2039,7 @@ impl Default for std_error_condition {
         unsafe {
             std_error_condition {
                 value_: 0,
-                category_: ((generic_category_64()).as_ptr() as *const std_error_category),
+                category_: ((generic_category_44()).as_ptr() as *const std_error_category),
             }
         }
     }
@@ -2118,7 +2082,7 @@ impl std_error_code {
         std_error_code::assign(
             LvalueRef::bind(this),
             0,
-            LvalueRef::bind((system_category_65()).as_ptr() as *const std_error_category),
+            LvalueRef::bind((system_category_45()).as_ptr() as *const std_error_category),
         );
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> i32 {
@@ -2161,12 +2125,12 @@ impl Default for std_error_code {
         unsafe {
             std_error_code {
                 value_: 0,
-                category_: ((system_category_65()).as_ptr() as *const std_error_category),
+                category_: ((system_category_45()).as_ptr() as *const std_error_category),
             }
         }
     }
 }
-pub unsafe fn operator_eq_66(
+pub unsafe fn operator_eq_46(
     a: LvalueRef<Const<std_error_condition>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -2214,7 +2178,7 @@ impl std_error_category {
                         code,
                     )
                 );
-                operator_eq_66(LvalueRef::bind(&mut __tmp_47), LvalueRef::bind(condition))
+                operator_eq_46(LvalueRef::bind(&mut __tmp_47), LvalueRef::bind(condition))
             }
         };
     }
@@ -2535,7 +2499,7 @@ impl std___cpp2rust_system_category {
                 std_error_condition::constructor_2(
                     &raw mut __v,
                     code,
-                    LvalueRef::bind((generic_category_64()).as_ptr() as *const std_error_category),
+                    LvalueRef::bind((generic_category_44()).as_ptr() as *const std_error_category),
                 );
                 __v
             };
@@ -2556,13 +2520,13 @@ impl std___cpp2rust_system_category {
             .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
     }
 }
-pub unsafe fn generic_category_64() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_67);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_67)).__base);
+pub unsafe fn generic_category_44() -> LvalueRef<Const<std_error_category>> {
+    libcc2rs::LazyStatic::get(&raw mut category_47);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_47)).__base);
 }
-pub unsafe fn system_category_65() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_68);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_68)).__base);
+pub unsafe fn system_category_45() -> LvalueRef<Const<std_error_category>> {
+    libcc2rs::LazyStatic::get(&raw mut category_48);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_48)).__base);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2779,7 +2743,7 @@ impl std_system_error {
         (&raw mut (*this).code_).write((*_a0).code_);
     }
 }
-static mut category_67: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
+static mut category_47: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_generic_category = {
@@ -2789,13 +2753,13 @@ static mut category_67: libcc2rs::LazyStatic<std___cpp2rust_generic_category> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_67,
+                    &raw mut category_47,
                 )))
             });
             __static
         }
     });
-static mut category_68: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
+static mut category_48: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_system_category = {
@@ -2805,7 +2769,7 @@ static mut category_68: libcc2rs::LazyStatic<std___cpp2rust_system_category> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_68,
+                    &raw mut category_48,
                 )))
             });
             __static
@@ -3501,7 +3465,7 @@ impl std___pointer_block_std___cpp2rust_future_state_int__ {
     }
 }
 impl std_shared_ptr_std___cpp2rust_future_state_int__ {}
-pub unsafe fn make_shared_69(__return: *mut std_shared_ptr_std___cpp2rust_future_state_int__) {
+pub unsafe fn make_shared_49(__return: *mut std_shared_ptr_std___cpp2rust_future_state_int__) {
     let mut p: *mut std___cpp2rust_future_state_int_ = {
         let __p: *mut std___cpp2rust_future_state_int_ =
             Box::leak(Box::new(<std___cpp2rust_future_state_int_>::zero_init()));
@@ -3511,7 +3475,7 @@ pub unsafe fn make_shared_69(__return: *mut std_shared_ptr_std___cpp2rust_future
     std_shared_ptr_std___cpp2rust_future_state_int__::constructor_3_1(__return, p);
     return;
 }
-pub unsafe fn operator_eq_70(
+pub unsafe fn operator_eq_50(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_int__>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
@@ -3520,7 +3484,7 @@ pub unsafe fn operator_eq_70(
         &raw const (*p),
     )));
 }
-pub unsafe fn __cpp2rust_check_thread_71(mut error: i32) {
+pub unsafe fn __cpp2rust_check_thread_51(mut error: i32) {
     if (error) != (0) {
         ::libcc2rs::throw_unsafe(
             {
@@ -3529,7 +3493,7 @@ pub unsafe fn __cpp2rust_check_thread_71(mut error: i32) {
                 std_system_error::constructor_4(
                     __p,
                     error,
-                    LvalueRef::bind((generic_category_64()).as_ptr() as *const std_error_category),
+                    LvalueRef::bind((generic_category_44()).as_ptr() as *const std_error_category),
                 );
                 __p
             },
@@ -3546,7 +3510,7 @@ pub unsafe fn __cpp2rust_check_thread_71(mut error: i32) {
         );
     }
 }
-pub unsafe fn __cpp2rust_system_time_72(
+pub unsafe fn __cpp2rust_system_time_52(
     time: LvalueRef<Const<std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
 ) -> ::libc::timespec {
     let time =  time.as_ptr() as *const std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
@@ -3558,10 +3522,10 @@ pub unsafe fn __cpp2rust_system_time_72(
                 __tmp_57 = {
                     let _a: *const std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = time ;
                     temporary!(__tmp_58 = std_chrono_steady_clock::now());
-                    operator_sub_54(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_58))
+                    operator_sub_35(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_58))
                 }
             );
-            duration_cast_46(LvalueRef::bind(&mut __tmp_57))
+            duration_cast_27(LvalueRef::bind(&mut __tmp_57))
         }
     };
     let mut ns: std_chrono_duration_long__std_ratio_1__1000000000__ = {
@@ -3569,7 +3533,7 @@ pub unsafe fn __cpp2rust_system_time_72(
         temporary!(__tmp_59: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_59 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(& ( * (temporary!(__tmp_60 = std_chrono_system_clock::now ( ) ) ) ) ) , ) );
-            duration_cast_46(LvalueRef::bind(&mut __tmp_59))
+            duration_cast_27(LvalueRef::bind(&mut __tmp_59))
         }
     };
     if {
@@ -3577,7 +3541,7 @@ pub unsafe fn __cpp2rust_system_time_72(
         libcc2rs::is_gt({
             let _a: *const std_chrono_duration_long__std_ratio_1__1000000000__ = &left;
             temporary!(__tmp_61 = std_chrono_duration_long__std_ratio_1__1000000000__::zero());
-            operator_cmp_50(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_61))
+            operator_cmp_31(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_61))
         })
     } {
         std_chrono_duration_long__std_ratio_1__1000000000__::operator_add_assign(
@@ -3593,15 +3557,15 @@ pub unsafe fn __cpp2rust_system_time_72(
         &raw const ns,
     ))) % (1000000000_i64);
     return result;
-}pub unsafe fn __cpp2rust_deadline_73 ( time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__ >>, ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
+}pub unsafe fn __cpp2rust_deadline_53 ( time: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__ >>, ) -> std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
     let time = time.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
     return {
         temporary!(__tmp_62: std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = ZeroInitialization::zero_init());
         temporary!(__tmp_63: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_62 = std_chrono_steady_clock::now());
-            temporary!(__tmp_63 = ceil_52(LvalueRef::bind(time),));
-            operator_add_53(
+            temporary!(__tmp_63 = ceil_33(LvalueRef::bind(time),));
+            operator_add_34(
                 LvalueRef::bind(&mut __tmp_62),
                 LvalueRef::bind(&mut __tmp_63),
             )
@@ -3643,7 +3607,7 @@ impl std_mutex {
     }
     pub unsafe fn lock(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_mutex;
-        __cpp2rust_check_thread_71(libc::pthread_mutex_lock(
+        __cpp2rust_check_thread_51(libc::pthread_mutex_lock(
             &mut (*this).mutex_ as *mut ::libc::pthread_mutex_t,
         ));
     }
@@ -3709,7 +3673,7 @@ impl std_unique_lock_std_mutex_ {
     pub unsafe fn unlock(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_unique_lock_std_mutex_;
         if !((*this).owns_) {
-            __cpp2rust_check_thread_71(libc::EPERM);
+            __cpp2rust_check_thread_51(libc::EPERM);
         }
         std_mutex::unlock(LvalueRef::bind(&raw mut (*(*this).mutex_)));
         (*this).owns_ = false;
@@ -3728,10 +3692,10 @@ impl std_unique_lock_std_mutex_ {
     unsafe fn check(this: LvalueRef<Const<Self>>) {
         let this = this.as_ptr() as *const std_unique_lock_std_mutex_;
         if ((*this).mutex_).is_null() {
-            __cpp2rust_check_thread_71(libc::EPERM);
+            __cpp2rust_check_thread_51(libc::EPERM);
         }
         if (*this).owns_ {
-            __cpp2rust_check_thread_71(libc::EDEADLK);
+            __cpp2rust_check_thread_51(libc::EDEADLK);
         }
     }
 }
@@ -3743,12 +3707,6 @@ impl Destructible for std_unique_lock_std_mutex_ {
         }
     }
 }
-pub static mut __has_operator_74: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (false) || ((!(true)) && (true)) });
-pub static mut __has_operator_76: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (true) || ((!(false)) && (false)) });
-pub static mut __has_operator_78: libcc2rs::LazyStatic<bool> =
-    libcc2rs::LazyStatic::new(|| unsafe { (false) || ((!(false)) && (true)) });
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise, MoveAssignable)]
 #[virtual_delete]
@@ -3961,7 +3919,7 @@ impl std___cpp2rust_thread_call__lambda_at_atomic_padding_cpp_36_26__ {
     unsafe fn call_3(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices__) {
         let this =
             this.as_ptr() as *mut std___cpp2rust_thread_call__lambda_at_atomic_padding_cpp_36_26__;
-        __invoke_61(RvalueRef::bind(&mut (*this).f_));
+        __invoke_41(RvalueRef::bind(&mut (*this).f_));
     }
 }
 impl std___cpp2rust_thread_call__lambda_at_atomic_padding_cpp_53_22__ {
@@ -4113,10 +4071,10 @@ impl std___cpp2rust_thread_call__lambda_at_atomic_padding_cpp_53_22__ {
     unsafe fn call_3(this: LvalueRef<Self>, mut _a0: std___cpp2rust_indices__) {
         let this =
             this.as_ptr() as *mut std___cpp2rust_thread_call__lambda_at_atomic_padding_cpp_53_22__;
-        __invoke_62(RvalueRef::bind(&mut (*this).f_));
+        __invoke_42(RvalueRef::bind(&mut (*this).f_));
     }
 }
-pub unsafe fn __cpp2rust_run_thread_80(mut main: *mut ::libc::c_void) -> *mut ::libc::c_void {
+pub unsafe fn __cpp2rust_run_thread_54(mut main: *mut ::libc::c_void) -> *mut ::libc::c_void {
     object!(owner, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(  main as *mut std___cpp2rust_thread_main   ));
     std___cpp2rust_thread_main::run_virtual ( LvalueRef::bind(&raw mut ( * std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__ :: operator_arrow ( LvalueRef::bind(&raw const owner ) , ) ) ) , ) ;
     return std::ptr::null_mut();
@@ -4127,7 +4085,7 @@ impl std_thread {
         (&raw mut (*this).id_).write(<std_thread_id>::default());
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1( base_ptr!({ let __p: *mut std___cpp2rust_thread_call__lambda_at_atomic_padding_cpp_36_26__  = Box::leak(Box::new(<std___cpp2rust_thread_call__lambda_at_atomic_padding_cpp_36_26__ >::zero_init())); std___cpp2rust_thread_call__lambda_at_atomic_padding_cpp_36_26__::constructor_1_1(__p, RvalueRef::bind(f )) ;
 __p } , __base) as *mut std___cpp2rust_thread_main   ));
-        __cpp2rust_check_thread_71 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_80 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
+        __cpp2rust_check_thread_51 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_54 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
         std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(&raw mut main ) , ) ;
     }
 }
@@ -4137,14 +4095,14 @@ impl std_thread {
         (&raw mut (*this).id_).write(<std_thread_id>::default());
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1( base_ptr!({ let __p: *mut std___cpp2rust_thread_call__lambda_at_atomic_padding_cpp_53_22__  = Box::leak(Box::new(<std___cpp2rust_thread_call__lambda_at_atomic_padding_cpp_53_22__ >::zero_init())); std___cpp2rust_thread_call__lambda_at_atomic_padding_cpp_53_22__::constructor_1_1(__p, RvalueRef::bind(f )) ;
 __p } , __base) as *mut std___cpp2rust_thread_main   ));
-        __cpp2rust_check_thread_71 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_80 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
+        __cpp2rust_check_thread_51 ( libcc2rs::c_pthread_create_unsafe(   & mut ( * this ) . id_ . thread_ as *mut u64    ,  std::ptr::null()  ,  Some(__cpp2rust_run_thread_54 as unsafe fn(*mut ::libc::c_void ,) -> *mut ::libc::c_void )  ,    std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(&raw const main ) , ) as *mut ::libc::c_void    ) , ) ;
         std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(&raw mut main ) , ) ;
     }
 }
-pub unsafe fn operator_eq_81(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+pub unsafe fn operator_eq_55(mut a: std_thread_id, mut b: std_thread_id) -> bool {
     return (a.thread_) == (b.thread_);
 }
-pub unsafe fn operator_cmp_82(
+pub unsafe fn operator_cmp_56(
     mut a: std_thread_id,
     mut b: std_thread_id,
 ) -> libcc2rs::StrongOrdering {
@@ -4200,12 +4158,12 @@ impl std_thread {
         let this = this.as_ptr() as *const std_thread;
         return !({
             let _a: std_thread_id = (*this).id_;
-            operator_eq_81(_a, <std_thread_id>::default())
+            operator_eq_55(_a, <std_thread_id>::default())
         });
     }
     pub unsafe fn join(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_thread;
-        __cpp2rust_check_thread_71(
+        __cpp2rust_check_thread_51(
             if std_thread::joinable(LvalueRef::bind((this).cast_const())) {
                 libc::pthread_join((*this).id_.thread_, std::ptr::null_mut())
             } else {
@@ -4216,7 +4174,7 @@ impl std_thread {
     }
     pub unsafe fn detach(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_thread;
-        __cpp2rust_check_thread_71(
+        __cpp2rust_check_thread_51(
             if std_thread::joinable(LvalueRef::bind((this).cast_const())) {
                 libc::pthread_detach((*this).id_.thread_)
             } else {
@@ -4310,7 +4268,7 @@ impl std_condition_variable {
         let this = this.as_ptr() as *mut std_condition_variable;
         let lock = lock.as_ptr() as *mut std_unique_lock_std_mutex_;
         let time =  time.as_ptr() as *const std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
-        let mut end: ::libc::timespec = __cpp2rust_system_time_72(LvalueRef::bind(time));
+        let mut end: ::libc::timespec = __cpp2rust_system_time_52(LvalueRef::bind(time));
         libc::pthread_cond_timedwait(
             &mut (*this).cond_ as *mut ::libc::pthread_cond_t,
             std_mutex::native_handle(LvalueRef::bind(
@@ -4322,7 +4280,7 @@ impl std_condition_variable {
             temporary!(__tmp_64: std_chrono_time_point_std_chrono_steady_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = ZeroInitialization::zero_init());
             libcc2rs::is_lt({
                 temporary!(__tmp_64 = std_chrono_steady_clock::now());
-                operator_cmp_55(LvalueRef::bind(&mut __tmp_64), LvalueRef::bind(time))
+                operator_cmp_36(LvalueRef::bind(&mut __tmp_64), LvalueRef::bind(time))
             })
         } {
             std_cv_status_no_timeout
@@ -4542,17 +4500,17 @@ impl std___cpp2rust_future_category {
             .write(VPtr::new(&std___cpp2rust_future_category::__VTABLE_0));
     }
 }
-pub unsafe fn future_category_83() -> LvalueRef<Const<std_error_category>> {
-    libcc2rs::LazyStatic::get(&raw mut category_84);
-    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_84)).__base);
+pub unsafe fn future_category_57() -> LvalueRef<Const<std_error_category>> {
+    libcc2rs::LazyStatic::get(&raw mut category_58);
+    return LvalueRef::bind(&(*libcc2rs::LazyStatic::get(&raw mut category_58)).__base);
 }
-pub unsafe fn make_error_code_85(mut e: std_future_errc) -> std_error_code {
+pub unsafe fn make_error_code_59(mut e: std_future_errc) -> std_error_code {
     return {
         let mut __v: std_error_code = ZeroInitialization::zero_init();
         std_error_code::constructor_2(
             &raw mut __v,
             e as i32,
-            LvalueRef::bind((future_category_83()).as_ptr() as *const std_error_category),
+            LvalueRef::bind((future_category_57()).as_ptr() as *const std_error_category),
         );
         __v
     };
@@ -4640,7 +4598,7 @@ impl std_future_error {
                                 __tmp_66,
                                 std_error_code::message(
                                     LvalueRef::bind(
-                                        &(*(temporary!(__tmp_67 = make_error_code_85(e,))))
+                                        &(*(temporary!(__tmp_67 = make_error_code_59(e,))))
                                     ),
                                     &raw mut __tmp_66,
                                 )
@@ -4652,7 +4610,7 @@ impl std_future_error {
             )
         };
         (&raw mut (*this).__base.__base.__vptr).write(VPtr::new(&std_future_error::__VTABLE_0));
-        (&raw mut (*this).code_).write(make_error_code_85(e));
+        (&raw mut (*this).code_).write(make_error_code_59(e));
     }
     pub unsafe fn code(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_code>> {
         let this = this.as_ptr() as *const std_future_error;
@@ -5031,7 +4989,7 @@ impl std___cpp2rust_future_base {
                                     std_future_errc_broken_promise
                                 )
                             );
-                            make_exception_ptr_86(ParameterObject::bind(&mut __tmp_70))
+                            make_exception_ptr_60(ParameterObject::bind(&mut __tmp_70))
                         }
                     ))),
                 );
@@ -5240,7 +5198,7 @@ impl std___cpp2rust_future_int_ {
         let this = this.as_ptr() as *const std___cpp2rust_future_int_;
         if {
             let _p: *const std_shared_ptr_std___cpp2rust_future_state_int__ = &(*this).state_;
-            operator_eq_70(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_50(LvalueRef::bind(_p), std::ptr::null_mut())
         } {
             ::libcc2rs::throw_unsafe(
                 {
@@ -5296,7 +5254,7 @@ impl std___cpp2rust_future_int_ {
             libcc2rs::is_lteq({
                 let _a: *const std_chrono_duration_long__std_ratio_1__1__ = time;
                 temporary!(__tmp_73 = std_chrono_duration_long__std_ratio_1__1__::zero());
-                operator_cmp_49(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_73))
+                operator_cmp_30(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_73))
             })
         } {
             return {
@@ -5319,7 +5277,7 @@ impl std___cpp2rust_future_int_ {
                     &raw mut (*((std___cpp2rust_future_int_::state(LvalueRef::bind(this))).as_ptr()
                         as *mut std___cpp2rust_future_state_int_))
                         .__base;
-                temporary!(__tmp_75 = __cpp2rust_deadline_73(LvalueRef::bind(time),));
+                temporary!(__tmp_75 = __cpp2rust_deadline_53(LvalueRef::bind(time),));
                 std___cpp2rust_future_base::wait_until_8_struct_std_chrono_steady_clock_class_std_chrono_duration_long__struct_std_ratio_1__1000000000___ ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_75 ) , )
             }
         };
@@ -5343,7 +5301,7 @@ pub struct std___cpp2rust_promise_int_ {
 }
 impl std___cpp2rust_promise_int_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        make_shared_69(&raw mut (*this).state_);
+        make_shared_49(&raw mut (*this).state_);
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: RvalueRef<std___cpp2rust_promise_int_>) {
         let _a0 = _a0.as_ptr() as *mut std___cpp2rust_promise_int_;
@@ -5378,7 +5336,7 @@ impl std___cpp2rust_promise_int_ {
         let this = this.as_ptr() as *mut std___cpp2rust_promise_int_;
         if {
             let _p: *const std_shared_ptr_std___cpp2rust_future_state_int__ = &(*this).state_;
-            operator_eq_70(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_50(LvalueRef::bind(_p), std::ptr::null_mut())
         } {
             ::libcc2rs::throw_unsafe(
                 {
@@ -5412,7 +5370,7 @@ impl Destructible for std___cpp2rust_promise_int_ {
         let this = this.as_ptr() as *mut std___cpp2rust_promise_int_;
         if !({
             let _p: *const std_shared_ptr_std___cpp2rust_future_state_int__ = &(*this).state_;
-            operator_eq_70(LvalueRef::bind(_p), std::ptr::null_mut())
+            operator_eq_50(LvalueRef::bind(_p), std::ptr::null_mut())
         }) {
             std___cpp2rust_future_base::abandon(LvalueRef::bind(
                 &raw mut (*std_shared_ptr_std___cpp2rust_future_state_int__::operator_arrow(
@@ -5424,7 +5382,7 @@ impl Destructible for std___cpp2rust_promise_int_ {
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).state_));
     }
 }
-static mut category_84: libcc2rs::LazyStatic<std___cpp2rust_future_category> =
+static mut category_58: libcc2rs::LazyStatic<std___cpp2rust_future_category> =
     libcc2rs::LazyStatic::new(|| unsafe {
         {
             let __static: std___cpp2rust_future_category = {
@@ -5434,7 +5392,7 @@ static mut category_84: libcc2rs::LazyStatic<std___cpp2rust_future_category> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(libcc2rs::LazyStatic::get(
-                    &raw mut category_84,
+                    &raw mut category_58,
                 )))
             });
             __static
@@ -5674,7 +5632,7 @@ unsafe fn main_0() -> i32 {
     std_thread::join(LvalueRef::bind(&raw mut setter));
     0
 }
-pub unsafe fn make_exception_ptr_86(object: ParameterObject<std_future_error>) -> ExceptionPtr {
+pub unsafe fn make_exception_ptr_60(object: ParameterObject<std_future_error>) -> ExceptionPtr {
     let object = object.as_ptr() as *mut std_future_error;
     match ::libcc2rs::catch::<()>(&["..."], || unsafe {
         ::libcc2rs::throw_unsafe(
@@ -5747,8 +5705,6 @@ impl Constructor<(RvalueRef<Self>,)> for std_thread {
 pub struct std_is_array_std___cpp2rust_future_state_int__ {
     __empty: EmptyObject,
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_future_int_ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_future_int_::move_assign is never defined")
@@ -5794,27 +5750,6 @@ pub unsafe fn __cpp2rust_init_globals() {
     libcc2rs::LazyStatic::get(&raw mut den_18);
     libcc2rs::LazyStatic::get(&raw mut num_19);
     libcc2rs::LazyStatic::get(&raw mut den_20);
-    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_21);
-    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_22);
-    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_23);
-    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_24);
-    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_25);
-    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_26);
-    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_27);
-    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_28);
-    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_29);
-    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_30);
-    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_31);
-    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_32);
-    libcc2rs::LazyStatic::get(&raw mut __is_ratio_v_33);
-    libcc2rs::LazyStatic::get(&raw mut ratio_less_v_34);
-    libcc2rs::LazyStatic::get(&raw mut ratio_less_v_36);
-    libcc2rs::LazyStatic::get(&raw mut treat_as_floating_point_v_43);
-    libcc2rs::LazyStatic::get(&raw mut treat_as_floating_point_v_44);
-    libcc2rs::LazyStatic::get(&raw mut is_steady_57);
-    libcc2rs::LazyStatic::get(&raw mut is_steady_58);
-    libcc2rs::LazyStatic::get(&raw mut in_place_index_59);
-    libcc2rs::LazyStatic::get(&raw mut __has_operator_74);
-    libcc2rs::LazyStatic::get(&raw mut __has_operator_76);
-    libcc2rs::LazyStatic::get(&raw mut __has_operator_78);
+    libcc2rs::LazyStatic::get(&raw mut is_steady_38);
+    libcc2rs::LazyStatic::get(&raw mut is_steady_39);
 }

@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -212,7 +210,7 @@ impl Destructible for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn make_unique_1(__return: *mut std_unique_ptr_A__std_default_delete_A__) {
+pub unsafe fn make_unique_0(__return: *mut std_unique_ptr_A__std_default_delete_A__) {
     std_unique_ptr_A__std_default_delete_A__::constructor_3_1(
         __return,
         Box::leak(Box::<A>::new(<A>::default())) as *mut A,
@@ -258,7 +256,7 @@ unsafe fn main_0() -> i32 {
         )) as *mut A)
     );
     object!(q, std_unique_ptr_A__std_default_delete_A__, |q| {
-        make_unique_1(q)
+        make_unique_0(q)
     });
     (*std_unique_ptr_A__std_default_delete_A__::operator_arrow(LvalueRef::bind(&raw const q))).k =
         2;
@@ -305,8 +303,6 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!(
@@ -314,6 +310,4 @@ impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__
         )
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

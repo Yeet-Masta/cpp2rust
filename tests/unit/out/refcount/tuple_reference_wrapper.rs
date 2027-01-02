@@ -362,10 +362,6 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
 field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_callable_std___cpp2rust_bind_std___cpp2rust_deduced__void__ptr__NoCopy_ref___std_reference_wrapper_NoCopy____void_::__VTABLE_0)); field!(this, f_).write(field!(_a0, f_).cloned() ); } pub  fn constructor_5(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_callable_std___cpp2rust_bind_std___cpp2rust_deduced__void__ptr__NoCopy_ref___std_reference_wrapper_NoCopy____void_ >, ) { let _a0 = _a0.as_pointer(); std___cpp2rust_callable_base_void_::constructor_2(field_ptr!(this, __base), LvalueRef::bind(field_ptr!(_a0 , __base) )) ;
 field!(field!(this, __base), __vptr).write(VPtr::new(&std___cpp2rust_callable_std___cpp2rust_bind_std___cpp2rust_deduced__void__ptr__NoCopy_ref___std_reference_wrapper_NoCopy____void_::__VTABLE_0)); std___cpp2rust_bind_std___cpp2rust_deduced__void__ptr__NoCopy_ref___std_reference_wrapper_NoCopy__::constructor_4(field_ptr!(this, f_), RvalueRef::bind(field_ptr!(_a0 , f_) )) ;
 } }
-libcc2rs::shared_static!(
-    pub static in_place_index_3: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -434,13 +430,13 @@ pub struct std___cpp2rust_elements_tag {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_indices_0_ {}
-pub fn __cpp2rust_element_4(
+pub fn __cpp2rust_element_3(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__std_reference_wrapper_NoCopy__>,
 ) -> LvalueRef<Ptr<NoCopy>> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_5(
+pub fn __cpp2rust_element_4(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_0__std_reference_wrapper_NoCopy__>>,
 ) -> LvalueRef<Const<Ptr<NoCopy>>> {
     let elements = elements.const_cast();
@@ -496,12 +492,12 @@ impl std_tuple_std_reference_wrapper_NoCopy__ {
     ) {
         let this = this.as_pointer();
         let other = other.const_cast();
-        let __rhs = (*({ __cpp2rust_element_5(LvalueRef::bind(field_ptr!(other, __elements))) })
+        let __rhs = (*({ __cpp2rust_element_4(LvalueRef::bind(field_ptr!(other, __elements))) })
             .const_cast()
             .upgrade()
             .deref())
         .clone();
-        ({ __cpp2rust_element_4(LvalueRef::bind(field_ptr!(this, __elements))) })
+        ({ __cpp2rust_element_3(LvalueRef::bind(field_ptr!(this, __elements))) })
             .as_pointer()
             .write(__rhs);
     }
@@ -512,12 +508,12 @@ impl std_tuple_std_reference_wrapper_NoCopy__ {
     ) {
         let this = this.as_pointer();
         let other = other.as_pointer();
-        let __rhs = (*({ __cpp2rust_element_4(LvalueRef::bind(field_ptr!(other, __elements))) })
+        let __rhs = (*({ __cpp2rust_element_3(LvalueRef::bind(field_ptr!(other, __elements))) })
             .as_pointer()
             .upgrade()
             .deref())
         .clone();
-        ({ __cpp2rust_element_4(LvalueRef::bind(field_ptr!(this, __elements))) })
+        ({ __cpp2rust_element_3(LvalueRef::bind(field_ptr!(this, __elements))) })
             .as_pointer()
             .write(__rhs);
     }
@@ -548,13 +544,13 @@ impl MoveAssignable for std_tuple_std_reference_wrapper_NoCopy__ {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn get_6(t: LvalueRef<std_tuple_std_reference_wrapper_NoCopy__>) -> LvalueRef<Ptr<NoCopy>> {
+pub fn get_5(t: LvalueRef<std_tuple_std_reference_wrapper_NoCopy__>) -> LvalueRef<Ptr<NoCopy>> {
     let t = t.as_pointer();
     return LvalueRef::bind(
-        ({ __cpp2rust_element_4(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+        ({ __cpp2rust_element_3(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
-impl std___cpp2rust_bind_std___cpp2rust_deduced__void__ptr__NoCopy_ref___std_reference_wrapper_NoCopy__ { pub  fn constructor_1_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag , f: FnPtr<fn(LvalueRef<NoCopy >,)> , bound: RvalueRef<Ptr<NoCopy> >, ) { let bound = bound.as_pointer(); field!(this, __base).write(<std___cpp2rust_bind_result_std___cpp2rust_deduced_ >::default() ); field!(this, f_).write((f ).clone() ); std_tuple_std_reference_wrapper_NoCopy__::constructor_3_1(field_ptr!(this, bound_), RvalueRef::bind((bound ).clone() )) ;
+impl std___cpp2rust_bind_std___cpp2rust_deduced__void__ptr__NoCopy_ref___std_reference_wrapper_NoCopy__ { pub  fn constructor_1_1(this: Ptr<Self>, mut _a0: std___cpp2rust_elements_tag , f: FnPtr<fn(LvalueRef<NoCopy >,)> , bound: RvalueRef<Ptr<NoCopy> >, ) { let bound = bound.as_pointer(); field!(this, __base).write(<std___cpp2rust_bind_result_std___cpp2rust_deduced__void__ptr__NoCopy_ref___void_ >::default() ); field!(this, f_).write((f ).clone() ); std_tuple_std_reference_wrapper_NoCopy__::constructor_3_1(field_ptr!(this, bound_), RvalueRef::bind((bound ).clone() )) ;
 } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -566,7 +562,7 @@ pub struct std___cpp2rust_bind_std___cpp2rust_deduced__void__ptr__NoCopy_ref___s
 {
     #[offset(0)]
     #[byte_size(1)]
-    pub __base: std___cpp2rust_bind_result_std___cpp2rust_deduced_,
+    pub __base: std___cpp2rust_bind_result_std___cpp2rust_deduced__void__ptr__NoCopy_ref___void_,
     #[offset(0)]
     #[byte_size(8)]
     f_: FnPtr<fn(LvalueRef<NoCopy>)>,
@@ -581,7 +577,7 @@ return ;
 } fn __call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__void__ptr__struct_NoCopy_ref___class_std_reference_wrapper_struct_NoCopy____0 ( self_: LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__void__ptr__NoCopy_ref___std_reference_wrapper_NoCopy__ >, mut _a1 : std___cpp2rust_indices_0_ , ) { let self_ = self_.as_pointer(); let bound : Ptr< std_tuple_std_reference_wrapper_NoCopy__ > = field_ptr!(self_ , bound_) ;
 ;
 ;
-{   { __invoke_1 ( LvalueRef ::bind ( field_ptr!(self_ , f_) ) , LvalueRef ::bind ( (  { std___cpp2rust_bound_std_reference_wrapper_NoCopy___void_::get_1_class_std_reference_wrapper_struct_NoCopy_ ( LvalueRef ::bind ( (  { get_6 ( LvalueRef ::bind ( (bound ).clone() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , ) }   ;
+{   { __invoke_1 ( LvalueRef ::bind ( field_ptr!(self_ , f_) ) , LvalueRef ::bind ( (  { std___cpp2rust_bound_std_reference_wrapper_NoCopy___void_::get_1_class_std_reference_wrapper_struct_NoCopy_ ( LvalueRef ::bind ( (  { get_5 ( LvalueRef ::bind ( (bound ).clone() ) , ) }   ).as_pointer() ) , ) }   ).as_pointer() ) , ) }   ;
 return ;
 ;
 } } }
@@ -638,8 +634,8 @@ pub struct std___cpp2rust_deduced {}
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
-pub struct std___cpp2rust_bind_result_std___cpp2rust_deduced_ {}
-impl std___cpp2rust_bind_std___cpp2rust_deduced__void__ptr__NoCopy_ref___std_reference_wrapper_NoCopy__ { }pub fn bind_7 ( f : FnPtr<fn(LvalueRef<NoCopy >,)> , args: RvalueRef<Ptr<NoCopy> >, ) -> std___cpp2rust_bind_std___cpp2rust_deduced__void__ptr__NoCopy_ref___std_reference_wrapper_NoCopy__{
+pub struct std___cpp2rust_bind_result_std___cpp2rust_deduced__void__ptr__NoCopy_ref___void_ {}
+impl std___cpp2rust_bind_std___cpp2rust_deduced__void__ptr__NoCopy_ref___std_reference_wrapper_NoCopy__ { }pub fn bind_6 ( f : FnPtr<fn(LvalueRef<NoCopy >,)> , args: RvalueRef<Ptr<NoCopy> >, ) -> std___cpp2rust_bind_std___cpp2rust_deduced__void__ptr__NoCopy_ref___std_reference_wrapper_NoCopy__{
     let args = args.as_pointer();
     return {
         let __v: Value<std___cpp2rust_bind_std___cpp2rust_deduced__void__ptr__NoCopy_ref___std_reference_wrapper_NoCopy__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -647,15 +643,6 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced__void__ptr__NoCopy_ref___std_ref
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-libcc2rs::shared_static!(
-    pub static __is_ratio_v_8: Value<bool> = Rc::new(RefCell::new(true));
-);
-libcc2rs::shared_static!(
-    pub static __is_ratio_v_9: Value<bool> = Rc::new(RefCell::new(true));
-);
-libcc2rs::shared_static!(
-    pub static __is_ratio_v_10: Value<bool> = Rc::new(RefCell::new(true));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -948,7 +935,7 @@ impl std_error_condition {
             std_error_condition::assign(
                 LvalueRef::bind(this.clone()),
                 0,
-                LvalueRef::bind(({ generic_category_12() }).const_cast()),
+                LvalueRef::bind(({ generic_category_8() }).const_cast()),
             )
         };
     }
@@ -981,7 +968,7 @@ impl Default for std_error_condition {
         {
             std_error_condition {
                 value_: 0,
-                category_: (({ generic_category_12() }).const_cast()),
+                category_: (({ generic_category_8() }).const_cast()),
             }
         }
     }
@@ -1027,7 +1014,7 @@ impl std_error_code {
             std_error_code::assign(
                 LvalueRef::bind(this.clone()),
                 0,
-                LvalueRef::bind(({ system_category_13() }).const_cast()),
+                LvalueRef::bind(({ system_category_9() }).const_cast()),
             )
         };
     }
@@ -1069,12 +1056,12 @@ impl Default for std_error_code {
         {
             std_error_code {
                 value_: 0,
-                category_: (({ system_category_13() }).const_cast()),
+                category_: (({ system_category_9() }).const_cast()),
             }
         }
     }
 }
-pub fn operator_eq_14(
+pub fn operator_eq_10(
     a: LvalueRef<Const<std_error_condition>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -1130,7 +1117,7 @@ impl std_error_category {
                         )
                     }))
                 );
-                operator_eq_14(
+                operator_eq_10(
                     LvalueRef::bind(__tmp_0.as_pointer()),
                     LvalueRef::bind((condition).clone()),
                 )
@@ -1418,7 +1405,7 @@ impl std___cpp2rust_system_category {
                 std_error_condition::constructor_2(
                     __v.as_pointer(),
                     code,
-                    LvalueRef::bind(({ generic_category_12() }).const_cast()),
+                    LvalueRef::bind(({ generic_category_8() }).const_cast()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             };
@@ -1440,13 +1427,13 @@ impl std___cpp2rust_system_category {
             .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
     }
 }
-pub fn generic_category_12() -> LvalueRef<Const<std_error_category>> {
-    let _ = category_15.with(|_| ());
-    return LvalueRef::bind(field_ptr!(category_15.with(|v| v.as_pointer()), __base));
+pub fn generic_category_8() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_11.with(|_| ());
+    return LvalueRef::bind(field_ptr!(category_11.with(|v| v.as_pointer()), __base));
 }
-pub fn system_category_13() -> LvalueRef<Const<std_error_category>> {
-    let _ = category_16.with(|_| ());
-    return LvalueRef::bind(field_ptr!(category_16.with(|v| v.as_pointer()), __base));
+pub fn system_category_9() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_12.with(|_| ());
+    return LvalueRef::bind(field_ptr!(category_12.with(|v| v.as_pointer()), __base));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1688,7 +1675,7 @@ impl std_system_error {
     }
 }
 libcc2rs::shared_static!(
-    static category_15: Value<std___cpp2rust_generic_category> = {
+    static category_11: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -1697,14 +1684,14 @@ libcc2rs::shared_static!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_15.with(Value::clone).as_pointer(),
+                category_11.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
 libcc2rs::shared_static!(
-    static category_16: Value<std___cpp2rust_system_category> = {
+    static category_12: Value<std___cpp2rust_system_category> = {
         let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_system_category> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -1713,13 +1700,13 @@ libcc2rs::shared_static!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_16.with(Value::clone).as_pointer(),
+                category_12.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
-pub fn __cpp2rust_check_thread_17(mut error: i32) {
+pub fn __cpp2rust_check_thread_13(mut error: i32) {
     if error != 0 {
         ::libcc2rs::throw(
             {
@@ -1727,7 +1714,7 @@ pub fn __cpp2rust_check_thread_17(mut error: i32) {
                 std_system_error::constructor_4(
                     __p.clone(),
                     error,
-                    LvalueRef::bind(({ generic_category_12() }).const_cast()),
+                    LvalueRef::bind(({ generic_category_8() }).const_cast()),
                 );
                 __p
             },
@@ -2017,12 +2004,12 @@ impl std___cpp2rust_thread_call_void__ptr__NoCopy_ref___std_reference_wrapper_No
         {
             __invoke_0(
                 RvalueRef::bind(field_ptr!(this, f_)),
-                RvalueRef::bind(({ get_6(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer()),
+                RvalueRef::bind(({ get_5(LvalueRef::bind(field_ptr!(this, args_))) }).as_pointer()),
             )
         };
     }
 }
-pub fn __cpp2rust_run_thread_18(mut main: AnyPtr) -> AnyPtr {
+pub fn __cpp2rust_run_thread_14(mut main: AnyPtr) -> AnyPtr {
     object!(owner, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(main .reinterpret_cast::<std___cpp2rust_thread_main>() ));
     {
         std___cpp2rust_thread_main::run_virtual(LvalueRef::bind({
@@ -2042,30 +2029,30 @@ impl std_thread {
         object!(main, std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::constructor_3_1(({ let __p = Ptr::alloc(<std___cpp2rust_thread_call_void__ptr__NoCopy_ref___std_reference_wrapper_NoCopy__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_call_void__ptr__NoCopy_ref___std_reference_wrapper_NoCopy__::constructor_1_1(__p.clone(), (f ).clone() , RvalueRef::bind((args ).clone() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ));
         {
-            __cpp2rust_check_thread_17 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_18)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
+            __cpp2rust_check_thread_13 ( libcc2rs::c_pthread_create(   field_ptr!(field_ptr!(this , id_) , thread_)    ,  Ptr::<PthreadAttr>::null()  ,  FnPtr::<fn(AnyPtr ,) -> AnyPtr >::new(__cpp2rust_run_thread_14)  ,  (  { std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::get ( LvalueRef::bind(main .as_pointer() ) , ) }   ).to_any()  ) , )
         };
         {
             std_unique_ptr_std___cpp2rust_thread_main__std_default_delete_std___cpp2rust_thread_main__::release ( LvalueRef::bind(main .as_pointer() ) , )
         };
     }
 }
-pub fn operator_eq_19(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+pub fn operator_eq_15(mut a: std_thread_id, mut b: std_thread_id) -> bool {
     return a.thread_ == b.thread_;
 }
-pub fn operator_ne_20(mut a: std_thread_id, mut b: std_thread_id) -> bool {
-    return !({ operator_eq_19(a, b) });
+pub fn operator_ne_16(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+    return !({ operator_eq_15(a, b) });
 }
-pub fn operator_lt_21(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+pub fn operator_lt_17(mut a: std_thread_id, mut b: std_thread_id) -> bool {
     return a.thread_ < b.thread_;
 }
-pub fn operator_gt_22(mut a: std_thread_id, mut b: std_thread_id) -> bool {
-    return { operator_lt_21(b, a) };
+pub fn operator_gt_18(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+    return { operator_lt_17(b, a) };
 }
-pub fn operator_le_23(mut a: std_thread_id, mut b: std_thread_id) -> bool {
-    return !({ operator_lt_21(b, a) });
+pub fn operator_le_19(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+    return !({ operator_lt_17(b, a) });
 }
-pub fn operator_ge_24(mut a: std_thread_id, mut b: std_thread_id) -> bool {
-    return !({ operator_lt_21(a, b) });
+pub fn operator_ge_20(mut a: std_thread_id, mut b: std_thread_id) -> bool {
+    return !({ operator_lt_17(a, b) });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2122,12 +2109,12 @@ impl std_thread {
     }
     pub fn joinable(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.const_cast();
-        return !({ operator_eq_19(field!(this, id_).read(), <std_thread_id>::default()) });
+        return !({ operator_eq_15(field!(this, id_).read(), <std_thread_id>::default()) });
     }
     pub fn join(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_check_thread_17(if { std_thread::joinable(LvalueRef::bind(this.clone())) } {
+            __cpp2rust_check_thread_13(if { std_thread::joinable(LvalueRef::bind(this.clone())) } {
                 libcc2rs::c_pthread_join(
                     field!(field!(this, id_), thread_).read(),
                     Ptr::<AnyPtr>::null(),
@@ -2142,7 +2129,7 @@ impl std_thread {
     pub fn detach(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_check_thread_17(if { std_thread::joinable(LvalueRef::bind(this.clone())) } {
+            __cpp2rust_check_thread_13(if { std_thread::joinable(LvalueRef::bind(this.clone())) } {
                 libcc2rs::c_pthread_detach(field!(field!(this, id_), thread_).read())
             } else {
                 libc::EINVAL
@@ -2218,7 +2205,7 @@ impl Default for NoCopy {
         { NoCopy { v: 3 } }
     }
 }
-pub fn show_25(n: LvalueRef<NoCopy>) {
+pub fn show_21(n: LvalueRef<NoCopy>) {
     let n = n.as_pointer();
     printf!(b"%d\n", field!(n, v).read());
 }
@@ -2232,9 +2219,9 @@ fn main_0() -> i32 {
         temporary!(__tmp_6: Value<Ptr<NoCopy> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_thread::constructor_2_1(
             w.clone(),
-            FnPtr::<fn(LvalueRef<NoCopy>)>::new(show_25),
+            FnPtr::<fn(LvalueRef<NoCopy>)>::new(show_21),
             RvalueRef::bind(temporary!(
-                __tmp_6 = Rc::new(RefCell::new({ ref_26(LvalueRef::bind(n.as_pointer()),) }))
+                __tmp_6 = Rc::new(RefCell::new({ ref_22(LvalueRef::bind(n.as_pointer()),) }))
             )),
         )
     });
@@ -2250,10 +2237,10 @@ fn main_0() -> i32 {
                 __tmp_7 = Rc::new(RefCell::new({
                     temporary!(
                         __tmp_8 =
-                            Rc::new(RefCell::new({ ref_26(LvalueRef::bind(n.as_pointer()),) }))
+                            Rc::new(RefCell::new({ ref_22(LvalueRef::bind(n.as_pointer()),) }))
                     );
-                    bind_7(
-                        FnPtr::<fn(LvalueRef<NoCopy>)>::new(show_25),
+                    bind_6(
+                        FnPtr::<fn(LvalueRef<NoCopy>)>::new(show_21),
                         RvalueRef::bind(__tmp_8.as_pointer()),
                     )
                 }))
@@ -2263,7 +2250,7 @@ fn main_0() -> i32 {
     std_function_void____::operator_call(LvalueRef::bind(g.as_pointer()));
     0
 }
-pub fn ref_26(object: LvalueRef<NoCopy>) -> Ptr<NoCopy> {
+pub fn ref_22(object: LvalueRef<NoCopy>) -> Ptr<NoCopy> {
     let object = object.as_pointer();
     return ((object).clone()).bind_lvalue().as_pointer();
 }
@@ -2272,7 +2259,7 @@ pub fn type_info_of_2(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         std::process::abort();
     }
     {
-        let mut node: Ptr<Node_27> = (*first_28.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_23> = (*first_24.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if {
@@ -2300,31 +2287,31 @@ pub fn type_info_of_2(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_27 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_23 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_28.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_24.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_28.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!(*first_28.with(Value::clone).borrow(), info));
+    first_24.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!(*first_24.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_27 {
+pub struct Node_23 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_27>,
+    pub next: Ptr<Node_23>,
 }
 libcc2rs::shared_static!(
-    static first_28: Value<Ptr<Node_27>> = Rc::new(RefCell::new(Ptr::<Node_27>::null()));
+    static first_24: Value<Ptr<Node_23>> = Rc::new(RefCell::new(Ptr::<Node_23>::null()));
 );
 impl Constructor<(RvalueRef<Self>,)> for std_thread_id {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
@@ -2333,19 +2320,6 @@ impl Constructor<(RvalueRef<Self>,)> for std_thread_id {
         __return.write(args.read());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_function_void____ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_void____::copy_assign is never defined")
@@ -2365,9 +2339,4 @@ impl MoveAssignable
         )
     }
 }
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_3.with(|_| ());
-    let _ = __is_ratio_v_8.with(|_| ());
-    let _ = __is_ratio_v_9.with(|_| ());
-    let _ = __is_ratio_v_10.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

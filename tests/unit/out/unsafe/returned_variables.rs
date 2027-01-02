@@ -1489,9 +1489,7 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 static mut l3_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 6 as i32 });
-pub static mut in_place_index_15: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn throwing___throw_bad_alloc_16() {
+pub unsafe fn throwing___throw_bad_alloc_15() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
@@ -1507,7 +1505,7 @@ pub unsafe fn throwing___throw_bad_alloc_16() {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_array_new_length_17() {
+pub unsafe fn throwing___throw_bad_array_new_length_16() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_array_new_length =
@@ -1530,19 +1528,16 @@ pub unsafe fn throwing___throw_bad_array_new_length_17() {
 pub unsafe fn checked_array_size_14(mut n: usize) -> usize {
     if (n) > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize)
     {
-        throwing___throw_bad_array_new_length_17();
+        throwing___throw_bad_array_new_length_16();
     }
     if (((n as u64).wrapping_mul(::std::mem::size_of::<i32>() as u64)) >> (47)) != (0_u64) {
-        throwing___throw_bad_alloc_16();
+        throwing___throw_bad_alloc_15();
     }
     return n;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);
     std::cell::LazyCell::force(&*&raw const g1_10);
     std::cell::LazyCell::force(&*&raw const g2_11);
     std::cell::LazyCell::force(&*&raw const g3_12);
-    std::cell::LazyCell::force(&*&raw const in_place_index_15);
 }

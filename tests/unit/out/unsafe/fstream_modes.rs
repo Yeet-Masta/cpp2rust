@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -91,7 +89,7 @@ impl Default for std_istreambuf_iterator_char__std_char_traits_char__ {
         }
     }
 }
-pub unsafe fn operator_ne_1(
+pub unsafe fn operator_ne_0(
     a: LvalueRef<Const<std_istreambuf_iterator_char__std_char_traits_char__>>,
     b: LvalueRef<Const<std_istreambuf_iterator_char__std_char_traits_char__>>,
 ) -> bool {
@@ -327,7 +325,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_5: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_5 = CxxAllocator::zero_init());
-                basic_string_construct_2(
+                basic_string_construct_1(
                     all,
                     {
                         let mut __v: std_istreambuf_iterator_char__std_char_traits_char__ =
@@ -484,7 +482,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_13 = (v).begin());
             temporary!(__tmp_14 = (v).end());
-            copy_3(
+            copy_2(
                 ParameterObject::bind(&mut __tmp_13),
                 ParameterObject::bind(&mut __tmp_14),
                 {
@@ -506,7 +504,7 @@ unsafe fn main_0() -> i32 {
     libc::remove(fn_);
     0
 }
-pub unsafe fn copy_3(
+pub unsafe fn copy_2(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     mut out: std_ostream_iterator_int__char__std_char_traits_char__,
@@ -527,7 +525,7 @@ pub unsafe fn copy_3(
     }
     return out;
 }
-pub unsafe fn basic_string_construct_2(
+pub unsafe fn basic_string_construct_1(
     __return: *mut Vec<libc::c_char>,
     mut first: std_istreambuf_iterator_char__std_char_traits_char__,
     mut last: std_istreambuf_iterator_char__std_char_traits_char__,
@@ -538,7 +536,7 @@ pub unsafe fn basic_string_construct_2(
     let _dtor_string = DestroyGuard::new(&raw mut string);
     'loop_: while {
         let _a: *const std_istreambuf_iterator_char__std_char_traits_char__ = &first;
-        operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(&last))
+        operator_ne_0(LvalueRef::bind(_a), LvalueRef::bind(&last))
     } {
         'for_body: {
             {
@@ -559,8 +557,4 @@ pub unsafe fn basic_string_construct_2(
     __return.write(std::mem::replace(&mut string, vec![0]));
     return;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

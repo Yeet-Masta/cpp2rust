@@ -183,21 +183,17 @@ impl std_bad_alloc {
     }
 }
 thread_local!(
-    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+    pub static news_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static news_2: Value<i32> = Rc::new(RefCell::new(0));
+    pub static deletes_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static deletes_3: Value<i32> = Rc::new(RefCell::new(0));
+    pub static bytes_3: Value<usize> = Rc::new(RefCell::new(0_usize));
 );
-thread_local!(
-    pub static bytes_4: Value<usize> = Rc::new(RefCell::new(0_usize));
-);
-pub fn operator_new_5(mut n: usize) -> AnyPtr {
-    (*news_2.with(Value::clone).borrow_mut()).prefix_inc();
-    bytes_4.with(|rc| *rc.borrow_mut() = { (bytes_4.with(|rc| *rc.borrow())).wrapping_add(n) });
+pub fn operator_new_4(mut n: usize) -> AnyPtr {
+    (*news_1.with(Value::clone).borrow_mut()).prefix_inc();
+    bytes_3.with(|rc| *rc.borrow_mut() = { (bytes_3.with(|rc| *rc.borrow())).wrapping_add(n) });
     {
         let mut p: AnyPtr = libcc2rs::c_malloc(n);
         if !(p).is_null() {
@@ -221,7 +217,7 @@ pub fn operator_new_5(mut n: usize) -> AnyPtr {
     panic!("ub: non-void function does not return a value")
 }
 pub fn operator_delete_0(mut p: AnyPtr) {
-    (*deletes_3.with(Value::clone).borrow_mut()).prefix_inc();
+    (*deletes_2.with(Value::clone).borrow_mut()).prefix_inc();
     libcc2rs::c_free((p).clone());
 }
 #[derive(TypeTraits)]
@@ -453,11 +449,11 @@ impl D {
         field!(this, q).write(Box::<[_]>::from([1, 2, 3, 4]));
     }
 }
-pub fn insert_6(n: LvalueRef<Ptr<N>>, mut v: i32) {
+pub fn insert_5(n: LvalueRef<Ptr<N>>, mut v: i32) {
     let n = n.as_pointer();
     if !(!(n.read()).is_null()) {
         let __rhs = {
-            let __m = { operator_new_5((24_usize) as usize) };
+            let __m = { operator_new_4((24_usize) as usize) };
             let __p = __m.offset(0).reinterpret_cast::<N>();
             N::constructor_1(__p.clone(), v);
             __p
@@ -465,7 +461,7 @@ pub fn insert_6(n: LvalueRef<Ptr<N>>, mut v: i32) {
         n.write(__rhs);
     } else {
         {
-            insert_6(
+            insert_5(
                 LvalueRef::bind(if { v } < { field!(n.read(), v).read() } {
                     field_ptr!(n.read(), l)
                 } else {
@@ -476,12 +472,12 @@ pub fn insert_6(n: LvalueRef<Ptr<N>>, mut v: i32) {
         };
     }
 }
-pub fn depth_7(mut n: Ptr<N>) -> i32 {
+pub fn depth_6(mut n: Ptr<N>) -> i32 {
     return if !(n).is_null() {
-        1 + (if ({ { depth_7(field!(n, l).cloned()) } } > { { depth_7(field!(n, r).cloned()) } }) {
-            { depth_7(field!(n, l).cloned()) }
+        1 + (if ({ { depth_6(field!(n, l).cloned()) } } > { { depth_6(field!(n, r).cloned()) } }) {
+            { depth_6(field!(n, l).cloned()) }
         } else {
-            { depth_7(field!(n, r).cloned()) }
+            { depth_6(field!(n, r).cloned()) }
         })
     } else {
         0
@@ -498,7 +494,7 @@ fn main_0() -> i32 {
         'loop_: while i < 50 {
             'for_body: {
                 {
-                    insert_6(LvalueRef::bind(root.as_pointer()), (i * 37) % 50)
+                    insert_5(LvalueRef::bind(root.as_pointer()), (i * 37) % 50)
                 };
             }
             i.prefix_inc();
@@ -506,9 +502,9 @@ fn main_0() -> i32 {
     }
     printf!(
         b"%d %d %d\n",
-        { depth_7({ (*root.borrow()).clone() },) },
-        news_2.with(|rc| *rc.borrow()),
-        deletes_3.with(|rc| *rc.borrow())
+        { depth_6({ (*root.borrow()).clone() },) },
+        news_1.with(|rc| *rc.borrow()),
+        deletes_2.with(|rc| *rc.borrow())
     );
     {
         let __p = (*root.borrow()).clone();
@@ -521,13 +517,13 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d %d %zu\n",
-        news_2.with(|rc| *rc.borrow()),
-        deletes_3.with(|rc| *rc.borrow()),
-        bytes_4.with(|rc| *rc.borrow())
+        news_1.with(|rc| *rc.borrow()),
+        deletes_2.with(|rc| *rc.borrow()),
+        bytes_3.with(|rc| *rc.borrow())
     );
     let mut a: Ptr<i32> = {
         let __n = (10_usize) as usize;
-        let __m = { operator_new_5((__n * 4) as usize) };
+        let __m = { operator_new_4((__n * 4) as usize) };
         __m.offset(0).reinterpret_cast::<i32>()
     };
     {
@@ -542,7 +538,7 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d\n",
         elem!(a, 9).read(),
-        news_2.with(|rc| *rc.borrow())
+        news_1.with(|rc| *rc.borrow())
     );
     {
         let __p = (a).clone();
@@ -553,9 +549,9 @@ fn main_0() -> i32 {
             };
         }
     };
-    printf!(b"%d\n", deletes_3.with(|rc| *rc.borrow()));
+    printf!(b"%d\n", deletes_2.with(|rc| *rc.borrow()));
     let mut b: Ptr<B> = ({
-        let __m = { operator_new_5((24_usize) as usize) };
+        let __m = { operator_new_4((24_usize) as usize) };
         let __p = __m.offset(0).reinterpret_cast::<D>();
         D::constructor_1(__p.clone());
         __p
@@ -572,21 +568,21 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d %d\n",
-        news_2.with(|rc| *rc.borrow()),
-        deletes_3.with(|rc| *rc.borrow())
+        news_1.with(|rc| *rc.borrow()),
+        deletes_2.with(|rc| *rc.borrow())
     );
-    let mut p: AnyPtr = { operator_new_5(40_usize) };
+    let mut p: AnyPtr = { operator_new_4(40_usize) };
     {
         operator_delete_0((p).clone())
     };
     printf!(
         b"%d %d %zu\n",
-        news_2.with(|rc| *rc.borrow()),
-        deletes_3.with(|rc| *rc.borrow()),
-        bytes_4.with(|rc| *rc.borrow())
+        news_1.with(|rc| *rc.borrow()),
+        deletes_2.with(|rc| *rc.borrow()),
+        bytes_3.with(|rc| *rc.borrow())
     );
     let mut d: Ptr<f64> = {
-        let __m = { operator_new_5((8_usize) as usize) };
+        let __m = { operator_new_4((8_usize) as usize) };
         if __m.is_null() {
             __m.reinterpret_cast::<f64>()
         } else {
@@ -595,7 +591,7 @@ fn main_0() -> i32 {
             __p
         }
     };
-    printf!(b"%g %d\n", d.read(), news_2.with(|rc| *rc.borrow()));
+    printf!(b"%g %d\n", d.read(), news_1.with(|rc| *rc.borrow()));
     {
         let __p = (d).clone();
         if !__p.is_null() {
@@ -604,12 +600,12 @@ fn main_0() -> i32 {
             };
         }
     };
-    printf!(b"%d\n", deletes_3.with(|rc| *rc.borrow()));
+    printf!(b"%d\n", deletes_2.with(|rc| *rc.borrow()));
     let mut pp: Ptr<Ptr<i32>> = {
-        let __m = { operator_new_5((8_usize) as usize) };
+        let __m = { operator_new_4((8_usize) as usize) };
         let __p = __m.offset(0).reinterpret_cast::<Ptr<i32>>();
         (__p.clone()).write({
-            let __m = { operator_new_5((4_usize) as usize) };
+            let __m = { operator_new_4((4_usize) as usize) };
             let __p = __m.offset(0).reinterpret_cast::<i32>();
             (__p.clone()).write(6);
             __p
@@ -635,27 +631,13 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d %d\n",
-        news_2.with(|rc| *rc.borrow()),
-        deletes_3.with(|rc| *rc.borrow())
+        news_1.with(|rc| *rc.borrow()),
+        deletes_2.with(|rc| *rc.borrow())
     );
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_1.with(|_| ());
-    let _ = news_2.with(|_| ());
-    let _ = deletes_3.with(|_| ());
-    let _ = bytes_4.with(|_| ());
+    let _ = news_1.with(|_| ());
+    let _ = deletes_2.with(|_| ());
+    let _ = bytes_3.with(|_| ());
 }

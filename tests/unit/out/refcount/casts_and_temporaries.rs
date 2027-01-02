@@ -309,7 +309,7 @@ impl Destructible for Base {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(24)]
+#[byte_size(56)]
 pub struct Der {
     #[offset(0)]
     #[byte_size(8)]

@@ -196,8 +196,10 @@ and `constructor_1_base` a base of another, whose virtual bases are constructed
 already. `VirtualBase` also has the pointer to the object that has the vtable of
 the base, which `area_virtual` finds the overrider with.
 
-The size of a class with virtual bases is hence larger than in C++, and its
-bytes can't be read in the refcount model.
+The size of a class with virtual bases is hence larger than in C++. The program
+sees the larger size, e.g., in the length of a buffer that it constructs an
+object in, as Clang gets the layout of such classes from `storage_layout.cpp`.
+The bytes of their objects can't be read in the refcount model.
 
 ## Templates
 

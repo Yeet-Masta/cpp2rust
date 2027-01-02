@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -58,7 +54,7 @@ impl std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std
 impl Destructible for std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(field!(this , data_), pointer_).cloned() ).is_null() ) {   { std___unique_ptr_data_std_vector_unsigned_char__std_allocator_unsigned_char___ptr__std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char_____true_::__destroy ( LvalueRef::bind(field_ptr!(this , data_) ) , field!(field!(this , data_), pointer_).cloned() , ) }   ;
 } field!(field!(this , data_), pointer_) .write( Ptr::<CxxVector<u8>>::null() ) ;
 } }
-pub fn first_1(
+pub fn first_0(
     u: LvalueRef<Const<std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ >>,
 ) -> Ptr<u8> {
     let u = u.const_cast();
@@ -77,25 +73,10 @@ __p } ));
         (  * ( { std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ :: operator_arrow ( LvalueRef::bind(v .as_pointer() ) , ) } ) .upgrade().deref()   ).data()
     };
     elem!(p, 2).write(1_u8);
-    elem!({ first_1(LvalueRef::bind(v.as_pointer()),) }, 0).write(5_u8);
+    elem!({ first_0(LvalueRef::bind(v.as_pointer()),) }, 0).write(5_u8);
     assert!(((elem!(p, 0).read()) as i32) == 5);
-    assert!(((elem!({ first_1(LvalueRef::bind(v.as_pointer()),) }, 2).read()) as i32) == 1);
+    assert!(((elem!({ first_0(LvalueRef::bind(v.as_pointer()),) }, 2).read()) as i32) == 1);
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____::move_assign is never defined") } }
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

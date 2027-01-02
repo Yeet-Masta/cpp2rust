@@ -6,11 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn construct_1() {
+pub fn construct_0() {
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"hello")).to_c_bytes();
         __bytes.push(0);
@@ -24,7 +20,7 @@ pub fn construct_1() {
         assert!(
             (match (temporary!(__tmp_1, {
                 temporary!(__tmp_2 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                basic_string_construct_2(
+                basic_string_construct_1(
                     __tmp_1.as_pointer(),
                     LvalueRef::bind(text.as_pointer()),
                     2_usize,
@@ -40,7 +36,7 @@ pub fn construct_1() {
                     })
                 }
             }) && (match (temporary!(__tmp_4, {
-                basic_string_construct_3(
+                basic_string_construct_2(
                     __tmp_4.as_pointer(),
                     LvalueRef::bind(text.as_pointer()),
                     1_usize,
@@ -63,7 +59,7 @@ pub fn construct_1() {
         temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(__tmp_6, {
             temporary!(__tmp_7 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-            basic_string_construct_4(
+            basic_string_construct_3(
                 __tmp_6.as_pointer(),
                 ParameterObject::bind(
                     (Rc::new(RefCell::new(CxxInitializerList::new(
@@ -86,7 +82,7 @@ pub fn construct_1() {
         })
     };
 }
-pub fn modify_5() {
+pub fn modify_4() {
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
         __bytes.push(0);
@@ -106,7 +102,7 @@ pub fn modify_5() {
                     2
                 )))
             );
-            basic_string_append_6(
+            basic_string_append_5(
                 LvalueRef::bind({
                     {
                         {
@@ -131,10 +127,10 @@ pub fn modify_5() {
             .with_c_str(|__s| (*s.borrow())[..(*s.borrow()).len().saturating_sub(1)] == *__s)
     });
     {
-        basic_string_insert_7(
+        basic_string_insert_6(
             LvalueRef::bind(
                 ({
-                    basic_string_insert_8(
+                    basic_string_insert_7(
                         LvalueRef::bind(s.as_pointer()),
                         1_usize,
                         2_usize,
@@ -191,7 +187,7 @@ pub fn modify_5() {
                         .bind_lvalue_const(),)
                     )
                 );
-                basic_string_erase_9(
+                basic_string_erase_8(
                     __v.as_pointer(),
                     LvalueRef::bind(s.as_pointer()),
                     ParameterObject::bind(__tmp_10.as_pointer()),
@@ -222,7 +218,7 @@ pub fn modify_5() {
                                 )
                             )
                         );
-                        basic_string_erase_10(
+                        basic_string_erase_9(
                             __tmp_14.as_pointer(),
                             LvalueRef::bind(s.as_pointer()),
                             ParameterObject::bind(__tmp_15.as_pointer()),
@@ -236,10 +232,10 @@ pub fn modify_5() {
         )
     };
     {
-        basic_string_replace_11(
+        basic_string_replace_10(
             LvalueRef::bind(
                 ({
-                    basic_string_replace_12(
+                    basic_string_replace_11(
                         LvalueRef::bind(s.as_pointer()),
                         0_usize,
                         2_usize,
@@ -259,20 +255,20 @@ pub fn modify_5() {
             .with_c_str(|__s| (*s.borrow())[..(*s.borrow()).len().saturating_sub(1)] == *__s)
     });
     {
-        basic_string_assign_13(
+        basic_string_assign_12(
             LvalueRef::bind(s.as_pointer()),
             Ptr::<i8>::from_string_literal(b"hello"),
             4_usize,
         )
     };
     {
-        basic_string_resize_14(LvalueRef::bind(s.as_pointer()), 6_usize, '!' as i8)
+        basic_string_resize_13(LvalueRef::bind(s.as_pointer()), 6_usize, '!' as i8)
     };
     assert!({
         ((Ptr::<i8>::from_string_literal(b"hell!!"))
             .with_c_str(|__s| (*s.borrow())[..(*s.borrow()).len().saturating_sub(1)] == *__s))
             && (match (({
-                basic_string_assign_15(LvalueRef::bind(s.as_pointer()), 3_usize, 'k' as i8)
+                basic_string_assign_14(LvalueRef::bind(s.as_pointer()), 3_usize, 'k' as i8)
             })
             .as_pointer(),)
             {
@@ -296,7 +292,7 @@ pub fn modify_5() {
                     2
                 )))
             );
-            basic_string_operator_PlusEqual_16(
+            basic_string_operator_PlusEqual_15(
                 LvalueRef::bind(s.as_pointer()),
                 ParameterObject::bind(__tmp_17.as_pointer()),
             )
@@ -309,7 +305,7 @@ pub fn modify_5() {
     }));
     let _dtor_other = DestroyGuard::new(&other);
     {
-        basic_string_swap_17(
+        basic_string_swap_16(
             LvalueRef::bind(s.as_pointer()),
             LvalueRef::bind(other.as_pointer()),
         )
@@ -326,7 +322,7 @@ pub fn modify_5() {
         temporary!(__tmp_20: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((({
-                basic_string_copy_18(
+                basic_string_copy_17(
                     LvalueRef::bind(s.as_pointer()),
                     buffer.decay(),
                     3_usize,
@@ -353,7 +349,7 @@ pub fn modify_5() {
         )
     };
 }
-pub fn search_19() {
+pub fn search_18() {
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"abcabc")).to_c_bytes();
         __bytes.push(0);
@@ -362,7 +358,7 @@ pub fn search_19() {
     let _dtor_s = DestroyGuard::new(&s);
     assert!({
         ((({
-            basic_string_find_20(
+            basic_string_find_19(
                 LvalueRef::bind(s.as_pointer()),
                 Ptr::<i8>::from_string_literal(b"bcx"),
                 0_usize,
@@ -377,7 +373,7 @@ pub fn search_19() {
     });
     assert!(
         ((({
-            basic_string_find_first_of_21(
+            basic_string_find_first_of_20(
                 LvalueRef::bind(s.as_pointer()),
                 Ptr::<i8>::from_string_literal(b"cb"),
                 0_usize,
@@ -385,13 +381,13 @@ pub fn search_19() {
         }) as usize)
             == 1_usize)
             && ((({
-                basic_string_find_last_of_22(LvalueRef::bind(s.as_pointer()), 'a' as i8, usize::MAX)
+                basic_string_find_last_of_21(LvalueRef::bind(s.as_pointer()), 'a' as i8, usize::MAX)
             }) as usize)
                 == 3_usize)
     );
     assert!(
         ((({
-            basic_string_find_first_not_of_23(
+            basic_string_find_first_not_of_22(
                 LvalueRef::bind(s.as_pointer()),
                 Ptr::<i8>::from_string_literal(b"ab"),
                 0_usize,
@@ -399,7 +395,7 @@ pub fn search_19() {
         }) as usize)
             == 2_usize)
             && ((({
-                basic_string_find_last_not_of_24(
+                basic_string_find_last_not_of_23(
                     LvalueRef::bind(s.as_pointer()),
                     Ptr::<i8>::from_string_literal(b"c"),
                     usize::MAX,
@@ -417,7 +413,7 @@ pub fn search_19() {
             as i32)
             < 0)
             && (({
-                basic_string_compare_25(
+                basic_string_compare_24(
                     LvalueRef::bind(s.as_pointer()),
                     3_usize,
                     3_usize,
@@ -426,14 +422,14 @@ pub fn search_19() {
             }) == 0)
     });
     assert!({
-        (((({ basic_string_at_26(LvalueRef::bind(s.as_pointer()), 2_usize) })
+        (((({ basic_string_at_25(LvalueRef::bind(s.as_pointer()), 2_usize) })
             .const_cast()
             .read()) as i32)
             == (('c' as i8) as i32))
             && ((*s.borrow()).capacity().max(16) - 1 >= ((*s.borrow()).len() - 1))
     });
 }
-pub fn numbers_27() {
+pub fn numbers_26() {
     let end: Value<usize> = Rc::new(RefCell::new(0_usize));
     {
         temporary!(__tmp_21: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -446,7 +442,7 @@ pub fn numbers_27() {
                         __bytes
                     }))
                 );
-                stoi_28(LvalueRef::bind(__tmp_21.as_pointer()), end.as_pointer(), 10)
+                stoi_27(LvalueRef::bind(__tmp_21.as_pointer()), end.as_pointer(), 10)
             }) == 12)
                 && ((*end.borrow()) == 2_usize)
         )
@@ -463,7 +459,7 @@ pub fn numbers_27() {
                         __bytes
                     }))
                 );
-                stol_29(
+                stol_28(
                     LvalueRef::bind(__tmp_22.as_pointer()),
                     Ptr::<usize>::null(),
                     16,
@@ -477,7 +473,7 @@ pub fn numbers_27() {
                             __bytes
                         }))
                     );
-                    stoull_30(
+                    stoull_29(
                         LvalueRef::bind(__tmp_23.as_pointer()),
                         Ptr::<usize>::null(),
                         10,
@@ -496,7 +492,7 @@ pub fn numbers_27() {
                         __bytes
                     }))
                 );
-                stod_31(LvalueRef::bind(__tmp_24.as_pointer()), end.as_pointer())
+                stod_30(LvalueRef::bind(__tmp_24.as_pointer()), end.as_pointer())
             }) == 25_f64)
                 && ((*end.borrow()) == 5_usize)
         )
@@ -512,7 +508,7 @@ pub fn numbers_27() {
                         __bytes
                     }))
                 );
-                stof_32(LvalueRef::bind(__tmp_25.as_pointer()), Ptr::<usize>::null())
+                stof_31(LvalueRef::bind(__tmp_25.as_pointer()), Ptr::<usize>::null())
             }) == -0.5_f32
         )
     };
@@ -523,20 +519,20 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        construct_1()
+        construct_0()
     };
     {
-        modify_5()
+        modify_4()
     };
     {
-        search_19()
+        search_18()
     };
     {
-        numbers_27()
+        numbers_26()
     };
     return 0;
 }
-pub fn basic_string_construct_2(
+pub fn basic_string_construct_1(
     __return: Ptr<Vec<i8>>,
     other: LvalueRef<Const<Vec<i8>>>,
     mut pos: usize,
@@ -558,7 +554,7 @@ pub fn basic_string_construct_2(
     });
     return;
 }
-pub fn basic_string_construct_3(
+pub fn basic_string_construct_2(
     __return: Ptr<Vec<i8>>,
     other: LvalueRef<Const<Vec<i8>>>,
     mut pos: usize,
@@ -582,7 +578,7 @@ pub fn basic_string_construct_3(
     });
     return;
 }
-pub fn basic_string_construct_4(
+pub fn basic_string_construct_3(
     __return: Ptr<Vec<i8>>,
     list: ParameterObject<CxxInitializerList<i8>>,
     _a1: LvalueRef<Const<CxxAllocator<i8>>>,
@@ -599,7 +595,7 @@ pub fn basic_string_construct_4(
     });
     return;
 }
-pub fn basic_string_resize_14(self_: LvalueRef<Vec<i8>>, mut n: usize, mut c: i8) {
+pub fn basic_string_resize_13(self_: LvalueRef<Vec<i8>>, mut n: usize, mut c: i8) {
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).len() - 1 }) {
         {
@@ -623,7 +619,7 @@ pub fn basic_string_resize_14(self_: LvalueRef<Vec<i8>>, mut n: usize, mut c: i8
         };
     }
 }
-pub fn basic_string_at_26(
+pub fn basic_string_at_25(
     self_: LvalueRef<Const<Vec<i8>>>,
     mut pos: usize,
 ) -> LvalueRef<Const<i8>> {
@@ -633,7 +629,7 @@ pub fn basic_string_at_26(
     }
     return LvalueRef::bind(self_.decay().offset(pos));
 }
-pub fn basic_string_append_6(
+pub fn basic_string_append_5(
     self_: LvalueRef<Vec<i8>>,
     list: ParameterObject<CxxInitializerList<i8>>,
 ) -> LvalueRef<Vec<i8>> {
@@ -647,7 +643,7 @@ pub fn basic_string_append_6(
         (self_).clone()
     });
 }
-pub fn basic_string_operator_PlusEqual_16(
+pub fn basic_string_operator_PlusEqual_15(
     self_: LvalueRef<Vec<i8>>,
     list: ParameterObject<CxxInitializerList<i8>>,
 ) -> LvalueRef<Vec<i8>> {
@@ -661,7 +657,7 @@ pub fn basic_string_operator_PlusEqual_16(
         (self_).clone()
     });
 }
-pub fn basic_string_assign_13(
+pub fn basic_string_assign_12(
     self_: LvalueRef<Vec<i8>>,
     mut chars: Ptr<i8>,
     mut n: usize,
@@ -685,7 +681,7 @@ pub fn basic_string_assign_13(
         }
     });
 }
-pub fn basic_string_assign_15(
+pub fn basic_string_assign_14(
     self_: LvalueRef<Vec<i8>>,
     mut n: usize,
     mut c: i8,
@@ -706,7 +702,7 @@ pub fn basic_string_assign_15(
         })
     });
 }
-pub fn basic_string_insert_7(
+pub fn basic_string_insert_6(
     self_: LvalueRef<Vec<i8>>,
     mut pos: usize,
     mut chars: Ptr<i8>,
@@ -726,7 +722,7 @@ pub fn basic_string_insert_7(
         (self_).clone()
     });
 }
-pub fn basic_string_insert_8(
+pub fn basic_string_insert_7(
     self_: LvalueRef<Vec<i8>>,
     mut pos: usize,
     mut n: usize,
@@ -745,7 +741,7 @@ pub fn basic_string_insert_8(
         (self_).clone()
     });
 }
-pub fn basic_string_erase_10(
+pub fn basic_string_erase_9(
     __return: Ptr<RandomAccessIterator<i8>>,
     self_: LvalueRef<Vec<i8>>,
     position: ParameterObject<RandomAccessIterator<i8>>,
@@ -788,7 +784,7 @@ pub fn basic_string_erase_10(
     };
     return;
 }
-pub fn basic_string_erase_9(
+pub fn basic_string_erase_8(
     __return: Ptr<RandomAccessIterator<i8>>,
     self_: LvalueRef<Vec<i8>>,
     first: ParameterObject<RandomAccessIterator<i8>>,
@@ -844,7 +840,7 @@ pub fn basic_string_erase_9(
     };
     return;
 }
-pub fn basic_string_replace_12(
+pub fn basic_string_replace_11(
     self_: LvalueRef<Vec<i8>>,
     mut pos: usize,
     mut count: usize,
@@ -865,7 +861,7 @@ pub fn basic_string_replace_12(
         (self_).clone()
     });
 }
-pub fn basic_string_replace_11(
+pub fn basic_string_replace_10(
     self_: LvalueRef<Vec<i8>>,
     mut pos: usize,
     mut count: usize,
@@ -889,7 +885,7 @@ pub fn basic_string_replace_11(
         (self_).clone()
     });
 }
-pub fn basic_string_copy_18(
+pub fn basic_string_copy_17(
     self_: LvalueRef<Const<Vec<i8>>>,
     mut to: Ptr<i8>,
     mut n: usize,
@@ -913,7 +909,7 @@ pub fn basic_string_copy_18(
     }
     return n;
 }
-pub fn basic_string_swap_17(self_: LvalueRef<Vec<i8>>, other: LvalueRef<Vec<i8>>) {
+pub fn basic_string_swap_16(self_: LvalueRef<Vec<i8>>, other: LvalueRef<Vec<i8>>) {
     let self_ = self_.as_pointer();
     let other = other.as_pointer();
     swap(
@@ -921,7 +917,7 @@ pub fn basic_string_swap_17(self_: LvalueRef<Vec<i8>>, other: LvalueRef<Vec<i8>>
         ((other).clone()).bind_lvalue(),
     );
 }
-pub fn basic_string_compare_25(
+pub fn basic_string_compare_24(
     self_: LvalueRef<Const<Vec<i8>>>,
     mut pos: usize,
     mut count: usize,
@@ -947,7 +943,7 @@ pub fn basic_string_compare_25(
         .compare_chars(&(chars).to_c_bytes()) as i32
     };
 }
-pub fn has_char_33(mut chars: Ptr<i8>, mut n: usize, mut c: i8) -> bool {
+pub fn has_char_32(mut chars: Ptr<i8>, mut n: usize, mut c: i8) -> bool {
     {
         let mut i: usize = 0_usize;
         'loop_: while i < n {
@@ -961,14 +957,14 @@ pub fn has_char_33(mut chars: Ptr<i8>, mut n: usize, mut c: i8) -> bool {
     }
     return false;
 }
-pub fn count_chars_34(mut chars: Ptr<i8>) -> usize {
+pub fn count_chars_33(mut chars: Ptr<i8>) -> usize {
     let mut n: usize = 0_usize;
     'loop_: while ((elem!(chars, n).read()) as i32) != (0_i8 as i32) {
         n.prefix_inc();
     }
     return n;
 }
-pub fn basic_string_find_20(
+pub fn basic_string_find_19(
     self_: LvalueRef<Const<Vec<i8>>>,
     mut chars: Ptr<i8>,
     mut pos: usize,
@@ -993,7 +989,7 @@ pub fn basic_string_find_20(
         )
     };
 }
-pub fn basic_string_find_first_of_35(
+pub fn basic_string_find_first_of_34(
     self_: LvalueRef<Const<Vec<i8>>>,
     mut chars: Ptr<i8>,
     mut pos: usize,
@@ -1004,7 +1000,7 @@ pub fn basic_string_find_first_of_35(
         let mut i: usize = pos;
         'loop_: while { i } < { (*self_.upgrade().deref()).len() - 1 } {
             'for_body: {
-                if { has_char_33((chars).clone(), n, index!(self_, i).read()) } {
+                if { has_char_32((chars).clone(), n, index!(self_, i).read()) } {
                     return i;
                 }
             }
@@ -1013,19 +1009,19 @@ pub fn basic_string_find_first_of_35(
     }
     return usize::MAX;
 }
-pub fn basic_string_find_first_of_21(
+pub fn basic_string_find_first_of_20(
     self_: LvalueRef<Const<Vec<i8>>>,
     mut chars: Ptr<i8>,
     mut pos: usize,
 ) -> usize {
     let self_ = self_.const_cast();
     return ({
-        basic_string_find_first_of_35(LvalueRef::bind((self_).clone()), (chars).clone(), pos, {
-            count_chars_34((chars).clone())
+        basic_string_find_first_of_34(LvalueRef::bind((self_).clone()), (chars).clone(), pos, {
+            count_chars_33((chars).clone())
         })
     }) as usize;
 }
-pub fn basic_string_find_first_not_of_36(
+pub fn basic_string_find_first_not_of_35(
     self_: LvalueRef<Const<Vec<i8>>>,
     mut chars: Ptr<i8>,
     mut pos: usize,
@@ -1036,7 +1032,7 @@ pub fn basic_string_find_first_not_of_36(
         let mut i: usize = pos;
         'loop_: while { i } < { (*self_.upgrade().deref()).len() - 1 } {
             'for_body: {
-                if !({ has_char_33((chars).clone(), n, index!(self_, i).read()) }) {
+                if !({ has_char_32((chars).clone(), n, index!(self_, i).read()) }) {
                     return i;
                 }
             }
@@ -1045,19 +1041,19 @@ pub fn basic_string_find_first_not_of_36(
     }
     return usize::MAX;
 }
-pub fn basic_string_find_first_not_of_23(
+pub fn basic_string_find_first_not_of_22(
     self_: LvalueRef<Const<Vec<i8>>>,
     mut chars: Ptr<i8>,
     mut pos: usize,
 ) -> usize {
     let self_ = self_.const_cast();
     return ({
-        basic_string_find_first_not_of_36(LvalueRef::bind((self_).clone()), (chars).clone(), pos, {
-            count_chars_34((chars).clone())
+        basic_string_find_first_not_of_35(LvalueRef::bind((self_).clone()), (chars).clone(), pos, {
+            count_chars_33((chars).clone())
         })
     }) as usize;
 }
-pub fn basic_string_find_last_of_37(
+pub fn basic_string_find_last_of_36(
     self_: LvalueRef<Const<Vec<i8>>>,
     mut chars: Ptr<i8>,
     mut pos: usize,
@@ -1075,7 +1071,7 @@ pub fn basic_string_find_last_of_37(
         'loop_: while i > 0_usize {
             'for_body: {
                 if {
-                    has_char_33(
+                    has_char_32(
                         (chars).clone(),
                         n,
                         index!(self_, (i).wrapping_sub(1_usize)).read(),
@@ -1089,7 +1085,7 @@ pub fn basic_string_find_last_of_37(
     }
     return usize::MAX;
 }
-pub fn basic_string_find_last_of_22(
+pub fn basic_string_find_last_of_21(
     self_: LvalueRef<Const<Vec<i8>>>,
     c: i8,
     mut pos: usize,
@@ -1097,7 +1093,7 @@ pub fn basic_string_find_last_of_22(
     let self_ = self_.const_cast();
     let c: Value<i8> = Rc::new(RefCell::new(c));
     return ({
-        basic_string_find_last_of_37(
+        basic_string_find_last_of_36(
             LvalueRef::bind((self_).clone()),
             c.as_pointer(),
             pos,
@@ -1105,7 +1101,7 @@ pub fn basic_string_find_last_of_22(
         )
     }) as usize;
 }
-pub fn basic_string_find_last_not_of_38(
+pub fn basic_string_find_last_not_of_37(
     self_: LvalueRef<Const<Vec<i8>>>,
     mut chars: Ptr<i8>,
     mut pos: usize,
@@ -1123,7 +1119,7 @@ pub fn basic_string_find_last_not_of_38(
         'loop_: while i > 0_usize {
             'for_body: {
                 if !({
-                    has_char_33(
+                    has_char_32(
                         (chars).clone(),
                         n,
                         index!(self_, (i).wrapping_sub(1_usize)).read(),
@@ -1137,19 +1133,19 @@ pub fn basic_string_find_last_not_of_38(
     }
     return usize::MAX;
 }
-pub fn basic_string_find_last_not_of_24(
+pub fn basic_string_find_last_not_of_23(
     self_: LvalueRef<Const<Vec<i8>>>,
     mut chars: Ptr<i8>,
     mut pos: usize,
 ) -> usize {
     let self_ = self_.const_cast();
     return ({
-        basic_string_find_last_not_of_38(LvalueRef::bind((self_).clone()), (chars).clone(), pos, {
-            count_chars_34((chars).clone())
+        basic_string_find_last_not_of_37(LvalueRef::bind((self_).clone()), (chars).clone(), pos, {
+            count_chars_33((chars).clone())
         })
     }) as usize;
 }
-pub fn stod_31(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
+pub fn stod_30(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
     let string = string.const_cast();
     let mut begin: Ptr<i8> = string.decay();
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
@@ -1168,7 +1164,7 @@ pub fn stod_31(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
     }
     return value;
 }
-pub fn stof_32(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f32 {
+pub fn stof_31(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f32 {
     let string = string.const_cast();
     let mut begin: Ptr<i8> = string.decay();
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
@@ -1187,7 +1183,7 @@ pub fn stof_32(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f32 {
     }
     return value;
 }
-pub fn stol_29(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> i64 {
+pub fn stol_28(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> i64 {
     let string = string.const_cast();
     let mut begin: Ptr<i8> = string.decay();
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
@@ -1206,7 +1202,7 @@ pub fn stol_29(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base:
     }
     return value;
 }
-pub fn stoull_30(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> u64 {
+pub fn stoull_29(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> u64 {
     let string = string.const_cast();
     let mut begin: Ptr<i8> = string.decay();
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
@@ -1225,7 +1221,7 @@ pub fn stoull_30(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut bas
     }
     return value;
 }
-pub fn stoi_28(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> i32 {
+pub fn stoi_27(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: i32) -> i32 {
     let string = string.const_cast();
     let mut begin: Ptr<i8> = string.decay();
     let after: Value<Ptr<i8>> = Rc::new(RefCell::new(Ptr::<i8>::null()));
@@ -1244,19 +1240,4 @@ pub fn stoi_28(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base:
     }
     return value as i32;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -33,7 +29,7 @@ return LvalueRef ::bind ( (this ).clone() ) ;
 return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 impl IteratorTraits for std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ { type DifferenceType = isize ; type ValueType = f32 ; type Pointer = Ptr< f32 > ; type Reference = LvalueRef<f32 >; type IteratorCategory = BidirectionalIteratorTag ; }
-pub fn operator_eq_1(
+pub fn operator_eq_0(
     a: LvalueRef<Const<std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ >>,
     b: LvalueRef<Const<std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ >>,
 ) -> bool {
@@ -47,7 +43,7 @@ pub fn operator_eq_1(
         }
     };
 }
-pub fn operator_ne_2(
+pub fn operator_ne_1(
     a: LvalueRef<Const<std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ >>,
     b: LvalueRef<Const<std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ >>,
 ) -> bool {
@@ -217,7 +213,7 @@ fn main_0() -> i32 {
                 temporary!(__tmp_12: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_13: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_9: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                Cpp17EqualityComparable::is_equal((temporary!(__tmp_9,   { temporary!(__tmp_10 = Rc::new(RefCell::new((r ).begin() ))); temporary!(__tmp_11 = Rc::new(RefCell::new((r ).end() ))); partial_sort_copy_3 ( __tmp_9.as_pointer() , { let __v: Value<Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_12 = Rc::new(RefCell::new((v ).begin() )))) ) ;
+                Cpp17EqualityComparable::is_equal((temporary!(__tmp_9,   { temporary!(__tmp_10 = Rc::new(RefCell::new((r ).begin() ))); temporary!(__tmp_11 = Rc::new(RefCell::new((r ).end() ))); partial_sort_copy_2 ( __tmp_9.as_pointer() , { let __v: Value<Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_12 = Rc::new(RefCell::new((v ).begin() )))) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } , { let __v: Value<Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_13 = Rc::new(RefCell::new((v ).end() )))) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ParameterObject::bind(__tmp_10.as_pointer()) , ParameterObject::bind(__tmp_11.as_pointer()) , ) }   )).bind_lvalue_const(), ((Rc::new(RefCell::new((r ).end() ))).as_pointer()).bind_lvalue_const())
             } {
@@ -236,7 +232,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ParameterObject::bind(__tmp_1
     {
         temporary!(__tmp_15: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            reverse_4(
+            reverse_3(
                 {
                     let __v: Value<Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_15 = Rc::new(RefCell::new((v ).begin() )))) ) ;
@@ -289,7 +285,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ParameterObject::bind(__tmp_1
         temporary!(__tmp_20: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_22: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            inplace_merge_5(
+            inplace_merge_4(
                 {
                     let __v: Value<Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_19 = Rc::new(RefCell::new((v ).begin() )))) ) ;
@@ -312,7 +308,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ParameterObject::bind(__tmp_1
         temporary!(__tmp_23: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_24: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            next_permutation_6(
+            next_permutation_5(
                 {
                     let __v: Value<Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_23 = Rc::new(RefCell::new((v ).begin() )))) ) ;
@@ -333,7 +329,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ParameterObject::bind(__tmp_1
         temporary!(__tmp_26: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_27: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Rc::new(RefCell::new({
-            copy_backward_7(
+            copy_backward_6(
                 {
                     let __v: Value<Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_25 = Rc::new(RefCell::new((r ).begin() )))) ) ;
@@ -360,7 +356,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )  });
     {
         let i : Value<std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ > = Rc::new(RefCell::new(( *a.borrow()  ).clone() )) ;
         'loop_: while {
-            operator_ne_2(
+            operator_ne_1(
                 LvalueRef::bind(i.as_pointer()),
                 LvalueRef::bind(z.as_pointer()),
             )
@@ -374,7 +370,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )  });
     printf!(
         b"%d\n",
         ({
-            operator_eq_1(
+            operator_eq_0(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(z.as_pointer()),
             )
@@ -389,7 +385,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )  });
             {
                 temporary!(__tmp_30 = Rc::new(RefCell::new((r).begin())));
                 temporary!(__tmp_31 = Rc::new(RefCell::new((r).end())));
-                partial_sort_copy_8(
+                partial_sort_copy_7(
                     __v.as_pointer(),
                     { (*a.borrow()).clone() },
                     { (*z.borrow()).clone() },
@@ -400,7 +396,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )  });
         }
     };
     {
-        reverse_9({ (*a.borrow()).clone() }, { (*z.borrow()).clone() })
+        reverse_8({ (*a.borrow()).clone() }, { (*z.borrow()).clone() })
     };
     printf!(
         b"%g %g\n",
@@ -413,7 +409,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )  });
         {
             temporary!(__tmp_32 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_33 = Rc::new(RefCell::new((v).end())));
-            stable_sort_10(
+            stable_sort_9(
                 ParameterObject::bind(__tmp_32.as_pointer()),
                 ParameterObject::bind(__tmp_33.as_pointer()),
             )
@@ -422,12 +418,12 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )  });
     {
         temporary!(__tmp_36: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_35: Value<Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!( b"%g\n" ,   ((  { Base___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_deref ( LvalueRef::bind(  match temporary!(__tmp_35 = Rc::new(RefCell::new(  { prev_11 ( { let __v: Value<Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_36 = Rc::new(RefCell::new((v ).end() )))) ) ;
+        printf!( b"%g\n" ,   ((  { Base___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_deref ( LvalueRef::bind(  match temporary!(__tmp_35 = Rc::new(RefCell::new(  { prev_10 ( { let __v: Value<Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____::constructor_2(__v.as_pointer(), ParameterObject::bind(temporary!(__tmp_36 = Rc::new(RefCell::new((v ).end() )))) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } , 1_isize , ) }   ))) { __tmp_34 => field_ptr!(__tmp_34, __base) }   ) , ) }   ).as_pointer().read()) as f64   )
     };
     0
 }
-pub fn advance_by_12(
+pub fn advance_by_11(
     it: LvalueRef<
         Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     >,
@@ -449,7 +445,7 @@ pub fn advance_by_12(
         n.prefix_inc();
     }
 }
-pub fn advance_13(
+pub fn advance_12(
     it: LvalueRef<
         Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     >,
@@ -457,10 +453,10 @@ pub fn advance_13(
 ) {
     let it = it.as_pointer();
     {
-        advance_by_12(LvalueRef::bind((it).clone()), n, BidirectionalIteratorTag)
+        advance_by_11(LvalueRef::bind((it).clone()), n, BidirectionalIteratorTag)
     };
 }
-pub fn distance_between_14(
+pub fn distance_between_13(
     first: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     last: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     _a2: InputIteratorTag,
@@ -483,13 +479,13 @@ pub fn distance_between_14(
     }
     return n;
 }
-pub fn distance_15(
+pub fn distance_14(
     mut first : Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     mut last: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
 ) -> isize {
-    return { distance_between_14(first, last, InputIteratorTag) };
+    return { distance_between_13(first, last, InputIteratorTag) };
 }
-pub fn prev_11(
+pub fn prev_10(
     it: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     mut n: isize,
 ) -> Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ {
@@ -497,11 +493,11 @@ pub fn prev_11(
         Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     > = Rc::new(RefCell::new(it));
     {
-        advance_13(LvalueRef::bind(it.as_pointer()), -n as i64)
+        advance_12(LvalueRef::bind(it.as_pointer()), -n as i64)
     };
     return (*it.borrow()).clone();
 }
-pub fn copy_backward_7(
+pub fn copy_backward_6(
     first: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     last: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     out: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
@@ -523,7 +519,7 @@ pub fn copy_backward_7(
     }
     return (*out.borrow()).clone();
 }
-pub fn iter_swap_16(
+pub fn iter_swap_15(
     a: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     b: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
 ) {
@@ -535,7 +531,7 @@ pub fn iter_swap_16(
     > = Rc::new(RefCell::new(b));
     swap(((  { Base___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_deref ( LvalueRef::bind(field_ptr!(a .as_pointer() , __base) ) , ) }   ).as_pointer() ).bind_lvalue(), ((  { Base___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_deref ( LvalueRef::bind(field_ptr!(b .as_pointer() , __base) ) , ) }   ).as_pointer() ).bind_lvalue()) ;
 }
-pub fn iter_swap_17(
+pub fn iter_swap_16(
     a : std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____,
     b : std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____,
 ) {
@@ -543,7 +539,7 @@ pub fn iter_swap_17(
     let b : Value<std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ >  = Rc::new(RefCell::new(b)) ;
     swap(((  { std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ :: operator_deref ( LvalueRef::bind(a .as_pointer() ) , ) }   ).as_pointer() ).bind_lvalue(), ((  { std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ :: operator_deref ( LvalueRef::bind(b .as_pointer() ) , ) }   ).as_pointer() ).bind_lvalue()) ;
 }
-pub fn reverse_4(
+pub fn reverse_3(
     first: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     last: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
 ) {
@@ -562,36 +558,36 @@ pub fn reverse_4(
         } {
             return;
         }
-        ({ iter_swap_16({ (*first.borrow()).clone() }, { (*last.borrow()).clone() }) });
+        ({ iter_swap_15({ (*first.borrow()).clone() }, { (*last.borrow()).clone() }) });
         Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_inc_4 ( LvalueRef::bind(first .as_pointer() ) , ) ;
     }
 }
-pub fn reverse_9(
+pub fn reverse_8(
     first : std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____,
     last : std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____,
 ) {
     let first : Value<std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ >  = Rc::new(RefCell::new(first)) ;
     let last : Value<std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ >  = Rc::new(RefCell::new(last)) ;
     'loop_: while {
-        operator_ne_2(
+        operator_ne_1(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
     } {
         std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ :: operator_dec_10 ( LvalueRef::bind(last .as_pointer() ) , ) ;
         if {
-            operator_eq_1(
+            operator_eq_0(
                 LvalueRef::bind(first.as_pointer()),
                 LvalueRef::bind(last.as_pointer()),
             )
         } {
             return;
         }
-        ({ iter_swap_17({ (*first.borrow()).clone() }, { (*last.borrow()).clone() }) });
+        ({ iter_swap_16({ (*first.borrow()).clone() }, { (*last.borrow()).clone() }) });
         std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ :: operator_inc_8 ( LvalueRef::bind(first .as_pointer() ) , ) ;
     }
 }
-pub fn rotate_18(
+pub fn rotate_17(
     first: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     middle: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     last: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
@@ -638,7 +634,7 @@ pub fn rotate_18(
                     )
                     .as_pointer();
                 }
-                ({ iter_swap_16({ (*write.borrow()).clone() }, { (*read.borrow()).clone() }) });
+                ({ iter_swap_15({ (*write.borrow()).clone() }, { (*read.borrow()).clone() }) });
                 Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_inc_4 ( LvalueRef::bind(write .as_pointer() ) , ) ;
             }
             Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_inc_4 ( LvalueRef::bind(read .as_pointer() ) , ) ;
@@ -669,7 +665,7 @@ pub fn rotate_18(
                         )
                         .as_pointer();
                     }
-                    ({ iter_swap_16({ (*write.borrow()).clone() }, { (*read.borrow()).clone() }) });
+                    ({ iter_swap_15({ (*write.borrow()).clone() }, { (*read.borrow()).clone() }) });
                     Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_inc_4 ( LvalueRef::bind(write .as_pointer() ) , ) ;
                 }
                 Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_inc_4 ( LvalueRef::bind(read .as_pointer() ) , ) ;
@@ -678,7 +674,7 @@ pub fn rotate_18(
     }
     return result;
 }
-pub fn merge_ranges_19(
+pub fn merge_ranges_18(
     first: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     middle: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     mut last: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
@@ -701,7 +697,7 @@ pub fn merge_ranges_19(
             cpp2rust_library_LessElements :: operator_call_1_float_float ( LvalueRef::bind((comp ).clone()) , LvalueRef ::bind ( (  { Base___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_deref ( LvalueRef::bind(field_ptr!(middle .as_pointer() , __base) ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { Base___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_deref ( LvalueRef::bind(field_ptr!(first .as_pointer() , __base) ) , ) }   ).as_pointer() ) , )
         } {
             {
-                iter_swap_16({ (*first.borrow()).clone() }, {
+                iter_swap_15({ (*first.borrow()).clone() }, {
                     (*middle.borrow()).clone()
                 })
             };
@@ -719,14 +715,14 @@ pub fn merge_ranges_19(
     if n1 > n2 {
         half1 = n1 / 2_i64;
         {
-            advance_13(LvalueRef::bind(cut1.as_pointer()), half1)
+            advance_12(LvalueRef::bind(cut1.as_pointer()), half1)
         };
         {
             let mut n: i64 = n2;
             'loop_: while n > 0_i64 {
                 let it : Value<Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ > = Rc::new(RefCell::new(( *cut2.borrow()  ).clone() )) ;
                 {
-                    advance_13(LvalueRef::bind(it.as_pointer()), n / 2_i64)
+                    advance_12(LvalueRef::bind(it.as_pointer()), n / 2_i64)
                 };
                 if {
                     cpp2rust_library_LessElements :: operator_call_1_float_float ( LvalueRef::bind((comp ).clone()) , LvalueRef ::bind ( (  { Base___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_deref ( LvalueRef::bind(field_ptr!(it .as_pointer() , __base) ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { Base___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_deref ( LvalueRef::bind(field_ptr!(cut1 .as_pointer() , __base) ) , ) }   ).as_pointer() ) , )
@@ -742,14 +738,14 @@ pub fn merge_ranges_19(
     } else {
         half2 = n2 / 2_i64;
         {
-            advance_13(LvalueRef::bind(cut2.as_pointer()), half2)
+            advance_12(LvalueRef::bind(cut2.as_pointer()), half2)
         };
         {
             let mut n: i64 = n1;
             'loop_: while n > 0_i64 {
                 let it : Value<Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ > = Rc::new(RefCell::new(( *cut1.borrow()  ).clone() )) ;
                 {
-                    advance_13(LvalueRef::bind(it.as_pointer()), n / 2_i64)
+                    advance_12(LvalueRef::bind(it.as_pointer()), n / 2_i64)
                 };
                 if !({
                     cpp2rust_library_LessElements :: operator_call_1_float_float ( LvalueRef::bind((comp ).clone()) , LvalueRef ::bind ( (  { Base___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_deref ( LvalueRef::bind(field_ptr!(cut2 .as_pointer() , __base) ) , ) }   ).as_pointer() ) , LvalueRef ::bind ( (  { Base___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_deref ( LvalueRef::bind(field_ptr!(it .as_pointer() , __base) ) , ) }   ).as_pointer() ) , )
@@ -763,9 +759,9 @@ pub fn merge_ranges_19(
             }
         }
     }
-    let mut next : Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ =   { rotate_18 ( { ( *cut1.borrow()  ).clone()  } , { ( *middle.borrow()  ).clone()  } , { ( *cut2.borrow()  ).clone()  } , ) }   ;
+    let mut next : Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ =   { rotate_17 ( { ( *cut1.borrow()  ).clone()  } , { ( *middle.borrow()  ).clone()  } , { ( *cut2.borrow()  ).clone()  } , ) }   ;
     {
-        merge_ranges_19(
+        merge_ranges_18(
             { (*first.borrow()).clone() },
             { (*cut1.borrow()).clone() },
             (next).clone(),
@@ -775,7 +771,7 @@ pub fn merge_ranges_19(
         )
     };
     {
-        merge_ranges_19(
+        merge_ranges_18(
             (next).clone(),
             { (*cut2.borrow()).clone() },
             (last).clone(),
@@ -803,7 +799,7 @@ impl cpp2rust_library_LessElements {
         return { a.read() } < { b.read() };
     }
 }
-pub fn inplace_merge_5(
+pub fn inplace_merge_4(
     mut first : Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     mut middle : Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     mut last: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
@@ -811,17 +807,17 @@ pub fn inplace_merge_5(
     let comp: Value<cpp2rust_library_LessElements> =
         Rc::new(RefCell::new(<cpp2rust_library_LessElements>::default()));
     {
-        merge_ranges_19(
+        merge_ranges_18(
             (first).clone(),
             (middle).clone(),
             (last).clone(),
-            ({ distance_15((first).clone(), (middle).clone()) }) as i64,
-            ({ distance_15((middle).clone(), (last).clone()) }) as i64,
+            ({ distance_14((first).clone(), (middle).clone()) }) as i64,
+            ({ distance_14((middle).clone(), (last).clone()) }) as i64,
             LvalueRef::bind(comp.as_pointer()),
         )
     };
 }
-pub fn heap_rise_20(
+pub fn heap_rise_19(
     first: ParameterObject<RandomAccessIterator<f32>>,
     mut hole: i64,
     mut top: i64,
@@ -876,7 +872,7 @@ pub fn heap_rise_20(
     }
     .write(value.read());
 }
-pub fn heap_adjust_21(
+pub fn heap_adjust_20(
     first: ParameterObject<RandomAccessIterator<f32>>,
     mut hole: i64,
     mut n: i64,
@@ -962,7 +958,7 @@ pub fn heap_adjust_21(
                     (((first).clone()).bind_lvalue_const(),)
                 )
             );
-            heap_rise_20(
+            heap_rise_19(
                 ParameterObject::bind(__tmp_37.as_pointer()),
                 hole,
                 top,
@@ -971,7 +967,7 @@ pub fn heap_adjust_21(
         }
     };
 }
-pub fn pop_heap_22(
+pub fn pop_heap_21(
     first: ParameterObject<RandomAccessIterator<f32>>,
     last: ParameterObject<RandomAccessIterator<f32>>,
 ) {
@@ -1027,7 +1023,7 @@ pub fn pop_heap_22(
                         (((first).clone()).bind_lvalue_const(),)
                     )
                 );
-                heap_adjust_21(
+                heap_adjust_20(
                     ParameterObject::bind(__tmp_38.as_pointer()),
                     (n - n) as i64,
                     (n - 1_isize) as i64,
@@ -1037,7 +1033,7 @@ pub fn pop_heap_22(
         };
     }
 }
-pub fn make_heap_23(
+pub fn make_heap_22(
     first: ParameterObject<RandomAccessIterator<f32>>,
     last: ParameterObject<RandomAccessIterator<f32>>,
 ) {
@@ -1077,7 +1073,7 @@ pub fn make_heap_23(
                             (((first).clone()).bind_lvalue_const(),)
                         )
                     );
-                    heap_adjust_21(
+                    heap_adjust_20(
                         ParameterObject::bind(__tmp_39.as_pointer()),
                         i as i64,
                         n as i64,
@@ -1088,7 +1084,7 @@ pub fn make_heap_23(
         }
     }
 }
-pub fn sort_heap_24(
+pub fn sort_heap_23(
     first: ParameterObject<RandomAccessIterator<f32>>,
     last: ParameterObject<RandomAccessIterator<f32>>,
 ) {
@@ -1123,7 +1119,7 @@ pub fn sort_heap_24(
                             (((last).clone()).bind_lvalue_const(),)
                         )
                     );
-                    pop_heap_22(
+                    pop_heap_21(
                         ParameterObject::bind(__tmp_40.as_pointer()),
                         ParameterObject::bind(__tmp_41.as_pointer()),
                     )
@@ -1133,7 +1129,7 @@ pub fn sort_heap_24(
         PrefixDecrement::prefix_decrement(((last).clone()).bind_lvalue()).as_pointer();
     }
 }
-pub fn stable_sort_10(
+pub fn stable_sort_9(
     first: ParameterObject<RandomAccessIterator<f32>>,
     last: ParameterObject<RandomAccessIterator<f32>>,
 ) {
@@ -1180,7 +1176,7 @@ pub fn stable_sort_10(
         }
     };
 }
-pub fn partial_sort_copy_3(
+pub fn partial_sort_copy_2(
     __return: Ptr<RandomAccessIterator<f32>>,
     first: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     last: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
@@ -1238,7 +1234,7 @@ pub fn partial_sort_copy_3(
                     ((middle.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            make_heap_23(
+            make_heap_22(
                 ParameterObject::bind(__tmp_44.as_pointer()),
                 ParameterObject::bind(__tmp_45.as_pointer()),
             )
@@ -1251,7 +1247,7 @@ pub fn partial_sort_copy_3(
             if   ((  { Base___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_deref ( LvalueRef::bind(field_ptr!(first .as_pointer() , __base) ) , ) }   ).as_pointer().read()) < ((Indirection::indirection(((out ).clone()).bind_lvalue_const())).as_pointer() .read())   { let value : Value<f32 > = Rc::new(RefCell::new( (  { Base___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_deref ( LvalueRef::bind(field_ptr!(first .as_pointer() , __base) ) , ) }   ).as_pointer().read()  )) ;
 ;
 ;
-{ temporary!(__tmp_46: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_46, Constructor::construct( __tmp_46.as_pointer() , (((out ).clone()).bind_lvalue_const(),)) ); heap_adjust_21 ( ParameterObject::bind(__tmp_46.as_pointer()) ,   ( {let __r: Value<isize> = Rc::new(RefCell::new(0)); Subtraction::subtraction(__r.as_pointer(), (middle .as_pointer() ).bind_lvalue_const(), (middle .as_pointer() ).bind_lvalue_const()); __r.as_pointer().read()} ) as i64   ,   ( {let __r: Value<isize> = Rc::new(RefCell::new(0)); Subtraction::subtraction(__r.as_pointer(), (middle .as_pointer() ).bind_lvalue_const(), ((out ).clone()).bind_lvalue_const()); __r.as_pointer().read()} ) as i64   , LvalueRef ::bind ( value .as_pointer() ) , ) }   } ;
+{ temporary!(__tmp_46: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_46, Constructor::construct( __tmp_46.as_pointer() , (((out ).clone()).bind_lvalue_const(),)) ); heap_adjust_20 ( ParameterObject::bind(__tmp_46.as_pointer()) ,   ( {let __r: Value<isize> = Rc::new(RefCell::new(0)); Subtraction::subtraction(__r.as_pointer(), (middle .as_pointer() ).bind_lvalue_const(), (middle .as_pointer() ).bind_lvalue_const()); __r.as_pointer().read()} ) as i64   ,   ( {let __r: Value<isize> = Rc::new(RefCell::new(0)); Subtraction::subtraction(__r.as_pointer(), (middle .as_pointer() ).bind_lvalue_const(), ((out ).clone()).bind_lvalue_const()); __r.as_pointer().read()} ) as i64   , LvalueRef ::bind ( value .as_pointer() ) , ) }   } ;
 }
         }
         Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_inc_4 ( LvalueRef::bind(first .as_pointer() ) , ) ;
@@ -1274,7 +1270,7 @@ pub fn partial_sort_copy_3(
                     ((middle.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            sort_heap_24(
+            sort_heap_23(
                 ParameterObject::bind(__tmp_47.as_pointer()),
                 ParameterObject::bind(__tmp_48.as_pointer()),
             )
@@ -1283,7 +1279,7 @@ pub fn partial_sort_copy_3(
     Constructor::construct(__return.clone(), ((middle.as_pointer()).bind_rvalue(),));
     return;
 }
-pub fn partial_sort_copy_8(
+pub fn partial_sort_copy_7(
     __return: Ptr<RandomAccessIterator<f32>>,
     first : std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____,
     last : std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____,
@@ -1298,7 +1294,7 @@ pub fn partial_sort_copy_8(
         Constructor::construct(middle.clone(), (((out).clone()).bind_lvalue_const(),))
     });
     'loop_: while ({
-        operator_ne_2(
+        operator_ne_1(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -1340,14 +1336,14 @@ pub fn partial_sort_copy_8(
                     ((middle.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            make_heap_23(
+            make_heap_22(
                 ParameterObject::bind(__tmp_49.as_pointer()),
                 ParameterObject::bind(__tmp_50.as_pointer()),
             )
         }
     };
     'loop_: while {
-        operator_ne_2(
+        operator_ne_1(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -1356,7 +1352,7 @@ pub fn partial_sort_copy_8(
             if   ((  { std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) }   ).as_pointer().read()) < ((Indirection::indirection(((out ).clone()).bind_lvalue_const())).as_pointer() .read())   { let value : Value<f32 > = Rc::new(RefCell::new( (  { std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) }   ).as_pointer().read()  )) ;
 ;
 ;
-{ temporary!(__tmp_51: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_51, Constructor::construct( __tmp_51.as_pointer() , (((out ).clone()).bind_lvalue_const(),)) ); heap_adjust_21 ( ParameterObject::bind(__tmp_51.as_pointer()) ,   ( {let __r: Value<isize> = Rc::new(RefCell::new(0)); Subtraction::subtraction(__r.as_pointer(), (middle .as_pointer() ).bind_lvalue_const(), (middle .as_pointer() ).bind_lvalue_const()); __r.as_pointer().read()} ) as i64   ,   ( {let __r: Value<isize> = Rc::new(RefCell::new(0)); Subtraction::subtraction(__r.as_pointer(), (middle .as_pointer() ).bind_lvalue_const(), ((out ).clone()).bind_lvalue_const()); __r.as_pointer().read()} ) as i64   , LvalueRef ::bind ( value .as_pointer() ) , ) }   } ;
+{ temporary!(__tmp_51: Value<RandomAccessIterator<f32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_51, Constructor::construct( __tmp_51.as_pointer() , (((out ).clone()).bind_lvalue_const(),)) ); heap_adjust_20 ( ParameterObject::bind(__tmp_51.as_pointer()) ,   ( {let __r: Value<isize> = Rc::new(RefCell::new(0)); Subtraction::subtraction(__r.as_pointer(), (middle .as_pointer() ).bind_lvalue_const(), (middle .as_pointer() ).bind_lvalue_const()); __r.as_pointer().read()} ) as i64   ,   ( {let __r: Value<isize> = Rc::new(RefCell::new(0)); Subtraction::subtraction(__r.as_pointer(), (middle .as_pointer() ).bind_lvalue_const(), ((out ).clone()).bind_lvalue_const()); __r.as_pointer().read()} ) as i64   , LvalueRef ::bind ( value .as_pointer() ) , ) }   } ;
 }
         }
         std_reverse_iterator_Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float_____ :: operator_inc_8 ( LvalueRef::bind(first .as_pointer() ) , ) ;
@@ -1379,7 +1375,7 @@ pub fn partial_sort_copy_8(
                     ((middle.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            sort_heap_24(
+            sort_heap_23(
                 ParameterObject::bind(__tmp_52.as_pointer()),
                 ParameterObject::bind(__tmp_53.as_pointer()),
             )
@@ -1388,7 +1384,7 @@ pub fn partial_sort_copy_8(
     Constructor::construct(__return.clone(), ((middle.as_pointer()).bind_rvalue(),));
     return;
 }
-pub fn next_permutation_6(
+pub fn next_permutation_5(
     first: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
     last: Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____,
 ) -> bool {
@@ -1419,12 +1415,12 @@ pub fn next_permutation_6(
 ;
 Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_dec_5 ( LvalueRef::bind(j .as_pointer() ) , ) ;
 'loop_: while ! (     ((  { Base___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_deref ( LvalueRef::bind(field_ptr!(i .as_pointer() , __base) ) , ) }   ).as_pointer().read()) < ((  { Base___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_deref ( LvalueRef::bind(field_ptr!(j .as_pointer() , __base) ) , ) }   ).as_pointer().read())     ) { Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____ :: operator_dec_5 ( LvalueRef::bind(j .as_pointer() ) , ) ;
-} ( { iter_swap_16 ( { ( *i.borrow()  ).clone()  } , { ( *j.borrow()  ).clone()  } , ) } ) ;
-  { reverse_4 ( { ( *next.borrow()  ).clone()  } , { ( *last.borrow()  ).clone()  } , ) }   ;
+} ( { iter_swap_15 ( { ( *i.borrow()  ).clone()  } , { ( *j.borrow()  ).clone()  } , ) } ) ;
+  { reverse_3 ( { ( *next.borrow()  ).clone()  } , { ( *last.borrow()  ).clone()  } , ) }   ;
 return true ;
 }
     }
-    ({ reverse_4({ (*first.borrow()).clone() }, { (*last.borrow()).clone() }) });
+    ({ reverse_3({ (*first.borrow()).clone() }, { (*last.borrow()).clone() }) });
     return false;
 }
 impl Swappable
@@ -1481,19 +1477,4 @@ impl Constructor<(RvalueRef<Self>,)>
         __return.write(args.read());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

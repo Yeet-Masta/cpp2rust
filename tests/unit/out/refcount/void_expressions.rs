@@ -98,17 +98,13 @@ impl IteratorTraits for std_reverse_iterator_std___cpp2rust_list_iterator_long_l
     type Reference = LvalueRef<Const<i64>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_allocator_arg_t {}
-pub fn __cpp2rust_new_node_1(
+pub fn __cpp2rust_new_node_0(
     allocator: LvalueRef<Const<CxxAllocator<i64>>>,
     args: LvalueRef<Const<i64>>,
 ) -> Ptr<std___cpp2rust_list_node_long_long_> {
@@ -128,7 +124,7 @@ pub fn __cpp2rust_new_node_1(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_delete_2(
+pub fn __cpp2rust_delete_1(
     allocator: LvalueRef<Const<CxxAllocator<i64>>>,
     mut object: Ptr<std___cpp2rust_list_node_long_long_>,
 ) {
@@ -307,7 +303,7 @@ impl IteratorTraits for std___cpp2rust_list_iterator_long_long__true_ {
     type Reference = LvalueRef<Const<i64>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-pub fn operator_eq_3(
+pub fn operator_eq_2(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_long_long__true_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_long_long__true_>>,
 ) -> bool {
@@ -315,7 +311,7 @@ pub fn operator_eq_3(
     let b = b.const_cast();
     return { field!(a, __link_).cloned() } == { field!(b, __link_).cloned() };
 }
-pub fn operator_ne_4(
+pub fn operator_ne_3(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_long_long__true_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_long_long__true_>>,
 ) -> bool {
@@ -323,7 +319,7 @@ pub fn operator_ne_4(
     let b = b.const_cast();
     return { field!(a, __link_).cloned() } != { field!(b, __link_).cloned() };
 }
-pub fn operator_ne_5(
+pub fn operator_ne_4(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_long_long__false_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_long_long__false_>>,
 ) -> bool {
@@ -566,7 +562,7 @@ impl std_list_long_long__std_allocator_long_long__ {
         let last: Value<std___cpp2rust_list_iterator_long_long__true_> =
             Rc::new(RefCell::new(last));
         if {
-            operator_eq_3(
+            operator_eq_2(
                 LvalueRef::bind(position.as_pointer()),
                 LvalueRef::bind(last.as_pointer()),
             )
@@ -574,7 +570,7 @@ impl std_list_long_long__std_allocator_long_long__ {
             return;
         }
         'loop_: while {
-            operator_ne_4(
+            operator_ne_3(
                 LvalueRef::bind(first.as_pointer()),
                 LvalueRef::bind(last.as_pointer()),
             )
@@ -610,7 +606,7 @@ impl std_list_long_long__std_allocator_long_long__ {
     fn __delete(this: LvalueRef<Self>, mut node: Ptr<std___cpp2rust_list_node_long_long_>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_delete_2(
+            __cpp2rust_delete_1(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 (node).clone(),
             )
@@ -723,7 +719,7 @@ impl std_list_long_long__std_allocator_long_long__ {
                         ))
                     }))
                 );
-                operator_ne_5(
+                operator_ne_4(
                     LvalueRef::bind(position.as_pointer()),
                     LvalueRef::bind(__tmp_3.as_pointer()),
                 )
@@ -898,7 +894,7 @@ impl std_list_long_long__std_allocator_long_long__ {
                 )
             }
         };
-        let rest: Value<Rest_6> = Rc::new(RefCell::new(Rest_6 {
+        let rest: Value<Rest_5> = Rc::new(RefCell::new(Rest_5 {
             self_: (this).clone(),
             half: half.as_pointer(),
         }));
@@ -930,7 +926,7 @@ impl std_list_long_long__std_allocator_long_long__ {
         let this = this.as_pointer();
         let args = args.const_cast();
         return {
-            __cpp2rust_new_node_1(
+            __cpp2rust_new_node_0(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 LvalueRef::bind((args).clone()),
             )
@@ -954,7 +950,7 @@ impl Destructible for std_list_long_long__std_allocator_long_long__ {
     Clone, CppRecord, VaArg, TriviallyDefaultConstructible, CopyAssignable, MoveAssignable,
 )]
 #[byte_size(16)]
-pub struct Rest_6 {
+pub struct Rest_5 {
     #[offset(0)]
     #[byte_size(8)]
     pub self_: Ptr<std_list_long_long__std_allocator_long_long__>,
@@ -962,7 +958,7 @@ pub struct Rest_6 {
     #[byte_size(8)]
     pub half: Ptr<std_list_long_long__std_allocator_long_long__>,
 }
-impl Destructible for Rest_6 {
+impl Destructible for Rest_5 {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
@@ -1038,7 +1034,7 @@ impl Conv {
         return r;
     }
 }
-pub fn pick_7(mut x: i32) -> i32 {
+pub fn pick_6(mut x: i32) -> i32 {
     'switch: {
         match { x } {
             __v if __v == 1 => {
@@ -1092,7 +1088,7 @@ fn main_0() -> i32 {
                 2,
             )
         }) as f64,
-        { pick_7(1,) }
+        { pick_6(1,) }
     );
     &({
         if { (*c.borrow()).base } > 3 {
@@ -1271,19 +1267,6 @@ impl Constructor<(RvalueRef<Self>,)>
         __return.write(args.read());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_list_long_long__std_allocator_long_long__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_list_long_long__std_allocator_long_long__::copy_assign is never defined")
@@ -1294,6 +1277,4 @@ impl MoveAssignable for std_list_long_long__std_allocator_long_long__ {
         unreachable!("std_list_long_long__std_allocator_long_long__::move_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

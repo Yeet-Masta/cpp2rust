@@ -6,45 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static __is_ratio_v_0: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_1: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_2: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_3: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_4: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_5: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_6: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_7: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_8: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_9: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_10: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_11: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_12: Value<bool> = Rc::new(RefCell::new(true));
-);
 impl std_chrono_duration_long__std_ratio_86400__1__ {
     pub fn constructor_3_1(this: Ptr<Self>, count: LvalueRef<Const<i32>>) {
         let count = count.const_cast();
@@ -128,10 +89,6 @@ impl std_chrono_duration_values_long_ {
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
-thread_local!(
-    pub static in_place_index_13: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -307,32 +264,4 @@ fn main_0() -> i32 {
     assert!(({ std_chrono_day::to_u32(LvalueRef::bind(d.as_pointer()),) }) == 17_u32);
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = __is_ratio_v_0.with(|_| ());
-    let _ = __is_ratio_v_1.with(|_| ());
-    let _ = __is_ratio_v_2.with(|_| ());
-    let _ = __is_ratio_v_3.with(|_| ());
-    let _ = __is_ratio_v_4.with(|_| ());
-    let _ = __is_ratio_v_5.with(|_| ());
-    let _ = __is_ratio_v_6.with(|_| ());
-    let _ = __is_ratio_v_7.with(|_| ());
-    let _ = __is_ratio_v_8.with(|_| ());
-    let _ = __is_ratio_v_9.with(|_| ());
-    let _ = __is_ratio_v_10.with(|_| ());
-    let _ = __is_ratio_v_11.with(|_| ());
-    let _ = __is_ratio_v_12.with(|_| ());
-    let _ = in_place_index_13.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

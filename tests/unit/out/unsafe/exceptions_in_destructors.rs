@@ -403,7 +403,7 @@ unsafe fn main_0(mut c: i32, mut _a1: *mut *mut libc::c_char) -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<*mut T>("1T") {
-                let _noexcept = ::libcc2rs::NoExcept::new();
+                let _noexcept = ::libcc2rs::NoExcept::copying();
                 object!(t, T::constructor_2(LvalueRef::bind(__thrown)));
                 drop(_noexcept);
                 libc::printf(c"no\n".as_ptr() as *const libc::c_char);

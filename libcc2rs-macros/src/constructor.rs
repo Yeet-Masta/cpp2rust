@@ -383,10 +383,11 @@ fn impl_memberwise(input: &DeriveInput, op: &str, is_unsafe: bool) -> TokenStrea
         .members()
         .zip(&data.fields)
         .filter(|(_, field)| {
-            !field
-                .attrs
-                .iter()
-                .any(|attr| attr.path().is_ident("not_assigned"))
+            !crate::record::is_active_member(field)
+                && !field
+                    .attrs
+                    .iter()
+                    .any(|attr| attr.path().is_ident("not_assigned"))
         })
         .collect();
     let bit_fields: Vec<_> = members
@@ -459,6 +460,11 @@ fn impl_memberwise(input: &DeriveInput, op: &str, is_unsafe: bool) -> TokenStrea
             ::libcc2rs::#assign(&this, &src, <Self as ::libcc2rs::Record>::FIELDS.#member);
         }
     });
+    let active = data
+        .fields
+        .iter()
+        .any(crate::record::is_active_member)
+        .then(|| quote!(::libcc2rs::copy_active_member(&this, &src, |u| &u.__active);));
     quote! {
         impl #impl_generics #tr for #name #ty_generics #where_clause {
             fn #method(
@@ -467,6 +473,7 @@ fn impl_memberwise(input: &DeriveInput, op: &str, is_unsafe: bool) -> TokenStrea
             ) -> ::libcc2rs::LvalueRef<Self> {
                 let src = src.const_cast();
                 #(#assignments)*
+                #active
                 this
             }
         }

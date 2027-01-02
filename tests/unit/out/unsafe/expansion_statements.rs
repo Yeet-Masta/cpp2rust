@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -125,29 +123,25 @@ impl Default for std___cpp2rust_tuple_elements_3_ {
 pub struct std___cpp2rust_elements_tag {
     __empty: EmptyObject,
 }
-pub unsafe fn __cpp2rust_element_1(
+pub unsafe fn __cpp2rust_element_0(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__long__unsigned_int_>,
 ) -> LvalueRef<i32> {
     let elements =
         elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int__long__unsigned_int_;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_2(
+pub unsafe fn __cpp2rust_element_1(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__long__unsigned_int_>,
 ) -> LvalueRef<i64> {
     let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__long__unsigned_int_;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_3(
+pub unsafe fn __cpp2rust_element_2(
     elements: LvalueRef<std___cpp2rust_tuple_elements_2__unsigned_int_>,
 ) -> LvalueRef<u32> {
     let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_2__unsigned_int_;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub static mut __cpp2rust_tuple_dangles_4: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { (false) || ((false) || (false)) });
-pub static mut __cpp2rust_is_tuple_5: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -192,29 +186,25 @@ pub struct std_tuple_int__long__unsigned_int__unusable {
 pub struct std_tuple_int__long__unsigned_int_ {
     pub __elements: std___cpp2rust_tuple_elements_0__int__long__unsigned_int_,
 }
-pub unsafe fn get_6(t: LvalueRef<std_tuple_int__long__unsigned_int_>) -> LvalueRef<i32> {
+pub unsafe fn get_3(t: LvalueRef<std_tuple_int__long__unsigned_int_>) -> LvalueRef<i32> {
     let t = t.as_ptr() as *mut std_tuple_int__long__unsigned_int_;
     return LvalueRef::bind(
-        (__cpp2rust_element_1(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32,
+        (__cpp2rust_element_0(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32,
     );
 }
-pub unsafe fn get_7(t: LvalueRef<std_tuple_int__long__unsigned_int_>) -> LvalueRef<i64> {
+pub unsafe fn get_4(t: LvalueRef<std_tuple_int__long__unsigned_int_>) -> LvalueRef<i64> {
     let t = t.as_ptr() as *mut std_tuple_int__long__unsigned_int_;
     return LvalueRef::bind(
-        (__cpp2rust_element_2(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut i64,
+        (__cpp2rust_element_1(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut i64,
     );
 }
-pub unsafe fn get_8(t: LvalueRef<std_tuple_int__long__unsigned_int_>) -> LvalueRef<u32> {
+pub unsafe fn get_5(t: LvalueRef<std_tuple_int__long__unsigned_int_>) -> LvalueRef<u32> {
     let t = t.as_ptr() as *mut std_tuple_int__long__unsigned_int_;
     return LvalueRef::bind(
-        (__cpp2rust_element_3(LvalueRef::bind(&mut (*t).__elements.__base.__base))).as_ptr()
+        (__cpp2rust_element_2(LvalueRef::bind(&mut (*t).__elements.__base.__base))).as_ptr()
             as *mut u32,
     );
 }
-pub static mut disable_sized_range_9: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-pub static mut enable_borrowed_range_10: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -259,10 +249,10 @@ unsafe fn main_0() -> i32 {
     });
     let mut l: i64 = 0_i64;
     {
-        let __decomp_12: *mut std_tuple_int__long__unsigned_int_ = &mut t;
-        let __u0: *mut i32 = (get_6(LvalueRef::bind(__decomp_12))).as_ptr() as *mut i32;
-        let __u1: *mut i64 = (get_7(LvalueRef::bind(__decomp_12))).as_ptr() as *mut i64;
-        let __u2: *mut u32 = (get_8(LvalueRef::bind(__decomp_12))).as_ptr() as *mut u32;
+        let __decomp_7: *mut std_tuple_int__long__unsigned_int_ = &mut t;
+        let __u0: *mut i32 = (get_3(LvalueRef::bind(__decomp_7))).as_ptr() as *mut i32;
+        let __u1: *mut i64 = (get_4(LvalueRef::bind(__decomp_7))).as_ptr() as *mut i64;
+        let __u2: *mut u32 = (get_5(LvalueRef::bind(__decomp_7))).as_ptr() as *mut u32;
         {
             let x: *mut i32 = &mut (*__u0);
             l += (*x) as i64;
@@ -285,10 +275,10 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        let __decomp_13: *mut std_tuple_int__long__unsigned_int_ = &mut t;
-        let __u0: *mut i32 = (get_6(LvalueRef::bind(__decomp_13))).as_ptr() as *mut i32;
-        let __u1: *mut i64 = (get_7(LvalueRef::bind(__decomp_13))).as_ptr() as *mut i64;
-        let __u2: *mut u32 = (get_8(LvalueRef::bind(__decomp_13))).as_ptr() as *mut u32;
+        let __decomp_8: *mut std_tuple_int__long__unsigned_int_ = &mut t;
+        let __u0: *mut i32 = (get_3(LvalueRef::bind(__decomp_8))).as_ptr() as *mut i32;
+        let __u1: *mut i64 = (get_4(LvalueRef::bind(__decomp_8))).as_ptr() as *mut i64;
+        let __u2: *mut u32 = (get_5(LvalueRef::bind(__decomp_8))).as_ptr() as *mut u32;
         {
             let x: *mut i32 = &mut (*__u0);
             {
@@ -334,7 +324,7 @@ unsafe fn main_0() -> i32 {
     }
     {
         {
-            let mut __tmp_3 = { *((get_7(LvalueRef::bind(&mut t))).as_ptr() as *mut i64) };
+            let mut __tmp_3 = { *((get_4(LvalueRef::bind(&mut t))).as_ptr() as *mut i64) };
             (*libcc2rs::cout_unsafe()).put(__tmp_3);
         };
         {
@@ -355,9 +345,9 @@ unsafe fn main_0() -> i32 {
     };
     let _dtor_p = DestroyGuard::new(&raw mut p);
     {
-        let __decomp_14: *mut P = &mut p;
+        let __decomp_9: *mut P = &mut p;
         {
-            let m: *mut i32 = &mut (*__decomp_14).a;
+            let m: *mut i32 = &mut (*__decomp_9).a;
             {
                 {
                     (*libcc2rs::cout_unsafe()).put(*m);
@@ -368,7 +358,7 @@ unsafe fn main_0() -> i32 {
             };
         }
         {
-            let m: *mut Vec<libc::c_char> = &mut (*__decomp_14).b;
+            let m: *mut Vec<libc::c_char> = &mut (*__decomp_9).b;
             {
                 {
                     (*libcc2rs::cout_unsafe()).put_str(&string_bytes(&(*m)));
@@ -379,7 +369,7 @@ unsafe fn main_0() -> i32 {
             };
         }
         {
-            let m: *mut f64 = &mut (*__decomp_14).c;
+            let m: *mut f64 = &mut (*__decomp_9).c;
             {
                 {
                     (*libcc2rs::cout_unsafe()).put(*m);
@@ -428,10 +418,10 @@ unsafe fn main_0() -> i32 {
         }
     }
     {
-        let __decomp_15: *mut std_tuple_int__long__unsigned_int_ = &mut t;
-        let __u0: *mut i32 = (get_6(LvalueRef::bind(__decomp_15))).as_ptr() as *mut i32;
-        let __u1: *mut i64 = (get_7(LvalueRef::bind(__decomp_15))).as_ptr() as *mut i64;
-        let __u2: *mut u32 = (get_8(LvalueRef::bind(__decomp_15))).as_ptr() as *mut u32;
+        let __decomp_10: *mut std_tuple_int__long__unsigned_int_ = &mut t;
+        let __u0: *mut i32 = (get_3(LvalueRef::bind(__decomp_10))).as_ptr() as *mut i32;
+        let __u1: *mut i64 = (get_4(LvalueRef::bind(__decomp_10))).as_ptr() as *mut i64;
+        let __u2: *mut u32 = (get_5(LvalueRef::bind(__decomp_10))).as_ptr() as *mut u32;
         {
             let mut __instance: i32 = 0;
             'loop_: while (__instance) < (3) {
@@ -962,8 +952,6 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_tuple_int__long__unsigned_int_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_tuple_int__long__unsigned_int_::copy_assign is never defined")
@@ -974,10 +962,4 @@ impl MoveAssignable for std_tuple_int__long__unsigned_int_ {
         unreachable!("std_tuple_int__long__unsigned_int_::move_assign is never defined")
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_tuple_dangles_4);
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_tuple_5);
-    std::cell::LazyCell::force(&*&raw const disable_sized_range_9);
-    std::cell::LazyCell::force(&*&raw const enable_borrowed_range_10);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

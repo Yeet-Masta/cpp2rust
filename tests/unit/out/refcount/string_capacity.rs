@@ -214,10 +214,6 @@ impl IteratorTraits for std_reverse_iterator_const_char_ptr_ {
     type Reference = LvalueRef<Const<i8>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -257,7 +253,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         let this = this.const_cast();
         if pos > field!(this, size_).read() {
             {
-                throwing___throw_out_of_range_2(Ptr::<i8>::from_string_literal(
+                throwing___throw_out_of_range_1(Ptr::<i8>::from_string_literal(
                     b"basic_string_view::substr",
                 ))
             };
@@ -283,7 +279,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
             temporary!(__tmp_0: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             !({
                 temporary!(__tmp_0 = Rc::new(RefCell::new(0_i8)));
-                char_traits_eq_3(
+                char_traits_eq_2(
                     LvalueRef::bind(chars.offset((n) as isize)),
                     LvalueRef::bind(__tmp_0.as_pointer()),
                 )
@@ -749,7 +745,7 @@ impl Name {
             temporary!(__tmp_1: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_1 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                basic_string_construct_5(
+                basic_string_construct_4(
                     field_ptr!(this, __base),
                     LvalueRef::bind((a_0).clone()),
                     (a_1.read()) as usize,
@@ -776,7 +772,7 @@ impl Name {
         let a_1 = a_1.as_pointer();
         let a_2 = a_2.as_pointer();
         {
-            basic_string_construct_5(
+            basic_string_construct_4(
                 field_ptr!(this, __base),
                 LvalueRef::bind((a_0).clone()),
                 (a_1.read()) as usize,
@@ -802,7 +798,7 @@ impl Name {
         let a_1 = a_1.as_pointer();
         let a_2 = a_2.as_pointer();
         {
-            basic_string_construct_6(
+            basic_string_construct_5(
                 field_ptr!(this, __base),
                 LvalueRef::bind((a_0).clone()),
                 (a_1.read()) as usize,
@@ -830,7 +826,7 @@ impl Name {
         let a_2 = a_2.as_pointer();
         let a_3 = a_3.as_pointer();
         {
-            basic_string_construct_7(
+            basic_string_construct_6(
                 field_ptr!(this, __base),
                 LvalueRef::bind((a_0).clone()),
                 (a_1.read()) as usize,
@@ -912,7 +908,7 @@ impl Name {
             temporary!(__tmp_4: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_4 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                throwing_basic_string_construct_8(
+                throwing_basic_string_construct_7(
                     field_ptr!(this, __base),
                     (a_0.read()) as usize,
                     a_1.read(),
@@ -939,7 +935,7 @@ impl Name {
         let a_1 = a_1.as_pointer();
         let a_2 = a_2.as_pointer();
         {
-            throwing_basic_string_construct_8(
+            throwing_basic_string_construct_7(
                 field_ptr!(this, __base),
                 (a_0.read()) as usize,
                 a_1.read(),
@@ -976,7 +972,7 @@ impl Name {
                     Constructor::construct(__tmp_6.as_pointer(), (((a_1).clone()).bind_rvalue(),))
                 );
                 temporary!(__tmp_7 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                basic_string_construct_9(
+                basic_string_construct_8(
                     field_ptr!(this, __base),
                     ParameterObject::bind(__tmp_5.as_pointer()),
                     ParameterObject::bind(__tmp_6.as_pointer()),
@@ -1014,7 +1010,7 @@ impl Name {
                     __tmp_9,
                     Constructor::construct(__tmp_9.as_pointer(), (((a_1).clone()).bind_rvalue(),))
                 );
-                basic_string_construct_9(
+                basic_string_construct_8(
                     field_ptr!(this, __base),
                     ParameterObject::bind(__tmp_8.as_pointer()),
                     ParameterObject::bind(__tmp_9.as_pointer()),
@@ -1039,7 +1035,7 @@ impl Name {
             {
                 temporary!(__tmp_10 = Rc::new(RefCell::new((*a.upgrade().deref()).clone())));
                 temporary!(__tmp_11 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                basic_string_construct_10(
+                basic_string_construct_9(
                     field_ptr!(this, __base),
                     ParameterObject::bind(__tmp_10.as_pointer()),
                     LvalueRef::bind(__tmp_11.as_pointer()),
@@ -1066,7 +1062,7 @@ impl Name {
             temporary!(__tmp_12: Value<CxxInitializerList<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_12 = Rc::new(RefCell::new((*a_0.upgrade().deref()).clone())));
-                basic_string_construct_10(
+                basic_string_construct_9(
                     field_ptr!(this, __base),
                     ParameterObject::bind(__tmp_12.as_pointer()),
                     LvalueRef::bind((a_1).clone()),
@@ -1108,7 +1104,7 @@ impl Name {
             temporary!(__tmp_13: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_13 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                basic_string_construct_11(
+                basic_string_construct_10(
                     field_ptr!(this, __base),
                     LvalueRef::bind((a).clone()),
                     LvalueRef::bind(__tmp_13.as_pointer()),
@@ -1132,7 +1128,7 @@ impl Name {
         let a_0 = a_0.as_pointer();
         let a_1 = a_1.as_pointer();
         {
-            basic_string_construct_11(
+            basic_string_construct_10(
                 field_ptr!(this, __base),
                 LvalueRef::bind((a_0).clone()),
                 LvalueRef::bind((a_1).clone()),
@@ -1159,7 +1155,7 @@ impl Name {
             temporary!(__tmp_14: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_14 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                basic_string_construct_12(
+                basic_string_construct_11(
                     field_ptr!(this, __base),
                     (a_0).clone(),
                     (a_1.read()) as usize,
@@ -1189,7 +1185,7 @@ impl Name {
         let a_2 = a_2.as_pointer();
         let a_3 = a_3.as_pointer();
         {
-            basic_string_construct_13(
+            basic_string_construct_12(
                 field_ptr!(this, __base),
                 LvalueRef::bind((a_0).clone()),
                 (a_1.read()) as usize,
@@ -1229,7 +1225,7 @@ impl Name {
         });
     }
 }
-pub fn show_14() {
+pub fn show_13() {
     let s: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_s = DestroyGuard::new(&s);
     object!(n, Name::construct_1());
@@ -1239,7 +1235,7 @@ pub fn show_14() {
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_15(a: LvalueRef<CxxAllocator<i8>>) {
+pub fn show_14(a: LvalueRef<CxxAllocator<i8>>) {
     let a = a.as_pointer();
     let s: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_s = DestroyGuard::new(&s);
@@ -1250,7 +1246,7 @@ pub fn show_15(a: LvalueRef<CxxAllocator<i8>>) {
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_16(a: LvalueRef<Const<Vec<i8>>>) {
+pub fn show_15(a: LvalueRef<Const<Vec<i8>>>) {
     let a = a.const_cast();
     let s: Value<Vec<i8>> = Rc::new(RefCell::new((*a.upgrade().deref()).clone()));
     let _dtor_s = DestroyGuard::new(&s);
@@ -1261,14 +1257,14 @@ pub fn show_16(a: LvalueRef<Const<Vec<i8>>>) {
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_17(a_0: LvalueRef<Const<Vec<i8>>>, a_1: RvalueRef<i32>) {
+pub fn show_16(a_0: LvalueRef<Const<Vec<i8>>>, a_1: RvalueRef<i32>) {
     let a_0 = a_0.const_cast();
     let a_1 = a_1.as_pointer();
     object!(s, Vec<i8>, |s| {
         temporary!(__tmp_15: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_15 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-            basic_string_construct_5(
+            basic_string_construct_4(
                 s.clone(),
                 LvalueRef::bind((a_0).clone()),
                 (a_1.read()) as usize,
@@ -1289,7 +1285,7 @@ pub fn show_17(a_0: LvalueRef<Const<Vec<i8>>>, a_1: RvalueRef<i32>) {
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_18(
+pub fn show_17(
     a_0: LvalueRef<Const<Vec<i8>>>,
     a_1: RvalueRef<i32>,
     a_2: LvalueRef<CxxAllocator<i8>>,
@@ -1298,7 +1294,7 @@ pub fn show_18(
     let a_1 = a_1.as_pointer();
     let a_2 = a_2.as_pointer();
     object!(s, Vec<i8>, |s| ({
-        basic_string_construct_5(
+        basic_string_construct_4(
             s.clone(),
             LvalueRef::bind((a_0).clone()),
             (a_1.read()) as usize,
@@ -1319,12 +1315,12 @@ pub fn show_18(
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_19(a_0: LvalueRef<Const<Vec<i8>>>, a_1: RvalueRef<i32>, a_2: RvalueRef<i32>) {
+pub fn show_18(a_0: LvalueRef<Const<Vec<i8>>>, a_1: RvalueRef<i32>, a_2: RvalueRef<i32>) {
     let a_0 = a_0.const_cast();
     let a_1 = a_1.as_pointer();
     let a_2 = a_2.as_pointer();
     object!(s, Vec<i8>, |s| ({
-        basic_string_construct_6(
+        basic_string_construct_5(
             s.clone(),
             LvalueRef::bind((a_0).clone()),
             (a_1.read()) as usize,
@@ -1345,7 +1341,7 @@ pub fn show_19(a_0: LvalueRef<Const<Vec<i8>>>, a_1: RvalueRef<i32>, a_2: RvalueR
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_20(
+pub fn show_19(
     a_0: LvalueRef<Const<Vec<i8>>>,
     a_1: RvalueRef<i32>,
     a_2: RvalueRef<i32>,
@@ -1356,7 +1352,7 @@ pub fn show_20(
     let a_2 = a_2.as_pointer();
     let a_3 = a_3.as_pointer();
     object!(s, Vec<i8>, |s| ({
-        basic_string_construct_7(
+        basic_string_construct_6(
             s.clone(),
             LvalueRef::bind((a_0).clone()),
             (a_1.read()) as usize,
@@ -1379,7 +1375,7 @@ pub fn show_20(
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_21(a_0: Ptr<i8>, a_1: RvalueRef<i32>) {
+pub fn show_20(a_0: Ptr<i8>, a_1: RvalueRef<i32>) {
     let a_1 = a_1.as_pointer();
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __tmp_16 = { (a_1.read()) as usize };
@@ -1399,7 +1395,7 @@ pub fn show_21(a_0: Ptr<i8>, a_1: RvalueRef<i32>) {
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_22(a_0: Ptr<i8>, a_1: RvalueRef<i32>, a_2: LvalueRef<CxxAllocator<i8>>) {
+pub fn show_21(a_0: Ptr<i8>, a_1: RvalueRef<i32>, a_2: LvalueRef<CxxAllocator<i8>>) {
     let a_1 = a_1.as_pointer();
     let a_2 = a_2.as_pointer();
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
@@ -1424,7 +1420,7 @@ pub fn show_22(a_0: Ptr<i8>, a_1: RvalueRef<i32>, a_2: LvalueRef<CxxAllocator<i8
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_23(a_0: Ptr<i8>, a_1: LvalueRef<CxxAllocator<i8>>) {
+pub fn show_22(a_0: Ptr<i8>, a_1: LvalueRef<CxxAllocator<i8>>) {
     let a_1 = a_1.as_pointer();
     let s: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = (a_0).to_c_bytes();
@@ -1442,14 +1438,14 @@ pub fn show_23(a_0: Ptr<i8>, a_1: LvalueRef<CxxAllocator<i8>>) {
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_24(a_0: RvalueRef<i32>, a_1: RvalueRef<i8>) {
+pub fn show_23(a_0: RvalueRef<i32>, a_1: RvalueRef<i8>) {
     let a_0 = a_0.as_pointer();
     let a_1 = a_1.as_pointer();
     object!(s, Vec<i8>, |s| {
         temporary!(__tmp_18: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_18 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-            throwing_basic_string_construct_8(
+            throwing_basic_string_construct_7(
                 s.clone(),
                 (a_0.read()) as usize,
                 a_1.read(),
@@ -1470,12 +1466,12 @@ pub fn show_24(a_0: RvalueRef<i32>, a_1: RvalueRef<i8>) {
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_25(a_0: RvalueRef<i32>, a_1: RvalueRef<i8>, a_2: LvalueRef<CxxAllocator<i8>>) {
+pub fn show_24(a_0: RvalueRef<i32>, a_1: RvalueRef<i8>, a_2: LvalueRef<CxxAllocator<i8>>) {
     let a_0 = a_0.as_pointer();
     let a_1 = a_1.as_pointer();
     let a_2 = a_2.as_pointer();
     object!(s, Vec<i8>, |s| ({
-        throwing_basic_string_construct_8(
+        throwing_basic_string_construct_7(
             s.clone(),
             (a_0.read()) as usize,
             a_1.read(),
@@ -1496,7 +1492,7 @@ pub fn show_25(a_0: RvalueRef<i32>, a_1: RvalueRef<i8>, a_2: LvalueRef<CxxAlloca
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_26(a_0: RvalueRef<RandomAccessIterator<i8>>, a_1: RvalueRef<RandomAccessIterator<i8>>) {
+pub fn show_25(a_0: RvalueRef<RandomAccessIterator<i8>>, a_1: RvalueRef<RandomAccessIterator<i8>>) {
     let a_0 = a_0.as_pointer();
     let a_1 = a_1.as_pointer();
     object!(s, Vec<i8>, |s| {
@@ -1513,7 +1509,7 @@ pub fn show_26(a_0: RvalueRef<RandomAccessIterator<i8>>, a_1: RvalueRef<RandomAc
                 Constructor::construct(__tmp_20.as_pointer(), (((a_1).clone()).bind_rvalue(),))
             );
             temporary!(__tmp_21 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-            basic_string_construct_9(
+            basic_string_construct_8(
                 s.clone(),
                 ParameterObject::bind(__tmp_19.as_pointer()),
                 ParameterObject::bind(__tmp_20.as_pointer()),
@@ -1534,7 +1530,7 @@ pub fn show_26(a_0: RvalueRef<RandomAccessIterator<i8>>, a_1: RvalueRef<RandomAc
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_27(
+pub fn show_26(
     a_0: RvalueRef<RandomAccessIterator<i8>>,
     a_1: RvalueRef<RandomAccessIterator<i8>>,
     a_2: LvalueRef<CxxAllocator<i8>>,
@@ -1554,7 +1550,7 @@ pub fn show_27(
                 __tmp_23,
                 Constructor::construct(__tmp_23.as_pointer(), (((a_1).clone()).bind_rvalue(),))
             );
-            basic_string_construct_9(
+            basic_string_construct_8(
                 s.clone(),
                 ParameterObject::bind(__tmp_22.as_pointer()),
                 ParameterObject::bind(__tmp_23.as_pointer()),
@@ -1576,7 +1572,7 @@ pub fn show_27(
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_28(a: RvalueRef<CxxInitializerList<i8>>) {
+pub fn show_27(a: RvalueRef<CxxInitializerList<i8>>) {
     let a = a.as_pointer();
     object!(s, Vec<i8>, |s| {
         temporary!(__tmp_24: Value<CxxInitializerList<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1584,7 +1580,7 @@ pub fn show_28(a: RvalueRef<CxxInitializerList<i8>>) {
         {
             temporary!(__tmp_24 = Rc::new(RefCell::new((*a.upgrade().deref()).clone())));
             temporary!(__tmp_25 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-            basic_string_construct_10(
+            basic_string_construct_9(
                 s.clone(),
                 ParameterObject::bind(__tmp_24.as_pointer()),
                 LvalueRef::bind(__tmp_25.as_pointer()),
@@ -1598,14 +1594,14 @@ pub fn show_28(a: RvalueRef<CxxInitializerList<i8>>) {
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_29(a_0: RvalueRef<CxxInitializerList<i8>>, a_1: LvalueRef<CxxAllocator<i8>>) {
+pub fn show_28(a_0: RvalueRef<CxxInitializerList<i8>>, a_1: LvalueRef<CxxAllocator<i8>>) {
     let a_0 = a_0.as_pointer();
     let a_1 = a_1.as_pointer();
     object!(s, Vec<i8>, |s| {
         temporary!(__tmp_26: Value<CxxInitializerList<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_26 = Rc::new(RefCell::new((*a_0.upgrade().deref()).clone())));
-            basic_string_construct_10(
+            basic_string_construct_9(
                 s.clone(),
                 ParameterObject::bind(__tmp_26.as_pointer()),
                 LvalueRef::bind((a_1).clone()),
@@ -1625,7 +1621,7 @@ pub fn show_29(a_0: RvalueRef<CxxInitializerList<i8>>, a_1: LvalueRef<CxxAllocat
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_30(a_0: LvalueRef<Const<Vec<i8>>>, a_1: LvalueRef<CxxAllocator<i8>>) {
+pub fn show_29(a_0: LvalueRef<Const<Vec<i8>>>, a_1: LvalueRef<CxxAllocator<i8>>) {
     let a_0 = a_0.const_cast();
     let a_1 = a_1.as_pointer();
     let s: Value<Vec<i8>> = Rc::new(RefCell::new((*a_0.upgrade().deref()).clone()));
@@ -1643,13 +1639,13 @@ pub fn show_30(a_0: LvalueRef<Const<Vec<i8>>>, a_1: LvalueRef<CxxAllocator<i8>>)
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_31(a: RvalueRef<std_basic_string_view_char__std_char_traits_char__>) {
+pub fn show_30(a: RvalueRef<std_basic_string_view_char__std_char_traits_char__>) {
     let a = a.as_pointer();
     object!(s, Vec<i8>, |s| {
         temporary!(__tmp_27: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_27 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-            basic_string_construct_11(
+            basic_string_construct_10(
                 s.clone(),
                 LvalueRef::bind((a).clone()),
                 LvalueRef::bind(__tmp_27.as_pointer()),
@@ -1663,14 +1659,14 @@ pub fn show_31(a: RvalueRef<std_basic_string_view_char__std_char_traits_char__>)
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_32(
+pub fn show_31(
     a_0: RvalueRef<std_basic_string_view_char__std_char_traits_char__>,
     a_1: LvalueRef<CxxAllocator<i8>>,
 ) {
     let a_0 = a_0.as_pointer();
     let a_1 = a_1.as_pointer();
     object!(s, Vec<i8>, |s| ({
-        basic_string_construct_11(
+        basic_string_construct_10(
             s.clone(),
             LvalueRef::bind((a_0).clone()),
             LvalueRef::bind((a_1).clone()),
@@ -1689,14 +1685,14 @@ pub fn show_32(
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_33(a_0: Ptr<i8>, a_1: RvalueRef<i32>, a_2: RvalueRef<i32>) {
+pub fn show_32(a_0: Ptr<i8>, a_1: RvalueRef<i32>, a_2: RvalueRef<i32>) {
     let a_1 = a_1.as_pointer();
     let a_2 = a_2.as_pointer();
     object!(s, Vec<i8>, |s| {
         temporary!(__tmp_28: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_28 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-            basic_string_construct_12(
+            basic_string_construct_11(
                 s.clone(),
                 (a_0).clone(),
                 (a_1.read()) as usize,
@@ -1719,7 +1715,7 @@ pub fn show_33(a_0: Ptr<i8>, a_1: RvalueRef<i32>, a_2: RvalueRef<i32>) {
         field_ref!(n.as_pointer(), __base).decay()
     );
 }
-pub fn show_34(
+pub fn show_33(
     a_0: RvalueRef<std_basic_string_view_char__std_char_traits_char__>,
     a_1: RvalueRef<i32>,
     a_2: RvalueRef<i32>,
@@ -1730,7 +1726,7 @@ pub fn show_34(
     let a_2 = a_2.as_pointer();
     let a_3 = a_3.as_pointer();
     object!(s, Vec<i8>, |s| ({
-        basic_string_construct_13(
+        basic_string_construct_12(
             s.clone(),
             LvalueRef::bind((a_0).clone()),
             (a_1.read()) as usize,
@@ -1767,19 +1763,19 @@ fn main_0() -> i32 {
     }));
     let _dtor_l = DestroyGuard::new(&l);
     {
-        show_14()
+        show_13()
     };
     {
-        show_15(LvalueRef::bind(alloc.as_pointer()))
+        show_14(LvalueRef::bind(alloc.as_pointer()))
     };
     {
-        show_16(LvalueRef::bind(l.as_pointer()))
+        show_15(LvalueRef::bind(l.as_pointer()))
     };
     {
         temporary!(__tmp_29: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_29 = Rc::new(RefCell::new(2)));
-            show_17(
+            show_16(
                 LvalueRef::bind(l.as_pointer()),
                 RvalueRef::bind(__tmp_29.as_pointer()),
             )
@@ -1789,7 +1785,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_30: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_30 = Rc::new(RefCell::new(2)));
-            show_18(
+            show_17(
                 LvalueRef::bind(l.as_pointer()),
                 RvalueRef::bind(__tmp_30.as_pointer()),
                 LvalueRef::bind(alloc.as_pointer()),
@@ -1802,7 +1798,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_31 = Rc::new(RefCell::new(2)));
             temporary!(__tmp_32 = Rc::new(RefCell::new(3)));
-            show_19(
+            show_18(
                 LvalueRef::bind(l.as_pointer()),
                 RvalueRef::bind(__tmp_31.as_pointer()),
                 RvalueRef::bind(__tmp_32.as_pointer()),
@@ -1815,7 +1811,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_33 = Rc::new(RefCell::new(2)));
             temporary!(__tmp_34 = Rc::new(RefCell::new(3)));
-            show_20(
+            show_19(
                 LvalueRef::bind(l.as_pointer()),
                 RvalueRef::bind(__tmp_33.as_pointer()),
                 RvalueRef::bind(__tmp_34.as_pointer()),
@@ -1827,7 +1823,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_35: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_35 = Rc::new(RefCell::new(4)));
-            show_21(
+            show_20(
                 Ptr::<i8>::from_string_literal(b"C string"),
                 RvalueRef::bind(__tmp_35.as_pointer()),
             )
@@ -1837,7 +1833,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_36: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_36 = Rc::new(RefCell::new(4)));
-            show_22(
+            show_21(
                 Ptr::<i8>::from_string_literal(b"C string"),
                 RvalueRef::bind(__tmp_36.as_pointer()),
                 LvalueRef::bind(alloc.as_pointer()),
@@ -1845,7 +1841,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        show_23(
+        show_22(
             Ptr::<i8>::from_string_literal(b"C string"),
             LvalueRef::bind(alloc.as_pointer()),
         )
@@ -1856,7 +1852,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_37 = Rc::new(RefCell::new(5)));
             temporary!(__tmp_38 = Rc::new(RefCell::new('x' as i8)));
-            show_24(
+            show_23(
                 RvalueRef::bind(__tmp_37.as_pointer()),
                 RvalueRef::bind(__tmp_38.as_pointer()),
             )
@@ -1868,7 +1864,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_39 = Rc::new(RefCell::new(5)));
             temporary!(__tmp_40 = Rc::new(RefCell::new('x' as i8)));
-            show_25(
+            show_24(
                 RvalueRef::bind(__tmp_39.as_pointer()),
                 RvalueRef::bind(__tmp_40.as_pointer()),
                 LvalueRef::bind(alloc.as_pointer()),
@@ -1885,7 +1881,7 @@ fn main_0() -> i32 {
                     (l.decay()).to_last()
                 )))
             );
-            show_26(
+            show_25(
                 RvalueRef::bind(__tmp_41.as_pointer()),
                 RvalueRef::bind(__tmp_42.as_pointer()),
             )
@@ -1901,7 +1897,7 @@ fn main_0() -> i32 {
                     (l.decay()).to_last()
                 )))
             );
-            show_27(
+            show_26(
                 RvalueRef::bind(__tmp_43.as_pointer()),
                 RvalueRef::bind(__tmp_44.as_pointer()),
                 LvalueRef::bind(alloc.as_pointer()),
@@ -1921,7 +1917,7 @@ fn main_0() -> i32 {
                     2
                 )))
             );
-            show_28(RvalueRef::bind(__tmp_45.as_pointer()))
+            show_27(RvalueRef::bind(__tmp_45.as_pointer()))
         }
     };
     {
@@ -1937,14 +1933,14 @@ fn main_0() -> i32 {
                     2
                 )))
             );
-            show_29(
+            show_28(
                 RvalueRef::bind(__tmp_47.as_pointer()),
                 LvalueRef::bind(alloc.as_pointer()),
             )
         }
     };
     {
-        show_30(
+        show_29(
             LvalueRef::bind(l.as_pointer()),
             LvalueRef::bind(alloc.as_pointer()),
         )
@@ -1959,7 +1955,7 @@ fn main_0() -> i32 {
                     Ptr::<i8>::from_string_literal(b"view")
                 )
             );
-            show_31(RvalueRef::bind(__tmp_49.as_pointer()))
+            show_30(RvalueRef::bind(__tmp_49.as_pointer()))
         }
     };
     {
@@ -1972,7 +1968,7 @@ fn main_0() -> i32 {
                     Ptr::<i8>::from_string_literal(b"view")
                 )
             );
-            show_32(
+            show_31(
                 RvalueRef::bind(__tmp_50.as_pointer()),
                 LvalueRef::bind(alloc.as_pointer()),
             )
@@ -1984,7 +1980,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_51 = Rc::new(RefCell::new(3)));
             temporary!(__tmp_52 = Rc::new(RefCell::new(6)));
-            show_33(
+            show_32(
                 Ptr::<i8>::from_string_literal(b"substring"),
                 RvalueRef::bind(__tmp_51.as_pointer()),
                 RvalueRef::bind(__tmp_52.as_pointer()),
@@ -2005,7 +2001,7 @@ fn main_0() -> i32 {
             );
             temporary!(__tmp_54 = Rc::new(RefCell::new(3)));
             temporary!(__tmp_55 = Rc::new(RefCell::new(6)));
-            show_34(
+            show_33(
                 RvalueRef::bind(__tmp_53.as_pointer()),
                 RvalueRef::bind(__tmp_54.as_pointer()),
                 RvalueRef::bind(__tmp_55.as_pointer()),
@@ -2018,7 +2014,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_56: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_56 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                basic_string_construct_35(
+                basic_string_construct_34(
                     s.clone(),
                     Ptr::<i8>::from_string_literal(b"abc"),
                     5_usize,
@@ -2049,7 +2045,7 @@ fn main_0() -> i32 {
     let r: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_r = DestroyGuard::new(&r);
     {
-        throwing_basic_string_reserve_36(LvalueRef::bind(r.as_pointer()), 100_usize)
+        throwing_basic_string_reserve_35(LvalueRef::bind(r.as_pointer()), 100_usize)
     };
     printf!(
         b"%d\n",
@@ -2066,7 +2062,7 @@ fn main_0() -> i32 {
     );
     0
 }
-pub fn throwing___throw_length_error_37(mut what: Ptr<i8>) {
+pub fn throwing___throw_length_error_36(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_length_error as ZeroInitialization>::zero_init());
@@ -2085,7 +2081,7 @@ pub fn throwing___throw_length_error_37(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_out_of_range_2(mut what: Ptr<i8>) {
+pub fn throwing___throw_out_of_range_1(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_out_of_range as ZeroInitialization>::zero_init());
@@ -2104,7 +2100,7 @@ pub fn throwing___throw_out_of_range_2(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_bad_alloc_38() {
+pub fn throwing___throw_bad_alloc_37() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
@@ -2120,7 +2116,7 @@ pub fn throwing___throw_bad_alloc_38() {
         ],
     );
 }
-pub fn basic_string_construct_5(
+pub fn basic_string_construct_4(
     __return: Ptr<Vec<i8>>,
     other: LvalueRef<Const<Vec<i8>>>,
     mut pos: usize,
@@ -2130,7 +2126,7 @@ pub fn basic_string_construct_5(
     let _a2 = _a2.const_cast();
     if ({ pos } > { (*other.upgrade().deref()).len() - 1 }) {
         {
-            throwing___throw_out_of_range_2(Ptr::<i8>::from_string_literal(
+            throwing___throw_out_of_range_1(Ptr::<i8>::from_string_literal(
                 b"basic_string::basic_string",
             ))
         };
@@ -2146,7 +2142,7 @@ pub fn basic_string_construct_5(
     });
     return;
 }
-pub fn basic_string_construct_6(
+pub fn basic_string_construct_5(
     __return: Ptr<Vec<i8>>,
     other: LvalueRef<Const<Vec<i8>>>,
     mut pos: usize,
@@ -2155,7 +2151,7 @@ pub fn basic_string_construct_6(
     let other = other.const_cast();
     if ({ pos } > { (*other.upgrade().deref()).len() - 1 }) {
         {
-            throwing___throw_out_of_range_2(Ptr::<i8>::from_string_literal(
+            throwing___throw_out_of_range_1(Ptr::<i8>::from_string_literal(
                 b"basic_string::basic_string",
             ))
         };
@@ -2174,7 +2170,7 @@ pub fn basic_string_construct_6(
     });
     return;
 }
-pub fn basic_string_construct_12(
+pub fn basic_string_construct_11(
     __return: Ptr<Vec<i8>>,
     view: Ptr<i8>,
     mut pos: usize,
@@ -2194,7 +2190,7 @@ pub fn basic_string_construct_12(
         })
     {
         {
-            throwing___throw_out_of_range_2(Ptr::<i8>::from_string_literal(
+            throwing___throw_out_of_range_1(Ptr::<i8>::from_string_literal(
                 b"basic_string::basic_string",
             ))
         };
@@ -2226,7 +2222,7 @@ pub fn basic_string_construct_12(
     });
     return;
 }
-pub fn basic_string_construct_35(
+pub fn basic_string_construct_34(
     __return: Ptr<Vec<i8>>,
     view: Ptr<i8>,
     mut pos: usize,
@@ -2246,7 +2242,7 @@ pub fn basic_string_construct_35(
         })
     {
         {
-            throwing___throw_out_of_range_2(Ptr::<i8>::from_string_literal(
+            throwing___throw_out_of_range_1(Ptr::<i8>::from_string_literal(
                 b"basic_string::basic_string",
             ))
         };
@@ -2278,7 +2274,7 @@ pub fn basic_string_construct_35(
     });
     return;
 }
-pub fn basic_string_construct_9(
+pub fn basic_string_construct_8(
     __return: Ptr<Vec<i8>>,
     first: ParameterObject<RandomAccessIterator<i8>>,
     last: ParameterObject<RandomAccessIterator<i8>>,
@@ -2312,7 +2308,7 @@ pub fn basic_string_construct_9(
     __return.write((*string.borrow_mut()).take_chars());
     return;
 }
-pub fn basic_string_construct_10(
+pub fn basic_string_construct_9(
     __return: Ptr<Vec<i8>>,
     list: ParameterObject<CxxInitializerList<i8>>,
     _a1: LvalueRef<Const<CxxAllocator<i8>>>,
@@ -2329,7 +2325,7 @@ pub fn basic_string_construct_10(
     });
     return;
 }
-pub fn basic_string_construct_7(
+pub fn basic_string_construct_6(
     __return: Ptr<Vec<i8>>,
     other: LvalueRef<Const<Vec<i8>>>,
     mut pos: usize,
@@ -2339,17 +2335,17 @@ pub fn basic_string_construct_7(
     let other = other.const_cast();
     let _a3 = _a3.const_cast();
     {
-        basic_string_construct_6(__return.clone(), LvalueRef::bind((other).clone()), pos, n)
+        basic_string_construct_5(__return.clone(), LvalueRef::bind((other).clone()), pos, n)
     };
     return;
 }
-pub fn basic_string_max_size_39(_a0: LvalueRef<Const<Vec<i8>>>) -> usize {
+pub fn basic_string_max_size_38(_a0: LvalueRef<Const<Vec<i8>>>) -> usize {
     let _a0 = _a0.const_cast();
     return ((((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
         .wrapping_div(::std::mem::size_of::<i8>() as u64) as u64)
         .wrapping_sub(1_u64) as usize;
 }
-pub fn basic_string_construct_11(
+pub fn basic_string_construct_10(
     __return: Ptr<Vec<i8>>,
     view: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
     _a1: LvalueRef<Const<CxxAllocator<i8>>>,
@@ -2378,7 +2374,7 @@ pub fn basic_string_construct_11(
     });
     return;
 }
-pub fn basic_string_construct_13(
+pub fn basic_string_construct_12(
     __return: Ptr<Vec<i8>>,
     view: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
     mut pos: usize,
@@ -2401,7 +2397,7 @@ pub fn basic_string_construct_13(
                 }))
             );
             temporary!(__tmp_71 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-            basic_string_construct_11(
+            basic_string_construct_10(
                 __return.clone(),
                 LvalueRef::bind(__tmp_70.as_pointer()),
                 LvalueRef::bind(__tmp_71.as_pointer()),
@@ -2410,19 +2406,19 @@ pub fn basic_string_construct_13(
     };
     return;
 }
-pub fn char_traits_eq_3(a: LvalueRef<Const<i8>>, b: LvalueRef<Const<i8>>) -> bool {
+pub fn char_traits_eq_2(a: LvalueRef<Const<i8>>, b: LvalueRef<Const<i8>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return { (a.read()) as i32 } == { (b.read()) as i32 };
 }
-pub fn check_memory_of_string_40(mut n: usize) {
+pub fn check_memory_of_string_39(mut n: usize) {
     if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i8>() as u64) as usize) {
         {
-            throwing___throw_bad_alloc_38()
+            throwing___throw_bad_alloc_37()
         };
     }
 }
-pub fn throwing_basic_string_construct_8(
+pub fn throwing_basic_string_construct_7(
     __return: Ptr<Vec<i8>>,
     mut n: usize,
     mut c: i8,
@@ -2433,12 +2429,12 @@ pub fn throwing_basic_string_construct_8(
         as usize)
     {
         {
-            throwing___throw_length_error_37(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_36(Ptr::<i8>::from_string_literal(
                 b"basic_string::_M_create",
             ))
         };
     }
-    ({ check_memory_of_string_40(n) });
+    ({ check_memory_of_string_39(n) });
     __return.write(
         vec![c; (n) as usize]
             .iter()
@@ -2448,31 +2444,16 @@ pub fn throwing_basic_string_construct_8(
     );
     return;
 }
-pub fn throwing_basic_string_reserve_36(self_: LvalueRef<Vec<i8>>, mut n: usize) {
+pub fn throwing_basic_string_reserve_35(self_: LvalueRef<Vec<i8>>, mut n: usize) {
     let self_ = self_.as_pointer();
-    if ({ n } > { ({ basic_string_max_size_39(LvalueRef::bind((self_).clone())) }) as usize }) {
+    if ({ n } > { ({ basic_string_max_size_38(LvalueRef::bind((self_).clone())) }) as usize }) {
         {
-            throwing___throw_length_error_37(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_36(Ptr::<i8>::from_string_literal(
                 b"basic_string::_M_create",
             ))
         };
     }
-    ({ check_memory_of_string_40(n) });
+    ({ check_memory_of_string_39(n) });
     self_.with_mut(|__b0| (*__b0).reserve(((n) + 1).saturating_sub((*__b0).len())));
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

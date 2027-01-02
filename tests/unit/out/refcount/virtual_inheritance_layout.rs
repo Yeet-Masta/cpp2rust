@@ -176,7 +176,7 @@ impl std_shared_ptr_InOut_ {
     fn __new_block_39_struct_InOut(mut p: Ptr<InOut>, _a1: FalseType) -> Ptr<std___control_block> {
         let _a1: Value<FalseType> = Rc::new(RefCell::new(_a1));
         const _: () = assert!(true, "!is_void<U>::value");;
-        const _: () = assert!(32usize > 0_usize, "sizeof(U) > 0");;
+        const _: () = assert!(168usize > 0_usize, "sizeof(U) > 0");;
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
@@ -262,7 +262,7 @@ impl std_shared_ptr_In_ {
     fn __new_block_39_struct_In(mut p: Ptr<In>, _a1: FalseType) -> Ptr<std___control_block> {
         let _a1: Value<FalseType> = Rc::new(RefCell::new(_a1));
         const _: () = assert!(true, "!is_void<U>::value");;
-        const _: () = assert!(24usize > 0_usize, "sizeof(U) > 0");;
+        const _: () = assert!(56usize > 0_usize, "sizeof(U) > 0");;
         match ::libcc2rs::catch::<Ptr<std___control_block>>(&["..."], || {
             return ::libcc2rs::Flow::Return(
                 ({
@@ -767,7 +767,7 @@ impl Default for Z {
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(16)]
+#[byte_size(48)]
 pub struct A {
     #[offset(0)]
     #[byte_size(8)]
@@ -835,7 +835,7 @@ impl A {
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(48)]
+#[byte_size(128)]
 pub struct B {
     #[offset(0)]
     #[byte_size(8)]
@@ -849,9 +849,9 @@ pub struct B {
     #[not_assigned]
     pub __vbase_ptr_1: Ptr<A>,
     #[offset(24)]
-    #[byte_size(16)]
+    #[byte_size(48)]
     pub __vbase_1: VirtualBase<A>,
-    #[offset(40)]
+    #[offset(72)]
     pub b: i32,
 }
 impl B {
@@ -961,7 +961,7 @@ impl B {
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(40)]
+#[byte_size(96)]
 pub struct C {
     #[offset(0)]
     #[byte_size(8)]
@@ -972,9 +972,9 @@ pub struct C {
     #[byte_size(4)]
     pub __vbase: VirtualBase<Z>,
     #[offset(16)]
-    #[byte_size(16)]
+    #[byte_size(48)]
     pub __base: A,
-    #[offset(32)]
+    #[offset(64)]
     pub c: i32,
 }
 impl C {
@@ -1050,7 +1050,7 @@ impl C {
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(136)]
+#[byte_size(352)]
 pub struct D {
     #[offset(0)]
     #[byte_size(8)]
@@ -1066,17 +1066,17 @@ pub struct D {
     pub __vbase_ptr_1: Ptr<A>,
     #[not_assigned]
     #[offset(24)]
-    #[byte_size(16)]
-    pub __vbase_1: VirtualBase<A>,
-    #[offset(40)]
     #[byte_size(48)]
+    pub __vbase_1: VirtualBase<A>,
+    #[offset(72)]
+    #[byte_size(128)]
     pub __base: B,
-    #[offset(88)]
-    #[byte_size(40)]
+    #[offset(200)]
+    #[byte_size(96)]
     pub m: C,
-    #[offset(128)]
+    #[offset(296)]
     pub d: i32,
-    #[offset(132)]
+    #[offset(300)]
     pub end: i32,
 }
 impl D {
@@ -1294,7 +1294,7 @@ impl Destructible for Io {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(32)]
+#[byte_size(56)]
 pub struct In {
     #[offset(8)]
     #[byte_size(8)]
@@ -1444,7 +1444,7 @@ impl In {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(32)]
+#[byte_size(56)]
 pub struct Out {
     #[offset(8)]
     #[byte_size(8)]
@@ -1595,7 +1595,7 @@ impl Out {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(88)]
+#[byte_size(168)]
 pub struct InOut {
     #[offset(0)]
     #[byte_size(8)]
@@ -1606,10 +1606,10 @@ pub struct InOut {
     #[byte_size(16)]
     pub __vbase: VirtualBase<Io>,
     #[offset(24)]
-    #[byte_size(32)]
+    #[byte_size(56)]
     pub __base: In,
-    #[offset(56)]
-    #[byte_size(32)]
+    #[offset(80)]
+    #[byte_size(56)]
     pub __base_1: Out,
 }
 impl InOut {
@@ -1886,7 +1886,7 @@ impl I1 {
 }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(24)]
+#[byte_size(48)]
 pub struct I2 {
     #[offset(8)]
     #[byte_size(8)]
@@ -1992,7 +1992,7 @@ impl I2 {
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(16)]
+#[byte_size(48)]
 pub struct Impl {
     #[offset(0)]
     #[byte_size(8)]
@@ -2103,7 +2103,7 @@ impl Impl {
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(56)]
+#[byte_size(144)]
 pub struct Both {
     #[offset(0)]
     #[byte_size(8)]
@@ -2114,10 +2114,10 @@ pub struct Both {
     #[byte_size(8)]
     pub __vbase: VirtualBase<I1>,
     #[offset(16)]
-    #[byte_size(24)]
+    #[byte_size(48)]
     pub __base: I2,
-    #[offset(40)]
-    #[byte_size(16)]
+    #[offset(64)]
+    #[byte_size(48)]
     pub __base_1: Impl,
 }
 impl Both {

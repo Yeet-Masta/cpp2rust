@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -17,7 +13,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_piecewise_construct_t {}
 thread_local!(
-    pub static piecewise_construct_1: Value<std_piecewise_construct_t> =
+    pub static piecewise_construct_0: Value<std_piecewise_construct_t> =
         Rc::new(RefCell::new(<std_piecewise_construct_t>::default()));
 );
 #[derive(TypeTraits)]
@@ -181,13 +177,13 @@ impl std___cpp2rust_tuple_elements_0__int_ {}
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_elements_tag {}
-pub fn __cpp2rust_element_2(
+pub fn __cpp2rust_element_1(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__NoCopy_>,
 ) -> LvalueRef<NoCopy> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_3(
+pub fn __cpp2rust_element_2(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
@@ -261,19 +257,19 @@ pub struct std_tuple_int_ {
     #[byte_size(4)]
     pub __elements: std___cpp2rust_tuple_elements_0__int_,
 }
-pub fn get_4(t: LvalueRef<std_tuple_NoCopy_>) -> LvalueRef<NoCopy> {
+pub fn get_3(t: LvalueRef<std_tuple_NoCopy_>) -> LvalueRef<NoCopy> {
+    let t = t.as_pointer();
+    return LvalueRef::bind(
+        ({ __cpp2rust_element_1(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+    );
+}
+pub fn get_4(t: LvalueRef<std_tuple_int_>) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({ __cpp2rust_element_2(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
-pub fn get_5(t: LvalueRef<std_tuple_int_>) -> LvalueRef<i32> {
-    let t = t.as_pointer();
-    return LvalueRef::bind(
-        ({ __cpp2rust_element_3(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
-    );
-}
-pub fn make_tuple_6(values: RvalueRef<i32>) -> std_tuple_int_ {
+pub fn make_tuple_5(values: RvalueRef<i32>) -> std_tuple_int_ {
     let values = values.as_pointer();
     return {
         let __v: Value<std_tuple_int_> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -321,8 +317,8 @@ impl std___cpp2rust_using_allocator_std_pair_X__int__ {
         let first = first.as_pointer();
         let second = second.as_pointer();
         {
-            ((__return.clone()).with(|__p| __p.0.as_pointer())).write(  { std___cpp2rust_using_allocator_X_::make_1_class_std_scoped_allocator_adaptor_class_std_allocator_struct_std_pair_struct_X__int______struct_NoCopy ( LvalueRef ::bind ( (allocator ).clone() ) , RvalueRef ::bind ( (  { get_4 ( LvalueRef ::bind ( (first ).clone() ) , ) }   ).as_pointer() ) , ) }   ) ;
-            ((__return.clone()).with(|__p| __p.1.as_pointer())).write(  { std___cpp2rust_using_allocator_int_::make_1_class_std_scoped_allocator_adaptor_class_std_allocator_struct_std_pair_struct_X__int______int ( LvalueRef ::bind ( (allocator ).clone() ) , RvalueRef ::bind ( (  { get_5 ( LvalueRef ::bind ( (second ).clone() ) , ) }   ).as_pointer() ) , ) }   ) ;
+            ((__return.clone()).with(|__p| __p.0.as_pointer())).write(  { std___cpp2rust_using_allocator_X_::make_1_class_std_scoped_allocator_adaptor_class_std_allocator_struct_std_pair_struct_X__int______struct_NoCopy ( LvalueRef ::bind ( (allocator ).clone() ) , RvalueRef ::bind ( (  { get_3 ( LvalueRef ::bind ( (first ).clone() ) , ) }   ).as_pointer() ) , ) }   ) ;
+            ((__return.clone()).with(|__p| __p.1.as_pointer())).write(  { std___cpp2rust_using_allocator_int_::make_1_class_std_scoped_allocator_adaptor_class_std_allocator_struct_std_pair_struct_X__int______int ( LvalueRef ::bind ( (allocator ).clone() ) , RvalueRef ::bind ( (  { get_4 ( LvalueRef ::bind ( (second ).clone() ) , ) }   ).as_pointer() ) , ) }   ) ;
         };
         return;
     }
@@ -411,7 +407,7 @@ impl std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___ {
     pub fn allocate(this: LvalueRef<Self>, mut count: usize) -> Ptr<(Value<X>, Value<i32>)> {
         let this = this.as_pointer();
         return {
-            allocator_traits_allocate_7 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , count , )
+            allocator_traits_allocate_6 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , count , )
         };
     }
     pub fn deallocate(
@@ -421,7 +417,7 @@ impl std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___ {
     ) {
         let this = this.as_pointer();
         {
-            allocator_traits_deallocate_8 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , (memory ).clone() , count , )
+            allocator_traits_deallocate_7 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , (memory ).clone() , count , )
         };
     }
     pub fn construct_13_struct_std_pair_struct_X__int__const_struct_std_piecewise_construct_t_ref_class_std_tuple_struct_NoCopy__class_std_tuple_int_(
@@ -561,7 +557,7 @@ fn main_0() -> i32 {
     );
     let end: Value<std_raw_storage_iterator_std_basic_string_char__ptr__std_basic_string_char__> =
         Rc::new(RefCell::new({
-            copy_9(a.decay(), a.decay().offset((3) as isize), {
+            copy_8(a.decay(), a.decay().offset((3) as isize), {
                 let __v: Value<
                     std_raw_storage_iterator_std_basic_string_char__ptr__std_basic_string_char__,
                 > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -582,7 +578,7 @@ fn main_0() -> i32 {
         } == { p.offset((3) as isize) }) as i32
     );
     {
-        destroy_n_10((p).clone(), 3)
+        destroy_n_9((p).clone(), 3)
     };
     <CxxAllocator<Vec<i8>> as Cpp17Allocator>::deallocate(
         (alloc.as_pointer()).bind_lvalue(),
@@ -591,7 +587,7 @@ fn main_0() -> i32 {
     );
     let h: Value<Hint_int_> = Rc::new(RefCell::new(<Hint_int_>::default()));
     let mut i: Ptr<i32> = {
-        allocator_traits_allocate_11(LvalueRef::bind(h.as_pointer()), 2_usize, AnyPtr::default())
+        allocator_traits_allocate_10(LvalueRef::bind(h.as_pointer()), 2_usize, AnyPtr::default())
     };
     {
         Hint_int_::deallocate(LvalueRef::bind(h.as_pointer()), (i).clone(), 2_usize)
@@ -616,10 +612,10 @@ fn main_0() -> i32 {
             temporary!(
                 __tmp_3 = Rc::new(RefCell::new({
                     temporary!(__tmp_4 = Rc::new(RefCell::new(7)));
-                    make_tuple_6(RvalueRef::bind(__tmp_4.as_pointer()))
+                    make_tuple_5(RvalueRef::bind(__tmp_4.as_pointer()))
                 }))
             );
-            std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___::construct_13_struct_std_pair_struct_X__int__const_struct_std_piecewise_construct_t_ref_class_std_tuple_struct_NoCopy__class_std_tuple_int_ ( LvalueRef::bind(__object) , (q ).clone() , LvalueRef ::bind ( piecewise_construct_1.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( __tmp_2.as_pointer() ) , RvalueRef ::bind ( __tmp_3.as_pointer() ) , )
+            std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___::construct_13_struct_std_pair_struct_X__int__const_struct_std_piecewise_construct_t_ref_class_std_tuple_struct_NoCopy__class_std_tuple_int_ ( LvalueRef::bind(__object) , (q ).clone() , LvalueRef ::bind ( piecewise_construct_0.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( __tmp_2.as_pointer() ) , RvalueRef ::bind ( __tmp_3.as_pointer() ) , )
         }
     };
     printf!(b"%d\n", *(*q.upgrade().deref()).1.borrow());
@@ -632,7 +628,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn copy_9(
+pub fn copy_8(
     mut first: Ptr<Vec<i8>>,
     mut last: Ptr<Vec<i8>>,
     out: std_raw_storage_iterator_std_basic_string_char__ptr__std_basic_string_char__,
@@ -648,16 +644,16 @@ pub fn copy_9(
     }
     return (*out.borrow()).clone();
 }
-pub fn destroy_object_12(mut location: Ptr<Vec<i8>>) {
+pub fn destroy_object_11(mut location: Ptr<Vec<i8>>) {
     {
         Destructible::destroy(ReferenceBinding::bind_lvalue((location).clone()));
     }
 }
-pub fn destroy_n_10(mut first: Ptr<Vec<i8>>, mut n: i32) -> Ptr<Vec<i8>> {
+pub fn destroy_n_9(mut first: Ptr<Vec<i8>>, mut n: i32) -> Ptr<Vec<i8>> {
     'loop_: while n > 0 {
         'for_body: {
             {
-                destroy_object_12((first).clone())
+                destroy_object_11((first).clone())
             };
         }
         {
@@ -667,7 +663,7 @@ pub fn destroy_n_10(mut first: Ptr<Vec<i8>>, mut n: i32) -> Ptr<Vec<i8>> {
     }
     return first;
 }
-pub fn allocator_traits_allocate_7(
+pub fn allocator_traits_allocate_6(
     allocator: LvalueRef<CxxAllocator<(Value<X>, Value<i32>)>>,
     mut size: usize,
 ) -> Ptr<(Value<X>, Value<i32>)> {
@@ -677,7 +673,7 @@ pub fn allocator_traits_allocate_7(
         size,
     );
 }
-pub fn __allocator_allocate_13(
+pub fn __allocator_allocate_12(
     mut _a0: i32,
     allocator: LvalueRef<Hint_int_>,
     mut size: usize,
@@ -686,15 +682,15 @@ pub fn __allocator_allocate_13(
     let allocator = allocator.as_pointer();
     return { Hint_int_::allocate_2(LvalueRef::bind((allocator).clone()), size, hint) };
 }
-pub fn allocator_traits_allocate_11(
+pub fn allocator_traits_allocate_10(
     allocator: LvalueRef<Hint_int_>,
     mut size: usize,
     mut hint: AnyPtr,
 ) -> Ptr<i32> {
     let allocator = allocator.as_pointer();
-    return { __allocator_allocate_13(0, LvalueRef::bind((allocator).clone()), size, hint) };
+    return { __allocator_allocate_12(0, LvalueRef::bind((allocator).clone()), size, hint) };
 }
-pub fn allocator_traits_deallocate_8(
+pub fn allocator_traits_deallocate_7(
     allocator: LvalueRef<CxxAllocator<(Value<X>, Value<i32>)>>,
     mut pointer: Ptr<(Value<X>, Value<i32>)>,
     mut size: usize,
@@ -713,19 +709,6 @@ pub fn allocator_traits_deallocate_8(
 #[byte_size(1)]
 pub struct std__Index_tuple_0_ {}
 libcc2rs::foreign_struct!(std__Index_tuple_0_);
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_tuple_NoCopy_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_tuple_NoCopy_::copy_assign is never defined")
@@ -747,6 +730,5 @@ impl MoveAssignable for std_tuple_int_ {
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = piecewise_construct_1.with(|_| ());
+    let _ = piecewise_construct_0.with(|_| ());
 }

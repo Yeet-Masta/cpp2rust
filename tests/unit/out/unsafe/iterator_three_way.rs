@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -74,7 +72,7 @@ impl IteratorTraits for std_reverse_iterator_int_ptr_ {
     type Reference = LvalueRef<i32>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-pub unsafe fn operator_eq_1(
+pub unsafe fn operator_eq_0(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
 ) -> bool {
@@ -86,7 +84,7 @@ pub unsafe fn operator_eq_1(
         Cpp17EqualityComparable::is_equal((temporary!(__tmp_0, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_0 , ) )).bind_lvalue_const(), (temporary!(__tmp_1, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_1 , ) )).bind_lvalue_const())
     };
 }
-pub unsafe fn operator_cmp_2(
+pub unsafe fn operator_cmp_1(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
 ) -> libcc2rs::StrongOrdering {
@@ -98,14 +96,14 @@ pub unsafe fn operator_cmp_2(
         {
             temporary!(__tmp_2, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_2 , ) );
             temporary!(__tmp_3, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_3 , ) );
-            __normal_iterator_operator_Spaceship_3(
+            __normal_iterator_operator_Spaceship_2(
                 LvalueRef::bind(&mut __tmp_2),
                 LvalueRef::bind(&mut __tmp_3),
             )
         }
     };
 }
-pub unsafe fn operator_cmp_4(
+pub unsafe fn operator_cmp_3(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
 ) -> libcc2rs::StrongOrdering {
@@ -117,14 +115,14 @@ pub unsafe fn operator_cmp_4(
         {
             temporary!(__tmp_4, std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_4 , ) );
             temporary!(__tmp_5, std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_5 , ) );
-            __normal_iterator_operator_Spaceship_5(
+            __normal_iterator_operator_Spaceship_4(
                 LvalueRef::bind(&mut __tmp_4),
                 LvalueRef::bind(&mut __tmp_5),
             )
         }
     };
 }
-pub unsafe fn operator_cmp_6(
+pub unsafe fn operator_cmp_5(
     a: LvalueRef<Const<std_reverse_iterator_int_ptr_>>,
     b: LvalueRef<Const<std_reverse_iterator_int_ptr_>>,
 ) -> libcc2rs::StrongOrdering {
@@ -135,7 +133,7 @@ pub unsafe fn operator_cmp_6(
         &(std_reverse_iterator_int_ptr_::base(LvalueRef::bind(&raw const (*a)))),
     ));
 }
-pub unsafe fn Root_7(mut x: f64) -> f64 {
+pub unsafe fn Root_6(mut x: f64) -> f64 {
     return (x).sqrt();
 }
 pub fn main() {
@@ -145,7 +143,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    libc::printf(c"%g\n".as_ptr() as *const libc::c_char, Root_7(4_f64));
+    libc::printf(c"%g\n".as_ptr() as *const libc::c_char, Root_6(4_f64));
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -157,7 +155,7 @@ unsafe fn main_0() -> i32 {
     let mut b: RandomAccessIterator<i32> = (v).end();
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (libcc2rs::is_lt(__normal_iterator_operator_Spaceship_3(
+        (libcc2rs::is_lt(__normal_iterator_operator_Spaceship_2(
             LvalueRef::bind(&a),
             LvalueRef::bind(&b),
         ))) as i32,
@@ -168,9 +166,9 @@ unsafe fn main_0() -> i32 {
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             (libcc2rs::is_lt({
-                temporary!(__tmp_6 = vector_rbegin_8(LvalueRef::bind(&mut v),));
-                temporary!(__tmp_7 = vector_rend_9(LvalueRef::bind(&mut v),));
-                operator_cmp_2(LvalueRef::bind(&mut __tmp_6), LvalueRef::bind(&mut __tmp_7))
+                temporary!(__tmp_6 = vector_rbegin_7(LvalueRef::bind(&mut v),));
+                temporary!(__tmp_7 = vector_rend_8(LvalueRef::bind(&mut v),));
+                operator_cmp_1(LvalueRef::bind(&mut __tmp_6), LvalueRef::bind(&mut __tmp_7))
             })) as i32,
         )
     };
@@ -180,7 +178,7 @@ unsafe fn main_0() -> i32 {
     ));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        (libcc2rs::is_lt(__normal_iterator_operator_Spaceship_10(
+        (libcc2rs::is_lt(__normal_iterator_operator_Spaceship_9(
             LvalueRef::bind(&c),
             LvalueRef::bind(&b),
         ))) as i32,
@@ -191,9 +189,9 @@ unsafe fn main_0() -> i32 {
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             (libcc2rs::is_lt({
-                temporary!(__tmp_8 = vector_crbegin_11(LvalueRef::bind(&v),));
-                temporary!(__tmp_9 = vector_rend_9(LvalueRef::bind(&mut v),));
-                operator_cmp_4(LvalueRef::bind(&mut __tmp_8), LvalueRef::bind(&mut __tmp_9))
+                temporary!(__tmp_8 = vector_crbegin_10(LvalueRef::bind(&v),));
+                temporary!(__tmp_9 = vector_rend_8(LvalueRef::bind(&mut v),));
+                operator_cmp_3(LvalueRef::bind(&mut __tmp_8), LvalueRef::bind(&mut __tmp_9))
             })) as i32,
         )
     };
@@ -213,7 +211,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(
                     __tmp_11 = RandomAccessIterator::Vec((s).as_mut_ptr().add((s).len() - 1))
                 );
-                __normal_iterator_operator_Spaceship_12(
+                __normal_iterator_operator_Spaceship_11(
                     LvalueRef::bind(&mut __tmp_10),
                     LvalueRef::bind(&mut __tmp_11),
                 )
@@ -227,9 +225,9 @@ unsafe fn main_0() -> i32 {
         libc::printf(
             c"%d\n".as_ptr() as *const libc::c_char,
             ({
-                let _a: *const std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  = match ( temporary!(__tmp_13 = vector_rbegin_8 ( LvalueRef ::bind ( & mut v ) , ) ) as *const std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  ,  temporary!(__tmp_15 = vector_rend_9 ( LvalueRef ::bind ( & mut v ) , ) ) as *const std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  ,) { (__tmp_12, __tmp_14,) => { {let __a: *const _ =  __tmp_12  ; let __b: *const _ =  __tmp_14  ; if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) { __b } else { __a }} } } ;
-                temporary!(__tmp_16 = vector_rend_9(LvalueRef::bind(&mut v),));
-                operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_16))
+                let _a: *const std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  = match ( temporary!(__tmp_13 = vector_rbegin_7 ( LvalueRef ::bind ( & mut v ) , ) ) as *const std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  ,  temporary!(__tmp_15 = vector_rend_8 ( LvalueRef ::bind ( & mut v ) , ) ) as *const std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  ,) { (__tmp_12, __tmp_14,) => { {let __a: *const _ =  __tmp_12  ; let __b: *const _ =  __tmp_14  ; if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) { __b } else { __a }} } } ;
+                temporary!(__tmp_16 = vector_rend_8(LvalueRef::bind(&mut v),));
+                operator_eq_0(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_16))
             }) as i32,
         )
     };
@@ -251,7 +249,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_18,
                     std_reverse_iterator_int_ptr_::constructor_2(&raw mut __tmp_18, p)
                 );
-                operator_cmp_6(
+                operator_cmp_5(
                     LvalueRef::bind(&mut __tmp_17),
                     LvalueRef::bind(&mut __tmp_18),
                 )
@@ -260,7 +258,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn __normal_iterator_operator_Spaceship_3(
+pub unsafe fn __normal_iterator_operator_Spaceship_2(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> libcc2rs::StrongOrdering {
@@ -279,7 +277,7 @@ pub unsafe fn __normal_iterator_operator_Spaceship_3(
         &(0_isize),
     ));
 }
-pub unsafe fn __normal_iterator_operator_Spaceship_12(
+pub unsafe fn __normal_iterator_operator_Spaceship_11(
     a: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
     b: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
 ) -> libcc2rs::StrongOrdering {
@@ -298,7 +296,18 @@ pub unsafe fn __normal_iterator_operator_Spaceship_12(
         &(0_isize),
     ));
 }
-pub unsafe fn __normal_iterator_operator_Spaceship_5(
+pub unsafe fn __normal_iterator_operator_Spaceship_4(
+    a: LvalueRef<Const<RandomAccessIterator<i32>>>,
+    b: LvalueRef<Const<RandomAccessIterator<i32>>>,
+) -> libcc2rs::StrongOrdering {
+    let a = a.as_ptr() as *const RandomAccessIterator<i32>;
+    let b = b.as_ptr() as *const RandomAccessIterator<i32>;
+    return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+        &(__normal_iterator_operator_Minus_12(LvalueRef::bind(a), LvalueRef::bind(b)) as i64),
+        &(0_i64),
+    ));
+}
+pub unsafe fn __normal_iterator_operator_Spaceship_9(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> libcc2rs::StrongOrdering {
@@ -309,18 +318,7 @@ pub unsafe fn __normal_iterator_operator_Spaceship_5(
         &(0_i64),
     ));
 }
-pub unsafe fn __normal_iterator_operator_Spaceship_10(
-    a: LvalueRef<Const<RandomAccessIterator<i32>>>,
-    b: LvalueRef<Const<RandomAccessIterator<i32>>>,
-) -> libcc2rs::StrongOrdering {
-    let a = a.as_ptr() as *const RandomAccessIterator<i32>;
-    let b = b.as_ptr() as *const RandomAccessIterator<i32>;
-    return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-        &(__normal_iterator_operator_Minus_14(LvalueRef::bind(a), LvalueRef::bind(b)) as i64),
-        &(0_i64),
-    ));
-}
-pub unsafe fn __normal_iterator_operator_Minus_13(
+pub unsafe fn __normal_iterator_operator_Minus_12(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> isize {
@@ -352,7 +350,7 @@ pub unsafe fn __normal_iterator_operator_Minus_13(
         }
     };
 }
-pub unsafe fn __normal_iterator_operator_Minus_14(
+pub unsafe fn __normal_iterator_operator_Minus_13(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> isize {
@@ -384,7 +382,7 @@ pub unsafe fn __normal_iterator_operator_Minus_14(
         }
     };
 }
-pub unsafe fn vector_rbegin_8(
+pub unsafe fn vector_rbegin_7(
     self_: LvalueRef<CxxVector<i32>>,
 ) -> std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____
 {
@@ -397,7 +395,7 @@ pub unsafe fn vector_rbegin_8(
             __v
         };
     };
-}pub unsafe fn vector_crbegin_11 ( self_: LvalueRef<Const<CxxVector<i32> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____{
+}pub unsafe fn vector_crbegin_10 ( self_: LvalueRef<Const<CxxVector<i32> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____{
     let self_ = self_.as_ptr() as *const CxxVector<i32>;
     {
         temporary!(__tmp_26: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -408,7 +406,7 @@ pub unsafe fn vector_rbegin_8(
         };
     };
 }
-pub unsafe fn vector_rend_9(
+pub unsafe fn vector_rend_8(
     self_: LvalueRef<CxxVector<i32>>,
 ) -> std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____
 {
@@ -422,10 +420,6 @@ pub unsafe fn vector_rend_9(
         };
     };
 }
-impl LessThanComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type Result = bool ; unsafe fn less ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write ( libcc2rs::is_lt(   { let _a: *const Self  = a ; operator_cmp_2 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }    ) ) ;
+impl LessThanComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ { type Result = bool ; unsafe fn less ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a =  a.as_ptr() as *const Self  ; let b =  b.as_ptr() as *const Self  ; __return .write ( libcc2rs::is_lt(   { let _a: *const Self  = a ; operator_cmp_1 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) }    ) ) ;
 } }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -33,14 +29,14 @@ impl Default for C {
         { C { v: 1 } }
     }
 }
-pub fn inc_1(r: LvalueRef<i32>) -> i32 {
+pub fn inc_0(r: LvalueRef<i32>) -> i32 {
     let r = r.as_pointer();
     return r.with_mut(|__v| __v.prefix_inc().clone());
 }
-pub fn sum_2(mut a: i32, mut b: i32) -> i32 {
+pub fn sum_1(mut a: i32, mut b: i32) -> i32 {
     return a + b;
 }
-pub fn twice_3(mut p: Ptr<i32>) -> i32 {
+pub fn twice_2(mut p: Ptr<i32>) -> i32 {
     {
         p.with_mut(|__v| *__v = *__v * 2)
     };
@@ -52,24 +48,24 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let x: Value<i32> = Rc::new(RefCell::new(1));
-    let mut a: i32 = { sum_2({ *x.borrow() }, { inc_1(LvalueRef::bind(x.as_pointer())) }) };
+    let mut a: i32 = { sum_1({ *x.borrow() }, { inc_0(LvalueRef::bind(x.as_pointer())) }) };
     printf!(b"%d\n", a);
     printf!(b"%d %d\n", { *x.borrow() }, {
-        inc_1(LvalueRef::bind(x.as_pointer()))
+        inc_0(LvalueRef::bind(x.as_pointer()))
     });
     let c: Value<C> = Rc::new(RefCell::new(<C>::default()));
     printf!(b"%d %d\n", { (*c.borrow()).v }, {
         C::bump(LvalueRef::bind(c.as_pointer()))
     });
     let mut s: i32 = {
-        sum_2({ (*c.borrow()).v }, {
+        sum_1({ (*c.borrow()).v }, {
             C::bump(LvalueRef::bind(c.as_pointer()))
         })
     };
     printf!(b"%d\n", s);
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2])));
     printf!(b"%d %d\n", { (*arr.borrow())[(0) as usize] }, {
-        twice_3(arr.decay().offset(0))
+        twice_2(arr.decay().offset(0))
     });
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
@@ -101,19 +97,4 @@ fn main_0() -> i32 {
     );
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

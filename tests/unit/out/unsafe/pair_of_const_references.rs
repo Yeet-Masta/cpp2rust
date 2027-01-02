@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -59,7 +57,7 @@ impl S {
         };
     }
 }
-pub unsafe fn at_1(
+pub unsafe fn at_0(
     __return: *mut (LvalueRef<Const<i32>>, LvalueRef<Const<Vec<libc::c_char>>>),
     s: LvalueRef<Const<S>>,
     mut i: i32,
@@ -71,7 +69,7 @@ pub unsafe fn at_1(
     ));
     return;
 }
-pub unsafe fn mut_2(
+pub unsafe fn mut_1(
     __return: *mut (LvalueRef<Const<i32>>, LvalueRef<Vec<libc::c_char>>),
     s: LvalueRef<S>,
     mut i: i32,
@@ -92,13 +90,13 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1());
     object!(
-        __decomp_3,
+        __decomp_2,
         (LvalueRef<Const<i32>>, LvalueRef<Const<Vec<libc::c_char>>>),
-        |__decomp_3| at_1(__decomp_3, LvalueRef::bind(&s), 0,)
+        |__decomp_2| at_0(__decomp_2, LvalueRef::bind(&s), 0,)
     );
-    let a: *const i32 = (*(&mut *(__decomp_3).get_mut::<0>())).as_ptr() as *const i32;
+    let a: *const i32 = (*(&mut *(__decomp_2).get_mut::<0>())).as_ptr() as *const i32;
     let b: *const Vec<libc::c_char> =
-        (*(&mut *(__decomp_3).get_mut::<1>())).as_ptr() as *const Vec<libc::c_char>;
+        (*(&mut *(__decomp_2).get_mut::<1>())).as_ptr() as *const Vec<libc::c_char>;
     {
         {
             {
@@ -114,13 +112,13 @@ unsafe fn main_0() -> i32 {
     };
     {
         object!(
-            __decomp_4,
+            __decomp_3,
             (LvalueRef<Const<i32>>, LvalueRef<Const<Vec<libc::c_char>>>),
-            |__decomp_4| at_1(__decomp_4, LvalueRef::bind(&s), 1,)
+            |__decomp_3| at_0(__decomp_3, LvalueRef::bind(&s), 1,)
         );
-        let k: *const i32 = (*(&*(__decomp_4).get::<0>())).as_ptr() as *const i32;
+        let k: *const i32 = (*(&*(__decomp_3).get::<0>())).as_ptr() as *const i32;
         let v: *const Vec<libc::c_char> =
-            (*(&*(__decomp_4).get::<1>())).as_ptr() as *const Vec<libc::c_char>;
+            (*(&*(__decomp_3).get::<1>())).as_ptr() as *const Vec<libc::c_char>;
         {
             {
                 {
@@ -136,13 +134,13 @@ unsafe fn main_0() -> i32 {
         };
     }
     object!(
-        __decomp_5,
+        __decomp_4,
         (LvalueRef<Const<i32>>, LvalueRef<Vec<libc::c_char>>),
-        |__decomp_5| mut_2(__decomp_5, LvalueRef::bind(&mut s), 1,)
+        |__decomp_4| mut_1(__decomp_4, LvalueRef::bind(&mut s), 1,)
     );
-    let k: *const i32 = (*(&mut *(__decomp_5).get_mut::<0>())).as_ptr() as *const i32;
+    let k: *const i32 = (*(&mut *(__decomp_4).get_mut::<0>())).as_ptr() as *const i32;
     let v: *mut Vec<libc::c_char> =
-        (*(&mut *(__decomp_5).get_mut::<1>())).as_ptr() as *mut Vec<libc::c_char>;
+        (*(&mut *(__decomp_4).get_mut::<1>())).as_ptr() as *mut Vec<libc::c_char>;
     {
         let __s = ::std::slice::from_raw_parts(c"x".as_ptr(), libc::strlen(c"x".as_ptr())).to_vec();
         (*v).append_chars(&__s);
@@ -164,7 +162,7 @@ unsafe fn main_0() -> i32 {
     object!(
         p,
         (LvalueRef<Const<i32>>, LvalueRef<Vec<libc::c_char>>),
-        |p| mut_2(p, LvalueRef::bind(&mut s), 0,)
+        |p| mut_1(p, LvalueRef::bind(&mut s), 0,)
     );
     {
         let mut __s =
@@ -236,8 +234,4 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

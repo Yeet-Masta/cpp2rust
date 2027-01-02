@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -30,7 +28,7 @@ impl Outer {
         Constructor::construct(&raw mut (*this).values, ());
     }
 }
-pub unsafe fn make_1(__return: *mut Outer) {
+pub unsafe fn make_0(__return: *mut Outer) {
     {
         Constructor::construct(
             &raw mut (*__return).values,
@@ -67,14 +65,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: Outer = ZeroInitialization::zero_init());
         H::constructor_1(
             h,
-            LvalueRef::bind(&(*(temporary!(__tmp_0, make_1(&raw mut __tmp_0,)))).values),
+            LvalueRef::bind(&(*(temporary!(__tmp_0, make_0(&raw mut __tmp_0,)))).values),
         )
     });
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, h.last);
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

@@ -196,10 +196,6 @@ impl std_bad_alloc {
         field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
     }
 }
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -489,14 +485,14 @@ impl std_length_error {
             .write(VPtr::new(&std_length_error::__VTABLE_0));
     }
 }
-pub fn lengths_2() {
+pub fn lengths_1() {
     match ::libcc2rs::catch::<()>(&["St12length_error"], || {
         object!(v, CxxVector<i32>, |v| CxxVector::construct(
             v.clone(),
             (3_usize,)
         ));
         {
-            throwing_vector_reserve_4(LvalueRef::bind(v.as_pointer()), {
+            throwing_vector_reserve_3(LvalueRef::bind(v.as_pointer()), {
                 ((*v.borrow()).max_size()).wrapping_add(1_usize)
             })
         };
@@ -545,7 +541,7 @@ pub fn lengths_2() {
                         )
                     );
                     temporary!(__tmp_1 = Rc::new(RefCell::new(1)));
-                    throwing_vector_insert_5(
+                    throwing_vector_insert_4(
                         __v.as_pointer(),
                         LvalueRef::bind(v.as_pointer()),
                         ParameterObject::bind(__tmp_0.as_pointer()),
@@ -580,7 +576,7 @@ pub fn lengths_2() {
             temporary!(__tmp_2: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_2 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
-                throwing_vector_construct_6(
+                throwing_vector_construct_5(
                     v.clone(),
                     -1_i32 as usize,
                     LvalueRef::bind(__tmp_2.as_pointer()),
@@ -615,7 +611,7 @@ pub fn lengths_2() {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
-pub struct T_3 {
+pub struct T_2 {
     #[offset(0)]
     pub a: i32,
 }
@@ -625,11 +621,11 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        lengths_2()
+        lengths_1()
     };
     0
 }
-pub fn throwing___throw_length_error_7(mut what: Ptr<i8>) {
+pub fn throwing___throw_length_error_6(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_length_error as ZeroInitialization>::zero_init());
@@ -648,7 +644,7 @@ pub fn throwing___throw_length_error_7(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_bad_alloc_8() {
+pub fn throwing___throw_bad_alloc_7() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
@@ -664,31 +660,31 @@ pub fn throwing___throw_bad_alloc_8() {
         ],
     );
 }
-pub fn check_memory_of_vector_9(mut n: usize) {
+pub fn check_memory_of_vector_8(mut n: usize) {
     if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize) {
         {
-            throwing___throw_bad_alloc_8()
+            throwing___throw_bad_alloc_7()
         };
     }
 }
-pub fn check_memory_of_vector_10(mut n: usize) {
+pub fn check_memory_of_vector_9(mut n: usize) {
     if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i8>() as u64) as usize) {
         {
-            throwing___throw_bad_alloc_8()
+            throwing___throw_bad_alloc_7()
         };
     }
 }
-pub fn throwing_vector_reserve_4(self_: LvalueRef<CxxVector<i32>>, mut n: usize) {
+pub fn throwing_vector_reserve_3(self_: LvalueRef<CxxVector<i32>>, mut n: usize) {
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).max_size() }) {
         {
-            throwing___throw_length_error_7(Ptr::<i8>::from_string_literal(b"vector::reserve"))
+            throwing___throw_length_error_6(Ptr::<i8>::from_string_literal(b"vector::reserve"))
         };
     }
-    ({ check_memory_of_vector_9(n) });
+    ({ check_memory_of_vector_8(n) });
     CxxVector::reserve(((self_).clone()).bind_lvalue(), n);
 }
-pub fn throwing_vector_construct_6(
+pub fn throwing_vector_construct_5(
     __return: Ptr<CxxVector<i8>>,
     mut n: usize,
     allocator: LvalueRef<Const<CxxAllocator<i8>>>,
@@ -698,16 +694,16 @@ pub fn throwing_vector_construct_6(
         as usize)
     {
         {
-            throwing___throw_length_error_7(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_6(Ptr::<i8>::from_string_literal(
                 b"cannot create std::vector larger than max_size()",
             ))
         };
     }
-    ({ check_memory_of_vector_10(n) });
+    ({ check_memory_of_vector_9(n) });
     CxxVector::construct(__return.clone(), (n,));
     return;
 }
-pub fn throwing_vector_insert_5(
+pub fn throwing_vector_insert_4(
     __return: Ptr<RandomAccessIterator<i32>>,
     self_: LvalueRef<CxxVector<i32>>,
     position: ParameterObject<RandomAccessIterator<i32>>,
@@ -721,13 +717,13 @@ pub fn throwing_vector_insert_5(
         ((*self_.upgrade().deref()).max_size()).wrapping_sub((*self_.upgrade().deref()).size())
     }) {
         {
-            throwing___throw_length_error_7(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_6(Ptr::<i8>::from_string_literal(
                 b"vector::_M_fill_insert",
             ))
         };
     }
     ({
-        check_memory_of_vector_9({
+        check_memory_of_vector_8({
             ((*self_.upgrade().deref()).size() as u64).wrapping_add(n as u64) as usize
         })
     });
@@ -749,19 +745,4 @@ pub fn throwing_vector_insert_5(
         return;
     };
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

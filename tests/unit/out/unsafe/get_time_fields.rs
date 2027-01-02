@@ -232,8 +232,6 @@ impl Default for std___cpp2rust_time_fields {
         }
     }
 }
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -243,7 +241,7 @@ pub struct std___cpp2rust_get_time {
     pub time: *mut ::libc::tm,
     pub format: *const libc::c_char,
 }
-pub unsafe fn get_time_1(
+pub unsafe fn get_time_0(
     mut time: *mut ::libc::tm,
     mut format: *const libc::c_char,
 ) -> std___cpp2rust_get_time {
@@ -252,13 +250,13 @@ pub unsafe fn get_time_1(
         format: format,
     };
 }
-pub unsafe fn __cpp2rust_skip_spaces_2(stream: LvalueRef<Stream>) {
+pub unsafe fn __cpp2rust_skip_spaces_1(stream: LvalueRef<Stream>) {
     let stream = stream.as_ptr() as *mut Stream;
     'loop_: while ((*stream).is_good()) && (libcc2rs::ctype::isspace((*stream).peek()) != 0) {
         (*stream).get();
     }
 }
-pub unsafe fn __cpp2rust_get_number_3(
+pub unsafe fn __cpp2rust_get_number_2(
     stream: LvalueRef<Stream>,
     mut digits: i32,
     mut min: i32,
@@ -285,7 +283,7 @@ pub unsafe fn __cpp2rust_get_number_3(
     (*value) = number;
     return true;
 }
-pub unsafe fn __cpp2rust_get_name_4(
+pub unsafe fn __cpp2rust_get_name_3(
     stream: LvalueRef<Stream>,
     mut names: *const *const libc::c_char,
     mut count: i32,
@@ -375,7 +373,7 @@ impl std___cpp2rust_time_reader {
         'loop_: while ((*format) as i32) != (('\0' as libc::c_char) as i32) {
             'for_body: {
                 if libcc2rs::ctype::isspace(((*format) as u8) as i32) != 0 {
-                    __cpp2rust_skip_spaces_2(LvalueRef::bind((*this).stream));
+                    __cpp2rust_skip_spaces_1(LvalueRef::bind((*this).stream));
                     break 'for_body;
                 }
                 if ((*format) as i32) != (('%' as libc::c_char) as i32) {
@@ -401,9 +399,9 @@ impl std___cpp2rust_time_reader {
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_wday;
-                            __cpp2rust_get_name_4(
+                            __cpp2rust_get_name_3(
                                 LvalueRef::bind(_stream),
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut days_6)).as_ptr(),
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut days_5)).as_ptr(),
                                 7,
                                 LvalueRef::bind(_value),
                             )
@@ -417,9 +415,9 @@ impl std___cpp2rust_time_reader {
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_mon;
-                            __cpp2rust_get_name_4(
+                            __cpp2rust_get_name_3(
                                 LvalueRef::bind(_stream),
-                                (*std::cell::LazyCell::force_mut(&mut *&raw mut months_5)).as_ptr(),
+                                (*std::cell::LazyCell::force_mut(&mut *&raw mut months_4)).as_ptr(),
                                 12,
                                 LvalueRef::bind(_value),
                             )
@@ -434,7 +432,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('C' as libc::c_char) as i32) => {
-                        good = __cpp2rust_get_number_3(
+                        good = __cpp2rust_get_number_2(
                             LvalueRef::bind((*this).stream),
                             2,
                             0,
@@ -449,11 +447,11 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('d' as libc::c_char) as i32)
                         || __v == (('e' as libc::c_char) as i32) =>
                     {
-                        __cpp2rust_skip_spaces_2(LvalueRef::bind((*this).stream));
+                        __cpp2rust_skip_spaces_1(LvalueRef::bind((*this).stream));
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_mday;
-                            __cpp2rust_get_number_3(
+                            __cpp2rust_get_number_2(
                                 LvalueRef::bind(_stream),
                                 2,
                                 1,
@@ -483,7 +481,7 @@ impl std___cpp2rust_time_reader {
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_hour;
-                            __cpp2rust_get_number_3(
+                            __cpp2rust_get_number_2(
                                 LvalueRef::bind(_stream),
                                 2,
                                 0,
@@ -495,7 +493,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('I' as libc::c_char) as i32) => {
-                        good = __cpp2rust_get_number_3(
+                        good = __cpp2rust_get_number_2(
                             LvalueRef::bind((*this).stream),
                             2,
                             1,
@@ -509,7 +507,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('j' as libc::c_char) as i32) => {
-                        good = __cpp2rust_get_number_3(
+                        good = __cpp2rust_get_number_2(
                             LvalueRef::bind((*this).stream),
                             3,
                             1,
@@ -522,7 +520,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('m' as libc::c_char) as i32) => {
-                        good = __cpp2rust_get_number_3(
+                        good = __cpp2rust_get_number_2(
                             LvalueRef::bind((*this).stream),
                             2,
                             1,
@@ -538,7 +536,7 @@ impl std___cpp2rust_time_reader {
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_min;
-                            __cpp2rust_get_number_3(
+                            __cpp2rust_get_number_2(
                                 LvalueRef::bind(_stream),
                                 2,
                                 0,
@@ -551,13 +549,13 @@ impl std___cpp2rust_time_reader {
                     __v if __v == (('n' as libc::c_char) as i32)
                         || __v == (('t' as libc::c_char) as i32) =>
                     {
-                        __cpp2rust_skip_spaces_2(LvalueRef::bind((*this).stream));
+                        __cpp2rust_skip_spaces_1(LvalueRef::bind((*this).stream));
                         break;
                     }
                     __v if __v == (('p' as libc::c_char) as i32) => {
-                        good = __cpp2rust_get_name_4(
+                        good = __cpp2rust_get_name_3(
                             LvalueRef::bind((*this).stream),
-                            (*std::cell::LazyCell::force_mut(&mut *&raw mut halves_7)).as_ptr(),
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut halves_6)).as_ptr(),
                             2,
                             LvalueRef::bind(&mut value),
                         );
@@ -582,7 +580,7 @@ impl std___cpp2rust_time_reader {
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_sec;
-                            __cpp2rust_get_number_3(
+                            __cpp2rust_get_number_2(
                                 LvalueRef::bind(_stream),
                                 2,
                                 0,
@@ -607,7 +605,7 @@ impl std___cpp2rust_time_reader {
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*this).fields.week;
-                            __cpp2rust_get_number_3(
+                            __cpp2rust_get_number_2(
                                 LvalueRef::bind(_stream),
                                 2,
                                 0,
@@ -618,7 +616,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('u' as libc::c_char) as i32) => {
-                        good = __cpp2rust_get_number_3(
+                        good = __cpp2rust_get_number_2(
                             LvalueRef::bind((*this).stream),
                             1,
                             1,
@@ -634,7 +632,7 @@ impl std___cpp2rust_time_reader {
                         good = {
                             let _stream: *mut Stream = (*this).stream;
                             let _value: *mut i32 = &mut (*(*this).time).tm_wday;
-                            __cpp2rust_get_number_3(
+                            __cpp2rust_get_number_2(
                                 LvalueRef::bind(_stream),
                                 1,
                                 0,
@@ -645,7 +643,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('y' as libc::c_char) as i32) => {
-                        good = __cpp2rust_get_number_3(
+                        good = __cpp2rust_get_number_2(
                             LvalueRef::bind((*this).stream),
                             2,
                             0,
@@ -678,7 +676,7 @@ impl std___cpp2rust_time_reader {
                         break;
                     }
                     __v if __v == (('Y' as libc::c_char) as i32) => {
-                        good = __cpp2rust_get_number_3(
+                        good = __cpp2rust_get_number_2(
                             LvalueRef::bind((*this).stream),
                             4,
                             0,
@@ -721,14 +719,14 @@ impl std___cpp2rust_time_reader {
         return true;
     }
 }
-pub unsafe fn operator_shr_8(
+pub unsafe fn operator_shr_7(
     stream: LvalueRef<Stream>,
     get: LvalueRef<Const<std___cpp2rust_get_time>>,
 ) -> LvalueRef<Stream> {
     let stream = stream.as_ptr() as *mut Stream;
     let get = get.as_ptr() as *const std___cpp2rust_get_time;
     if (*stream).is_good() {
-        __cpp2rust_skip_spaces_2(LvalueRef::bind(stream));
+        __cpp2rust_skip_spaces_1(LvalueRef::bind(stream));
     }
     if !((*stream).is_good()) {
         (*stream).set_state(Stream::FAIL);
@@ -758,7 +756,7 @@ pub unsafe fn operator_shr_8(
     }
     return LvalueRef::bind(stream);
 }
-static mut months_5: std::cell::LazyCell<[*const libc::c_char; 12]> =
+static mut months_4: std::cell::LazyCell<[*const libc::c_char; 12]> =
     std::cell::LazyCell::new(|| unsafe {
         [
             c"january".as_ptr(),
@@ -775,7 +773,7 @@ static mut months_5: std::cell::LazyCell<[*const libc::c_char; 12]> =
             c"december".as_ptr(),
         ]
     });
-static mut days_6: std::cell::LazyCell<[*const libc::c_char; 7]> =
+static mut days_5: std::cell::LazyCell<[*const libc::c_char; 7]> =
     std::cell::LazyCell::new(|| unsafe {
         [
             c"sunday".as_ptr(),
@@ -787,7 +785,7 @@ static mut days_6: std::cell::LazyCell<[*const libc::c_char; 7]> =
             c"saturday".as_ptr(),
         ]
     });
-static mut halves_7: std::cell::LazyCell<[*const libc::c_char; 2]> =
+static mut halves_6: std::cell::LazyCell<[*const libc::c_char; 2]> =
     std::cell::LazyCell::new(|| unsafe { [c"am".as_ptr(), c"pm".as_ptr()] });
 pub fn main() {
     unsafe {
@@ -833,12 +831,12 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             object!(
-                __decomp_9,
+                __decomp_8,
                 (*const libc::c_char, *const libc::c_char),
-                |__decomp_9| Constructor::construct(__decomp_9, ((__begin1).bind_lvalue_const(),))
+                |__decomp_8| Constructor::construct(__decomp_8, ((__begin1).bind_lvalue_const(),))
             );
-            let s: *mut *const libc::c_char = &mut *(__decomp_9).get_mut::<0>();
-            let f: *mut *const libc::c_char = &mut *(__decomp_9).get_mut::<1>();
+            let s: *mut *const libc::c_char = &mut *(__decomp_8).get_mut::<0>();
+            let f: *mut *const libc::c_char = &mut *(__decomp_8).get_mut::<1>();
             let mut t: ::libc::tm = std::mem::zeroed();
             let mut i: Stream = {
                 temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -860,8 +858,8 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_6: std___cpp2rust_get_time = ZeroInitialization::zero_init());
                 {
                     let _stream: *mut Stream = &mut i;
-                    temporary!(__tmp_6 = get_time_1(&mut t as *mut ::libc::tm, *f,));
-                    operator_shr_8(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_6))
+                    temporary!(__tmp_6 = get_time_0(&mut t as *mut ::libc::tm, *f,));
+                    operator_shr_7(LvalueRef::bind(_stream), LvalueRef::bind(&mut __tmp_6))
                 }
             };
             let mut fa: bool = (i).is_failed();
@@ -982,8 +980,4 @@ unsafe fn main_0() -> i32 {
     }
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

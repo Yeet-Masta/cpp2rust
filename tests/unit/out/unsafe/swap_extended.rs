@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -85,7 +83,7 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn make_unique_1(
+pub unsafe fn make_unique_0(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
@@ -96,15 +94,15 @@ pub unsafe fn make_unique_1(
     );
     return;
 }
-pub unsafe fn identity_2(mut x: i32) -> i32 {
+pub unsafe fn identity_1(mut x: i32) -> i32 {
     return x;
 }
-pub unsafe fn swap_by_ptr_3(mut a: *mut i32, mut b: *mut i32) {
+pub unsafe fn swap_by_ptr_2(mut a: *mut i32, mut b: *mut i32) {
     let mut tmp: i32 = *a;
     (*a) = *b;
     (*b) = tmp;
 }
-pub unsafe fn swap_by_ref_4(a: LvalueRef<i32>, b: LvalueRef<i32>) {
+pub unsafe fn swap_by_ref_3(a: LvalueRef<i32>, b: LvalueRef<i32>) {
     let a = a.as_ptr() as *mut i32;
     let b = b.as_ptr() as *mut i32;
     let mut tmp: i32 = *a;
@@ -128,7 +126,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     let mut a: i32 = 1;
-    let mut b: i32 = identity_2(a);
+    let mut b: i32 = identity_1(a);
     {
         {
             (*libcc2rs::cout_unsafe()).put(b);
@@ -149,10 +147,10 @@ unsafe fn main_0() -> i32 {
     };
     let mut d: i32 = 3;
     let mut e: i32 = 4;
-    swap_by_ptr_3(&mut d as *mut i32, &mut e as *mut i32);
+    swap_by_ptr_2(&mut d as *mut i32, &mut e as *mut i32);
     let mut f: i32 = 4;
     let mut g: i32 = 5;
-    swap_by_ref_4(LvalueRef::bind(&mut f), LvalueRef::bind(&mut g));
+    swap_by_ref_3(LvalueRef::bind(&mut f), LvalueRef::bind(&mut g));
     let mut h: *mut i32 = Box::leak(Box::new(6)) as *mut i32;
     {
         {
@@ -197,19 +195,19 @@ unsafe fn main_0() -> i32 {
             )))
         }
     };
-    swap_by_ptr_3(
+    swap_by_ptr_2(
         Box::leak(Box::new(7)) as *mut i32,
         Box::leak(Box::new(8)) as *mut i32,
     );
-    swap_by_ptr_3(
+    swap_by_ptr_2(
         (Box::leak(Box::new(7)) as *mut i32).offset((0) as isize),
         (Box::leak(Box::new(8)) as *mut i32).offset((0) as isize),
     );
-    swap_by_ref_4(
+    swap_by_ref_3(
         LvalueRef::bind(&mut (*(Box::leak(Box::new(9)) as *mut i32))),
         LvalueRef::bind(&mut (*(Box::leak(Box::new(10)) as *mut i32))),
     );
-    swap_by_ref_4(
+    swap_by_ref_3(
         LvalueRef::bind(&mut (*(Box::leak(Box::new(9)) as *mut i32).offset((0) as isize))),
         LvalueRef::bind(&mut (*(Box::leak(Box::new(10)) as *mut i32).offset((0) as isize))),
     );
@@ -233,7 +231,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_0 = 11);
-            make_unique_1(l, RvalueRef::bind(&mut __tmp_0))
+            make_unique_0(l, RvalueRef::bind(&mut __tmp_0))
         }
     });
     let mut m: *mut i32 =
@@ -249,13 +247,9 @@ unsafe fn main_0() -> i32 {
     assert!((c) == (2));
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_int__std_default_delete_int__::move_assign is never defined")
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

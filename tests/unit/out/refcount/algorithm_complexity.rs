@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -100,8 +96,8 @@ impl std_priority_queue_std_basic_string_char___std_vector_std_basic_string_char
 field!(this, comp).write(<std_less_std_basic_string_char__ >::default() ); } pub fn empty ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return ((*this .upgrade().deref()) . c ).empty() ;
 } pub fn top ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<Vec<i8> >> { let this = this.const_cast(); return LvalueRef ::bind (  { ((*this .upgrade().deref()) . c ).front() }  ) ;
 } pub fn push_18 ( this: LvalueRef<Self> , value: RvalueRef<Vec<i8> >, ) { let this = this.as_pointer(); let value = value.as_pointer(); CxxVector::push_back((field_ptr!(this , c) ).bind_lvalue(), ((value ).clone()).bind_rvalue()) ;
-{ temporary!(__tmp_0: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_1: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_0 = Rc::new(RefCell::new(((*this .upgrade().deref()) . c ).begin() ))); temporary!(__tmp_1 = Rc::new(RefCell::new(((*this .upgrade().deref()) . c ).end() ))); push_heap_1 ( ParameterObject::bind(__tmp_0.as_pointer()) , ParameterObject::bind(__tmp_1.as_pointer()) , field!(this , comp).read() , ) }   } ;
-} pub fn pop ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); { temporary!(__tmp_2: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_3: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_2 = Rc::new(RefCell::new(((*this .upgrade().deref()) . c ).begin() ))); temporary!(__tmp_3 = Rc::new(RefCell::new(((*this .upgrade().deref()) . c ).end() ))); pop_heap_2 ( ParameterObject::bind(__tmp_2.as_pointer()) , ParameterObject::bind(__tmp_3.as_pointer()) , field!(this , comp).read() , ) }   } ;
+{ temporary!(__tmp_0: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_1: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_0 = Rc::new(RefCell::new(((*this .upgrade().deref()) . c ).begin() ))); temporary!(__tmp_1 = Rc::new(RefCell::new(((*this .upgrade().deref()) . c ).end() ))); push_heap_0 ( ParameterObject::bind(__tmp_0.as_pointer()) , ParameterObject::bind(__tmp_1.as_pointer()) , field!(this , comp).read() , ) }   } ;
+} pub fn pop ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); { temporary!(__tmp_2: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_3: Value<RandomAccessIterator<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_2 = Rc::new(RefCell::new(((*this .upgrade().deref()) . c ).begin() ))); temporary!(__tmp_3 = Rc::new(RefCell::new(((*this .upgrade().deref()) . c ).end() ))); pop_heap_1 ( ParameterObject::bind(__tmp_2.as_pointer()) , ParameterObject::bind(__tmp_3.as_pointer()) , field!(this , comp).read() , ) }   } ;
 CxxVector::pop_back((field_ptr!(this , c) ).bind_lvalue()) ;
 } pub  fn constructor_16(this: Ptr<Self>, _a0: RvalueRef<std_priority_queue_std_basic_string_char___std_vector_std_basic_string_char___std_allocator_std_basic_string_char_____std_less_std_basic_string_char___ >, ) { let _a0 = _a0.as_pointer(); CxxVector::construct( field_ptr!(this, c) , ((field_ptr!(_a0 , c) ).bind_rvalue(),)) ;
 field!(this, comp).write({ (*_a0.upgrade().deref()) . comp  } ); } }
@@ -116,7 +112,7 @@ pub struct P {
     #[offset(4)]
     pub v: i32,
 }
-pub fn less_3(a: LvalueRef<Const<P>>, b: LvalueRef<Const<P>>) -> bool {
+pub fn less_2(a: LvalueRef<Const<P>>, b: LvalueRef<Const<P>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return { field!(a, k).read() } < { field!(b, k).read() };
@@ -148,10 +144,10 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_4 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_5 = Rc::new(RefCell::new((v).end())));
-            make_heap_4(
+            make_heap_3(
                 ParameterObject::bind(__tmp_4.as_pointer()),
                 ParameterObject::bind(__tmp_5.as_pointer()),
-                FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(less_3),
+                FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(less_2),
             )
         }
     };
@@ -181,10 +177,10 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_6 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_7 = Rc::new(RefCell::new((v).end())));
-            pop_heap_5(
+            pop_heap_4(
                 ParameterObject::bind(__tmp_6.as_pointer()),
                 ParameterObject::bind(__tmp_7.as_pointer()),
-                FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(less_3),
+                FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(less_2),
             )
         }
     };
@@ -195,10 +191,10 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_8 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_9 = Rc::new(RefCell::new((v).end())));
-            push_heap_6(
+            push_heap_5(
                 ParameterObject::bind(__tmp_8.as_pointer()),
                 ParameterObject::bind(__tmp_9.as_pointer()),
-                FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(less_3),
+                FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(less_2),
             )
         }
     };
@@ -228,10 +224,10 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_10 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_11 = Rc::new(RefCell::new((v).end())));
-            sort_heap_7(
+            sort_heap_6(
                 ParameterObject::bind(__tmp_10.as_pointer()),
                 ParameterObject::bind(__tmp_11.as_pointer()),
-                FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(less_3),
+                FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(less_2),
             )
         }
     };
@@ -283,11 +279,11 @@ fn main_0() -> i32 {
                 )
             });
             temporary!(__tmp_15 = Rc::new(RefCell::new((v).end())));
-            partial_sort_8(
+            partial_sort_7(
                 ParameterObject::bind(__tmp_12.as_pointer()),
                 ParameterObject::bind(__tmp_13.as_pointer()),
                 ParameterObject::bind(__tmp_15.as_pointer()),
-                FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(less_3),
+                FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(less_2),
             )
         }
     };
@@ -325,13 +321,13 @@ fn main_0() -> i32 {
                 temporary!(__tmp_17 = Rc::new(RefCell::new((v).end())));
                 temporary!(__tmp_18 = Rc::new(RefCell::new((w).begin())));
                 temporary!(__tmp_19 = Rc::new(RefCell::new((w).end())));
-                partial_sort_copy_9(
+                partial_sort_copy_8(
                     __v.as_pointer(),
                     ParameterObject::bind(__tmp_16.as_pointer()),
                     ParameterObject::bind(__tmp_17.as_pointer()),
                     ParameterObject::bind(__tmp_18.as_pointer()),
                     ParameterObject::bind(__tmp_19.as_pointer()),
-                    FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(less_3),
+                    FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(less_2),
                 )
             };
         }
@@ -368,11 +364,11 @@ fn main_0() -> i32 {
             {
                 temporary!(__tmp_20 = Rc::new(RefCell::new((v).begin())));
                 temporary!(__tmp_21 = Rc::new(RefCell::new((v).end())));
-                minmax_element_10(
+                minmax_element_9(
                     mm.clone(),
                     ParameterObject::bind(__tmp_20.as_pointer()),
                     ParameterObject::bind(__tmp_21.as_pointer()),
-                    FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(less_3),
+                    FnPtr::<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>::new(less_2),
                 )
             }
         }
@@ -417,7 +413,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_26 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_27 = Rc::new(RefCell::new((v).end())));
-            is_partitioned_11(
+            is_partitioned_10(
                 ParameterObject::bind(__tmp_26.as_pointer()),
                 ParameterObject::bind(__tmp_27.as_pointer()),
                 lambda!(
@@ -454,7 +450,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_28 = Rc::new(RefCell::new((b).begin())));
             temporary!(__tmp_29 = Rc::new(RefCell::new((b).end())));
-            make_heap_12(
+            make_heap_11(
                 ParameterObject::bind(__tmp_28.as_pointer()),
                 ParameterObject::bind(__tmp_29.as_pointer()),
             )
@@ -466,7 +462,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_30 = Rc::new(RefCell::new((b).begin())));
             temporary!(__tmp_31 = Rc::new(RefCell::new((b).end())));
-            sort_heap_13(
+            sort_heap_12(
                 ParameterObject::bind(__tmp_30.as_pointer()),
                 ParameterObject::bind(__tmp_31.as_pointer()),
             )
@@ -499,7 +495,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_32: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_32 = Rc::new(RefCell::new('z' as i8)));
-            fill_n_14(c.decay(), true, LvalueRef::bind(__tmp_32.as_pointer()))
+            fill_n_13(c.decay(), true, LvalueRef::bind(__tmp_32.as_pointer()))
         }
     };
     {
@@ -571,8 +567,8 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%.10g %.10g\n",
-        { hypot_15(2_f64, 3_f64, 6_f64,) },
-        ({ hypot_16(1, 2_f32, 2,) }) as f64
+        { hypot_14(2_f64, 3_f64, 6_f64,) },
+        ({ hypot_15(1, 2_f32, 2,) }) as f64
     );
     let ss: Value<Stream> = Rc::new(RefCell::new({
         temporary!(__tmp_36: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -607,7 +603,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
                 temporary!(__tmp_37 = Rc::new(RefCell::new(RandomAccessIterator::Vec(o.decay()))));
-                copy_n_17(
+                copy_n_16(
                     __v.as_pointer(),
                     {
                         let __v: Value<std_istreambuf_iterator_char__std_char_traits_char__> =
@@ -650,7 +646,7 @@ fn main_0() -> i32 {
                         __n.as_pointer().bind_lvalue_const(),
                     )
                 });
-                copy_n_17(
+                copy_n_16(
                     __v.as_pointer(),
                     {
                         let __v: Value<std_istreambuf_iterator_char__std_char_traits_char__> =
@@ -678,7 +674,7 @@ fn main_0() -> i32 {
     0
 }
 thread_local!(
-    pub static value_18: Value<bool> = Rc::new(RefCell::new(true));
+    pub static value_17: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -687,7 +683,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct cpp2rust_library_is_streambuf_iterator_std_istreambuf_iterator_char__std_char_traits_char___
 {}
-pub fn copy_n_17(
+pub fn copy_n_16(
     __return: Ptr<RandomAccessIterator<i8>>,
     first: std_istreambuf_iterator_char__std_char_traits_char__,
     mut n: i32,
@@ -726,7 +722,7 @@ pub fn copy_n_17(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn fill_n_14(mut first: Ptr<i8>, mut n: bool, value: LvalueRef<Const<i8>>) -> Ptr<i8> {
+pub fn fill_n_13(mut first: Ptr<i8>, mut n: bool, value: LvalueRef<Const<i8>>) -> Ptr<i8> {
     let value = value.const_cast();
     {
         let mut i: i64 = n as i64;
@@ -740,7 +736,7 @@ pub fn fill_n_14(mut first: Ptr<i8>, mut n: bool, value: LvalueRef<Const<i8>>) -
     }
     return first;
 }
-pub fn is_partitioned_11(
+pub fn is_partitioned_10(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
     pred: FnPtr<fn(LvalueRef<Const<P>>) -> bool>,
@@ -782,7 +778,7 @@ pub fn is_partitioned_11(
     }
     return true;
 }
-pub fn heap_rise_19(
+pub fn heap_rise_18(
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     mut hole: i64,
     mut top: i64,
@@ -848,7 +844,7 @@ pub fn heap_rise_19(
         }
     };
 }
-pub fn heap_rise_20(
+pub fn heap_rise_19(
     first: ParameterObject<RandomAccessIterator<P>>,
     mut hole: i64,
     mut top: i64,
@@ -906,7 +902,7 @@ pub fn heap_rise_20(
     }
     .write({ *value.upgrade().deref() });
 }
-pub fn heap_rise_21(
+pub fn heap_rise_20(
     first: ParameterObject<RandomAccessIterator<bool>>,
     mut hole: i64,
     mut top: i64,
@@ -983,7 +979,7 @@ pub fn heap_rise_21(
         }
     };
 }
-pub fn heap_adjust_22(
+pub fn heap_adjust_21(
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     mut hole: i64,
     mut n: i64,
@@ -1079,7 +1075,7 @@ pub fn heap_adjust_22(
                     (((first).clone()).bind_lvalue_const(),)
                 )
             );
-            heap_rise_19(
+            heap_rise_18(
                 ParameterObject::bind(__tmp_53.as_pointer()),
                 hole,
                 top,
@@ -1089,7 +1085,7 @@ pub fn heap_adjust_22(
         }
     };
 }
-pub fn heap_adjust_23(
+pub fn heap_adjust_22(
     first: ParameterObject<RandomAccessIterator<P>>,
     mut hole: i64,
     mut n: i64,
@@ -1179,7 +1175,7 @@ pub fn heap_adjust_23(
                     (((first).clone()).bind_lvalue_const(),)
                 )
             );
-            heap_rise_20(
+            heap_rise_19(
                 ParameterObject::bind(__tmp_54.as_pointer()),
                 hole,
                 top,
@@ -1189,7 +1185,7 @@ pub fn heap_adjust_23(
         }
     };
 }
-pub fn heap_adjust_24(
+pub fn heap_adjust_23(
     first: ParameterObject<RandomAccessIterator<bool>>,
     mut hole: i64,
     mut n: i64,
@@ -1214,7 +1210,7 @@ pub fn heap_adjust_24(
                         .as_pointer()
                     }))
                 );
-                _Bit_reference_operator_Less_25(
+                _Bit_reference_operator_Less_24(
                     LvalueRef::bind(temporary!(
                         __tmp_56 = Rc::new(RefCell::new({
                             let __n: Value<isize> = Rc::new(RefCell::new(child as isize));
@@ -1309,7 +1305,7 @@ pub fn heap_adjust_24(
                     (((first).clone()).bind_lvalue_const(),)
                 )
             );
-            heap_rise_21(
+            heap_rise_20(
                 ParameterObject::bind(__tmp_65.as_pointer()),
                 hole,
                 top,
@@ -1318,7 +1314,7 @@ pub fn heap_adjust_24(
         }
     };
 }
-pub fn push_heap_1(
+pub fn push_heap_0(
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     mut comp: std_less_std_basic_string_char__,
@@ -1357,7 +1353,7 @@ pub fn push_heap_1(
                         (((first).clone()).bind_lvalue_const(),)
                     )
                 );
-                heap_rise_19(
+                heap_rise_18(
                     ParameterObject::bind(__tmp_66.as_pointer()),
                     (n - 1_isize) as i64,
                     (n - n) as i64,
@@ -1368,7 +1364,7 @@ pub fn push_heap_1(
         };
     }
 }
-pub fn push_heap_6(
+pub fn push_heap_5(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
     mut comp: FnPtr<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>,
@@ -1407,7 +1403,7 @@ pub fn push_heap_6(
                         (((first).clone()).bind_lvalue_const(),)
                     )
                 );
-                heap_rise_20(
+                heap_rise_19(
                     ParameterObject::bind(__tmp_67.as_pointer()),
                     (n - 1_isize) as i64,
                     (n - n) as i64,
@@ -1418,7 +1414,7 @@ pub fn push_heap_6(
         };
     }
 }
-pub fn pop_heap_2(
+pub fn pop_heap_1(
     first: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     last: ParameterObject<RandomAccessIterator<Vec<i8>>>,
     mut comp: std_less_std_basic_string_char__,
@@ -1479,7 +1475,7 @@ pub fn pop_heap_2(
                         (((first).clone()).bind_lvalue_const(),)
                     )
                 );
-                heap_adjust_22(
+                heap_adjust_21(
                     ParameterObject::bind(__tmp_70.as_pointer()),
                     (n - n) as i64,
                     (n - 1_isize) as i64,
@@ -1490,7 +1486,7 @@ pub fn pop_heap_2(
         };
     }
 }
-pub fn pop_heap_5(
+pub fn pop_heap_4(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
     mut comp: FnPtr<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>,
@@ -1549,7 +1545,7 @@ pub fn pop_heap_5(
                         (((first).clone()).bind_lvalue_const(),)
                     )
                 );
-                heap_adjust_23(
+                heap_adjust_22(
                     ParameterObject::bind(__tmp_71.as_pointer()),
                     (n - n) as i64,
                     (n - 1_isize) as i64,
@@ -1560,7 +1556,7 @@ pub fn pop_heap_5(
         };
     }
 }
-pub fn pop_heap_26(
+pub fn pop_heap_25(
     first: ParameterObject<RandomAccessIterator<bool>>,
     last: ParameterObject<RandomAccessIterator<bool>>,
 ) {
@@ -1628,7 +1624,7 @@ pub fn pop_heap_26(
                         (((first).clone()).bind_lvalue_const(),)
                     )
                 );
-                heap_adjust_24(
+                heap_adjust_23(
                     ParameterObject::bind(__tmp_76.as_pointer()),
                     (n - n) as i64,
                     (n - 1_isize) as i64,
@@ -1638,7 +1634,7 @@ pub fn pop_heap_26(
         };
     }
 }
-pub fn make_heap_4(
+pub fn make_heap_3(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
     mut comp: FnPtr<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>,
@@ -1680,7 +1676,7 @@ pub fn make_heap_4(
                             (((first).clone()).bind_lvalue_const(),)
                         )
                     );
-                    heap_adjust_23(
+                    heap_adjust_22(
                         ParameterObject::bind(__tmp_77.as_pointer()),
                         i as i64,
                         n as i64,
@@ -1692,7 +1688,7 @@ pub fn make_heap_4(
         }
     }
 }
-pub fn make_heap_12(
+pub fn make_heap_11(
     first: ParameterObject<RandomAccessIterator<bool>>,
     last: ParameterObject<RandomAccessIterator<bool>>,
 ) {
@@ -1732,7 +1728,7 @@ pub fn make_heap_12(
                             (((first).clone()).bind_lvalue_const(),)
                         )
                     );
-                    heap_adjust_24(
+                    heap_adjust_23(
                         ParameterObject::bind(__tmp_78.as_pointer()),
                         i as i64,
                         n as i64,
@@ -1743,7 +1739,7 @@ pub fn make_heap_12(
         }
     }
 }
-pub fn sort_heap_7(
+pub fn sort_heap_6(
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
     mut comp: FnPtr<fn(LvalueRef<Const<P>>, LvalueRef<Const<P>>) -> bool>,
@@ -1779,7 +1775,7 @@ pub fn sort_heap_7(
                             (((last).clone()).bind_lvalue_const(),)
                         )
                     );
-                    pop_heap_5(
+                    pop_heap_4(
                         ParameterObject::bind(__tmp_79.as_pointer()),
                         ParameterObject::bind(__tmp_80.as_pointer()),
                         (comp).clone(),
@@ -1790,7 +1786,7 @@ pub fn sort_heap_7(
         PrefixDecrement::prefix_decrement(((last).clone()).bind_lvalue()).as_pointer();
     }
 }
-pub fn sort_heap_13(
+pub fn sort_heap_12(
     first: ParameterObject<RandomAccessIterator<bool>>,
     last: ParameterObject<RandomAccessIterator<bool>>,
 ) {
@@ -1825,7 +1821,7 @@ pub fn sort_heap_13(
                             (((last).clone()).bind_lvalue_const(),)
                         )
                     );
-                    pop_heap_26(
+                    pop_heap_25(
                         ParameterObject::bind(__tmp_81.as_pointer()),
                         ParameterObject::bind(__tmp_82.as_pointer()),
                     )
@@ -1835,7 +1831,7 @@ pub fn sort_heap_13(
         PrefixDecrement::prefix_decrement(((last).clone()).bind_lvalue()).as_pointer();
     }
 }
-pub fn partial_sort_8(
+pub fn partial_sort_7(
     first: ParameterObject<RandomAccessIterator<P>>,
     middle: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
@@ -1862,7 +1858,7 @@ pub fn partial_sort_8(
                     (((middle).clone()).bind_lvalue_const(),)
                 )
             );
-            make_heap_4(
+            make_heap_3(
                 ParameterObject::bind(__tmp_83.as_pointer()),
                 ParameterObject::bind(__tmp_84.as_pointer()),
                 (comp).clone(),
@@ -1915,7 +1911,7 @@ pub fn partial_sort_8(
                                     (((first).clone()).bind_lvalue_const(),)
                                 )
                             );
-                            heap_adjust_23(
+                            heap_adjust_22(
                                 ParameterObject::bind(__tmp_85.as_pointer()),
                                 ({
                                     let __r: Value<isize> = Rc::new(RefCell::new(0));
@@ -1963,7 +1959,7 @@ pub fn partial_sort_8(
                     (((middle).clone()).bind_lvalue_const(),)
                 )
             );
-            sort_heap_7(
+            sort_heap_6(
                 ParameterObject::bind(__tmp_86.as_pointer()),
                 ParameterObject::bind(__tmp_87.as_pointer()),
                 (comp).clone(),
@@ -1971,7 +1967,7 @@ pub fn partial_sort_8(
         }
     };
 }
-pub fn partial_sort_copy_9(
+pub fn partial_sort_copy_8(
     __return: Ptr<RandomAccessIterator<P>>,
     first: ParameterObject<RandomAccessIterator<P>>,
     last: ParameterObject<RandomAccessIterator<P>>,
@@ -2031,7 +2027,7 @@ pub fn partial_sort_copy_9(
                     ((middle.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            make_heap_4(
+            make_heap_3(
                 ParameterObject::bind(__tmp_88.as_pointer()),
                 ParameterObject::bind(__tmp_89.as_pointer()),
                 (comp).clone(),
@@ -2071,7 +2067,7 @@ pub fn partial_sort_copy_9(
                                 (((out).clone()).bind_lvalue_const(),)
                             )
                         );
-                        heap_adjust_23(
+                        heap_adjust_22(
                             ParameterObject::bind(__tmp_90.as_pointer()),
                             ({
                                 let __r: Value<isize> = Rc::new(RefCell::new(0));
@@ -2118,7 +2114,7 @@ pub fn partial_sort_copy_9(
                     ((middle.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            sort_heap_7(
+            sort_heap_6(
                 ParameterObject::bind(__tmp_91.as_pointer()),
                 ParameterObject::bind(__tmp_92.as_pointer()),
                 (comp).clone(),
@@ -2128,7 +2124,7 @@ pub fn partial_sort_copy_9(
     Constructor::construct(__return.clone(), ((middle.as_pointer()).bind_rvalue(),));
     return;
 }
-pub fn minmax_element_10(
+pub fn minmax_element_9(
     __return: Ptr<(
         Value<RandomAccessIterator<P>>,
         Value<RandomAccessIterator<P>>,
@@ -2347,7 +2343,7 @@ pub fn minmax_element_10(
     ));
     return;
 }
-pub fn hypot_15(mut x: f64, mut y: f64, mut z: f64) -> f64 {
+pub fn hypot_14(mut x: f64, mut y: f64, mut z: f64) -> f64 {
     let mut a: f64 = (x).abs();
     let mut b: f64 = (y).abs();
     let mut c: f64 = (z).abs();
@@ -2364,10 +2360,10 @@ pub fn hypot_15(mut x: f64, mut y: f64, mut z: f64) -> f64 {
             + ((c / scale) * (c / scale)))
             .sqrt();
 }
-pub fn hypot_16(mut x: i32, mut y: f32, mut z: i32) -> f64 {
-    return { hypot_15(x as f64, y as f64, z as f64) };
+pub fn hypot_15(mut x: i32, mut y: f32, mut z: i32) -> f64 {
+    return { hypot_14(x as f64, y as f64, z as f64) };
 }
-pub fn _Bit_reference_operator_Less_25(
+pub fn _Bit_reference_operator_Less_24(
     self_: LvalueRef<Const<Ptr<bool>>>,
     other: LvalueRef<Const<Ptr<bool>>>,
 ) -> bool {
@@ -2388,20 +2384,6 @@ impl Constructor<()> for P {
         __return.write(<Self>::default());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = value_18.with(|_| ());
+    let _ = value_17.with(|_| ());
 }

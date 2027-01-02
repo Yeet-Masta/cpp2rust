@@ -130,16 +130,6 @@ pub fn make_reverse_iterator_3(
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std_in_place_t {}
-thread_local!(
-    pub static in_place_index_4: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-thread_local!(
-    pub static disable_sized_range_5: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static disable_sized_range_6: Value<bool> = Rc::new(RefCell::new(false));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -471,19 +461,19 @@ impl std_ranges___access__Size {
 #[byte_size(1)]
 pub struct std_ranges___access__Empty {}
 thread_local!(
-    pub static begin_7: Value<std_ranges___access__Begin> =
+    pub static begin_4: Value<std_ranges___access__Begin> =
         Rc::new(RefCell::new(<std_ranges___access__Begin>::default()));
 );
 thread_local!(
-    pub static end_8: Value<std_ranges___access__End> =
+    pub static end_5: Value<std_ranges___access__End> =
         Rc::new(RefCell::new(<std_ranges___access__End>::default()));
 );
 thread_local!(
-    pub static size_9: Value<std_ranges___access__Size> =
+    pub static size_6: Value<std_ranges___access__Size> =
         Rc::new(RefCell::new(<std_ranges___access__Size>::default()));
 );
 thread_local!(
-    pub static empty_10: Value<std_ranges___access__Empty> =
+    pub static empty_7: Value<std_ranges___access__Empty> =
         Rc::new(RefCell::new(<std_ranges___access__Empty>::default()));
 );
 #[derive(TypeTraits)]
@@ -506,12 +496,6 @@ pub struct std_ranges_view_interface_std_ranges_reverse_view_std_ranges_iota_vie
 #[byte_size(1)]
 pub struct std_ranges_view_interface_std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long____
 {}
-thread_local!(
-    pub static enable_view_11: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
-thread_local!(
-    pub static enable_view_12: Value<bool> = Rc::new(RefCell::new((false) || (true)));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -519,7 +503,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_ranges___advance_fn {}
 thread_local!(
-    pub static advance_13: Value<std_ranges___advance_fn> =
+    pub static advance_8: Value<std_ranges___advance_fn> =
         Rc::new(RefCell::new(<std_ranges___advance_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -529,7 +513,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_ranges___distance_fn {}
 thread_local!(
-    pub static distance_14: Value<std_ranges___distance_fn> =
+    pub static distance_9: Value<std_ranges___distance_fn> =
         Rc::new(RefCell::new(<std_ranges___distance_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -539,7 +523,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_ranges___prev_fn {}
 thread_local!(
-    pub static prev_15: Value<std_ranges___prev_fn> =
+    pub static prev_10: Value<std_ranges___prev_fn> =
         Rc::new(RefCell::new(<std_ranges___prev_fn>::default()));
 );
 #[derive(TypeTraits)]
@@ -611,7 +595,7 @@ impl Default for std__Optional_base_std_ranges_iota_view_unsigned_long__unsigned
     }
 }
 thread_local!(
-    pub static __is_span_16: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_span_11: Value<bool> = Rc::new(RefCell::new(false));
 );
 pub type std_ranges_subrange_kind = bool;
 pub const std_ranges_subrange_kind_unsized: std_ranges_subrange_kind = false;
@@ -649,7 +633,7 @@ pub fn operator_eq_2(
     let y_ = y_.const_cast();
     return { field!(x_, _M_value).read() } == { field!(y_, _M_value).read() };
 }
-pub fn operator_cmp_17(
+pub fn operator_cmp_12(
     x_: LvalueRef<Const<std_ranges_iota_view_unsigned_long__unsigned_long___Iterator>>,
     y_: LvalueRef<Const<std_ranges_iota_view_unsigned_long__unsigned_long___Iterator>>,
 ) -> libcc2rs::StrongOrdering {
@@ -848,7 +832,7 @@ impl std_ranges_views__Iota {
     }
 }
 thread_local!(
-    pub static iota_18: Value<std_ranges_views__Iota> =
+    pub static iota_13: Value<std_ranges_views__Iota> =
         Rc::new(RefCell::new(<std_ranges_views__Iota>::default()));
 );
 #[derive(TypeTraits)]
@@ -896,7 +880,7 @@ pub struct std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views__Rev
 #[byte_size(1)]
 pub struct std_ranges_views___adaptor__RangeAdaptorClosure_std_ranges_views___adaptor__Partial_std_ranges_views__Take__int__
 {}
-pub fn operator_bitor_20(
+pub fn operator_bitor_15(
     r_: LvalueRef<std_ranges_iota_view_unsigned_long__unsigned_long_>,
     self__: LvalueRef<Const<std_ranges_views__Reverse>>,
 ) -> std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ {
@@ -906,7 +890,7 @@ pub fn operator_bitor_20(
         std_ranges_views__Reverse :: operator_call_1_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind((self__ ).clone()) , LvalueRef ::bind ( (r_ ).clone() ) , )
     };
 }
-pub fn operator_bitor_21(
+pub fn operator_bitor_16(
     r_: RvalueRef<std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__>,
     self__: RvalueRef<std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_>,
 ) -> std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___
@@ -1007,31 +991,31 @@ impl Default
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(32)]
 pub struct std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ { #[offset(0)] #[byte_size(1)] pub __base : std_ranges_view_interface_std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long____ , #[offset(0)] #[byte_size(16)] _M_base : std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ , #[offset(16)] _M_count : i128 , }
-impl std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub  fn constructor_2(this: Ptr<Self>, mut base_: std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ , mut count_: i128 , ) { field!(this, __base).write(<std_ranges_view_interface_std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long____ >::default() ); field!(this, _M_base).write(base_ ); field!(this, _M_count).write(count_ ); } pub fn begin_6 ( this: LvalueRef<Const<Self>> , ) -> std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ { let this = this.const_cast(); { { return   { std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_iota_view_unsigned_long__unsigned_long____ref ( LvalueRef::bind(begin_7.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ;
-} } panic!("ub: non-void function does not return a value") } pub fn end_8 ( this: LvalueRef<Const<Self>> , ) -> std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ { let this = this.const_cast(); { { return { temporary!(__tmp_3: Value<std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ :: operator_add ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(  { std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_iota_view_unsigned_long__unsigned_long____ref ( LvalueRef::bind(begin_7.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   )))) ,   ( { std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___::size_10 ( LvalueRef::bind(this.clone()) , ) } ) as i128   , ) }   } ;
-} } panic!("ub: non-void function does not return a value") } pub fn size_10 ( this: LvalueRef<Const<Self>> , ) -> u64 { let this = this.const_cast(); let mut n_ : u64 =   { std_ranges___access__Size :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_iota_view_unsigned_long__unsigned_long____ref ( LvalueRef::bind(size_9.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ;
+impl std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ { pub  fn constructor_1(this: Ptr<Self>, ) { this.write(<Self as Default>::default()); } pub  fn constructor_2(this: Ptr<Self>, mut base_: std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ , mut count_: i128 , ) { field!(this, __base).write(<std_ranges_view_interface_std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long____ >::default() ); field!(this, _M_base).write(base_ ); field!(this, _M_count).write(count_ ); } pub fn begin_6 ( this: LvalueRef<Const<Self>> , ) -> std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ { let this = this.const_cast(); { { return   { std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_iota_view_unsigned_long__unsigned_long____ref ( LvalueRef::bind(begin_4.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ;
+} } panic!("ub: non-void function does not return a value") } pub fn end_8 ( this: LvalueRef<Const<Self>> , ) -> std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ { let this = this.const_cast(); { { return { temporary!(__tmp_3: Value<std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_ :: operator_add ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(  { std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_iota_view_unsigned_long__unsigned_long____ref ( LvalueRef::bind(begin_4.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   )))) ,   ( { std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___::size_10 ( LvalueRef::bind(this.clone()) , ) } ) as i128   , ) }   } ;
+} } panic!("ub: non-void function does not return a value") } pub fn size_10 ( this: LvalueRef<Const<Self>> , ) -> u64 { let this = this.const_cast(); let mut n_ : u64 =   { std_ranges___access__Size :: operator_call_2_const_class_std_ranges_reverse_view_class_std_ranges_iota_view_unsigned_long__unsigned_long____ref ( LvalueRef::bind(size_6.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , ) }   ;
 ;
 ;
 return libcc2rs::min( n_  ,    field!(this , _M_count).read() as u64    ) ;
 } }
 impl Default for std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ { fn default() -> Self { { std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ { __base : <std_ranges_view_interface_std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long____ >::default() , _M_base : <std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ >::default() , _M_count : 0_i128 , } } } }
 thread_local!(
-    pub static __is_empty_view_22: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_empty_view_17: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_basic_string_view_23: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_basic_string_view_18: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_iota_view_24: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_iota_view_19: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_repeat_view_25: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_repeat_view_20: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static _S_arity_26: Value<i32> = Rc::new(RefCell::new(2));
+    pub static _S_arity_21: Value<i32> = Rc::new(RefCell::new(2));
 );
 thread_local!(
-    pub static _S_has_simple_extra_args_27: Value<bool> = Rc::new(RefCell::new(true));
+    pub static _S_has_simple_extra_args_22: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1062,11 +1046,11 @@ impl std_ranges_views__Take {
     }
 }
 thread_local!(
-    pub static take_28: Value<std_ranges_views__Take> =
+    pub static take_23: Value<std_ranges_views__Take> =
         Rc::new(RefCell::new(<std_ranges_views__Take>::default()));
 );
 thread_local!(
-    static _S_needs_cached_begin_29: Value<bool> =
+    static _S_needs_cached_begin_24: Value<bool> =
         Rc::new(RefCell::new((!(true)) && (!((true) && (true)))));
 );
 #[derive(TypeTraits)]
@@ -1093,7 +1077,7 @@ impl std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__
         let this = this.as_pointer();
         return {
             make_reverse_iterator_3({
-                std_ranges___access__End :: operator_call_2_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(end_8.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
+                std_ranges___access__End :: operator_call_2_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(end_5.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
             })
         };
     }
@@ -1103,7 +1087,7 @@ impl std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__
         let this = this.const_cast();
         return {
             make_reverse_iterator_3({
-                std_ranges___access__End :: operator_call_2_const_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(end_8.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
+                std_ranges___access__End :: operator_call_2_const_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(end_5.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
             })
         };
     }
@@ -1113,7 +1097,7 @@ impl std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__
         let this = this.as_pointer();
         return {
             make_reverse_iterator_3({
-                std_ranges___access__Begin :: operator_call_2_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(begin_7.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
+                std_ranges___access__Begin :: operator_call_2_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(begin_4.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
             })
         };
     }
@@ -1123,20 +1107,20 @@ impl std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__
         let this = this.const_cast();
         return {
             make_reverse_iterator_3({
-                std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(begin_7.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
+                std_ranges___access__Begin :: operator_call_2_const_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(begin_4.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
             })
         };
     }
     pub fn size_10(this: LvalueRef<Self>) -> u64 {
         let this = this.as_pointer();
         return {
-            std_ranges___access__Size :: operator_call_2_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(size_9.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
+            std_ranges___access__Size :: operator_call_2_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(size_6.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
         };
     }
     pub fn size_11(this: LvalueRef<Const<Self>>) -> u64 {
         let this = this.const_cast();
         return {
-            std_ranges___access__Size :: operator_call_2_const_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(size_9.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
+            std_ranges___access__Size :: operator_call_2_const_class_std_ranges_iota_view_unsigned_long__unsigned_long__ref ( LvalueRef::bind(size_6.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( field_ptr!(this , _M_base) ) , )
         };
     }
 }
@@ -1148,13 +1132,13 @@ impl Default for std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__uns
     }
 }
 thread_local!(
-    pub static __is_reversible_subrange_30: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_reversible_subrange_25: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static __is_reverse_view_31: Value<bool> = Rc::new(RefCell::new(false));
+    pub static __is_reverse_view_26: Value<bool> = Rc::new(RefCell::new(false));
 );
 thread_local!(
-    pub static _S_has_simple_call_op_32: Value<bool> = Rc::new(RefCell::new(true));
+    pub static _S_has_simple_call_op_27: Value<bool> = Rc::new(RefCell::new(true));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1188,16 +1172,8 @@ impl std_ranges_views__Reverse {
     }
 }
 thread_local!(
-    pub static reverse_33: Value<std_ranges_views__Reverse> =
+    pub static reverse_28: Value<std_ranges_views__Reverse> =
         Rc::new(RefCell::new(<std_ranges_views__Reverse>::default()));
-);
-thread_local!(
-    pub static elements_34: Value<std_ranges_views__Elements_0_> =
-        Rc::new(RefCell::new(<std_ranges_views__Elements_0_>::default()));
-);
-thread_local!(
-    pub static elements_35: Value<std_ranges_views__Elements_1_> =
-        Rc::new(RefCell::new(<std_ranges_views__Elements_1_>::default()));
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -1211,7 +1187,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_4 = Rc::new(RefCell::new(0_usize as u64)));
             temporary!(__tmp_5 = Rc::new(RefCell::new(5_usize as u64)));
             std_ranges_views__Iota::operator_call_2_unsigned_long_unsigned_long(
-                LvalueRef::bind(iota_18.with(|v| v.as_pointer())),
+                LvalueRef::bind(iota_13.with(|v| v.as_pointer())),
                 RvalueRef::bind(__tmp_4.as_pointer()),
                 RvalueRef::bind(__tmp_5.as_pointer()),
             )
@@ -1224,7 +1200,7 @@ fn main_0() -> i32 {
     const _: () = assert!(true, "std::ranges::range<R>");;
     {
         temporary!(__tmp_6: Value<std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        let __range1 : Ptr< std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ > = { temporary!(__tmp_7: Value<std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_8: Value<std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_6 = Rc::new(RefCell::new(  { temporary!(__tmp_7 = Rc::new(RefCell::new(  { operator_bitor_20 ( LvalueRef ::bind ( v .as_pointer() ) , LvalueRef ::bind ( reverse_33.with(|v| v.as_pointer()) ) , ) }   ))); temporary!(__tmp_8 = Rc::new(RefCell::new(  { temporary!(__tmp_9 = Rc::new(RefCell::new(2 ))); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ :: operator_call_1_int ( LvalueRef::bind(field_ptr!(take_28.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_9.as_pointer() ) , ) }   ))); operator_bitor_21 ( RvalueRef ::bind ( __tmp_7.as_pointer() ) , RvalueRef ::bind ( __tmp_8.as_pointer() ) , ) }   ))) } ;
+        let __range1 : Ptr< std_ranges_take_view_std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long___ > = { temporary!(__tmp_7: Value<std_ranges_reverse_view_std_ranges_iota_view_unsigned_long__unsigned_long__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_8: Value<std_ranges_views___adaptor__Partial_std_ranges_views__Take__int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));temporary!(__tmp_6 = Rc::new(RefCell::new(  { temporary!(__tmp_7 = Rc::new(RefCell::new(  { operator_bitor_15 ( LvalueRef ::bind ( v .as_pointer() ) , LvalueRef ::bind ( reverse_28.with(|v| v.as_pointer()) ) , ) }   ))); temporary!(__tmp_8 = Rc::new(RefCell::new(  { temporary!(__tmp_9 = Rc::new(RefCell::new(2 ))); std_ranges_views___adaptor__RangeAdaptor_std_ranges_views__Take_ :: operator_call_1_int ( LvalueRef::bind(field_ptr!(take_23.with(|v| v.as_pointer()) , __base) ) , RvalueRef ::bind ( __tmp_9.as_pointer() ) , ) }   ))); operator_bitor_16 ( RvalueRef ::bind ( __tmp_7.as_pointer() ) , RvalueRef ::bind ( __tmp_8.as_pointer() ) , ) }   ))) } ;
         let __begin1: Value<
             std_reverse_iterator_std_ranges_iota_view_unsigned_long__unsigned_long___Iterator_,
         > = Rc::new(RefCell::new({
@@ -1260,72 +1236,26 @@ fn main_0() -> i32 {
     };
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_ranges_views__Elements_0_;
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_ranges_views__Elements_1_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_4.with(|_| ());
-    let _ = disable_sized_range_5.with(|_| ());
-    let _ = disable_sized_range_6.with(|_| ());
-    let _ = begin_7.with(|_| ());
-    let _ = end_8.with(|_| ());
-    let _ = size_9.with(|_| ());
-    let _ = empty_10.with(|_| ());
-    let _ = enable_view_11.with(|_| ());
-    let _ = enable_view_12.with(|_| ());
-    let _ = advance_13.with(|_| ());
-    let _ = distance_14.with(|_| ());
-    let _ = prev_15.with(|_| ());
-    let _ = __is_span_16.with(|_| ());
-    let _ = iota_18.with(|_| ());
-    let _ = __is_empty_view_22.with(|_| ());
-    let _ = __is_basic_string_view_23.with(|_| ());
-    let _ = __is_iota_view_24.with(|_| ());
-    let _ = __is_repeat_view_25.with(|_| ());
-    let _ = _S_arity_26.with(|_| ());
-    let _ = _S_has_simple_extra_args_27.with(|_| ());
-    let _ = take_28.with(|_| ());
-    let _ = _S_needs_cached_begin_29.with(|_| ());
-    let _ = __is_reversible_subrange_30.with(|_| ());
-    let _ = __is_reverse_view_31.with(|_| ());
-    let _ = _S_has_simple_call_op_32.with(|_| ());
-    let _ = reverse_33.with(|_| ());
-    let _ = elements_34.with(|_| ());
-    let _ = elements_35.with(|_| ());
+    let _ = begin_4.with(|_| ());
+    let _ = end_5.with(|_| ());
+    let _ = size_6.with(|_| ());
+    let _ = empty_7.with(|_| ());
+    let _ = advance_8.with(|_| ());
+    let _ = distance_9.with(|_| ());
+    let _ = prev_10.with(|_| ());
+    let _ = __is_span_11.with(|_| ());
+    let _ = iota_13.with(|_| ());
+    let _ = __is_empty_view_17.with(|_| ());
+    let _ = __is_basic_string_view_18.with(|_| ());
+    let _ = __is_iota_view_19.with(|_| ());
+    let _ = __is_repeat_view_20.with(|_| ());
+    let _ = _S_arity_21.with(|_| ());
+    let _ = _S_has_simple_extra_args_22.with(|_| ());
+    let _ = take_23.with(|_| ());
+    let _ = _S_needs_cached_begin_24.with(|_| ());
+    let _ = __is_reversible_subrange_25.with(|_| ());
+    let _ = __is_reverse_view_26.with(|_| ());
+    let _ = _S_has_simple_call_op_27.with(|_| ());
+    let _ = reverse_28.with(|_| ());
 }

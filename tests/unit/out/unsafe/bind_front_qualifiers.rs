@@ -183,8 +183,6 @@ impl std_ranges_greater_equal {
         };
     }
 }
-pub static mut in_place_index_4: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -287,7 +285,7 @@ impl std___cpp2rust_partial_true__F_ {
     ) -> i32 {
         let self_ = self_.as_ptr() as *mut std___cpp2rust_partial_true__F_;
         {
-            return invoke_5(LvalueRef::bind(&mut (*self_).__f));
+            return invoke_4(LvalueRef::bind(&mut (*self_).__f));
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -297,7 +295,7 @@ impl std___cpp2rust_partial_true__F_ {
     ) -> i32 {
         let self_ = self_.as_ptr() as *const std___cpp2rust_partial_true__F_;
         {
-            return invoke_6(LvalueRef::bind(&(*self_).__f));
+            return invoke_5(LvalueRef::bind(&(*self_).__f));
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -307,7 +305,7 @@ impl std___cpp2rust_partial_true__F_ {
     ) -> i32 {
         let self_ = self_.as_ptr() as *mut std___cpp2rust_partial_true__F_;
         {
-            return invoke_7(RvalueRef::bind(&mut (*self_).__f));
+            return invoke_6(RvalueRef::bind(&mut (*self_).__f));
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -317,7 +315,7 @@ impl std___cpp2rust_partial_true__F_ {
     ) -> i32 {
         let self_ = self_.as_ptr() as *const std___cpp2rust_partial_true__F_;
         {
-            return invoke_8(RvalueRef::bind(&(*self_).__f));
+            return invoke_7(RvalueRef::bind(&(*self_).__f));
         }
         panic!("ub: non-void function does not return a value")
     }
@@ -338,7 +336,7 @@ impl std___cpp2rust_partial_true__F_ {
         return std___cpp2rust_partial_true__F_::__call_1_const_class_std___cpp2rust_partial_true__struct_F_ ( RvalueRef ::bind ( & ( * this ) ) , <std_integer_sequence_unsigned_long_ >::default() , ) ;
     }
 }
-pub unsafe fn bind_front_9(f: RvalueRef<F>) -> std___cpp2rust_partial_true__F_ {
+pub unsafe fn bind_front_8(f: RvalueRef<F>) -> std___cpp2rust_partial_true__F_ {
     let f = f.as_ptr() as *mut F;
     return {
         let mut __v: std___cpp2rust_partial_true__F_ = ZeroInitialization::zero_init();
@@ -551,7 +549,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_19: F = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_19 = <F>::default());
-            bind_front_9(RvalueRef::bind(&mut __tmp_19))
+            bind_front_8(RvalueRef::bind(&mut __tmp_19))
         }
     };
     let cg: std___cpp2rust_partial_true__F_ = g;
@@ -623,11 +621,11 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let __decomp_10: *mut (*mut Node, i32) =
+            let __decomp_9: *mut (*mut Node, i32) =
                 &mut (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
                     as *mut (*mut Node, i32)));
-            let node: *mut *mut Node = &mut *(*__decomp_10).get_mut::<0>();
-            let k: *mut i32 = &mut *(*__decomp_10).get_mut::<1>();
+            let node: *mut *mut Node = &mut *(*__decomp_9).get_mut::<0>();
+            let k: *mut i32 = &mut *(*__decomp_9).get_mut::<1>();
             {
                 {
                     {
@@ -648,19 +646,19 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn invoke_5(f: LvalueRef<F>) -> i32 {
+pub unsafe fn invoke_4(f: LvalueRef<F>) -> i32 {
     let f = f.as_ptr() as *mut F;
     return __invoke_0(LvalueRef::bind(f));
 }
-pub unsafe fn invoke_6(f: LvalueRef<Const<F>>) -> i32 {
+pub unsafe fn invoke_5(f: LvalueRef<Const<F>>) -> i32 {
     let f = f.as_ptr() as *const F;
     return __invoke_1(LvalueRef::bind(f));
 }
-pub unsafe fn invoke_7(f: RvalueRef<F>) -> i32 {
+pub unsafe fn invoke_6(f: RvalueRef<F>) -> i32 {
     let f = f.as_ptr() as *mut F;
     return __invoke_2(RvalueRef::bind(f));
 }
-pub unsafe fn invoke_8(f: RvalueRef<Const<F>>) -> i32 {
+pub unsafe fn invoke_7(f: RvalueRef<Const<F>>) -> i32 {
     let f = f.as_ptr() as *const F;
     return __invoke_3(RvalueRef::bind(f));
 }
@@ -688,8 +686,4 @@ impl
         });
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_4);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

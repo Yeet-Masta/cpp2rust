@@ -7,31 +7,27 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+    pub static next_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
-    pub static next_1: Value<i32> = Rc::new(RefCell::new(0));
-);
-pub fn bump_2(mut v: Ptr<CxxVector<i32>>, mut x: i32) -> i32 {
+pub fn bump_1(mut v: Ptr<CxxVector<i32>>, mut x: i32) -> i32 {
     {
         ({ (*v.upgrade().deref()).element(0_usize) }).with_mut(|__v| *__v = *__v + x)
     };
-    return (*next_1.with(Value::clone).borrow_mut()).postfix_inc();
+    return (*next_0.with(Value::clone).borrow_mut()).postfix_inc();
 }
-pub fn push_and_size_3(v: LvalueRef<CxxVector<i32>>) -> i32 {
+pub fn push_and_size_2(v: LvalueRef<CxxVector<i32>>) -> i32 {
     let v = v.as_pointer();
     CxxVector::push_back(((v).clone()).bind_lvalue(), 42);
     return ((*v.upgrade().deref()).size()) as i32;
 }
-pub fn at_after_push_4(mut v: Ptr<CxxVector<i32>>) -> i32 {
+pub fn at_after_push_3(mut v: Ptr<CxxVector<i32>>) -> i32 {
     return {
-        let mut __tmp_0 = { (({ push_and_size_3(LvalueRef::bind((v).clone())) }) - 1) as usize };
+        let mut __tmp_0 = { (({ push_and_size_2(LvalueRef::bind((v).clone())) }) - 1) as usize };
         { (*v.upgrade().deref()).at(__tmp_0) }
     }
     .read();
 }
-pub fn conditional_receiver_5(mut first: bool) {
+pub fn conditional_receiver_4(mut first: bool) {
     object!(a, CxxVector<i32>, |a| CxxVector::construct(
         a.clone(),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -142,24 +138,24 @@ fn main_0() -> i32 {
     ({ (*v.borrow()).element((p.read()) as usize) }).write(9);
     assert!((({ (*v.borrow()).element(1_usize) }).read()) == 9);
     {
-        let mut __tmp_5 = { ({ bump_2(v.as_pointer(), 10) }) as usize };
+        let mut __tmp_5 = { ({ bump_1(v.as_pointer(), 10) }) as usize };
         { (*v.borrow()).element(__tmp_5) }
     }
     .write(2);
     assert!((({ (*v.borrow()).element(0_usize) }).read()) == 2);
     assert!(
-        (({ bump_2(v.as_pointer(), ({ (*v.borrow()).element(2_usize) }).read(),) }) == 1)
+        (({ bump_1(v.as_pointer(), ({ (*v.borrow()).element(2_usize) }).read(),) }) == 1)
             && ((({ (*v.borrow()).element(0_usize) }).read()) == 3)
     );
     object!(pushed, CxxVector<i32>, |pushed| CxxVector::construct(
         pushed.clone(),
         ()
     ));
-    assert!(({ at_after_push_4(pushed.as_pointer(),) }) == 42);
+    assert!(({ at_after_push_3(pushed.as_pointer(),) }) == 42);
     assert!({
         (({
             let mut __tmp_6 =
-                { (({ push_and_size_3(LvalueRef::bind(pushed.as_pointer())) }) - 2) as usize };
+                { (({ push_and_size_2(LvalueRef::bind(pushed.as_pointer())) }) - 2) as usize };
             { (*pushed.borrow()).at(__tmp_6) }
         }
         .read())
@@ -167,27 +163,13 @@ fn main_0() -> i32 {
             && ((*pushed.borrow()).size() == 2_usize)
     });
     {
-        conditional_receiver_5(true)
+        conditional_receiver_4(true)
     };
     {
-        conditional_receiver_5(false)
+        conditional_receiver_4(false)
     };
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = next_1.with(|_| ());
+    let _ = next_0.with(|_| ());
 }

@@ -6,16 +6,12 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
-pub struct anon_2 {
+pub struct anon_1 {
     #[offset(0)]
     pub lo: i16,
     #[offset(2)]
@@ -26,20 +22,20 @@ pub struct anon_2 {
 #[is_copy_constructible]
 #[derive(VaArg, FnPtrArg, Trivial, Record, Clone, ZeroInitialization)]
 #[byte_size(4)]
-pub struct anon_1 {
+pub struct anon_0 {
     #[offset(0)]
     #[byte_size(4)]
     #[array_len(4)]
     __bytes: Box<[u8]>,
 }
-impl anon_1 {
+impl anon_0 {
     pub fn i(this: Ptr<Self>) -> Ptr<i32> {
         this.reinterpret_cast()
     }
     pub fn f(this: Ptr<Self>) -> Ptr<f32> {
         this.reinterpret_cast()
     }
-    pub fn s(this: Ptr<Self>) -> Ptr<anon_2> {
+    pub fn s(this: Ptr<Self>) -> Ptr<anon_1> {
         this.reinterpret_cast()
     }
 }
@@ -54,7 +50,7 @@ pub struct V {
     pub k: i32,
     #[offset(4)]
     #[byte_size(4)]
-    pub anon_1: anon_1,
+    pub anon_0: anon_0,
     #[offset(8)]
     #[byte_size(32)]
     pub name: Vec<i8>,
@@ -63,12 +59,12 @@ impl V {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<V>) {
         let _a0 = _a0.as_pointer();
         field!(this, k).write({ (*_a0.upgrade().deref()).k });
-        field!(this, anon_1).write({ (*_a0.upgrade().deref()).anon_1.clone() });
+        field!(this, anon_0).write({ (*_a0.upgrade().deref()).anon_0.clone() });
         field!(this, name).write(field!(_a0, name).with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, k).write(0_i32);
-        field!(this, anon_1).write(<anon_1>::default());
+        field!(this, anon_0).write(<anon_0>::default());
         field!(this, name).write(vec![0]);
     }
 }
@@ -116,28 +112,28 @@ fn main_0() -> i32 {
         let __s = (Ptr::<i8>::from_string_literal(b"nm")).to_c_bytes();
         ((*v.borrow_mut())[(1) as usize].name).replace_chars(0, usize::MAX, &__s);
     };
-    anon_1::i(field_ptr!(v.decay().offset(1), anon_1)).write(65538);
+    anon_0::i(field_ptr!(v.decay().offset(1), anon_0)).write(65538);
     let mut p: DataMemberPointer =
-        DataMemberPointer::from_offset(offset_of_field!(V, anon_1) as isize);
+        DataMemberPointer::from_offset(offset_of_field!(V, anon_0) as isize);
     let mut q: DataMemberPointer =
-        DataMemberPointer::from_offset(offset_of_field!(V, anon_1) as isize);
+        DataMemberPointer::from_offset(offset_of_field!(V, anon_0) as isize);
     printf!(b"%d\n", (v.decay().offset(1)).member::<i32>(p).read());
     (v.decay().offset(1)).member::<f32>(q).write(1.5_f32);
     printf!(
         b"%g %d %s\n",
-        (anon_1::f(field_ptr!(v.decay().offset(1), anon_1)).read()) as f64,
+        (anon_0::f(field_ptr!(v.decay().offset(1), anon_0)).read()) as f64,
         { (*v.borrow())[(1) as usize].k },
         field_ref!(v.decay().offset(1), name).decay()
     );
     object!(d, D::constructor_1());
-    anon_1::i(field_ptr!(field_ptr!(d.as_pointer(), __base), anon_1)).write(5);
+    anon_0::i(field_ptr!(field_ptr!(d.as_pointer(), __base), anon_0)).write(5);
     let mut r: DataMemberPointer = (p).convert((offset_of_field!(D, __base)) as isize);
     printf!(b"%d\n", (d.as_pointer()).member::<i32>(r).read());
     let mut vp: Ptr<V> = v.decay().offset((1) as isize);
     (vp).member::<i32>(p).write(9);
     printf!(
         b"%d %s\n",
-        anon_1::i(field_ptr!(v.decay().offset(1), anon_1)).read(),
+        anon_0::i(field_ptr!(v.decay().offset(1), anon_0)).read(),
         field_ref!(v.decay().offset(1), name).decay()
     );
     let mut n: DataMemberPointer =
@@ -150,19 +146,4 @@ fn main_0() -> i32 {
     printf!(b"%s\n", field_ref!(v.decay().offset(1), name).decay());
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

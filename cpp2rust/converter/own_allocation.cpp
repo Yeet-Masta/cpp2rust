@@ -126,12 +126,78 @@ static clang::Expr *GetElementInit(clang::ASTContext &ctx, clang::Expr *init,
   return new (ctx) clang::ImplicitValueInitExpr(element);
 }
 
+// Initializes the __n objects, each of some elements, that __first points to.
+void Converter::InitializeElements(clang::Expr *init, clang::QualType element,
+                                   int64_t elements_per_object) {
+  auto *each = GetElementInit(ctx_, init, element);
+  bool guarded = EmitElementsGuard(element, "__first.clone()");
+  auto build = [&](clang::Expr *value, std::string_view index) {
+    PushBrace element_block(*this);
+    StrCat(
+        std::format("let __p = __first.clone().offset({} as isize);", index));
+    ConvertFullExpression([&] {
+      BuildOrWriteIntoStorage(element, value, GetReturnSlotReceiver("__p"));
+    });
+    StrCat(token::kSemiColon);
+    if (guarded) {
+      StrCat("_elements.constructed();");
+    }
+  };
+  size_t given = 0;
+  if (auto *list = clang::dyn_cast<clang::InitListExpr>(init)) {
+    for (auto *value : list->inits()) {
+      build(value, std::to_string(given++));
+    }
+  }
+  StrCat(elements_per_object == 1 ? std::format("for __i in {}..__n", given)
+                                  : std::format("for __i in {}..__n * {}",
+                                                given, elements_per_object));
+  build(each, "__i");
+}
+
+// The array may have more elements than the list.
+bool Converter::ConvertNewOfList(clang::CXXNewExpr *expr) {
+  auto *list = clang::dyn_cast_or_null<clang::InitListExpr>(
+      expr->isArray() ? GetNewInitializer(ctx_, expr) : nullptr);
+  auto length = expr->getArraySize();
+  if (!list || !length || !*length || expr->isTypeDependent()) {
+    return false;
+  }
+  auto constant = (*length)->getIntegerConstantExpr(ctx_);
+  auto given = ctx_.getAsConstantArrayType(list->getType())->getZExtSize();
+  if (constant && constant->getZExtValue() == given) {
+    return false;
+  }
+  auto type = expr->getAllocatedType().getUnqualifiedType();
+  PushBrace block(*this);
+  StrCat(std::format("let __n = ({}) as usize;", ToString(*length)),
+         std::format("let __first = {};", AllocateElements(type)));
+  if (given != 0) {
+    StrCat(std::format("assert!(__n >= {});", given));
+  }
+  InitializeElements(list, type, 1);
+  StrCat("__first");
+  MarkFresh();
+  return true;
+}
+
+std::string Converter::AllocateElements(clang::QualType type) {
+  auto name = GetUnboxedTypeAsString(type);
+  auto elements = std::format(
+      "Box::leak((0..__n).map(|_| <{0} as ZeroInitialization>::zero_init())"
+      ".collect::<Box<[{0}]>>())",
+      name);
+  return TypeNeedsDestruction(type)
+             ? std::format("libcc2rs::leak_array({})", elements)
+             : elements + ".as_mut_ptr()";
+}
+
 bool Converter::ConvertOwnNew(clang::CXXNewExpr *expr) {
   if (!UsesOwnAllocation(expr)) {
     return false;
   }
   auto type = expr->getAllocatedType().getUnqualifiedType();
-  auto *init = expr->getInitializer();
+  auto *init = GetNewInitializer(ctx_, expr);
   auto size = ctx_.getTypeSizeInChars(type).getQuantity();
   auto alignment = ctx_.getTypeAlignInChars(type).getQuantity();
   uint64_t cookie = 0;
@@ -212,45 +278,16 @@ bool Converter::ConvertOwnNew(clang::CXXNewExpr *expr) {
     MarkFresh();
     return true;
   }
-  auto *list = clang::dyn_cast_or_null<clang::InitListExpr>(init);
-  if (list && list->getNumInits() == 1 &&
-      clang::isa<clang::StringLiteral>(
-          list->getInit(0)->IgnoreParenImpCasts()) &&
-      !type->isPointerType() && !type->isRecordType()) {
-    ReportUnsupported("new[] of a string in memory of the program");
-  }
   // The elements of arrays are initialized one by one, except those in a list.
-  auto element =
-      list ? type : ctx_.getBaseElementType(type).getUnqualifiedType();
-  auto elements_per_type =
-      size /
-      std::max<int64_t>(1, ctx_.getTypeSizeInChars(element).getQuantity());
-  auto *each = GetElementInit(ctx_, init, element);
-  if (each || list) {
+  auto element = clang::isa_and_nonnull<clang::InitListExpr>(init)
+                     ? type
+                     : ctx_.getBaseElementType(type).getUnqualifiedType();
+  if (GetElementInit(ctx_, init, element)) {
     StrCat(std::format("let __first = {};", CastMemory(memory, element)));
-    bool guarded = EmitElementsGuard(element, "__first.clone()");
-    auto build = [&](clang::Expr *value, std::string_view index) {
-      PushBrace element_block(*this);
-      StrCat(
-          std::format("let __p = __first.clone().offset({} as isize);", index));
-      ConvertFullExpression([&] {
-        BuildOrWriteIntoStorage(element, value, GetReturnSlotReceiver("__p"));
-      });
-      StrCat(token::kSemiColon);
-      if (guarded) {
-        StrCat("_elements.constructed();");
-      }
-    };
-    size_t given = 0;
-    if (list) {
-      for (auto *value : list->inits()) {
-        build(value, std::to_string(given++));
-      }
-    }
-    StrCat(elements_per_type == 1 ? std::format("for __i in {}..__n", given)
-                                  : std::format("for __i in {}..__n * {}",
-                                                given, elements_per_type));
-    build(each, "__i");
+    InitializeElements(
+        init, element,
+        size / std::max<int64_t>(
+                   1, ctx_.getTypeSizeInChars(element).getQuantity()));
   }
   StrCat(CastMemory(memory, type));
   MarkFresh();

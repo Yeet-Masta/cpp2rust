@@ -7,17 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
+    pub static log_count_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-thread_local!(
-    pub static log_count_4: Value<i32> = Rc::new(RefCell::new(0));
-);
-pub fn log_creation_5() -> i32 {
-    return *(*log_count_4.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn log_creation_4() -> i32 {
+    return *(*log_count_3.with(Value::clone).borrow_mut()).prefix_inc();
 }
 thread_local!(
-    pub static created_6: Value<i32> = Rc::new(RefCell::new({ log_creation_5() }));
+    pub static created_5: Value<i32> = Rc::new(RefCell::new({ log_creation_4() }));
 );
 pub type Color = u32;
 pub const Color_kGreen: Color = 1;
@@ -187,17 +183,17 @@ impl Box_int_ {
         return field!(this, value).read();
     }
 }
-pub fn pick_7(box_: LvalueRef<Const<Box_int_>>) -> i32 {
+pub fn pick_6(box_: LvalueRef<Const<Box_int_>>) -> i32 {
     let box_ = box_.const_cast();
     return { Box_int_::get(LvalueRef::bind((box_).clone())) };
 }
-pub fn increment_8(mut x: i32) -> i32 {
+pub fn increment_7(mut x: i32) -> i32 {
     return x + 1;
 }
 thread_local!(
-    pub static callbacks_10: Value<Box<[FnPtr<fn(i32) -> i32>]>> =
+    pub static callbacks_9: Value<Box<[FnPtr<fn(i32) -> i32>]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
-            FnPtr::<fn(i32) -> i32>::new(increment_8),
+            FnPtr::<fn(i32) -> i32>::new(increment_7),
         ])));
 );
 pub fn main() {
@@ -267,16 +263,16 @@ fn main_0() -> i32 {
             b"%d %d %d\n",
             {
                 temporary!(__tmp_3 = Rc::new(RefCell::new(Box_int_ { value: 5 })));
-                pick_7(LvalueRef::bind(__tmp_3.as_pointer()))
+                pick_6(LvalueRef::bind(__tmp_3.as_pointer()))
             },
             {
                 ({
                     let __idx0 = (0) as usize;
-                    callbacks_10.with(|rc| rc.borrow()[__idx0].clone())
+                    callbacks_9.with(|rc| rc.borrow()[__idx0].clone())
                 })
                 .call(Color_kGreen as i32)
             },
-            log_count_4.with(|rc| *rc.borrow())
+            log_count_3.with(|rc| *rc.borrow())
         )
     };
     0
@@ -322,22 +318,8 @@ impl Constructor<(RvalueRef<Self>,)> for Square {
         Square::constructor_5(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = log_count_4.with(|_| ());
-    let _ = created_6.with(|_| ());
-    let _ = callbacks_10.with(|_| ());
+    let _ = log_count_3.with(|_| ());
+    let _ = created_5.with(|_| ());
+    let _ = callbacks_9.with(|_| ());
 }

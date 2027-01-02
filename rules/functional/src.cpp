@@ -29,3 +29,13 @@ std::size_t f4(const std::hash<std::string> &a0, const std::string &a1) {
 template <typename T1> std::reference_wrapper<const T1> f5(const T1 &a0) {
   return std::reference_wrapper<const T1>(a0);
 }
+
+template <typename T1>
+const T1 &f6(const std::reference_wrapper<const T1> &a0) {
+  return a0.operator const T1 &();
+}
+
+template <typename T1>
+const T1 &f7(const std::reference_wrapper<const T1> &a0) {
+  return a0.get();
+}

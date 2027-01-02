@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -31,119 +29,119 @@ impl Destructible for T {
         libc::printf(c"-%s ".as_ptr() as *const libc::c_char, (*this).n);
     }
 }
-pub unsafe fn side_1(mut v: i32) -> i32 {
+pub unsafe fn side_0(mut v: i32) -> i32 {
     libc::printf(c"side%d ".as_ptr() as *const libc::c_char, v);
     return v;
 }
-pub unsafe fn use_2() -> LvalueRef<T> {
-    t_3_guard.init_unsafe(|| unsafe {
+pub unsafe fn use_1() -> LvalueRef<T> {
+    t_2_guard.init_unsafe(|| unsafe {
         let __static: Box<T> = {
             let mut __v: Box<T> = Box::new(ZeroInitialization::zero_init());
             T::constructor_1(&raw mut *__v, c"used".as_ptr());
             __v
         };
         libcc2rs::put_static_value(__static);
-        std::cell::LazyCell::force(&*&raw const t_3);
+        std::cell::LazyCell::force(&*&raw const t_2);
     });
     libc::printf(c"body ".as_ptr() as *const libc::c_char);
-    return LvalueRef::bind(&mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut t_3)));
+    return LvalueRef::bind(&mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut t_2)));
 }
-static mut t_3: std::cell::LazyCell<Box<T>> = std::cell::LazyCell::new(|| unsafe {
+static mut t_2: std::cell::LazyCell<Box<T>> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: Box<T> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut t_3),
+                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut t_2),
             ))
         });
         __static
     }
 });
-static t_3_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn unused_4() {
-    t_5_guard.init_unsafe(|| unsafe {
+static t_2_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn unused_3() {
+    t_4_guard.init_unsafe(|| unsafe {
         let __static: Box<T> = {
             let mut __v: Box<T> = Box::new(ZeroInitialization::zero_init());
             T::constructor_1(&raw mut *__v, c"unused".as_ptr());
             __v
         };
         libcc2rs::put_static_value(__static);
-        std::cell::LazyCell::force(&*&raw const t_5);
+        std::cell::LazyCell::force(&*&raw const t_4);
     });
-    x_6_guard.init_unsafe(|| unsafe {
-        let __static: i32 = side_1(3);
+    x_5_guard.init_unsafe(|| unsafe {
+        let __static: i32 = side_0(3);
         libcc2rs::put_static_value(__static);
-        std::cell::LazyCell::force(&*&raw const x_6);
+        std::cell::LazyCell::force(&*&raw const x_5);
     });
     libc::printf(c"in ".as_ptr() as *const libc::c_char);
 }
-static mut t_5: std::cell::LazyCell<Box<T>> = std::cell::LazyCell::new(|| unsafe {
+static mut t_4: std::cell::LazyCell<Box<T>> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: Box<T> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut t_5),
+                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut t_4),
             ))
         });
         __static
     }
 });
-static t_5_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-static mut x_6: std::cell::LazyCell<i32> =
+static t_4_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+static mut x_5: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { libcc2rs::take_static_value() });
-static x_6_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn order_7(mut b: bool) {
+static x_5_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn order_6(mut b: bool) {
     if b {
-        a_8_guard.init_unsafe(|| unsafe {
+        a_7_guard.init_unsafe(|| unsafe {
             let __static: Box<T> = {
                 let mut __v: Box<T> = Box::new(ZeroInitialization::zero_init());
                 T::constructor_1(&raw mut *__v, c"a".as_ptr());
                 __v
             };
             libcc2rs::put_static_value(__static);
-            std::cell::LazyCell::force(&*&raw const a_8);
+            std::cell::LazyCell::force(&*&raw const a_7);
         });
-        c_9_guard.init_unsafe(|| unsafe {
+        c_8_guard.init_unsafe(|| unsafe {
             let __static: Box<T> = {
                 let mut __v: Box<T> = Box::new(ZeroInitialization::zero_init());
                 T::constructor_1(&raw mut *__v, c"c".as_ptr());
                 __v
             };
             libcc2rs::put_static_value(__static);
-            std::cell::LazyCell::force(&*&raw const c_9);
+            std::cell::LazyCell::force(&*&raw const c_8);
         });
         libc::printf(
             c"%s%s ".as_ptr() as *const libc::c_char,
-            (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut c_9)).n,
-            (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut a_8)).n,
+            (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut c_8)).n,
+            (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut a_7)).n,
         );
     }
     libc::printf(c"end ".as_ptr() as *const libc::c_char);
 }
-static mut a_8: std::cell::LazyCell<Box<T>> = std::cell::LazyCell::new(|| unsafe {
+static mut a_7: std::cell::LazyCell<Box<T>> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: Box<T> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut a_8),
+                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut a_7),
             ))
         });
         __static
     }
 });
-static a_8_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-static mut c_9: std::cell::LazyCell<Box<T>> = std::cell::LazyCell::new(|| unsafe {
+static a_7_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+static mut c_8: std::cell::LazyCell<Box<T>> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: Box<T> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut c_9),
+                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut c_8),
             ))
         });
         __static
     }
 });
-static c_9_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+static c_8_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -160,37 +158,37 @@ impl Node {
         libc::printf(c"node ".as_ptr() as *const libc::c_char);
     }
 }
-pub unsafe fn chain_10(mut start: i32) -> i32 {
-    n_11_guard.init_unsafe(|| unsafe {
+pub unsafe fn chain_9(mut start: i32) -> i32 {
+    n_10_guard.init_unsafe(|| unsafe {
         Node::constructor_1(
-            &raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut n_11)),
-            &raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut n_11)) as *mut Node,
-            side_1(start),
+            &raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut n_10)),
+            &raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut n_10)) as *mut Node,
+            side_0(start),
         );
     });
-    return ((*(*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut n_11)).self_).v)
-        + ((((*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut n_11)).self_)
-            == (&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut n_11))
+    return ((*(*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut n_10)).self_).v)
+        + ((((*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut n_10)).self_)
+            == (&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut n_10))
                 as *mut Node)) as i32);
 }
-static mut n_11: std::cell::LazyCell<Box<Node>> =
+static mut n_10: std::cell::LazyCell<Box<Node>> =
     std::cell::LazyCell::new(|| unsafe { Box::new(ZeroInitialization::zero_init()) });
-static n_11_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn selfp_12(mut s: i32) -> i32 {
-    q_14_guard.init_unsafe(|| unsafe {
+static n_10_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn selfp_11(mut s: i32) -> i32 {
+    q_13_guard.init_unsafe(|| unsafe {
         {
-            (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_14)))).p)
+            (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_13)))).p)
                 .write(
-                    (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_14))
-                        as *mut anon_13) as *mut ::libc::c_void,
+                    (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_13))
+                        as *mut anon_12) as *mut ::libc::c_void,
                 );
-            (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_14)))).k)
-                .write(side_1(s));
+            (&raw mut (*(&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_13)))).k)
+                .write(side_0(s));
         };
     });
-    return ((*std::cell::LazyCell::force_mut(&mut *&raw mut q_14)).k)
-        + ((((*std::cell::LazyCell::force_mut(&mut *&raw mut q_14)).p)
-            == ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_14)) as *mut anon_13)
+    return ((*std::cell::LazyCell::force_mut(&mut *&raw mut q_13)).k)
+        + ((((*std::cell::LazyCell::force_mut(&mut *&raw mut q_13)).p)
+            == ((&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_13)) as *mut anon_12)
                 as *mut ::libc::c_void)) as i32);
 }
 #[repr(C)]
@@ -198,19 +196,19 @@ pub unsafe fn selfp_12(mut s: i32) -> i32 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct anon_13 {
+pub struct anon_12 {
     pub p: *mut ::libc::c_void,
     pub k: i32,
 }
-static mut q_14: std::cell::LazyCell<anon_13> =
-    std::cell::LazyCell::new(|| unsafe { unsafe { <anon_13>::zero_init() } });
-static q_14_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn thr_15() {
-    t_17_guard.init_unsafe(|| unsafe {
+static mut q_13: std::cell::LazyCell<anon_12> =
+    std::cell::LazyCell::new(|| unsafe { unsafe { <anon_12>::zero_init() } });
+static q_13_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn thr_14() {
+    t_16_guard.init_unsafe(|| unsafe {
         let __static: Box<T> = {
             let mut __v: Box<T> = Box::new(ZeroInitialization::zero_init());
             FnPtr::<fn(*mut T)>::new(|__return: *mut T| unsafe {
-                if ((*std::cell::LazyCell::force_mut(&mut *&raw mut n_16)).postfix_inc()) == (0) {
+                if ((*std::cell::LazyCell::force_mut(&mut *&raw mut n_15)).postfix_inc()) == (0) {
                     ::libcc2rs::throw_unsafe(
                         Box::leak(Box::new(1)) as *mut i32,
                         "int",
@@ -224,47 +222,47 @@ pub unsafe fn thr_15() {
             __v
         };
         libcc2rs::put_static_value(__static);
-        std::cell::LazyCell::force(&*&raw const t_17);
+        std::cell::LazyCell::force(&*&raw const t_16);
     });
     libc::printf(
         c"%s ".as_ptr() as *const libc::c_char,
-        (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut t_17)).n,
+        (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut t_16)).n,
     );
 }
-static mut n_16: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-static mut t_17: std::cell::LazyCell<Box<T>> = std::cell::LazyCell::new(|| unsafe {
+static mut n_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+static mut t_16: std::cell::LazyCell<Box<T>> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: Box<T> = libcc2rs::take_static_value();
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut t_17),
+                &mut **std::cell::LazyCell::force_mut(&mut *&raw mut t_16),
             ))
         });
         __static
     }
 });
-static t_17_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
-pub unsafe fn loop_18() -> i32 {
+static t_16_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+pub unsafe fn loop_17() -> i32 {
     let mut r: i32 = 0;
     {
         let mut i: i32 = 5;
         'loop_: while (i) < (8) {
             'for_body: {
-                first_19_guard.init_unsafe(|| unsafe {
-                    let __static: i32 = side_1(i);
+                first_18_guard.init_unsafe(|| unsafe {
+                    let __static: i32 = side_0(i);
                     libcc2rs::put_static_value(__static);
-                    std::cell::LazyCell::force(&*&raw const first_19);
+                    std::cell::LazyCell::force(&*&raw const first_18);
                 });
-                r += *std::cell::LazyCell::force_mut(&mut *&raw mut first_19);
+                r += *std::cell::LazyCell::force_mut(&mut *&raw mut first_18);
             }
             i.prefix_inc();
         }
     }
     return r;
 }
-static mut first_19: std::cell::LazyCell<i32> =
+static mut first_18: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { libcc2rs::take_static_value() });
-static first_19_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
+static first_18_guard: libcc2rs::StaticGuard = libcc2rs::StaticGuard::new();
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -272,25 +270,25 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    use_2();
-    use_2();
-    unused_4();
-    unused_4();
-    order_7(false);
-    order_7(true);
-    order_7(true);
+    use_1();
+    use_1();
+    unused_3();
+    unused_3();
+    order_6(false);
+    order_6(true);
+    order_6(true);
     libc::printf(
         c"%d %d ".as_ptr() as *const libc::c_char,
-        chain_10(4),
-        chain_10(5),
+        chain_9(4),
+        chain_9(5),
     );
     libc::printf(
         c"%d %d ".as_ptr() as *const libc::c_char,
-        selfp_12(7),
-        selfp_12(8),
+        selfp_11(7),
+        selfp_11(8),
     );
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
-        thr_15();
+        thr_14();
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -303,12 +301,8 @@ unsafe fn main_0() -> i32 {
         }
         _ => unreachable!(),
     };
-    thr_15();
-    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, loop_18());
+    thr_14();
+    libc::printf(c"%d\n".as_ptr() as *const libc::c_char, loop_17());
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

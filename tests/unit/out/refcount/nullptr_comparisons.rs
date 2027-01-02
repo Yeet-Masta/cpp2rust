@@ -6,22 +6,18 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn f_1() -> AnyPtr {
+pub fn f_0() -> AnyPtr {
     {
         libcc2rs::cout()
             .with_mut(|__v: &mut Stream| __v.put_c_string(&(Ptr::<i8>::from_string_literal(b"f"))));
     };
     return Ptr::<()>::null().to_any();
 }
-pub fn isnull_2(p: AnyPtr) -> bool {
+pub fn isnull_1(p: AnyPtr) -> bool {
     let p: Value<AnyPtr> = Rc::new(RefCell::new(p));
     return true;
 }
-pub fn isnull_3(mut p: Ptr<i32>) -> bool {
+pub fn isnull_2(mut p: Ptr<i32>) -> bool {
     return (p).is_null();
 }
 pub fn main() {
@@ -62,7 +58,7 @@ fn main_0() -> i32 {
                                     },
                                     {
                                         {
-                                            let _: AnyPtr = { f_1() };
+                                            let _: AnyPtr = { f_0() };
                                             true
                                         }
                                     },
@@ -72,28 +68,28 @@ fn main_0() -> i32 {
                                         (__tmp_5).clone()
                                     }
                                 },
-                                { { isnull_2(Ptr::<()>::null().to_any()) } },
+                                { { isnull_1(Ptr::<()>::null().to_any()) } },
                             ) {
                                 (__tmp_4, mut __tmp_7) => {
                                     __tmp_4.with_mut(|__v: &mut Stream| __v.put(__tmp_7));
                                     (__tmp_4).clone()
                                 }
                             },
-                            { { isnull_3((q).clone()) } },
+                            { { isnull_2((q).clone()) } },
                         ) {
                             (__tmp_3, mut __tmp_8) => {
                                 __tmp_3.with_mut(|__v: &mut Stream| __v.put(__tmp_8));
                                 (__tmp_3).clone()
                             }
                         },
-                        { ({ f_1() }) == AnyPtr::default() },
+                        { ({ f_0() }) == AnyPtr::default() },
                     ) {
                         (__tmp_2, mut __tmp_9) => {
                             __tmp_2.with_mut(|__v: &mut Stream| __v.put(__tmp_9));
                             (__tmp_2).clone()
                         }
                     },
-                    { ({ f_1() }) != ({ f_1() }) },
+                    { ({ f_0() }) != ({ f_0() }) },
                 ) {
                     (__tmp_1, mut __tmp_10) => {
                         __tmp_1.with_mut(|__v: &mut Stream| __v.put(__tmp_10));
@@ -102,7 +98,7 @@ fn main_0() -> i32 {
                 },
                 {
                     !(!{
-                        let _: AnyPtr = { f_1() };
+                        let _: AnyPtr = { f_0() };
                         true
                     })
                 },
@@ -121,19 +117,4 @@ fn main_0() -> i32 {
     };
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

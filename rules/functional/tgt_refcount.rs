@@ -30,3 +30,11 @@ fn f4(a0: &StringHash, a1: &Vec<i8>) -> usize {
 fn f5<T1: ByteRepr>(a0: LvalueRef<Const<T1>>) -> Ptr<T1> {
     a0.const_cast()
 }
+
+fn f6<T1>(a0: Ptr<T1>) -> Ptr<T1> {
+    a0
+}
+
+fn f7<T1>(a0: Ptr<T1>) -> Ptr<T1> {
+    a0
+}

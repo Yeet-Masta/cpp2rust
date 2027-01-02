@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn test_1() {
+pub unsafe fn test_0() {
     object!(a, CxxVector<i32>, |a| Constructor::construct(
         a,
         (
@@ -68,7 +66,7 @@ impl ordering_Key {
         return ((*this).v) < ((*o).v);
     }
 }
-pub unsafe fn test_2() {
+pub unsafe fn test_1() {
     object!(a, CxxVector<ordering_Key>, |a| Constructor::construct(
         a,
         ((&mut (CxxInitializerList::new(
@@ -142,7 +140,7 @@ pub unsafe fn test_2() {
         )))
     );
 }
-pub unsafe fn test_3() {
+pub unsafe fn test_2() {
     object!(a, CxxVector<f64>, |a| Constructor::construct(
         a,
         (
@@ -180,9 +178,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
+    test_0();
     test_1();
     test_2();
-    test_3();
     return 0;
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for ordering_Key {
@@ -210,8 +208,4 @@ impl Constructor<(RvalueRef<Self>,)> for ordering_Key {
         __return.write(*args);
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

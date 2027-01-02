@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -97,6 +95,16 @@ pub struct Moving_Moving__lambda_at_lambda_as_field_cpp_64_12___ {
     pub moves: i32,
 }
 impl Moving_Moving__lambda_at_lambda_as_field_cpp_64_12___ {}
+pub unsafe fn wrap_0(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
+    return lambda!(
+        {
+            let fn_: FnPtr<fn(i32) -> i32> = fn_.copy_from();
+        },
+        |mut x: i32| -> i32 {
+            return (fn_.call(x)) + (1);
+        }
+    );
+}
 pub unsafe fn wrap_1(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
     return lambda!(
         {
@@ -107,17 +115,7 @@ pub unsafe fn wrap_1(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
         }
     );
 }
-pub unsafe fn wrap_2(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
-    return lambda!(
-        {
-            let fn_: FnPtr<fn(i32) -> i32> = fn_.copy_from();
-        },
-        |mut x: i32| -> i32 {
-            return (fn_.call(x)) + (1);
-        }
-    );
-}
-pub static mut count_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut count_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -129,13 +127,13 @@ unsafe fn main_0() -> i32 {
         let mut g: Guard__lambda_at_lambda_as_field_cpp_34_13__ =
             Guard__lambda_at_lambda_as_field_cpp_34_13__ {
                 f: FnPtr::<fn()>::new(|| unsafe {
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut count_3)).postfix_inc();
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)).postfix_inc();
                 }),
             };
         let _dtor_g = DestroyGuard::new(&raw mut g);
-        assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut count_3)) == (0));
+        assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)) == (0));
     }
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut count_3)) == (1));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)) == (1));
     let mut n: Holder__lambda_at_lambda_as_field_cpp_39_12__ =
         Holder__lambda_at_lambda_as_field_cpp_39_12__ {
             f: FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
@@ -190,7 +188,7 @@ unsafe fn main_0() -> i32 {
             == (15)
     );
     assert!((h.calls) == (2));
-    let mut w: FnPtr<fn(i32) -> i32> = wrap_1(lambda!(
+    let mut w: FnPtr<fn(i32) -> i32> = wrap_0(lambda!(
         {
             let factor: i32 = factor;
         },
@@ -200,7 +198,7 @@ unsafe fn main_0() -> i32 {
     ));
     factor = 7;
     assert!((w.call(2,)) == (201));
-    let mut ww: FnPtr<fn(i32) -> i32> = wrap_2(w.copy_from());
+    let mut ww: FnPtr<fn(i32) -> i32> = wrap_1(w.copy_from());
     assert!((ww.call(2,)) == (202));
     object!(
         m,
@@ -220,12 +218,6 @@ unsafe fn main_0() -> i32 {
     assert!((m2.moves) == (1));
     return 0;
 }
-pub static mut disable_sized_range_4: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const count_3);
-    std::cell::LazyCell::force(&*&raw const disable_sized_range_4);
+    std::cell::LazyCell::force(&*&raw const count_2);
 }

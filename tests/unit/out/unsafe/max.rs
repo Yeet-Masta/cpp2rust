@@ -7,18 +7,16 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub static mut calls_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut xs_2: std::cell::LazyCell<[i32; 2]> = std::cell::LazyCell::new(|| unsafe { [1, 2] });
-pub unsafe fn size_of_3(mut i: i32) -> usize {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)).prefix_inc();
+pub static mut calls_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut xs_1: std::cell::LazyCell<[i32; 2]> = std::cell::LazyCell::new(|| unsafe { [1, 2] });
+pub unsafe fn size_of_2(mut i: i32) -> usize {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return ((i) * (3)) as usize;
 }
-pub unsafe fn pick_4(mut i: i32) -> LvalueRef<i32> {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)).prefix_inc();
+pub unsafe fn pick_3(mut i: i32) -> LvalueRef<i32> {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     return LvalueRef::bind(
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut xs_2))
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut xs_1))
             .as_mut_ptr()
             .offset((i) as isize) as *mut i32,
     );
@@ -38,19 +36,19 @@ impl Bag {
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Bag>>) {
         let o = o.as_ptr() as *const Bag;
         (&raw mut (*this).n).write((*o).n);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
 }
-pub unsafe fn operator_lt_5(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+pub unsafe fn operator_lt_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
     let a = a.as_ptr() as *const Bag;
     let b = b.as_ptr() as *const Bag;
     return ((*a).n) < ((*b).n);
 }
-pub unsafe fn make_6(__return: *mut Bag, mut n: i32) {
+pub unsafe fn make_5(__return: *mut Bag, mut n: i32) {
     Bag::constructor_1(__return, n);
     return;
 }
-pub unsafe fn clamp_7(mut x: i32, mut lo: i32, mut hi: i32) -> i32 {
+pub unsafe fn clamp_6(mut x: i32, mut lo: i32, mut hi: i32) -> i32 {
     return *{
         let __a: *const _ = {
             let __a: *const _ = &mut x;
@@ -69,7 +67,7 @@ pub unsafe fn clamp_7(mut x: i32, mut lo: i32, mut hi: i32) -> i32 {
         }
     };
 }
-pub unsafe fn larger_8(
+pub unsafe fn larger_7(
     a: LvalueRef<Const<i32>>,
     b: LvalueRef<Const<i32>>,
 ) -> LvalueRef<Const<i32>> {
@@ -85,7 +83,7 @@ pub unsafe fn larger_8(
         }
     });
 }
-pub unsafe fn max_references_9() {
+pub unsafe fn max_references_8() {
     let mut a: i32 = 1;
     let mut b: i32 = 2;
     let r: *const i32 = {
@@ -111,7 +109,7 @@ pub unsafe fn max_references_9() {
     a = -4_i32;
     assert!(
         ((*p) == (-4_i32))
-            && (((larger_8(LvalueRef::bind(&a), LvalueRef::bind(&b),)).as_ptr() as *const i32)
+            && (((larger_7(LvalueRef::bind(&a), LvalueRef::bind(&b),)).as_ptr() as *const i32)
                 == ((&raw mut b as *mut i32).cast_const()))
     );
     let mut i: i32 = 0;
@@ -139,7 +137,7 @@ pub unsafe fn max_references_9() {
         )
     };
 }
-pub static mut less_calls_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut less_calls_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -152,7 +150,7 @@ impl Reversed {
     pub unsafe fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Reversed>>) -> bool {
         let this = this.as_ptr() as *const Reversed;
         let o = o.as_ptr() as *const Reversed;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_10)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_9)).prefix_inc();
         return ((*this).n) > ((*o).n);
     }
     pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Reversed>>) -> bool {
@@ -164,7 +162,7 @@ impl Reversed {
 pub type Level = i32;
 pub const Level_kLow: Level = 0;
 pub const Level_kHigh: Level = 1;
-pub unsafe fn max_arrays_11() {
+pub unsafe fn max_arrays_10() {
     let mut a: [Reversed; 2] = [Reversed { n: 1 }, Reversed { n: 2 }];
     let mut b: [Reversed; 2] = [Reversed { n: 1 }, Reversed { n: 3 }];
     object!(largest, [Reversed; 2], |largest| Constructor::construct(
@@ -182,7 +180,7 @@ pub unsafe fn max_arrays_11() {
     ));
     assert!(
         ((largest[1_usize].n) == (2))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_10)) == (4))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut less_calls_9)) == (4))
     );
     assert!(
         ((&(*{
@@ -383,29 +381,29 @@ unsafe fn main_0() -> i32 {
     assert!((max) == (values.as_mut_ptr().offset((1) as isize)));
     assert!(
         ((*{
-            let __a: *const _ = (pick_4(0)).as_ptr() as *mut i32;
-            let __b: *const _ = (pick_4(1)).as_ptr() as *mut i32;
+            let __a: *const _ = (pick_3(0)).as_ptr() as *mut i32;
+            let __b: *const _ = (pick_3(1)).as_ptr() as *mut i32;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                 __b
             } else {
                 __a
             }
         }) == (2))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)) == (2))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (2))
     );
     assert!(
         ((*{
-            let __a: *const _ = (pick_4(1)).as_ptr() as *mut i32;
-            let __b: *const _ = (pick_4(0)).as_ptr() as *mut i32;
+            let __a: *const _ = (pick_3(1)).as_ptr() as *mut i32;
+            let __b: *const _ = (pick_3(0)).as_ptr() as *mut i32;
             if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                 __b
             } else {
                 __a
             }
         }) == (1))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)) == (4))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (4))
     );
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) = 0;
     {
         temporary!(__tmp_7: Bag = ZeroInitialization::zero_init());
         temporary!(__tmp_9: Bag = ZeroInitialization::zero_init());
@@ -413,8 +411,8 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_13: Bag = ZeroInitialization::zero_init());
         assert!(
             (((*match (
-                temporary!(__tmp_7, make_6(&raw mut __tmp_7, 1,)) as *const Bag,
-                temporary!(__tmp_9, make_6(&raw mut __tmp_9, 2,)) as *const Bag,
+                temporary!(__tmp_7, make_5(&raw mut __tmp_7, 1,)) as *const Bag,
+                temporary!(__tmp_9, make_5(&raw mut __tmp_9, 2,)) as *const Bag,
             ) {
                 (__tmp_6, __tmp_8) => {
                     {
@@ -433,8 +431,8 @@ unsafe fn main_0() -> i32 {
             })
             .n) == (2))
                 && (((*match (
-                    temporary!(__tmp_11, make_6(&raw mut __tmp_11, 1,)) as *const Bag,
-                    temporary!(__tmp_13, make_6(&raw mut __tmp_13, 2,)) as *const Bag,
+                    temporary!(__tmp_11, make_5(&raw mut __tmp_11, 1,)) as *const Bag,
+                    temporary!(__tmp_13, make_5(&raw mut __tmp_13, 2,)) as *const Bag,
                 ) {
                     (__tmp_10, __tmp_12) => {
                         {
@@ -454,7 +452,7 @@ unsafe fn main_0() -> i32 {
                 .n) == (1))
         )
     };
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)) == (0));
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (0));
     let mut largest: usize = 0_usize;
     {
         let mut i: i32 = 0;
@@ -465,7 +463,7 @@ unsafe fn main_0() -> i32 {
                     temporary!(__tmp_16: u64 = ZeroInitialization::zero_init());
                     largest = ({
                         temporary!(__tmp_16 = largest as u64);
-                        *match (temporary!(__tmp_15 = size_of_3(i,) as u64) as *const u64,) {
+                        *match (temporary!(__tmp_15 = size_of_2(i,) as u64) as *const u64,) {
                             (__tmp_14,) => {
                                 let __a: *const _ = &mut __tmp_16;
                                 let __b: *const _ = __tmp_14;
@@ -487,11 +485,11 @@ unsafe fn main_0() -> i32 {
     }
     assert!(
         ((largest) == (6_usize))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)) == (3))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (3))
     );
-    assert!(((clamp_7(7, 0, 5,)) == (5)) && ((clamp_7(-3_i32, 0, 5,)) == (0)));
-    max_references_9();
-    max_arrays_11();
+    assert!(((clamp_6(7, 0, 5,)) == (5)) && ((clamp_6(-3_i32, 0, 5,)) == (0)));
+    max_references_8();
+    max_arrays_10();
     return 0;
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Reversed {
@@ -523,7 +521,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         let b = b.as_ptr() as *const Self;
         __return.write({
             let _a: *const Self = a;
-            operator_lt_5(LvalueRef::bind(_a), LvalueRef::bind(b))
+            operator_lt_4(LvalueRef::bind(_a), LvalueRef::bind(b))
         });
     }
 }
@@ -541,11 +539,8 @@ impl Constructor<(RvalueRef<Self>,)> for Reversed {
         __return.write(*args);
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const calls_1);
-    std::cell::LazyCell::force(&*&raw const xs_2);
-    std::cell::LazyCell::force(&*&raw const less_calls_10);
+    std::cell::LazyCell::force(&*&raw const calls_0);
+    std::cell::LazyCell::force(&*&raw const xs_1);
+    std::cell::LazyCell::force(&*&raw const less_calls_9);
 }

@@ -6,13 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-thread_local!(
-    pub static disable_sized_range_1: Value<bool> = Rc::new(RefCell::new(false));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -186,7 +179,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn operator_eq_2(
+pub fn operator_eq_0(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -195,7 +188,7 @@ pub fn operator_eq_2(
         std_unique_ptr_int__std_default_delete_int__::to_bool(LvalueRef::bind((p).clone()))
     });
 }
-pub fn test_3() {
+pub fn test_1() {
     object!(
         source,
         (
@@ -214,7 +207,7 @@ pub fn test_3() {
                     )
                 );
                 temporary!(__tmp_1 = Rc::new(RefCell::new(2)));
-                pair_construct_4(
+                pair_construct_2(
                     source.clone(),
                     RvalueRef::bind(__tmp_0.as_pointer()),
                     RvalueRef::bind(__tmp_1.as_pointer()),
@@ -242,14 +235,14 @@ pub fn test_3() {
     );
     assert!({ (*(*target.borrow()).1.borrow()) == 2 });
     assert!({
-        operator_eq_2(
+        operator_eq_0(
             LvalueRef::bind({ (*source.borrow()).0.as_pointer() }),
             Ptr::<()>::null().to_any(),
         )
     });
     assert!({ (*(*source.borrow()).1.borrow()) == 2 });
 }
-pub fn test_5() {
+pub fn test_3() {
     object!(
         owner,
         std_unique_ptr_int__std_default_delete_int__::constructor_3_2(Ptr::alloc(3))
@@ -264,7 +257,7 @@ pub fn test_5() {
             temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_2 = Rc::new(RefCell::new(1)));
-                pair_construct_4(
+                pair_construct_2(
                     moved.clone(),
                     RvalueRef::bind(owner.as_pointer()),
                     RvalueRef::bind(__tmp_2.as_pointer()),
@@ -333,7 +326,7 @@ pub fn test_5() {
     });
     assert!({ ((*(*bound.borrow()).1.borrow()) as i32) == (('c' as i8) as i32) });
 }
-pub fn test_6() {
+pub fn test_4() {
     object!(
         source,
         (
@@ -352,7 +345,7 @@ pub fn test_6() {
                         Ptr::alloc(81)
                     )
                 );
-                pair_construct_7(
+                pair_construct_5(
                     source.clone(),
                     RvalueRef::bind(__tmp_3.as_pointer()),
                     RvalueRef::bind(__tmp_4.as_pointer()),
@@ -405,7 +398,7 @@ pub fn test_6() {
         .is_null()
     );
 }
-pub fn test_8() {
+pub fn test_6() {
     object!(
         source,
         (
@@ -424,7 +417,7 @@ pub fn test_8() {
                         Ptr::alloc(9)
                     )
                 );
-                pair_construct_7(
+                pair_construct_5(
                     source.clone(),
                     RvalueRef::bind(__tmp_5.as_pointer()),
                     RvalueRef::bind(__tmp_6.as_pointer()),
@@ -481,7 +474,7 @@ pub fn test_8() {
         .is_null()
     );
 }
-pub fn test_9() {
+pub fn test_7() {
     let a: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(1)),
         Rc::new(RefCell::new(2)),
@@ -557,7 +550,7 @@ pub fn test_9() {
     ));
     assert!(ordered);
 }
-pub fn test_10() {
+pub fn test_8() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let y: Value<i32> = Rc::new(RefCell::new(2));
     let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
@@ -596,7 +589,7 @@ pub fn test_10() {
     assert!({ (*u.borrow()) == 1 });
     assert!({ ({ (*(*at_u.borrow()).0.borrow()).clone() } == { v.as_pointer() }) });
 }
-pub fn test_11() {
+pub fn test_9() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let y: Value<i32> = Rc::new(RefCell::new(2));
     let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
@@ -616,7 +609,7 @@ pub fn test_11() {
     assert!({ (*y.borrow()) == 2 });
     assert!({ ({ ((*to_x.borrow()).0.borrow().as_pointer()).clone() } == { x.as_pointer() }) });
 }
-pub fn test_12() {
+pub fn test_10() {
     let x: Value<i32> = Rc::new(RefCell::new(4));
     let y: Value<i32> = Rc::new(RefCell::new(4));
     let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
@@ -637,7 +630,7 @@ pub fn test_12() {
         (to_y.as_pointer()).bind_lvalue_const()
     ));
 }
-pub fn test_13() {
+pub fn test_11() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((x.as_pointer()).bind_lvalue())),
@@ -650,7 +643,7 @@ pub fn test_13() {
     ({ (*to_x.borrow()).get_value::<1>().as_pointer() }).write(3);
     assert!({ (*(*to_x.borrow()).1.borrow()) == 3 });
 }
-pub fn test_14() {
+pub fn test_12() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let read_only: Value<(Value<LvalueRef<Const<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((x.as_pointer()).bind_lvalue_const())),
@@ -662,7 +655,7 @@ pub fn test_14() {
         ({ ((*read_only.borrow()).0.borrow().const_cast()).clone() } == { x.as_pointer() })
     });
 }
-pub fn test_15() {
+pub fn test_13() {
     let x: Value<i32> = Rc::new(RefCell::new(2));
     let owned: Value<(Value<RvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((x.as_pointer()).bind_rvalue())),
@@ -695,13 +688,19 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
+        test_1()
+    };
+    {
         test_3()
     };
     {
-        test_5()
+        test_4()
     };
     {
         test_6()
+    };
+    {
+        test_7()
     };
     {
         test_8()
@@ -721,15 +720,9 @@ fn main_0() -> i32 {
     {
         test_13()
     };
-    {
-        test_14()
-    };
-    {
-        test_15()
-    };
     return 0;
 }
-pub fn pair_construct_4(
+pub fn pair_construct_2(
     __return: Ptr<(
         Value<std_unique_ptr_int__std_default_delete_int__>,
         Value<i32>,
@@ -748,7 +741,7 @@ pub fn pair_construct_4(
     };
     return;
 }
-pub fn pair_construct_7(
+pub fn pair_construct_5(
     __return: Ptr<(
         Value<i32>,
         Value<std_unique_ptr_int__std_default_delete_int__>,
@@ -790,20 +783,4 @@ impl Constructor<()> for std_unique_ptr_int__std_default_delete_int__ {
         std_unique_ptr_int__std_default_delete_int__::construct_1(__return.clone());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = disable_sized_range_1.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

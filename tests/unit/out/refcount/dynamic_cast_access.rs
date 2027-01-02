@@ -375,7 +375,7 @@ impl D {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(16)]
+#[byte_size(48)]
 pub struct L {
     #[offset(0)]
     #[byte_size(8)]
@@ -512,7 +512,7 @@ impl L {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(16)]
+#[byte_size(48)]
 pub struct M {
     #[offset(0)]
     #[byte_size(8)]
@@ -649,7 +649,7 @@ impl M {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(48)]
+#[byte_size(144)]
 pub struct E {
     #[offset(0)]
     #[byte_size(8)]
@@ -660,10 +660,10 @@ pub struct E {
     #[byte_size(8)]
     pub __vbase: VirtualBase<A>,
     #[offset(16)]
-    #[byte_size(16)]
+    #[byte_size(48)]
     pub __base: L,
-    #[offset(32)]
-    #[byte_size(16)]
+    #[offset(64)]
+    #[byte_size(48)]
     pub __base_1: M,
 }
 impl E {
@@ -1701,10 +1701,6 @@ fn main_0() -> i32 {
     };
     return 0;
 }
-thread_local!(
-    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -1910,10 +1906,10 @@ pub fn dynamic_cast_or_throw_0(object: LvalueRef<A>) -> LvalueRef<B> {
             return LvalueRef::bind(p);
         }
     }
-    ({ throwing___throw_bad_cast_2() });
+    ({ throwing___throw_bad_cast_1() });
     panic!("ub: non-void function does not return a value")
 }
-pub fn throwing___throw_bad_cast_2() {
+pub fn throwing___throw_bad_cast_1() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_cast as ZeroInitialization>::zero_init());
@@ -1929,19 +1925,4 @@ pub fn throwing___throw_bad_cast_2() {
         ],
     );
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_1.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

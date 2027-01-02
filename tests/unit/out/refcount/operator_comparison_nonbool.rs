@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -19,22 +15,22 @@ pub struct X {
     #[offset(0)]
     pub v: i32,
 }
-pub fn operator_eq_1(mut a: X, mut b: X) -> i32 {
+pub fn operator_eq_0(mut a: X, mut b: X) -> i32 {
     return if a.v == b.v { 2 } else { 0 };
 }
-pub fn operator_ne_2(mut a: X, mut b: X) -> i32 {
+pub fn operator_ne_1(mut a: X, mut b: X) -> i32 {
     return if a.v != b.v { 3 } else { 0 };
 }
-pub fn operator_lt_3(mut a: X, mut b: X) -> i32 {
+pub fn operator_lt_2(mut a: X, mut b: X) -> i32 {
     return if a.v < b.v { 4 } else { 0 };
 }
-pub fn operator_gt_4(mut a: X, mut b: X) -> i32 {
+pub fn operator_gt_3(mut a: X, mut b: X) -> i32 {
     return if a.v > b.v { 5 } else { 0 };
 }
-pub fn operator_le_5(mut a: X, mut b: X) -> i32 {
+pub fn operator_le_4(mut a: X, mut b: X) -> i32 {
     return if a.v <= b.v { 6 } else { 0 };
 }
-pub fn operator_ge_6(mut a: X, mut b: X) -> i32 {
+pub fn operator_ge_5(mut a: X, mut b: X) -> i32 {
     return if a.v >= b.v { 7 } else { 0 };
 }
 #[derive(TypeTraits)]
@@ -128,14 +124,14 @@ pub struct Boolish {
     #[offset(0)]
     pub v: i32,
 }
-pub fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
+pub fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         MyBool::constructor_1(__v.as_pointer(), a.v == b.v);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn operator_lt_8(mut a: Boolish, mut b: Boolish) -> MyBool {
+pub fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let __v: Value<MyBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         MyBool::constructor_1(__v.as_pointer(), a.v < b.v);
@@ -161,7 +157,7 @@ impl RefBool {
     }
 }
 thread_local!(
-    pub static ref_true_9: Value<RefBool> = Rc::new(RefCell::new({
+    pub static ref_true_8: Value<RefBool> = Rc::new(RefCell::new({
         let __v: Value<RefBool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         RefBool::constructor_1(__v.as_pointer(), true);
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -183,7 +179,7 @@ impl RefInt {
     ) -> LvalueRef<RefBool> {
         let this = this.const_cast();
         let _a0 = _a0.const_cast();
-        return LvalueRef::bind(ref_true_9.with(|v| v.as_pointer()));
+        return LvalueRef::bind(ref_true_8.with(|v| v.as_pointer()));
     }
 }
 pub fn main() {
@@ -194,13 +190,13 @@ fn main_0() -> i32 {
     let mut a: X = X { v: 1 };
     let mut b: X = X { v: 2 };
     let mut c: X = X { v: 1 };
-    assert!(({ operator_eq_1(a, c,) }) == 2);
-    assert!(({ operator_eq_1(a, b,) }) == 0);
-    assert!(({ operator_ne_2(a, b,) }) == 3);
-    assert!(({ operator_lt_3(a, b,) }) == 4);
-    assert!(({ operator_gt_4(b, a,) }) == 5);
-    assert!(({ operator_le_5(a, c,) }) == 6);
-    assert!(({ operator_ge_6(a, c,) }) == 7);
+    assert!(({ operator_eq_0(a, c,) }) == 2);
+    assert!(({ operator_eq_0(a, b,) }) == 0);
+    assert!(({ operator_ne_1(a, b,) }) == 3);
+    assert!(({ operator_lt_2(a, b,) }) == 4);
+    assert!(({ operator_gt_3(b, a,) }) == 5);
+    assert!(({ operator_le_4(a, c,) }) == 6);
+    assert!(({ operator_ge_5(a, c,) }) == 7);
     let xs: Value<Box<[X]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         X { v: 3 },
         X { v: 1 },
@@ -323,7 +319,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_4: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!({
             MyBool::to_bool(LvalueRef::bind(temporary!(
-                __tmp_4 = Rc::new(RefCell::new({ operator_eq_7(b1, Boolish { v: 1 },) }))
+                __tmp_4 = Rc::new(RefCell::new({ operator_eq_6(b1, Boolish { v: 1 },) }))
             )))
         })
     };
@@ -332,12 +328,12 @@ fn main_0() -> i32 {
         assert!(
             !({
                 MyBool::to_bool(LvalueRef::bind(temporary!(
-                    __tmp_5 = Rc::new(RefCell::new({ operator_lt_8(b2, b1,) }))
+                    __tmp_5 = Rc::new(RefCell::new({ operator_lt_7(b2, b1,) }))
                 )))
             })
         )
     };
-    let mut lt: MyBool = { operator_lt_8(b1, b2) };
+    let mut lt: MyBool = { operator_lt_7(b1, b2) };
     assert!(lt.value);
     let bs: Value<Box<[Boolish]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Boolish { v: 3 },
@@ -432,7 +428,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
     fn less(__return: Ptr<i32>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write({ operator_lt_3(a.read(), b.read()) });
+        __return.write({ operator_lt_2(a.read(), b.read()) });
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Mixed {
@@ -450,7 +446,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
     fn less(__return: Ptr<MyBool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.const_cast();
         let b = b.const_cast();
-        __return.write({ operator_lt_8(a.read(), b.read()) });
+        __return.write({ operator_lt_7(a.read(), b.read()) });
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for RefInt {
@@ -476,20 +472,6 @@ impl ConvertibleTo<bool> for RefBool {
         __return.write({ Self::to_bool(LvalueRef::bind((from).clone())) });
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = ref_true_9.with(|_| ());
+    let _ = ref_true_8.with(|_| ());
 }

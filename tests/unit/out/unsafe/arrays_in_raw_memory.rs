@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -42,14 +40,14 @@ unsafe fn main_0() -> i32 {
             {
                 (__tmp_1,) => {
                     (*__tmp_1)
-                        .put(*((array_back_1(LvalueRef::bind(&mut (*a)))).as_ptr() as *mut i32));
+                        .put(*((array_back_0(LvalueRef::bind(&mut (*a)))).as_ptr() as *mut i32));
                     &raw mut (*__tmp_1)
                 }
             } as *mut Stream,)
             {
                 (__tmp_0,) => {
                     (*__tmp_0).put(
-                        *((array_at_2(LvalueRef::bind(&mut (*a)), 0_usize)).as_ptr() as *mut i32),
+                        *((array_at_1(LvalueRef::bind(&mut (*a)), 0_usize)).as_ptr() as *mut i32),
                     );
                 }
             };
@@ -69,8 +67,8 @@ unsafe fn main_0() -> i32 {
     };
     let mut s: i32 = 0;
     {
-        let mut __begin1: *mut i16 = array_begin_3(LvalueRef::bind(&mut (*b)));
-        let mut __end1: *mut i16 = array_end_4(LvalueRef::bind(&mut (*b)));
+        let mut __begin1: *mut i16 = array_begin_2(LvalueRef::bind(&mut (*b)));
+        let mut __end1: *mut i16 = array_end_3(LvalueRef::bind(&mut (*b)));
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -143,27 +141,23 @@ unsafe fn main_0() -> i32 {
     c_free(m);
     0
 }
-pub unsafe fn array_begin_3(self_: LvalueRef<[i16; 3]>) -> *mut i16 {
+pub unsafe fn array_begin_2(self_: LvalueRef<[i16; 3]>) -> *mut i16 {
     let self_ = self_.as_ptr() as *mut [i16; 3];
     return (*self_).as_mut_ptr();
 }
-pub unsafe fn array_end_4(self_: LvalueRef<[i16; 3]>) -> *mut i16 {
+pub unsafe fn array_end_3(self_: LvalueRef<[i16; 3]>) -> *mut i16 {
     let self_ = self_.as_ptr() as *mut [i16; 3];
     return (*self_).as_mut_ptr().offset((3_u64) as isize);
 }
-pub unsafe fn array_at_2(self_: LvalueRef<[i32; 6]>, mut n: usize) -> LvalueRef<i32> {
+pub unsafe fn array_at_1(self_: LvalueRef<[i32; 6]>, mut n: usize) -> LvalueRef<i32> {
     let self_ = self_.as_ptr() as *mut [i32; 6];
     if (n) >= (6_u64 as usize) {
         std::process::abort();
     }
     return LvalueRef::bind(&mut (&mut (*self_))[n]);
 }
-pub unsafe fn array_back_1(self_: LvalueRef<[i32; 6]>) -> LvalueRef<i32> {
+pub unsafe fn array_back_0(self_: LvalueRef<[i32; 6]>) -> LvalueRef<i32> {
     let self_ = self_.as_ptr() as *mut [i32; 6];
     return LvalueRef::bind(&mut (&mut (*self_))[((6_u64 as u64).wrapping_sub(1_u64)) as usize]);
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

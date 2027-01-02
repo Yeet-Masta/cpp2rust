@@ -311,13 +311,6 @@ pub fn __invoke_15(
     }
     panic!("ub: non-void function does not return a value")
 }
-thread_local!(
-    pub static in_place_index_16: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-thread_local!(
-    pub static disable_sized_range_17: Value<bool> = Rc::new(RefCell::new(false));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -368,7 +361,7 @@ impl Default for p1_1_member_function_with_object_InheritsAccumulator {
         }
     }
 }
-pub fn test_18() {
+pub fn test_16() {
     let pmf: Value<
         MemberFunctionPointer<
             FnPtr<fn(LvalueRef<p1_1_member_function_with_object_AccumulatesCalls>, i32) -> i32>,
@@ -386,7 +379,7 @@ pub fn test_18() {
         assert!(
             ({
                 temporary!(__tmp_0 = Rc::new(RefCell::new(3)));
-                invoke_19(
+                invoke_17(
                     LvalueRef::bind(pmf.as_pointer()),
                     LvalueRef::bind(obj.as_pointer()),
                     RvalueRef::bind(__tmp_0.as_pointer()),
@@ -403,7 +396,7 @@ pub fn test_18() {
         assert!(
             ({
                 temporary!(__tmp_1 = Rc::new(RefCell::new(4)));
-                invoke_20(
+                invoke_18(
                     LvalueRef::bind(pmf.as_pointer()),
                     LvalueRef::bind(derived.as_pointer()),
                     RvalueRef::bind(__tmp_1.as_pointer()),
@@ -464,7 +457,7 @@ impl Default for p1_2_member_function_with_reference_wrapper_InheritsAccumulator
         }
     }
 }
-pub fn test_21() {
+pub fn test_19() {
     let pmf: Value<
         MemberFunctionPointer<
             FnPtr<
@@ -488,10 +481,10 @@ pub fn test_21() {
         assert!(
             ({
                 temporary!(
-                    __tmp_2 = Rc::new(RefCell::new({ ref_22(LvalueRef::bind(obj.as_pointer()),) }))
+                    __tmp_2 = Rc::new(RefCell::new({ ref_20(LvalueRef::bind(obj.as_pointer()),) }))
                 );
                 temporary!(__tmp_3 = Rc::new(RefCell::new(3)));
-                invoke_23(
+                invoke_21(
                     LvalueRef::bind(pmf.as_pointer()),
                     RvalueRef::bind(__tmp_2.as_pointer()),
                     RvalueRef::bind(__tmp_3.as_pointer()),
@@ -551,7 +544,7 @@ impl Default for p1_3_member_function_with_pointer_InheritsAccumulator {
         }
     }
 }
-pub fn test_24() {
+pub fn test_22() {
     let pmf: Value<
         MemberFunctionPointer<
             FnPtr<fn(LvalueRef<p1_3_member_function_with_pointer_AccumulatesCalls>, i32) -> i32>,
@@ -571,7 +564,7 @@ pub fn test_24() {
             ({
                 temporary!(__tmp_4 = Rc::new(RefCell::new(obj.as_pointer())));
                 temporary!(__tmp_5 = Rc::new(RefCell::new(3)));
-                invoke_25(
+                invoke_23(
                     LvalueRef::bind(pmf.as_pointer()),
                     RvalueRef::bind(__tmp_4.as_pointer()),
                     RvalueRef::bind(__tmp_5.as_pointer()),
@@ -602,7 +595,7 @@ pub struct p1_4_data_member_with_object_InheritsTwoInts {
     #[byte_size(8)]
     pub __base: p1_4_data_member_with_object_HasTwoInts,
 }
-pub fn test_26() {
+pub fn test_24() {
     let pm: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::from_offset(
         offset_of_field!(p1_4_data_member_with_object_HasTwoInts, second) as isize,
     )));
@@ -613,7 +606,7 @@ pub fn test_26() {
         }));
     assert!(
         (({
-            invoke_27(
+            invoke_25(
                 LvalueRef::bind(pm.as_pointer()),
                 LvalueRef::bind(obj.as_pointer()),
             )
@@ -623,7 +616,7 @@ pub fn test_26() {
             == 4
     );
     ({
-        invoke_27(
+        invoke_25(
             LvalueRef::bind(pm.as_pointer()),
             LvalueRef::bind(obj.as_pointer()),
         )
@@ -641,7 +634,7 @@ pub fn test_26() {
         }));
     assert!(
         (({
-            invoke_28(
+            invoke_26(
                 LvalueRef::bind(pm.as_pointer()),
                 LvalueRef::bind(derived.as_pointer()),
             )
@@ -672,7 +665,7 @@ pub struct p1_5_data_member_with_reference_wrapper_InheritsTwoInts {
     #[byte_size(8)]
     pub __base: p1_5_data_member_with_reference_wrapper_HasTwoInts,
 }
-pub fn test_29() {
+pub fn test_27() {
     let pm: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::from_offset(
         offset_of_field!(p1_5_data_member_with_reference_wrapper_HasTwoInts, second) as isize,
     )));
@@ -687,9 +680,9 @@ pub fn test_29() {
         assert!(
             (({
                 temporary!(
-                    __tmp_6 = Rc::new(RefCell::new({ ref_30(LvalueRef::bind(obj.as_pointer()),) }))
+                    __tmp_6 = Rc::new(RefCell::new({ ref_28(LvalueRef::bind(obj.as_pointer()),) }))
                 );
-                invoke_31(
+                invoke_29(
                     LvalueRef::bind(pm.as_pointer()),
                     RvalueRef::bind(__tmp_6.as_pointer()),
                 )
@@ -703,9 +696,9 @@ pub fn test_29() {
         temporary!(__tmp_7: Value<Ptr<p1_5_data_member_with_reference_wrapper_HasTwoInts> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
-                __tmp_7 = Rc::new(RefCell::new({ ref_30(LvalueRef::bind(obj.as_pointer()),) }))
+                __tmp_7 = Rc::new(RefCell::new({ ref_28(LvalueRef::bind(obj.as_pointer()),) }))
             );
-            invoke_31(
+            invoke_29(
                 LvalueRef::bind(pm.as_pointer()),
                 RvalueRef::bind(__tmp_7.as_pointer()),
             )
@@ -737,7 +730,7 @@ pub struct p1_6_data_member_with_pointer_InheritsTwoInts {
     #[byte_size(8)]
     pub __base: p1_6_data_member_with_pointer_HasTwoInts,
 }
-pub fn test_32() {
+pub fn test_30() {
     let pm: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::from_offset(
         offset_of_field!(p1_6_data_member_with_pointer_HasTwoInts, second) as isize,
     )));
@@ -751,7 +744,7 @@ pub fn test_32() {
         assert!(
             (({
                 temporary!(__tmp_8 = Rc::new(RefCell::new(obj.as_pointer())));
-                invoke_33(
+                invoke_31(
                     LvalueRef::bind(pm.as_pointer()),
                     RvalueRef::bind(__tmp_8.as_pointer()),
                 )
@@ -765,7 +758,7 @@ pub fn test_32() {
         temporary!(__tmp_9: Value<Ptr< p1_6_data_member_with_pointer_HasTwoInts > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(__tmp_9 = Rc::new(RefCell::new(obj.as_pointer())));
-            invoke_33(
+            invoke_31(
                 LvalueRef::bind(pm.as_pointer()),
                 RvalueRef::bind(__tmp_9.as_pointer()),
             )
@@ -782,26 +775,26 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_18()
+        test_16()
     };
     {
-        test_21()
+        test_19()
+    };
+    {
+        test_22()
     };
     {
         test_24()
     };
     {
-        test_26()
+        test_27()
     };
     {
-        test_29()
-    };
-    {
-        test_32()
+        test_30()
     };
     return 0;
 }
-pub fn invoke_19(
+pub fn invoke_17(
     f: LvalueRef<
         MemberFunctionPointer<
             FnPtr<fn(LvalueRef<p1_1_member_function_with_object_AccumulatesCalls>, i32) -> i32>,
@@ -821,7 +814,7 @@ pub fn invoke_19(
         )
     };
 }
-pub fn invoke_20(
+pub fn invoke_18(
     f: LvalueRef<
         MemberFunctionPointer<
             FnPtr<fn(LvalueRef<p1_1_member_function_with_object_AccumulatesCalls>, i32) -> i32>,
@@ -841,7 +834,7 @@ pub fn invoke_20(
         )
     };
 }
-pub fn invoke_23(
+pub fn invoke_21(
     f: LvalueRef<
         MemberFunctionPointer<
             FnPtr<
@@ -866,7 +859,7 @@ pub fn invoke_23(
         )
     };
 }
-pub fn invoke_25(
+pub fn invoke_23(
     f: LvalueRef<
         MemberFunctionPointer<
             FnPtr<fn(LvalueRef<p1_3_member_function_with_pointer_AccumulatesCalls>, i32) -> i32>,
@@ -886,7 +879,7 @@ pub fn invoke_25(
         )
     };
 }
-pub fn invoke_27(
+pub fn invoke_25(
     f: LvalueRef<DataMemberPointer>,
     args: LvalueRef<p1_4_data_member_with_object_HasTwoInts>,
 ) -> LvalueRef<i32> {
@@ -902,7 +895,7 @@ pub fn invoke_27(
         .as_pointer(),
     );
 }
-pub fn invoke_28(
+pub fn invoke_26(
     f: LvalueRef<DataMemberPointer>,
     args: LvalueRef<p1_4_data_member_with_object_InheritsTwoInts>,
 ) -> LvalueRef<i32> {
@@ -918,7 +911,7 @@ pub fn invoke_28(
         .as_pointer(),
     );
 }
-pub fn invoke_31(
+pub fn invoke_29(
     f: LvalueRef<DataMemberPointer>,
     args: RvalueRef<Ptr<p1_5_data_member_with_reference_wrapper_HasTwoInts>>,
 ) -> LvalueRef<i32> {
@@ -934,7 +927,7 @@ pub fn invoke_31(
         .as_pointer(),
     );
 }
-pub fn invoke_33(
+pub fn invoke_31(
     f: LvalueRef<DataMemberPointer>,
     args: RvalueRef<Ptr<p1_6_data_member_with_pointer_HasTwoInts>>,
 ) -> LvalueRef<i32> {
@@ -950,32 +943,16 @@ pub fn invoke_33(
         .as_pointer(),
     );
 }
-pub fn ref_22(
+pub fn ref_20(
     object: LvalueRef<p1_2_member_function_with_reference_wrapper_AccumulatesCalls>,
 ) -> Ptr<p1_2_member_function_with_reference_wrapper_AccumulatesCalls> {
     let object = object.as_pointer();
     return ((object).clone()).bind_lvalue().as_pointer();
 }
-pub fn ref_30(
+pub fn ref_28(
     object: LvalueRef<p1_5_data_member_with_reference_wrapper_HasTwoInts>,
 ) -> Ptr<p1_5_data_member_with_reference_wrapper_HasTwoInts> {
     let object = object.as_pointer();
     return ((object).clone()).bind_lvalue().as_pointer();
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_16.with(|_| ());
-    let _ = disable_sized_range_17.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 pub type std_errc = i32;
 pub const std_errc_address_family_not_supported: std_errc = 97;
 pub const std_errc_address_in_use: std_errc = 98;
@@ -88,10 +86,10 @@ pub const std_errc_too_many_links: std_errc = 31;
 pub const std_errc_too_many_symbolic_link_levels: std_errc = 40;
 pub const std_errc_value_too_large: std_errc = 75;
 pub const std_errc_wrong_protocol_type: std_errc = 91;
-pub static mut e_1: std::cell::LazyCell<std_errc> =
+pub static mut e_0: std::cell::LazyCell<std_errc> =
     std::cell::LazyCell::new(|| unsafe { std_errc_invalid_argument });
-pub static mut a_2: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe { 16_usize });
-pub static mut f_3: std::cell::LazyCell<std_errc> =
+pub static mut a_1: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe { 16_usize });
+pub static mut f_2: std::cell::LazyCell<std_errc> =
     std::cell::LazyCell::new(|| unsafe { std_errc_bad_address });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -123,25 +121,22 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut p: *mut std_errc =
-        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut l_4)) as *mut std_errc;
+        &raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut l_3)) as *mut std_errc;
     let mut t: T = <T>::default();
     (*p) = t.g;
     libc::printf(
         c"%d %d %d %d\n".as_ptr() as *const libc::c_char,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut e_1)) as i32,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut a_2)) as i32,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut l_4)) as i32,
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut f_3)) as i32,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut e_0)) as i32,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut a_1)) as i32,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut l_3)) as i32,
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut f_2)) as i32,
     );
     0
 }
-static mut l_4: std::cell::LazyCell<std_errc> =
+static mut l_3: std::cell::LazyCell<std_errc> =
     std::cell::LazyCell::new(|| unsafe { std_errc_io_error });
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const e_1);
-    std::cell::LazyCell::force(&*&raw const a_2);
-    std::cell::LazyCell::force(&*&raw const f_3);
+    std::cell::LazyCell::force(&*&raw const e_0);
+    std::cell::LazyCell::force(&*&raw const a_1);
+    std::cell::LazyCell::force(&*&raw const f_2);
 }

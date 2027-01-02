@@ -386,10 +386,6 @@ pub struct Node_2 {
 thread_local!(
     static first_3: Value<Ptr<Node_2>> = Rc::new(RefCell::new(Ptr::<Node_2>::null()));
 );
-thread_local!(
-    pub static in_place_index_4: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 impl std___unique_ptr_data_char_ptr__void__ptr__void_ptr___false_ {
     pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<i8>, deleter: RvalueRef<FnPtr<fn(AnyPtr)>>) {
         let deleter = deleter.as_pointer();
@@ -792,7 +788,7 @@ impl Destructible for app_Widget_app_Widget_const_char_ptr__ {
         let this = this.as_pointer();
     }
 }
-pub fn demangle_6(__return: Ptr<Vec<i8>>, mut name: Ptr<i8>) {
+pub fn demangle_5(__return: Ptr<Vec<i8>>, mut name: Ptr<i8>) {
     let status: Value<i32> = Rc::new(RefCell::new(-4_i32));
     object!(res, std_unique_ptr_char__void__ptr__void_ptr__, |res| {
         temporary!(__tmp_0: Value<FnPtr<fn(AnyPtr ,)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -833,9 +829,9 @@ fn main_0() -> i32 {
         printf!(
             b"%s\n",
             temporary!(__tmp_1, {
-                demangle_6(__tmp_1.as_pointer(), {
+                demangle_5(__tmp_1.as_pointer(), {
                     std_type_info::name(LvalueRef::bind(
-                        ({ type_info_of_8(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
+                        ({ type_info_of_7(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
                     ))
                 })
             })
@@ -847,9 +843,9 @@ fn main_0() -> i32 {
         printf!(
             b"%s\n",
             temporary!(__tmp_2, {
-                demangle_6(__tmp_2.as_pointer(), {
+                demangle_5(__tmp_2.as_pointer(), {
                     std_type_info::name(LvalueRef::bind(
-                        ({ type_info_of_8(Ptr::<i8>::from_string_literal(b"N3app6WidgetIjEE")) })
+                        ({ type_info_of_7(Ptr::<i8>::from_string_literal(b"N3app6WidgetIjEE")) })
                             .const_cast(),
                     ))
                 })
@@ -862,10 +858,10 @@ fn main_0() -> i32 {
         printf!(
             b"%s\n",
             temporary!(__tmp_3, {
-                demangle_6(__tmp_3.as_pointer(), {
+                demangle_5(__tmp_3.as_pointer(), {
                     std_type_info::name(LvalueRef::bind(
                         ({
-                            type_info_of_8(Ptr::<i8>::from_string_literal(
+                            type_info_of_7(Ptr::<i8>::from_string_literal(
                                 b"N3app6WidgetINS0_IPKcEEEE",
                             ))
                         })
@@ -881,9 +877,9 @@ fn main_0() -> i32 {
         printf!(
             b"%s\n",
             temporary!(__tmp_4, {
-                demangle_6(__tmp_4.as_pointer(), {
+                demangle_5(__tmp_4.as_pointer(), {
                     std_type_info::name(LvalueRef::bind(
-                        ({ type_info_of_8(Ptr::<i8>::from_string_literal(b"St13runtime_error")) })
+                        ({ type_info_of_7(Ptr::<i8>::from_string_literal(b"St13runtime_error")) })
                             .const_cast(),
                     ))
                 })
@@ -896,7 +892,7 @@ fn main_0() -> i32 {
         printf!(
             b"%s\n",
             temporary!(__tmp_5, {
-                demangle_6(
+                demangle_5(
                     __tmp_5.as_pointer(),
                     Ptr::<i8>::from_string_literal(b"_ZN3app6WidgetIjED1Ev"),
                 )
@@ -909,7 +905,7 @@ fn main_0() -> i32 {
         printf!(
             b"%s\n",
             temporary!(__tmp_6, {
-                demangle_6(
+                demangle_5(
                     __tmp_6.as_pointer(),
                     Ptr::<i8>::from_string_literal(b"_Z3fooiPKcRSt6vectorIiSaIiEE"),
                 )
@@ -922,7 +918,7 @@ fn main_0() -> i32 {
         printf!(
             b"%s\n",
             temporary!(__tmp_7, {
-                demangle_6(
+                demangle_5(
                     __tmp_7.as_pointer(),
                     Ptr::<i8>::from_string_literal(b"not mangled"),
                 )
@@ -979,7 +975,7 @@ fn main_0() -> i32 {
                 printf!(
                     b"%s\n",
                     temporary!(__tmp_8, {
-                        demangle_6(__tmp_8.as_pointer(), {
+                        demangle_5(__tmp_8.as_pointer(), {
                             std_type_info::name(LvalueRef::bind({
                                 __cxa_current_exception_type_1()
                             }))
@@ -993,14 +989,14 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn type_info_of_8(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
+pub fn type_info_of_7(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         {
-            throwing___throw_bad_typeid_11()
+            throwing___throw_bad_typeid_10()
         };
     }
     {
-        let mut node: Ptr<Node_9> = (*first_10.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_8> = (*first_9.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if {
@@ -1028,17 +1024,17 @@ pub fn type_info_of_8(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_9 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_8 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_10.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_9.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_10.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!(*first_10.with(Value::clone).borrow(), info));
+    first_9.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!(*first_9.with(Value::clone).borrow(), info));
 }
-pub fn throwing___throw_bad_typeid_11() {
+pub fn throwing___throw_bad_typeid_10() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_typeid as ZeroInitialization>::zero_init());
@@ -1059,35 +1055,20 @@ pub fn throwing___throw_bad_typeid_11() {
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_9 {
+pub struct Node_8 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_9>,
+    pub next: Ptr<Node_8>,
 }
 thread_local!(
-    static first_10: Value<Ptr<Node_9>> = Rc::new(RefCell::new(Ptr::<Node_9>::null()));
+    static first_9: Value<Ptr<Node_8>> = Rc::new(RefCell::new(Ptr::<Node_8>::null()));
 );
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_char__void__ptr__void_ptr__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_char__void__ptr__void_ptr__::move_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_4.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

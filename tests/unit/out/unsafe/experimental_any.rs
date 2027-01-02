@@ -776,8 +776,6 @@ pub unsafe fn any_cast_5(mut any_: *mut std_experimental_any) -> *mut i32 {
     }
     return std::ptr::null_mut();
 }
-pub static mut in_place_index_6: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -786,7 +784,7 @@ pub static mut in_place_index_6: std::cell::LazyCell<std_in_place_index_t_0_> =
 pub struct std_allocator_arg_t {
     __empty: EmptyObject,
 }
-pub static mut allocator_arg_7: std::cell::LazyCell<std_allocator_arg_t> =
+pub static mut allocator_arg_6: std::cell::LazyCell<std_allocator_arg_t> =
     std::cell::LazyCell::new(|| unsafe { <std_allocator_arg_t>::default() });
 impl std___cpp2rust_tuple_elements_0__std_experimental_any__int_ {
     pub unsafe fn constructor_3_1(
@@ -936,14 +934,14 @@ impl std___cpp2rust_tuple_element_std_experimental_any_ {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub unsafe fn __cpp2rust_element_8(
+pub unsafe fn __cpp2rust_element_7(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__std_experimental_any__int_>,
 ) -> LvalueRef<std_experimental_any> {
     let elements =
         elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__std_experimental_any__int_;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_9(
+pub unsafe fn __cpp2rust_element_8(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__int_;
@@ -1009,19 +1007,19 @@ impl std_tuple_std_experimental_any__int_ {
         );
     }
 }
-pub unsafe fn get_10(
+pub unsafe fn get_9(
     t: LvalueRef<std_tuple_std_experimental_any__int_>,
 ) -> LvalueRef<std_experimental_any> {
     let t = t.as_ptr() as *mut std_tuple_std_experimental_any__int_;
     return LvalueRef::bind(
-        (__cpp2rust_element_8(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
+        (__cpp2rust_element_7(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
             as *mut std_experimental_any,
     );
 }
-pub unsafe fn get_11(t: LvalueRef<std_tuple_std_experimental_any__int_>) -> LvalueRef<i32> {
+pub unsafe fn get_10(t: LvalueRef<std_tuple_std_experimental_any__int_>) -> LvalueRef<i32> {
     let t = t.as_ptr() as *mut std_tuple_std_experimental_any__int_;
     return LvalueRef::bind(
-        (__cpp2rust_element_9(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut i32,
+        (__cpp2rust_element_8(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut i32,
     );
 }
 #[repr(C)]
@@ -1095,7 +1093,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_5: CxxAllocator<i32> = ZeroInitialization::zero_init());
         std_tuple_std_experimental_any__int_::constructor_10_1(
             t,
-            *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_7),
+            *std::cell::LazyCell::force_mut(&mut *&raw mut allocator_arg_6),
             LvalueRef::bind(temporary!(__tmp_5 = CxxAllocator::zero_init())),
         )
     });
@@ -1103,7 +1101,7 @@ unsafe fn main_0() -> i32 {
         match ({
             let mut __tmp_7 = {
                 std_experimental_any::empty(LvalueRef::bind(
-                    &raw const (*((get_10(LvalueRef::bind(&mut t))).as_ptr()
+                    &raw const (*((get_9(LvalueRef::bind(&mut t))).as_ptr()
                         as *mut std_experimental_any)),
                 ))
             };
@@ -1114,7 +1112,7 @@ unsafe fn main_0() -> i32 {
         } as *mut Stream,)
         {
             (__tmp_6,) => {
-                (*__tmp_6).put(*((get_11(LvalueRef::bind(&mut t))).as_ptr() as *mut i32));
+                (*__tmp_6).put(*((get_10(LvalueRef::bind(&mut t))).as_ptr() as *mut i32));
             }
         };
         {
@@ -1128,7 +1126,7 @@ pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_12 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_13);
+        let mut node: *mut Node_11 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_12);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -1142,26 +1140,26 @@ pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_13)) = {
-        let __p: *mut Node_12 = Box::leak(Box::new(<Node_12>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_12)) = {
+        let __p: *mut Node_11 = Box::leak(Box::new(<Node_11>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_13));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_12));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_13))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_12))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_12 {
+pub struct Node_11 {
     pub info: std_type_info,
-    pub next: *mut Node_12,
+    pub next: *mut Node_11,
 }
-static mut first_13: std::cell::LazyCell<*mut Node_12> =
+static mut first_12: std::cell::LazyCell<*mut Node_11> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 #[repr(C, align(8))]
 #[derive(TypeTraits)]
@@ -1188,8 +1186,6 @@ pub union std_aligned_storage_8__8__type {
 pub struct std___and__std_is_same_int__int___std_is_copy_constructible_int__ {
     __empty: EmptyObject,
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_tuple_std_experimental_any__int_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_tuple_std_experimental_any__int_::copy_assign is never defined")
@@ -1201,6 +1197,5 @@ impl MoveAssignable for std_tuple_std_experimental_any__int_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_6);
-    std::cell::LazyCell::force(&*&raw const allocator_arg_7);
+    std::cell::LazyCell::force(&*&raw const allocator_arg_6);
 }

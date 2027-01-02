@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -84,7 +82,7 @@ pub struct R_int_ {
     pub min: i32,
     pub max: i32,
 }
-pub unsafe fn test_si1_2() {
+pub unsafe fn test_si1_1() {
     let mut p: P = unsafe { <P>::zero_init() };
     {
         (&raw mut (*&raw mut p).a).write({ 3 });
@@ -182,11 +180,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    test_si1_2();
+    test_si1_1();
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

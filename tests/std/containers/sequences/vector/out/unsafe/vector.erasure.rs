@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn test_1() {
+pub unsafe fn test_0() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -51,7 +49,7 @@ impl p1_erase_records_Item {
         return ((*this).key) == ((*other).key);
     }
 }
-pub unsafe fn test_2() {
+pub unsafe fn test_1() {
     object!(v, CxxVector<p1_erase_records_Item>, |v| {
         Constructor::construct(
             v,
@@ -89,14 +87,14 @@ pub unsafe fn test_2() {
     assert!((((*(v).element(0_usize)).key) == (2)) && (((*(v).element(0_usize)).payload) == (20)));
     assert!((((*(v).element(1_usize)).key) == (3)) && (((*(v).element(1_usize)).payload) == (40)));
 }
-pub unsafe fn is_odd_3(value: LvalueRef<Const<i32>>) -> bool {
+pub unsafe fn is_odd_2(value: LvalueRef<Const<i32>>) -> bool {
     let value = value.as_ptr() as *const i32;
     return ((*value) % (2)) != (0);
 }
-pub unsafe fn is_negative_4(mut value: i32) -> bool {
+pub unsafe fn is_negative_3(mut value: i32) -> bool {
     return (value) < (0);
 }
-pub unsafe fn test_5() {
+pub unsafe fn test_4() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -107,7 +105,7 @@ pub unsafe fn test_5() {
     assert!(
         (CxxVector::erase_if(
             (&mut v).bind_lvalue(),
-            (&mut (Some(is_odd_3 as unsafe fn(LvalueRef<Const<i32>>) -> bool)))
+            (&mut (Some(is_odd_2 as unsafe fn(LvalueRef<Const<i32>>) -> bool)))
                 .bind_parameter_object()
         )) == (3_usize)
     );
@@ -119,7 +117,7 @@ pub unsafe fn test_5() {
     assert!(
         (CxxVector::erase_if(
             (&mut v).bind_lvalue(),
-            (&mut (Some(is_negative_4 as unsafe fn(i32) -> bool))).bind_parameter_object()
+            (&mut (Some(is_negative_3 as unsafe fn(i32) -> bool))).bind_parameter_object()
         )) == (0_usize)
     );
     assert!(((v).size()) == (2_usize));
@@ -151,7 +149,7 @@ impl p2_erase_if_function_object_KeyIs {
         return ((*item).key) == ((*this).key);
     }
 }
-pub unsafe fn test_6() {
+pub unsafe fn test_5() {
     object!(v, CxxVector<p2_erase_if_function_object_Item>, |v| {
         Constructor::construct(
             v,
@@ -204,7 +202,7 @@ impl p2_erase_if_int_result_Remainder {
         return (*value) % ((*this).divisor);
     }
 }
-pub unsafe fn test_7() {
+pub unsafe fn test_6() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -232,11 +230,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
+    test_0();
     test_1();
-    test_2();
+    test_4();
     test_5();
     test_6();
-    test_7();
     return 0;
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -303,8 +301,4 @@ impl Constructor<(RvalueRef<Self>,)> for p2_erase_if_function_object_Item {
         __return.write(*args);
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

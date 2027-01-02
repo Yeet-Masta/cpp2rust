@@ -6,11 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn f_1(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
+pub fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
     let bytes = bytes.as_pointer();
     let mut buf: Ptr<CxxVector<i32>> = {
         let __p = Ptr::alloc(<CxxVector<i32> as ZeroInitialization>::zero_init());
@@ -50,7 +46,7 @@ fn main_0() -> i32 {
                         3
                     )))
                 );
-                f_1(ParameterObject::bind(__tmp_0.as_pointer()))
+                f_0(ParameterObject::bind(__tmp_0.as_pointer()))
             }) == 3_usize
         )
     };
@@ -77,19 +73,4 @@ fn main_0() -> i32 {
     assert!({ (*l.borrow()).size() == 2_usize });
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

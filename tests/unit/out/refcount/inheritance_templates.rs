@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -187,10 +183,10 @@ pub struct F {
     #[offset(0)]
     pub v: i32,
 }
-pub fn up_2(mut c: Ptr<C>) -> Ptr<A> {
+pub fn up_1(mut c: Ptr<C>) -> Ptr<A> {
     return (c).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
 }
-pub fn sum_3(mut p: Ptr<P>) -> i32 {
+pub fn sum_2(mut p: Ptr<P>) -> i32 {
     return if !(p).is_null() {
         ({ field!(p, x).read() } + { field!(p, y).read() })
     } else {
@@ -289,7 +285,7 @@ fn main_0() -> i32 {
         },
         field_ref!(field_ptr!(field_ptr!(c.as_pointer(), __base), __base), name).decay()
     );
-    let mut a: Ptr<A> = { up_2(c.as_pointer()) };
+    let mut a: Ptr<A> = { up_1(c.as_pointer()) };
     field!(a, a).write(9);
     {
         let __s = (Ptr::<i8>::from_string_literal(b"!")).to_c_bytes();
@@ -308,7 +304,7 @@ fn main_0() -> i32 {
         )
         .read()
     );
-    let mut n: Ptr<A> = { up_2(Ptr::<C>::null()) };
+    let mut n: Ptr<A> = { up_1(Ptr::<C>::null()) };
     printf!(b"%d\n", ((n).is_null()) as i32);
     let q: Value<Q> = Rc::new(RefCell::new(Q {
         __base: P { x: 1, y: 2 },
@@ -327,7 +323,7 @@ fn main_0() -> i32 {
         b"%d %d %d %d\n",
         { { (*q.borrow()).__base }.x } + { (*q.borrow()).z },
         { { (*r.borrow()).__base }.y } + { (*r.borrow()).z },
-        { sum_3(field_ptr!(q.as_pointer(), __base),) },
+        { sum_2(field_ptr!(q.as_pointer(), __base),) },
         ({ { (*t.borrow()).__base }.x } + { (*t.borrow()).z }) + { (*t.borrow()).w }
     );
     let arr: Value<Box<[Q]>> = Rc::new(RefCell::new(Box::<[_]>::from([
@@ -368,7 +364,7 @@ fn main_0() -> i32 {
     field!(pp, y).write(3);
     printf!(
         b"%d %d\n",
-        { sum_3((pp).clone(),) },
+        { sum_2((pp).clone(),) },
         field!(
             (pp).map_non_null(|__p| __p.derived_ptr::<Q>(offset_of_field!(Q, __base))),
             z
@@ -437,19 +433,4 @@ impl Constructor<()> for Q {
         __return.write(<Self>::default());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

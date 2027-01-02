@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -119,7 +115,7 @@ impl IteratorTraits
     type Reference = LvalueRef<Const<Vec<i8>>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-pub fn operator_ne_1(
+pub fn operator_ne_0(
     a: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
     b: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
 ) -> bool {
@@ -143,14 +139,14 @@ pub fn operator_ne_1(
                     )
                 }))
             );
-            operator_ne_2(
+            operator_ne_1(
                 LvalueRef::bind(__tmp_0.as_pointer()),
                 LvalueRef::bind(__tmp_1.as_pointer()),
             )
         }
     };
 }
-pub fn __invoke_3(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
+pub fn __invoke_2(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
     let f = f.as_pointer();
     let args = args.as_pointer();
     {
@@ -158,7 +154,7 @@ pub fn __invoke_3(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> 
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_4(
+pub fn __cpp2rust_new_node_3(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     args: LvalueRef<Const<i32>>,
 ) -> Ptr<i32> {
@@ -169,7 +165,7 @@ pub fn __cpp2rust_new_node_4(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_5(
+pub fn __cpp2rust_new_node_4(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     args: RvalueRef<i32>,
 ) -> Ptr<i32> {
@@ -180,7 +176,7 @@ pub fn __cpp2rust_new_node_5(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_6(
+pub fn __cpp2rust_new_node_5(
     allocator: LvalueRef<Const<CxxAllocator<Vec<i8>>>>,
     args: LvalueRef<Const<Vec<i8>>>,
 ) -> Ptr<Vec<i8>> {
@@ -191,7 +187,7 @@ pub fn __cpp2rust_new_node_6(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_7(
+pub fn __cpp2rust_new_node_6(
     allocator: LvalueRef<Const<CxxAllocator<Vec<i8>>>>,
     args: Ptr<i8>,
 ) -> Ptr<Vec<i8>> {
@@ -205,14 +201,14 @@ pub fn __cpp2rust_new_node_7(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_8(allocator: LvalueRef<Const<CxxAllocator<Vec<i8>>>>) -> Ptr<Vec<i8>> {
+pub fn __cpp2rust_new_node_7(allocator: LvalueRef<Const<CxxAllocator<Vec<i8>>>>) -> Ptr<Vec<i8>> {
     let allocator = allocator.const_cast();
     {
         return Ptr::alloc(vec![0]);
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_element_9(
+pub fn __cpp2rust_new_element_8(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     args: LvalueRef<Const<i32>>,
 ) -> Ptr<i32> {
@@ -220,7 +216,7 @@ pub fn __cpp2rust_new_element_9(
     let args = args.const_cast();
     {
         return {
-            __cpp2rust_new_node_4(
+            __cpp2rust_new_node_3(
                 LvalueRef::bind((allocator).clone()),
                 LvalueRef::bind((args).clone()),
             )
@@ -228,7 +224,7 @@ pub fn __cpp2rust_new_element_9(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_element_10(
+pub fn __cpp2rust_new_element_9(
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
     args: RvalueRef<i32>,
 ) -> Ptr<i32> {
@@ -236,7 +232,7 @@ pub fn __cpp2rust_new_element_10(
     let args = args.as_pointer();
     {
         return {
-            __cpp2rust_new_node_5(
+            __cpp2rust_new_node_4(
                 LvalueRef::bind((allocator).clone()),
                 RvalueRef::bind((args).clone()),
             )
@@ -244,7 +240,7 @@ pub fn __cpp2rust_new_element_10(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_element_11(
+pub fn __cpp2rust_new_element_10(
     allocator: LvalueRef<Const<CxxAllocator<Vec<i8>>>>,
     args: LvalueRef<Const<Vec<i8>>>,
 ) -> Ptr<Vec<i8>> {
@@ -252,7 +248,7 @@ pub fn __cpp2rust_new_element_11(
     let args = args.const_cast();
     {
         return {
-            __cpp2rust_new_node_6(
+            __cpp2rust_new_node_5(
                 LvalueRef::bind((allocator).clone()),
                 LvalueRef::bind((args).clone()),
             )
@@ -260,32 +256,32 @@ pub fn __cpp2rust_new_element_11(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_element_12(
+pub fn __cpp2rust_new_element_11(
     allocator: LvalueRef<Const<CxxAllocator<Vec<i8>>>>,
     args: Ptr<i8>,
 ) -> Ptr<Vec<i8>> {
     let allocator = allocator.const_cast();
     {
-        return { __cpp2rust_new_node_7(LvalueRef::bind((allocator).clone()), (args).clone()) };
+        return { __cpp2rust_new_node_6(LvalueRef::bind((allocator).clone()), (args).clone()) };
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_element_13(
+pub fn __cpp2rust_new_element_12(
     allocator: LvalueRef<Const<CxxAllocator<Vec<i8>>>>,
 ) -> Ptr<Vec<i8>> {
     let allocator = allocator.const_cast();
     {
-        return { __cpp2rust_new_node_8(LvalueRef::bind((allocator).clone())) };
+        return { __cpp2rust_new_node_7(LvalueRef::bind((allocator).clone())) };
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_delete_14(allocator: LvalueRef<Const<CxxAllocator<i32>>>, mut object: Ptr<i32>) {
+pub fn __cpp2rust_delete_13(allocator: LvalueRef<Const<CxxAllocator<i32>>>, mut object: Ptr<i32>) {
     let allocator = allocator.const_cast();
     {
         object.delete();
     }
 }
-pub fn __cpp2rust_delete_15(
+pub fn __cpp2rust_delete_14(
     allocator: LvalueRef<Const<CxxAllocator<Vec<i8>>>>,
     mut object: Ptr<Vec<i8>>,
 ) {
@@ -300,7 +296,7 @@ pub fn __cpp2rust_delete_15(
         };
     }
 }
-pub fn __cpp2rust_copied_16(
+pub fn __cpp2rust_copied_15(
     __return: Ptr<CxxAllocator<i32>>,
     allocator: LvalueRef<Const<CxxAllocator<i32>>>,
 ) {
@@ -311,7 +307,7 @@ pub fn __cpp2rust_copied_16(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_same_allocator_17(
+pub fn __cpp2rust_same_allocator_16(
     a: LvalueRef<Const<CxxAllocator<i32>>>,
     b: LvalueRef<Const<CxxAllocator<i32>>>,
 ) -> bool {
@@ -322,7 +318,7 @@ pub fn __cpp2rust_same_allocator_17(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_takes_memory_18(
+pub fn __cpp2rust_takes_memory_17(
     a: LvalueRef<Const<CxxAllocator<i32>>>,
     b: LvalueRef<Const<CxxAllocator<i32>>>,
 ) -> bool {
@@ -333,7 +329,7 @@ pub fn __cpp2rust_takes_memory_18(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_move_allocator_19(
+pub fn __cpp2rust_move_allocator_18(
     allocator: LvalueRef<CxxAllocator<i32>>,
     other: LvalueRef<CxxAllocator<i32>>,
 ) {
@@ -341,7 +337,7 @@ pub fn __cpp2rust_move_allocator_19(
     let other = other.as_pointer();
     {}
 }
-pub fn __cpp2rust_equal_20(
+pub fn __cpp2rust_equal_19(
     a: LvalueRef<Const<std_deque_int__std_allocator_int__>>,
     b: LvalueRef<Const<std_deque_int__std_allocator_int__>>,
 ) -> bool {
@@ -362,7 +358,7 @@ pub fn __cpp2rust_equal_20(
                     std_deque_int__std_allocator_int__::end_23(LvalueRef::bind((a).clone()))
                 }))
             );
-            operator_ne_21(
+            operator_ne_20(
                 LvalueRef::bind(i.as_pointer()),
                 LvalueRef::bind(__tmp_2.as_pointer()),
             )
@@ -372,7 +368,7 @@ pub fn __cpp2rust_equal_20(
                     std_deque_int__std_allocator_int__::end_23(LvalueRef::bind((b).clone()))
                 }))
             );
-            operator_ne_21(
+            operator_ne_20(
                 LvalueRef::bind(j.as_pointer()),
                 LvalueRef::bind(__tmp_3.as_pointer()),
             )
@@ -407,7 +403,7 @@ pub fn __cpp2rust_equal_20(
                     std_deque_int__std_allocator_int__::end_23(LvalueRef::bind((a).clone()))
                 }))
             );
-            operator_eq_22(
+            operator_eq_21(
                 LvalueRef::bind(i.as_pointer()),
                 LvalueRef::bind(__tmp_4.as_pointer()),
             )
@@ -417,14 +413,14 @@ pub fn __cpp2rust_equal_20(
                     std_deque_int__std_allocator_int__::end_23(LvalueRef::bind((b).clone()))
                 }))
             );
-            operator_eq_22(
+            operator_eq_21(
                 LvalueRef::bind(j.as_pointer()),
                 LvalueRef::bind(__tmp_5.as_pointer()),
             )
         })
     };
 }
-pub fn __cpp2rust_less_23(
+pub fn __cpp2rust_less_22(
     a: LvalueRef<Const<std_deque_int__std_allocator_int__>>,
     b: LvalueRef<Const<std_deque_int__std_allocator_int__>>,
 ) -> bool {
@@ -445,7 +441,7 @@ pub fn __cpp2rust_less_23(
                     std_deque_int__std_allocator_int__::end_23(LvalueRef::bind((a).clone()))
                 }))
             );
-            operator_ne_21(
+            operator_ne_20(
                 LvalueRef::bind(i.as_pointer()),
                 LvalueRef::bind(__tmp_6.as_pointer()),
             )
@@ -455,7 +451,7 @@ pub fn __cpp2rust_less_23(
                     std_deque_int__std_allocator_int__::end_23(LvalueRef::bind((b).clone()))
                 }))
             );
-            operator_ne_21(
+            operator_ne_20(
                 LvalueRef::bind(j.as_pointer()),
                 LvalueRef::bind(__tmp_7.as_pointer()),
             )
@@ -507,7 +503,7 @@ pub fn __cpp2rust_less_23(
                     std_deque_int__std_allocator_int__::end_23(LvalueRef::bind((a).clone()))
                 }))
             );
-            operator_eq_22(
+            operator_eq_21(
                 LvalueRef::bind(i.as_pointer()),
                 LvalueRef::bind(__tmp_8.as_pointer()),
             )
@@ -517,7 +513,7 @@ pub fn __cpp2rust_less_23(
                     std_deque_int__std_allocator_int__::end_23(LvalueRef::bind((b).clone()))
                 }))
             );
-            operator_ne_21(
+            operator_ne_20(
                 LvalueRef::bind(j.as_pointer()),
                 LvalueRef::bind(__tmp_9.as_pointer()),
             )
@@ -838,7 +834,7 @@ impl IteratorTraits for std___cpp2rust_deque_iterator_std_basic_string_char___tr
     type Reference = LvalueRef<Const<Vec<i8>>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-pub fn operator_sub_24(
+pub fn operator_sub_23(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
 ) -> isize {
@@ -846,7 +842,7 @@ pub fn operator_sub_24(
     let b = b.const_cast();
     return ((field!(a, __position_).read()).wrapping_sub(field!(b, __position_).read())) as isize;
 }
-pub fn operator_eq_25(
+pub fn operator_eq_24(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
 ) -> bool {
@@ -854,7 +850,7 @@ pub fn operator_eq_25(
     let b = b.const_cast();
     return { field!(a, __position_).read() } == { field!(b, __position_).read() };
 }
-pub fn operator_eq_22(
+pub fn operator_eq_21(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__true_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__true_>>,
 ) -> bool {
@@ -862,7 +858,7 @@ pub fn operator_eq_22(
     let b = b.const_cast();
     return { field!(a, __position_).read() } == { field!(b, __position_).read() };
 }
-pub fn operator_ne_2(
+pub fn operator_ne_1(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
 ) -> bool {
@@ -870,7 +866,7 @@ pub fn operator_ne_2(
     let b = b.const_cast();
     return { field!(a, __position_).read() } != { field!(b, __position_).read() };
 }
-pub fn operator_ne_26(
+pub fn operator_ne_25(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_std_basic_string_char___false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_std_basic_string_char___false_>>,
 ) -> bool {
@@ -878,7 +874,7 @@ pub fn operator_ne_26(
     let b = b.const_cast();
     return { field!(a, __position_).read() } != { field!(b, __position_).read() };
 }
-pub fn operator_ne_21(
+pub fn operator_ne_20(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__true_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__true_>>,
 ) -> bool {
@@ -886,40 +882,40 @@ pub fn operator_ne_21(
     let b = b.const_cast();
     return { field!(a, __position_).read() } != { field!(b, __position_).read() };
 }
-pub fn operator_lt_27(
+pub fn operator_lt_26(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ operator_sub_24(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) })
+    return ({ operator_sub_23(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) })
         < 0_isize;
 }
-pub fn operator_gt_28(
+pub fn operator_gt_27(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ operator_sub_24(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) })
+    return ({ operator_sub_23(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) })
         > 0_isize;
 }
-pub fn operator_le_29(
+pub fn operator_le_28(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ operator_sub_24(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) })
+    return ({ operator_sub_23(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) })
         <= 0_isize;
 }
-pub fn operator_ge_30(
+pub fn operator_ge_29(
     a: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
     b: LvalueRef<Const<std___cpp2rust_deque_iterator_int__false_>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({ operator_sub_24(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) })
+    return ({ operator_sub_23(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) })
         >= 0_isize;
 }
 #[derive(TypeTraits)]
@@ -971,7 +967,7 @@ impl std_deque_int__std_allocator_int__ {
         field!(this, first_).write(0_usize);
         field!(this, size_).write(0_usize);
         {
-            __cpp2rust_copied_16(
+            __cpp2rust_copied_15(
                 field_ptr!(this, allocator_),
                 LvalueRef::bind(field_ptr!(other, allocator_)),
             )
@@ -1283,7 +1279,7 @@ impl std_deque_int__std_allocator_int__ {
     fn __delete(this: LvalueRef<Self>, mut value: Ptr<i32>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_delete_14(
+            __cpp2rust_delete_13(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 (value).clone(),
             )
@@ -1313,7 +1309,7 @@ impl std_deque_int__std_allocator_int__ {
         let this = this.as_pointer();
         let other = other.as_pointer();
         if {
-            __cpp2rust_same_allocator_17(
+            __cpp2rust_same_allocator_16(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 LvalueRef::bind(field_ptr!(other, allocator_)),
             )
@@ -1342,7 +1338,7 @@ impl std_deque_int__std_allocator_int__ {
                                 ))
                             }))
                         );
-                        operator_ne_2(
+                        operator_ne_1(
                             LvalueRef::bind(position.as_pointer()),
                             LvalueRef::bind(__tmp_10.as_pointer()),
                         )
@@ -1564,7 +1560,7 @@ impl std_deque_int__std_allocator_int__ {
         let this = this.as_pointer();
         let args = args.const_cast();
         return {
-            __cpp2rust_new_element_9(
+            __cpp2rust_new_element_8(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 LvalueRef::bind((args).clone()),
             )
@@ -1574,7 +1570,7 @@ impl std_deque_int__std_allocator_int__ {
         let this = this.as_pointer();
         let args = args.as_pointer();
         return {
-            __cpp2rust_new_element_10(
+            __cpp2rust_new_element_9(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 RvalueRef::bind((args).clone()),
             )
@@ -1601,7 +1597,7 @@ impl std_deque_int__std_allocator_int__ {
         let first: Value<std___cpp2rust_deque_iterator_int__true_> = Rc::new(RefCell::new(first));
         let last: Value<std___cpp2rust_deque_iterator_int__true_> = Rc::new(RefCell::new(last));
         'loop_: while {
-            operator_ne_21(
+            operator_ne_20(
                 LvalueRef::bind(first.as_pointer()),
                 LvalueRef::bind(last.as_pointer()),
             )
@@ -1647,13 +1643,13 @@ impl MoveAssignable for std_deque_int__std_allocator_int__ {
                 std_deque_int__std_allocator_int__::clear(LvalueRef::bind(this.clone()))
             };
             if {
-                __cpp2rust_takes_memory_18(
+                __cpp2rust_takes_memory_17(
                     LvalueRef::bind(field_ptr!(this, allocator_)),
                     LvalueRef::bind(field_ptr!(other, allocator_)),
                 )
             } {
                 {
-                    __cpp2rust_move_allocator_19(
+                    __cpp2rust_move_allocator_18(
                         LvalueRef::bind(field_ptr!(this, allocator_)),
                         LvalueRef::bind(field_ptr!(other, allocator_)),
                     )
@@ -1873,7 +1869,7 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
     fn __delete(this: LvalueRef<Self>, mut value: Ptr<Vec<i8>>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_delete_15(
+            __cpp2rust_delete_14(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 (value).clone(),
             )
@@ -2016,7 +2012,7 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
         let this = this.as_pointer();
         let args = args.const_cast();
         return {
-            __cpp2rust_new_element_11(
+            __cpp2rust_new_element_10(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 LvalueRef::bind((args).clone()),
             )
@@ -2025,7 +2021,7 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
     fn __new_63_const_char__ref_arr2arr(this: LvalueRef<Self>, args: Ptr<i8>) -> Ptr<Vec<i8>> {
         let this = this.as_pointer();
         return {
-            __cpp2rust_new_element_12(
+            __cpp2rust_new_element_11(
                 LvalueRef::bind(field_ptr!(this, allocator_)),
                 (args).clone(),
             )
@@ -2033,7 +2029,7 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
     }
     fn __new_63(this: LvalueRef<Self>) -> Ptr<Vec<i8>> {
         let this = this.as_pointer();
-        return { __cpp2rust_new_element_13(LvalueRef::bind(field_ptr!(this, allocator_))) };
+        return { __cpp2rust_new_element_12(LvalueRef::bind(field_ptr!(this, allocator_))) };
     }
 }
 impl Destructible for std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
@@ -2048,7 +2044,7 @@ impl Destructible for std_deque_std_basic_string_char___std_allocator_std_basic_
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, allocator_)));
     }
 }
-pub fn operator_eq_31(
+pub fn operator_eq_30(
     a: LvalueRef<Const<std_deque_int__std_allocator_int__>>,
     b: LvalueRef<Const<std_deque_int__std_allocator_int__>>,
 ) -> bool {
@@ -2057,18 +2053,18 @@ pub fn operator_eq_31(
     return ({ { std_deque_int__std_allocator_int__::size(LvalueRef::bind((a).clone())) } } == {
         { std_deque_int__std_allocator_int__::size(LvalueRef::bind((b).clone())) }
     }) && ({
-        __cpp2rust_equal_20(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+        __cpp2rust_equal_19(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
     });
 }
-pub fn operator_lt_32(
+pub fn operator_lt_31(
     a: LvalueRef<Const<std_deque_int__std_allocator_int__>>,
     b: LvalueRef<Const<std_deque_int__std_allocator_int__>>,
 ) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
-    return { __cpp2rust_less_23(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) };
+    return { __cpp2rust_less_22(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) };
 }
-pub fn pr_33(d: LvalueRef<Const<std_deque_int__std_allocator_int__>>) {
+pub fn pr_32(d: LvalueRef<Const<std_deque_int__std_allocator_int__>>) {
     let d = d.const_cast();
     {
         let __begin0: Value<std___cpp2rust_deque_iterator_int__true_> = Rc::new(RefCell::new({
@@ -2078,7 +2074,7 @@ pub fn pr_33(d: LvalueRef<Const<std_deque_int__std_allocator_int__>>) {
             std_deque_int__std_allocator_int__::end_23(LvalueRef::bind((d).clone()))
         }));
         'loop_: while {
-            operator_ne_21(
+            operator_ne_20(
                 LvalueRef::bind(__begin0.as_pointer()),
                 LvalueRef::bind(__end0.as_pointer()),
             )
@@ -2168,7 +2164,7 @@ fn main_0() -> i32 {
     }
     r.write(99);
     {
-        pr_33(LvalueRef::bind(d.as_pointer()))
+        pr_32(LvalueRef::bind(d.as_pointer()))
     };
     {
         temporary!(__tmp_15: Value<std___cpp2rust_deque_iterator_int__false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -2207,7 +2203,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        pr_33(LvalueRef::bind(d.as_pointer()))
+        pr_32(LvalueRef::bind(d.as_pointer()))
     };
     {
         temporary!(__tmp_18: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
@@ -2335,7 +2331,7 @@ fn main_0() -> i32 {
         }
     };
     {
-        pr_33(LvalueRef::bind(d.as_pointer()))
+        pr_32(LvalueRef::bind(d.as_pointer()))
     };
     printf!(
         b"%d %d\n",
@@ -2348,7 +2344,7 @@ fn main_0() -> i32 {
         .as_pointer()
         .read(),
         {
-            accumulate_34(
+            accumulate_33(
                 { std_deque_int__std_allocator_int__::begin_19(LvalueRef::bind(d.as_pointer())) },
                 { std_deque_int__std_allocator_int__::end_22(LvalueRef::bind(d.as_pointer())) },
                 0,
@@ -2368,7 +2364,7 @@ fn main_0() -> i32 {
                         std_deque_int__std_allocator_int__::rend_28(LvalueRef::bind(d.as_pointer()))
                     }))
                 );
-                operator_ne_1(
+                operator_ne_0(
                     LvalueRef::bind(i.as_pointer()),
                     LvalueRef::bind(__tmp_27.as_pointer()),
                 )
@@ -2393,13 +2389,13 @@ fn main_0() -> i32 {
     printf!(
         b"%d%d\n",
         ({
-            operator_eq_31(
+            operator_eq_30(
                 LvalueRef::bind(e.as_pointer()),
                 LvalueRef::bind(d.as_pointer()),
             )
         }) as i32,
         ({
-            operator_lt_32(
+            operator_lt_31(
                 LvalueRef::bind(e.as_pointer()),
                 LvalueRef::bind(d.as_pointer()),
             )
@@ -2438,7 +2434,7 @@ fn main_0() -> i32 {
                         ))
                     }))
                 );
-                operator_sub_24(
+                operator_sub_23(
                     LvalueRef::bind(__tmp_28.as_pointer()),
                     LvalueRef::bind(__tmp_29.as_pointer()),
                 )
@@ -2447,13 +2443,13 @@ fn main_0() -> i32 {
     };
     assign!(e = RvalueRef(d));
     {
-        reverse_35(
+        reverse_34(
             { std_deque_int__std_allocator_int__::begin_19(LvalueRef::bind(e.as_pointer())) },
             { std_deque_int__std_allocator_int__::end_22(LvalueRef::bind(e.as_pointer())) },
         )
     };
     {
-        pr_33(LvalueRef::bind(e.as_pointer()))
+        pr_32(LvalueRef::bind(e.as_pointer()))
     };
     object!(
         s,
@@ -2500,7 +2496,7 @@ fn main_0() -> i32 {
                 )
             }));
         'loop_: while {
-            operator_ne_26(
+            operator_ne_25(
                 LvalueRef::bind(__begin1.as_pointer()),
                 LvalueRef::bind(__end1.as_pointer()),
             )
@@ -2566,7 +2562,7 @@ fn main_0() -> i32 {
                         ))
                     }))
                 );
-                operator_sub_24(
+                operator_sub_23(
                     LvalueRef::bind(it.as_pointer()),
                     LvalueRef::bind(__tmp_35.as_pointer()),
                 )
@@ -2587,7 +2583,7 @@ fn main_0() -> i32 {
                 )))
             );
             temporary!(__tmp_37 = Rc::new(RefCell::new(4)));
-            invoke_36(
+            invoke_35(
                 RvalueRef::bind(__tmp_36.as_pointer()),
                 RvalueRef::bind(__tmp_37.as_pointer()),
             )
@@ -2595,17 +2591,17 @@ fn main_0() -> i32 {
     };
     return 0;
 }
-pub fn invoke_36(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
+pub fn invoke_35(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
     let f = f.as_pointer();
     let args = args.as_pointer();
     return {
-        __invoke_3(
+        __invoke_2(
             RvalueRef::bind((f).clone()),
             RvalueRef::bind((args).clone()),
         )
     };
 }
-pub fn iter_swap_37(
+pub fn iter_swap_36(
     a: std___cpp2rust_deque_iterator_int__false_,
     b: std___cpp2rust_deque_iterator_int__false_,
 ) {
@@ -2628,14 +2624,14 @@ pub fn iter_swap_37(
         .bind_lvalue(),
     );
 }
-pub fn reverse_35(
+pub fn reverse_34(
     first: std___cpp2rust_deque_iterator_int__false_,
     last: std___cpp2rust_deque_iterator_int__false_,
 ) {
     let first: Value<std___cpp2rust_deque_iterator_int__false_> = Rc::new(RefCell::new(first));
     let last: Value<std___cpp2rust_deque_iterator_int__false_> = Rc::new(RefCell::new(last));
     'loop_: while {
-        operator_ne_2(
+        operator_ne_1(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -2644,20 +2640,20 @@ pub fn reverse_35(
             last.as_pointer(),
         ));
         if {
-            operator_eq_25(
+            operator_eq_24(
                 LvalueRef::bind(first.as_pointer()),
                 LvalueRef::bind(last.as_pointer()),
             )
         } {
             return;
         }
-        ({ iter_swap_37({ (*first.borrow()).clone() }, { (*last.borrow()).clone() }) });
+        ({ iter_swap_36({ (*first.borrow()).clone() }, { (*last.borrow()).clone() }) });
         std___cpp2rust_deque_iterator_int__false_::operator_inc_7(LvalueRef::bind(
             first.as_pointer(),
         ));
     }
 }
-pub fn accumulate_34(
+pub fn accumulate_33(
     first: std___cpp2rust_deque_iterator_int__false_,
     last: std___cpp2rust_deque_iterator_int__false_,
     mut init: i32,
@@ -2665,7 +2661,7 @@ pub fn accumulate_34(
     let first: Value<std___cpp2rust_deque_iterator_int__false_> = Rc::new(RefCell::new(first));
     let last: Value<std___cpp2rust_deque_iterator_int__false_> = Rc::new(RefCell::new(last));
     'loop_: while {
-        operator_ne_2(
+        operator_ne_1(
             LvalueRef::bind(first.as_pointer()),
             LvalueRef::bind(last.as_pointer()),
         )
@@ -2740,7 +2736,7 @@ impl Subtraction<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         let a = a.const_cast();
         let b = b.const_cast();
         __return
-            .write({ operator_sub_24(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+            .write({ operator_sub_23(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
     }
 }
 impl Subscripting<isize, LvalueRef<Const<Self>>, LvalueRef<Const<isize>>>
@@ -2806,7 +2802,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         let a = a.const_cast();
         let b = b.const_cast();
         __return
-            .write({ operator_lt_27(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+            .write({ operator_lt_26(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
     }
 }
 impl GreaterThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -2817,7 +2813,7 @@ impl GreaterThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         let a = a.const_cast();
         let b = b.const_cast();
         __return
-            .write({ operator_gt_28(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+            .write({ operator_gt_27(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
     }
 }
 impl LessEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -2828,7 +2824,7 @@ impl LessEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         let a = a.const_cast();
         let b = b.const_cast();
         __return
-            .write({ operator_le_29(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+            .write({ operator_le_28(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
     }
 }
 impl GreaterEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -2839,7 +2835,7 @@ impl GreaterEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>
         let a = a.const_cast();
         let b = b.const_cast();
         __return
-            .write({ operator_ge_30(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+            .write({ operator_ge_29(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for std___cpp2rust_deque_iterator_int__false_ {
@@ -2857,7 +2853,7 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
         let a = a.const_cast();
         let b = b.const_cast();
         __return
-            .write({ operator_eq_25(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+            .write({ operator_eq_24(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
     }
 }
 impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -2868,7 +2864,7 @@ impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         let a = a.const_cast();
         let b = b.const_cast();
         __return
-            .write({ operator_ne_2(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+            .write({ operator_ne_1(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
     }
 }
 impl Constructor<()> for std___cpp2rust_deque_iterator_int__false_ {
@@ -2884,19 +2880,6 @@ impl Constructor<(RvalueRef<Self>,)> for std___cpp2rust_deque_iterator_int__fals
         __return.write(args.read());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_deque_int__std_allocator_int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_deque_int__std_allocator_int__::copy_assign is never defined")
@@ -2916,6 +2899,4 @@ impl MoveAssignable for std_deque_std_basic_string_char___std_allocator_std_basi
         )
     }
 }
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

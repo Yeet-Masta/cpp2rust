@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -18,7 +16,7 @@ pub struct P {
     pub x: i32,
     pub y: i32,
 }
-pub unsafe fn operator_shl_1(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef<Stream> {
+pub unsafe fn operator_shl_0(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> LvalueRef<Stream> {
     let o = o.as_ptr() as *mut Stream;
     let p = p.as_ptr() as *const P;
     return LvalueRef::bind(
@@ -49,7 +47,7 @@ pub unsafe fn operator_shl_1(o: LvalueRef<Stream>, p: LvalueRef<Const<P>>) -> Lv
         }),
     );
 }
-pub unsafe fn operator_shr_2(i: LvalueRef<Stream>, p: LvalueRef<P>) -> LvalueRef<Stream> {
+pub unsafe fn operator_shr_1(i: LvalueRef<Stream>, p: LvalueRef<P>) -> LvalueRef<Stream> {
     let i = i.as_ptr() as *mut Stream;
     let p = p.as_ptr() as *mut P;
     return LvalueRef::bind(
@@ -65,7 +63,7 @@ pub unsafe fn operator_shr_2(i: LvalueRef<Stream>, p: LvalueRef<P>) -> LvalueRef
         }),
     );
 }
-pub unsafe fn tab_3(o: LvalueRef<Stream>) -> LvalueRef<Stream> {
+pub unsafe fn tab_2(o: LvalueRef<Stream>) -> LvalueRef<Stream> {
     let o = o.as_ptr() as *mut Stream;
     return LvalueRef::bind(
         &mut (*{
@@ -86,16 +84,16 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_7: P = ZeroInitialization::zero_init());
         match (
-            match (match (match (match (((basic_ostream_operator_LessLess_4(
+            match (match (match (match (((basic_ostream_operator_LessLess_3(
                 LvalueRef::bind(
                     &mut (*(({
                         let _o: *mut Stream = &mut s;
                         temporary!(__tmp_7 = P { x: 1, y: 2 });
-                        operator_shl_1(LvalueRef::bind(_o), LvalueRef::bind(&mut __tmp_7))
+                        operator_shl_0(LvalueRef::bind(_o), LvalueRef::bind(&mut __tmp_7))
                     })
                     .as_ptr() as *mut Stream)),
                 ),
-                Some(tab_3 as unsafe fn(LvalueRef<Stream>) -> LvalueRef<Stream>),
+                Some(tab_2 as unsafe fn(LvalueRef<Stream>) -> LvalueRef<Stream>),
             ))
             .as_ptr() as *mut Stream) as *mut Stream,)
             {
@@ -164,7 +162,7 @@ unsafe fn main_0() -> i32 {
     let mut p: P = <P>::default();
     {
         let _i: *mut Stream = &mut i;
-        operator_shr_2(LvalueRef::bind(_i), LvalueRef::bind(&mut p))
+        operator_shr_1(LvalueRef::bind(_i), LvalueRef::bind(&mut p))
     };
     let mut r: Vec<libc::c_char> = vec![0];
     let _dtor_r = DestroyGuard::new(&raw mut r);
@@ -173,7 +171,7 @@ unsafe fn main_0() -> i32 {
     };
     match (match (match (match ((({
         let _o: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-        operator_shl_1(LvalueRef::bind(_o), LvalueRef::bind(&p))
+        operator_shl_0(LvalueRef::bind(_o), LvalueRef::bind(&p))
     })
     .as_ptr() as *mut Stream) as *mut Stream,)
     {
@@ -268,15 +266,11 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn basic_ostream_operator_LessLess_4(
+pub unsafe fn basic_ostream_operator_LessLess_3(
     self_: LvalueRef<Stream>,
     mut f: Option<unsafe fn(LvalueRef<Stream>) -> LvalueRef<Stream>>,
 ) -> LvalueRef<Stream> {
     let self_ = self_.as_ptr() as *mut Stream;
     return LvalueRef::bind(((f).unwrap()(LvalueRef::bind(self_))).as_ptr() as *mut Stream);
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

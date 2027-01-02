@@ -188,8 +188,6 @@ impl std_bad_alloc {
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
     }
 }
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -352,7 +350,7 @@ impl Destructible for std_unique_ptr_Item__std_default_delete_Item__ {
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn make_unique_1(
+pub unsafe fn make_unique_0(
     __return: *mut std_unique_ptr_Item__std_default_delete_Item__,
     args_0: *const [libc::c_char; 5],
     args_1: RvalueRef<i32>,
@@ -388,8 +386,8 @@ pub unsafe fn make_unique_1(
     };
     return;
 }
-pub static mut reused_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub static mut list_3: std::cell::LazyCell<*mut ::libc::c_void> =
+pub static mut reused_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut list_2: std::cell::LazyCell<*mut ::libc::c_void> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -401,11 +399,11 @@ pub struct Pooled_Item_ {
 }
 impl Pooled_Item_ {
     pub unsafe fn operator_new(mut n: usize) -> *mut ::libc::c_void {
-        if !(*std::cell::LazyCell::force_mut(&mut *&raw mut list_3)).is_null() {
-            let mut p: *mut ::libc::c_void = *std::cell::LazyCell::force_mut(&mut *&raw mut list_3);
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut list_3)) =
+        if !(*std::cell::LazyCell::force_mut(&mut *&raw mut list_2)).is_null() {
+            let mut p: *mut ::libc::c_void = *std::cell::LazyCell::force_mut(&mut *&raw mut list_2);
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut list_2)) =
                 *(p as *mut *mut ::libc::c_void);
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut reused_2)).prefix_inc();
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut reused_1)).prefix_inc();
             return p;
         }
         return c_malloc(if (n) < (::std::mem::size_of::<*mut ::libc::c_void>()) {
@@ -417,8 +415,8 @@ impl Pooled_Item_ {
     pub unsafe fn operator_delete(mut p: *mut ::libc::c_void, mut n: usize) {
         let _noexcept = ::libcc2rs::NoExcept::new();
         libc::printf(c"pool %zu\n".as_ptr() as *const libc::c_char, n);
-        (*(p as *mut *mut ::libc::c_void)) = *std::cell::LazyCell::force_mut(&mut *&raw mut list_3);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut list_3)) = p;
+        (*(p as *mut *mut ::libc::c_void)) = *std::cell::LazyCell::force_mut(&mut *&raw mut list_2);
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut list_2)) = p;
     }
 }
 #[repr(C)]
@@ -509,7 +507,7 @@ impl Shape {
 impl Shape {
     pub unsafe fn operator_new(mut n: usize) -> *mut ::libc::c_void {
         libc::printf(c"shape new %zu\n".as_ptr() as *const libc::c_char, n);
-        return throwing_operator_New_5(n);
+        return throwing_operator_New_4(n);
     }
     pub unsafe fn operator_delete(mut p: *mut ::libc::c_void, mut n: usize) {
         let _noexcept = ::libcc2rs::NoExcept::new();
@@ -830,7 +828,7 @@ pub struct Maybe {
 }
 impl Maybe {
     pub unsafe fn operator_new(mut n: usize) -> *mut ::libc::c_void {
-        return if *std::cell::LazyCell::force_mut(&mut *&raw mut fail_6) {
+        return if *std::cell::LazyCell::force_mut(&mut *&raw mut fail_5) {
             std::ptr::null_mut()
         } else {
             c_malloc(n)
@@ -848,7 +846,7 @@ impl Default for Maybe {
         unsafe { Maybe { x: 3 } }
     }
 }
-pub static mut fail_6: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
+pub static mut fail_5: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1008,7 +1006,7 @@ unsafe fn main_0() -> i32 {
     };
     libc::printf(
         c"%d %s %d\n".as_ptr() as *const libc::c_char,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut reused_2),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut reused_1),
         ((*k).name).as_ptr(),
         (*j).k,
     );
@@ -1134,7 +1132,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_5 = 4);
-                make_unique_1(
+                make_unique_0(
                     u,
                     &std::mem::transmute(*b"four\0"),
                     RvalueRef::bind(&mut __tmp_5),
@@ -1264,7 +1262,7 @@ unsafe fn main_0() -> i32 {
             Maybe::operator_delete(__p as *mut ::libc::c_void);
         }
     };
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut fail_6)) = true;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut fail_5)) = true;
     m = {
         let __m = Maybe::operator_new((4_usize) as usize);
         if __m.is_null() {
@@ -1417,16 +1415,16 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn current_new_handler_7() -> LvalueRef<Option<unsafe fn()>> {
-    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut handler_8)));
+pub unsafe fn current_new_handler_6() -> LvalueRef<Option<unsafe fn()>> {
+    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut handler_7)));
 }
-pub unsafe fn get_new_handler_9() -> Option<unsafe fn()> {
+pub unsafe fn get_new_handler_8() -> Option<unsafe fn()> {
     let _noexcept = ::libcc2rs::NoExcept::new();
-    return *((current_new_handler_7()).as_ptr() as *mut Option<unsafe fn()>);
+    return *((current_new_handler_6()).as_ptr() as *mut Option<unsafe fn()>);
 }
-static mut handler_8: std::cell::LazyCell<Option<unsafe fn()>> =
+static mut handler_7: std::cell::LazyCell<Option<unsafe fn()>> =
     std::cell::LazyCell::new(|| unsafe { None });
-pub unsafe fn throwing___throw_bad_alloc_10() {
+pub unsafe fn throwing___throw_bad_alloc_9() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
@@ -1442,7 +1440,7 @@ pub unsafe fn throwing___throw_bad_alloc_10() {
         ],
     );
 }
-pub unsafe fn throwing_operator_New_5(mut size: usize) -> *mut ::libc::c_void {
+pub unsafe fn throwing_operator_New_4(mut size: usize) -> *mut ::libc::c_void {
     'loop_: while true {
         let mut p: *mut ::libc::c_void = if ((size) >> (47)) == (0_usize) {
             c_malloc(if (size) != (0_usize) { size } else { 1_usize })
@@ -1452,16 +1450,14 @@ pub unsafe fn throwing_operator_New_5(mut size: usize) -> *mut ::libc::c_void {
         if !((p).is_null()) {
             return p;
         }
-        let mut handler: Option<unsafe fn()> = get_new_handler_9();
+        let mut handler: Option<unsafe fn()> = get_new_handler_8();
         if (handler).is_none() {
-            throwing___throw_bad_alloc_10();
+            throwing___throw_bad_alloc_9();
         }
         (handler).unwrap()();
     }
     panic!("ub: non-void function does not return a value")
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_Item__std_default_delete_Item__ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_Item__std_default_delete_Item__::move_assign is never defined")
@@ -1475,8 +1471,7 @@ impl MoveAssignable for std_unique_ptr_Shape__std_default_delete_Shape__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const reused_2);
-    std::cell::LazyCell::force(&*&raw const list_3);
-    std::cell::LazyCell::force(&*&raw const fail_6);
+    std::cell::LazyCell::force(&*&raw const reused_1);
+    std::cell::LazyCell::force(&*&raw const list_2);
+    std::cell::LazyCell::force(&*&raw const fail_5);
 }

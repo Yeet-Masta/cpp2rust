@@ -7,10 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub static mut disable_sized_range_1: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -191,7 +187,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn operator_eq_2(
+pub unsafe fn operator_eq_0(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
@@ -200,7 +196,7 @@ pub unsafe fn operator_eq_2(
         &raw const (*p),
     )));
 }
-pub unsafe fn test_3() {
+pub unsafe fn test_1() {
     object!(
         source,
         (std_unique_ptr_int__std_default_delete_int__, i32),
@@ -216,7 +212,7 @@ pub unsafe fn test_3() {
                     )
                 );
                 temporary!(__tmp_1 = 2);
-                pair_construct_4(
+                pair_construct_2(
                     source,
                     RvalueRef::bind(&mut __tmp_0),
                     RvalueRef::bind(&mut __tmp_1),
@@ -239,11 +235,11 @@ pub unsafe fn test_3() {
     assert!(((target).1) == (2));
     assert!({
         let _p: *const std_unique_ptr_int__std_default_delete_int__ = &(source).0;
-        operator_eq_2(LvalueRef::bind(_p), std::ptr::null_mut())
+        operator_eq_0(LvalueRef::bind(_p), std::ptr::null_mut())
     });
     assert!(((source).1) == (2));
 }
-pub unsafe fn test_5() {
+pub unsafe fn test_3() {
     object!(
         owner,
         std_unique_ptr_int__std_default_delete_int__::constructor_3_2(
@@ -257,7 +253,7 @@ pub unsafe fn test_5() {
             temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_2 = 1);
-                pair_construct_4(
+                pair_construct_2(
                     moved,
                     RvalueRef::bind(&mut owner),
                     RvalueRef::bind(&mut __tmp_2),
@@ -316,7 +312,7 @@ pub unsafe fn test_5() {
     assert!(((bound).0.as_ptr() as *const i32) == ((&raw mut referent as *mut i32).cast_const()));
     assert!((((bound).1) as i32) == (('c' as libc::c_char) as i32));
 }
-pub unsafe fn test_6() {
+pub unsafe fn test_4() {
     object!(
         source,
         (i32, std_unique_ptr_int__std_default_delete_int__),
@@ -332,7 +328,7 @@ pub unsafe fn test_6() {
                         Box::leak(Box::new(81)) as *mut i32
                     )
                 );
-                pair_construct_7(
+                pair_construct_5(
                     source,
                     RvalueRef::bind(&mut __tmp_3),
                     RvalueRef::bind(&mut __tmp_4),
@@ -362,7 +358,7 @@ pub unsafe fn test_6() {
     );
     assert!( ( std_unique_ptr_int__std_default_delete_int__::get ( LvalueRef::bind(&raw const (source ).1 ) , ) ).is_null()  );
 }
-pub unsafe fn test_8() {
+pub unsafe fn test_6() {
     object!(
         source,
         (i32, std_unique_ptr_int__std_default_delete_int__),
@@ -378,7 +374,7 @@ pub unsafe fn test_8() {
                         Box::leak(Box::new(9)) as *mut i32
                     )
                 );
-                pair_construct_7(
+                pair_construct_5(
                     source,
                     RvalueRef::bind(&mut __tmp_5),
                     RvalueRef::bind(&mut __tmp_6),
@@ -408,7 +404,7 @@ pub unsafe fn test_8() {
     );
     assert!( ( std_unique_ptr_int__std_default_delete_int__::get ( LvalueRef::bind(&raw const (source ).1 ) , ) ).is_null()  );
 }
-pub unsafe fn test_9() {
+pub unsafe fn test_7() {
     let mut a: (i32, i32) = (1, 2);
     let mut b: (i32, i32) = (1, 3);
     let mut c: (i32, i32) = (2, 0);
@@ -462,7 +458,7 @@ pub unsafe fn test_9() {
             ));
     assert!(ordered);
 }
-pub unsafe fn test_10() {
+pub unsafe fn test_8() {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     let mut to_x: (LvalueRef<i32>, i32) = ((&mut x).bind_lvalue(), 0);
@@ -483,7 +479,7 @@ pub unsafe fn test_10() {
     assert!((u) == (1));
     assert!(((at_u).0) == (&mut v as *mut i32));
 }
-pub unsafe fn test_11() {
+pub unsafe fn test_9() {
     let mut x: i32 = 1;
     let mut y: i32 = 2;
     let mut to_x: (LvalueRef<i32>, i32) = ((&mut x).bind_lvalue(), 0);
@@ -493,7 +489,7 @@ pub unsafe fn test_11() {
     assert!((y) == (2));
     assert!(((to_x).0.as_ptr() as *mut i32) == (&mut x as *mut i32));
 }
-pub unsafe fn test_12() {
+pub unsafe fn test_10() {
     let mut x: i32 = 4;
     let mut y: i32 = 4;
     let mut to_x: (LvalueRef<i32>, i32) = ((&mut x).bind_lvalue(), 0);
@@ -508,7 +504,7 @@ pub unsafe fn test_12() {
         (&mut to_y).bind_lvalue_const()
     ));
 }
-pub unsafe fn test_13() {
+pub unsafe fn test_11() {
     let mut x: i32 = 1;
     let mut to_x: (LvalueRef<i32>, i32) = ((&mut x).bind_lvalue(), 0);
     (*((*(to_x).get_mut::<0>()).as_ptr() as *mut i32)) = 7;
@@ -516,14 +512,14 @@ pub unsafe fn test_13() {
     (*(to_x).get_mut::<1>()) = 3;
     assert!(((to_x).1) == (3));
 }
-pub unsafe fn test_14() {
+pub unsafe fn test_12() {
     let mut x: i32 = 1;
     let mut read_only: (LvalueRef<Const<i32>>, i32) = ((&mut x).bind_lvalue_const(), 0);
     x = 5;
     assert!((*((read_only).0.as_ptr() as *const i32)) == (5));
     assert!(((read_only).0.as_ptr() as *const i32) == ((&raw mut x as *mut i32).cast_const()));
 }
-pub unsafe fn test_15() {
+pub unsafe fn test_13() {
     let mut x: i32 = 2;
     let mut owned: (RvalueRef<i32>, i32) = ((&mut x).bind_rvalue(), 0);
     (*((owned).0.as_ptr() as *mut i32)) = 7;
@@ -544,20 +540,20 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
+    test_1();
     test_3();
-    test_5();
+    test_4();
     test_6();
+    test_7();
     test_8();
     test_9();
     test_10();
     test_11();
     test_12();
     test_13();
-    test_14();
-    test_15();
     return 0;
 }
-pub unsafe fn pair_construct_4(
+pub unsafe fn pair_construct_2(
     __return: *mut (std_unique_ptr_int__std_default_delete_int__, i32),
     first: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
     second: RvalueRef<i32>,
@@ -573,7 +569,7 @@ pub unsafe fn pair_construct_4(
     };
     return;
 }
-pub unsafe fn pair_construct_7(
+pub unsafe fn pair_construct_5(
     __return: *mut (i32, std_unique_ptr_int__std_default_delete_int__),
     first: RvalueRef<i32>,
     second: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
@@ -612,9 +608,4 @@ impl Constructor<()> for std_unique_ptr_int__std_default_delete_int__ {
         std_unique_ptr_int__std_default_delete_int__::construct_1(__return);
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const disable_sized_range_1);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

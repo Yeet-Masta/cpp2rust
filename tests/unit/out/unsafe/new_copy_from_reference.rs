@@ -7,13 +7,11 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn mk_1(v: LvalueRef<Const<Vec<libc::c_char>>>) -> *mut Vec<libc::c_char> {
+pub unsafe fn mk_0(v: LvalueRef<Const<Vec<libc::c_char>>>) -> *mut Vec<libc::c_char> {
     let v = v.as_ptr() as *const Vec<libc::c_char>;
     return Box::leak(Box::new((*v).clone())) as *mut Vec<libc::c_char>;
 }
-pub unsafe fn mk_2(v: LvalueRef<Const<CxxVector<i32>>>) -> *mut CxxVector<i32> {
+pub unsafe fn mk_1(v: LvalueRef<Const<CxxVector<i32>>>) -> *mut CxxVector<i32> {
     let v = v.as_ptr() as *const CxxVector<i32>;
     return {
         let __p: *mut CxxVector<i32> = Box::leak(Box::new(<CxxVector<i32>>::zero_init()));
@@ -34,7 +32,7 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_s = DestroyGuard::new(&raw mut s);
-    let mut p: *mut Vec<libc::c_char> = mk_1(LvalueRef::bind(&s));
+    let mut p: *mut Vec<libc::c_char> = mk_0(LvalueRef::bind(&s));
     {
         let __s = ::std::slice::from_raw_parts(c"c".as_ptr(), libc::strlen(c"c".as_ptr())).to_vec();
         (*p).append_chars(&__s);
@@ -46,7 +44,7 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
         )
     ));
-    let mut q: *mut CxxVector<i32> = mk_2(LvalueRef::bind(&v));
+    let mut q: *mut CxxVector<i32> = mk_1(LvalueRef::bind(&v));
     CxxVector::push_back((q).bind_lvalue(), 3);
     let mut r: *mut Vec<libc::c_char> = Box::leak(Box::new((s).clone())) as *mut Vec<libc::c_char>;
     let mut e: *mut Vec<libc::c_char> =
@@ -93,8 +91,4 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

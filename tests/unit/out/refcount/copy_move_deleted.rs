@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct NoCopy {
@@ -123,10 +119,10 @@ impl VecHolder {
         CxxVector::construct(field_ptr!(this, items), ());
     }
 }
-pub fn bump_1(mut p: Ptr<NoCopy>) {
+pub fn bump_0(mut p: Ptr<NoCopy>) {
     field!(p, v).with_mut(|__v| __v.postfix_inc());
 }
-pub fn bump_ref_2(r: LvalueRef<Immovable>) {
+pub fn bump_ref_1(r: LvalueRef<Immovable>) {
     let r = r.as_pointer();
     field!(r, v).with_mut(|__v| __v.postfix_inc());
 }
@@ -141,7 +137,7 @@ fn main_0() -> i32 {
     assign!(a = RvalueRef(b));
     assert!(({ (*a.borrow()).v } == 1) && ({ (*b.borrow()).v } == 0));
     {
-        bump_1(a.as_pointer())
+        bump_0(a.as_pointer())
     };
     assert!({ (*a.borrow()).v } == 2);
     let p: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::default()));
@@ -156,7 +152,7 @@ fn main_0() -> i32 {
     let im: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::default()));
     (*im.borrow_mut()).v = 4;
     {
-        bump_ref_2(LvalueRef::bind(im.as_pointer()))
+        bump_ref_1(LvalueRef::bind(im.as_pointer()))
     };
     let mut pim: Ptr<Immovable> = im.as_pointer();
     assert!(field!(pim, v).read() == 5);
@@ -178,24 +174,9 @@ fn main_0() -> i32 {
     assert!({ ((*h2.borrow()).items).size() == 0_usize });
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for PrivateCopy {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("PrivateCopy::copy_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

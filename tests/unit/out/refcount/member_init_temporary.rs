@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -51,7 +47,7 @@ impl X___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char___ {
                             (((b).clone()).bind_lvalue_const(),)
                         )
                     );
-                    distance_1(
+                    distance_0(
                         ParameterObject::bind(__tmp_0.as_pointer()),
                         ParameterObject::bind(__tmp_1.as_pointer()),
                     )
@@ -84,7 +80,7 @@ pub struct X_const_char_ptr_ {
 impl X_const_char_ptr_ {
     pub fn constructor_1(this: Ptr<Self>, mut a: Ptr<i8>, mut b: Ptr<i8>) {
         CxxVector::construct(field_ptr!(this, v), (3_usize,));
-        field!(this, n).write(({ distance_2((a).clone(), (b).clone()) }) as i64);
+        field!(this, n).write(({ distance_1((a).clone(), (b).clone()) }) as i64);
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<X_const_char_ptr_>) {
         let _a0 = _a0.as_pointer();
@@ -144,7 +140,7 @@ fn main_0() -> i32 {
     printf!(b"%ld\n", { (*y.borrow()).n });
     0
 }
-pub fn distance_between_3(
+pub fn distance_between_2(
     first: ParameterObject<RandomAccessIterator<i8>>,
     last: ParameterObject<RandomAccessIterator<i8>>,
     _a2: RandomAccessIteratorTag,
@@ -162,7 +158,7 @@ pub fn distance_between_3(
         __r.as_pointer().read()
     };
 }
-pub fn distance_between_4(
+pub fn distance_between_3(
     mut first: Ptr<i8>,
     mut last: Ptr<i8>,
     _a2: RandomAccessIteratorTag,
@@ -170,7 +166,7 @@ pub fn distance_between_4(
     let _a2: Value<RandomAccessIteratorTag> = Rc::new(RefCell::new(_a2));
     return (last - first) as i64 as isize;
 }
-pub fn distance_1(
+pub fn distance_0(
     first: ParameterObject<RandomAccessIterator<i8>>,
     last: ParameterObject<RandomAccessIterator<i8>>,
 ) -> isize {
@@ -194,7 +190,7 @@ pub fn distance_1(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            distance_between_3(
+            distance_between_2(
                 ParameterObject::bind(__tmp_4.as_pointer()),
                 ParameterObject::bind(__tmp_5.as_pointer()),
                 RandomAccessIteratorTag,
@@ -202,22 +198,7 @@ pub fn distance_1(
         };
     };
 }
-pub fn distance_2(mut first: Ptr<i8>, mut last: Ptr<i8>) -> isize {
-    return { distance_between_4(first, last, RandomAccessIteratorTag) };
+pub fn distance_1(mut first: Ptr<i8>, mut last: Ptr<i8>) -> isize {
+    return { distance_between_3(first, last, RandomAccessIteratorTag) };
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

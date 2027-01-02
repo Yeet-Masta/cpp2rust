@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 pub type E = u32;
 pub const E_A: E = 0;
 pub const E_B: E = 1;
@@ -79,7 +75,7 @@ impl Bag {
         CxxVector::construct(field_ptr!(this, items), ());
     }
 }
-pub fn adjacent_arrays_1() {
+pub fn adjacent_arrays_0() {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4])));
     let b: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([5, 6, 7, 8])));
     let mut ia: usize = a.decay().to_int();
@@ -120,7 +116,7 @@ pub fn adjacent_arrays_1() {
     assert!({ pa.to_int() } == { ia });
     assert!((elem!(<Ptr<i32>>::from_int(pa.to_int()), 1).read()) == 2);
 }
-pub fn compare_physical_2() {
+pub fn compare_physical_1() {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4])));
     let b: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([5, 6])));
     let mut ia: usize = a.decay().to_int();
@@ -168,7 +164,7 @@ pub fn compare_physical_2() {
     assert!(null.to_int() == 0_usize);
     assert!((<Ptr<i32>>::from_int(null.to_int())).is_null());
 }
-pub fn order_physical_3() {
+pub fn order_physical_2() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let y: Value<i32> = Rc::new(RefCell::new(2));
     let mut px: Ptr<i32> = x.as_pointer();
@@ -247,7 +243,7 @@ pub fn order_physical_3() {
     assert!(({ (kept).clone() } != { (px).to_any() }) && (!((kept).is_null())));
     assert!(<AnyPtr>::from_int(px.to_int()).reinterpret_cast::<i32>() == px);
 }
-pub fn compare_fields_4() {
+pub fn compare_fields_3() {
     let grids: Value<Box<[Grid]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         <Grid>::default(),
         <Grid>::default(),
@@ -303,7 +299,7 @@ pub fn compare_fields_4() {
         } != { array_field_ptr!(g, cells).offset(1).decay() }
     );
 }
-pub fn over_aligned_5() {
+pub fn over_aligned_4() {
     let c: Value<i8> = Rc::new(RefCell::new('c' as i8));
     assert!((c.as_pointer()).to_int() != 0_usize);
     let w: Value<Box<[Wide]>> = Rc::new(RefCell::new(
@@ -320,7 +316,7 @@ pub fn over_aligned_5() {
     assert!((h.to_int() as u64).wrapping_rem(64usize as u64) == 0_u64);
     h.delete();
 }
-pub fn vector_capacity_6() {
+pub fn vector_capacity_5() {
     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(v, ()));
     CxxVector::reserve(&mut v, 4_usize);
     CxxVector::push_back(&mut v, 1);
@@ -356,7 +352,7 @@ pub fn vector_capacity_6() {
             == 3
     );
 }
-pub fn nested_7() {
+pub fn nested_6() {
     let g: Value<Grid> = Rc::new(RefCell::new(<Grid>::default()));
     let mut ig: usize = (g.as_pointer()).to_int();
     assert!(
@@ -460,7 +456,7 @@ pub fn nested_7() {
         ) == ({ (*(vv).element(1_usize).upgrade().deref()).element(2_usize) })
     );
 }
-pub fn struct_fields_8() {
+pub fn struct_fields_7() {
     let pr: Value<Pair> = Rc::new(RefCell::new(Pair { x: 1, y: 2 }));
     let mut ip: usize = (pr.as_pointer()).to_int();
     assert!(
@@ -478,7 +474,7 @@ pub fn struct_fields_8() {
     assert!(field!(pp, y).read() == 20);
     assert!({ (pp).clone() } == { pr.as_pointer() });
 }
-pub fn heap_9() {
+pub fn heap_8() {
     let mut h: Ptr<i32> = Ptr::alloc_array(Box::<[_]>::from([1, 2, 3]));
     let mut ih: usize = h.to_int();
     elem!(<Ptr<i32>>::from_int(ih), 2).write(9);
@@ -494,7 +490,7 @@ pub fn heap_9() {
         ((back.to_int() as u64).wrapping_sub(::std::mem::size_of::<i64>() as u64)) as usize,
     ));
 }
-pub fn c_strings_10() {
+pub fn c_strings_9() {
     let s: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"hello\0")));
     let mut p: Ptr<i8> = <Ptr<i8>>::from_int(s.decay().to_int());
     assert!((p).to_c_string_iterator().count() == 5_usize);
@@ -542,15 +538,15 @@ pub fn c_strings_10() {
         } == 0
     );
 }
-pub fn half_11(mut x: f64) -> f64 {
+pub fn half_10(mut x: f64) -> f64 {
     return x / 2_f64;
 }
-pub fn bool_to_floating_12() {
+pub fn bool_to_floating_11() {
     let mut b: bool = true;
     let mut d: f64 = b as u8 as f64;
     let mut f: f32 = b as u8 as f32;
     assert!((d == 1_f64) && (f == 1_f32));
-    assert!(((b as u8 as f64) + ({ half_11(b as u8 as f64,) })) == 1.5_f64);
+    assert!(((b as u8 as f64) + ({ half_10(b as u8 as f64,) })) == 1.5_f64);
     b = 0.5_f64 != 0.0;
     assert!(b);
 }
@@ -571,53 +567,38 @@ fn main_0() -> i32 {
     assert!((e as i32) == (E_C as i32));
     assert!((e as i32) == 2);
     {
-        adjacent_arrays_1()
+        adjacent_arrays_0()
     };
     {
-        compare_physical_2()
+        compare_physical_1()
     };
     {
-        order_physical_3()
+        order_physical_2()
     };
     {
-        compare_fields_4()
+        compare_fields_3()
     };
     {
-        over_aligned_5()
+        over_aligned_4()
     };
     {
-        vector_capacity_6()
+        vector_capacity_5()
     };
     {
-        nested_7()
+        nested_6()
     };
     {
-        struct_fields_8()
+        struct_fields_7()
     };
     {
-        heap_9()
+        heap_8()
     };
     {
-        c_strings_10()
+        c_strings_9()
     };
     {
-        bool_to_floating_12()
+        bool_to_floating_11()
     };
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

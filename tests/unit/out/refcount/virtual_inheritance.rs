@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, MoveAssignable)]
@@ -129,7 +125,7 @@ impl Destructible for A {
 #[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[byte_size(64)]
+#[byte_size(96)]
 pub struct B {
     #[offset(0)]
     #[byte_size(8)]
@@ -268,7 +264,7 @@ impl Destructible for B {
 #[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[byte_size(72)]
+#[byte_size(96)]
 pub struct C {
     #[offset(8)]
     #[byte_size(8)]
@@ -436,7 +432,7 @@ impl Destructible for C {
 #[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[byte_size(200)]
+#[byte_size(288)]
 pub struct D {
     #[offset(0)]
     #[byte_size(8)]
@@ -447,12 +443,12 @@ pub struct D {
     #[byte_size(48)]
     pub __vbase: VirtualBase<A>,
     #[offset(56)]
-    #[byte_size(64)]
+    #[byte_size(96)]
     pub __base: B,
-    #[offset(120)]
-    #[byte_size(72)]
+    #[offset(152)]
+    #[byte_size(96)]
     pub __base_1: C,
-    #[offset(192)]
+    #[offset(248)]
     pub d: i32,
 }
 impl D {
@@ -682,7 +678,7 @@ impl Destructible for D {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(264)]
+#[byte_size(384)]
 pub struct E {
     #[offset(0)]
     #[byte_size(8)]
@@ -693,9 +689,9 @@ pub struct E {
     #[byte_size(48)]
     pub __vbase: VirtualBase<A>,
     #[offset(56)]
-    #[byte_size(200)]
+    #[byte_size(288)]
     pub __base: D,
-    #[offset(256)]
+    #[offset(344)]
     pub e: i32,
 }
 impl E {
@@ -928,7 +924,7 @@ impl E {
         field!(this, e).write(5);
     }
 }
-pub fn use_2(a: LvalueRef<A>) -> i32 {
+pub fn use_1(a: LvalueRef<A>) -> i32 {
     let a = a.as_pointer();
     return { { A::f_virtual(LvalueRef::bind((a).clone())) } } + {
         { A::g_virtual(LvalueRef::bind((a).clone())) }
@@ -944,7 +940,7 @@ fn main_0() -> i32 {
         printf!(
             b"\n%d %d\n",
             { (*{ (*b.borrow()).__vbase_ptr.clone() }.upgrade().deref()).a },
-            { use_2(LvalueRef::bind({ (*b.borrow()).__vbase_ptr.clone() }),) }
+            { use_1(LvalueRef::bind({ (*b.borrow()).__vbase_ptr.clone() }),) }
         );
     }
     {
@@ -958,7 +954,7 @@ fn main_0() -> i32 {
             { (*field!(b, __vbase_ptr).cloned().upgrade().deref()).a },
             { (*field!(c, __vbase_ptr).cloned().upgrade().deref()).a },
             field!(a, a).read(),
-            { use_2(LvalueRef::bind({ (*d.borrow()).__vbase_ptr.clone() }),) },
+            { use_1(LvalueRef::bind({ (*d.borrow()).__vbase_ptr.clone() }),) },
             { C::h_virtual(LvalueRef::bind((c).clone()),) }
         );
         field!(field!(b, __vbase_ptr).cloned(), a).write(9);
@@ -991,7 +987,7 @@ fn main_0() -> i32 {
             __p
         })
         .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
-        printf!(b"\n%d\n", { use_2(LvalueRef::bind((p).clone()),) });
+        printf!(b"\n%d\n", { use_1(LvalueRef::bind((p).clone()),) });
         let mut c: Ptr<C> = {
             let __p = (p).clone();
             if __p.is_null() {
@@ -1043,19 +1039,4 @@ fn main_0() -> i32 {
     printf!(b"\n");
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

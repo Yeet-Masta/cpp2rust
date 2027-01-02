@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -77,7 +75,7 @@ impl std_valarray_bool_ {
         return *({
             let _first: *mut bool = (*this).data_;
             let _last: *mut bool = (*this).data_.offset(((*this).size_) as isize);
-            min_element_1(_first, _last)
+            min_element_0(_first, _last)
         });
     }
     pub unsafe fn max(this: LvalueRef<Const<Self>>) -> bool {
@@ -890,7 +888,7 @@ impl std_valarray_int_ {
         return *({
             let _first: *mut i32 = (*this).data_;
             let _last: *mut i32 = (*this).data_.offset(((*this).size_) as isize);
-            min_element_2(_first, _last)
+            min_element_1(_first, _last)
         });
     }
     pub unsafe fn max(this: LvalueRef<Const<Self>>) -> i32 {
@@ -1175,43 +1173,43 @@ impl Destructible for std_valarray_int_ {
         };
     }
 }
-pub unsafe fn begin_3(x: LvalueRef<std_valarray_double_>) -> *mut f64 {
+pub unsafe fn begin_2(x: LvalueRef<std_valarray_double_>) -> *mut f64 {
     let x = x.as_ptr() as *mut std_valarray_double_;
     return std_valarray_double_::cpp2rust_data_65(LvalueRef::bind(&raw mut (*x)));
 }
-pub unsafe fn begin_4(x: LvalueRef<Const<std_valarray_double_>>) -> *const f64 {
+pub unsafe fn begin_3(x: LvalueRef<Const<std_valarray_double_>>) -> *const f64 {
     let x = x.as_ptr() as *const std_valarray_double_;
     return std_valarray_double_::cpp2rust_data_66(LvalueRef::bind(&raw const (*x)));
 }
-pub unsafe fn begin_5(x: LvalueRef<Const<std_valarray_int_>>) -> *const i32 {
+pub unsafe fn begin_4(x: LvalueRef<Const<std_valarray_int_>>) -> *const i32 {
     let x = x.as_ptr() as *const std_valarray_int_;
     return std_valarray_int_::cpp2rust_data_66(LvalueRef::bind(&raw const (*x)));
 }
-pub unsafe fn begin_6(x: LvalueRef<Const<std_valarray_bool_>>) -> *const bool {
+pub unsafe fn begin_5(x: LvalueRef<Const<std_valarray_bool_>>) -> *const bool {
     let x = x.as_ptr() as *const std_valarray_bool_;
     return std_valarray_bool_::cpp2rust_data_66(LvalueRef::bind(&raw const (*x)));
 }
-pub unsafe fn end_7(x: LvalueRef<std_valarray_double_>) -> *mut f64 {
+pub unsafe fn end_6(x: LvalueRef<std_valarray_double_>) -> *mut f64 {
     let x = x.as_ptr() as *mut std_valarray_double_;
     return std_valarray_double_::cpp2rust_data_65(LvalueRef::bind(&raw mut (*x)))
         .offset((std_valarray_double_::size(LvalueRef::bind(&raw const (*x)))) as isize);
 }
-pub unsafe fn end_8(x: LvalueRef<Const<std_valarray_double_>>) -> *const f64 {
+pub unsafe fn end_7(x: LvalueRef<Const<std_valarray_double_>>) -> *const f64 {
     let x = x.as_ptr() as *const std_valarray_double_;
     return std_valarray_double_::cpp2rust_data_66(LvalueRef::bind(&raw const (*x)))
         .offset((std_valarray_double_::size(LvalueRef::bind(&raw const (*x)))) as isize);
 }
-pub unsafe fn end_9(x: LvalueRef<Const<std_valarray_int_>>) -> *const i32 {
+pub unsafe fn end_8(x: LvalueRef<Const<std_valarray_int_>>) -> *const i32 {
     let x = x.as_ptr() as *const std_valarray_int_;
     return std_valarray_int_::cpp2rust_data_66(LvalueRef::bind(&raw const (*x)))
         .offset((std_valarray_int_::size(LvalueRef::bind(&raw const (*x)))) as isize);
 }
-pub unsafe fn end_10(x: LvalueRef<Const<std_valarray_bool_>>) -> *const bool {
+pub unsafe fn end_9(x: LvalueRef<Const<std_valarray_bool_>>) -> *const bool {
     let x = x.as_ptr() as *const std_valarray_bool_;
     return std_valarray_bool_::cpp2rust_data_66(LvalueRef::bind(&raw const (*x)))
         .offset((std_valarray_bool_::size(LvalueRef::bind(&raw const (*x)))) as isize);
 }
-pub unsafe fn operator_eq_11(
+pub unsafe fn operator_eq_10(
     a: LvalueRef<Const<std_slice>>,
     b: LvalueRef<Const<std_slice>>,
 ) -> bool {
@@ -2192,7 +2190,7 @@ impl Default for std_gslice {
         }
     }
 }
-pub unsafe fn operator_mul_12(
+pub unsafe fn operator_mul_11(
     __return: *mut std_valarray_double_,
     a: LvalueRef<Const<std_valarray_double_>>,
     b: LvalueRef<Const<std_valarray_double_>>,
@@ -2232,7 +2230,7 @@ pub unsafe fn operator_mul_12(
     _returned_result.release();
     return;
 }
-pub unsafe fn operator_rem_13(
+pub unsafe fn operator_rem_12(
     __return: *mut std_valarray_int_,
     a: LvalueRef<Const<std_valarray_int_>>,
     b: LvalueRef<Const<i32>>,
@@ -2266,7 +2264,7 @@ pub unsafe fn operator_rem_13(
     _returned_result.release();
     return;
 }
-pub unsafe fn operator_add_14(
+pub unsafe fn operator_add_13(
     __return: *mut std_valarray_double_,
     a: LvalueRef<Const<std_valarray_double_>>,
     b: LvalueRef<Const<std_valarray_double_>>,
@@ -2306,7 +2304,7 @@ pub unsafe fn operator_add_14(
     _returned_result.release();
     return;
 }
-pub unsafe fn operator_add_15(
+pub unsafe fn operator_add_14(
     __return: *mut std_valarray_int_,
     a: LvalueRef<Const<std_valarray_int_>>,
     b: LvalueRef<Const<i32>>,
@@ -2340,7 +2338,7 @@ pub unsafe fn operator_add_15(
     _returned_result.release();
     return;
 }
-pub unsafe fn operator_sub_16(
+pub unsafe fn operator_sub_15(
     __return: *mut std_valarray_int_,
     a: LvalueRef<Const<std_valarray_int_>>,
     b: LvalueRef<Const<std_valarray_int_>>,
@@ -2378,7 +2376,7 @@ pub unsafe fn operator_sub_16(
     _returned_result.release();
     return;
 }
-pub unsafe fn operator_sub_17(
+pub unsafe fn operator_sub_16(
     __return: *mut std_valarray_double_,
     a: LvalueRef<Const<f64>>,
     b: LvalueRef<Const<std_valarray_double_>>,
@@ -2414,7 +2412,7 @@ pub unsafe fn operator_sub_17(
     _returned_result.release();
     return;
 }
-pub unsafe fn operator_shl_18(
+pub unsafe fn operator_shl_17(
     __return: *mut std_valarray_int_,
     a: LvalueRef<Const<std_valarray_int_>>,
     b: LvalueRef<Const<i32>>,
@@ -2448,7 +2446,7 @@ pub unsafe fn operator_shl_18(
     _returned_result.release();
     return;
 }
-pub unsafe fn operator_eq_19(
+pub unsafe fn operator_eq_18(
     __return: *mut std_valarray_bool_,
     a: LvalueRef<Const<std_valarray_int_>>,
     b: LvalueRef<Const<std_valarray_int_>>,
@@ -2486,7 +2484,7 @@ pub unsafe fn operator_eq_19(
     _returned_result.release();
     return;
 }
-pub unsafe fn operator_eq_20(
+pub unsafe fn operator_eq_19(
     __return: *mut std_valarray_bool_,
     a: LvalueRef<Const<std_valarray_double_>>,
     b: LvalueRef<Const<std_valarray_double_>>,
@@ -2526,7 +2524,7 @@ pub unsafe fn operator_eq_20(
     _returned_result.release();
     return;
 }
-pub unsafe fn operator_ne_21(
+pub unsafe fn operator_ne_20(
     __return: *mut std_valarray_bool_,
     a: LvalueRef<Const<std_valarray_double_>>,
     b: LvalueRef<Const<std_valarray_double_>>,
@@ -2566,7 +2564,7 @@ pub unsafe fn operator_ne_21(
     _returned_result.release();
     return;
 }
-pub unsafe fn operator_gt_22(
+pub unsafe fn operator_gt_21(
     __return: *mut std_valarray_bool_,
     a: LvalueRef<Const<std_valarray_int_>>,
     b: LvalueRef<Const<i32>>,
@@ -2600,7 +2598,7 @@ pub unsafe fn operator_gt_22(
     _returned_result.release();
     return;
 }
-pub unsafe fn abs_23(
+pub unsafe fn abs_22(
     __return: *mut std_valarray_double_,
     x: LvalueRef<Const<std_valarray_double_>>,
 ) {
@@ -2634,7 +2632,7 @@ pub unsafe fn abs_23(
     _returned_result.release();
     return;
 }
-pub unsafe fn sqrt_24(
+pub unsafe fn sqrt_23(
     __return: *mut std_valarray_double_,
     x: LvalueRef<Const<std_valarray_double_>>,
 ) {
@@ -2668,7 +2666,7 @@ pub unsafe fn sqrt_24(
     _returned_result.release();
     return;
 }
-pub unsafe fn pow_25(
+pub unsafe fn pow_24(
     __return: *mut std_valarray_double_,
     a: LvalueRef<Const<std_valarray_double_>>,
     b: LvalueRef<Const<f64>>,
@@ -2704,19 +2702,19 @@ pub unsafe fn pow_25(
     _returned_result.release();
     return;
 }
-pub unsafe fn swap_26(a: LvalueRef<std_valarray_double_>, b: LvalueRef<std_valarray_double_>) {
+pub unsafe fn swap_25(a: LvalueRef<std_valarray_double_>, b: LvalueRef<std_valarray_double_>) {
     let a = a.as_ptr() as *mut std_valarray_double_;
     let b = b.as_ptr() as *mut std_valarray_double_;
     std_valarray_double_::swap(LvalueRef::bind(&raw mut (*a)), LvalueRef::bind(b));
 }
-pub unsafe fn show_27(mut n: *const libc::c_char, v: LvalueRef<Const<std_valarray_double_>>) {
+pub unsafe fn show_26(mut n: *const libc::c_char, v: LvalueRef<Const<std_valarray_double_>>) {
     let v = v.as_ptr() as *const std_valarray_double_;
     {
         (*libcc2rs::cout_unsafe()).put_c_str((n) as *const libc::c_char);
     };
     {
-        let mut __begin0: *const f64 = begin_4(LvalueRef::bind(v));
-        let mut __end0: *const f64 = end_8(LvalueRef::bind(v));
+        let mut __begin0: *const f64 = begin_3(LvalueRef::bind(v));
+        let mut __end0: *const f64 = end_7(LvalueRef::bind(v));
         'loop_: for _ in Iterator::new(
             (&mut __begin0).bind_lvalue(),
             (&mut __end0).bind_lvalue_const(),
@@ -2736,14 +2734,14 @@ pub unsafe fn show_27(mut n: *const libc::c_char, v: LvalueRef<Const<std_valarra
         (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
     };
 }
-pub unsafe fn show_28(mut n: *const libc::c_char, v: LvalueRef<Const<std_valarray_int_>>) {
+pub unsafe fn show_27(mut n: *const libc::c_char, v: LvalueRef<Const<std_valarray_int_>>) {
     let v = v.as_ptr() as *const std_valarray_int_;
     {
         (*libcc2rs::cout_unsafe()).put_c_str((n) as *const libc::c_char);
     };
     {
-        let mut __begin0: *const i32 = begin_5(LvalueRef::bind(v));
-        let mut __end0: *const i32 = end_9(LvalueRef::bind(v));
+        let mut __begin0: *const i32 = begin_4(LvalueRef::bind(v));
+        let mut __end0: *const i32 = end_8(LvalueRef::bind(v));
         'loop_: for _ in Iterator::new(
             (&mut __begin0).bind_lvalue(),
             (&mut __end0).bind_lvalue_const(),
@@ -2763,14 +2761,14 @@ pub unsafe fn show_28(mut n: *const libc::c_char, v: LvalueRef<Const<std_valarra
         (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
     };
 }
-pub unsafe fn show_29(mut n: *const libc::c_char, v: LvalueRef<Const<std_valarray_bool_>>) {
+pub unsafe fn show_28(mut n: *const libc::c_char, v: LvalueRef<Const<std_valarray_bool_>>) {
     let v = v.as_ptr() as *const std_valarray_bool_;
     {
         (*libcc2rs::cout_unsafe()).put_c_str((n) as *const libc::c_char);
     };
     {
-        let mut __begin0: *const bool = begin_6(LvalueRef::bind(v));
-        let mut __end0: *const bool = end_10(LvalueRef::bind(v));
+        let mut __begin0: *const bool = begin_5(LvalueRef::bind(v));
+        let mut __end0: *const bool = end_9(LvalueRef::bind(v));
         'loop_: for _ in Iterator::new(
             (&mut __begin0).bind_lvalue(),
             (&mut __end0).bind_lvalue_const(),
@@ -2790,7 +2788,7 @@ pub unsafe fn show_29(mut n: *const libc::c_char, v: LvalueRef<Const<std_valarra
         (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
     };
 }
-pub unsafe fn cube_30(mut x: f64) -> f64 {
+pub unsafe fn cube_29(mut x: f64) -> f64 {
     return ((x) * (x)) * (x);
 }
 #[repr(C)]
@@ -2810,9 +2808,9 @@ impl Matrix {
         (&raw mut (*this).c_).write(c);
         std_valarray_double_::constructor_2(&raw mut (*this).d_, (r).wrapping_mul(c));
         {
-            let _first: *mut f64 = begin_3(LvalueRef::bind(&mut (*this).d_));
-            let _last: *mut f64 = end_7(LvalueRef::bind(&mut (*this).d_));
-            iota_31(_first, _last, 1_f64)
+            let _first: *mut f64 = begin_2(LvalueRef::bind(&mut (*this).d_));
+            let _last: *mut f64 = end_6(LvalueRef::bind(&mut (*this).d_));
+            iota_30(_first, _last, 1_f64)
         };
     }
     pub unsafe fn row(this: LvalueRef<Self>, mut i: usize) -> std_slice_array_double_ {
@@ -2895,7 +2893,7 @@ impl Matrix {
                                         _indices,
                                     )
                                 });
-                                operator_mul_12(
+                                operator_mul_11(
                                     &raw mut __tmp_10,
                                     LvalueRef::bind(&mut __tmp_11),
                                     LvalueRef::bind(v),
@@ -2942,7 +2940,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_12,
                 Matrix::column(LvalueRef::bind(&raw const m), &raw mut __tmp_12, 2_usize,)
             );
-            show_27(c"col".as_ptr(), LvalueRef::bind(&mut __tmp_12))
+            show_26(c"col".as_ptr(), LvalueRef::bind(&mut __tmp_12))
         }
     };
     {
@@ -3000,7 +2998,7 @@ unsafe fn main_0() -> i32 {
             )
         }
     };
-    show_27(
+    show_26(
         c"m".as_ptr(),
         LvalueRef::bind(
             (Matrix::data(LvalueRef::bind(&raw const m))).as_ptr() as *const std_valarray_double_
@@ -3032,7 +3030,7 @@ unsafe fn main_0() -> i32 {
                     LvalueRef::bind(&mut __tmp_22),
                 )
             });
-            show_27(c"mv".as_ptr(), LvalueRef::bind(&mut __tmp_21))
+            show_26(c"mv".as_ptr(), LvalueRef::bind(&mut __tmp_21))
         }
     };
     object!(v, std_valarray_int_, |v| {
@@ -3055,7 +3053,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_27,
                 std_valarray_int_::shift(LvalueRef::bind(&raw const v), &raw mut __tmp_27, 2,)
             );
-            show_28(c"shift".as_ptr(), LvalueRef::bind(&mut __tmp_27))
+            show_27(c"shift".as_ptr(), LvalueRef::bind(&mut __tmp_27))
         }
     };
     {
@@ -3065,7 +3063,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_28,
                 std_valarray_int_::shift(LvalueRef::bind(&raw const v), &raw mut __tmp_28, -2_i32,)
             );
-            show_28(c"shift".as_ptr(), LvalueRef::bind(&mut __tmp_28))
+            show_27(c"shift".as_ptr(), LvalueRef::bind(&mut __tmp_28))
         }
     };
     {
@@ -3075,7 +3073,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_29,
                 std_valarray_int_::cshift(LvalueRef::bind(&raw const v), &raw mut __tmp_29, -1_i32,)
             );
-            show_28(c"cshift".as_ptr(), LvalueRef::bind(&mut __tmp_29))
+            show_27(c"cshift".as_ptr(), LvalueRef::bind(&mut __tmp_29))
         }
     };
     {
@@ -3085,7 +3083,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_30,
                 std_valarray_int_::cshift(LvalueRef::bind(&raw const v), &raw mut __tmp_30, 8,)
             );
-            show_28(c"cshift".as_ptr(), LvalueRef::bind(&mut __tmp_30))
+            show_27(c"cshift".as_ptr(), LvalueRef::bind(&mut __tmp_30))
         }
     };
     {
@@ -3102,7 +3100,7 @@ unsafe fn main_0() -> i32 {
                         temporary!(__tmp_32, {
                             let _a: *const std_valarray_int_ = &v;
                             temporary!(__tmp_33 = 4);
-                            operator_gt_22(
+                            operator_gt_21(
                                 &raw mut __tmp_32,
                                 LvalueRef::bind(_a),
                                 LvalueRef::bind(&mut __tmp_33),
@@ -3119,7 +3117,7 @@ unsafe fn main_0() -> i32 {
             )
         }
     };
-    show_28(c"mask".as_ptr(), LvalueRef::bind(&v));
+    show_27(c"mask".as_ptr(), LvalueRef::bind(&v));
     object!(idx, std_valarray_unsigned_long_, |idx| {
         temporary!(__tmp_36: [ u64 ; 3] = ZeroInitialization::zero_init());
         temporary!(__tmp_35: CxxInitializerList<u64> = ZeroInitialization::zero_init());
@@ -3167,7 +3165,7 @@ unsafe fn main_0() -> i32 {
             )
         }
     };
-    show_28(c"ind".as_ptr(), LvalueRef::bind(&v));
+    show_27(c"ind".as_ptr(), LvalueRef::bind(&v));
     object!(c, std_valarray_int_::constructor_5(LvalueRef::bind(&v)));
     {
         temporary!(__tmp_41: std_valarray_int_ = ZeroInitialization::zero_init());
@@ -3180,7 +3178,7 @@ unsafe fn main_0() -> i32 {
                     LvalueRef::bind(&idx),
                 )
             );
-            show_28(c"cind".as_ptr(), LvalueRef::bind(&mut __tmp_41))
+            show_27(c"cind".as_ptr(), LvalueRef::bind(&mut __tmp_41))
         }
     };
     {
@@ -3198,34 +3196,34 @@ unsafe fn main_0() -> i32 {
                         temporary!(__tmp_45, {
                             let _a: *const std_valarray_int_ = &c;
                             temporary!(__tmp_46 = 1);
-                            operator_shl_18(
+                            operator_shl_17(
                                 &raw mut __tmp_45,
                                 LvalueRef::bind(_a),
                                 LvalueRef::bind(&mut __tmp_46),
                             )
                         });
                         temporary!(__tmp_47 = 7);
-                        operator_rem_13(
+                        operator_rem_12(
                             &raw mut __tmp_44,
                             LvalueRef::bind(&mut __tmp_45),
                             LvalueRef::bind(&mut __tmp_47),
                         )
                     });
                     temporary!(__tmp_48 = 3);
-                    operator_add_15(
+                    operator_add_14(
                         &raw mut __tmp_43,
                         LvalueRef::bind(&mut __tmp_44),
                         LvalueRef::bind(&mut __tmp_48),
                     )
                 });
                 let _b: *const std_valarray_int_ = &c;
-                operator_sub_16(
+                operator_sub_15(
                     &raw mut __tmp_42,
                     LvalueRef::bind(&mut __tmp_43),
                     LvalueRef::bind(_b),
                 )
             });
-            show_28(c"ops".as_ptr(), LvalueRef::bind(&mut __tmp_42))
+            show_27(c"ops".as_ptr(), LvalueRef::bind(&mut __tmp_42))
         }
     };
     {
@@ -3235,7 +3233,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_49,
                 std_valarray_int_::operator_neg(LvalueRef::bind(&raw const c), &raw mut __tmp_49,)
             );
-            show_28(c"neg".as_ptr(), LvalueRef::bind(&mut __tmp_49))
+            show_27(c"neg".as_ptr(), LvalueRef::bind(&mut __tmp_49))
         }
     };
     {
@@ -3248,7 +3246,7 @@ unsafe fn main_0() -> i32 {
                     LvalueRef::bind(
                         &(*(temporary!(__tmp_51, {
                             let _a: *const std_valarray_int_ = &c;
-                            operator_eq_19(
+                            operator_eq_18(
                                 &raw mut __tmp_51,
                                 LvalueRef::bind(_a),
                                 LvalueRef::bind(&v),
@@ -3258,7 +3256,7 @@ unsafe fn main_0() -> i32 {
                     &raw mut __tmp_50,
                 )
             );
-            show_29(c"not".as_ptr(), LvalueRef::bind(&mut __tmp_50))
+            show_28(c"not".as_ptr(), LvalueRef::bind(&mut __tmp_50))
         }
     };
     let mut raw_: [i32; 24] = [0_i32; 24];
@@ -3329,7 +3327,7 @@ unsafe fn main_0() -> i32 {
                     ))
                 )
             );
-            show_28(c"gslice".as_ptr(), LvalueRef::bind(&mut __tmp_58))
+            show_27(c"gslice".as_ptr(), LvalueRef::bind(&mut __tmp_58))
         }
     };
     {
@@ -3405,20 +3403,20 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_67, {
                 temporary!(__tmp_68, {
                     temporary!(__tmp_69 = 2_f64);
-                    pow_25(
+                    pow_24(
                         &raw mut __tmp_68,
                         LvalueRef::bind(&x),
                         LvalueRef::bind(&mut __tmp_69),
                     )
                 });
-                temporary!(__tmp_70, sqrt_24(&raw mut __tmp_70, LvalueRef::bind(&x),));
-                operator_add_14(
+                temporary!(__tmp_70, sqrt_23(&raw mut __tmp_70, LvalueRef::bind(&x),));
+                operator_add_13(
                     &raw mut __tmp_67,
                     LvalueRef::bind(&mut __tmp_68),
                     LvalueRef::bind(&mut __tmp_70),
                 )
             });
-            show_27(c"f".as_ptr(), LvalueRef::bind(&mut __tmp_67))
+            show_26(c"f".as_ptr(), LvalueRef::bind(&mut __tmp_67))
         }
     };
     {
@@ -3429,10 +3427,10 @@ unsafe fn main_0() -> i32 {
                 std_valarray_double_::apply_62(
                     LvalueRef::bind(&raw const x),
                     &raw mut __tmp_71,
-                    Some(cube_30 as unsafe fn(f64) -> f64),
+                    Some(cube_29 as unsafe fn(f64) -> f64),
                 )
             );
-            show_27(c"cube".as_ptr(), LvalueRef::bind(&mut __tmp_71))
+            show_26(c"cube".as_ptr(), LvalueRef::bind(&mut __tmp_71))
         }
     };
     {
@@ -3443,19 +3441,19 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_72, {
                 temporary!(__tmp_73, {
                     temporary!(__tmp_74 = 1_f64);
-                    operator_sub_17(
+                    operator_sub_16(
                         &raw mut __tmp_73,
                         LvalueRef::bind(&mut __tmp_74),
                         LvalueRef::bind(&x),
                     )
                 });
-                abs_23(&raw mut __tmp_72, LvalueRef::bind(&mut __tmp_73))
+                abs_22(&raw mut __tmp_72, LvalueRef::bind(&mut __tmp_73))
             });
-            show_27(c"abs".as_ptr(), LvalueRef::bind(&mut __tmp_72))
+            show_26(c"abs".as_ptr(), LvalueRef::bind(&mut __tmp_72))
         }
     };
     std_valarray_double_::resize(LvalueRef::bind(&raw mut x), 2_usize, 7_f64);
-    show_27(c"resize".as_ptr(), LvalueRef::bind(&x));
+    show_26(c"resize".as_ptr(), LvalueRef::bind(&x));
     object!(
         y,
         std_valarray_double_::constructor_6(RvalueRef::bind(&mut x))
@@ -3477,7 +3475,7 @@ unsafe fn main_0() -> i32 {
             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
-    swap_26(LvalueRef::bind(&mut x), LvalueRef::bind(&mut y));
+    swap_25(LvalueRef::bind(&mut x), LvalueRef::bind(&mut y));
     {
         match ({
             let mut __tmp_78 = { std_valarray_double_::size(LvalueRef::bind(&raw const x)) as u64 };
@@ -3506,7 +3504,7 @@ unsafe fn main_0() -> i32 {
             )
         }
     };
-    show_27(c"y".as_ptr(), LvalueRef::bind(&y));
+    show_26(c"y".as_ptr(), LvalueRef::bind(&y));
     {
         temporary!(__tmp_82: std_valarray_bool_ = ZeroInitialization::zero_init());
         temporary!(__tmp_83: std_valarray_bool_ = ZeroInitialization::zero_init());
@@ -3516,7 +3514,7 @@ unsafe fn main_0() -> i32 {
                     std_valarray_bool_::max(LvalueRef::bind(
                         &(*(temporary!(__tmp_82, {
                             let _a: *const std_valarray_double_ = &x;
-                            operator_eq_20(
+                            operator_eq_19(
                                 &raw mut __tmp_82,
                                 LvalueRef::bind(_a),
                                 LvalueRef::bind(&y),
@@ -3534,7 +3532,7 @@ unsafe fn main_0() -> i32 {
                     (*__tmp_80).put(std_valarray_bool_::min(LvalueRef::bind(
                         &(*(temporary!(__tmp_83, {
                             let _a: *const std_valarray_double_ = &x;
-                            operator_ne_21(
+                            operator_ne_20(
                                 &raw mut __tmp_83,
                                 LvalueRef::bind(_a),
                                 LvalueRef::bind(&y),
@@ -3550,7 +3548,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn min_element_1(mut first: *mut bool, mut last: *mut bool) -> *mut bool {
+pub unsafe fn min_element_0(mut first: *mut bool, mut last: *mut bool) -> *mut bool {
     if (first) == (last) {
         return last;
     }
@@ -3566,7 +3564,7 @@ pub unsafe fn min_element_1(mut first: *mut bool, mut last: *mut bool) -> *mut b
     }
     return result;
 }
-pub unsafe fn min_element_2(mut first: *mut i32, mut last: *mut i32) -> *mut i32 {
+pub unsafe fn min_element_1(mut first: *mut i32, mut last: *mut i32) -> *mut i32 {
     if (first) == (last) {
         return last;
     }
@@ -3582,7 +3580,7 @@ pub unsafe fn min_element_2(mut first: *mut i32, mut last: *mut i32) -> *mut i32
     }
     return result;
 }
-pub unsafe fn iota_31(mut first: *mut f64, mut last: *mut f64, mut value: f64) {
+pub unsafe fn iota_30(mut first: *mut f64, mut last: *mut f64, mut value: f64) {
     'loop_: while (first) != (last) {
         'for_body: {
             (*first) = value;
@@ -3591,8 +3589,6 @@ pub unsafe fn iota_31(mut first: *mut f64, mut last: *mut f64, mut value: f64) {
         first.prefix_inc();
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_valarray_bool_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_valarray_bool_::copy_assign is never defined")
@@ -3613,6 +3609,4 @@ impl MoveAssignable for std_valarray_int_ {
         unreachable!("std_valarray_int_::move_assign is never defined")
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

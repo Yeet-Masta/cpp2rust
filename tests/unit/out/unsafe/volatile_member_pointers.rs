@@ -629,8 +629,6 @@ impl std___cpp2rust_callable_int__X_ptr__int__volatile__int__X_ref__int_ {
         (&raw mut (*this).f_).write((*_a0).f_);
     }
 }
-pub static mut in_place_index_11: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -735,7 +733,7 @@ impl std___cpp2rust_mem_fn_int__X_ptr__int__const_volatile_ {
         );
     }
 }
-pub unsafe fn mem_fn_12(
+pub unsafe fn mem_fn_11(
     mut member: MemberFunctionPointer<Option<unsafe fn(LvalueRef<X>, i32) -> i32>>,
 ) -> std___cpp2rust_mem_fn_int__X_ptr__int__ {
     return {
@@ -744,7 +742,7 @@ pub unsafe fn mem_fn_12(
         __v
     };
 }
-pub unsafe fn mem_fn_13(
+pub unsafe fn mem_fn_12(
     mut member: MemberFunctionPointer<Option<unsafe fn(LvalueRef<X>, i32) -> i32>>,
 ) -> std___cpp2rust_mem_fn_int__X_ptr__int__volatile_ {
     return {
@@ -754,7 +752,7 @@ pub unsafe fn mem_fn_13(
         __v
     };
 }
-pub unsafe fn mem_fn_14(
+pub unsafe fn mem_fn_13(
     mut member: MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<X>>, i32) -> i32>>,
 ) -> std___cpp2rust_mem_fn_int__X_ptr__int__const_volatile_ {
     return {
@@ -794,7 +792,7 @@ impl Default for X {
         unsafe { X { n: 2 } }
     }
 }
-pub unsafe fn call_15(
+pub unsafe fn call_14(
     c: LvalueRef<X>,
     mut f: MemberFunctionPointer<Option<unsafe fn(LvalueRef<X>, i32) -> i32>>,
     mut a: i32,
@@ -825,7 +823,7 @@ unsafe fn main_0() -> i32 {
                 let mut __tmp_3 = {
                     {
                         let __object = &(*(temporary!(
-                            __tmp_4 = mem_fn_12(MemberFunctionPointer::new(Some(
+                            __tmp_4 = mem_fn_11(MemberFunctionPointer::new(Some(
                                 X::func as unsafe fn(LvalueRef<X>, i32) -> i32
                             )),)
                         )));
@@ -844,19 +842,19 @@ unsafe fn main_0() -> i32 {
             } as *mut Stream,)
             {
                 (__tmp_2,) => {
-                    (  * __tmp_2   ).put(   { let __object = & ( * (temporary!(__tmp_6 = mem_fn_13 ( MemberFunctionPointer::new ( Some(X::func_v as unsafe fn(LvalueRef<X >,i32 ,) -> i32 ) ) , ) ) ) ) ; temporary!(__tmp_7 = 2 ); std___cpp2rust_mem_fn_int__X_ptr__int__volatile_ :: operator_call_2_struct_X_ref_int ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut x ) , RvalueRef ::bind ( & mut __tmp_7 ) , ) }    );
+                    (  * __tmp_2   ).put(   { let __object = & ( * (temporary!(__tmp_6 = mem_fn_12 ( MemberFunctionPointer::new ( Some(X::func_v as unsafe fn(LvalueRef<X >,i32 ,) -> i32 ) ) , ) ) ) ) ; temporary!(__tmp_7 = 2 ); std___cpp2rust_mem_fn_int__X_ptr__int__volatile_ :: operator_call_2_struct_X_ref_int ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut x ) , RvalueRef ::bind ( & mut __tmp_7 ) , ) }    );
                     &raw mut (*__tmp_2)
                 }
             } as *mut Stream,)
             {
                 (__tmp_1,) => {
-                    (  * __tmp_1   ).put(   { let __object = & ( * (temporary!(__tmp_8 = mem_fn_14 ( MemberFunctionPointer::new ( Some(X::func_cv as unsafe fn(LvalueRef<Const<X >>,i32 ,) -> i32 ) ) , ) ) ) ) ; temporary!(__tmp_9 = 3 ); std___cpp2rust_mem_fn_int__X_ptr__int__const_volatile_ :: operator_call_2_volatile_struct_X_ref_int ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut vx ) , RvalueRef ::bind ( & mut __tmp_9 ) , ) }    );
+                    (  * __tmp_1   ).put(   { let __object = & ( * (temporary!(__tmp_8 = mem_fn_13 ( MemberFunctionPointer::new ( Some(X::func_cv as unsafe fn(LvalueRef<Const<X >>,i32 ,) -> i32 ) ) , ) ) ) ) ; temporary!(__tmp_9 = 3 ); std___cpp2rust_mem_fn_int__X_ptr__int__const_volatile_ :: operator_call_2_volatile_struct_X_ref_int ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut vx ) , RvalueRef ::bind ( & mut __tmp_9 ) , ) }    );
                     &raw mut (*__tmp_1)
                 }
             } as *mut Stream,)
             {
                 (__tmp_0,) => {
-                    (  * __tmp_0   ).put(   { let __object = & ( * (temporary!(__tmp_10 = mem_fn_13 ( MemberFunctionPointer::new ( Some(X::func_v as unsafe fn(LvalueRef<X >,i32 ,) -> i32 ) ) , ) ) ) ) ; temporary!(__tmp_11 = 4 ); std___cpp2rust_mem_fn_int__X_ptr__int__volatile_ :: operator_call_2_volatile_struct_X_ref_int ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut vx ) , RvalueRef ::bind ( & mut __tmp_11 ) , ) }    );
+                    (  * __tmp_0   ).put(   { let __object = & ( * (temporary!(__tmp_10 = mem_fn_12 ( MemberFunctionPointer::new ( Some(X::func_v as unsafe fn(LvalueRef<X >,i32 ,) -> i32 ) ) , ) ) ) ) ; temporary!(__tmp_11 = 4 ); std___cpp2rust_mem_fn_int__X_ptr__int__volatile_ :: operator_call_2_volatile_struct_X_ref_int ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut vx ) , RvalueRef ::bind ( & mut __tmp_11 ) , ) }    );
                 }
             };
             {
@@ -891,7 +889,7 @@ unsafe fn main_0() -> i32 {
         } as *mut Stream,)
         {
             (__tmp_14,) => {
-                (*__tmp_14).put(call_15(
+                (*__tmp_14).put(call_14(
                     LvalueRef::bind(&mut x),
                     MemberFunctionPointer::new(Some(
                         X::func_v as unsafe fn(LvalueRef<X>, i32) -> i32,
@@ -917,7 +915,7 @@ pub unsafe fn type_info_of_10(mut name: *const libc::c_char) -> LvalueRef<Const<
         std::process::abort();
     }
     {
-        let mut node: *mut Node_16 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_17);
+        let mut node: *mut Node_15 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_16);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -931,29 +929,27 @@ pub unsafe fn type_info_of_10(mut name: *const libc::c_char) -> LvalueRef<Const<
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_17)) = {
-        let __p: *mut Node_16 = Box::leak(Box::new(<Node_16>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_16)) = {
+        let __p: *mut Node_15 = Box::leak(Box::new(<Node_15>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_17));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_16));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_17))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_16))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_16 {
+pub struct Node_15 {
     pub info: std_type_info,
-    pub next: *mut Node_16,
+    pub next: *mut Node_15,
 }
-static mut first_17: std::cell::LazyCell<*mut Node_16> =
+static mut first_16: std::cell::LazyCell<*mut Node_15> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_function_int__X_ref__int__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__X_ref__int__::copy_assign is never defined")
@@ -964,6 +960,4 @@ impl MoveAssignable for std_function_int__X_ref__int__ {
         unreachable!("std_function_int__X_ref__int__::move_assign is never defined")
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_11);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

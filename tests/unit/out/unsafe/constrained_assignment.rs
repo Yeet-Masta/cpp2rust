@@ -15,8 +15,6 @@ use std::rc::Rc;
 pub struct std_in_place_t {
     __empty: EmptyObject,
 }
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -49,13 +47,13 @@ pub struct std_ranges___access__Size {
 pub struct std_ranges___access__Empty {
     __empty: EmptyObject,
 }
-pub static mut begin_1: std::cell::LazyCell<std_ranges___access__Begin> =
+pub static mut begin_0: std::cell::LazyCell<std_ranges___access__Begin> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__Begin>::default() });
-pub static mut end_2: std::cell::LazyCell<std_ranges___access__End> =
+pub static mut end_1: std::cell::LazyCell<std_ranges___access__End> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__End>::default() });
-pub static mut size_3: std::cell::LazyCell<std_ranges___access__Size> =
+pub static mut size_2: std::cell::LazyCell<std_ranges___access__Size> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__Size>::default() });
-pub static mut empty_4: std::cell::LazyCell<std_ranges___access__Empty> =
+pub static mut empty_3: std::cell::LazyCell<std_ranges___access__Empty> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__Empty>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -73,7 +71,7 @@ pub struct std_ranges_view_interface_std_ranges_single_view_S__ {
 pub struct std_ranges___advance_fn {
     __empty: EmptyObject,
 }
-pub static mut advance_5: std::cell::LazyCell<std_ranges___advance_fn> =
+pub static mut advance_4: std::cell::LazyCell<std_ranges___advance_fn> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___advance_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -83,7 +81,7 @@ pub static mut advance_5: std::cell::LazyCell<std_ranges___advance_fn> =
 pub struct std_ranges___prev_fn {
     __empty: EmptyObject,
 }
-pub static mut prev_6: std::cell::LazyCell<std_ranges___prev_fn> =
+pub static mut prev_5: std::cell::LazyCell<std_ranges___prev_fn> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___prev_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -200,12 +198,8 @@ impl std_ranges_views__Single {
         return;
     }
 }
-pub static mut single_7: std::cell::LazyCell<std_ranges_views__Single> =
+pub static mut single_6: std::cell::LazyCell<std_ranges_views__Single> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Single>::default() });
-pub static mut elements_8: std::cell::LazyCell<std_ranges_views__Elements_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Elements_0_>::default() });
-pub static mut elements_9: std::cell::LazyCell<std_ranges_views__Elements_1_> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Elements_1_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -308,7 +302,7 @@ unsafe fn main_0() -> i32 {
     let mut obj: S = <S>::default();
     object!(x, std_ranges_single_view_S_, |x| {
         std_ranges_views__Single::operator_call_1_struct_S_ref(
-            LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut single_7))),
+            LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut single_6))),
             x,
             LvalueRef::bind(&mut obj),
         )
@@ -324,21 +318,12 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_ranges_views__Elements_1_;
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_ranges_views__Elements_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const begin_1);
-    std::cell::LazyCell::force(&*&raw const end_2);
-    std::cell::LazyCell::force(&*&raw const size_3);
-    std::cell::LazyCell::force(&*&raw const empty_4);
-    std::cell::LazyCell::force(&*&raw const advance_5);
-    std::cell::LazyCell::force(&*&raw const prev_6);
-    std::cell::LazyCell::force(&*&raw const single_7);
-    std::cell::LazyCell::force(&*&raw const elements_8);
-    std::cell::LazyCell::force(&*&raw const elements_9);
+    std::cell::LazyCell::force(&*&raw const begin_0);
+    std::cell::LazyCell::force(&*&raw const end_1);
+    std::cell::LazyCell::force(&*&raw const size_2);
+    std::cell::LazyCell::force(&*&raw const empty_3);
+    std::cell::LazyCell::force(&*&raw const advance_4);
+    std::cell::LazyCell::force(&*&raw const prev_5);
+    std::cell::LazyCell::force(&*&raw const single_6);
 }

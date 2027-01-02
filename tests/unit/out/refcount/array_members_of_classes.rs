@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -196,7 +192,7 @@ fn main_0() -> i32 {
         let __s = (Ptr::<i8>::from_string_literal(b"e")).to_c_bytes();
         ((*loc.borrow_mut())[(1) as usize]).replace_chars(0, usize::MAX, &__s);
     };
-    let _ = st_2.with(|_| ());
+    let _ = st_1.with(|_| ());
     let mut p: Ptr<B> = {
         let __n = (2_usize) as usize;
         let __p = Ptr::alloc_array(
@@ -323,7 +319,7 @@ fn main_0() -> i32 {
                     {
                         libcc2rs::cout().with_mut(|__v: &mut Stream| {
                             __v.put_str(&string_bytes(
-                                &(*st_2.with(Value::clone).borrow())[(0) as usize],
+                                &(*st_1.with(Value::clone).borrow())[(0) as usize],
                             ))
                         });
                     }
@@ -359,31 +355,16 @@ fn main_0() -> i32 {
     0
 }
 thread_local!(
-    static st_2: Value<Box<[Vec<i8>]>> = {
+    static st_1: Value<Box<[Vec<i8>]>> = {
         let __static: Value<Box<[Vec<i8>]>> = Rc::new(RefCell::new(
             (0..2).map(|_| vec![0]).collect::<Box<[Vec<i8>]>>(),
         ));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                st_2.with(Value::clone).as_pointer(),
+                st_1.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

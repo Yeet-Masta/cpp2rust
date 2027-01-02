@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn test_1() {
+pub unsafe fn test_0() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -20,7 +18,7 @@ pub unsafe fn test_1() {
     let mut x: i32 = *(v).element(1_usize);
     assert!((x) == (2));
 }
-pub unsafe fn test_2() {
+pub unsafe fn test_1() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -38,7 +36,7 @@ pub unsafe fn test_2() {
     ));
     assert!((((w).size()) == (2_usize)) && ((*(w).element(1_usize)) == (5)));
 }
-pub unsafe fn test_3() {
+pub unsafe fn test_2() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -52,7 +50,7 @@ pub unsafe fn test_3() {
     p.prefix_inc();
     assert!((*p) == (2));
 }
-pub unsafe fn test_4() {
+pub unsafe fn test_3() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -63,7 +61,7 @@ pub unsafe fn test_4() {
     let mut p: *const i32 = (v).data().cast_const();
     assert!(((*p.offset((0) as isize)) == (1)) && ((*p.offset((2) as isize)) == (3)));
 }
-pub unsafe fn test_5() {
+pub unsafe fn test_4() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -77,7 +75,7 @@ pub unsafe fn test_5() {
     (*(v).element(1_usize)) = 9;
     assert!((*r) == (9));
 }
-pub unsafe fn test_6() {
+pub unsafe fn test_5() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -90,7 +88,7 @@ pub unsafe fn test_6() {
     (*(v).element(2_usize)) = 6;
     assert!((*r) == (6));
 }
-pub unsafe fn test_7() {
+pub unsafe fn test_6() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -104,14 +102,14 @@ pub unsafe fn test_7() {
     n.prefix_dec();
     assert!((n) > ((v).size()));
 }
-pub unsafe fn test_8() {
+pub unsafe fn test_7() {
     let mut d: isize = 0_isize;
     d.prefix_dec();
     assert!((d) < (0_isize));
     d = 3_isize;
     assert!((d) == (3_isize));
 }
-pub unsafe fn test_9() {
+pub unsafe fn test_8() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -136,7 +134,7 @@ pub unsafe fn test_9() {
         (&mut ((v).end())).bind_lvalue_const()
     ));
 }
-pub unsafe fn test_10() {
+pub unsafe fn test_9() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -171,6 +169,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
+    test_0();
     test_1();
     test_2();
     test_3();
@@ -180,11 +179,6 @@ unsafe fn main_0() -> i32 {
     test_7();
     test_8();
     test_9();
-    test_10();
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

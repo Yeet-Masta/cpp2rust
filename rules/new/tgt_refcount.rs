@@ -60,11 +60,11 @@ fn f14(a0: usize, a1: &u8) -> AnyPtr {
 }
 
 fn f16(a0: AnyPtr, a1: AnyPtr) {
-    let _ = (a0, a1);
+    let _: (AnyPtr, AnyPtr) = (a0, a1);
 }
 
 fn f17(a0: AnyPtr, a1: AnyPtr) {
-    let _ = (a0, a1);
+    let _: (AnyPtr, AnyPtr) = (a0, a1);
 }
 
 fn f18(a0: AnyPtr, a1: usize, a2: usize) {

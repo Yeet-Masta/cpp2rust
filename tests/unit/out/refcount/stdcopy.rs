@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -126,7 +122,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
                 temporary!(__tmp_3 = Rc::new(RefCell::new((widened).begin())));
-                copy_1(
+                copy_0(
                     __v.as_pointer(),
                     input.decay(),
                     input.decay().offset((3) as isize),
@@ -156,7 +152,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
                 temporary!(__tmp_4 = Rc::new(RefCell::new((constructed).begin())));
-                copy_2(
+                copy_1(
                     __v.as_pointer(),
                     input.decay(),
                     input.decay().offset((3) as isize),
@@ -180,7 +176,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
                 temporary!(__tmp_5 = Rc::new(RefCell::new((floating).begin())));
-                copy_3(
+                copy_2(
                     __v.as_pointer(),
                     wide.decay(),
                     wide.decay().offset((2) as isize),
@@ -204,7 +200,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
                 temporary!(__tmp_6 = Rc::new(RefCell::new((tallies).begin())));
-                copy_4(
+                copy_3(
                     __v.as_pointer(),
                     counters.decay(),
                     counters.decay().offset((2) as isize),
@@ -226,7 +222,7 @@ fn main_0() -> i32 {
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
                 temporary!(__tmp_7 = Rc::new(RefCell::new((tallies).begin())));
-                copy_5(
+                copy_4(
                     __v.as_pointer(),
                     (const_counters).clone(),
                     const_counters.offset((2) as isize),
@@ -242,7 +238,7 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-pub fn copy_1(
+pub fn copy_0(
     __return: Ptr<RandomAccessIterator<i64>>,
     mut first: Ptr<i32>,
     mut last: Ptr<i32>,
@@ -261,7 +257,7 @@ pub fn copy_1(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn copy_2(
+pub fn copy_1(
     __return: Ptr<RandomAccessIterator<Degrees>>,
     mut first: Ptr<i32>,
     mut last: Ptr<i32>,
@@ -285,7 +281,7 @@ pub fn copy_2(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn copy_3(
+pub fn copy_2(
     __return: Ptr<RandomAccessIterator<f64>>,
     mut first: Ptr<i64>,
     mut last: Ptr<i64>,
@@ -304,7 +300,7 @@ pub fn copy_3(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn copy_4(
+pub fn copy_3(
     __return: Ptr<RandomAccessIterator<Tally>>,
     mut first: Ptr<Counter>,
     mut last: Ptr<Counter>,
@@ -326,7 +322,7 @@ pub fn copy_4(
     Constructor::construct(__return.clone(), (((out).clone()).bind_rvalue(),));
     return;
 }
-pub fn copy_5(
+pub fn copy_4(
     __return: Ptr<RandomAccessIterator<Tally>>,
     mut first: Ptr<Counter>,
     mut last: Ptr<Counter>,
@@ -368,19 +364,4 @@ impl Constructor<(RvalueRef<Self>,)> for Degrees {
         __return.write(args.read());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

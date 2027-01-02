@@ -92,7 +92,7 @@ impl Destructible for Base {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(40)]
+#[byte_size(72)]
 pub struct Derived {
     #[offset(0)]
     #[byte_size(8)]

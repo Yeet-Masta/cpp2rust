@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
@@ -60,7 +56,7 @@ impl Chain {
         return RvalueRef::bind((this).clone());
     }
 }
-pub fn consume_1(c: ParameterObject<Chain>) -> i32 {
+pub fn consume_0(c: ParameterObject<Chain>) -> i32 {
     let c = c.as_pointer();
     return field!(c, v).read();
 }
@@ -124,7 +120,7 @@ fn main_0() -> i32 {
                         )
                     )
                 );
-                consume_1(ParameterObject::bind(__tmp_1.as_pointer()))
+                consume_0(ParameterObject::bind(__tmp_1.as_pointer()))
             }) == 21
         )
     };
@@ -135,19 +131,4 @@ fn main_0() -> i32 {
     assert!(({ (*f.borrow()).v } == 31) && ({ (*e.borrow()).v } == 0));
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

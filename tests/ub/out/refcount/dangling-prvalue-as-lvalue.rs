@@ -6,11 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn foo_1(a: LvalueRef<Const<i32>>) -> LvalueRef<Const<i32>> {
+pub fn foo_0(a: LvalueRef<Const<i32>>) -> LvalueRef<Const<i32>> {
     let a = a.const_cast();
     return LvalueRef::bind((a).clone());
 }
@@ -31,7 +27,7 @@ fn main_0() -> i32 {
     let b: Ptr<i32> = {
         temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            foo_1(LvalueRef::bind(
+            foo_0(LvalueRef::bind(
                 (Indirection::indirection(
                     (temporary!(__tmp_0 = Rc::new(RefCell::new((v).begin())))).bind_lvalue_const(),
                 ))
@@ -43,19 +39,4 @@ fn main_0() -> i32 {
     CxxVector::clear(&mut v);
     return b.read();
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

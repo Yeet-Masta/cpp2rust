@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -390,7 +388,7 @@ impl Holder {
         );
     }
 }
-pub unsafe fn same_1(a: LvalueRef<Const<Explicit>>, b: LvalueRef<Const<Explicit>>) -> bool {
+pub unsafe fn same_0(a: LvalueRef<Const<Explicit>>, b: LvalueRef<Const<Explicit>>) -> bool {
     let a = a.as_ptr() as *const Explicit;
     let b = b.as_ptr() as *const Explicit;
     return (((*a).v) == ((*b).v))
@@ -687,23 +685,23 @@ unsafe fn main_0() -> i32 {
     let mut d: Explicit = a.clone();
     let _dtor_d = DestroyGuard::new(&raw mut d);
     assert!(
-        (same_1(LvalueRef::bind(&b), LvalueRef::bind(&a),))
-            && (same_1(LvalueRef::bind(&c), LvalueRef::bind(&a),))
-            && (same_1(LvalueRef::bind(&d), LvalueRef::bind(&a),))
+        (same_0(LvalueRef::bind(&b), LvalueRef::bind(&a),))
+            && (same_0(LvalueRef::bind(&c), LvalueRef::bind(&a),))
+            && (same_0(LvalueRef::bind(&d), LvalueRef::bind(&a),))
     );
     object!(e, Explicit::constructor_1(2));
     object!(f, Explicit::constructor_1(3));
     assign!(e = b);
     assign!(f = RvalueRef(c));
     assert!(
-        (same_1(LvalueRef::bind(&e), LvalueRef::bind(&b),))
-            && (same_1(LvalueRef::bind(&f), LvalueRef::bind(&c),))
+        (same_0(LvalueRef::bind(&e), LvalueRef::bind(&b),))
+            && (same_0(LvalueRef::bind(&f), LvalueRef::bind(&c),))
     );
     object!(g, Explicit::constructor_1(4));
     assign!(g = *((assign!(e = f)).as_ptr() as *mut Explicit));
     assert!(
-        (same_1(LvalueRef::bind(&g), LvalueRef::bind(&f),))
-            && (same_1(LvalueRef::bind(&e), LvalueRef::bind(&f),))
+        (same_0(LvalueRef::bind(&g), LvalueRef::bind(&f),))
+            && (same_0(LvalueRef::bind(&e), LvalueRef::bind(&f),))
     );
     let mut i: Implicit = Implicit {
         v: 5,
@@ -1001,8 +999,4 @@ impl Constructor<(RvalueRef<Self>,)> for Buffer {
         Buffer::constructor_3(__return, RvalueRef::bind(args));
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

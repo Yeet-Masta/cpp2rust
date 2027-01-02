@@ -103,8 +103,6 @@ pub unsafe fn operator_sub_4(
         }) as i64
     } as isize;
 }
-pub static mut in_place_index_6: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -123,7 +121,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_7: bool = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_7 = false);
-            vector_emplace_back_7(LvalueRef::bind(&mut x), RvalueRef::bind(&mut __tmp_7))
+            vector_emplace_back_6(LvalueRef::bind(&mut x), RvalueRef::bind(&mut __tmp_7))
         }
     };
     libc::printf(c"%d ".as_ptr() as *const libc::c_char, (*(r)) as i32);
@@ -173,8 +171,8 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
         )
     ));
-    let mut a : std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = vector_rbegin_8 ( LvalueRef ::bind ( & mut w ) , ) ;
-    object!(b,  std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____  , |b| { temporary!(__tmp_9: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____::constructor_3_1(b, LvalueRef::bind(temporary!(__tmp_9 = vector_rend_9 ( LvalueRef ::bind ( & mut w ) , ) ) ))  });
+    let mut a : std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = vector_rbegin_7 ( LvalueRef ::bind ( & mut w ) , ) ;
+    object!(b,  std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____  , |b| { temporary!(__tmp_9: std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ = ZeroInitialization::zero_init());std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____::constructor_3_1(b, LvalueRef::bind(temporary!(__tmp_9 = vector_rend_8 ( LvalueRef ::bind ( & mut w ) , ) ) ))  });
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
         ({
@@ -277,7 +275,7 @@ pub unsafe fn __normal_iterator_operator_Minus_5(
         }
     };
 }
-pub unsafe fn vector_rbegin_8(
+pub unsafe fn vector_rbegin_7(
     self_: LvalueRef<CxxVector<i32>>,
 ) -> std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____
 {
@@ -291,7 +289,7 @@ pub unsafe fn vector_rbegin_8(
         };
     };
 }
-pub unsafe fn vector_rend_9(
+pub unsafe fn vector_rend_8(
     self_: LvalueRef<CxxVector<i32>>,
 ) -> std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____
 {
@@ -305,7 +303,7 @@ pub unsafe fn vector_rend_9(
         };
     };
 }
-pub unsafe fn vector_emplace_back_7(
+pub unsafe fn vector_emplace_back_6(
     self_: LvalueRef<CxxVector<bool>>,
     args: RvalueRef<bool>,
 ) -> *mut bool {
@@ -314,8 +312,4 @@ pub unsafe fn vector_emplace_back_7(
     CxxVector::push_back((self_).bind_lvalue(), *args);
     return (*self_).back();
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_6);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

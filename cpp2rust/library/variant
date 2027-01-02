@@ -24,10 +24,15 @@
 namespace std _GLIBCXX_VISIBILITY(default) {
 // Has a translation rule.
 [[noreturn]] void __throw_bad_variant_access();
+
+namespace __detail::__variant {
+// Other headers of libstdc++ have specializations of it.
+template <class T> struct _Never_valueless_alt : false_type {};
+} // namespace __detail::__variant
 } // namespace std _GLIBCXX_VISIBILITY(default)
 
 // Not a system header, even if one includes it.
-# 31 "variant"
+# 36 "variant"
 namespace std {
 class bad_variant_access : public exception {
 public:
@@ -126,15 +131,29 @@ struct __cpp2rust_is_in_place<in_place_type_t<T>> : true_type {};
 template <size_t I>
 struct __cpp2rust_is_in_place<in_place_index_t<I>> : true_type {};
 
+// Whether a library class says that an object is made before a variant changes.
+// A class that is derived from it doesn't.
+template <class T, class = void>
+inline constexpr bool __cpp2rust_moves_into_variant =
+    __detail::__variant::_Never_valueless_alt<T>::value;
+template <class T>
+inline constexpr bool __cpp2rust_moves_into_variant<
+    T, void_t<typename T::__cpp2rust_moves_into_variant>> =
+    is_same_v<typename T::__cpp2rust_moves_into_variant, T>;
+
+// Whether an object of type T is made before a variant of Ts changes, which
+// keeps its value if the constructor throws.
+template <class T, class... Ts>
+inline constexpr bool __cpp2rust_is_made_first =
+    is_scalar_v<T> ||
+    (((is_trivially_copyable_v<T> && sizeof(T) <= 256) ||
+      __cpp2rust_moves_into_variant<T>) &&
+     is_nothrow_move_constructible_v<T> &&
+     ((is_move_constructible_v<Ts> && is_move_assignable_v<Ts>) && ...));
+
 // What a special member function takes for its class if the alternatives don't
 // support it, which makes it another function. The implicit one that takes its
 // place is deleted, as that of the alternatives is, or trivial.
-// Whether an object can be made before the variant changes.
-template <class T>
-inline constexpr bool __cpp2rust_is_small =
-    is_trivially_copyable_v<T> && is_move_constructible_v<T> &&
-    sizeof(T) <= 256;
-
 struct __cpp2rust_unusable {
   // Not for an initializer list of a program.
   __cpp2rust_unusable(__cpp2rust_unusable &, __cpp2rust_unusable &);
@@ -383,8 +402,7 @@ public:
   emplace(Args &&...args) {
     using T = typename __cpp2rust_nth<I, Ts...>::type;
     if constexpr (!is_nothrow_constructible_v<T, Args...> &&
-                  __cpp2rust_is_small<T>) {
-      // The variant keeps its value if the constructor throws.
+                  __cpp2rust_is_made_first<T, Ts...>) {
       T value(std::forward<Args>(args)...);
       __reset();
       __construct<I>(std::move(value));
@@ -404,7 +422,7 @@ public:
     using T = typename __cpp2rust_nth<I, Ts...>::type;
     if constexpr (!is_nothrow_constructible_v<T, initializer_list<U> &,
                                               Args...> &&
-                  __cpp2rust_is_small<T>) {
+                  __cpp2rust_is_made_first<T, Ts...>) {
       T value(list, std::forward<Args>(args)...);
       __reset();
       __construct<I>(std::move(value));

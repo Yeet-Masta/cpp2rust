@@ -51,6 +51,11 @@ GetPrototype(const clang::FunctionDecl *function);
 
 bool IsGlobalVar(const clang::VarDecl *decl);
 
+// Whether the variable is a constant of a class of the library that isn't
+// translated, such as std::integral_constant<int, 1>::value. It is declared if
+// the program refers to it.
+bool IsLibraryConstant(const clang::VarDecl *decl);
+
 bool IsGlobalVar(const clang::Expr *expr);
 
 bool IsRustConstEvaluableExpr(const clang::Expr *expr);
@@ -109,6 +114,10 @@ const clang::CXXBaseSpecifier *GetBaseOfField(const clang::FieldDecl *field);
 // storage of the complete object that the object is a base of.
 std::vector<clang::FieldDecl *>
 GetVirtualBaseFields(const clang::CXXRecordDecl *decl);
+
+// Whether objects of a class have the virtual bases of a class more than once,
+// unlike in C++, as each such class has storage for them.
+bool HasStorageOfVirtualBases(const clang::CXXRecordDecl *record);
 
 // The pointer to the virtual base that field holds, or null for other fields.
 clang::FieldDecl *GetVirtualBasePointer(const clang::FieldDecl *field);
@@ -715,6 +724,10 @@ MakeDefaultConstructExpr(clang::ASTContext &ctx,
                          clang::CXXConstructorDecl *ctor);
 
 bool IsPlacementNew(const clang::CXXNewExpr *expr);
+
+// The initializer of a new expression. That of an array is a list, if it is a
+// string or in parentheses.
+clang::Expr *GetNewInitializer(clang::ASTContext &ctx, clang::CXXNewExpr *expr);
 
 clang::CXXConstructExpr *GetArrayNewElementConstruct(clang::ASTContext &ctx,
                                                      clang::CXXNewExpr *expr);

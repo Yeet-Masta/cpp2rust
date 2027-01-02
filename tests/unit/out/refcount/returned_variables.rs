@@ -1036,7 +1036,7 @@ impl Destructible for VB {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(32)]
+#[byte_size(64)]
 pub struct VD {
     #[offset(0)]
     #[byte_size(8)]
@@ -1204,7 +1204,7 @@ impl VD {
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(72)]
+#[byte_size(136)]
 pub struct VE {
     #[offset(0)]
     #[byte_size(8)]
@@ -1218,9 +1218,9 @@ pub struct VE {
     #[byte_size(8)]
     pub __base: Other,
     #[offset(32)]
-    #[byte_size(32)]
+    #[byte_size(64)]
     pub __base_1: VD,
-    #[offset(64)]
+    #[offset(96)]
     pub e: i32,
 }
 impl VE {
@@ -1617,11 +1617,7 @@ fn main_0() -> i32 {
 thread_local!(
     static l3_13: Value<i32> = Rc::new(RefCell::new(6 as i32));
 );
-thread_local!(
-    pub static in_place_index_15: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn throwing___throw_bad_alloc_16() {
+pub fn throwing___throw_bad_alloc_15() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
@@ -1637,7 +1633,7 @@ pub fn throwing___throw_bad_alloc_16() {
         ],
     );
 }
-pub fn throwing___throw_bad_array_new_length_17() {
+pub fn throwing___throw_bad_array_new_length_16() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
@@ -1659,33 +1655,19 @@ pub fn throwing___throw_bad_array_new_length_17() {
 pub fn checked_array_size_14(mut n: usize) -> usize {
     if n > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize) {
         {
-            throwing___throw_bad_array_new_length_17()
+            throwing___throw_bad_array_new_length_16()
         };
     }
     if ((n as u64).wrapping_mul(::std::mem::size_of::<i32>() as u64) >> 47) != 0_u64 {
         {
-            throwing___throw_bad_alloc_16()
+            throwing___throw_bad_alloc_15()
         };
     }
     return n;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());
     let _ = g1_10.with(|_| ());
     let _ = g2_11.with(|_| ());
     let _ = g3_12.with(|_| ());
-    let _ = in_place_index_15.with(|_| ());
 }

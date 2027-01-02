@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -39,20 +35,20 @@ impl Vec_Noisy__std_allocator_Noisy__ {
                 1_usize
             };
             let mut q: Ptr<Noisy> =
-                { allocator_traits_allocate_1(LvalueRef::bind(field_ptr!(this, a)), k) };
+                { allocator_traits_allocate_0(LvalueRef::bind(field_ptr!(this, a)), k) };
             {
                 let mut i: usize = 0_usize;
                 'loop_: while i < field!(this, n).read() {
                     'for_body: {
                         {
-                            allocator_traits_construct_2(
+                            allocator_traits_construct_1(
                                 LvalueRef::bind(field_ptr!(this, a)),
                                 q.offset((i) as isize),
                                 RvalueRef::bind(field!(this, d).cloned().offset((i) as isize)),
                             )
                         };
                         {
-                            allocator_traits_destroy_3(
+                            allocator_traits_destroy_2(
                                 LvalueRef::bind(field_ptr!(this, a)),
                                 field!(this, d).cloned().offset((i) as isize),
                             )
@@ -63,7 +59,7 @@ impl Vec_Noisy__std_allocator_Noisy__ {
             }
             if !(field!(this, d).cloned()).is_null() {
                 {
-                    allocator_traits_deallocate_4(
+                    allocator_traits_deallocate_3(
                         LvalueRef::bind(field_ptr!(this, a)),
                         field!(this, d).cloned(),
                         field!(this, c).read(),
@@ -74,7 +70,7 @@ impl Vec_Noisy__std_allocator_Noisy__ {
             field!(this, c).write(k);
         }
         ({
-            allocator_traits_construct_5(
+            allocator_traits_construct_4(
                 LvalueRef::bind(field_ptr!(this, a)),
                 field!(this, d)
                     .cloned()
@@ -108,7 +104,7 @@ impl Destructible for Vec_Noisy__std_allocator_Noisy__ {
             'loop_: while i < field!(this, n).read() {
                 'for_body: {
                     {
-                        allocator_traits_destroy_3(
+                        allocator_traits_destroy_2(
                             LvalueRef::bind(field_ptr!(this, a)),
                             field!(this, d).cloned().offset((i) as isize),
                         )
@@ -119,7 +115,7 @@ impl Destructible for Vec_Noisy__std_allocator_Noisy__ {
         }
         if !(field!(this, d).cloned()).is_null() {
             {
-                allocator_traits_deallocate_4(
+                allocator_traits_deallocate_3(
                     LvalueRef::bind(field_ptr!(this, a)),
                     field!(this, d).cloned(),
                     field!(this, c).read(),
@@ -151,27 +147,27 @@ pub struct Vec_std_basic_string_char__std_char_traits_char___std_allocator_char_
 impl Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ { pub fn push ( this: LvalueRef<Self> , v: LvalueRef<Const<Vec<i8> >>, ) { let this = this.as_pointer(); let v = v.const_cast(); if   field!(this , n).read() == field!(this , c).read()   { let mut k : usize = if   field!(this , c).read() != 0   { ( 2_usize ) . wrapping_mul ( field!(this , c).read() ) } else { 1_usize } ;
 ;
 ;
-let mut q : Ptr< Vec<i8> > =   { allocator_traits_allocate_6 ( LvalueRef ::bind ( field_ptr!(this , a) ) , k , ) }   ;
+let mut q : Ptr< Vec<i8> > =   { allocator_traits_allocate_5 ( LvalueRef ::bind ( field_ptr!(this , a) ) , k , ) }   ;
 ;
 ;
 { let mut i : usize = 0_usize ;
 ;
 ;
-'loop_: while   i < field!(this , n).read()   { 'for_body: {   { allocator_traits_construct_7 ( LvalueRef ::bind ( field_ptr!(this , a) ) , q . offset ( ( i ) as isize ) , RvalueRef ::bind ( field!(this , d).cloned() . offset ( ( i ) as isize ) ) , ) }   ;
-  { allocator_traits_destroy_8 ( LvalueRef ::bind ( field_ptr!(this , a) ) , field!(this , d).cloned() . offset ( ( i ) as isize ) , ) }   ;
+'loop_: while   i < field!(this , n).read()   { 'for_body: {   { allocator_traits_construct_6 ( LvalueRef ::bind ( field_ptr!(this , a) ) , q . offset ( ( i ) as isize ) , RvalueRef ::bind ( field!(this , d).cloned() . offset ( ( i ) as isize ) ) , ) }   ;
+  { allocator_traits_destroy_7 ( LvalueRef ::bind ( field_ptr!(this , a) ) , field!(this , d).cloned() . offset ( ( i ) as isize ) , ) }   ;
 } i . postfix_inc () ;
-} } if ! ( field!(this , d).cloned() ).is_null() {   { allocator_traits_deallocate_9 ( LvalueRef ::bind ( field_ptr!(this , a) ) , field!(this , d).cloned() , field!(this , c).read() , ) }   ;
+} } if ! ( field!(this , d).cloned() ).is_null() {   { allocator_traits_deallocate_8 ( LvalueRef ::bind ( field_ptr!(this , a) ) , field!(this , d).cloned() , field!(this , c).read() , ) }   ;
 } field!(this , d) .write( (q ).clone() ) ;
 field!(this , c) .write( k ) ;
-} ( { allocator_traits_construct_10 ( LvalueRef ::bind ( field_ptr!(this , a) ) , field!(this , d).cloned() . offset ( ( field!(this , n).read() ) as isize ) , LvalueRef ::bind ( (v ).clone() ) , ) } ) ;
+} ( { allocator_traits_construct_9 ( LvalueRef ::bind ( field_ptr!(this , a) ) , field!(this , d).cloned() . offset ( ( field!(this , n).read() ) as isize ) , LvalueRef ::bind ( (v ).clone() ) , ) } ) ;
 field!(this , n) .with_mut(|__v| { __v. prefix_inc (); }) ;
 } pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, a).write(CxxAllocator::zero_init() ); field!(this, d).write(Ptr::<Vec<i8>>::null() ); field!(this, n).write(0_usize ); field!(this, c).write(0_usize ); } }
 impl Destructible for Vec_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); { let mut i : usize = 0_usize ;
 ;
 ;
-'loop_: while   i < field!(this , n).read()   { 'for_body: {   { allocator_traits_destroy_8 ( LvalueRef ::bind ( field_ptr!(this , a) ) , field!(this , d).cloned() . offset ( ( i ) as isize ) , ) }   ;
+'loop_: while   i < field!(this , n).read()   { 'for_body: {   { allocator_traits_destroy_7 ( LvalueRef ::bind ( field_ptr!(this , a) ) , field!(this , d).cloned() . offset ( ( i ) as isize ) , ) }   ;
 } i . postfix_inc () ;
-} } if ! ( field!(this , d).cloned() ).is_null() {   { allocator_traits_deallocate_9 ( LvalueRef ::bind ( field_ptr!(this , a) ) , field!(this , d).cloned() , field!(this , c).read() , ) }   ;
+} } if ! ( field!(this , d).cloned() ).is_null() {   { allocator_traits_deallocate_8 ( LvalueRef ::bind ( field_ptr!(this , a) ) , field!(this , d).cloned() , field!(this , c).read() , ) }   ;
 } Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, a)));
 } }
 #[derive(TypeTraits)]
@@ -301,7 +297,7 @@ fn main_0() -> i32 {
     );
     0
 }
-pub fn allocator_traits_allocate_1(
+pub fn allocator_traits_allocate_0(
     allocator: LvalueRef<CxxAllocator<Noisy>>,
     mut size: usize,
 ) -> Ptr<Noisy> {
@@ -311,7 +307,7 @@ pub fn allocator_traits_allocate_1(
         size,
     );
 }
-pub fn allocator_traits_allocate_6(
+pub fn allocator_traits_allocate_5(
     allocator: LvalueRef<CxxAllocator<Vec<i8>>>,
     mut size: usize,
 ) -> Ptr<Vec<i8>> {
@@ -321,7 +317,7 @@ pub fn allocator_traits_allocate_6(
         size,
     );
 }
-pub fn allocator_traits_deallocate_4(
+pub fn allocator_traits_deallocate_3(
     allocator: LvalueRef<CxxAllocator<Noisy>>,
     mut pointer: Ptr<Noisy>,
     mut size: usize,
@@ -333,7 +329,7 @@ pub fn allocator_traits_deallocate_4(
         size,
     );
 }
-pub fn allocator_traits_deallocate_9(
+pub fn allocator_traits_deallocate_8(
     allocator: LvalueRef<CxxAllocator<Vec<i8>>>,
     mut pointer: Ptr<Vec<i8>>,
     mut size: usize,
@@ -345,7 +341,7 @@ pub fn allocator_traits_deallocate_9(
         size,
     );
 }
-pub fn __allocator_construct_11(
+pub fn __allocator_construct_10(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<Noisy>>,
     mut object: Ptr<Noisy>,
@@ -359,7 +355,7 @@ pub fn __allocator_construct_11(
         __p
     };
 }
-pub fn __allocator_construct_12(
+pub fn __allocator_construct_11(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<Noisy>>,
     mut object: Ptr<Noisy>,
@@ -373,7 +369,7 @@ pub fn __allocator_construct_12(
         __p
     };
 }
-pub fn __allocator_construct_13(
+pub fn __allocator_construct_12(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<Vec<i8>>>,
     mut object: Ptr<Vec<i8>>,
@@ -387,7 +383,7 @@ pub fn __allocator_construct_13(
         __p
     };
 }
-pub fn __allocator_construct_14(
+pub fn __allocator_construct_13(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<Vec<i8>>>,
     mut object: Ptr<Vec<i8>>,
@@ -401,7 +397,7 @@ pub fn __allocator_construct_14(
         __p
     };
 }
-pub fn allocator_traits_construct_5(
+pub fn allocator_traits_construct_4(
     allocator: LvalueRef<CxxAllocator<Noisy>>,
     mut object: Ptr<Noisy>,
     args: LvalueRef<Const<Noisy>>,
@@ -409,7 +405,7 @@ pub fn allocator_traits_construct_5(
     let allocator = allocator.as_pointer();
     let args = args.const_cast();
     {
-        __allocator_construct_11(
+        __allocator_construct_10(
             0_i64,
             LvalueRef::bind((allocator).clone()),
             (object).clone(),
@@ -417,7 +413,7 @@ pub fn allocator_traits_construct_5(
         )
     };
 }
-pub fn allocator_traits_construct_2(
+pub fn allocator_traits_construct_1(
     allocator: LvalueRef<CxxAllocator<Noisy>>,
     mut object: Ptr<Noisy>,
     args: RvalueRef<Noisy>,
@@ -425,7 +421,7 @@ pub fn allocator_traits_construct_2(
     let allocator = allocator.as_pointer();
     let args = args.as_pointer();
     {
-        __allocator_construct_12(
+        __allocator_construct_11(
             0_i64,
             LvalueRef::bind((allocator).clone()),
             (object).clone(),
@@ -433,7 +429,7 @@ pub fn allocator_traits_construct_2(
         )
     };
 }
-pub fn allocator_traits_construct_10(
+pub fn allocator_traits_construct_9(
     allocator: LvalueRef<CxxAllocator<Vec<i8>>>,
     mut object: Ptr<Vec<i8>>,
     args: LvalueRef<Const<Vec<i8>>>,
@@ -441,7 +437,7 @@ pub fn allocator_traits_construct_10(
     let allocator = allocator.as_pointer();
     let args = args.const_cast();
     {
-        __allocator_construct_13(
+        __allocator_construct_12(
             0_i64,
             LvalueRef::bind((allocator).clone()),
             (object).clone(),
@@ -449,7 +445,7 @@ pub fn allocator_traits_construct_10(
         )
     };
 }
-pub fn allocator_traits_construct_7(
+pub fn allocator_traits_construct_6(
     allocator: LvalueRef<CxxAllocator<Vec<i8>>>,
     mut object: Ptr<Vec<i8>>,
     args: RvalueRef<Vec<i8>>,
@@ -457,7 +453,7 @@ pub fn allocator_traits_construct_7(
     let allocator = allocator.as_pointer();
     let args = args.as_pointer();
     {
-        __allocator_construct_14(
+        __allocator_construct_13(
             0_i64,
             LvalueRef::bind((allocator).clone()),
             (object).clone(),
@@ -465,7 +461,7 @@ pub fn allocator_traits_construct_7(
         )
     };
 }
-pub fn __allocator_destroy_15(
+pub fn __allocator_destroy_14(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<Noisy>>,
     mut object: Ptr<Noisy>,
@@ -475,7 +471,7 @@ pub fn __allocator_destroy_15(
         <Noisy as Destructible>::destroy(LvalueRef::bind((object).clone()))
     };
 }
-pub fn __allocator_destroy_16(
+pub fn __allocator_destroy_15(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<Vec<i8>>>,
     mut object: Ptr<Vec<i8>>,
@@ -483,9 +479,22 @@ pub fn __allocator_destroy_16(
     let _a1 = _a1.as_pointer();
     Destructible::destroy(ReferenceBinding::bind_lvalue((object).clone()));
 }
-pub fn allocator_traits_destroy_3(
+pub fn allocator_traits_destroy_2(
     allocator: LvalueRef<CxxAllocator<Noisy>>,
     mut object: Ptr<Noisy>,
+) {
+    let allocator = allocator.as_pointer();
+    {
+        __allocator_destroy_14(
+            0_i64,
+            LvalueRef::bind((allocator).clone()),
+            (object).clone(),
+        )
+    };
+}
+pub fn allocator_traits_destroy_7(
+    allocator: LvalueRef<CxxAllocator<Vec<i8>>>,
+    mut object: Ptr<Vec<i8>>,
 ) {
     let allocator = allocator.as_pointer();
     {
@@ -496,32 +505,4 @@ pub fn allocator_traits_destroy_3(
         )
     };
 }
-pub fn allocator_traits_destroy_8(
-    allocator: LvalueRef<CxxAllocator<Vec<i8>>>,
-    mut object: Ptr<Vec<i8>>,
-) {
-    let allocator = allocator.as_pointer();
-    {
-        __allocator_destroy_16(
-            0_i64,
-            LvalueRef::bind((allocator).clone()),
-            (object).clone(),
-        )
-    };
-}
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

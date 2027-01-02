@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -31,7 +27,7 @@ impl Default for Foo {
         { Foo { v: 0_i32, w: 7 } }
     }
 }
-pub fn test_1() {
+pub fn test_0() {
     object!(mut v, CxxVector<Foo>, |v| CxxVector::construct(
         v,
         (1_usize,)
@@ -88,7 +84,7 @@ impl MoveAssignable for p18_copy_insertable_only_Fixed {
         this
     }
 }
-pub fn test_2() {
+pub fn test_1() {
     object!(v, CxxVector<p18_copy_insertable_only_Fixed>, |v| {
         CxxVector::construct(
             v.clone(),
@@ -141,10 +137,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        test_1()
+        test_0()
     };
     {
-        test_2()
+        test_1()
     };
     return 0;
 }
@@ -175,19 +171,4 @@ impl Constructor<(RvalueRef<Self>,)> for p18_copy_insertable_only_Fixed {
         __return.write((*args.upgrade().deref()).clone());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -224,7 +222,7 @@ return LvalueRef ::bind ( & mut ( * this ) ) ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 impl IteratorTraits for std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ { type DifferenceType = i64 ; type ValueType = u32 ; type Pointer = *const u32 ; type Reference = LvalueRef<Const<u32 >>; type IteratorCategory = RandomAccessIteratorTag ; }
-pub unsafe fn operator_eq_1(
+pub unsafe fn operator_eq_0(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ >>,
 ) -> bool {
@@ -383,26 +381,26 @@ impl Default for std___cpp2rust_tuple_elements_4_ {
 pub struct std___cpp2rust_elements_tag {
     __empty: EmptyObject,
 }
-pub unsafe fn __cpp2rust_element_2(
+pub unsafe fn __cpp2rust_element_1(
     elements: LvalueRef<std___cpp2rust_tuple_elements_3__char_>,
 ) -> LvalueRef<libc::c_char> {
     let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_3__char_;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_3(
+pub unsafe fn __cpp2rust_element_2(
     elements: LvalueRef<std___cpp2rust_tuple_elements_2__double__char_>,
 ) -> LvalueRef<f64> {
     let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_2__double__char_;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_4(
+pub unsafe fn __cpp2rust_element_3(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_>,
 ) -> LvalueRef<*const libc::c_char> {
     let elements =
         elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__const_char_ptr__double__char_;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_5(
+pub unsafe fn __cpp2rust_element_4(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_ptr()
@@ -455,38 +453,38 @@ pub struct std_tuple_int__const_char_ptr__double__char__unusable {
 pub struct std_tuple_int__const_char_ptr__double__char_ {
     pub __elements: std___cpp2rust_tuple_elements_0__int__const_char_ptr__double__char_,
 }
-pub unsafe fn get_6(
+pub unsafe fn get_5(
     t: LvalueRef<std_tuple_int__const_char_ptr__double__char_>,
 ) -> LvalueRef<libc::c_char> {
     let t = t.as_ptr() as *mut std_tuple_int__const_char_ptr__double__char_;
     return LvalueRef::bind(
-        (__cpp2rust_element_2(LvalueRef::bind(&mut (*t).__elements.__base.__base.__base))).as_ptr()
+        (__cpp2rust_element_1(LvalueRef::bind(&mut (*t).__elements.__base.__base.__base))).as_ptr()
             as *mut libc::c_char,
     );
 }
-pub unsafe fn get_7(t: LvalueRef<std_tuple_int__const_char_ptr__double__char_>) -> LvalueRef<f64> {
+pub unsafe fn get_6(t: LvalueRef<std_tuple_int__const_char_ptr__double__char_>) -> LvalueRef<f64> {
     let t = t.as_ptr() as *mut std_tuple_int__const_char_ptr__double__char_;
     return LvalueRef::bind(
-        (__cpp2rust_element_3(LvalueRef::bind(&mut (*t).__elements.__base.__base))).as_ptr()
+        (__cpp2rust_element_2(LvalueRef::bind(&mut (*t).__elements.__base.__base))).as_ptr()
             as *mut f64,
     );
 }
-pub unsafe fn get_8(
+pub unsafe fn get_7(
     t: LvalueRef<std_tuple_int__const_char_ptr__double__char_>,
 ) -> LvalueRef<*const libc::c_char> {
     let t = t.as_ptr() as *mut std_tuple_int__const_char_ptr__double__char_;
     return LvalueRef::bind(
-        (__cpp2rust_element_4(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
+        (__cpp2rust_element_3(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
             as *mut *const libc::c_char,
     );
 }
-pub unsafe fn get_9(t: LvalueRef<std_tuple_int__const_char_ptr__double__char_>) -> LvalueRef<i32> {
+pub unsafe fn get_8(t: LvalueRef<std_tuple_int__const_char_ptr__double__char_>) -> LvalueRef<i32> {
     let t = t.as_ptr() as *mut std_tuple_int__const_char_ptr__double__char_;
     return LvalueRef::bind(
-        (__cpp2rust_element_5(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32,
+        (__cpp2rust_element_4(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32,
     );
 }
-pub unsafe fn make_tuple_10(
+pub unsafe fn make_tuple_9(
     values_0: RvalueRef<i32>,
     values_1: *const [libc::c_char; 4],
     values_2: RvalueRef<f64>,
@@ -947,7 +945,7 @@ impl Destructible for std_unique_ptr_SList_std_basic_string_char__std_char_trait
 impl MoveAssignable for std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ { unsafe fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ >, ) -> LvalueRef<std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__ > { let _noexcept = ::libcc2rs::NoExcept::new(); let this =  this.as_ptr() as *mut std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__  ; let other =  other.as_ptr() as *mut std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__  ;   { let __object = &raw mut ( * this ) . data_ ; let _p: *mut SList_std_basic_string_char___Node  = std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__::release ( LvalueRef::bind(&raw mut ( * other ) ) , ) ; let _arg1: *mut std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_  = & mut ( * other ) . data_ ; std___unique_ptr_data_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node_ptr__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node___true_::__assign_8_struct_SList_class_std_basic_string_char____Node_ptr_struct_std_default_delete_struct_SList_class_std_basic_string_char____Node__1 ( LvalueRef::bind(__object) , _p , LvalueRef ::bind ( _arg1 ) , ) }   ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-pub unsafe fn make_unique_12(
+pub unsafe fn make_unique_11(
     __return: *mut std_unique_ptr_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__std_default_delete_SList_std_basic_string_char__std_char_traits_char___std_allocator_char____Node__,
     args: RvalueRef<SList_std_basic_string_char___Node>,
 ) {
@@ -973,7 +971,7 @@ impl SmallVec_Tracker__2_ {
     unsafe fn grow(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut SmallVec_Tracker__2_;
         let mut c: usize = ((*this).c_).wrapping_mul(2_usize);
-        let mut p: *mut Tracker = throwing_operator_New_13(
+        let mut p: *mut Tracker = throwing_operator_New_12(
             (c as u64).wrapping_mul(::std::mem::size_of::<Tracker>() as u64) as usize,
         ) as *mut Tracker;
         {
@@ -1199,7 +1197,7 @@ impl SList_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
                             }
                         });
                     });
-                    make_unique_12(&raw mut __tmp_2, RvalueRef::bind(&mut __tmp_3))
+                    make_unique_11(&raw mut __tmp_2, RvalueRef::bind(&mut __tmp_3))
                 });
                 assign!((*this).h_ = RvalueRef(__tmp_2))
             }
@@ -1289,7 +1287,7 @@ pub struct TypeList_int__char_ {
 pub struct Map_TypeList_int_ref__char_ref___std_remove_reference_ {
     __empty: EmptyObject,
 }
-pub unsafe fn eachImpl_16(
+pub unsafe fn eachImpl_15(
     t: RvalueRef<std_tuple_int__const_char_ptr__double__char_>,
     f: RvalueRef<FnPtr<Generic>>,
     mut _a2: std_integer_sequence_unsigned_long__0__1__2__3_,
@@ -1299,37 +1297,37 @@ pub unsafe fn eachImpl_16(
     {
         (*f).spec::<fn(usize, LvalueRef<Const<i32>>)>(3).call(
             0_u64 as usize,
-            LvalueRef::bind((get_9(LvalueRef::bind(t))).as_ptr() as *mut i32),
+            LvalueRef::bind((get_8(LvalueRef::bind(t))).as_ptr() as *mut i32),
         );
         {
             (*f).spec::<fn(usize, LvalueRef<Const<*const libc::c_char>>)>(2)
                 .call(
                     1_u64 as usize,
                     LvalueRef::bind(
-                        (get_8(LvalueRef::bind(t))).as_ptr() as *mut *const libc::c_char
+                        (get_7(LvalueRef::bind(t))).as_ptr() as *mut *const libc::c_char
                     ),
                 );
             {
                 (*f).spec::<fn(usize, LvalueRef<Const<f64>>)>(1).call(
                     2_u64 as usize,
-                    LvalueRef::bind((get_7(LvalueRef::bind(t))).as_ptr() as *mut f64),
+                    LvalueRef::bind((get_6(LvalueRef::bind(t))).as_ptr() as *mut f64),
                 );
                 (*f).spec::<fn(usize, LvalueRef<Const<libc::c_char>>)>(0)
                     .call(
                         3_u64 as usize,
-                        LvalueRef::bind((get_6(LvalueRef::bind(t))).as_ptr() as *mut libc::c_char),
+                        LvalueRef::bind((get_5(LvalueRef::bind(t))).as_ptr() as *mut libc::c_char),
                     )
             }
         }
     };
 }
-pub unsafe fn each_17(
+pub unsafe fn each_16(
     t: RvalueRef<std_tuple_int__const_char_ptr__double__char_>,
     f: RvalueRef<FnPtr<Generic>>,
 ) {
     let t = t.as_ptr() as *mut std_tuple_int__const_char_ptr__double__char_;
     let f = f.as_ptr() as *mut FnPtr<Generic>;
-    eachImpl_16(
+    eachImpl_15(
         RvalueRef::bind(t),
         RvalueRef::bind(f),
         <std_integer_sequence_unsigned_long__0__1__2__3_>::default(),
@@ -1346,12 +1344,12 @@ pub struct Tracker {
 impl Tracker {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_18)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_17)).prefix_inc();
     }
     pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Tracker>>) {
         let o = o.as_ptr() as *const Tracker;
         (&raw mut (*this).v).write((*o).v);
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_18)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_17)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Tracker>) {
         let o = o.as_ptr() as *mut Tracker;
@@ -1359,10 +1357,10 @@ impl Tracker {
             temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_4 = -1_i32);
-                exchange_19(LvalueRef::bind(&mut (*o).v), RvalueRef::bind(&mut __tmp_4))
+                exchange_18(LvalueRef::bind(&mut (*o).v), RvalueRef::bind(&mut __tmp_4))
             }
         });
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_18)).prefix_inc();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_17)).prefix_inc();
     }
     pub unsafe fn copy_assign(
         this: LvalueRef<Self>,
@@ -1377,7 +1375,7 @@ impl Tracker {
 impl Destructible for Tracker {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut Tracker;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_18)).prefix_dec();
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut live_17)).prefix_dec();
     }
 }
 impl CopyAssignable for Tracker {
@@ -1400,8 +1398,8 @@ impl MoveAssignable for Tracker {
         this
     }
 }
-pub static mut live_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub unsafe fn operator_add_20(
+pub static mut live_17: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub unsafe fn operator_add_19(
     __return: *mut BigInt,
     a: LvalueRef<Const<BigInt>>,
     b: LvalueRef<Const<BigInt>>,
@@ -1528,13 +1526,13 @@ impl BigInt {
                 .collect::<Vec<_>>();
         let _dtor_s = DestroyGuard::new(&raw mut s);
         {
-            let mut it : std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ = next_21 ( vector_rbegin_22 ( LvalueRef ::bind ( & ( * this ) . d_ ) , ) , 1_i64 , ) ;
+            let mut it : std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ = next_20 ( vector_rbegin_21 ( LvalueRef ::bind ( & ( * this ) . d_ ) , ) , 1_i64 , ) ;
             'loop_: while {
                 temporary!(__tmp_9: std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ = ZeroInitialization::zero_init());
                 !({
                     let _a: *const std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____  = & it ;
-                    temporary!(__tmp_9 = vector_rend_23(LvalueRef::bind(&(*this).d_),));
-                    operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_9))
+                    temporary!(__tmp_9 = vector_rend_22(LvalueRef::bind(&(*this).d_),));
+                    operator_eq_0(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_9))
                 })
             } {
                 'for_body: {
@@ -1552,7 +1550,7 @@ impl BigInt {
                                                 ZeroInitialization::zero_init();
                                             {
                                                 temporary!(__tmp_11 = CxxAllocator::zero_init());
-                                                throwing_basic_string_construct_24(
+                                                throwing_basic_string_construct_23(
                                                     &raw mut __v,
                                                     (9_usize).wrapping_sub((p).len() - 1),
                                                     '0' as libc::c_char,
@@ -1620,7 +1618,7 @@ impl Destructible for Guard {
         };
     }
 }
-pub unsafe fn risky_25(mut d: i32) -> i32 {
+pub unsafe fn risky_24(mut d: i32) -> i32 {
     object!(g, Guard::constructor_1(c"risky".as_ptr()));
     if (d) == (0) {
         ::libcc2rs::throw_unsafe(
@@ -1644,7 +1642,7 @@ pub unsafe fn risky_25(mut d: i32) -> i32 {
     }
     match ::libcc2rs::catch::<i32>(&["St11logic_error"], || unsafe {
         object!(h, Guard::constructor_1(c"inner".as_ptr()));
-        return ::libcc2rs::Flow::Return((risky_25((d) - (1))) + (1));
+        return ::libcc2rs::Flow::Return((risky_24((d) - (1))) + (1));
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -1734,7 +1732,7 @@ unsafe fn main_0() -> i32 {
                 };
                 {
                     (*libcc2rs::cout_unsafe())
-                        .put(*std::cell::LazyCell::force_mut(&mut *&raw mut live_18));
+                        .put(*std::cell::LazyCell::force_mut(&mut *&raw mut live_17));
                 }
             };
             {
@@ -1744,7 +1742,7 @@ unsafe fn main_0() -> i32 {
     }
     {
         {
-            (*libcc2rs::cout_unsafe()).put(*std::cell::LazyCell::force_mut(&mut *&raw mut live_18));
+            (*libcc2rs::cout_unsafe()).put(*std::cell::LazyCell::force_mut(&mut *&raw mut live_17));
         };
         {
             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
@@ -1830,7 +1828,7 @@ unsafe fn main_0() -> i32 {
                     ({
                         let _first: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::begin ( LvalueRef::bind(&raw mut l ) , ) ;
                         let _last: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::end ( LvalueRef::bind(&raw mut l ) , ) ;
-                        distance_26(_first, _last)
+                        distance_25(_first, _last)
                     }) as i64
                 };
                 {
@@ -1840,13 +1838,13 @@ unsafe fn main_0() -> i32 {
             } as *mut Stream,)
             {
                 (__tmp_18,) => {
-                    (  * __tmp_18   ).put(     { let __object = & ( * (temporary!(__tmp_20 =   { let _first: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::begin ( LvalueRef::bind(&raw mut l ) , ) ; let _last: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::end ( LvalueRef::bind(&raw mut l ) , ) ; find_27 ( _first , _last , & std::mem::transmute(*b"b\0") , ) }   ) ) ) ; temporary!(__tmp_21 = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::end ( LvalueRef::bind(&raw mut l ) , ) ); SList_std_basic_string_char___iterator :: operator_ne ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_21 ) , ) }      );
+                    (  * __tmp_18   ).put(     { let __object = & ( * (temporary!(__tmp_20 =   { let _first: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::begin ( LvalueRef::bind(&raw mut l ) , ) ; let _last: SList_std_basic_string_char___iterator  = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::end ( LvalueRef::bind(&raw mut l ) , ) ; find_26 ( _first , _last , & std::mem::transmute(*b"b\0") , ) }   ) ) ) ; temporary!(__tmp_21 = SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::end ( LvalueRef::bind(&raw mut l ) , ) ); SList_std_basic_string_char___iterator :: operator_ne ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_21 ) , ) }      );
                     &raw mut (*__tmp_18)
                 }
             } as *mut Stream,)
             {
                 (__tmp_17,) => {
-                    (  * __tmp_17   ).put(   (  (  * ( SList_std_basic_string_char___iterator :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_22 = next_28 ( SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::begin ( LvalueRef::bind(&raw mut l ) , ) , 1_isize , ) ) ) ) ) , ) ) .cast_const()   ).len() - 1  ) as u64    );
+                    (  * __tmp_17   ).put(   (  (  * ( SList_std_basic_string_char___iterator :: operator_arrow ( LvalueRef::bind(& ( * (temporary!(__tmp_22 = next_27 ( SList_std_basic_string_char__std_char_traits_char___std_allocator_char___::begin ( LvalueRef::bind(&raw mut l ) , ) , 1_isize , ) ) ) ) ) , ) ) .cast_const()   ).len() - 1  ) as u64    );
                 }
             };
             {
@@ -1870,7 +1868,7 @@ unsafe fn main_0() -> i32 {
                     temporary!(__tmp_24 = 1);
                     temporary!(__tmp_25 = 3.5_f64);
                     temporary!(__tmp_26 = 'c' as libc::c_char);
-                    make_tuple_10(
+                    make_tuple_9(
                         RvalueRef::bind(&mut __tmp_24),
                         &std::mem::transmute(*b"two\0"),
                         RvalueRef::bind(&mut __tmp_25),
@@ -1969,7 +1967,7 @@ unsafe fn main_0() -> i32 {
                     }
                 )
             );
-            each_17(
+            each_16(
                 RvalueRef::bind(&mut __tmp_23),
                 RvalueRef::bind(&mut __tmp_27),
             )
@@ -1996,7 +1994,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 object!(c, BigInt, |c| ({
                     let _a: *const BigInt = &a;
-                    operator_add_20(c, LvalueRef::bind(_a), LvalueRef::bind(&b))
+                    operator_add_19(c, LvalueRef::bind(_a), LvalueRef::bind(&b))
                 }));
                 assign!(a = RvalueRef(b));
                 assign!(b = RvalueRef(c));
@@ -2039,7 +2037,7 @@ unsafe fn main_0() -> i32 {
     };
     {
         {
-            let mut __tmp_31 = { risky_25(3) };
+            let mut __tmp_31 = { risky_24(3) };
             (*libcc2rs::cout_unsafe()).put(__tmp_31);
         };
         {
@@ -2102,7 +2100,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_37 = (tv).begin());
             temporary!(__tmp_38 = (tv).end());
-            sort_29(
+            sort_28(
                 ParameterObject::bind(&mut __tmp_37),
                 ParameterObject::bind(&mut __tmp_38),
                 lambda!(
@@ -2149,7 +2147,7 @@ unsafe fn main_0() -> i32 {
     }
     {
         {
-            (*libcc2rs::cout_unsafe()).put(*std::cell::LazyCell::force_mut(&mut *&raw mut live_18));
+            (*libcc2rs::cout_unsafe()).put(*std::cell::LazyCell::force_mut(&mut *&raw mut live_17));
         };
         {
             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
@@ -2157,7 +2155,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn advance_by_30(
+pub unsafe fn advance_by_29(
     it: LvalueRef<SList_std_basic_string_char___iterator>,
     mut n: i64,
     mut _a2: InputIteratorTag,
@@ -2170,7 +2168,7 @@ pub unsafe fn advance_by_30(
         n.prefix_dec();
     }
 }
-pub unsafe fn advance_by_31(
+pub unsafe fn advance_by_30(
     it: LvalueRef<std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ >,
     mut n: i64,
     mut _a2: RandomAccessIteratorTag,
@@ -2178,18 +2176,18 @@ pub unsafe fn advance_by_31(
     let it =  it.as_ptr() as *mut std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____  ;
     std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ :: operator_add_assign ( LvalueRef::bind(&raw mut ( * it ) ) , n , ) ;
 }
-pub unsafe fn advance_32(
+pub unsafe fn advance_31(
     it: LvalueRef<std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ >,
     mut n: i64,
 ) {
     let it =  it.as_ptr() as *mut std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____  ;
-    advance_by_31(LvalueRef::bind(it), n, RandomAccessIteratorTag);
+    advance_by_30(LvalueRef::bind(it), n, RandomAccessIteratorTag);
 }
-pub unsafe fn advance_33(it: LvalueRef<SList_std_basic_string_char___iterator>, mut n: i64) {
+pub unsafe fn advance_32(it: LvalueRef<SList_std_basic_string_char___iterator>, mut n: i64) {
     let it = it.as_ptr() as *mut SList_std_basic_string_char___iterator;
-    advance_by_30(LvalueRef::bind(it), n, InputIteratorTag);
+    advance_by_29(LvalueRef::bind(it), n, InputIteratorTag);
 }
-pub unsafe fn distance_between_34(
+pub unsafe fn distance_between_33(
     mut first: SList_std_basic_string_char___iterator,
     mut last: SList_std_basic_string_char___iterator,
     mut _a2: InputIteratorTag,
@@ -2206,23 +2204,23 @@ pub unsafe fn distance_between_34(
     }
     return n;
 }
-pub unsafe fn distance_26(
+pub unsafe fn distance_25(
     mut first: SList_std_basic_string_char___iterator,
     mut last: SList_std_basic_string_char___iterator,
 ) -> isize {
-    return distance_between_34(first, last, InputIteratorTag);
-}pub unsafe fn next_21 ( mut it : std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ , mut n : i64 , ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____{
-    advance_32(LvalueRef::bind(&mut it), n);
+    return distance_between_33(first, last, InputIteratorTag);
+}pub unsafe fn next_20 ( mut it : std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____ , mut n : i64 , ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____{
+    advance_31(LvalueRef::bind(&mut it), n);
     return it.clone();
 }
-pub unsafe fn next_28(
+pub unsafe fn next_27(
     mut it: SList_std_basic_string_char___iterator,
     mut n: isize,
 ) -> SList_std_basic_string_char___iterator {
-    advance_33(LvalueRef::bind(&mut it), n as i64);
+    advance_32(LvalueRef::bind(&mut it), n as i64);
     return it;
 }
-pub unsafe fn find_27(
+pub unsafe fn find_26(
     mut first: SList_std_basic_string_char___iterator,
     mut last: SList_std_basic_string_char___iterator,
     value: *const [libc::c_char; 2],
@@ -2249,7 +2247,7 @@ pub unsafe fn find_27(
     }
     return first;
 }
-pub unsafe fn sort_29(
+pub unsafe fn sort_28(
     first: ParameterObject<RandomAccessIterator<Tracker>>,
     last: ParameterObject<RandomAccessIterator<Tracker>>,
     mut comp: FnPtr<Generic>,
@@ -2268,7 +2266,7 @@ pub unsafe fn sort_29(
                 __tmp_42,
                 Constructor::construct(&raw mut __tmp_42, ((last).bind_lvalue_const(),))
             );
-            stable_sort_generic_35(
+            stable_sort_generic_34(
                 ParameterObject::bind(&mut __tmp_41),
                 ParameterObject::bind(&mut __tmp_42),
                 comp.copy_from(),
@@ -2276,7 +2274,7 @@ pub unsafe fn sort_29(
         }
     };
 }
-pub unsafe fn stable_sort_generic_35(
+pub unsafe fn stable_sort_generic_34(
     first: ParameterObject<RandomAccessIterator<Tracker>>,
     last: ParameterObject<RandomAccessIterator<Tracker>>,
     mut comp: FnPtr<Generic>,
@@ -2313,23 +2311,23 @@ pub unsafe fn stable_sort_generic_35(
         )
     };
 }
-pub unsafe fn current_new_handler_36() -> LvalueRef<Option<unsafe fn()>> {
-    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut handler_37)));
+pub unsafe fn current_new_handler_35() -> LvalueRef<Option<unsafe fn()>> {
+    return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut handler_36)));
 }
-pub unsafe fn get_new_handler_38() -> Option<unsafe fn()> {
+pub unsafe fn get_new_handler_37() -> Option<unsafe fn()> {
     let _noexcept = ::libcc2rs::NoExcept::new();
-    return *((current_new_handler_36()).as_ptr() as *mut Option<unsafe fn()>);
+    return *((current_new_handler_35()).as_ptr() as *mut Option<unsafe fn()>);
 }
-pub unsafe fn exchange_19(object: LvalueRef<i32>, value: RvalueRef<i32>) -> i32 {
+pub unsafe fn exchange_18(object: LvalueRef<i32>, value: RvalueRef<i32>) -> i32 {
     let object = object.as_ptr() as *mut i32;
     let value = value.as_ptr() as *mut i32;
     let mut old: i32 = *object;
     (*object) = *value;
     return old;
 }
-static mut handler_37: std::cell::LazyCell<Option<unsafe fn()>> =
+static mut handler_36: std::cell::LazyCell<Option<unsafe fn()>> =
     std::cell::LazyCell::new(|| unsafe { None });
-pub unsafe fn throwing___throw_length_error_39(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_length_error_38(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_length_error = Box::leak(Box::new(<std_length_error>::zero_init()));
@@ -2348,7 +2346,7 @@ pub unsafe fn throwing___throw_length_error_39(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_alloc_40() {
+pub unsafe fn throwing___throw_bad_alloc_39() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
@@ -2364,7 +2362,7 @@ pub unsafe fn throwing___throw_bad_alloc_40() {
         ],
     );
 }
-pub unsafe fn throwing_operator_New_13(mut size: usize) -> *mut ::libc::c_void {
+pub unsafe fn throwing_operator_New_12(mut size: usize) -> *mut ::libc::c_void {
     'loop_: while true {
         let mut p: *mut ::libc::c_void = if ((size) >> (47)) == (0_usize) {
             c_malloc(if (size) != (0_usize) { size } else { 1_usize })
@@ -2374,23 +2372,23 @@ pub unsafe fn throwing_operator_New_13(mut size: usize) -> *mut ::libc::c_void {
         if !((p).is_null()) {
             return p;
         }
-        let mut handler: Option<unsafe fn()> = get_new_handler_38();
+        let mut handler: Option<unsafe fn()> = get_new_handler_37();
         if (handler).is_none() {
-            throwing___throw_bad_alloc_40();
+            throwing___throw_bad_alloc_39();
         }
         (handler).unwrap()();
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn check_memory_of_string_41(mut n: usize) {
+pub unsafe fn check_memory_of_string_40(mut n: usize) {
     if (n)
         > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<libc::c_char>() as u64)
             as usize)
     {
-        throwing___throw_bad_alloc_40();
+        throwing___throw_bad_alloc_39();
     }
 }
-pub unsafe fn throwing_basic_string_construct_24(
+pub unsafe fn throwing_basic_string_construct_23(
     __return: *mut Vec<libc::c_char>,
     mut n: usize,
     mut c: libc::c_char,
@@ -2401,9 +2399,9 @@ pub unsafe fn throwing_basic_string_construct_24(
         >= ((9223372036854775807_usize as u64)
             .wrapping_div(::std::mem::size_of::<libc::c_char>() as u64) as usize)
     {
-        throwing___throw_length_error_39(c"basic_string::_M_create".as_ptr());
+        throwing___throw_length_error_38(c"basic_string::_M_create".as_ptr());
     }
-    check_memory_of_string_41(n);
+    check_memory_of_string_40(n);
     __return.write(
         vec![c; (n) as usize]
             .iter()
@@ -2412,7 +2410,7 @@ pub unsafe fn throwing_basic_string_construct_24(
             .collect::<Vec<_>>(),
     );
     return;
-}pub unsafe fn vector_rbegin_22 ( self_: LvalueRef<Const<CxxVector<u32> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____{
+}pub unsafe fn vector_rbegin_21 ( self_: LvalueRef<Const<CxxVector<u32> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____{
     let self_ = self_.as_ptr() as *const CxxVector<u32>;
     {
         temporary!(__tmp_45: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
@@ -2422,7 +2420,7 @@ pub unsafe fn throwing_basic_string_construct_24(
             __v
         };
     };
-}pub unsafe fn vector_rend_23 ( self_: LvalueRef<Const<CxxVector<u32> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____{
+}pub unsafe fn vector_rend_22 ( self_: LvalueRef<Const<CxxVector<u32> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_unsigned_int_ptr__std_vector_unsigned_int__std_allocator_unsigned_int____{
     let self_ = self_.as_ptr() as *const CxxVector<u32>;
     {
         temporary!(__tmp_46: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
@@ -2447,8 +2445,6 @@ impl Constructor<(RvalueRef<Self>,)> for Tracker {
         Tracker::constructor_3(__return, RvalueRef::bind(args));
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_tuple_int__const_char_ptr__double__char_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_tuple_int__const_char_ptr__double__char_::copy_assign is never defined")
@@ -2460,6 +2456,5 @@ impl MoveAssignable for std_tuple_int__const_char_ptr__double__char_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const live_18);
+    std::cell::LazyCell::force(&*&raw const live_17);
 }

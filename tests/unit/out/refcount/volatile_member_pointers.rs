@@ -597,10 +597,6 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
         field!(this, f_).write({ (*_a0.upgrade().deref()).f_.clone() });
     }
 }
-thread_local!(
-    pub static in_place_index_11: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -719,7 +715,7 @@ impl std___cpp2rust_mem_fn_int__X_ptr__int__const_volatile_ {
         };
     }
 }
-pub fn mem_fn_12(
+pub fn mem_fn_11(
     mut member: MemberFunctionPointer<FnPtr<fn(LvalueRef<X>, i32) -> i32>>,
 ) -> std___cpp2rust_mem_fn_int__X_ptr__int__ {
     return {
@@ -729,7 +725,7 @@ pub fn mem_fn_12(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn mem_fn_13(
+pub fn mem_fn_12(
     mut member: MemberFunctionPointer<FnPtr<fn(LvalueRef<X>, i32) -> i32>>,
 ) -> std___cpp2rust_mem_fn_int__X_ptr__int__volatile_ {
     return {
@@ -742,7 +738,7 @@ pub fn mem_fn_13(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn mem_fn_14(
+pub fn mem_fn_13(
     mut member: MemberFunctionPointer<FnPtr<fn(LvalueRef<Const<X>>, i32) -> i32>>,
 ) -> std___cpp2rust_mem_fn_int__X_ptr__int__const_volatile_ {
     return {
@@ -786,7 +782,7 @@ impl Default for X {
         { X { n: 2 } }
     }
 }
-pub fn call_15(
+pub fn call_14(
     c: LvalueRef<X>,
     mut f: MemberFunctionPointer<FnPtr<fn(LvalueRef<X>, i32) -> i32>>,
     mut a: i32,
@@ -819,7 +815,7 @@ fn main_0() -> i32 {
                                 {
                                     let __object = temporary!(
                                         __tmp_4 = Rc::new(RefCell::new({
-                                            mem_fn_12(MemberFunctionPointer::new(FnPtr::<
+                                            mem_fn_11(MemberFunctionPointer::new(FnPtr::<
                                                 fn(LvalueRef<X>, i32) -> i32,
                                             >::new(
                                                 X::func
@@ -837,7 +833,7 @@ fn main_0() -> i32 {
                             {
                                 let __object = temporary!(
                                     __tmp_7 = Rc::new(RefCell::new({
-                                        mem_fn_13(MemberFunctionPointer::new(FnPtr::<
+                                        mem_fn_12(MemberFunctionPointer::new(FnPtr::<
                                             fn(LvalueRef<X>, i32) -> i32,
                                         >::new(
                                             X::func_v
@@ -858,7 +854,7 @@ fn main_0() -> i32 {
                         {
                             let __object = temporary!(
                                 __tmp_10 = Rc::new(RefCell::new({
-                                    mem_fn_14(MemberFunctionPointer::new(FnPtr::<
+                                    mem_fn_13(MemberFunctionPointer::new(FnPtr::<
                                         fn(LvalueRef<Const<X>>, i32) -> i32,
                                     >::new(
                                         X::func_cv
@@ -879,7 +875,7 @@ fn main_0() -> i32 {
                     {
                         let __object = temporary!(
                             __tmp_13 = Rc::new(RefCell::new({
-                                mem_fn_13(MemberFunctionPointer::new(FnPtr::<
+                                mem_fn_12(MemberFunctionPointer::new(FnPtr::<
                                     fn(LvalueRef<X>, i32) -> i32,
                                 >::new(
                                     X::func_v
@@ -931,7 +927,7 @@ fn main_0() -> i32 {
                 },
                 {
                     {
-                        call_15(
+                        call_14(
                             LvalueRef::bind(x.as_pointer()),
                             MemberFunctionPointer::new(FnPtr::<fn(LvalueRef<X>, i32) -> i32>::new(
                                 X::func_v,
@@ -963,7 +959,7 @@ pub fn type_info_of_10(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         std::process::abort();
     }
     {
-        let mut node: Ptr<Node_16> = (*first_17.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_15> = (*first_16.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if {
@@ -991,45 +987,32 @@ pub fn type_info_of_10(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_16 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_15 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_17.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_16.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_17.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!(*first_17.with(Value::clone).borrow(), info));
+    first_16.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!(*first_16.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_16 {
+pub struct Node_15 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_16>,
+    pub next: Ptr<Node_15>,
 }
 thread_local!(
-    static first_17: Value<Ptr<Node_16>> = Rc::new(RefCell::new(Ptr::<Node_16>::null()));
+    static first_16: Value<Ptr<Node_15>> = Rc::new(RefCell::new(Ptr::<Node_15>::null()));
 );
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_function_int__X_ref__int__ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__X_ref__int__::copy_assign is never defined")
@@ -1040,6 +1023,4 @@ impl MoveAssignable for std_function_int__X_ref__int__ {
         unreachable!("std_function_int__X_ref__int__::move_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_11.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

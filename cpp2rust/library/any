@@ -66,6 +66,7 @@ class any {
                                  is_copy_constructible_v<decay_t<T>>>;
 
 public:
+  typedef any __cpp2rust_moves_into_variant; // See <variant>.
   constexpr any() noexcept : value_(nullptr) {}
   any(const any &other)
       : value_(other.value_ == nullptr ? nullptr : other.value_->clone()) {}

@@ -453,8 +453,6 @@ __p } , __base) as *mut std___cpp2rust_callable_base_int__int_   ;
 } pub unsafe fn constructor_4(this: *mut Self, _a0: LvalueRef<Const<std___cpp2rust_callable_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ >>, ) { let _a0 =  _a0.as_ptr() as *const std___cpp2rust_callable_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_  ; std___cpp2rust_callable_base_int__int_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ ); } pub unsafe fn constructor_5(this: *mut Self, _a0: RvalueRef<std___cpp2rust_callable_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_callable_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_  ; std___cpp2rust_callable_base_int__int_::constructor_2(&raw mut (*this).__base, LvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 (&raw mut (*this).__base.__vptr).write(VPtr::new(&std___cpp2rust_callable_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std___cpp2rust_placeholder_1____int__int_::__VTABLE_0)); (&raw mut (*this).f_).write(( * _a0 ) . f_ ); } }
-pub static mut in_place_index_13: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -768,58 +766,58 @@ pub struct std___cpp2rust_elements_tag {
 pub struct std___cpp2rust_indices_0__1_ {
     __empty: EmptyObject,
 }
-pub unsafe fn __cpp2rust_element_15(
+pub unsafe fn __cpp2rust_element_14(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__ >,
 ) -> LvalueRef<std___cpp2rust_placeholder_2_> {
     let elements =  elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__  ;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_16(
+pub unsafe fn __cpp2rust_element_15(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__>,
 ) -> LvalueRef<std___cpp2rust_placeholder_1_> {
     let elements =
         elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_17(
+pub unsafe fn __cpp2rust_element_16(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_placeholder_2___int_>,
 ) -> LvalueRef<std___cpp2rust_placeholder_2_> {
     let elements = elements.as_ptr()
         as *mut std___cpp2rust_tuple_elements_0__std___cpp2rust_placeholder_2___int_;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_18(
+pub unsafe fn __cpp2rust_element_17(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_1__int_;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_19(
+pub unsafe fn __cpp2rust_element_18(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__std___cpp2rust_placeholder_1__>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_ptr()
         as *mut std___cpp2rust_tuple_elements_0__int__std___cpp2rust_placeholder_1__;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_20(
+pub unsafe fn __cpp2rust_element_19(
     elements: LvalueRef<
         std___cpp2rust_tuple_elements_0__std_reference_wrapper_int___std___cpp2rust_placeholder_1__,
     >,
 ) -> LvalueRef<*mut i32> {
     let elements =  elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__std_reference_wrapper_int___std___cpp2rust_placeholder_1__  ;
     return LvalueRef::bind(&mut (*elements).element);
-}pub unsafe fn __cpp2rust_element_21 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ >, ) -> LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_ >{
+}pub unsafe fn __cpp2rust_element_20 ( elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ >, ) -> LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_ >{
     let elements =  elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__  ;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_22(
+pub unsafe fn __cpp2rust_element_21(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__std___cpp2rust_placeholder_1___int_>,
 ) -> LvalueRef<std___cpp2rust_placeholder_1_> {
     let elements = elements.as_ptr()
         as *mut std___cpp2rust_tuple_elements_0__std___cpp2rust_placeholder_1___int_;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_23(
+pub unsafe fn __cpp2rust_element_22(
     elements: LvalueRef<
         std___cpp2rust_tuple_elements_0__std_basic_string_char___std___cpp2rust_placeholder_1__,
     >,
@@ -827,14 +825,14 @@ pub unsafe fn __cpp2rust_element_23(
     let elements =  elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__std_basic_string_char___std___cpp2rust_placeholder_1__  ;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_24(
+pub unsafe fn __cpp2rust_element_23(
     elements: LvalueRef<Const<std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__>>,
 ) -> LvalueRef<Const<std___cpp2rust_placeholder_1_>> {
     let elements =
         elements.as_ptr() as *const std___cpp2rust_tuple_elements_1__std___cpp2rust_placeholder_1__;
     return LvalueRef::bind(&(*elements).element);
 }
-pub unsafe fn __cpp2rust_element_25(
+pub unsafe fn __cpp2rust_element_24(
     elements: LvalueRef<
         Const<std___cpp2rust_tuple_elements_0__int__std___cpp2rust_placeholder_1__>,
     >,
@@ -965,15 +963,15 @@ impl std_tuple_int__std___cpp2rust_placeholder_1__ {
         let this = this.as_ptr() as *mut std_tuple_int__std___cpp2rust_placeholder_1__;
         let other = other.as_ptr() as *const std_tuple_int__std___cpp2rust_placeholder_1__;
         {
-            (*((__cpp2rust_element_19(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
-                as *mut i32)) = *((__cpp2rust_element_25(LvalueRef::bind(&(*other).__elements)))
+            (*((__cpp2rust_element_18(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
+                as *mut i32)) = *((__cpp2rust_element_24(LvalueRef::bind(&(*other).__elements)))
                 .as_ptr() as *const i32);
             _ = (
-                &raw const (*((__cpp2rust_element_16(LvalueRef::bind(
+                &raw const (*((__cpp2rust_element_15(LvalueRef::bind(
                     &mut (*this).__elements.__base,
                 )))
                 .as_ptr() as *mut std___cpp2rust_placeholder_1_)),
-                *((__cpp2rust_element_24(LvalueRef::bind(&(*other).__elements.__base))).as_ptr()
+                *((__cpp2rust_element_23(LvalueRef::bind(&(*other).__elements.__base))).as_ptr()
                     as *const std___cpp2rust_placeholder_1_),
             )
         };
@@ -986,15 +984,15 @@ impl std_tuple_int__std___cpp2rust_placeholder_1__ {
         let this = this.as_ptr() as *mut std_tuple_int__std___cpp2rust_placeholder_1__;
         let other = other.as_ptr() as *mut std_tuple_int__std___cpp2rust_placeholder_1__;
         {
-            (*((__cpp2rust_element_19(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
-                as *mut i32)) = *((__cpp2rust_element_19(LvalueRef::bind(&mut (*other).__elements)))
+            (*((__cpp2rust_element_18(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
+                as *mut i32)) = *((__cpp2rust_element_18(LvalueRef::bind(&mut (*other).__elements)))
                 .as_ptr() as *mut i32);
             _ = (
-                &raw const (*((__cpp2rust_element_16(LvalueRef::bind(
+                &raw const (*((__cpp2rust_element_15(LvalueRef::bind(
                     &mut (*this).__elements.__base,
                 )))
                 .as_ptr() as *mut std___cpp2rust_placeholder_1_)),
-                *((__cpp2rust_element_16(LvalueRef::bind(&mut (*other).__elements.__base))).as_ptr()
+                *((__cpp2rust_element_15(LvalueRef::bind(&mut (*other).__elements.__base))).as_ptr()
                     as *mut std___cpp2rust_placeholder_1_),
             )
         };
@@ -1147,121 +1145,121 @@ impl std_tuple_std_basic_string_char___std___cpp2rust_placeholder_1__ {
         std___cpp2rust_tuple_elements_0__std_basic_string_char___std___cpp2rust_placeholder_1__::constructor_7(&raw mut (*this).__elements, RvalueRef::bind(& mut ( * _a0 ) . __elements )) ;
     }
 }
-pub unsafe fn get_26(
+pub unsafe fn get_25(
     t: LvalueRef<std_tuple_std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__>,
 ) -> LvalueRef<std___cpp2rust_placeholder_2_> {
     let t =
         t.as_ptr() as *mut std_tuple_std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__;
     return LvalueRef::bind(
-        (__cpp2rust_element_15(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
+        (__cpp2rust_element_14(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
             as *mut std___cpp2rust_placeholder_2_,
     );
 }
-pub unsafe fn get_27(
+pub unsafe fn get_26(
     t: LvalueRef<std_tuple_std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__>,
 ) -> LvalueRef<std___cpp2rust_placeholder_1_> {
     let t =
         t.as_ptr() as *mut std_tuple_std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__;
     return LvalueRef::bind(
-        (__cpp2rust_element_16(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
+        (__cpp2rust_element_15(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
             as *mut std___cpp2rust_placeholder_1_,
+    );
+}
+pub unsafe fn get_27(
+    t: LvalueRef<std_tuple_std___cpp2rust_placeholder_2___int_>,
+) -> LvalueRef<std___cpp2rust_placeholder_2_> {
+    let t = t.as_ptr() as *mut std_tuple_std___cpp2rust_placeholder_2___int_;
+    return LvalueRef::bind(
+        (__cpp2rust_element_16(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
+            as *mut std___cpp2rust_placeholder_2_,
     );
 }
 pub unsafe fn get_28(
     t: LvalueRef<std_tuple_std___cpp2rust_placeholder_2___int_>,
-) -> LvalueRef<std___cpp2rust_placeholder_2_> {
-    let t = t.as_ptr() as *mut std_tuple_std___cpp2rust_placeholder_2___int_;
-    return LvalueRef::bind(
-        (__cpp2rust_element_17(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
-            as *mut std___cpp2rust_placeholder_2_,
-    );
-}
-pub unsafe fn get_29(
-    t: LvalueRef<std_tuple_std___cpp2rust_placeholder_2___int_>,
 ) -> LvalueRef<i32> {
     let t = t.as_ptr() as *mut std_tuple_std___cpp2rust_placeholder_2___int_;
     return LvalueRef::bind(
-        (__cpp2rust_element_18(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut i32,
+        (__cpp2rust_element_17(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut i32,
+    );
+}
+pub unsafe fn get_29(
+    t: LvalueRef<std_tuple_int__std___cpp2rust_placeholder_1__>,
+) -> LvalueRef<i32> {
+    let t = t.as_ptr() as *mut std_tuple_int__std___cpp2rust_placeholder_1__;
+    return LvalueRef::bind(
+        (__cpp2rust_element_18(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32,
     );
 }
 pub unsafe fn get_30(
     t: LvalueRef<std_tuple_int__std___cpp2rust_placeholder_1__>,
-) -> LvalueRef<i32> {
-    let t = t.as_ptr() as *mut std_tuple_int__std___cpp2rust_placeholder_1__;
-    return LvalueRef::bind(
-        (__cpp2rust_element_19(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32,
-    );
-}
-pub unsafe fn get_31(
-    t: LvalueRef<std_tuple_int__std___cpp2rust_placeholder_1__>,
 ) -> LvalueRef<std___cpp2rust_placeholder_1_> {
     let t = t.as_ptr() as *mut std_tuple_int__std___cpp2rust_placeholder_1__;
     return LvalueRef::bind(
-        (__cpp2rust_element_16(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
+        (__cpp2rust_element_15(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
             as *mut std___cpp2rust_placeholder_1_,
     );
 }
-pub unsafe fn get_32(
+pub unsafe fn get_31(
     t: LvalueRef<std_tuple_std_reference_wrapper_int___std___cpp2rust_placeholder_1__>,
 ) -> LvalueRef<*mut i32> {
     let t = t.as_ptr() as *mut std_tuple_std_reference_wrapper_int___std___cpp2rust_placeholder_1__;
     return LvalueRef::bind(
-        (__cpp2rust_element_20(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut *mut i32,
+        (__cpp2rust_element_19(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut *mut i32,
     );
 }
-pub unsafe fn get_33(
+pub unsafe fn get_32(
     t: LvalueRef<std_tuple_std_reference_wrapper_int___std___cpp2rust_placeholder_1__>,
 ) -> LvalueRef<std___cpp2rust_placeholder_1_> {
     let t = t.as_ptr() as *mut std_tuple_std_reference_wrapper_int___std___cpp2rust_placeholder_1__;
     return LvalueRef::bind(
-        (__cpp2rust_element_16(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
+        (__cpp2rust_element_15(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
             as *mut std___cpp2rust_placeholder_1_,
     );
-}pub unsafe fn get_34 ( t: LvalueRef<std_tuple_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ >, ) -> LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_ >{
+}pub unsafe fn get_33 ( t: LvalueRef<std_tuple_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ >, ) -> LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_ >{
     let t =  t.as_ptr() as *mut std_tuple_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__  ;
-    return LvalueRef ::bind (  (__cpp2rust_element_21 ( LvalueRef ::bind ( & mut ( * t ) . __elements ) , ) ).as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_   ) ;
+    return LvalueRef ::bind (  (__cpp2rust_element_20 ( LvalueRef ::bind ( & mut ( * t ) . __elements ) , ) ).as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_   ) ;
 }
-pub unsafe fn get_35(
+pub unsafe fn get_34(
     t: LvalueRef<std_tuple_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ >,
 ) -> LvalueRef<std___cpp2rust_placeholder_1_> {
     let t =  t.as_ptr() as *mut std_tuple_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__  ;
     return LvalueRef::bind(
-        (__cpp2rust_element_16(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
+        (__cpp2rust_element_15(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
+            as *mut std___cpp2rust_placeholder_1_,
+    );
+}
+pub unsafe fn get_35(
+    t: LvalueRef<std_tuple_std___cpp2rust_placeholder_1___int_>,
+) -> LvalueRef<std___cpp2rust_placeholder_1_> {
+    let t = t.as_ptr() as *mut std_tuple_std___cpp2rust_placeholder_1___int_;
+    return LvalueRef::bind(
+        (__cpp2rust_element_21(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
             as *mut std___cpp2rust_placeholder_1_,
     );
 }
 pub unsafe fn get_36(
     t: LvalueRef<std_tuple_std___cpp2rust_placeholder_1___int_>,
-) -> LvalueRef<std___cpp2rust_placeholder_1_> {
-    let t = t.as_ptr() as *mut std_tuple_std___cpp2rust_placeholder_1___int_;
-    return LvalueRef::bind(
-        (__cpp2rust_element_22(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
-            as *mut std___cpp2rust_placeholder_1_,
-    );
-}
-pub unsafe fn get_37(
-    t: LvalueRef<std_tuple_std___cpp2rust_placeholder_1___int_>,
 ) -> LvalueRef<i32> {
     let t = t.as_ptr() as *mut std_tuple_std___cpp2rust_placeholder_1___int_;
     return LvalueRef::bind(
-        (__cpp2rust_element_18(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut i32,
+        (__cpp2rust_element_17(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr() as *mut i32,
     );
 }
-pub unsafe fn get_38(
+pub unsafe fn get_37(
     t: LvalueRef<std_tuple_std_basic_string_char___std___cpp2rust_placeholder_1__>,
 ) -> LvalueRef<Vec<libc::c_char>> {
     let t = t.as_ptr() as *mut std_tuple_std_basic_string_char___std___cpp2rust_placeholder_1__;
     return LvalueRef::bind(
-        (__cpp2rust_element_23(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
+        (__cpp2rust_element_22(LvalueRef::bind(&mut (*t).__elements))).as_ptr()
             as *mut Vec<libc::c_char>,
     );
 }
-pub unsafe fn get_39(
+pub unsafe fn get_38(
     t: LvalueRef<std_tuple_std_basic_string_char___std___cpp2rust_placeholder_1__>,
 ) -> LvalueRef<std___cpp2rust_placeholder_1_> {
     let t = t.as_ptr() as *mut std_tuple_std_basic_string_char___std___cpp2rust_placeholder_1__;
     return LvalueRef::bind(
-        (__cpp2rust_element_16(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
+        (__cpp2rust_element_15(LvalueRef::bind(&mut (*t).__elements.__base))).as_ptr()
             as *mut std___cpp2rust_placeholder_1_,
     );
 }
@@ -1281,9 +1279,9 @@ pub struct std___cpp2rust_placeholder_1_ {
 pub struct std___cpp2rust_placeholder_2_ {
     __empty: EmptyObject,
 }
-pub static mut _1_40: std::cell::LazyCell<std___cpp2rust_placeholder_1_> =
+pub static mut _1_39: std::cell::LazyCell<std___cpp2rust_placeholder_1_> =
     std::cell::LazyCell::new(|| unsafe { <std___cpp2rust_placeholder_1_>::default() });
-pub static mut _2_41: std::cell::LazyCell<std___cpp2rust_placeholder_2_> =
+pub static mut _2_40: std::cell::LazyCell<std___cpp2rust_placeholder_2_> =
     std::cell::LazyCell::new(|| unsafe { <std___cpp2rust_placeholder_2_>::default() });
 impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , f: Option<unsafe fn(i32 ,i32 ,) -> i32 > , bound_2: LvalueRef<Const<std___cpp2rust_placeholder_2_ >>, bound_3: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) { let bound_2 =  bound_2.as_ptr() as *const std___cpp2rust_placeholder_2_  ; let bound_3 =  bound_3.as_ptr() as *const std___cpp2rust_placeholder_1_  ; (&raw mut (*this).f_).write(f ); std_tuple_std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__::constructor_2_1(&raw mut (*this).bound_, LvalueRef::bind(bound_2 ), LvalueRef::bind(bound_3 )) ;
 } }
@@ -1303,7 +1301,8 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2
 )]
 pub struct std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__
 {
-    pub __base: EmptyBase<std___cpp2rust_bind_result_std___cpp2rust_deduced_>,
+    pub __base:
+        EmptyBase<std___cpp2rust_bind_result_std___cpp2rust_deduced__int__ptr__int__int___void_>,
     f_: Option<unsafe fn(i32, i32) -> i32>,
     bound_: std_tuple_std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__,
 }
@@ -1311,7 +1310,7 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2
 } unsafe fn __call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__int__ptr__int__int___struct_std___cpp2rust_placeholder_2___struct_std___cpp2rust_placeholder_1____0_1_int_int ( self_: LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__ >, mut _a1 : std___cpp2rust_indices_0__1_ , args_2: RvalueRef<i32 >, args_3: RvalueRef<i32 >, ) -> i32 { let self_ =  self_.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__  ; let args_2 =  args_2.as_ptr() as *mut i32  ; let args_3 =  args_3.as_ptr() as *mut i32  ; let bound : *mut std_tuple_std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__ = & mut ( * self_ ) . bound_ ;
 ;
 ;
-{ return   { let _args_1: *mut i32  =  (  { let _args_1: *mut i32  = args_2 ; let _args_2: *mut i32  = args_3 ; std___cpp2rust_bound_std___cpp2rust_placeholder_2___void_::get_1_struct_std___cpp2rust_placeholder_2__int_int ( LvalueRef ::bind (  (get_26 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_2_   ) , RvalueRef ::bind ( _args_1 ) , RvalueRef ::bind ( _args_2 ) , ) }   ).as_ptr() as *mut i32   ; let _args_2: *mut i32  =  (  { let _args_1: *mut i32  = args_2 ; let _args_2: *mut i32  = args_3 ; std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_struct_std___cpp2rust_placeholder_1__int_int ( LvalueRef ::bind (  (get_27 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_1_   ) , RvalueRef ::bind ( _args_1 ) , RvalueRef ::bind ( _args_2 ) , ) }   ).as_ptr() as *mut i32   ; __invoke_3 ( LvalueRef ::bind ( & mut ( ( * self_ ) . f_ ) ) , RvalueRef ::bind ( _args_1 ) , RvalueRef ::bind ( _args_2 ) , ) }   ;
+{ return   { let _args_1: *mut i32  =  (  { let _args_1: *mut i32  = args_2 ; let _args_2: *mut i32  = args_3 ; std___cpp2rust_bound_std___cpp2rust_placeholder_2___void_::get_1_struct_std___cpp2rust_placeholder_2__int_int ( LvalueRef ::bind (  (get_25 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_2_   ) , RvalueRef ::bind ( _args_1 ) , RvalueRef ::bind ( _args_2 ) , ) }   ).as_ptr() as *mut i32   ; let _args_2: *mut i32  =  (  { let _args_1: *mut i32  = args_2 ; let _args_2: *mut i32  = args_3 ; std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_struct_std___cpp2rust_placeholder_1__int_int ( LvalueRef ::bind (  (get_26 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_1_   ) , RvalueRef ::bind ( _args_1 ) , RvalueRef ::bind ( _args_2 ) , ) }   ).as_ptr() as *mut i32   ; __invoke_3 ( LvalueRef ::bind ( & mut ( ( * self_ ) . f_ ) ) , RvalueRef ::bind ( _args_1 ) , RvalueRef ::bind ( _args_2 ) , ) }   ;
 } panic!("ub: non-void function does not return a value") } }
 impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___int_ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , f: Option<unsafe fn(i32 ,i32 ,) -> i32 > , bound_2: LvalueRef<Const<std___cpp2rust_placeholder_2_ >>, bound_3: RvalueRef<i32 >, ) { let bound_2 =  bound_2.as_ptr() as *const std___cpp2rust_placeholder_2_  ; let bound_3 =  bound_3.as_ptr() as *mut i32  ; (&raw mut (*this).f_).write(f ); std_tuple_std___cpp2rust_placeholder_2___int_::constructor_3_1(&raw mut (*this).bound_, LvalueRef::bind(bound_2 ), RvalueRef::bind(bound_3 )) ;
 } }
@@ -1331,7 +1330,8 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2
 )]
 pub struct std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___int_
 {
-    pub __base: EmptyBase<std___cpp2rust_bind_result_std___cpp2rust_deduced_>,
+    pub __base:
+        EmptyBase<std___cpp2rust_bind_result_std___cpp2rust_deduced__int__ptr__int__int___void_>,
     f_: Option<unsafe fn(i32, i32) -> i32>,
     bound_: std_tuple_std___cpp2rust_placeholder_2___int_,
 }
@@ -1339,7 +1339,7 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2
 } unsafe fn __call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__int__ptr__int__int___struct_std___cpp2rust_placeholder_2___int__0_1_int_int ( self_: LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___int_ >, mut _a1 : std___cpp2rust_indices_0__1_ , args_2: RvalueRef<i32 >, args_3: RvalueRef<i32 >, ) -> i32 { let self_ =  self_.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___int_  ; let args_2 =  args_2.as_ptr() as *mut i32  ; let args_3 =  args_3.as_ptr() as *mut i32  ; let bound : *mut std_tuple_std___cpp2rust_placeholder_2___int_ = & mut ( * self_ ) . bound_ ;
 ;
 ;
-{ return   { let _args_1: *mut i32  =  (  { let _args_1: *mut i32  = args_2 ; let _args_2: *mut i32  = args_3 ; std___cpp2rust_bound_std___cpp2rust_placeholder_2___void_::get_1_struct_std___cpp2rust_placeholder_2__int_int ( LvalueRef ::bind (  (get_28 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_2_   ) , RvalueRef ::bind ( _args_1 ) , RvalueRef ::bind ( _args_2 ) , ) }   ).as_ptr() as *mut i32   ; let _args_2: *mut i32  =  (  { let _arg1: *mut i32  = args_2 ; let _arg2: *mut i32  = args_3 ; std___cpp2rust_bound_int__void_::get_1_int_int_int ( LvalueRef ::bind (  (get_29 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut i32   ) , RvalueRef ::bind ( _arg1 ) , RvalueRef ::bind ( _arg2 ) , ) }   ).as_ptr() as *mut i32   ; __invoke_4 ( LvalueRef ::bind ( & mut ( ( * self_ ) . f_ ) ) , RvalueRef ::bind ( _args_1 ) , LvalueRef ::bind ( _args_2 ) , ) }   ;
+{ return   { let _args_1: *mut i32  =  (  { let _args_1: *mut i32  = args_2 ; let _args_2: *mut i32  = args_3 ; std___cpp2rust_bound_std___cpp2rust_placeholder_2___void_::get_1_struct_std___cpp2rust_placeholder_2__int_int ( LvalueRef ::bind (  (get_27 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_2_   ) , RvalueRef ::bind ( _args_1 ) , RvalueRef ::bind ( _args_2 ) , ) }   ).as_ptr() as *mut i32   ; let _args_2: *mut i32  =  (  { let _arg1: *mut i32  = args_2 ; let _arg2: *mut i32  = args_3 ; std___cpp2rust_bound_int__void_::get_1_int_int_int ( LvalueRef ::bind (  (get_28 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut i32   ) , RvalueRef ::bind ( _arg1 ) , RvalueRef ::bind ( _arg2 ) , ) }   ).as_ptr() as *mut i32   ; __invoke_4 ( LvalueRef ::bind ( & mut ( ( * self_ ) . f_ ) ) , RvalueRef ::bind ( _args_1 ) , LvalueRef ::bind ( _args_2 ) , ) }   ;
 } panic!("ub: non-void function does not return a value") } }
 impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , f: RvalueRef<FnPtr<fn(LvalueRef<i32 >,i32 ,) -> i32 > >, bound_2: LvalueRef<i32 >, bound_3: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) { let f =  f.as_ptr() as *mut FnPtr<fn(LvalueRef<i32 >,i32 ,) -> i32 >  ; let bound_2 =  bound_2.as_ptr() as *mut i32  ; let bound_3 =  bound_3.as_ptr() as *const std___cpp2rust_placeholder_1_  ; (&raw mut (*this).f_).write(( * f ) .move_from() ); std_tuple_int__std___cpp2rust_placeholder_1__::constructor_3_1(&raw mut (*this).bound_, LvalueRef::bind(bound_2 ), LvalueRef::bind(bound_3 )) ;
 } }
@@ -1350,17 +1350,12 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_
 #[derive(
     Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
-pub struct std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__
-{
-    pub __base: EmptyBase<std___cpp2rust_bind_result_std___cpp2rust_deduced_>,
-    f_: FnPtr<fn(LvalueRef<i32>, i32) -> i32>,
-    bound_: std_tuple_int__std___cpp2rust_placeholder_1__,
-}
+pub struct std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__ { pub __base : EmptyBase< std___cpp2rust_bind_result_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_17_25___void_ > , f_ : FnPtr<fn(LvalueRef<i32 >,i32 ,) -> i32 > , bound_ : std_tuple_int__std___cpp2rust_placeholder_1__ , }
 impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__ { pub unsafe fn operator_call_2_int ( this: LvalueRef<Self> , args: RvalueRef<i32 >, ) -> i32 { let this =  this.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__  ; let args =  args.as_ptr() as *mut i32  ; return std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__::__call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__class__lambda_at_functional_bind_cpp_17_25___int__struct_std___cpp2rust_placeholder_1____0_1_int ( LvalueRef ::bind ( & mut ( * this ) ) , <std___cpp2rust_indices_0__1_ >::default() , RvalueRef ::bind ( args ) , ) ;
 } unsafe fn __call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__class__lambda_at_functional_bind_cpp_17_25___int__struct_std___cpp2rust_placeholder_1____0_1_int ( self_: LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__ >, mut _a1 : std___cpp2rust_indices_0__1_ , args: RvalueRef<i32 >, ) -> i32 { let self_ =  self_.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__  ; let args =  args.as_ptr() as *mut i32  ; let bound : *mut std_tuple_int__std___cpp2rust_placeholder_1__ = & mut ( * self_ ) . bound_ ;
 ;
 ;
-{ return   { let _args_1: *mut i32  =  (std___cpp2rust_bound_int__void_::get_1_int_int ( LvalueRef ::bind (  (get_30 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut i32   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; let _args_2: *mut i32  =  (std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_struct_std___cpp2rust_placeholder_1__int ( LvalueRef ::bind (  (get_31 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_1_   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; __invoke_5 ( LvalueRef ::bind ( & mut ( * self_ ) . f_ ) , LvalueRef ::bind ( _args_1 ) , RvalueRef ::bind ( _args_2 ) , ) }   ;
+{ return   { let _args_1: *mut i32  =  (std___cpp2rust_bound_int__void_::get_1_int_int ( LvalueRef ::bind (  (get_29 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut i32   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; let _args_2: *mut i32  =  (std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_struct_std___cpp2rust_placeholder_1__int ( LvalueRef ::bind (  (get_30 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_1_   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; __invoke_5 ( LvalueRef ::bind ( & mut ( * self_ ) . f_ ) , LvalueRef ::bind ( _args_1 ) , RvalueRef ::bind ( _args_2 ) , ) }   ;
 } panic!("ub: non-void function does not return a value") } }
 impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , f: RvalueRef<FnPtr<fn(LvalueRef<i32 >,i32 ,) -> i32 > >, bound_2: RvalueRef<*mut i32 >, bound_3: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) { let f =  f.as_ptr() as *mut FnPtr<fn(LvalueRef<i32 >,i32 ,) -> i32 >  ; let bound_2 =  bound_2.as_ptr() as *mut *mut i32  ; let bound_3 =  bound_3.as_ptr() as *const std___cpp2rust_placeholder_1_  ; (&raw mut (*this).f_).write(( * f ) .move_from() ); std_tuple_std_reference_wrapper_int___std___cpp2rust_placeholder_1__::constructor_3_1(&raw mut (*this).bound_, RvalueRef::bind(bound_2 ), LvalueRef::bind(bound_3 )) ;
 } }
@@ -1371,18 +1366,13 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_
 #[derive(
     Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, CopyAssignable, MoveAssignable,
 )]
-pub struct std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__
-{
-    pub __base: EmptyBase<std___cpp2rust_bind_result_std___cpp2rust_deduced_>,
-    f_: FnPtr<fn(LvalueRef<i32>, i32) -> i32>,
-    bound_: std_tuple_std_reference_wrapper_int___std___cpp2rust_placeholder_1__,
-}
+pub struct std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__ { pub __base : EmptyBase< std___cpp2rust_bind_result_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___void_ > , f_ : FnPtr<fn(LvalueRef<i32 >,i32 ,) -> i32 > , bound_ : std_tuple_std_reference_wrapper_int___std___cpp2rust_placeholder_1__ , }
 impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__ { pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__  ; (&raw mut (*this).f_).write(( * _a0 ) . f_ .move_from() ); std_tuple_std_reference_wrapper_int___std___cpp2rust_placeholder_1__::constructor_5(&raw mut (*this).bound_, RvalueRef::bind(& mut ( * _a0 ) . bound_ )) ;
 } pub unsafe fn operator_call_2_int ( this: LvalueRef<Self> , args: RvalueRef<i32 >, ) -> i32 { let this =  this.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__  ; let args =  args.as_ptr() as *mut i32  ; return std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__::__call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__class__lambda_at_functional_bind_cpp_20_17___class_std_reference_wrapper_int___struct_std___cpp2rust_placeholder_1____0_1_int ( LvalueRef ::bind ( & mut ( * this ) ) , <std___cpp2rust_indices_0__1_ >::default() , RvalueRef ::bind ( args ) , ) ;
 } unsafe fn __call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__class__lambda_at_functional_bind_cpp_20_17___class_std_reference_wrapper_int___struct_std___cpp2rust_placeholder_1____0_1_int ( self_: LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__ >, mut _a1 : std___cpp2rust_indices_0__1_ , args: RvalueRef<i32 >, ) -> i32 { let self_ =  self_.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__  ; let args =  args.as_ptr() as *mut i32  ; let bound : *mut std_tuple_std_reference_wrapper_int___std___cpp2rust_placeholder_1__ = & mut ( * self_ ) . bound_ ;
 ;
 ;
-{ return   { let _args_1: *mut i32  =  (std___cpp2rust_bound_std_reference_wrapper_int___void_::get_1_class_std_reference_wrapper_int__int ( LvalueRef ::bind (  (get_32 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut *mut i32   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; let _args_2: *mut i32  =  (std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_struct_std___cpp2rust_placeholder_1__int ( LvalueRef ::bind (  (get_33 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_1_   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; __invoke_6 ( LvalueRef ::bind ( & mut ( * self_ ) . f_ ) , LvalueRef ::bind ( _args_1 ) , RvalueRef ::bind ( _args_2 ) , ) }   ;
+{ return   { let _args_1: *mut i32  =  (std___cpp2rust_bound_std_reference_wrapper_int___void_::get_1_class_std_reference_wrapper_int__int ( LvalueRef ::bind (  (get_31 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut *mut i32   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; let _args_2: *mut i32  =  (std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_struct_std___cpp2rust_placeholder_1__int ( LvalueRef ::bind (  (get_32 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_1_   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; __invoke_6 ( LvalueRef ::bind ( & mut ( * self_ ) . f_ ) , LvalueRef ::bind ( _args_1 ) , RvalueRef ::bind ( _args_2 ) , ) }   ;
 } panic!("ub: non-void function does not return a value") } }
 impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , f: Option<unsafe fn(i32 ,i32 ,) -> i32 > , bound_2: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, bound_3: RvalueRef<i32 >, ) { let bound_2 =  bound_2.as_ptr() as *const std___cpp2rust_placeholder_1_  ; let bound_3 =  bound_3.as_ptr() as *mut i32  ; (&raw mut (*this).f_).write(f ); std_tuple_std___cpp2rust_placeholder_1___int_::constructor_3_1(&raw mut (*this).bound_, LvalueRef::bind(bound_2 ), RvalueRef::bind(bound_3 )) ;
 } }
@@ -1402,7 +1392,8 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2
 )]
 pub struct std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_
 {
-    pub __base: EmptyBase<std___cpp2rust_bind_result_std___cpp2rust_deduced_>,
+    pub __base:
+        EmptyBase<std___cpp2rust_bind_result_std___cpp2rust_deduced__int__ptr__int__int___void_>,
     f_: Option<unsafe fn(i32, i32) -> i32>,
     bound_: std_tuple_std___cpp2rust_placeholder_1___int_,
 }
@@ -1410,7 +1401,7 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2
 } unsafe fn __call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__int__ptr__int__int___struct_std___cpp2rust_placeholder_1___int__0_1_int ( self_: LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_ >, mut _a1 : std___cpp2rust_indices_0__1_ , args: RvalueRef<i32 >, ) -> i32 { let self_ =  self_.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_  ; let args =  args.as_ptr() as *mut i32  ; let bound : *mut std_tuple_std___cpp2rust_placeholder_1___int_ = & mut ( * self_ ) . bound_ ;
 ;
 ;
-{ return   { let _args_1: *mut i32  =  (std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_struct_std___cpp2rust_placeholder_1__int ( LvalueRef ::bind (  (get_36 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_1_   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; let _args_2: *mut i32  =  (std___cpp2rust_bound_int__void_::get_1_int_int ( LvalueRef ::bind (  (get_37 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut i32   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; __invoke_4 ( LvalueRef ::bind ( & mut ( ( * self_ ) . f_ ) ) , RvalueRef ::bind ( _args_1 ) , LvalueRef ::bind ( _args_2 ) , ) }   ;
+{ return   { let _args_1: *mut i32  =  (std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_struct_std___cpp2rust_placeholder_1__int ( LvalueRef ::bind (  (get_35 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_1_   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; let _args_2: *mut i32  =  (std___cpp2rust_bound_int__void_::get_1_int_int ( LvalueRef ::bind (  (get_36 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut i32   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; __invoke_4 ( LvalueRef ::bind ( & mut ( ( * self_ ) . f_ ) ) , RvalueRef ::bind ( _args_1 ) , LvalueRef ::bind ( _args_2 ) , ) }   ;
 } panic!("ub: non-void function does not return a value") } }
 impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , f: Option<unsafe fn(i32 ,i32 ,) -> i32 > , bound_2: RvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_ >, bound_3: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) { let bound_2 =  bound_2.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_  ; let bound_3 =  bound_3.as_ptr() as *const std___cpp2rust_placeholder_1_  ; (&raw mut (*this).f_).write(f ); std_tuple_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__::constructor_3_1(&raw mut (*this).bound_, RvalueRef::bind(bound_2 ), LvalueRef::bind(bound_3 )) ;
 } }
@@ -1428,12 +1419,12 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2
     CopyAssignable,
     MoveAssignable,
 )]
-pub struct std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ { pub __base : EmptyBase< std___cpp2rust_bind_result_std___cpp2rust_deduced_ > , f_ : Option<unsafe fn(i32 ,i32 ,) -> i32 > , bound_ : std_tuple_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ , }
+pub struct std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ { pub __base : EmptyBase< std___cpp2rust_bind_result_std___cpp2rust_deduced__int__ptr__int__int___void_ > , f_ : Option<unsafe fn(i32 ,i32 ,) -> i32 > , bound_ : std_tuple_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ , }
 impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ { pub unsafe fn operator_call_2_int ( this: LvalueRef<Self> , args: RvalueRef<i32 >, ) -> i32 { let this =  this.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__  ; let args =  args.as_ptr() as *mut i32  ; return std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__::__call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__int__ptr__int__int___class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__int__ptr__int__int___struct_std___cpp2rust_placeholder_1___int___struct_std___cpp2rust_placeholder_1____0_1_int ( LvalueRef ::bind ( & mut ( * this ) ) , <std___cpp2rust_indices_0__1_ >::default() , RvalueRef ::bind ( args ) , ) ;
 } unsafe fn __call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__int__ptr__int__int___class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__int__ptr__int__int___struct_std___cpp2rust_placeholder_1___int___struct_std___cpp2rust_placeholder_1____0_1_int ( self_: LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ >, mut _a1 : std___cpp2rust_indices_0__1_ , args: RvalueRef<i32 >, ) -> i32 { let self_ =  self_.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__  ; let args =  args.as_ptr() as *mut i32  ; let bound : *mut std_tuple_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ = & mut ( * self_ ) . bound_ ;
 ;
 ;
-{ return { temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());  { temporary!(__tmp_3 = std___cpp2rust_bound_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___void_::get_1_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__int__ptr__int__int___struct_std___cpp2rust_placeholder_1___int__int ( LvalueRef ::bind (  (get_34 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_   ) , RvalueRef ::bind ( args ) , ) ); let _args_2: *mut i32  =  (std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_struct_std___cpp2rust_placeholder_1__int ( LvalueRef ::bind (  (get_35 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_1_   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; __invoke_3 ( LvalueRef ::bind ( & mut ( ( * self_ ) . f_ ) ) , RvalueRef ::bind ( & mut __tmp_3 ) , RvalueRef ::bind ( _args_2 ) , ) }   } ;
+{ return { temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());  { temporary!(__tmp_3 = std___cpp2rust_bound_std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___void_::get_1_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__int__ptr__int__int___struct_std___cpp2rust_placeholder_1___int__int ( LvalueRef ::bind (  (get_33 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_   ) , RvalueRef ::bind ( args ) , ) ); let _args_2: *mut i32  =  (std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_struct_std___cpp2rust_placeholder_1__int ( LvalueRef ::bind (  (get_34 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_1_   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; __invoke_3 ( LvalueRef ::bind ( & mut ( ( * self_ ) . f_ ) ) , RvalueRef ::bind ( & mut __tmp_3 ) , RvalueRef ::bind ( _args_2 ) , ) }   } ;
 } panic!("ub: non-void function does not return a value") } }
 impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std___cpp2rust_placeholder_1__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , f: Option<unsafe fn(i32 ,i32 ,) -> i32 > , bound_2: RvalueRef<i32 >, bound_3: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) { let bound_2 =  bound_2.as_ptr() as *mut i32  ; let bound_3 =  bound_3.as_ptr() as *const std___cpp2rust_placeholder_1_  ; (&raw mut (*this).f_).write(f ); std_tuple_int__std___cpp2rust_placeholder_1__::constructor_3_2(&raw mut (*this).bound_, RvalueRef::bind(bound_2 ), LvalueRef::bind(bound_3 )) ;
 } }
@@ -1445,7 +1436,8 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std__
 #[memberwise(copy_assign, move_assign)]
 pub struct std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std___cpp2rust_placeholder_1__
 {
-    pub __base: EmptyBase<std___cpp2rust_bind_result_std___cpp2rust_deduced_>,
+    pub __base:
+        EmptyBase<std___cpp2rust_bind_result_std___cpp2rust_deduced__int__ptr__int__int___void_>,
     f_: Option<unsafe fn(i32, i32) -> i32>,
     bound_: std_tuple_int__std___cpp2rust_placeholder_1__,
 }
@@ -1453,7 +1445,7 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std__
 } unsafe fn __call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__int__ptr__int__int___int__struct_std___cpp2rust_placeholder_1____0_1_int ( self_: LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std___cpp2rust_placeholder_1__ >, mut _a1 : std___cpp2rust_indices_0__1_ , args: RvalueRef<i32 >, ) -> i32 { let self_ =  self_.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std___cpp2rust_placeholder_1__  ; let args =  args.as_ptr() as *mut i32  ; let bound : *mut std_tuple_int__std___cpp2rust_placeholder_1__ = & mut ( * self_ ) . bound_ ;
 ;
 ;
-{ return   { let _args_1: *mut i32  =  (std___cpp2rust_bound_int__void_::get_1_int_int ( LvalueRef ::bind (  (get_30 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut i32   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; let _args_2: *mut i32  =  (std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_struct_std___cpp2rust_placeholder_1__int ( LvalueRef ::bind (  (get_31 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_1_   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; __invoke_7 ( LvalueRef ::bind ( & mut ( ( * self_ ) . f_ ) ) , LvalueRef ::bind ( _args_1 ) , RvalueRef ::bind ( _args_2 ) , ) }   ;
+{ return   { let _args_1: *mut i32  =  (std___cpp2rust_bound_int__void_::get_1_int_int ( LvalueRef ::bind (  (get_29 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut i32   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; let _args_2: *mut i32  =  (std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_struct_std___cpp2rust_placeholder_1__int ( LvalueRef ::bind (  (get_30 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_1_   ) , RvalueRef ::bind ( args ) , ) ).as_ptr() as *mut i32   ; __invoke_7 ( LvalueRef ::bind ( & mut ( ( * self_ ) . f_ ) ) , LvalueRef ::bind ( _args_1 ) , RvalueRef ::bind ( _args_2 ) , ) }   ;
 } panic!("ub: non-void function does not return a value") } }
 impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__ { pub unsafe fn constructor_1_1(this: *mut Self, mut _a0: std___cpp2rust_elements_tag , f: RvalueRef<FnPtr<fn(*mut Vec<libc::c_char> ,ParameterObject<Vec<libc::c_char> >,LvalueRef<Const<Vec<libc::c_char> >>,)> >, bound_2: LvalueRef<Vec<libc::c_char> >, bound_3: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) { let f =  f.as_ptr() as *mut FnPtr<fn(*mut Vec<libc::c_char> ,ParameterObject<Vec<libc::c_char> >,LvalueRef<Const<Vec<libc::c_char> >>,)>  ; let bound_2 =  bound_2.as_ptr() as *mut Vec<libc::c_char>  ; let bound_3 =  bound_3.as_ptr() as *const std___cpp2rust_placeholder_1_  ; (&raw mut (*this).f_).write(( * f ) .move_from() ); std_tuple_std_basic_string_char___std___cpp2rust_placeholder_1__::constructor_3_1(&raw mut (*this).bound_, LvalueRef::bind(bound_2 ), LvalueRef::bind(bound_3 )) ;
 } }
@@ -1462,18 +1454,7 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, CopyAssignable, MoveAssignable)]
-pub struct std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__
-{
-    pub __base: EmptyBase<std___cpp2rust_bind_result_std___cpp2rust_deduced_>,
-    f_: FnPtr<
-        fn(
-            *mut Vec<libc::c_char>,
-            ParameterObject<Vec<libc::c_char>>,
-            LvalueRef<Const<Vec<libc::c_char>>>,
-        ),
-    >,
-    bound_: std_tuple_std_basic_string_char___std___cpp2rust_placeholder_1__,
-}
+pub struct std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__ { pub __base : EmptyBase< std___cpp2rust_bind_result_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___void_ > , f_ : FnPtr<fn(*mut Vec<libc::c_char> ,ParameterObject<Vec<libc::c_char> >,LvalueRef<Const<Vec<libc::c_char> >>,)> , bound_ : std_tuple_std_basic_string_char___std___cpp2rust_placeholder_1__ , }
 impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__ { pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__  ; (&raw mut (*this).f_).write(( * _a0 ) . f_ .move_from() ); std_tuple_std_basic_string_char___std___cpp2rust_placeholder_1__::constructor_5(&raw mut (*this).bound_, RvalueRef::bind(& mut ( * _a0 ) . bound_ )) ;
 } pub unsafe fn operator_call_2_const_char__ref_arr2arr ( this: LvalueRef<Self> , __return: *mut Vec<libc::c_char> , args : *const [ libc::c_char ; 2] , ) { let this =  this.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__  ; std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__::__call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__class__lambda_at_functional_bind_cpp_31_7___class_std_basic_string_char___struct_std___cpp2rust_placeholder_1____0_1_const_char__ref_arr2arr ( __return , LvalueRef ::bind ( & mut ( * this ) ) , <std___cpp2rust_indices_0__1_ >::default() , args , ) ;
 return ;
@@ -1481,11 +1462,11 @@ return ;
 } unsafe fn __call_6_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__class__lambda_at_functional_bind_cpp_31_7___class_std_basic_string_char___struct_std___cpp2rust_placeholder_1____0_1_const_char__ref_arr2arr ( __return: *mut Vec<libc::c_char> , self_: LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__ >, mut _a1 : std___cpp2rust_indices_0__1_ , args : *const [ libc::c_char ; 2] , ) { let self_ =  self_.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__  ; let bound : *mut std_tuple_std_basic_string_char___std___cpp2rust_placeholder_1__ = & mut ( * self_ ) . bound_ ;
 ;
 ;
-{   { let _args_1: *mut Vec<libc::c_char>  =  (std___cpp2rust_bound_std_basic_string_char___void_::get_1_class_std_basic_string_char__const_char__ref_arr2arr ( LvalueRef ::bind (  (get_38 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut Vec<libc::c_char>   ) , args , ) ).as_ptr() as *mut Vec<libc::c_char>   ; let _args_2: *const [ libc::c_char ; 2]  = std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_struct_std___cpp2rust_placeholder_1__const_char__ref_arr2arr ( LvalueRef ::bind (  (get_39 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_1_   ) , args , ) ; __invoke_8 ( __return , LvalueRef ::bind ( & mut ( * self_ ) . f_ ) , LvalueRef ::bind ( _args_1 ) , _args_2 , ) }   ;
+{   { let _args_1: *mut Vec<libc::c_char>  =  (std___cpp2rust_bound_std_basic_string_char___void_::get_1_class_std_basic_string_char__const_char__ref_arr2arr ( LvalueRef ::bind (  (get_37 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut Vec<libc::c_char>   ) , args , ) ).as_ptr() as *mut Vec<libc::c_char>   ; let _args_2: *const [ libc::c_char ; 2]  = std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_::get_1_struct_std___cpp2rust_placeholder_1__const_char__ref_arr2arr ( LvalueRef ::bind (  (get_38 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_1_   ) , args , ) ; __invoke_8 ( __return , LvalueRef ::bind ( & mut ( * self_ ) . f_ ) , LvalueRef ::bind ( _args_1 ) , _args_2 , ) }   ;
 return ;
 ;
 } panic!("ub: non-void function does not return a value") } }
-pub unsafe fn __cpp2rust_nth_argument_42(
+pub unsafe fn __cpp2rust_nth_argument_41(
     arg: RvalueRef<i32>,
     args: RvalueRef<i32>,
 ) -> RvalueRef<i32> {
@@ -1493,19 +1474,19 @@ pub unsafe fn __cpp2rust_nth_argument_42(
     let args = args.as_ptr() as *mut i32;
     {
         return RvalueRef::bind(
-            (__cpp2rust_nth_argument_43(RvalueRef::bind(args))).as_ptr() as *mut i32
+            (__cpp2rust_nth_argument_42(RvalueRef::bind(args))).as_ptr() as *mut i32
         );
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_nth_argument_43(arg: RvalueRef<i32>) -> RvalueRef<i32> {
+pub unsafe fn __cpp2rust_nth_argument_42(arg: RvalueRef<i32>) -> RvalueRef<i32> {
     let arg = arg.as_ptr() as *mut i32;
     {
         return RvalueRef::bind(arg);
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_nth_argument_44(
+pub unsafe fn __cpp2rust_nth_argument_43(
     arg: RvalueRef<i32>,
     args: RvalueRef<i32>,
 ) -> RvalueRef<i32> {
@@ -1516,7 +1497,7 @@ pub unsafe fn __cpp2rust_nth_argument_44(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_nth_argument_45(
+pub unsafe fn __cpp2rust_nth_argument_44(
     arg: *const [libc::c_char; 2],
 ) -> *const [libc::c_char; 2] {
     {
@@ -1581,7 +1562,7 @@ impl std___cpp2rust_bound_std___cpp2rust_placeholder_2___void_ {
             ({
                 let _arg: *mut i32 = args_1;
                 let _args: *mut i32 = args_2;
-                __cpp2rust_nth_argument_42(RvalueRef::bind(_arg), RvalueRef::bind(_args))
+                __cpp2rust_nth_argument_41(RvalueRef::bind(_arg), RvalueRef::bind(_args))
             })
             .as_ptr() as *mut i32,
         );
@@ -1716,7 +1697,7 @@ impl std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_ {
             ({
                 let _arg: *mut i32 = args_1;
                 let _args: *mut i32 = args_2;
-                __cpp2rust_nth_argument_44(RvalueRef::bind(_arg), RvalueRef::bind(_args))
+                __cpp2rust_nth_argument_43(RvalueRef::bind(_arg), RvalueRef::bind(_args))
             })
             .as_ptr() as *mut i32,
         );
@@ -1728,7 +1709,7 @@ impl std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_ {
         let _a0 = _a0.as_ptr() as *mut std___cpp2rust_placeholder_1_;
         let args = args.as_ptr() as *mut i32;
         return RvalueRef::bind(
-            (__cpp2rust_nth_argument_43(RvalueRef::bind(args))).as_ptr() as *mut i32
+            (__cpp2rust_nth_argument_42(RvalueRef::bind(args))).as_ptr() as *mut i32
         );
     }
     pub unsafe fn get_1_struct_std___cpp2rust_placeholder_1__const_char__ref_arr2arr(
@@ -1736,7 +1717,7 @@ impl std___cpp2rust_bound_std___cpp2rust_placeholder_1___void_ {
         args: *const [libc::c_char; 2],
     ) -> *const [libc::c_char; 2] {
         let _a0 = _a0.as_ptr() as *mut std___cpp2rust_placeholder_1_;
-        return __cpp2rust_nth_argument_45(args);
+        return __cpp2rust_nth_argument_44(args);
     }
 }
 #[repr(C)]
@@ -1995,7 +1976,34 @@ pub struct std___cpp2rust_deduced {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct std___cpp2rust_bind_result_std___cpp2rust_deduced_ {
+pub struct std___cpp2rust_bind_result_std___cpp2rust_deduced__int__ptr__int__int___void_ {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std___cpp2rust_bind_result_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_17_25___void_
+{
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std___cpp2rust_bind_result_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___void_
+{
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std___cpp2rust_bind_result_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___void_
+{
     __empty: EmptyObject,
 }
 impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__ { }
@@ -2005,7 +2013,7 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_
 impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_ { }
 impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ { }
 impl std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std___cpp2rust_placeholder_1__ { }
-impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__ { }pub unsafe fn bind_46 ( f : Option<unsafe fn(i32 ,i32 ,) -> i32 > , args_1: LvalueRef<Const<std___cpp2rust_placeholder_2_ >>, args_2: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) -> std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__{
+impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__ { }pub unsafe fn bind_45 ( f : Option<unsafe fn(i32 ,i32 ,) -> i32 > , args_1: LvalueRef<Const<std___cpp2rust_placeholder_2_ >>, args_2: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) -> std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__{
     let args_1 = args_1.as_ptr() as *const std___cpp2rust_placeholder_2_;
     let args_2 = args_2.as_ptr() as *const std___cpp2rust_placeholder_1_;
     return {
@@ -2013,7 +2021,7 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_
         std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__::constructor_1_1(&raw mut __v, <std___cpp2rust_elements_tag >::default() , f , LvalueRef::bind(args_1 ), LvalueRef::bind(args_2 )) ;
         __v
     };
-}pub unsafe fn bind_47 ( f : Option<unsafe fn(i32 ,i32 ,) -> i32 > , args_1: LvalueRef<Const<std___cpp2rust_placeholder_2_ >>, args_2: RvalueRef<i32 >, ) -> std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___int_{
+}pub unsafe fn bind_46 ( f : Option<unsafe fn(i32 ,i32 ,) -> i32 > , args_1: LvalueRef<Const<std___cpp2rust_placeholder_2_ >>, args_2: RvalueRef<i32 >, ) -> std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___int_{
     let args_1 = args_1.as_ptr() as *const std___cpp2rust_placeholder_2_;
     let args_2 = args_2.as_ptr() as *mut i32;
     return {
@@ -2021,7 +2029,7 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_
         std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___int_::constructor_1_1(&raw mut __v, <std___cpp2rust_elements_tag >::default() , f , LvalueRef::bind(args_1 ), RvalueRef::bind(args_2 )) ;
         __v
     };
-}pub unsafe fn bind_48 ( f: RvalueRef<FnPtr<fn(LvalueRef<i32 >,i32 ,) -> i32 > >, args_1: LvalueRef<i32 >, args_2: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) -> std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__{
+}pub unsafe fn bind_47 ( f: RvalueRef<FnPtr<fn(LvalueRef<i32 >,i32 ,) -> i32 > >, args_1: LvalueRef<i32 >, args_2: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) -> std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__{
     let f = f.as_ptr() as *mut FnPtr<fn(LvalueRef<i32>, i32) -> i32>;
     let args_1 = args_1.as_ptr() as *mut i32;
     let args_2 = args_2.as_ptr() as *const std___cpp2rust_placeholder_1_;
@@ -2030,7 +2038,7 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_
         std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__::constructor_1_1(&raw mut __v, <std___cpp2rust_elements_tag >::default() , RvalueRef::bind(f ), LvalueRef::bind(args_1 ), LvalueRef::bind(args_2 )) ;
         __v
     };
-}pub unsafe fn bind_49 ( f: RvalueRef<FnPtr<fn(LvalueRef<i32 >,i32 ,) -> i32 > >, args_1: RvalueRef<*mut i32 >, args_2: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) -> std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__{
+}pub unsafe fn bind_48 ( f: RvalueRef<FnPtr<fn(LvalueRef<i32 >,i32 ,) -> i32 > >, args_1: RvalueRef<*mut i32 >, args_2: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) -> std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__{
     let f = f.as_ptr() as *mut FnPtr<fn(LvalueRef<i32>, i32) -> i32>;
     let args_1 = args_1.as_ptr() as *mut *mut i32;
     let args_2 = args_2.as_ptr() as *const std___cpp2rust_placeholder_1_;
@@ -2039,7 +2047,7 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_
         std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__::constructor_1_1(&raw mut __v, <std___cpp2rust_elements_tag >::default() , RvalueRef::bind(f ), RvalueRef::bind(args_1 ), LvalueRef::bind(args_2 )) ;
         __v
     };
-}pub unsafe fn bind_50 ( f : Option<unsafe fn(i32 ,i32 ,) -> i32 > , args_1: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, args_2: RvalueRef<i32 >, ) -> std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_{
+}pub unsafe fn bind_49 ( f : Option<unsafe fn(i32 ,i32 ,) -> i32 > , args_1: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, args_2: RvalueRef<i32 >, ) -> std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_{
     let args_1 = args_1.as_ptr() as *const std___cpp2rust_placeholder_1_;
     let args_2 = args_2.as_ptr() as *mut i32;
     return {
@@ -2047,7 +2055,7 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_
         std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_::constructor_1_1(&raw mut __v, <std___cpp2rust_elements_tag >::default() , f , LvalueRef::bind(args_1 ), RvalueRef::bind(args_2 )) ;
         __v
     };
-}pub unsafe fn bind_51 ( f : Option<unsafe fn(i32 ,i32 ,) -> i32 > , args_1: RvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_ >, args_2: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) -> std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__{
+}pub unsafe fn bind_50 ( f : Option<unsafe fn(i32 ,i32 ,) -> i32 > , args_1: RvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_ >, args_2: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) -> std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__{
     let args_1 =  args_1.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_  ;
     let args_2 = args_2.as_ptr() as *const std___cpp2rust_placeholder_1_;
     return {
@@ -2055,7 +2063,7 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_
         std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__::constructor_1_1(&raw mut __v, <std___cpp2rust_elements_tag >::default() , f , RvalueRef::bind(args_1 ), LvalueRef::bind(args_2 )) ;
         __v
     };
-}pub unsafe fn bind_52 ( f : Option<unsafe fn(i32 ,i32 ,) -> i32 > , args_1: RvalueRef<i32 >, args_2: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) -> std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std___cpp2rust_placeholder_1__{
+}pub unsafe fn bind_51 ( f : Option<unsafe fn(i32 ,i32 ,) -> i32 > , args_1: RvalueRef<i32 >, args_2: LvalueRef<Const<std___cpp2rust_placeholder_1_ >>, ) -> std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___int__std___cpp2rust_placeholder_1__{
     let args_1 = args_1.as_ptr() as *mut i32;
     let args_2 = args_2.as_ptr() as *const std___cpp2rust_placeholder_1_;
     return {
@@ -2064,7 +2072,7 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_
         __v
     };
 }
-pub unsafe fn bind_53(
+pub unsafe fn bind_52(
     __return: *mut std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__,
     f: RvalueRef<
         FnPtr<
@@ -2126,7 +2134,7 @@ impl std___cpp2rust_mem_fn_int_Point_ptr_ {
         );
     }
 }
-pub unsafe fn mem_fn_54(mut member: DataMemberPointer) -> std___cpp2rust_mem_fn_int_Point_ptr_ {
+pub unsafe fn mem_fn_53(mut member: DataMemberPointer) -> std___cpp2rust_mem_fn_int_Point_ptr_ {
     return {
         let mut __v: std___cpp2rust_mem_fn_int_Point_ptr_ = ZeroInitialization::zero_init();
         std___cpp2rust_mem_fn_int_Point_ptr_::constructor_1(&raw mut __v, member);
@@ -2159,7 +2167,7 @@ impl std___cpp2rust_not_fn__lambda_at_functional_bind_cpp_36_15__ {
         return !(__invoke_9(LvalueRef::bind(&mut (*this).f_), RvalueRef::bind(args)));
     }
 }
-pub unsafe fn not_fn_55(
+pub unsafe fn not_fn_54(
     f: LvalueRef<FnPtr<fn(i32) -> bool>>,
 ) -> std___cpp2rust_not_fn__lambda_at_functional_bind_cpp_36_15__ {
     let f = f.as_ptr() as *mut FnPtr<fn(i32) -> bool>;
@@ -2174,11 +2182,11 @@ pub unsafe fn not_fn_55(
         __v
     };
 }
-pub unsafe fn subtract_56(mut a: i32, mut b: i32) -> i32 {
+pub unsafe fn subtract_55(mut a: i32, mut b: i32) -> i32 {
     return (a) - (b);
 }
-pub unsafe fn bind_57() {
-    let mut swapped : std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__ = bind_46 ( Some(subtract_56 as unsafe fn(i32 ,i32 ,) -> i32 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _2_41)) ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_40)) ) , ) ;
+pub unsafe fn bind_56() {
+    let mut swapped : std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_1__ = bind_45 ( Some(subtract_55 as unsafe fn(i32 ,i32 ,) -> i32 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _2_40)) ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_39)) ) , ) ;
     {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
@@ -2190,7 +2198,7 @@ pub unsafe fn bind_57() {
             }) == (9)
         )
     };
-    let mut minus_one : std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___int_ = { temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());  { temporary!(__tmp_6 = 1 ); bind_47 ( Some(subtract_56 as unsafe fn(i32 ,i32 ,) -> i32 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _2_41)) ) , RvalueRef ::bind ( & mut __tmp_6 ) , ) }   } ;
+    let mut minus_one : std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_2___int_ = { temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());  { temporary!(__tmp_6 = 1 ); bind_46 ( Some(subtract_55 as unsafe fn(i32 ,i32 ,) -> i32 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _2_40)) ) , RvalueRef ::bind ( & mut __tmp_6 ) , ) }   } ;
     {
         temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_8: i32 = ZeroInitialization::zero_init());
@@ -2205,7 +2213,7 @@ pub unsafe fn bind_57() {
     let mut total: i32 = 5;
     let mut copy : std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_17_25___int__std___cpp2rust_placeholder_1__ = { temporary!(__tmp_9: FnPtr<fn(LvalueRef<i32 >,i32 ,) -> i32 > = ZeroInitialization::zero_init());  { temporary!(__tmp_9 = FnPtr::<fn(LvalueRef<i32 >,i32 ,) -> i32 >::new ( | n: LvalueRef<i32 >, mut a : i32 , | -> i32 { unsafe { let n =  n.as_ptr() as *mut i32  ; return { ( * n ) += a ;
   * n   } ;
-} } ) ); bind_48 ( RvalueRef ::bind ( & mut __tmp_9 ) , LvalueRef ::bind ( & mut total ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_40)) ) , ) }   } ;
+} } ) ); bind_47 ( RvalueRef ::bind ( & mut __tmp_9 ) , LvalueRef ::bind ( & mut total ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_39)) ) , ) }   } ;
     {
         temporary!(__tmp_10: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_11: i32 = ZeroInitialization::zero_init());
@@ -2223,7 +2231,7 @@ pub unsafe fn bind_57() {
     };
     let mut add : std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_20_17___std_reference_wrapper_int___std___cpp2rust_placeholder_1__ = { temporary!(__tmp_12: FnPtr<fn(LvalueRef<i32 >,i32 ,) -> i32 > = ZeroInitialization::zero_init());temporary!(__tmp_13: *mut i32 = ZeroInitialization::zero_init());  { temporary!(__tmp_12 = FnPtr::<fn(LvalueRef<i32 >,i32 ,) -> i32 >::new ( | n: LvalueRef<i32 >, mut a : i32 , | -> i32 { unsafe { let n =  n.as_ptr() as *mut i32  ; return { ( * n ) += a ;
   * n   } ;
-} } ) ); temporary!(__tmp_13 = ref_58 ( LvalueRef ::bind ( & mut total ) , ) ); bind_49 ( RvalueRef ::bind ( & mut __tmp_12 ) , RvalueRef ::bind ( & mut __tmp_13 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_40)) ) , ) }   } ;
+} } ) ); temporary!(__tmp_13 = ref_57 ( LvalueRef ::bind ( & mut total ) , ) ); bind_48 ( RvalueRef ::bind ( & mut __tmp_12 ) , RvalueRef ::bind ( & mut __tmp_13 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_39)) ) , ) }   } ;
     {
         temporary!(__tmp_14: i32 = ZeroInitialization::zero_init());
         assert!(
@@ -2234,7 +2242,7 @@ pub unsafe fn bind_57() {
                 && ((total) == (8))
         )
     };
-    let mut nested : std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ = { temporary!(__tmp_16: i32 = ZeroInitialization::zero_init());temporary!(__tmp_15: std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_ = ZeroInitialization::zero_init());  { let _f: Option<unsafe fn(i32 ,i32 ,) -> i32 >  = Some(subtract_56 as unsafe fn(i32 ,i32 ,) -> i32 ) ; temporary!(__tmp_15 =   { temporary!(__tmp_16 = 1 ); bind_50 ( Some(subtract_56 as unsafe fn(i32 ,i32 ,) -> i32 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_40)) ) , RvalueRef ::bind ( & mut __tmp_16 ) , ) }   ); let _args_2: *const std___cpp2rust_placeholder_1_  = & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_40)) ; bind_51 ( _f , RvalueRef ::bind ( & mut __tmp_15 ) , LvalueRef ::bind ( _args_2 ) , ) }   } ;
+    let mut nested : std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int___std___cpp2rust_placeholder_1__ = { temporary!(__tmp_16: i32 = ZeroInitialization::zero_init());temporary!(__tmp_15: std___cpp2rust_bind_std___cpp2rust_deduced__int__ptr__int__int___std___cpp2rust_placeholder_1___int_ = ZeroInitialization::zero_init());  { let _f: Option<unsafe fn(i32 ,i32 ,) -> i32 >  = Some(subtract_55 as unsafe fn(i32 ,i32 ,) -> i32 ) ; temporary!(__tmp_15 =   { temporary!(__tmp_16 = 1 ); bind_49 ( Some(subtract_55 as unsafe fn(i32 ,i32 ,) -> i32 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_39)) ) , RvalueRef ::bind ( & mut __tmp_16 ) , ) }   ); let _args_2: *const std___cpp2rust_placeholder_1_  = & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_39)) ; bind_50 ( _f , RvalueRef ::bind ( & mut __tmp_15 ) , LvalueRef ::bind ( _args_2 ) , ) }   } ;
     {
         temporary!(__tmp_17: i32 = ZeroInitialization::zero_init());
         assert!(
@@ -2252,10 +2260,10 @@ pub unsafe fn bind_57() {
             RvalueRef::bind(temporary!(
                 __tmp_18 = {
                     temporary!(__tmp_19 = 50);
-                    bind_52(
-                        Some(subtract_56 as unsafe fn(i32, i32) -> i32),
+                    bind_51(
+                        Some(subtract_55 as unsafe fn(i32, i32) -> i32),
                         RvalueRef::bind(&mut __tmp_19),
-                        LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut _1_40))),
+                        LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut _1_39))),
                     )
                 }
             )),
@@ -2273,20 +2281,20 @@ pub unsafe fn bind_57() {
     object!(append,  std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__  , |append| { temporary!(__tmp_20: FnPtr<fn(*mut Vec<libc::c_char> ,ParameterObject<Vec<libc::c_char> >,LvalueRef<Const<Vec<libc::c_char> >>,)> = ZeroInitialization::zero_init());  { temporary!(__tmp_20 = FnPtr::<fn(*mut Vec<libc::c_char> ,ParameterObject<Vec<libc::c_char> >,LvalueRef<Const<Vec<libc::c_char> >>,)>::new ( | __return: *mut Vec<libc::c_char> , s : ParameterObject<Vec<libc::c_char> > , t: LvalueRef<Const<Vec<libc::c_char> >>, | { unsafe { let s =  s.as_ptr() as *mut Vec<libc::c_char>  ; let t =  t.as_ptr() as *const Vec<libc::c_char>  ; __return .write ( {let mut __s =  (  * s   ).clone() ; __s.append_chars((  * t   ).chars()); __s} ) ;
 return ;
 ;
-} } ) ); bind_53 ( append , RvalueRef ::bind ( & mut __tmp_20 ) , LvalueRef ::bind ( & mut text ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_40)) ) , ) }    });
+} } ) ); bind_52 ( append , RvalueRef ::bind ( & mut __tmp_20 ) , LvalueRef ::bind ( & mut text ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_39)) ) , ) }    });
     {
         temporary!(__tmp_21: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!( ( ( *temporary!(__tmp_21, std___cpp2rust_bind_std___cpp2rust_deduced___lambda_at_functional_bind_cpp_31_7___std_basic_string_char___std___cpp2rust_placeholder_1__ :: operator_call_2_const_char__ref_arr2arr ( LvalueRef::bind(&raw mut append ) , &raw mut __tmp_21 , & std::mem::transmute(*b"b\0") , ) )   ) == { std::slice::from_raw_parts( c"ab" .as_ptr()  , (0..).take_while(|&i| *(c"ab" .as_ptr() ).add(i) != 0).count() + 1).to_vec() } ) && ( (text ) == { std::slice::from_raw_parts( c"a" .as_ptr()  , (0..).take_while(|&i| *(c"a" .as_ptr() ).add(i) != 0).count() + 1).to_vec() } )  )
     };
 }
-pub unsafe fn not_fn_59() {
+pub unsafe fn not_fn_58() {
     let mut even: FnPtr<fn(i32) -> bool> = FnPtr::<fn(i32) -> bool>::new(|mut n: i32| -> bool {
         unsafe {
             return ((n) % (2)) == (0);
         }
     });
     let mut odd: std___cpp2rust_not_fn__lambda_at_functional_bind_cpp_36_15__ =
-        not_fn_55(LvalueRef::bind(&mut even));
+        not_fn_54(LvalueRef::bind(&mut even));
     {
         temporary!(__tmp_22: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_23: i32 = ZeroInitialization::zero_init());
@@ -2307,9 +2315,9 @@ pub unsafe fn not_fn_59() {
         )
     };
 }
-pub unsafe fn mem_fn_60() {
+pub unsafe fn mem_fn_59() {
     let mut p: Point_1 = Point_1 { x: 3 };
-    let mut x: std___cpp2rust_mem_fn_int_Point_ptr_ = mem_fn_54(DataMemberPointer::from_offset(
+    let mut x: std___cpp2rust_mem_fn_int_Point_ptr_ = mem_fn_53(DataMemberPointer::from_offset(
         ::std::mem::offset_of!(Point_1, x) as isize,
     ));
     (*((std___cpp2rust_mem_fn_int_Point_ptr_::operator_call_2_struct_Point_ref(
@@ -2341,14 +2349,14 @@ pub unsafe fn mem_fn_60() {
 pub struct Point_1 {
     pub x: i32,
 }
-pub unsafe fn exchange_61() {
+pub unsafe fn exchange_60() {
     let mut n: i32 = 1;
     {
         temporary!(__tmp_25: i32 = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_25 = 2);
-                exchange_62(LvalueRef::bind(&mut n), RvalueRef::bind(&mut __tmp_25))
+                exchange_61(LvalueRef::bind(&mut n), RvalueRef::bind(&mut __tmp_25))
             }) == (1))
                 && ((n) == (2))
         )
@@ -2362,7 +2370,7 @@ pub unsafe fn exchange_61() {
     )
     .to_vec();
     let _dtor_s = DestroyGuard::new(&raw mut s);
-    object!(old, Vec<libc::c_char>, |old| exchange_63(
+    object!(old, Vec<libc::c_char>, |old| exchange_62(
         old,
         LvalueRef::bind(&mut s),
         &std::mem::transmute(*b"new\0"),
@@ -2396,24 +2404,24 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    bind_57();
-    not_fn_59();
-    mem_fn_60();
-    exchange_61();
+    bind_56();
+    not_fn_58();
+    mem_fn_59();
+    exchange_60();
     return 0;
 }
-pub unsafe fn ref_58(object: LvalueRef<i32>) -> *mut i32 {
+pub unsafe fn ref_57(object: LvalueRef<i32>) -> *mut i32 {
     let object = object.as_ptr() as *mut i32;
     return (object).bind_lvalue().as_ptr();
 }
-pub unsafe fn exchange_62(object: LvalueRef<i32>, value: RvalueRef<i32>) -> i32 {
+pub unsafe fn exchange_61(object: LvalueRef<i32>, value: RvalueRef<i32>) -> i32 {
     let object = object.as_ptr() as *mut i32;
     let value = value.as_ptr() as *mut i32;
     let mut old: i32 = *object;
     (*object) = *value;
     return old;
 }
-pub unsafe fn exchange_63(
+pub unsafe fn exchange_62(
     __return: *mut Vec<libc::c_char>,
     object: LvalueRef<Vec<libc::c_char>>,
     value: *const [libc::c_char; 4],
@@ -2435,7 +2443,7 @@ pub unsafe fn type_info_of_12(mut name: *const libc::c_char) -> LvalueRef<Const<
         std::process::abort();
     }
     {
-        let mut node: *mut Node_64 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_65);
+        let mut node: *mut Node_63 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_64);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -2449,29 +2457,27 @@ pub unsafe fn type_info_of_12(mut name: *const libc::c_char) -> LvalueRef<Const<
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_65)) = {
-        let __p: *mut Node_64 = Box::leak(Box::new(<Node_64>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_64)) = {
+        let __p: *mut Node_63 = Box::leak(Box::new(<Node_63>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_65));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_64));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_65))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_64))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_64 {
+pub struct Node_63 {
     pub info: std_type_info,
-    pub next: *mut Node_64,
+    pub next: *mut Node_63,
 }
-static mut first_65: std::cell::LazyCell<*mut Node_64> =
+static mut first_64: std::cell::LazyCell<*mut Node_63> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_function_int__int__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__int__::copy_assign is never defined")
@@ -2547,7 +2553,6 @@ impl MoveAssignable for std_tuple_std_reference_wrapper_int___std___cpp2rust_pla
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_13);
-    std::cell::LazyCell::force(&*&raw const _1_40);
-    std::cell::LazyCell::force(&*&raw const _2_41);
+    std::cell::LazyCell::force(&*&raw const _1_39);
+    std::cell::LazyCell::force(&*&raw const _2_40);
 }

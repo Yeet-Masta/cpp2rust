@@ -1894,9 +1894,7 @@ impl std___cpp2rust_callable__lambda_at_lambdas_of_template_instances_cpp_18_10_
         (&raw mut (*this).f_).write((*_a0).f_.move_from());
     }
 }
-pub static mut in_place_index_1: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub static mut q_2: std::cell::LazyCell<CxxVector<std_function_void____>> =
+pub static mut q_1: std::cell::LazyCell<CxxVector<std_function_void____>> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static: CxxVector<std_function_void____> = {
@@ -1906,15 +1904,15 @@ pub static mut q_2: std::cell::LazyCell<CxxVector<std_function_void____>> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    std::cell::LazyCell::force_mut(&mut *&raw mut q_2),
+                    std::cell::LazyCell::force_mut(&mut *&raw mut q_1),
                 ))
             });
             __static
         }
     });
-pub unsafe fn add_3(mut t: i32) {
+pub unsafe fn add_2(mut t: i32) {
     &mut *CxxVector::emplace_back(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_2))).bind_lvalue(),
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1))).bind_lvalue(),
         (<RvalueRef<FnPtr<fn()>>>::bind(
             &mut (lambda!(
                 {
@@ -1934,9 +1932,9 @@ pub unsafe fn add_3(mut t: i32) {
         ),),
     );
 }
-pub unsafe fn add_4(mut t: *const libc::c_char) {
+pub unsafe fn add_3(mut t: *const libc::c_char) {
     &mut *CxxVector::emplace_back(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_2))).bind_lvalue(),
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1))).bind_lvalue(),
         (<RvalueRef<FnPtr<fn()>>>::bind(
             &mut (lambda!(
                 {
@@ -1956,9 +1954,9 @@ pub unsafe fn add_4(mut t: *const libc::c_char) {
         ),),
     );
 }
-pub unsafe fn add_5(mut t: f64) {
+pub unsafe fn add_4(mut t: f64) {
     &mut *CxxVector::emplace_back(
-        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_2))).bind_lvalue(),
+        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1))).bind_lvalue(),
         (<RvalueRef<FnPtr<fn()>>>::bind(
             &mut (lambda!(
                 {
@@ -2038,7 +2036,7 @@ impl Box_double_ {
         return;
     }
 }
-pub unsafe fn adder_6(mut a: i32) -> FnPtr<fn(i32) -> i32> {
+pub unsafe fn adder_5(mut a: i32) -> FnPtr<fn(i32) -> i32> {
     return lambda!(
         {
             let a: i32 = a;
@@ -2048,7 +2046,7 @@ pub unsafe fn adder_6(mut a: i32) -> FnPtr<fn(i32) -> i32> {
         }
     );
 }
-pub unsafe fn adder_7(mut a: f64) -> FnPtr<fn(f64) -> f64> {
+pub unsafe fn adder_6(mut a: f64) -> FnPtr<fn(f64) -> f64> {
     return lambda!(
         {
             let a: f64 = a;
@@ -2065,14 +2063,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    add_3(1);
-    add_4(c"two".as_ptr());
-    add_5(3.5_f64);
+    add_2(1);
+    add_3(c"two".as_ptr());
+    add_4(3.5_f64);
     {
         let mut __begin1: RandomAccessIterator<std_function_void____> =
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut q_2)).begin();
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1)).begin();
         let mut __end1: RandomAccessIterator<std_function_void____> =
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut q_2)).end();
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut q_1)).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -2122,14 +2120,14 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: FnPtr<fn(i32 ,) -> i32 > = ZeroInitialization::zero_init());
         std_function_int__int__::constructor_5_1(
             x,
-            RvalueRef::bind(temporary!(__tmp_6 = adder_6(1,))),
+            RvalueRef::bind(temporary!(__tmp_6 = adder_5(1,))),
         )
     });
     object!(y, std_function_double__double__, |y| {
         temporary!(__tmp_7: FnPtr<fn(f64 ,) -> f64 > = ZeroInitialization::zero_init());
         std_function_double__double__::constructor_5_1(
             y,
-            RvalueRef::bind(temporary!(__tmp_7 = adder_7(1.5_f64,))),
+            RvalueRef::bind(temporary!(__tmp_7 = adder_6(1.5_f64,))),
         )
     });
     {
@@ -2160,7 +2158,7 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
         std::process::abort();
     }
     {
-        let mut node: *mut Node_8 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_9);
+        let mut node: *mut Node_7 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_8);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -2174,26 +2172,26 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_9)) = {
-        let __p: *mut Node_8 = Box::leak(Box::new(<Node_8>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_8)) = {
+        let __p: *mut Node_7 = Box::leak(Box::new(<Node_7>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_9));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_8));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_9))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_8))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_8 {
+pub struct Node_7 {
     pub info: std_type_info,
-    pub next: *mut Node_8,
+    pub next: *mut Node_7,
 }
-static mut first_9: std::cell::LazyCell<*mut Node_8> =
+static mut first_8: std::cell::LazyCell<*mut Node_7> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<FnPtr<fn()>>,), OrphanRuleMarker>
@@ -2221,8 +2219,6 @@ impl Constructor<(RvalueRef<Self>,)> for std_function_void____ {
         std_function_void____::constructor_4(__return, RvalueRef::bind(args));
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_function_double____ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_double____::copy_assign is never defined")
@@ -2274,6 +2270,5 @@ impl MoveAssignable for std_function_void____ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_1);
-    std::cell::LazyCell::force(&*&raw const q_2);
+    std::cell::LazyCell::force(&*&raw const q_1);
 }

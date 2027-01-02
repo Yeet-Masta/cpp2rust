@@ -330,6 +330,10 @@ private:
   void AddReferencedDecl(const clang::ValueDecl *decl) {
     AddType(decl->getType());
     if (const auto *fn = llvm::dyn_cast<clang::FunctionDecl>(decl)) {
+      if (fn->isReservedGlobalPlacementOperator()) {
+        // See RequiredClasses.
+        AddKey("std/nothrow_t");
+      }
       for (const auto *redecl : fn->redecls()) {
         AddType(redecl->getReturnType());
         for (const auto *param : redecl->parameters()) {
@@ -2063,10 +2067,12 @@ private:
       }
     }
     std::string suffix;
-    if (llvm::any_of(args, [](auto *arg) {
-          auto *lambda = arg->getType()->getAsCXXRecordDecl();
-          return lambda && lambda->isGenericLambda();
-        })) {
+    if (llvm::any_of(args,
+                     [](auto *arg) {
+                       auto *lambda = arg->getType()->getAsCXXRecordDecl();
+                       return lambda && lambda->isGenericLambda();
+                     }) ||
+        ConvertsElements(args)) {
       suffix = "_generic";
     } else if (llvm::any_of(args, [&](auto *arg) {
                  return IsIteratorToValues(arg->getType(), record);
@@ -2100,6 +2106,82 @@ private:
       RequireStreamLibrary();
     }
     return nullptr;
+  }
+
+  // Whether a function of the arguments converts the elements of the first one,
+  // a container or an iterator, to its parameters with a function, which a rule
+  // that calls it with the elements doesn't.
+  bool ConvertsElements(llvm::ArrayRef<clang::Expr *> args) const {
+    if (args.size() < 2) {
+      return false;
+    }
+    auto element = GetElementType(args[0]->getType());
+    if (element.isNull() || element->isDependentType()) {
+      return false;
+    }
+    return llvm::any_of(args.drop_front(), [&](const auto *arg) {
+      return llvm::any_of(
+          GetParametersOfCallable(arg->getType()), [&](clang::QualType param) {
+            auto type = param.getNonReferenceType();
+            if (type->isDependentType() ||
+                ctx_.hasSameUnqualifiedType(type, element)) {
+              return false;
+            }
+            auto *to = type->getAsCXXRecordDecl();
+            auto *from = element->getAsCXXRecordDecl();
+            return (to || from) && !(to && from && from->hasDefinition() &&
+                                     from->isDerivedFrom(to));
+          });
+    });
+  }
+
+  clang::QualType GetElementType(clang::QualType type) const {
+    type = type.getNonReferenceType();
+    if (type->isPointerType()) {
+      return type->getPointeeType();
+    }
+    auto *record = type->getAsCXXRecordDecl();
+    if (!record || !record->hasDefinition()) {
+      return {};
+    }
+    for (auto *found : record->lookup(
+             ctx_.DeclarationNames.getCXXOperatorName(clang::OO_Star))) {
+      if (auto *method = llvm::dyn_cast<clang::CXXMethodDecl>(found);
+          method && method->getNumParams() == 0) {
+        return method->getReturnType().getNonReferenceType();
+      }
+    }
+    auto *spec = llvm::dyn_cast<clang::ClassTemplateSpecializationDecl>(record);
+    if (!spec || spec->getTemplateArgs().size() == 0 ||
+        spec->getTemplateArgs()[0].getKind() != clang::TemplateArgument::Type) {
+      return {};
+    }
+    return spec->getTemplateArgs()[0].getAsType();
+  }
+
+  // Those of a function or of an object with one that isn't a template.
+  llvm::ArrayRef<clang::QualType>
+  GetParametersOfCallable(clang::QualType type) const {
+    type = type.getNonReferenceType();
+    if (type->isPointerType()) {
+      type = type->getPointeeType();
+    } else if (auto *record = type->getAsCXXRecordDecl()) {
+      if (!record->hasDefinition()) {
+        return {};
+      }
+      auto found = record->lookup(
+          ctx_.DeclarationNames.getCXXOperatorName(clang::OO_Call));
+      auto *method = found.isSingleResult()
+                         ? llvm::dyn_cast<clang::CXXMethodDecl>(found.front())
+                         : nullptr;
+      if (!method) {
+        return {};
+      }
+      type = method->getType();
+    }
+    auto *function = type->getAs<clang::FunctionProtoType>();
+    return function ? function->getParamTypes()
+                    : llvm::ArrayRef<clang::QualType>();
   }
 
   // Whether a function that has no rule is one of the streams. The assignment

@@ -462,12 +462,27 @@ impl Drop for FrameGuard {
 }
 
 // Exceptions don't leave the scope of a variable of this type.
-pub struct NoExcept(#[allow(dead_code)] FrameGuard);
+pub struct NoExcept(#[allow(dead_code)] FrameGuard, bool);
 
 impl NoExcept {
     #[allow(clippy::new_without_default)]
     pub fn new() -> Self {
-        NoExcept(FrameGuard::new(Frame::NoExcept))
+        NoExcept(FrameGuard::new(Frame::NoExcept), false)
+    }
+
+    // While a handler copies the object of an exception, it isn't caught yet.
+    pub fn copying() -> Self {
+        let guard = FrameGuard::new(Frame::NoExcept);
+        UNCAUGHT.with_borrow_mut(|uncaught| uncaught.push(guard.0));
+        NoExcept(guard, true)
+    }
+}
+
+impl Drop for NoExcept {
+    fn drop(&mut self) {
+        if self.1 {
+            UNCAUGHT.with_borrow_mut(Vec::pop);
+        }
     }
 }
 

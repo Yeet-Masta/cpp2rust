@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -19,7 +15,7 @@ fn main_0() -> i32 {
     let _dtor_c = DestroyGuard::new(&c);
     printf!(
         b"%d\n",
-        ((({ allocator_max_size_1(LvalueRef::bind(c.as_pointer()),) }) as usize)
+        ((({ allocator_max_size_0(LvalueRef::bind(c.as_pointer()),) }) as usize)
             == <CxxAllocator<i32> as AllocatorTraits>::max_size(
                 (c.as_pointer()).bind_lvalue_const()
             )) as i32
@@ -31,14 +27,14 @@ fn main_0() -> i32 {
         2_usize,
     );
     {
-        allocator_construct_2(
+        allocator_construct_1(
             LvalueRef::bind(a.as_pointer()),
             (p).clone(),
             Ptr::<i8>::from_string_literal(b"text"),
         )
     };
     {
-        allocator_construct_3(
+        allocator_construct_2(
             LvalueRef::bind(a.as_pointer()),
             p.offset((1) as isize),
             LvalueRef::bind((p).clone()),
@@ -50,7 +46,7 @@ fn main_0() -> i32 {
         p.offset((1) as isize).decay(),
         ({
             {
-                allocator_address_4(
+                allocator_address_3(
                     LvalueRef::bind(a.as_pointer()),
                     LvalueRef::bind((p).clone()),
                 )
@@ -58,10 +54,10 @@ fn main_0() -> i32 {
         } == { (p).clone() }) as i32
     );
     {
-        allocator_destroy_5(LvalueRef::bind(a.as_pointer()), (p).clone())
+        allocator_destroy_4(LvalueRef::bind(a.as_pointer()), (p).clone())
     };
     {
-        allocator_destroy_5(LvalueRef::bind(a.as_pointer()), p.offset((1) as isize))
+        allocator_destroy_4(LvalueRef::bind(a.as_pointer()), p.offset((1) as isize))
     };
     <CxxAllocator<Vec<i8>> as Cpp17Allocator>::deallocate(
         (a.as_pointer()).bind_lvalue(),
@@ -74,7 +70,7 @@ fn main_0() -> i32 {
     printf!(
         b"%d\n",
         (({
-            allocator_address_6(
+            allocator_address_5(
                 LvalueRef::bind(b.as_pointer()),
                 LvalueRef::bind(i.as_pointer()),
             )
@@ -82,12 +78,12 @@ fn main_0() -> i32 {
     );
     0
 }
-pub fn allocator_max_size_1(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+pub fn allocator_max_size_0(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
     let _a0 = _a0.const_cast();
     return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
         .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
 }
-pub fn allocator_address_4(
+pub fn allocator_address_3(
     _a0: LvalueRef<Const<CxxAllocator<Vec<i8>>>>,
     object: LvalueRef<Vec<i8>>,
 ) -> Ptr<Vec<i8>> {
@@ -95,7 +91,7 @@ pub fn allocator_address_4(
     let object = object.as_pointer();
     return (object).clone();
 }
-pub fn allocator_address_6(
+pub fn allocator_address_5(
     _a0: LvalueRef<Const<CxxAllocator<i32>>>,
     object: LvalueRef<Const<i32>>,
 ) -> Ptr<i32> {
@@ -103,7 +99,7 @@ pub fn allocator_address_6(
     let object = object.const_cast();
     return (object).clone();
 }
-pub fn allocator_construct_2(
+pub fn allocator_construct_1(
     _a0: LvalueRef<CxxAllocator<Vec<i8>>>,
     mut object: Ptr<Vec<i8>>,
     args: Ptr<i8>,
@@ -119,7 +115,7 @@ pub fn allocator_construct_2(
         __p
     };
 }
-pub fn allocator_construct_3(
+pub fn allocator_construct_2(
     _a0: LvalueRef<CxxAllocator<Vec<i8>>>,
     mut object: Ptr<Vec<i8>>,
     args: LvalueRef<Vec<i8>>,
@@ -132,23 +128,8 @@ pub fn allocator_construct_3(
         __p
     };
 }
-pub fn allocator_destroy_5(_a0: LvalueRef<CxxAllocator<Vec<i8>>>, mut object: Ptr<Vec<i8>>) {
+pub fn allocator_destroy_4(_a0: LvalueRef<CxxAllocator<Vec<i8>>>, mut object: Ptr<Vec<i8>>) {
     let _a0 = _a0.as_pointer();
     Destructible::destroy(ReferenceBinding::bind_lvalue((object).clone()));
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

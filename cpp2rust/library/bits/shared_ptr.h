@@ -162,15 +162,20 @@ void __destroy_shared(A &allocator, T *p) noexcept {
     allocator_traits<A>::destroy(allocator, p);
   }
 }
+// Objects of type T in memory of an allocator, which allocates the elements of
+// arrays.
 template <class T, class A, class Initialize = __value_initialize>
 class __allocated_block : public __control_block {
   typedef allocator_traits<A> traits;
+  static constexpr size_t units =
+      sizeof(T) / sizeof(typename traits::value_type);
 
 public:
   template <class... Args>
   __allocated_block(const A &allocator, size_t size, const Args &...args)
-      : allocator_(allocator), pointer_(traits::allocate(allocator_, size)),
-        size_(0), capacity_(size) {
+      : allocator_(allocator),
+        pointer_(traits::allocate(allocator_, size * units)), size_(0),
+        capacity_(size) {
     try {
       for (; size_ < size; ++size_) {
         std::__construct_shared(allocator_, get() + size_, args...);
@@ -193,12 +198,21 @@ public:
     }
   }
   void dispose() noexcept override { clear(); }
-  T *get() const noexcept { return __address(pointer_); }
+  T *get() const noexcept {
+    if constexpr (is_array<T>::value) {
+      return reinterpret_cast<T *>(__address(pointer_));
+    } else {
+      return __address(pointer_);
+    }
+  }
 
 private:
-  static T *__address(T *pointer) noexcept { return pointer; }
+  template <class U> static U *__address(U *pointer) noexcept {
+    return pointer;
+  }
   template <class Pointer>
-  static T *__address(const Pointer &pointer) noexcept {
+  static auto __address(const Pointer &pointer) noexcept
+      -> decltype(pointer.operator->()) {
     return __address(pointer.operator->());
   }
   void clear() noexcept {
@@ -206,7 +220,7 @@ private:
       --size_;
       std::__destroy_shared<Initialize>(allocator_, get() + size_);
     }
-    traits::deallocate(allocator_, pointer_, capacity_);
+    traits::deallocate(allocator_, pointer_, capacity_ * units);
   }
 
   A allocator_;
@@ -247,6 +261,7 @@ template <class T> class shared_ptr {
   using __if_constructible = __enable_if_t<__shared_constructible<U, T>::value>;
 
 public:
+  typedef shared_ptr __cpp2rust_moves_into_variant; // See <variant>.
   typedef typename remove_extent<T>::type element_type;
   typedef weak_ptr<T> weak_type;
 
@@ -471,6 +486,7 @@ template <class T> class weak_ptr {
   using __if_compatible = __enable_if_t<__shared_compatible<U, T>::value>;
 
 public:
+  typedef weak_ptr __cpp2rust_moves_into_variant; // See <variant>.
   typedef typename remove_extent<T>::type element_type;
 
   constexpr weak_ptr() noexcept : pointer_(nullptr), block_(nullptr) {}
@@ -619,7 +635,9 @@ template <class T, class Initialize = __value_initialize, class A,
 shared_ptr<T> __allocate_shared_array(const A &allocator, size_t size,
                                       const Args &...args) {
   typedef remove_cv_t<remove_extent_t<T>> element;
-  typedef typename allocator_traits<A>::template rebind_alloc<element> rebound;
+  typedef typename allocator_traits<A>::template rebind_alloc<
+      remove_all_extents_t<element>>
+      rebound;
   typedef __allocated_block<element, rebound, Initialize> block_type;
   block_type *block = new block_type(rebound(allocator), size, args...);
   return shared_ptr<T>(true_type(), block->get(), block);

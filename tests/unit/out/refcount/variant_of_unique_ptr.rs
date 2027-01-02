@@ -556,8 +556,15 @@ impl MoveAssignable for std_variant_N__std_unique_ptr_M__std_default_delete_M___
     }
 }
 thread_local!(
-    pub static __cpp2rust_is_small_23: Value<bool> =
-        Rc::new(RefCell::new((true) && (true) && (8usize <= 256_usize)));
+    pub static __cpp2rust_moves_into_variant_23: Value<bool> = Rc::new(RefCell::new(false));
+);
+thread_local!(
+    pub static __cpp2rust_is_made_first_25: Value<bool> = Rc::new(RefCell::new(
+        (false)
+            || ((((true) && (8usize <= 256_usize)) || (false))
+                && (true)
+                && (((true) && (true)) && ((true) && (true)))),
+    ));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -700,11 +707,11 @@ pub fn __cpp2rust_alternative_22(
 ) -> LvalueRef<std_unique_ptr_M__std_default_delete_M__> {
     let all = all.as_pointer();
     {
-        return LvalueRef ::bind ( (  { __cpp2rust_alternative_35 ( LvalueRef ::bind ( (std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___::rest(all .clone()) ).clone() ) , ) }   ).as_pointer() ) ;
+        return LvalueRef ::bind ( (  { __cpp2rust_alternative_39 ( LvalueRef ::bind ( (std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___::rest(all .clone()) ).clone() ) , ) }   ).as_pointer() ) ;
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_alternative_35(
+pub fn __cpp2rust_alternative_39(
     all: LvalueRef<std___cpp2rust_union_false__std_unique_ptr_M__std_default_delete_M___>,
 ) -> LvalueRef<std_unique_ptr_M__std_default_delete_M__> {
     let all = all.as_pointer();
@@ -848,7 +855,7 @@ impl Destructible
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
-pub fn get_36(
+pub fn get_40(
     v: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
 ) -> LvalueRef<std_unique_ptr_M__std_default_delete_M__> {
     let v = v.as_pointer();
@@ -865,7 +872,7 @@ pub fn get_36(
             .as_pointer(),
     );
 }
-pub fn get_37(
+pub fn get_41(
     v: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
 ) -> LvalueRef<N> {
     let v = v.as_pointer();
@@ -960,11 +967,11 @@ fn main_0() -> i32 {
                 let mut __tmp_5 = {
                     field!(
                         ({
-                            get_37(LvalueRef::bind(field_ptr!(
+                            get_41(LvalueRef::bind(field_ptr!(
                                 {
                                     std_unique_ptr_M__std_default_delete_M__::operator_arrow(
                                         LvalueRef::bind(
-                                            ({ get_36(LvalueRef::bind(f.as_pointer())) })
+                                            ({ get_40(LvalueRef::bind(f.as_pointer())) })
                                                 .as_pointer(),
                                         ),
                                     )
@@ -982,7 +989,7 @@ fn main_0() -> i32 {
             },
             {
                 field!(
-                    ({ get_37(LvalueRef::bind(e.as_pointer()),) }).as_pointer(),
+                    ({ get_41(LvalueRef::bind(e.as_pointer()),) }).as_pointer(),
                     v
                 )
                 .read()
@@ -1007,7 +1014,8 @@ pub fn __cpp2rust_init_globals() {
     let _ = __moves_12.with(|_| ());
     let _ = __copy_assigns_15.with(|_| ());
     let _ = __move_assigns_18.with(|_| ());
-    let _ = __cpp2rust_is_small_23.with(|_| ());
+    let _ = __cpp2rust_moves_into_variant_23.with(|_| ());
+    let _ = __cpp2rust_is_made_first_25.with(|_| ());
     let _ = __cpp2rust_is_trivial_alternative_8.with(|_| ());
     let _ = __cpp2rust_is_trivial_alternative_7.with(|_| ());
 }

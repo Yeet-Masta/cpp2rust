@@ -20,6 +20,7 @@
 #include "converter/factory.h"
 #include "converter/foreign_records.h"
 #include "converter/rules/rules_loader.h"
+#include "converter/storage_layout.h"
 #include "library_keywords.h"
 #include "translated_headers.h"
 
@@ -64,6 +65,12 @@ public:
     return true;
   }
 
+  // Clang doesn't declare the builtins if the source is set earlier.
+  void ExecuteAction() override {
+    SetStorageLayout(getCompilerInstance().getASTContext());
+    clang::ASTFrontendAction::ExecuteAction();
+  }
+
 private:
   std::string &rs_code_;
   Model model_;
@@ -89,6 +96,11 @@ public:
     CI.getPreprocessor().addPPCallbacks(
         std::make_unique<TranslatedHeaders>(CI.getSourceManager()));
     return true;
+  }
+
+  void ExecuteAction() override {
+    SetStorageLayout(getCompilerInstance().getASTContext());
+    clang::ASTFrontendAction::ExecuteAction();
   }
 };
 

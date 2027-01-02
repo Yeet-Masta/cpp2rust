@@ -754,10 +754,8 @@ pub struct Node_1 {
 }
 static mut first_2: std::cell::LazyCell<*mut Node_1> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
-pub static mut in_place_index_16: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub static mut live_17: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
-pub static mut built_18: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut live_16: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
+pub static mut built_17: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -791,8 +789,8 @@ impl Node {
         });
     }
 }
-pub unsafe fn make_20(mut p: *mut ::libc::c_void) {
-    if (*std::cell::LazyCell::force_mut(&mut *&raw mut built_18)) == (3) {
+pub unsafe fn make_19(mut p: *mut ::libc::c_void) {
+    if (*std::cell::LazyCell::force_mut(&mut *&raw mut built_17)) == (3) {
         ::libcc2rs::throw_unsafe(
             Box::leak(Box::new(7)) as *mut i32,
             "int",
@@ -802,7 +800,7 @@ pub unsafe fn make_20(mut p: *mut ::libc::c_void) {
     {
         let __p: *mut Node = (p).cast();
         (__p).write(Node {
-            id: (*std::cell::LazyCell::force_mut(&mut *&raw mut built_18)).postfix_inc(),
+            id: (*std::cell::LazyCell::force_mut(&mut *&raw mut built_17)).postfix_inc(),
             name: std::slice::from_raw_parts(
                 c"n".as_ptr(),
                 (0..).take_while(|&i| *(c"n".as_ptr()).add(i) != 0).count() + 1,
@@ -811,11 +809,11 @@ pub unsafe fn make_20(mut p: *mut ::libc::c_void) {
         });
         __p
     };
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut live_17)).prefix_inc();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut live_16)).prefix_inc();
 }
-pub unsafe fn kill_21(mut p: *mut ::libc::c_void) {
+pub unsafe fn kill_20(mut p: *mut ::libc::c_void) {
     Destructible::destroy(ReferenceBinding::bind_lvalue(p as *mut Node));
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut live_17)).prefix_dec();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut live_16)).prefix_dec();
 }
 pub fn main() {
     unsafe {
@@ -824,17 +822,17 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut built_18)) = -10_i32;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut built_17)) = -10_i32;
     let mut a: *mut Node = __cxa_vec_new_11(
         4_usize,
         ::std::mem::size_of::<Node>(),
         16_usize,
-        Some(make_20 as unsafe fn(*mut ::libc::c_void)),
-        Some(kill_21 as unsafe fn(*mut ::libc::c_void)),
+        Some(make_19 as unsafe fn(*mut ::libc::c_void)),
+        Some(kill_20 as unsafe fn(*mut ::libc::c_void)),
     ) as *mut Node;
     libc::printf(
         c"%d %d %zu\n".as_ptr() as *const libc::c_char,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut live_17),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut live_16),
         (*a.offset((2) as isize)).id,
         *(a as *mut usize).offset((-1_i32) as isize),
     );
@@ -842,20 +840,20 @@ unsafe fn main_0() -> i32 {
         a as *mut ::libc::c_void,
         ::std::mem::size_of::<Node>(),
         16_usize,
-        Some(kill_21 as unsafe fn(*mut ::libc::c_void)),
+        Some(kill_20 as unsafe fn(*mut ::libc::c_void)),
     );
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut live_17),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut live_16),
     );
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut built_18)) = 0;
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut built_17)) = 0;
     match ::libcc2rs::catch::<()>(&["i"], || unsafe {
         __cxa_vec_new_11(
             5_usize,
             ::std::mem::size_of::<Node>(),
             16_usize,
-            Some(make_20 as unsafe fn(*mut ::libc::c_void)),
-            Some(kill_21 as unsafe fn(*mut ::libc::c_void)),
+            Some(make_19 as unsafe fn(*mut ::libc::c_void)),
+            Some(kill_20 as unsafe fn(*mut ::libc::c_void)),
         );
         ::libcc2rs::Flow::Next
     }) {
@@ -866,7 +864,7 @@ unsafe fn main_0() -> i32 {
                 libc::printf(
                     c"%d %d\n".as_ptr() as *const libc::c_char,
                     e,
-                    *std::cell::LazyCell::force_mut(&mut *&raw mut live_17),
+                    *std::cell::LazyCell::force_mut(&mut *&raw mut live_16),
                 );
                 libc::printf(
                     c"%s\n".as_ptr() as *const libc::c_char,
@@ -901,10 +899,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_16);
-    std::cell::LazyCell::force(&*&raw const live_17);
-    std::cell::LazyCell::force(&*&raw const built_18);
+    std::cell::LazyCell::force(&*&raw const live_16);
+    std::cell::LazyCell::force(&*&raw const built_17);
 }

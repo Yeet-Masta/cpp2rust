@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -212,7 +208,7 @@ impl Destructible for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
 }
-pub fn make_unique_1(__return: Ptr<std_unique_ptr_A__std_default_delete_A__>) {
+pub fn make_unique_0(__return: Ptr<std_unique_ptr_A__std_default_delete_A__>) {
     std_unique_ptr_A__std_default_delete_A__::constructor_3_1(
         __return.clone(),
         Ptr::alloc(<A>::default()),
@@ -255,7 +251,7 @@ fn main_0() -> i32 {
         std_unique_ptr_A__std_default_delete_A__::constructor_3_1(Ptr::alloc(<A>::default()))
     );
     object!(q, std_unique_ptr_A__std_default_delete_A__, |q| ({
-        make_unique_1(q.clone())
+        make_unique_0(q.clone())
     }));
     field!(
         {
@@ -320,19 +316,6 @@ fn main_0() -> i32 {
     printf!(b"\n");
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!(
@@ -340,6 +323,4 @@ impl MoveAssignable for std_unique_ptr_intarrarr__std_default_delete_intarrarr__
         )
     }
 }
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

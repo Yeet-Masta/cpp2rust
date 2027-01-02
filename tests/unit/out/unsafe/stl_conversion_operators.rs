@@ -7,32 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut __is_ratio_v_0: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
-pub static mut __is_ratio_v_1: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
-pub static mut __is_ratio_v_2: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
-pub static mut __is_ratio_v_3: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
-pub static mut __is_ratio_v_4: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
-pub static mut __is_ratio_v_5: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
-pub static mut __is_ratio_v_6: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
-pub static mut __is_ratio_v_7: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
-pub static mut __is_ratio_v_8: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
-pub static mut __is_ratio_v_9: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
-pub static mut __is_ratio_v_10: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
-pub static mut __is_ratio_v_11: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
-pub static mut __is_ratio_v_12: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
 impl std_chrono_duration_long__std_ratio_86400__1__ {
     pub unsafe fn constructor_3_1(this: *mut Self, count: LvalueRef<Const<i32>>) {
         let count = count.as_ptr() as *const i32;
@@ -113,8 +87,6 @@ impl std_chrono_duration_values_long_ {
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
-pub static mut in_place_index_13: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -283,21 +255,4 @@ unsafe fn main_0() -> i32 {
     assert!((std_chrono_day::to_u32(LvalueRef::bind(&raw const d),)) == (17_u32));
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const __is_ratio_v_0);
-    std::cell::LazyCell::force(&*&raw const __is_ratio_v_1);
-    std::cell::LazyCell::force(&*&raw const __is_ratio_v_2);
-    std::cell::LazyCell::force(&*&raw const __is_ratio_v_3);
-    std::cell::LazyCell::force(&*&raw const __is_ratio_v_4);
-    std::cell::LazyCell::force(&*&raw const __is_ratio_v_5);
-    std::cell::LazyCell::force(&*&raw const __is_ratio_v_6);
-    std::cell::LazyCell::force(&*&raw const __is_ratio_v_7);
-    std::cell::LazyCell::force(&*&raw const __is_ratio_v_8);
-    std::cell::LazyCell::force(&*&raw const __is_ratio_v_9);
-    std::cell::LazyCell::force(&*&raw const __is_ratio_v_10);
-    std::cell::LazyCell::force(&*&raw const __is_ratio_v_11);
-    std::cell::LazyCell::force(&*&raw const __is_ratio_v_12);
-    std::cell::LazyCell::force(&*&raw const in_place_index_13);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

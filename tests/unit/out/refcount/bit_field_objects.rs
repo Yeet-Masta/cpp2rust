@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -89,7 +85,7 @@ impl Destructible for std_unique_ptr_Agg__std_default_delete_Agg__ {
         field!(field!(this, data_), pointer_).write(Ptr::<Agg>::null());
     }
 }
-pub fn make_unique_1(
+pub fn make_unique_0(
     __return: Ptr<std_unique_ptr_Agg__std_default_delete_Agg__>,
     args: LvalueRef<Agg>,
 ) {
@@ -346,11 +342,11 @@ impl Cmp {
     }
 }
 thread_local!(
-    pub static side_3: Value<i32> = Rc::new(RefCell::new(0));
+    pub static side_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-pub fn pick_4(i: LvalueRef<Item>) -> LvalueRef<Item> {
+pub fn pick_3(i: LvalueRef<Item>) -> LvalueRef<Item> {
     let i = i.as_pointer();
-    (*side_3.with(Value::clone).borrow_mut()).prefix_inc();
+    (*side_2.with(Value::clone).borrow_mut()).prefix_inc();
     return LvalueRef::bind((i).clone());
 }
 pub fn main() {
@@ -384,7 +380,7 @@ fn main_0() -> i32 {
     );
     {
         match ({ 400 }, {
-            ({ pick_4(LvalueRef::bind(i.as_pointer())) }).as_pointer()
+            ({ pick_3(LvalueRef::bind(i.as_pointer())) }).as_pointer()
         }) {
             (__tmp_1, __tmp_2) => __tmp_2.with_mut(|__tmp_2| {
                 (*__tmp_2).id = ((((*__tmp_2).id as i32) + __tmp_1) as u32) & 0x3ff;
@@ -395,13 +391,13 @@ fn main_0() -> i32 {
         match (
             {
                 ((field!(
-                    ({ pick_4(LvalueRef::bind(i.as_pointer()),) }).as_pointer(),
+                    ({ pick_3(LvalueRef::bind(i.as_pointer()),) }).as_pointer(),
                     id
                 )
                 .read() as i32)
                     + 1) as u32
             },
-            { ({ pick_4(LvalueRef::bind(i.as_pointer())) }).as_pointer() },
+            { ({ pick_3(LvalueRef::bind(i.as_pointer())) }).as_pointer() },
         ) {
             (__tmp_3, __tmp_4) => __tmp_4.with_mut(|__tmp_4| {
                 (*__tmp_4).id = (__tmp_3) & 0x3ff;
@@ -409,8 +405,8 @@ fn main_0() -> i32 {
         }
     };
     {
-        match ({ side_3.with(|rc| *rc.borrow()) > 5 }, {
-            ({ pick_4(LvalueRef::bind(i.as_pointer())) }).as_pointer()
+        match ({ side_2.with(|rc| *rc.borrow()) > 5 }, {
+            ({ pick_3(LvalueRef::bind(i.as_pointer())) }).as_pointer()
         }) {
             (__tmp_5, __tmp_6) => __tmp_6.with_mut(|__tmp_6| {
                 (*__tmp_6).live = __tmp_5;
@@ -421,7 +417,7 @@ fn main_0() -> i32 {
         b"%u %d %d\n",
         { (*i.borrow()).id } as i32,
         { (*i.borrow()).live } as i32,
-        side_3.with(|rc| *rc.borrow())
+        side_2.with(|rc| *rc.borrow())
     );
     let a: Value<Agg> = Rc::new(RefCell::new(Agg {
         s: {
@@ -448,7 +444,7 @@ fn main_0() -> i32 {
         }
     };
     object!(p, std_unique_ptr_Agg__std_default_delete_Agg__, |p| ({
-        make_unique_1(p.clone(), LvalueRef::bind(c.as_pointer()))
+        make_unique_0(p.clone(), LvalueRef::bind(c.as_pointer()))
     }));
     {
         match ({ 7 }, {
@@ -682,16 +678,16 @@ fn main_0() -> i32 {
         b as i32,
         ({ (*t.borrow()).lo } as i32) + ({ (*t.borrow()).hi } as i32)
     );
-    let __decomp_5: Ptr<Agg> = a.as_pointer();
+    let __decomp_4: Ptr<Agg> = a.as_pointer();
     {
-        match ({ 2_u32 }, &(__decomp_5)) {
+        match ({ 2_u32 }, &(__decomp_4)) {
             (__tmp_30, __tmp_31) => __tmp_31.with_mut(|__tmp_31| {
                 (*__tmp_31).a = (__tmp_30) & 0x7;
             }),
         }
     };
     {
-        match ({ 1 }, &(__decomp_5)) {
+        match ({ 1 }, &(__decomp_4)) {
             (__tmp_32, __tmp_33) => __tmp_33.with_mut(|__tmp_33| {
                 (*__tmp_33).b = ((((*__tmp_33).b as i32) + __tmp_32) as u32) & 0x1fff;
             }),
@@ -699,24 +695,24 @@ fn main_0() -> i32 {
     };
     printf!(b"%u %u\n", { (*a.borrow()).a } as i32, { (*a.borrow()).b }
         as i32);
-    let _ = sw_6.with(|_| ());
+    let _ = sw_5.with(|_| ());
     {
-        match ({ ({ k_7.with(|rc| *rc.borrow()).b } as u64) }, {
-            sw_6.with(|v| v.as_pointer())
+        match ({ ({ k_6.with(|rc| *rc.borrow()).b } as u64) }, {
+            sw_5.with(|v| v.as_pointer())
         }) {
             (__tmp_34, __tmp_35) => __tmp_35.with_mut(|__tmp_35| {
                 (*__tmp_35).b = (__tmp_34) & 0x1ffffffff;
             }),
         }
     };
-    printf!(b"%d\n", { sw_6.with(|rc| *rc.borrow()).b } as i32);
+    printf!(b"%d\n", { sw_5.with(|rc| *rc.borrow()).b } as i32);
     0
 }
 thread_local!(
-    static sw_6: Value<Wide> = Rc::new(RefCell::new(<Wide>::default()));
+    static sw_5: Value<Wide> = Rc::new(RefCell::new(<Wide>::default()));
 );
 thread_local!(
-    static k_7: Value<Cmp> = Rc::new(RefCell::new(Cmp { a: 3_u32, b: 4 }));
+    static k_6: Value<Cmp> = Rc::new(RefCell::new(Cmp { a: 3_u32, b: 4 }));
 );
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (Ptr<i8>, RvalueRef<i32>), OrphanRuleMarker>
@@ -764,25 +760,11 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Item {
         __return.write({ (*args.upgrade().deref()).clone() });
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_Agg__std_default_delete_Agg__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_Agg__std_default_delete_Agg__::move_assign is never defined")
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = side_3.with(|_| ());
+    let _ = side_2.with(|_| ());
 }

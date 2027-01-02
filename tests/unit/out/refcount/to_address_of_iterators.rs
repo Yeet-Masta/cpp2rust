@@ -35,16 +35,6 @@ impl IteratorTraits for std_reverse_iterator_int_ptr_ {
     type Reference = LvalueRef<i32>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-thread_local!(
-    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-thread_local!(
-    pub static disable_sized_range_2: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static enable_borrowed_range_3: Value<bool> = Rc::new(RefCell::new(true));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -118,7 +108,7 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
         field!(field!(this, data_), pointer_).write(Ptr::<i32>::null());
     }
 }
-pub fn make_unique_4(
+pub fn make_unique_1(
     __return: Ptr<std_unique_ptr_int__std_default_delete_int__>,
     args: RvalueRef<i32>,
 ) {
@@ -130,14 +120,14 @@ pub fn make_unique_4(
     return;
 }
 thread_local!(
-    pub static dynamic_extent_5: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
+    pub static dynamic_extent_2: Value<usize> = Rc::new(RefCell::new(-1_i32 as usize));
 );
 impl std_span_int__18446744073709551615_ {
     pub fn constructor_2_1(this: Ptr<Self>, mut first: Ptr<i32>, mut count: usize) {
         field!(this, data_).write(if count == 0_usize {
             Ptr::<i32>::null()
         } else {
-            { to_address_6((first).clone()) }
+            { to_address_3((first).clone()) }
         });
         field!(this, size_).write(count);
         {
@@ -150,7 +140,7 @@ impl std_span_int__18446744073709551615_ {
         field!(this, data_).write(if { (first).clone() } == { (last).clone() } {
             Ptr::<i32>::null()
         } else {
-            { to_address_6((first).clone()) }
+            { to_address_3((first).clone()) }
         });
         field!(this, size_).write((((last).clone() - (first).clone()) as i64) as usize);
         {
@@ -233,7 +223,7 @@ impl std_ranges_views__Counted {
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 std_span_int__18446744073709551615_::constructor_2_1(
                     __v.as_pointer(),
-                    { __to_address_8((i_).clone()) },
+                    { __to_address_5((i_).clone()) },
                     n_ as usize,
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -254,7 +244,7 @@ impl std_ranges_views__Counted {
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 std_span_int__18446744073709551615_::constructor_2_1(
                     __v.as_pointer(),
-                    { __normal_iterator_std___to_address_9(LvalueRef::bind((i_).clone())) },
+                    { __normal_iterator_std___to_address_6(LvalueRef::bind((i_).clone())) },
                     n_ as usize,
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -264,16 +254,8 @@ impl std_ranges_views__Counted {
     }
 }
 thread_local!(
-    pub static counted_10: Value<std_ranges_views__Counted> =
+    pub static counted_7: Value<std_ranges_views__Counted> =
         Rc::new(RefCell::new(<std_ranges_views__Counted>::default()));
-);
-thread_local!(
-    pub static elements_11: Value<std_ranges_views__Elements_0_> =
-        Rc::new(RefCell::new(<std_ranges_views__Elements_0_>::default()));
-);
-thread_local!(
-    pub static elements_12: Value<std_ranges_views__Elements_1_> =
-        Rc::new(RefCell::new(<std_ranges_views__Elements_1_>::default()));
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -290,7 +272,7 @@ fn main_0() -> i32 {
     );
     let v: Value<std_span_int__18446744073709551615_> = Rc::new(RefCell::new({
         std_ranges_views__Counted::operator_call_1_int_ptr(
-            LvalueRef::bind(counted_10.with(|v| v.as_pointer())),
+            LvalueRef::bind(counted_7.with(|v| v.as_pointer())),
             { std_span_int__18446744073709551615_::begin(LvalueRef::bind(r.as_pointer())) },
             4_isize,
         )
@@ -314,12 +296,12 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_0: Value<std_span_int__18446744073709551615_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        printf!( b"%d\n" ,  (  { std_span_int__18446744073709551615_::back ( LvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(  { let __object = counted_10.with(|v| v.as_pointer()) ; temporary!(__tmp_1 = Rc::new(RefCell::new((w ).begin() ))); std_ranges_views__Counted :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_1.as_pointer()) , 2_i64 , ) }   )))) , ) }   ).as_pointer().read()  )
+        printf!( b"%d\n" ,  (  { std_span_int__18446744073709551615_::back ( LvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(  { let __object = counted_7.with(|v| v.as_pointer()) ; temporary!(__tmp_1 = Rc::new(RefCell::new((w ).begin() ))); std_ranges_views__Counted :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(__tmp_1.as_pointer()) , 2_i64 , ) }   )))) , ) }   ).as_pointer().read()  )
     };
     printf!(
         b"%d\n",
         ({
-            to_address_6({
+            to_address_3({
                 std_span_int__18446744073709551615_::begin(LvalueRef::bind(r.as_pointer()))
             })
         })
@@ -335,44 +317,42 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(b"%s\n", {
             temporary!(__tmp_2 = Rc::new(RefCell::new(RandomAccessIterator::Vec(s.decay()))));
-            to_address_13(LvalueRef::bind(__tmp_2.as_pointer()))
+            to_address_8(LvalueRef::bind(__tmp_2.as_pointer()))
         })
     };
     object!(p, std_unique_ptr_int__std_default_delete_int__, |p| {
         temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_3 = Rc::new(RefCell::new(4)));
-            make_unique_4(p.clone(), RvalueRef::bind(__tmp_3.as_pointer()))
+            make_unique_1(p.clone(), RvalueRef::bind(__tmp_3.as_pointer()))
         }
     });
     printf!(
         b"%d\n",
-        ({ to_address_14(LvalueRef::bind(p.as_pointer()),) }).read()
+        ({ to_address_9(LvalueRef::bind(p.as_pointer()),) }).read()
     );
     0
 }
-pub fn to_address_6(mut p: Ptr<i32>) -> Ptr<i32> {
+pub fn to_address_3(mut p: Ptr<i32>) -> Ptr<i32> {
     return p;
 }
-pub fn to_address_15(mut p: Ptr<i8>) -> Ptr<i8> {
+pub fn to_address_10(mut p: Ptr<i8>) -> Ptr<i8> {
     return p;
 }
-pub fn to_address_13(p: LvalueRef<Const<RandomAccessIterator<i8>>>) -> Ptr<i8> {
+pub fn to_address_8(p: LvalueRef<Const<RandomAccessIterator<i8>>>) -> Ptr<i8> {
     let p = p.const_cast();
     {
         return {
-            to_address_15(Indirection::indirection(((p).clone()).bind_lvalue_const()).as_pointer())
+            to_address_10(Indirection::indirection(((p).clone()).bind_lvalue_const()).as_pointer())
         };
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn to_address_14(
-    p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
-) -> Ptr<i32> {
+pub fn to_address_9(p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>) -> Ptr<i32> {
     let p = p.const_cast();
     {
         return {
-            to_address_6({
+            to_address_3({
                 std_unique_ptr_int__std_default_delete_int__::operator_arrow(LvalueRef::bind(
                     (p).clone(),
                 ))
@@ -381,54 +361,15 @@ pub fn to_address_14(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __to_address_8(mut p: Ptr<i32>) -> Ptr<i32> {
+pub fn __to_address_5(mut p: Ptr<i32>) -> Ptr<i32> {
     return p;
 }
-pub fn __normal_iterator_std___to_address_9(
+pub fn __normal_iterator_std___to_address_6(
     it: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> Ptr<i32> {
     let it = it.const_cast();
     return (Indirection::indirection(((it).clone()).bind_lvalue_const())).as_pointer();
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_ranges_views__Elements_1_;
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_ranges_views__Elements_0_;
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_int__std_default_delete_int__::move_assign is never defined")
@@ -436,11 +377,6 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
 }
 pub fn __cpp2rust_init_globals() {
     let _ = default_sentinel_0.with(|_| ());
-    let _ = in_place_index_1.with(|_| ());
-    let _ = disable_sized_range_2.with(|_| ());
-    let _ = enable_borrowed_range_3.with(|_| ());
-    let _ = dynamic_extent_5.with(|_| ());
-    let _ = counted_10.with(|_| ());
-    let _ = elements_11.with(|_| ());
-    let _ = elements_12.with(|_| ());
+    let _ = dynamic_extent_2.with(|_| ());
+    let _ = counted_7.with(|_| ());
 }

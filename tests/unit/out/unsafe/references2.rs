@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -136,7 +134,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn make_unique_1(
+pub unsafe fn make_unique_0(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
@@ -147,13 +145,13 @@ pub unsafe fn make_unique_1(
     );
     return;
 }
-pub unsafe fn change_2(p: LvalueRef<std_unique_ptr_int__std_default_delete_int__>) {
+pub unsafe fn change_1(p: LvalueRef<std_unique_ptr_int__std_default_delete_int__>) {
     let p = p.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
     object!(q, std_unique_ptr_int__std_default_delete_int__, |q| {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_0 = 7);
-            make_unique_1(q, RvalueRef::bind(&mut __tmp_0))
+            make_unique_0(q, RvalueRef::bind(&mut __tmp_0))
         }
     });
     assign!((*p) = RvalueRef(q));
@@ -169,10 +167,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_1 = 5);
-            make_unique_1(a, RvalueRef::bind(&mut __tmp_1))
+            make_unique_0(a, RvalueRef::bind(&mut __tmp_1))
         }
     });
-    change_2(LvalueRef::bind(&mut a));
+    change_1(LvalueRef::bind(&mut a));
     assert!(
         (*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
             &raw const a
@@ -182,8 +180,4 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

@@ -169,10 +169,6 @@ impl std_type_info {
         return { ((a.read()) as u8) as i32 } - { ((b.read()) as u8) as i32 };
     }
 }
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -235,7 +231,7 @@ impl Default for std___cpp2rust_tuple_elements_1_ {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_elements_tag {}
-pub fn __cpp2rust_element_1(
+pub fn __cpp2rust_element_0(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__std_reference_wrapper_std_future_void___>,
 ) -> LvalueRef<Ptr<std_future_void_>> {
     let elements = elements.as_pointer();
@@ -285,12 +281,12 @@ impl std_tuple_std_reference_wrapper_std_future_void___ {
         );
     }
 }
-pub fn get_2(
+pub fn get_1(
     t: LvalueRef<std_tuple_std_reference_wrapper_std_future_void___>,
 ) -> LvalueRef<Ptr<std_future_void_>> {
     let t = t.as_pointer();
     return LvalueRef::bind(
-        ({ __cpp2rust_element_1(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+        ({ __cpp2rust_element_0(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
 #[derive(TypeTraits)]
@@ -298,7 +294,7 @@ pub fn get_2(
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
-pub struct anon_3 {
+pub struct anon_2 {
     #[offset(0)]
     pub __low: u32,
     #[offset(4)]
@@ -319,7 +315,7 @@ impl __atomic_wide_counter {
     pub fn __value64(this: Ptr<Self>) -> Ptr<u64> {
         this.reinterpret_cast()
     }
-    pub fn __value32(this: Ptr<Self>) -> Ptr<anon_3> {
+    pub fn __value32(this: Ptr<Self>) -> Ptr<anon_2> {
         this.reinterpret_cast()
     }
 }
@@ -389,15 +385,6 @@ pub struct __pthread_cond_s {
     #[array_len(2)]
     pub __g_signals: Box<[u32]>,
 }
-thread_local!(
-    pub static __is_ratio_v_4: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_5: Value<bool> = Rc::new(RefCell::new(true));
-);
-thread_local!(
-    pub static __is_ratio_v_6: Value<bool> = Rc::new(RefCell::new(true));
-);
 impl std_shared_ptr_std___cpp2rust_future_state_void__ {
     pub fn constructor_3_1(this: Ptr<Self>, mut p: Ptr<std___cpp2rust_future_state_void_>) {
         field!(this, pointer_).write((p).clone());
@@ -904,7 +891,7 @@ impl std___pointer_block_std___cpp2rust_future_state_void__ {
     }
 }
 impl std_shared_ptr_std___cpp2rust_future_state_void__ {}
-pub fn make_shared_7(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_void__>) {
+pub fn make_shared_3(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_void__>) {
     let mut p: Ptr<std___cpp2rust_future_state_void_> = {
         let __p =
             Ptr::alloc(<std___cpp2rust_future_state_void_ as ZeroInitialization>::zero_init());
@@ -917,7 +904,7 @@ pub fn make_shared_7(__return: Ptr<std_shared_ptr_std___cpp2rust_future_state_vo
     );
     return;
 }
-pub fn operator_eq_8(
+pub fn operator_eq_4(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_void__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -926,7 +913,7 @@ pub fn operator_eq_8(
         std_shared_ptr_std___cpp2rust_future_state_void__::to_bool(LvalueRef::bind((p).clone()))
     });
 }
-pub fn operator_ne_9(
+pub fn operator_ne_5(
     p: LvalueRef<Const<std_shared_ptr_std___cpp2rust_future_state_void__>>,
     mut _a1: AnyPtr,
 ) -> bool {
@@ -1424,7 +1411,7 @@ impl std_error_condition {
             std_error_condition::assign(
                 LvalueRef::bind(this.clone()),
                 0,
-                LvalueRef::bind(({ generic_category_11() }).const_cast()),
+                LvalueRef::bind(({ generic_category_7() }).const_cast()),
             )
         };
     }
@@ -1457,7 +1444,7 @@ impl Default for std_error_condition {
         {
             std_error_condition {
                 value_: 0,
-                category_: (({ generic_category_11() }).const_cast()),
+                category_: (({ generic_category_7() }).const_cast()),
             }
         }
     }
@@ -1503,7 +1490,7 @@ impl std_error_code {
             std_error_code::assign(
                 LvalueRef::bind(this.clone()),
                 0,
-                LvalueRef::bind(({ system_category_12() }).const_cast()),
+                LvalueRef::bind(({ system_category_8() }).const_cast()),
             )
         };
     }
@@ -1545,12 +1532,12 @@ impl Default for std_error_code {
         {
             std_error_code {
                 value_: 0,
-                category_: (({ system_category_12() }).const_cast()),
+                category_: (({ system_category_8() }).const_cast()),
             }
         }
     }
 }
-pub fn operator_eq_13(
+pub fn operator_eq_9(
     a: LvalueRef<Const<std_error_condition>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -1606,7 +1593,7 @@ impl std_error_category {
                         )
                     }))
                 );
-                operator_eq_13(
+                operator_eq_9(
                     LvalueRef::bind(__tmp_2.as_pointer()),
                     LvalueRef::bind((condition).clone()),
                 )
@@ -1894,7 +1881,7 @@ impl std___cpp2rust_system_category {
                 std_error_condition::constructor_2(
                     __v.as_pointer(),
                     code,
-                    LvalueRef::bind(({ generic_category_11() }).const_cast()),
+                    LvalueRef::bind(({ generic_category_7() }).const_cast()),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             };
@@ -1916,13 +1903,13 @@ impl std___cpp2rust_system_category {
             .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
     }
 }
-pub fn generic_category_11() -> LvalueRef<Const<std_error_category>> {
-    let _ = category_14.with(|_| ());
-    return LvalueRef::bind(field_ptr!(category_14.with(|v| v.as_pointer()), __base));
+pub fn generic_category_7() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_10.with(|_| ());
+    return LvalueRef::bind(field_ptr!(category_10.with(|v| v.as_pointer()), __base));
 }
-pub fn system_category_12() -> LvalueRef<Const<std_error_category>> {
-    let _ = category_15.with(|_| ());
-    return LvalueRef::bind(field_ptr!(category_15.with(|v| v.as_pointer()), __base));
+pub fn system_category_8() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_11.with(|_| ());
+    return LvalueRef::bind(field_ptr!(category_11.with(|v| v.as_pointer()), __base));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2164,7 +2151,7 @@ impl std_system_error {
     }
 }
 thread_local!(
-    static category_14: Value<std___cpp2rust_generic_category> = {
+    static category_10: Value<std___cpp2rust_generic_category> = {
         let __static: Value<std___cpp2rust_generic_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_generic_category> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -2173,14 +2160,14 @@ thread_local!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_14.with(Value::clone).as_pointer(),
+                category_10.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
 thread_local!(
-    static category_15: Value<std___cpp2rust_system_category> = {
+    static category_11: Value<std___cpp2rust_system_category> = {
         let __static: Value<std___cpp2rust_system_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_system_category> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -2189,13 +2176,13 @@ thread_local!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_15.with(Value::clone).as_pointer(),
+                category_11.with(Value::clone).as_pointer(),
             ))
         });
         __static
     };
 );
-pub fn __cpp2rust_check_thread_16(mut error: i32) {
+pub fn __cpp2rust_check_thread_12(mut error: i32) {
     if error != 0 {
         ::libcc2rs::throw(
             {
@@ -2203,7 +2190,7 @@ pub fn __cpp2rust_check_thread_16(mut error: i32) {
                 std_system_error::constructor_4(
                     __p.clone(),
                     error,
-                    LvalueRef::bind(({ generic_category_11() }).const_cast()),
+                    LvalueRef::bind(({ generic_category_7() }).const_cast()),
                 );
                 __p
             },
@@ -2252,7 +2239,7 @@ impl std_mutex {
     pub fn lock(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         {
-            __cpp2rust_check_thread_16(libcc2rs::c_pthread_mutex_lock(field_ptr!(this, mutex_)))
+            __cpp2rust_check_thread_12(libcc2rs::c_pthread_mutex_lock(field_ptr!(this, mutex_)))
         };
     }
     pub fn try_lock(this: LvalueRef<Self>) -> bool {
@@ -2501,21 +2488,21 @@ impl Default for std___cpp2rust_thread_exit_actions {
         }
     }
 }
-pub fn __cpp2rust_at_thread_exit_17(f: FnPtr<fn()>) {
+pub fn __cpp2rust_at_thread_exit_13(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
-    let _ = actions_18.with(|_| ());
+    let _ = actions_14.with(|_| ());
     let mut action : Ptr< std___cpp2rust_thread_exit_action > = ({ let __p = Ptr::alloc(<std___cpp2rust_thread_exit_call__lambda_at_future_400_31__  as ZeroInitialization>::zero_init()); std___cpp2rust_thread_exit_call__lambda_at_future_400_31__::constructor_1(__p.clone(), RvalueRef::bind(f .as_pointer() )) ;
 __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
-    field!(action, next).write({ (*actions_18.with(Value::clone).borrow()).first.clone() });
-    (*actions_18.with(Value::clone).borrow_mut()).first = (action).clone();
+    field!(action, next).write({ (*actions_14.with(Value::clone).borrow()).first.clone() });
+    (*actions_14.with(Value::clone).borrow_mut()).first = (action).clone();
 }
 thread_local!(
-    static actions_18: Value<std___cpp2rust_thread_exit_actions> = {
+    static actions_14: Value<std___cpp2rust_thread_exit_actions> = {
         let __static: Value<std___cpp2rust_thread_exit_actions> =
             Rc::new(RefCell::new(<std___cpp2rust_thread_exit_actions>::default()));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                actions_18.with(Value::clone).as_pointer(),
+                actions_14.with(Value::clone).as_pointer(),
             ))
         });
         __static
@@ -2566,12 +2553,12 @@ impl std_unique_lock_std_mutex_ {
         let this = this.const_cast();
         if (field!(this, mutex_).cloned()).is_null() {
             {
-                __cpp2rust_check_thread_16(libc::EPERM)
+                __cpp2rust_check_thread_12(libc::EPERM)
             };
         }
         if field!(this, owns_).read() {
             {
-                __cpp2rust_check_thread_16(libc::EDEADLK)
+                __cpp2rust_check_thread_12(libc::EDEADLK)
             };
         }
     }
@@ -2794,17 +2781,17 @@ impl std___cpp2rust_future_category {
             .write(VPtr::new(&std___cpp2rust_future_category::__VTABLE_0));
     }
 }
-pub fn future_category_19() -> LvalueRef<Const<std_error_category>> {
-    let _ = category_20.with(|_| ());
-    return LvalueRef::bind(field_ptr!(category_20.with(|v| v.as_pointer()), __base));
+pub fn future_category_15() -> LvalueRef<Const<std_error_category>> {
+    let _ = category_16.with(|_| ());
+    return LvalueRef::bind(field_ptr!(category_16.with(|v| v.as_pointer()), __base));
 }
-pub fn make_error_code_21(mut e: std_future_errc) -> std_error_code {
+pub fn make_error_code_17(mut e: std_future_errc) -> std_error_code {
     return {
         let __v: Value<std_error_code> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_error_code::constructor_2(
             __v.as_pointer(),
             e as i32,
-            LvalueRef::bind(({ future_category_19() }).const_cast()),
+            LvalueRef::bind(({ future_category_15() }).const_cast()),
         );
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
@@ -2897,7 +2884,7 @@ impl std_future_error {
                                 std_error_code::message(
                                     LvalueRef::bind(temporary!(
                                         __tmp_10 =
-                                            Rc::new(RefCell::new({ make_error_code_21(e,) }))
+                                            Rc::new(RefCell::new({ make_error_code_17(e,) }))
                                     )),
                                     __tmp_9.as_pointer(),
                                 )
@@ -2912,7 +2899,7 @@ impl std_future_error {
         };
         field!(field!(field!(this, __base), __base), __vptr)
             .write(VPtr::new(&std_future_error::__VTABLE_0));
-        field!(this, code_).write({ make_error_code_21(e) });
+        field!(this, code_).write({ make_error_code_17(e) });
     }
     pub fn code(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_error_code>> {
         let this = this.const_cast();
@@ -3414,7 +3401,7 @@ impl std___cpp2rust_future_base {
                             std_future_errc_broken_promise
                         )
                     );
-                    make_exception_ptr_22(ParameterObject::bind(__tmp_15.as_pointer()))
+                    make_exception_ptr_18(ParameterObject::bind(__tmp_15.as_pointer()))
                 }))
             ))
             .with_mut(|__b0| {
@@ -3604,7 +3591,7 @@ impl std___cpp2rust_future_void_ {
     fn state(this: LvalueRef<Const<Self>>) -> LvalueRef<std___cpp2rust_future_state_void_> {
         let this = this.const_cast();
         if {
-            operator_eq_8(
+            operator_eq_4(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -3681,7 +3668,7 @@ pub struct std___cpp2rust_promise_void_ {
 impl std___cpp2rust_promise_void_ {
     pub fn constructor_1(this: Ptr<Self>) {
         {
-            make_shared_7(field_ptr!(this, state_))
+            make_shared_3(field_ptr!(this, state_))
         };
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_promise_void_>) {
@@ -3718,7 +3705,7 @@ impl std___cpp2rust_promise_void_ {
     fn state(this: LvalueRef<Self>) -> LvalueRef<std___cpp2rust_future_state_void_> {
         let this = this.as_pointer();
         if {
-            operator_eq_8(
+            operator_eq_4(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -3761,7 +3748,7 @@ impl std___cpp2rust_promise_void_ {
             ))
         );
         {
-            __cpp2rust_at_thread_exit_17(lambda!(
+            __cpp2rust_at_thread_exit_13(lambda!(
                 {
                     #[copy_constructor(
                         std_shared_ptr_std___cpp2rust_future_state_void__::constructor_9
@@ -3801,7 +3788,7 @@ impl Destructible for std___cpp2rust_promise_void_ {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         if {
-            operator_ne_9(
+            operator_ne_5(
                 LvalueRef::bind(field_ptr!(this, state_)),
                 Ptr::<()>::null().to_any(),
             )
@@ -3821,7 +3808,7 @@ impl Destructible for std___cpp2rust_promise_void_ {
     }
 }
 thread_local!(
-    static category_20: Value<std___cpp2rust_future_category> = {
+    static category_16: Value<std___cpp2rust_future_category> = {
         let __static: Value<std___cpp2rust_future_category> = Rc::new(RefCell::new({
             let __v: Value<std___cpp2rust_future_category> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -3830,7 +3817,7 @@ thread_local!(
         }));
         libcc2rs::register_static_destructor(|| {
             Destructible::destroy(ReferenceBinding::bind_lvalue(
-                category_20.with(Value::clone).as_pointer(),
+                category_16.with(Value::clone).as_pointer(),
             ))
         });
         __static
@@ -3860,7 +3847,7 @@ fn main_0() -> i32 {
     {
         std___cpp2rust_future_void_::wait(LvalueRef::bind(field_ptr!(
             {
-                (*({ get_2(LvalueRef::bind(t.as_pointer())) })
+                (*({ get_1(LvalueRef::bind(t.as_pointer())) })
                     .as_pointer()
                     .upgrade()
                     .deref())
@@ -3879,7 +3866,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn make_exception_ptr_22(object: ParameterObject<std_future_error>) -> ExceptionPtr {
+pub fn make_exception_ptr_18(object: ParameterObject<std_future_error>) -> ExceptionPtr {
     let object = object.as_pointer();
     match ::libcc2rs::catch::<()>(&["..."], || {
         ::libcc2rs::throw(
@@ -3918,20 +3905,7 @@ pub struct std_is_array_std___cpp2rust_future_state_void__ {}
 libcc2rs::foreign_struct!(std_is_array_std___cpp2rust_future_state_void__);
 libcc2rs::foreign_struct!(__pthread_cond_s);
 libcc2rs::foreign_struct!(__atomic_wide_counter);
-libcc2rs::foreign_struct!(anon_3);
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
+libcc2rs::foreign_struct!(anon_2);
 impl CopyAssignable for std_tuple_std_reference_wrapper_std_future_void___ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!(
@@ -3951,9 +3925,4 @@ impl MoveAssignable for std_unique_lock_std_mutex_ {
         unreachable!("std_unique_lock_std_mutex_::move_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = __is_ratio_v_4.with(|_| ());
-    let _ = __is_ratio_v_5.with(|_| ());
-    let _ = __is_ratio_v_6.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

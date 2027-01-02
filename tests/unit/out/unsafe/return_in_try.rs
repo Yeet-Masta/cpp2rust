@@ -88,8 +88,6 @@ impl Destructible for std_exception {
         Self::delete_virtual(this)
     }
 }
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -246,7 +244,7 @@ impl Destructible for std_runtime_error {
         Self::delete_virtual(this)
     }
 }
-pub unsafe fn pass_2(mut p: *mut i32, mut fail: bool) -> *mut i32 {
+pub unsafe fn pass_1(mut p: *mut i32, mut fail: bool) -> *mut i32 {
     if fail {
         ::libcc2rs::throw_unsafe(
             {
@@ -266,9 +264,9 @@ pub unsafe fn pass_2(mut p: *mut i32, mut fail: bool) -> *mut i32 {
     }
     return p;
 }
-pub unsafe fn run_3(mut p: *mut i32, mut fail: bool) -> *mut i32 {
+pub unsafe fn run_2(mut p: *mut i32, mut fail: bool) -> *mut i32 {
     match ::libcc2rs::catch::<*mut i32>(&["St9exception"], || unsafe {
-        return ::libcc2rs::Flow::Return(pass_2(p, fail));
+        return ::libcc2rs::Flow::Return(pass_1(p, fail));
         ::libcc2rs::Flow::Next
     }) {
         Ok(::libcc2rs::Flow::Next) => {}
@@ -292,7 +290,7 @@ pub unsafe fn run_3(mut p: *mut i32, mut fail: bool) -> *mut i32 {
     };
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn text_4(
+pub unsafe fn text_3(
     __return: *mut Vec<libc::c_char>,
     s: ParameterObject<Vec<libc::c_char>>,
     mut fail: bool,
@@ -353,8 +351,8 @@ unsafe fn main_0() -> i32 {
     let mut a: [i32; 2] = [1, 2];
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
-        *run_3(a.as_mut_ptr(), false),
-        *run_3(a.as_mut_ptr(), true),
+        *run_2(a.as_mut_ptr(), false),
+        *run_2(a.as_mut_ptr(), true),
     );
     {
         temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -371,7 +369,7 @@ unsafe fn main_0() -> i32 {
                     )
                     .to_vec()
                 );
-                text_4(&raw mut __tmp_0, ParameterObject::bind(&mut __tmp_1), false)
+                text_3(&raw mut __tmp_0, ParameterObject::bind(&mut __tmp_1), false)
             }))
             .as_ptr(),
             (*temporary!(__tmp_2, {
@@ -382,15 +380,11 @@ unsafe fn main_0() -> i32 {
                     )
                     .to_vec()
                 );
-                text_4(&raw mut __tmp_2, ParameterObject::bind(&mut __tmp_3), true)
+                text_3(&raw mut __tmp_2, ParameterObject::bind(&mut __tmp_3), true)
             }))
             .as_ptr(),
         )
     };
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

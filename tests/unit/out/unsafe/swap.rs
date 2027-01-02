@@ -7,24 +7,22 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn identity_1(mut x: i32) -> i32 {
+pub unsafe fn identity_0(mut x: i32) -> i32 {
     return x;
 }
-pub unsafe fn swap_by_ptr_2(mut a: *mut i32, mut b: *mut i32) {
+pub unsafe fn swap_by_ptr_1(mut a: *mut i32, mut b: *mut i32) {
     let mut tmp: i32 = *a;
     (*a) = *b;
     (*b) = tmp;
 }
-pub unsafe fn swap_by_ref_3(a: LvalueRef<i32>, b: LvalueRef<i32>) {
+pub unsafe fn swap_by_ref_2(a: LvalueRef<i32>, b: LvalueRef<i32>) {
     let a = a.as_ptr() as *mut i32;
     let b = b.as_ptr() as *mut i32;
     let mut tmp: i32 = *a;
     (*a) = *b;
     (*b) = tmp;
 }
-pub unsafe fn swap_scalars_4() {
+pub unsafe fn swap_scalars_3() {
     let mut a: i32 = 1;
     let mut b: i32 = 2;
     swap((&mut a).bind_lvalue(), (&mut b).bind_lvalue());
@@ -73,18 +71,14 @@ unsafe fn main_0() -> i32 {
     let mut local: i32 = 0;
     let mut a: i32 = 1;
     let mut b: i32 = 2;
-    let mut c: i32 = identity_1(local);
+    let mut c: i32 = identity_0(local);
     let mut p: *mut i32 = &mut a as *mut i32;
     p = &mut (b) as *mut i32;
     p = &mut a as *mut i32;
-    swap_by_ptr_2(p, &mut b as *mut i32);
-    swap_by_ref_3(LvalueRef::bind(&mut a), LvalueRef::bind(&mut c));
+    swap_by_ptr_1(p, &mut b as *mut i32);
+    swap_by_ref_2(LvalueRef::bind(&mut a), LvalueRef::bind(&mut c));
     assert!((c) == (2));
-    swap_scalars_4();
+    swap_scalars_3();
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

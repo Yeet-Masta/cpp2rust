@@ -75,10 +75,6 @@ impl std_type_info {
         return { ((a.read()) as u8) as i32 } - { ((b.read()) as u8) as i32 };
     }
 }
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -86,7 +82,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std___any_construct {}
 thread_local!(
-    pub static value_1: Value<i8> = Rc::new(RefCell::new(0_i8));
+    pub static value_0: Value<i8> = Rc::new(RefCell::new(0_i8));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -95,7 +91,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std___any_tag_int_ {}
 thread_local!(
-    pub static value_2: Value<i8> = Rc::new(RefCell::new(0_i8));
+    pub static value_1: Value<i8> = Rc::new(RefCell::new(0_i8));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -104,7 +100,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std___any_tag_std_basic_string_char__std_char_traits_char___std_allocator_char___ {}
 thread_local!(
-    pub static value_3: Value<i8> = Rc::new(RefCell::new(0_i8));
+    pub static value_2: Value<i8> = Rc::new(RefCell::new(0_i8));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -113,7 +109,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std___any_tag_char_ {}
 thread_local!(
-    pub static value_4: Value<i8> = Rc::new(RefCell::new(0_i8));
+    pub static value_3: Value<i8> = Rc::new(RefCell::new(0_i8));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -341,12 +337,12 @@ impl std___any_holder_int_ {
     }
     pub fn tag(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return value_1.with(|v| v.as_pointer());
+        return value_0.with(|v| v.as_pointer());
     }
     pub fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            ({ type_info_of_5(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
+            ({ type_info_of_4(Ptr::<i8>::from_string_literal(b"i")) }).const_cast(),
         );
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___any_holder_int_>>) {
@@ -492,13 +488,13 @@ __p } ).map_non_null(|__p| field_ptr!(__p, __base)) ;
     }
     pub fn tag(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return value_2.with(|v| v.as_pointer());
+        return value_1.with(|v| v.as_pointer());
     }
     pub fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.const_cast();
         return LvalueRef::bind(
             ({
-                type_info_of_5(Ptr::<i8>::from_string_literal(
+                type_info_of_4(Ptr::<i8>::from_string_literal(
                     b"NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
                 ))
             })
@@ -664,12 +660,12 @@ impl std___any_holder_char_ {
     }
     pub fn tag(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return value_3.with(|v| v.as_pointer());
+        return value_2.with(|v| v.as_pointer());
     }
     pub fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            ({ type_info_of_5(Ptr::<i8>::from_string_literal(b"c")) }).const_cast(),
+            ({ type_info_of_4(Ptr::<i8>::from_string_literal(b"c")) }).const_cast(),
         );
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___any_holder_char_>>) {
@@ -830,12 +826,12 @@ impl std___any_holder_double_ {
     }
     pub fn tag(this: LvalueRef<Const<Self>>) -> Ptr<i8> {
         let this = this.const_cast();
-        return value_4.with(|v| v.as_pointer());
+        return value_3.with(|v| v.as_pointer());
     }
     pub fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.const_cast();
         return LvalueRef::bind(
-            ({ type_info_of_5(Ptr::<i8>::from_string_literal(b"d")) }).const_cast(),
+            ({ type_info_of_4(Ptr::<i8>::from_string_literal(b"d")) }).const_cast(),
         );
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___any_holder_double_>>) {
@@ -953,7 +949,7 @@ impl std_any {
     pub fn type_(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<std_type_info>> {
         let this = this.const_cast();
         return LvalueRef::bind(if (field!(this, value_).cloned()).is_null() {
-            ({ type_info_of_5(Ptr::<i8>::from_string_literal(b"v")) }).const_cast()
+            ({ type_info_of_4(Ptr::<i8>::from_string_literal(b"v")) }).const_cast()
         } else {
             ({ std___any_value::type__virtual(LvalueRef::bind(field!(this, value_).cloned())) })
                 .const_cast()
@@ -983,7 +979,7 @@ impl std_any {
             if (!((field!(this, value_).cloned()).is_null()))
                 && ({
                     { std___any_value::tag_virtual(LvalueRef::bind(field!(this, value_).cloned())) }
-                } == { value_1.with(|v| v.as_pointer()) })
+                } == { value_0.with(|v| v.as_pointer()) })
             {
                 return field_ptr!(
                     (field!(this, value_).cloned()).map_non_null(|__p| __p
@@ -1003,7 +999,7 @@ impl std_any {
             if (!((field!(this, value_).cloned()).is_null()))
                 && ({
                     { std___any_value::tag_virtual(LvalueRef::bind(field!(this, value_).cloned())) }
-                } == { value_3.with(|v| v.as_pointer()) })
+                } == { value_2.with(|v| v.as_pointer()) })
             {
                 return field_ptr!(
                     (field!(this, value_).cloned()).map_non_null(|__p| __p
@@ -1023,7 +1019,7 @@ impl std_any {
             if (!((field!(this, value_).cloned()).is_null()))
                 && ({
                     { std___any_value::tag_virtual(LvalueRef::bind(field!(this, value_).cloned())) }
-                } == { value_2.with(|v| v.as_pointer()) })
+                } == { value_1.with(|v| v.as_pointer()) })
             {
                 return  field_ref!((field!(this , value_).cloned() ).map_non_null(|__p| __p.derived_ptr::<std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___>(offset_of_field!(std___any_holder_std_basic_string_char__std_char_traits_char___std_allocator_char___, __base))) , value).as_pointer()   ;
             }
@@ -1036,7 +1032,7 @@ impl std_any {
             if (!((field!(this, value_).cloned()).is_null()))
                 && ({
                     { std___any_value::tag_virtual(LvalueRef::bind(field!(this, value_).cloned())) }
-                } == { value_4.with(|v| v.as_pointer()) })
+                } == { value_3.with(|v| v.as_pointer()) })
             {
                 return field_ptr!(
                     (field!(this, value_).cloned()).map_non_null(|__p| __p
@@ -1102,53 +1098,53 @@ impl Default for std_any {
         }
     }
 }
-pub fn any_cast_7(mut any: Ptr<std_any>) -> Ptr<i8> {
+pub fn any_cast_6(mut any: Ptr<std_any>) -> Ptr<i8> {
     return if (any).is_null() {
         Ptr::<i8>::null()
     } else {
         { std_any::__get_17_char(LvalueRef::bind((any).clone())) }
     };
 }
-pub fn any_cast_8(mut any: Ptr<std_any>) -> Ptr<i32> {
+pub fn any_cast_7(mut any: Ptr<std_any>) -> Ptr<i32> {
     return if (any).is_null() {
         Ptr::<i32>::null()
     } else {
         { std_any::__get_17_int(LvalueRef::bind((any).clone())) }
     };
 }
-pub fn any_cast_9(mut any: Ptr<std_any>) -> Ptr<Vec<i8>> {
+pub fn any_cast_8(mut any: Ptr<std_any>) -> Ptr<Vec<i8>> {
     return if (any).is_null() {
         Ptr::<Vec<i8>>::null()
     } else {
         { std_any::__get_17_class_std_basic_string_char_(LvalueRef::bind((any).clone())) }
     };
 }
-pub fn any_cast_10(mut any: Ptr<std_any>) -> Ptr<f64> {
+pub fn any_cast_9(mut any: Ptr<std_any>) -> Ptr<f64> {
     return if (any).is_null() {
         Ptr::<f64>::null()
     } else {
         { std_any::__get_17_double(LvalueRef::bind((any).clone())) }
     };
 }
-pub fn any_cast_11(any: LvalueRef<std_any>) -> i32 {
+pub fn any_cast_10(any: LvalueRef<std_any>) -> i32 {
     let any = any.as_pointer();
-    let mut value: Ptr<i32> = { any_cast_8((any).clone()) };
+    let mut value: Ptr<i32> = { any_cast_7((any).clone()) };
     if (value).is_null() {
         std::process::abort();
     }
     return (value.read()) as i32;
 }
-pub fn any_cast_12(any: LvalueRef<std_any>) -> LvalueRef<Vec<i8>> {
+pub fn any_cast_11(any: LvalueRef<std_any>) -> LvalueRef<Vec<i8>> {
     let any = any.as_pointer();
-    let mut value: Ptr<Vec<i8>> = { any_cast_9((any).clone()) };
+    let mut value: Ptr<Vec<i8>> = { any_cast_8((any).clone()) };
     if (value).is_null() {
         std::process::abort();
     }
     return LvalueRef::bind(value);
 }
-pub fn any_cast_13(any: LvalueRef<std_any>) -> LvalueRef<Const<f64>> {
+pub fn any_cast_12(any: LvalueRef<std_any>) -> LvalueRef<Const<f64>> {
     let any = any.as_pointer();
-    let mut value: Ptr<f64> = { any_cast_10((any).clone()) };
+    let mut value: Ptr<f64> = { any_cast_9((any).clone()) };
     if (value).is_null() {
         std::process::abort();
     }
@@ -1182,11 +1178,11 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d\n",
         ({ std_any::has_value(LvalueRef::bind(x.as_pointer()),) }) as i32,
-        { any_cast_11(LvalueRef::bind(x.as_pointer()),) }
+        { any_cast_10(LvalueRef::bind(x.as_pointer()),) }
     );
     printf!(
         b"%d\n",
-        (({ any_cast_7(x.as_pointer(),) }).is_null()) as i32
+        (({ any_cast_6(x.as_pointer(),) }).is_null()) as i32
     );
     object!(z, std_any::constructor_2(LvalueRef::bind(y.as_pointer())));
     assign!(x = z);
@@ -1202,10 +1198,10 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%s %g\n",
-        ({ any_cast_12(LvalueRef::bind(y.as_pointer()),) })
+        ({ any_cast_11(LvalueRef::bind(y.as_pointer()),) })
             .as_pointer()
             .decay(),
-        ({ any_cast_13(LvalueRef::bind(x.as_pointer()),) })
+        ({ any_cast_12(LvalueRef::bind(x.as_pointer()),) })
             .const_cast()
             .read()
     );
@@ -1225,12 +1221,12 @@ fn main_0() -> i32 {
     );
     0
 }
-pub fn type_info_of_5(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
+pub fn type_info_of_4(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: Ptr<Node_14> = (*first_15.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_13> = (*first_14.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if {
@@ -1258,49 +1254,35 @@ pub fn type_info_of_5(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_14 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_13 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_15.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_14.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_15.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!(*first_15.with(Value::clone).borrow(), info));
+    first_14.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!(*first_14.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_14 {
+pub struct Node_13 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_14>,
+    pub next: Ptr<Node_13>,
 }
 thread_local!(
-    static first_15: Value<Ptr<Node_14>> = Rc::new(RefCell::new(Ptr::<Node_14>::null()));
+    static first_14: Value<Ptr<Node_13>> = Rc::new(RefCell::new(Ptr::<Node_13>::null()));
 );
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
+    let _ = value_0.with(|_| ());
     let _ = value_1.with(|_| ());
     let _ = value_2.with(|_| ());
     let _ = value_3.with(|_| ());
-    let _ = value_4.with(|_| ());
 }

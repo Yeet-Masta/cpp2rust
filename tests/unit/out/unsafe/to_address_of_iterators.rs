@@ -34,12 +34,6 @@ impl IteratorTraits for std_reverse_iterator_int_ptr_ {
     type Reference = LvalueRef<i32>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-pub static mut in_place_index_1: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub static mut disable_sized_range_2: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-pub static mut enable_borrowed_range_3: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -117,7 +111,7 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn make_unique_4(
+pub unsafe fn make_unique_1(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
@@ -128,14 +122,14 @@ pub unsafe fn make_unique_4(
     );
     return;
 }
-pub static mut dynamic_extent_5: std::cell::LazyCell<usize> =
+pub static mut dynamic_extent_2: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 impl std_span_int__18446744073709551615_ {
     pub unsafe fn constructor_2_1(this: *mut Self, mut first: *mut i32, mut count: usize) {
         (&raw mut (*this).data_).write(if (count) == (0_usize) {
             std::ptr::null_mut()
         } else {
-            to_address_6(first)
+            to_address_3(first)
         });
         (&raw mut (*this).size_).write(count);
         std_span_int__18446744073709551615_::__check(count);
@@ -146,7 +140,7 @@ impl std_span_int__18446744073709551615_ {
         (&raw mut (*this).data_).write(if (first) == (last) {
             std::ptr::null_mut()
         } else {
-            to_address_6(first)
+            to_address_3(first)
         });
         (&raw mut (*this).size_).write(
             (((last as usize).wrapping_sub(first as usize).cast_signed()
@@ -227,7 +221,7 @@ impl std_ranges_views__Counted {
                 let mut __v: std_span_int__18446744073709551615_ = ZeroInitialization::zero_init();
                 std_span_int__18446744073709551615_::constructor_2_1(
                     &raw mut __v,
-                    __to_address_8(i_),
+                    __to_address_5(i_),
                     n_ as usize,
                 );
                 __v
@@ -247,7 +241,7 @@ impl std_ranges_views__Counted {
                 let mut __v: std_span_int__18446744073709551615_ = ZeroInitialization::zero_init();
                 std_span_int__18446744073709551615_::constructor_2_1(
                     &raw mut __v,
-                    __normal_iterator_std___to_address_9(LvalueRef::bind(i_)),
+                    __normal_iterator_std___to_address_6(LvalueRef::bind(i_)),
                     n_ as usize,
                 );
                 __v
@@ -256,12 +250,8 @@ impl std_ranges_views__Counted {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut counted_10: std::cell::LazyCell<std_ranges_views__Counted> =
+pub static mut counted_7: std::cell::LazyCell<std_ranges_views__Counted> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Counted>::default() });
-pub static mut elements_11: std::cell::LazyCell<std_ranges_views__Elements_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Elements_0_>::default() });
-pub static mut elements_12: std::cell::LazyCell<std_ranges_views__Elements_1_> =
-    std::cell::LazyCell::new(|| unsafe { <std_ranges_views__Elements_1_>::default() });
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -279,9 +269,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut v: std_span_int__18446744073709551615_ =
         std_ranges_views__Counted::operator_call_1_int_ptr(
-            LvalueRef::bind(
-                &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut counted_10)),
-            ),
+            LvalueRef::bind(&raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut counted_7))),
             std_span_int__18446744073709551615_::begin(LvalueRef::bind(&raw const r)),
             4_isize,
         );
@@ -301,11 +289,11 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_0: std_span_int__18446744073709551615_ = ZeroInitialization::zero_init());
-        libc:: printf ( c"%d\n" .as_ptr() as *const libc::c_char ,     * ((std_span_int__18446744073709551615_::back ( LvalueRef::bind(& ( * (temporary!(__tmp_0 =   { let __object = &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut counted_10)) ; temporary!(__tmp_1 = (w ).begin() ); std_ranges_views__Counted :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(& mut __tmp_1) , 2_i64 , ) }   ) ) ) ) , ) ).as_ptr() as *mut i32 )     , )
+        libc:: printf ( c"%d\n" .as_ptr() as *const libc::c_char ,     * ((std_span_int__18446744073709551615_::back ( LvalueRef::bind(& ( * (temporary!(__tmp_0 =   { let __object = &raw const (*std::cell::LazyCell::force_mut(&mut *&raw mut counted_7)) ; temporary!(__tmp_1 = (w ).begin() ); std_ranges_views__Counted :: operator_call_1_class___gnu_cxx___normal_iterator_int_ptr__class_std_vector_int___ ( LvalueRef::bind(__object) , ParameterObject::bind(& mut __tmp_1) , 2_i64 , ) }   ) ) ) ) , ) ).as_ptr() as *mut i32 )     , )
     };
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        *to_address_6(std_span_int__18446744073709551615_::begin(LvalueRef::bind(
+        *to_address_3(std_span_int__18446744073709551615_::begin(LvalueRef::bind(
             &raw const r,
         ))),
     );
@@ -322,43 +310,43 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
         libc::printf(c"%s\n".as_ptr() as *const libc::c_char, {
             temporary!(__tmp_2 = RandomAccessIterator::Vec((s).as_mut_ptr()));
-            to_address_13(LvalueRef::bind(&mut __tmp_2))
+            to_address_8(LvalueRef::bind(&mut __tmp_2))
         })
     };
     object!(p, std_unique_ptr_int__std_default_delete_int__, |p| {
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_3 = 4);
-            make_unique_4(p, RvalueRef::bind(&mut __tmp_3))
+            make_unique_1(p, RvalueRef::bind(&mut __tmp_3))
         }
     });
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
-        *to_address_14(LvalueRef::bind(&p)),
+        *to_address_9(LvalueRef::bind(&p)),
     );
     0
 }
-pub unsafe fn to_address_6(mut p: *mut i32) -> *mut i32 {
+pub unsafe fn to_address_3(mut p: *mut i32) -> *mut i32 {
     return p;
 }
-pub unsafe fn to_address_15(mut p: *mut libc::c_char) -> *mut libc::c_char {
+pub unsafe fn to_address_10(mut p: *mut libc::c_char) -> *mut libc::c_char {
     return p;
 }
-pub unsafe fn to_address_13(
+pub unsafe fn to_address_8(
     p: LvalueRef<Const<RandomAccessIterator<libc::c_char>>>,
 ) -> *mut libc::c_char {
     let p = p.as_ptr() as *const RandomAccessIterator<libc::c_char>;
     {
-        return to_address_15(Indirection::indirection((p).bind_lvalue_const()).as_ptr());
+        return to_address_10(Indirection::indirection((p).bind_lvalue_const()).as_ptr());
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn to_address_14(
+pub unsafe fn to_address_9(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
 ) -> *mut i32 {
     let p = p.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__;
     {
-        return to_address_6(
+        return to_address_3(
             std_unique_ptr_int__std_default_delete_int__::operator_arrow(LvalueRef::bind(
                 &raw const (*p),
             )),
@@ -366,21 +354,15 @@ pub unsafe fn to_address_14(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __to_address_8(mut p: *mut i32) -> *mut i32 {
+pub unsafe fn __to_address_5(mut p: *mut i32) -> *mut i32 {
     return p;
 }
-pub unsafe fn __normal_iterator_std___to_address_9(
+pub unsafe fn __normal_iterator_std___to_address_6(
     it: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> *mut i32 {
     let it = it.as_ptr() as *const RandomAccessIterator<i32>;
     return (Indirection::indirection((it).bind_lvalue_const())).as_ptr() as *mut i32;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_ranges_views__Elements_1_;
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_ranges_views__Elements_0_;
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
     unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_int__std_default_delete_int__::move_assign is never defined")
@@ -388,11 +370,6 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const default_sentinel_0);
-    std::cell::LazyCell::force(&*&raw const in_place_index_1);
-    std::cell::LazyCell::force(&*&raw const disable_sized_range_2);
-    std::cell::LazyCell::force(&*&raw const enable_borrowed_range_3);
-    std::cell::LazyCell::force(&*&raw const dynamic_extent_5);
-    std::cell::LazyCell::force(&*&raw const counted_10);
-    std::cell::LazyCell::force(&*&raw const elements_11);
-    std::cell::LazyCell::force(&*&raw const elements_12);
+    std::cell::LazyCell::force(&*&raw const dynamic_extent_2);
+    std::cell::LazyCell::force(&*&raw const counted_7);
 }

@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -119,6 +115,18 @@ pub struct Moving_Moving__lambda_at_lambda_as_field_cpp_64_12___ {
     pub moves: i32,
 }
 impl Moving_Moving__lambda_at_lambda_as_field_cpp_64_12___ {}
+pub fn wrap_0(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
+    let fn_: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(fn_));
+    return lambda!(
+        {
+            let fn_: Value<FnPtr<fn(i32) -> i32>> =
+                Rc::new(RefCell::new((*fn_.borrow()).copy_from()));
+        },
+        |mut x: i32| -> i32 {
+            return ({ (*fn_.borrow()).call(x) }) + 1;
+        }
+    );
+}
 pub fn wrap_1(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
     let fn_: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(fn_));
     return lambda!(
@@ -131,20 +139,8 @@ pub fn wrap_1(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
         }
     );
 }
-pub fn wrap_2(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
-    let fn_: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(fn_));
-    return lambda!(
-        {
-            let fn_: Value<FnPtr<fn(i32) -> i32>> =
-                Rc::new(RefCell::new((*fn_.borrow()).copy_from()));
-        },
-        |mut x: i32| -> i32 {
-            return ({ (*fn_.borrow()).call(x) }) + 1;
-        }
-    );
-}
 thread_local!(
-    pub static count_3: Value<i32> = Rc::new(RefCell::new(0));
+    pub static count_2: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -155,13 +151,13 @@ fn main_0() -> i32 {
         let g: Value<Guard__lambda_at_lambda_as_field_cpp_34_13__> =
             Rc::new(RefCell::new(Guard__lambda_at_lambda_as_field_cpp_34_13__ {
                 f: FnPtr::<fn()>::new(|| {
-                    (*count_3.with(Value::clone).borrow_mut()).postfix_inc();
+                    (*count_2.with(Value::clone).borrow_mut()).postfix_inc();
                 }),
             }));
         let _dtor_g = DestroyGuard::new(&g);
-        assert!(count_3.with(|rc| *rc.borrow()) == 0);
+        assert!(count_2.with(|rc| *rc.borrow()) == 0);
     }
-    assert!(count_3.with(|rc| *rc.borrow()) == 1);
+    assert!(count_2.with(|rc| *rc.borrow()) == 1);
     let n: Value<Holder__lambda_at_lambda_as_field_cpp_39_12__> = Rc::new(RefCell::new(
         Holder__lambda_at_lambda_as_field_cpp_39_12__ {
             f: FnPtr::<fn(i32) -> i32>::new(|mut x: i32| -> i32 {
@@ -222,7 +218,7 @@ fn main_0() -> i32 {
     );
     assert!({ (*h.borrow()).calls } == 2);
     let w: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new({
-        wrap_1({
+        wrap_0({
             lambda!(
                 {
                     let factor: Value<i32> = Rc::new(RefCell::new(*factor.borrow()));
@@ -236,7 +232,7 @@ fn main_0() -> i32 {
     (*factor.borrow_mut()) = 7;
     assert!({ ({ (*w.borrow()).call(2,) }) == 201 });
     let ww: Value<FnPtr<fn(i32) -> i32>> =
-        Rc::new(RefCell::new({ wrap_2({ (*w.borrow()).copy_from() }) }));
+        Rc::new(RefCell::new({ wrap_1({ (*w.borrow()).copy_from() }) }));
     assert!({ ({ (*ww.borrow()).call(2,) }) == 202 });
     object!(
         m,
@@ -258,24 +254,6 @@ fn main_0() -> i32 {
     assert!({ (*m2.borrow()).moves } == 1);
     return 0;
 }
-thread_local!(
-    pub static disable_sized_range_4: Value<bool> = Rc::new(RefCell::new(false));
-);
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = count_3.with(|_| ());
-    let _ = disable_sized_range_4.with(|_| ());
+    let _ = count_2.with(|_| ());
 }

@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -51,12 +49,12 @@ impl Holder {
         Constructor::construct(&raw mut (*this).points, ());
     }
 }
-pub unsafe fn push_and_index_1(v: LvalueRef<CxxVector<i32>>) -> i32 {
+pub unsafe fn push_and_index_0(v: LvalueRef<CxxVector<i32>>) -> i32 {
     let v = v.as_ptr() as *mut CxxVector<i32>;
     CxxVector::push_back((v).bind_lvalue(), 42);
     return (((*v).size()) as i32) - (1);
 }
-pub unsafe fn sum_ref_2(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
+pub unsafe fn sum_ref_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
     let v = v.as_ptr() as *const CxxVector<i32>;
     let mut s: i32 = 0;
     {
@@ -103,20 +101,20 @@ unsafe fn main_0() -> i32 {
     (*(v).element(i.postfix_inc() as usize)) = 3;
     assert!(((i) == (1)) && ((*(v).element(0_usize)) == (3)));
     assert!(
-        (*match ({ push_and_index_1(LvalueRef::bind(&mut v),) as usize },) {
+        (*match ({ push_and_index_0(LvalueRef::bind(&mut v),) as usize },) {
             (mut __tmp_1,) => {
                 &mut *(v).element(__tmp_1)
             }
         }) == (42)
     );
-    (*match ({ push_and_index_1(LvalueRef::bind(&mut v)) as usize },) {
+    (*match ({ push_and_index_0(LvalueRef::bind(&mut v)) as usize },) {
         (mut __tmp_2,) => &mut *(v).element(__tmp_2),
     }) = 5;
     assert!((((v).size()) == (5_usize)) && ((*(v).element(4_usize)) == (5)));
     let mut p: *mut i32 = &mut (*(v).element(2_usize)) as *mut i32;
     (*p) = 9;
     assert!((*(v).element(2_usize)) == (9));
-    assert!((sum_ref_2(LvalueRef::bind(&v),)) == (((((3) + (0)) + (9)) + (42)) + (5)));
+    assert!((sum_ref_1(LvalueRef::bind(&v),)) == (((((3) + (0)) + (9)) + (42)) + (5)));
     object!(h, Holder::constructor_1());
     CxxVector::resize((&mut h.values).bind_lvalue(), 2_usize);
     (*(h.values).element(1_usize)) = 6;
@@ -186,8 +184,4 @@ impl Constructor<(RvalueRef<Self>,)> for Point {
         __return.write(*args);
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

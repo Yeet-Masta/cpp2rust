@@ -50,17 +50,13 @@ pub fn longjmp_1(mut env: Ptr<__jmp_buf_tag>, mut value: i32) {
     );
 }
 thread_local!(
-    pub static in_place_index_2: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-thread_local!(
-    pub static env_3: Value<Box<[__jmp_buf_tag]>> = Rc::new(RefCell::new(
+    pub static env_2: Value<Box<[__jmp_buf_tag]>> = Rc::new(RefCell::new(
         (0..1)
             .map(|_| <__jmp_buf_tag>::default())
             .collect::<Box<[__jmp_buf_tag]>>(),
     ));
 );
-pub fn run_4(mut x: i32) -> i32 {
+pub fn run_3(mut x: i32) -> i32 {
     let s: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let mut _dtor_s = None;
     let v: Value<CxxVector<i32>> = Rc::new(RefCell::new(CxxVector::zero_init()));
@@ -98,14 +94,14 @@ pub fn run_4(mut x: i32) -> i32 {
                 }
                 '__setjmp_1: {
                     *r.borrow_mut() =
-                        __jumps.set(0, { __cpp2rust_save_mask_0(env_3.with(|v| v.decay()), 0) });
+                        __jumps.set(0, { __cpp2rust_save_mask_0(env_2.with(|v| v.decay()), 0) });
                     {
                         (*s.borrow_mut()).append_chars(&['!' as i8]);
                     };
                     CxxVector::push_back((v.as_pointer()).bind_lvalue(), { *r.borrow() });
                     if (*r.borrow()) < x {
                         {
-                            longjmp_1(env_3.with(|v| v.decay()), { (*r.borrow()) + 1 })
+                            longjmp_1(env_2.with(|v| v.decay()), { (*r.borrow()) + 1 })
                         };
                     }
                     {
@@ -154,7 +150,7 @@ pub fn main() {
 fn main_0() -> i32 {
     {
         {
-            let mut __tmp_2 = { { run_4(3) } };
+            let mut __tmp_2 = { { run_3(3) } };
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_2));
         };
         {
@@ -172,7 +168,7 @@ fn main_0() -> i32 {
                         }
                     }
                     '__setjmp_1: {
-                        if __jumps.set(0, { __cpp2rust_save_mask_0(env_3.with(|v| v.decay()), 0) })
+                        if __jumps.set(0, { __cpp2rust_save_mask_0(env_2.with(|v| v.decay()), 0) })
                             == 0
                         {
                             ::libcc2rs::throw(Ptr::alloc(5), "int", [("i", |__p| Box::new(__p))]);
@@ -208,20 +204,6 @@ fn main_0() -> i32 {
     };
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_2.with(|_| ());
-    let _ = env_3.with(|_| ());
+    let _ = env_2.with(|_| ());
 }

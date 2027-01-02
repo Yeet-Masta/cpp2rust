@@ -75,10 +75,6 @@ impl Default for std_atomic_std_shared_ptr_int__ {
         }
     }
 }
-thread_local!(
-    pub static in_place_index_1: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -739,13 +735,13 @@ impl std___pointer_block_int_ {
 }
 impl std_shared_ptr_int_ {}
 impl std_weak_ptr_int_ {}
-pub fn make_shared_2(__return: Ptr<std_shared_ptr_int_>, args: RvalueRef<i32>) {
+pub fn make_shared_1(__return: Ptr<std_shared_ptr_int_>, args: RvalueRef<i32>) {
     let args = args.as_pointer();
     let mut p: Ptr<i32> = Ptr::alloc(args.read());
     std_shared_ptr_int_::constructor_3_1(__return.clone(), (p).clone());
     return;
 }
-pub fn operator_eq_3(
+pub fn operator_eq_2(
     a: LvalueRef<Const<std_shared_ptr_int_>>,
     b: LvalueRef<Const<std_shared_ptr_int_>>,
 ) -> bool {
@@ -780,23 +776,23 @@ impl Destructible for std___cpp2rust_lock {
         ::libcc2rs::atomic_store((field!(this, locked_).cloned()).clone(), false);
     }
 }
-pub fn __cpp2rust_shared_ptr_lock_4() -> LvalueRef<bool> {
-    return LvalueRef::bind(locked_5.with(|v| v.as_pointer()));
+pub fn __cpp2rust_shared_ptr_lock_3() -> LvalueRef<bool> {
+    return LvalueRef::bind(locked_4.with(|v| v.as_pointer()));
 }
-pub fn atomic_is_lock_free_6(mut _a0: Ptr<std_shared_ptr_int_>) -> bool {
+pub fn atomic_is_lock_free_5(mut _a0: Ptr<std_shared_ptr_int_>) -> bool {
     return false;
 }
-pub fn atomic_load_7(__return: Ptr<std_shared_ptr_int_>, mut p: Ptr<std_shared_ptr_int_>) {
+pub fn atomic_load_6(__return: Ptr<std_shared_ptr_int_>, mut p: Ptr<std_shared_ptr_int_>) {
     object!(
         lock,
         std___cpp2rust_lock::constructor_1(LvalueRef::bind(
-            ({ __cpp2rust_shared_ptr_lock_4() }).as_pointer()
+            ({ __cpp2rust_shared_ptr_lock_3() }).as_pointer()
         ))
     );
     std_shared_ptr_int_::constructor_10(__return.clone(), LvalueRef::bind((p).clone()));
     return;
 }
-pub fn atomic_store_8(
+pub fn atomic_store_7(
     mut p: Ptr<std_shared_ptr_int_>,
     value: ParameterObject<std_shared_ptr_int_>,
 ) {
@@ -804,7 +800,7 @@ pub fn atomic_store_8(
     object!(
         lock,
         std___cpp2rust_lock::constructor_1(LvalueRef::bind(
-            ({ __cpp2rust_shared_ptr_lock_4() }).as_pointer()
+            ({ __cpp2rust_shared_ptr_lock_3() }).as_pointer()
         ))
     );
     {
@@ -814,7 +810,7 @@ pub fn atomic_store_8(
         )
     };
 }
-pub fn atomic_exchange_9(
+pub fn atomic_exchange_8(
     __return: Ptr<std_shared_ptr_int_>,
     mut p: Ptr<std_shared_ptr_int_>,
     value: ParameterObject<std_shared_ptr_int_>,
@@ -824,7 +820,7 @@ pub fn atomic_exchange_9(
         object!(
             lock,
             std___cpp2rust_lock::constructor_1(LvalueRef::bind(
-                ({ __cpp2rust_shared_ptr_lock_4() }).as_pointer()
+                ({ __cpp2rust_shared_ptr_lock_3() }).as_pointer()
             ))
         );
         {
@@ -837,7 +833,7 @@ pub fn atomic_exchange_9(
     std_shared_ptr_int_::constructor_12(__return.clone(), RvalueRef::bind((value).clone()));
     return;
 }
-pub fn atomic_compare_exchange_strong_10(
+pub fn atomic_compare_exchange_strong_9(
     mut p: Ptr<std_shared_ptr_int_>,
     mut expected: Ptr<std_shared_ptr_int_>,
     value: ParameterObject<std_shared_ptr_int_>,
@@ -849,11 +845,11 @@ pub fn atomic_compare_exchange_strong_10(
         object!(
             lock,
             std___cpp2rust_lock::constructor_1(LvalueRef::bind(
-                ({ __cpp2rust_shared_ptr_lock_4() }).as_pointer()
+                ({ __cpp2rust_shared_ptr_lock_3() }).as_pointer()
             ))
         );
         if ({
-            operator_eq_3(
+            operator_eq_2(
                 LvalueRef::bind((p).clone()),
                 LvalueRef::bind((expected).clone()),
             )
@@ -881,7 +877,7 @@ pub fn atomic_compare_exchange_strong_10(
     assign!(*expected = RvalueRef(found));
     return false;
 }
-pub fn atomic_compare_exchange_weak_explicit_11(
+pub fn atomic_compare_exchange_weak_explicit_10(
     mut p: Ptr<std_shared_ptr_int_>,
     mut expected: Ptr<std_shared_ptr_int_>,
     value: ParameterObject<std_shared_ptr_int_>,
@@ -899,7 +895,7 @@ pub fn atomic_compare_exchange_weak_explicit_11(
                     RvalueRef::bind((value).clone())
                 )
             );
-            atomic_compare_exchange_strong_10(
+            atomic_compare_exchange_strong_9(
                 p,
                 expected,
                 ParameterObject::bind(__tmp_4.as_pointer()),
@@ -1074,18 +1070,18 @@ impl Default for std___cpp2rust_atomic_smart_pointer_std_shared_ptr_int__ {
     }
 }
 thread_local!(
-    static locked_5: Value<bool> = Rc::new(RefCell::new(false));
+    static locked_4: Value<bool> = Rc::new(RefCell::new(false));
 );
-pub fn functions_14() {
+pub fn functions_13() {
     object!(p, std_shared_ptr_int_, |p| {
         temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_5 = Rc::new(RefCell::new(3)));
-            make_shared_2(p.clone(), RvalueRef::bind(__tmp_5.as_pointer()))
+            make_shared_1(p.clone(), RvalueRef::bind(__tmp_5.as_pointer()))
         }
     });
     object!(q, std_shared_ptr_int_, |q| ({
-        atomic_load_7(q.clone(), p.as_pointer())
+        atomic_load_6(q.clone(), p.as_pointer())
     }));
     {
         temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1093,9 +1089,9 @@ pub fn functions_14() {
         {
             temporary!(__tmp_6, {
                 temporary!(__tmp_7 = Rc::new(RefCell::new(4)));
-                make_shared_2(__tmp_6.as_pointer(), RvalueRef::bind(__tmp_7.as_pointer()))
+                make_shared_1(__tmp_6.as_pointer(), RvalueRef::bind(__tmp_7.as_pointer()))
             });
-            atomic_store_8(p.as_pointer(), ParameterObject::bind(__tmp_6.as_pointer()))
+            atomic_store_7(p.as_pointer(), ParameterObject::bind(__tmp_6.as_pointer()))
         }
     };
     printf!(
@@ -1123,7 +1119,7 @@ pub fn functions_14() {
                         LvalueRef::bind(q.as_pointer())
                     )
                 );
-                atomic_compare_exchange_strong_10(
+                atomic_compare_exchange_strong_9(
                     p.as_pointer(),
                     e.as_pointer(),
                     ParameterObject::bind(__tmp_8.as_pointer()),
@@ -1150,7 +1146,7 @@ pub fn functions_14() {
                         LvalueRef::bind(q.as_pointer())
                     )
                 );
-                atomic_compare_exchange_weak_explicit_11(
+                atomic_compare_exchange_weak_explicit_10(
                     p.as_pointer(),
                     e.as_pointer(),
                     ParameterObject::bind(__tmp_9.as_pointer()),
@@ -1170,12 +1166,12 @@ pub fn functions_14() {
                 std_shared_ptr_int_::operator_deref(LvalueRef::bind(temporary!(__tmp_10, {
                     temporary!(__tmp_11, {
                         temporary!(__tmp_12 = Rc::new(RefCell::new(9)));
-                        make_shared_2(
+                        make_shared_1(
                             __tmp_11.as_pointer(),
                             RvalueRef::bind(__tmp_12.as_pointer()),
                         )
                     });
-                    atomic_exchange_9(
+                    atomic_exchange_8(
                         __tmp_10.as_pointer(),
                         p.as_pointer(),
                         ParameterObject::bind(__tmp_11.as_pointer()),
@@ -1191,10 +1187,10 @@ pub fn functions_14() {
         ({ std_shared_ptr_int_::operator_deref(LvalueRef::bind(p.as_pointer()),) })
             .as_pointer()
             .read(),
-        ({ atomic_is_lock_free_6(p.as_pointer(),) }) as i32
+        ({ atomic_is_lock_free_5(p.as_pointer(),) }) as i32
     );
 }
-pub fn objects_15() {
+pub fn objects_14() {
     let w: Value<std_atomic_std_weak_ptr_int__> =
         Rc::new(RefCell::new(<std_atomic_std_weak_ptr_int__>::default()));
     let _dtor_w = DestroyGuard::new(&w);
@@ -1202,7 +1198,7 @@ pub fn objects_15() {
         temporary!(__tmp_13: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(__tmp_13 = Rc::new(RefCell::new(3)));
-            make_shared_2(p.clone(), RvalueRef::bind(__tmp_13.as_pointer()))
+            make_shared_1(p.clone(), RvalueRef::bind(__tmp_13.as_pointer()))
         }
     });
     {
@@ -1293,10 +1289,10 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        functions_14()
+        functions_13()
     };
     {
-        objects_15()
+        objects_14()
     };
     0
 }
@@ -1308,19 +1304,6 @@ fn main_0() -> i32 {
 #[byte_size(1)]
 pub struct std_is_array_int_ {}
 libcc2rs::foreign_struct!(std_is_array_int_);
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_weak_ptr_int_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_weak_ptr_int_::copy_assign is never defined")
@@ -1333,5 +1316,4 @@ impl MoveAssignable for std_weak_ptr_int_ {
 }
 pub fn __cpp2rust_init_globals() {
     let _ = memory_order_seq_cst_0.with(|_| ());
-    let _ = in_place_index_1.with(|_| ());
 }

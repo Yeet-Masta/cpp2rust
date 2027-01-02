@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -17,22 +15,22 @@ pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
 pub struct X {
     pub v: i32,
 }
-pub unsafe fn operator_eq_1(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_eq_0(mut a: X, mut b: X) -> i32 {
     return if (a.v) == (b.v) { 2 } else { 0 };
 }
-pub unsafe fn operator_ne_2(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_ne_1(mut a: X, mut b: X) -> i32 {
     return if (a.v) != (b.v) { 3 } else { 0 };
 }
-pub unsafe fn operator_lt_3(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_lt_2(mut a: X, mut b: X) -> i32 {
     return if (a.v) < (b.v) { 4 } else { 0 };
 }
-pub unsafe fn operator_gt_4(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_gt_3(mut a: X, mut b: X) -> i32 {
     return if (a.v) > (b.v) { 5 } else { 0 };
 }
-pub unsafe fn operator_le_5(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_le_4(mut a: X, mut b: X) -> i32 {
     return if (a.v) <= (b.v) { 6 } else { 0 };
 }
-pub unsafe fn operator_ge_6(mut a: X, mut b: X) -> i32 {
+pub unsafe fn operator_ge_5(mut a: X, mut b: X) -> i32 {
     return if (a.v) >= (b.v) { 7 } else { 0 };
 }
 #[repr(C)]
@@ -119,14 +117,14 @@ impl MyBool {
 pub struct Boolish {
     pub v: i32,
 }
-pub unsafe fn operator_eq_7(mut a: Boolish, mut b: Boolish) -> MyBool {
+pub unsafe fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = ZeroInitialization::zero_init();
         MyBool::constructor_1(&raw mut __v, (a.v) == (b.v));
         __v
     };
 }
-pub unsafe fn operator_lt_8(mut a: Boolish, mut b: Boolish) -> MyBool {
+pub unsafe fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = ZeroInitialization::zero_init();
         MyBool::constructor_1(&raw mut __v, (a.v) < (b.v));
@@ -152,7 +150,7 @@ impl RefBool {
         return (*this).value;
     }
 }
-pub static mut ref_true_9: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
+pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: RefBool = ZeroInitialization::zero_init();
         RefBool::constructor_1(&raw mut __v, true);
@@ -174,7 +172,7 @@ impl RefInt {
     ) -> LvalueRef<RefBool> {
         let this = this.as_ptr() as *const RefInt;
         let _a0 = _a0.as_ptr() as *const RefInt;
-        return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ref_true_9)));
+        return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ref_true_8)));
     }
 }
 pub fn main() {
@@ -190,43 +188,43 @@ unsafe fn main_0() -> i32 {
     assert!(
         ({
             let _a: X = a;
-            operator_eq_1(_a, c)
+            operator_eq_0(_a, c)
         }) == (2)
     );
     assert!(
         ({
             let _a: X = a;
-            operator_eq_1(_a, b)
+            operator_eq_0(_a, b)
         }) == (0)
     );
     assert!(
         ({
             let _a: X = a;
-            operator_ne_2(_a, b)
+            operator_ne_1(_a, b)
         }) == (3)
     );
     assert!(
         ({
             let _a: X = a;
-            operator_lt_3(_a, b)
+            operator_lt_2(_a, b)
         }) == (4)
     );
     assert!(
         ({
             let _a: X = b;
-            operator_gt_4(_a, a)
+            operator_gt_3(_a, a)
         }) == (5)
     );
     assert!(
         ({
             let _a: X = a;
-            operator_le_5(_a, c)
+            operator_le_4(_a, c)
         }) == (6)
     );
     assert!(
         ({
             let _a: X = a;
-            operator_ge_6(_a, c)
+            operator_ge_5(_a, c)
         }) == (7)
     );
     let mut xs: [X; 3] = [X { v: 3 }, X { v: 1 }, X { v: 2 }];
@@ -354,7 +352,7 @@ unsafe fn main_0() -> i32 {
             &(*(temporary!(
                 __tmp_4 = {
                     let _a: Boolish = b1;
-                    operator_eq_7(_a, Boolish { v: 1 })
+                    operator_eq_6(_a, Boolish { v: 1 })
                 }
             )))
         ),))
@@ -366,7 +364,7 @@ unsafe fn main_0() -> i32 {
                 &(*(temporary!(
                     __tmp_5 = {
                         let _a: Boolish = b2;
-                        operator_lt_8(_a, b1)
+                        operator_lt_7(_a, b1)
                     }
                 )))
             ),))
@@ -374,7 +372,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut lt: MyBool = {
         let _a: Boolish = b1;
-        operator_lt_8(_a, b2)
+        operator_lt_7(_a, b2)
     };
     assert!(lt.value);
     let mut bs: [Boolish; 3] = [Boolish { v: 3 }, Boolish { v: 1 }, Boolish { v: 2 }];
@@ -471,7 +469,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         let b = b.as_ptr() as *const Self;
         __return.write({
             let _a: Self = *a;
-            operator_lt_3(_a, *b)
+            operator_lt_2(_a, *b)
         });
     }
 }
@@ -493,7 +491,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         let b = b.as_ptr() as *const Self;
         __return.write({
             let _a: Self = *a;
-            operator_lt_8(_a, *b)
+            operator_lt_7(_a, *b)
         });
     }
 }
@@ -524,9 +522,6 @@ impl ConvertibleTo<bool> for RefBool {
         __return.write(Self::to_bool(LvalueRef::bind(&raw const (*from))));
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const ref_true_9);
+    std::cell::LazyCell::force(&*&raw const ref_true_8);
 }

@@ -479,9 +479,14 @@ impl MoveAssignable for std_variant_N__std_unique_ptr_M__std_default_delete_M___
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub static mut __cpp2rust_is_small_23: std::cell::LazyCell<bool> =
+pub static mut __cpp2rust_moves_into_variant_23: std::cell::LazyCell<bool> =
+    std::cell::LazyCell::new(|| unsafe { false });
+pub static mut __cpp2rust_is_made_first_25: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe {
-        (true) && (true) && ((::std::mem::size_of::<N>()) <= (256_usize))
+        (false)
+            || ((((true) && ((::std::mem::size_of::<N>()) <= (256_usize))) || (false))
+                && (true)
+                && (((true) && (true)) && ((true) && (true))))
     });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -605,7 +610,7 @@ pub unsafe fn __cpp2rust_alternative_22(
         as *mut std___cpp2rust_union_false__N__std_unique_ptr_M__std_default_delete_M___;
     {
         return LvalueRef::bind(
-            (__cpp2rust_alternative_35(LvalueRef::bind(
+            (__cpp2rust_alternative_39(LvalueRef::bind(
                 &mut (*(&raw const (*all).rest)
                     .cast_mut()
                     .cast::<std___cpp2rust_union_false__std_unique_ptr_M__std_default_delete_M___>(
@@ -616,7 +621,7 @@ pub unsafe fn __cpp2rust_alternative_22(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_alternative_35(
+pub unsafe fn __cpp2rust_alternative_39(
     all: LvalueRef<std___cpp2rust_union_false__std_unique_ptr_M__std_default_delete_M___>,
 ) -> LvalueRef<std_unique_ptr_M__std_default_delete_M__> {
     let all =
@@ -744,7 +749,7 @@ impl Destructible
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
 impl std_variant_N__std_unique_ptr_M__std_default_delete_M___ {}
-pub unsafe fn get_36(
+pub unsafe fn get_40(
     v: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
 ) -> LvalueRef<std_unique_ptr_M__std_default_delete_M__> {
     let v = v.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
@@ -759,7 +764,7 @@ pub unsafe fn get_36(
             as *mut std_unique_ptr_M__std_default_delete_M__,
     );
 }
-pub unsafe fn get_37(
+pub unsafe fn get_41(
     v: LvalueRef<std_variant_N__std_unique_ptr_M__std_default_delete_M___>,
 ) -> LvalueRef<N> {
     let v = v.as_ptr() as *mut std_variant_N__std_unique_ptr_M__std_default_delete_M___;
@@ -845,10 +850,10 @@ unsafe fn main_0() -> i32 {
     {
         match ({
             let mut __tmp_5 = {
-                (*((get_37(LvalueRef::bind(
+                (*((get_41(LvalueRef::bind(
                     &mut (*std_unique_ptr_M__std_default_delete_M__::operator_arrow(
                         LvalueRef::bind(
-                            &raw const (*((get_36(LvalueRef::bind(&mut f))).as_ptr()
+                            &raw const (*((get_40(LvalueRef::bind(&mut f))).as_ptr()
                                 as *mut std_unique_ptr_M__std_default_delete_M__)),
                         ),
                     ))
@@ -864,7 +869,7 @@ unsafe fn main_0() -> i32 {
         } as *mut Stream,)
         {
             (__tmp_4,) => {
-                (*__tmp_4).put((*((get_37(LvalueRef::bind(&mut e))).as_ptr() as *mut N)).v);
+                (*__tmp_4).put((*((get_41(LvalueRef::bind(&mut e))).as_ptr() as *mut N)).v);
             }
         };
         {
@@ -882,7 +887,8 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const __moves_12);
     std::cell::LazyCell::force(&*&raw const __copy_assigns_15);
     std::cell::LazyCell::force(&*&raw const __move_assigns_18);
-    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_small_23);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_moves_into_variant_23);
+    std::cell::LazyCell::force(&*&raw const __cpp2rust_is_made_first_25);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_8);
     std::cell::LazyCell::force(&*&raw const __cpp2rust_is_trivial_alternative_7);
 }

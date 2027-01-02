@@ -90,10 +90,6 @@ impl std_less_int_ {
         return { a.read() } < { b.read() };
     }
 }
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -107,7 +103,7 @@ pub struct std_piecewise_construct_t {}
 #[byte_size(1)]
 pub struct std_allocator_arg_t {}
 thread_local!(
-    pub static allocator_arg_1: Value<std_allocator_arg_t> =
+    pub static allocator_arg_0: Value<std_allocator_arg_t> =
         Rc::new(RefCell::new(<std_allocator_arg_t>::default()));
 );
 #[derive(TypeTraits)]
@@ -495,14 +491,14 @@ impl std___cpp2rust_using_allocator_int_ {
 #[byte_size(24)]
 pub struct std___cpp2rust_allocation_std___cpp2rust_list_node_std_vector_int__Arena_int_____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___ { #[offset(0)] #[byte_size(12)] pub allocator : std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ , #[offset(16)] #[byte_size(8)] pub object : Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > , }
 impl std___cpp2rust_allocation_std___cpp2rust_list_node_std_vector_int__Arena_int_____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___ { pub  fn constructor_1(this: Ptr<Self>, other: LvalueRef<Const<std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int__ >>, ) { let other = other.const_cast(); std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__::constructor_4_1(field_ptr!(this, allocator), LvalueRef::bind((other ).clone() )) ;
-field!(this, object).write(  { allocator_traits_allocate_2 ( LvalueRef ::bind ( field_ptr!(this , allocator) ) , 1_usize , ) }   ); } pub fn release ( this: LvalueRef<Self> , ) -> Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > { let this = this.as_pointer(); let mut released : Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > = field!(this , object).cloned() ;
+field!(this, object).write(  { allocator_traits_allocate_1 ( LvalueRef ::bind ( field_ptr!(this , allocator) ) , 1_usize , ) }   ); } pub fn release ( this: LvalueRef<Self> , ) -> Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > { let this = this.as_pointer(); let mut released : Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > = field!(this , object).cloned() ;
 ;
 ;
 field!(this , object) .write( Ptr::<std___cpp2rust_list_node_std_vector_int__Arena_int___>::null() ) ;
 return released ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___cpp2rust_allocation_std___cpp2rust_list_node_std_vector_int__Arena_int_____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___ >>, ) { let _a0 = _a0.const_cast(); std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__::constructor_3(field_ptr!(this, allocator), LvalueRef::bind(field_ptr!(_a0 , allocator) )) ;
 field!(this, object).write(field!(_a0, object).cloned() ); } }
-impl Destructible for std___cpp2rust_allocation_std___cpp2rust_list_node_std_vector_int__Arena_int_____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , object).cloned() ).is_null() ) {   { allocator_traits_deallocate_3 ( LvalueRef ::bind ( field_ptr!(this , allocator) ) , field!(this , object).cloned() , 1_usize , ) }   ;
+impl Destructible for std___cpp2rust_allocation_std___cpp2rust_list_node_std_vector_int__Arena_int_____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , object).cloned() ).is_null() ) {   { allocator_traits_deallocate_2 ( LvalueRef ::bind ( field_ptr!(this , allocator) ) , field!(this , object).cloned() , 1_usize , ) }   ;
 } } }
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -511,16 +507,16 @@ impl Destructible for std___cpp2rust_allocation_std___cpp2rust_list_node_std_vec
 #[byte_size(16)]
 pub struct std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ { #[offset(0)] #[byte_size(8)] pub allocator : std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ , #[offset(8)] #[byte_size(8)] pub object : Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > , }
 impl std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ { pub  fn constructor_1(this: Ptr<Self>, other: LvalueRef<Const<std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____ >>, ) { let other = other.const_cast(); std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______::constructor_4_1(field_ptr!(this, allocator), LvalueRef::bind((other ).clone() )) ;
-field!(this, object).write(  { allocator_traits_allocate_4 ( LvalueRef ::bind ( field_ptr!(this , allocator) ) , 1_usize , ) }   ); } pub fn release ( this: LvalueRef<Self> , ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > { let this = this.as_pointer(); let mut released : Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > = field!(this , object).cloned() ;
+field!(this, object).write(  { allocator_traits_allocate_3 ( LvalueRef ::bind ( field_ptr!(this , allocator) ) , 1_usize , ) }   ); } pub fn release ( this: LvalueRef<Self> , ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > { let this = this.as_pointer(); let mut released : Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > = field!(this , object).cloned() ;
 ;
 ;
 field!(this , object) .write( Ptr::<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____>::null() ) ;
 return released ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ >>, ) { let _a0 = _a0.const_cast(); std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______::constructor_3(field_ptr!(this, allocator), LvalueRef::bind(field_ptr!(_a0 , allocator) )) ;
 field!(this, object).write(field!(_a0, object).cloned() ); } }
-impl Destructible for std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , object).cloned() ).is_null() ) {   { allocator_traits_deallocate_5 ( LvalueRef ::bind ( field_ptr!(this , allocator) ) , field!(this , object).cloned() , 1_usize , ) }   ;
+impl Destructible for std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , object).cloned() ).is_null() ) {   { allocator_traits_deallocate_4 ( LvalueRef ::bind ( field_ptr!(this , allocator) ) , field!(this , object).cloned() , 1_usize , ) }   ;
 } } }
-pub fn __cpp2rust_new_node_6(
+pub fn __cpp2rust_new_node_5(
     allocator: LvalueRef<
         Const<std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int__>,
     >,
@@ -533,7 +529,7 @@ pub fn __cpp2rust_new_node_6(
                 let __p = (({ (*allocation.borrow()).object.clone() }).to_any())
                     .reinterpret_cast::<std___cpp2rust_list_node_std_vector_int__Arena_int___>(
                 );
-                std___cpp2rust_list_node_std_vector_int__Arena_int___::constructor_2_1(__p.clone(), allocator_arg_1 .with(|rc| *rc.borrow()) , LvalueRef::bind((  { std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::get ( LvalueRef ::bind ( (allocator ).clone() ) , ) }   ).const_cast() )) ;
+                std___cpp2rust_list_node_std_vector_int__Arena_int___::constructor_2_1(__p.clone(), allocator_arg_0 .with(|rc| *rc.borrow()) , LvalueRef::bind((  { std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::get ( LvalueRef ::bind ( (allocator ).clone() ) , ) }   ).const_cast() )) ;
                 __p
             };
         }
@@ -543,7 +539,7 @@ pub fn __cpp2rust_new_node_6(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_7(
+pub fn __cpp2rust_new_node_6(
     allocator: LvalueRef<
         Const<std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int__>,
     >,
@@ -558,7 +554,7 @@ pub fn __cpp2rust_new_node_7(
                 let __p = (({ (*allocation.borrow()).object.clone() }).to_any())
                     .reinterpret_cast::<std___cpp2rust_list_node_std_vector_int__Arena_int___>(
                 );
-                std___cpp2rust_list_node_std_vector_int__Arena_int___::constructor_2_2(__p.clone(), allocator_arg_1 .with(|rc| *rc.borrow()) , LvalueRef::bind((  { std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::get ( LvalueRef ::bind ( (allocator ).clone() ) , ) }   ).const_cast() ), LvalueRef::bind((args ).clone() )) ;
+                std___cpp2rust_list_node_std_vector_int__Arena_int___::constructor_2_2(__p.clone(), allocator_arg_0 .with(|rc| *rc.borrow()) , LvalueRef::bind((  { std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::get ( LvalueRef ::bind ( (allocator ).clone() ) , ) }   ).const_cast() ), LvalueRef::bind((args ).clone() )) ;
                 __p
             };
         }
@@ -568,7 +564,7 @@ pub fn __cpp2rust_new_node_7(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_8(
+pub fn __cpp2rust_new_node_7(
     allocator: LvalueRef<
         Const<
             std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____,
@@ -585,7 +581,7 @@ pub fn __cpp2rust_new_node_8(
         {
             {
                 let __p = (({ (*allocation.borrow()) . object .clone() } ).to_any() ).reinterpret_cast::<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ >();
-                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_1(__p.clone(), allocator_arg_1 .with(|rc| *rc.borrow()) , LvalueRef::bind((  { std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( (allocator ).clone() ) , ) }   ).const_cast() ), RvalueRef::bind((args_1 ).clone() ), RvalueRef::bind((args_2 ).clone() )) ;
+                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_1(__p.clone(), allocator_arg_0 .with(|rc| *rc.borrow()) , LvalueRef::bind((  { std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( (allocator ).clone() ) , ) }   ).const_cast() ), RvalueRef::bind((args_1 ).clone() ), RvalueRef::bind((args_2 ).clone() )) ;
                 __p
             };
         }
@@ -595,7 +591,7 @@ pub fn __cpp2rust_new_node_8(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_new_node_9(
+pub fn __cpp2rust_new_node_8(
     allocator: LvalueRef<
         Const<
             std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____,
@@ -614,7 +610,32 @@ pub fn __cpp2rust_new_node_9(
         {
             {
                 let __p = (({ (*allocation.borrow()) . object .clone() } ).to_any() ).reinterpret_cast::<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ >();
-                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_2(__p.clone(), allocator_arg_1 .with(|rc| *rc.borrow()) , LvalueRef::bind((  { std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( (allocator ).clone() ) , ) }   ).const_cast() ), RvalueRef::bind((args_1 ).clone() ), RvalueRef::bind((args_2 ).clone() ), RvalueRef::bind((args_3 ).clone() )) ;
+                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_2(__p.clone(), allocator_arg_0 .with(|rc| *rc.borrow()) , LvalueRef::bind((  { std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( (allocator ).clone() ) , ) }   ).const_cast() ), RvalueRef::bind((args_1 ).clone() ), RvalueRef::bind((args_2 ).clone() ), RvalueRef::bind((args_3 ).clone() )) ;
+                __p
+            };
+        }
+        return {
+            std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::release ( LvalueRef::bind(allocation .as_pointer() ) , )
+        };
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn __cpp2rust_new_node_9(
+    allocator: LvalueRef<
+        Const<
+            std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____,
+        >,
+    >,
+    args: LvalueRef<Const<(Value<i32>, Value<CxxVector<i32, Arena_int_>>)>>,
+) -> Ptr<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____> {
+    let allocator = allocator.const_cast();
+    let args = args.const_cast();
+    {
+        object!(allocation, std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::constructor_1(LvalueRef::bind((allocator ).clone() )));
+        {
+            {
+                let __p = (({ (*allocation.borrow()) . object .clone() } ).to_any() ).reinterpret_cast::<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ >();
+                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_3(__p.clone(), allocator_arg_0 .with(|rc| *rc.borrow()) , LvalueRef::bind((  { std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( (allocator ).clone() ) , ) }   ).const_cast() ), LvalueRef::bind((args ).clone() )) ;
                 __p
             };
         }
@@ -630,31 +651,6 @@ pub fn __cpp2rust_new_node_10(
             std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____,
         >,
     >,
-    args: LvalueRef<Const<(Value<i32>, Value<CxxVector<i32, Arena_int_>>)>>,
-) -> Ptr<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____> {
-    let allocator = allocator.const_cast();
-    let args = args.const_cast();
-    {
-        object!(allocation, std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::constructor_1(LvalueRef::bind((allocator ).clone() )));
-        {
-            {
-                let __p = (({ (*allocation.borrow()) . object .clone() } ).to_any() ).reinterpret_cast::<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ >();
-                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_3(__p.clone(), allocator_arg_1 .with(|rc| *rc.borrow()) , LvalueRef::bind((  { std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( (allocator ).clone() ) , ) }   ).const_cast() ), LvalueRef::bind((args ).clone() )) ;
-                __p
-            };
-        }
-        return {
-            std___cpp2rust_allocation_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::release ( LvalueRef::bind(allocation .as_pointer() ) , )
-        };
-    }
-    panic!("ub: non-void function does not return a value")
-}
-pub fn __cpp2rust_new_node_11(
-    allocator: LvalueRef<
-        Const<
-            std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____,
-        >,
-    >,
     args: RvalueRef<(Value<i32>, Value<CxxVector<i32, Arena_int_>>)>,
 ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____> {
     let allocator = allocator.const_cast();
@@ -664,7 +660,7 @@ pub fn __cpp2rust_new_node_11(
         {
             {
                 let __p = (({ (*allocation.borrow()) . object .clone() } ).to_any() ).reinterpret_cast::<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ >();
-                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_4(__p.clone(), allocator_arg_1 .with(|rc| *rc.borrow()) , LvalueRef::bind((  { std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( (allocator ).clone() ) , ) }   ).const_cast() ), RvalueRef::bind((args ).clone() )) ;
+                std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____::constructor_3_4(__p.clone(), allocator_arg_0 .with(|rc| *rc.borrow()) , LvalueRef::bind((  { std___cpp2rust_passes_allocator_std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::get ( LvalueRef ::bind ( (allocator ).clone() ) , ) }   ).const_cast() ), RvalueRef::bind((args ).clone() )) ;
                 __p
             };
         }
@@ -674,7 +670,7 @@ pub fn __cpp2rust_new_node_11(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_delete_12(
+pub fn __cpp2rust_delete_11(
     allocator: LvalueRef<
         Const<std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int__>,
     >,
@@ -685,10 +681,10 @@ pub fn __cpp2rust_delete_12(
         if !((object).is_null()) {
             object!(rebound, std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__::constructor_4_1(LvalueRef::bind((allocator ).clone() )));
             {
-                allocator_traits_destroy_13(LvalueRef::bind(rebound.as_pointer()), (object).clone())
+                allocator_traits_destroy_12(LvalueRef::bind(rebound.as_pointer()), (object).clone())
             };
             {
-                allocator_traits_deallocate_3(
+                allocator_traits_deallocate_2(
                     LvalueRef::bind(rebound.as_pointer()),
                     (object).clone(),
                     1_usize,
@@ -697,7 +693,7 @@ pub fn __cpp2rust_delete_12(
         }
     }
 }
-pub fn __cpp2rust_delete_14(
+pub fn __cpp2rust_delete_13(
     allocator: LvalueRef<
         Const<
             std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____,
@@ -710,10 +706,10 @@ pub fn __cpp2rust_delete_14(
         if !((object).is_null()) {
             object!(rebound, std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______::constructor_4_1(LvalueRef::bind((allocator ).clone() )));
             {
-                allocator_traits_destroy_15(LvalueRef::bind(rebound.as_pointer()), (object).clone())
+                allocator_traits_destroy_14(LvalueRef::bind(rebound.as_pointer()), (object).clone())
             };
             {
-                allocator_traits_deallocate_5(
+                allocator_traits_deallocate_4(
                     LvalueRef::bind(rebound.as_pointer()),
                     (object).clone(),
                     1_usize,
@@ -722,7 +718,7 @@ pub fn __cpp2rust_delete_14(
         }
     }
 }
-pub fn __cpp2rust_copied_16(
+pub fn __cpp2rust_copied_15(
     __return: Ptr<
         std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____,
     >,
@@ -739,7 +735,7 @@ pub fn __cpp2rust_copied_16(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_same_allocator_17(
+pub fn __cpp2rust_same_allocator_16(
     a: LvalueRef<
         Const<
             std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____,
@@ -754,11 +750,11 @@ pub fn __cpp2rust_same_allocator_17(
     let a = a.const_cast();
     let b = b.const_cast();
     {
-        return { operator_eq_18(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) };
+        return { operator_eq_17(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) };
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_takes_memory_19(
+pub fn __cpp2rust_takes_memory_18(
     a: LvalueRef<
         Const<
             std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____,
@@ -774,12 +770,12 @@ pub fn __cpp2rust_takes_memory_19(
     let b = b.const_cast();
     {
         return {
-            __cpp2rust_same_allocator_17(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
+            __cpp2rust_same_allocator_16(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone()))
         };
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn __cpp2rust_move_allocator_20(
+pub fn __cpp2rust_move_allocator_19(
     allocator: LvalueRef<
         std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____,
     >,
@@ -791,7 +787,7 @@ pub fn __cpp2rust_move_allocator_20(
     let other = other.as_pointer();
     {}
 }
-pub fn __cpp2rust_copy_allocator_21(
+pub fn __cpp2rust_copy_allocator_20(
     allocator: LvalueRef<
         std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____,
     >,
@@ -851,7 +847,7 @@ impl MoveAssignable for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_
 if   this != ( other )   {   { std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______std_pair_const_int__std_vector_int__Arena_int_____std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______::swap ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( taken .as_pointer() ) , ) }   ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______std_pair_const_int__std_vector_int__Arena_int_____std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , __node_).cloned() ).is_null() ) {   { __cpp2rust_delete_14 ( LvalueRef ::bind ( field!(this , __allocator_).cloned() ) , field!(this , __node_).cloned() , ) }   ;
+impl Destructible for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______std_pair_const_int__std_vector_int__Arena_int_____std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if ! ( ( field!(this , __node_).cloned() ).is_null() ) {   { __cpp2rust_delete_13 ( LvalueRef ::bind ( field!(this , __allocator_).cloned() ) , field!(this , __node_).cloned() , ) }   ;
 } field!(this , __allocator_).cloned() .delete() ;
 } }
 impl Default for std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______std_pair_const_int__std_vector_int__Arena_int_____std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ { fn default() -> Self { { std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______std_pair_const_int__std_vector_int__Arena_int_____std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int______ { __node_ : Ptr::<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____>::null() , __allocator_ : Ptr::<std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____>::null() , } } } }
@@ -1008,7 +1004,7 @@ impl IteratorTraits for std___cpp2rust_list_iterator_std_vector_int__Arena_int__
     type Reference = LvalueRef<Const<CxxVector<i32, Arena_int_>>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-pub fn operator_ne_22(
+pub fn operator_ne_21(
     a: LvalueRef<Const<std___cpp2rust_list_iterator_std_vector_int__Arena_int____false_>>,
     b: LvalueRef<Const<std___cpp2rust_list_iterator_std_vector_int__Arena_int____false_>>,
 ) -> bool {
@@ -1051,7 +1047,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
   { std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::__delete ( LvalueRef::bind(this.clone()) , (link ).map_non_null(|__p| __p.derived_ptr::<std___cpp2rust_list_node_std_vector_int__Arena_int___>(offset_of_field!(std___cpp2rust_list_node_std_vector_int__Arena_int___, __base))) , ) }   ;
 link = (next ).clone() ;
 } ( { std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::__reset ( LvalueRef::bind(this.clone()) , ) } ) ;
-} fn __delete ( this: LvalueRef<Self> , mut node : Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > , ) { let this = this.as_pointer();   { __cpp2rust_delete_12 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
+} fn __delete ( this: LvalueRef<Self> , mut node : Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > , ) { let this = this.as_pointer();   { __cpp2rust_delete_11 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
 } fn __reset ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); field!(field!(this , end_).cloned() , next) .write( field!(this , end_).cloned() ) ;
 field!(field!(this , end_).cloned() , previous) .write( field!(this , end_).cloned() ) ;
 field!(this , size_) .write( 0_usize ) ;
@@ -1064,8 +1060,8 @@ return { let __v: Value<std___cpp2rust_list_iterator_std_vector_int__Arena_int__
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
 } pub fn emplace_back_46 ( this: LvalueRef<Self> , ) -> LvalueRef<CxxVector<i32, Arena_int_> > { let this = this.as_pointer();   { std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::__link ( LvalueRef::bind(this.clone()) , field!(this , end_).cloned() , (  { std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::__new_75 ( LvalueRef::bind(this.clone()) , ) }   ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
 return LvalueRef ::bind ( (  { std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::back_38 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) ;
-} fn __new_75 ( this: LvalueRef<Self> , ) -> Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > { let this = this.as_pointer(); return   { __cpp2rust_new_node_6 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , ) }   ;
-} fn __new_75_const_class_std_vector_int__struct_Arena_int____ref ( this: LvalueRef<Self> , args: LvalueRef<Const<CxxVector<i32, Arena_int_> >>, ) -> Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > { let this = this.as_pointer(); let args = args.const_cast(); return   { __cpp2rust_new_node_7 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __new_75 ( this: LvalueRef<Self> , ) -> Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > { let this = this.as_pointer(); return   { __cpp2rust_new_node_5 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , ) }   ;
+} fn __new_75_const_class_std_vector_int__struct_Arena_int____ref ( this: LvalueRef<Self> , args: LvalueRef<Const<CxxVector<i32, Arena_int_> >>, ) -> Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > { let this = this.as_pointer(); let args = args.const_cast(); return   { __cpp2rust_new_node_6 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
 } }
 impl Destructible for std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer();   { std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::clear ( LvalueRef::bind(this.clone()) , ) }   ;
 field!(this , end_).cloned() .delete() ;
@@ -1197,7 +1193,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ 
         );
     }
 }
-pub fn __cpp2rust_tree_next_23(
+pub fn __cpp2rust_tree_next_22(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
     if !((field!(link, right).cloned()).is_null()) {
@@ -1218,7 +1214,7 @@ pub fn __cpp2rust_tree_next_23(
         (link).clone()
     };
 }
-pub fn __cpp2rust_tree_previous_24(
+pub fn __cpp2rust_tree_previous_23(
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) -> Ptr<std___cpp2rust_tree_link> {
     if (field!(link, red).read())
@@ -1241,7 +1237,7 @@ pub fn __cpp2rust_tree_previous_24(
     }
     return parent;
 }
-pub fn __cpp2rust_tree_replace_25(
+pub fn __cpp2rust_tree_replace_24(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut from: Ptr<std___cpp2rust_tree_link>,
     mut to: Ptr<std___cpp2rust_tree_link>,
@@ -1258,7 +1254,7 @@ pub fn __cpp2rust_tree_replace_25(
         field!(to, parent).write((parent).clone());
     }
 }
-pub fn __cpp2rust_tree_rotate_left_26(
+pub fn __cpp2rust_tree_rotate_left_25(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) {
@@ -1267,11 +1263,11 @@ pub fn __cpp2rust_tree_rotate_left_26(
     if !((field!(up, left).cloned()).is_null()) {
         field!(field!(up, left).cloned(), parent).write((link).clone());
     }
-    ({ __cpp2rust_tree_replace_25((header).clone(), (link).clone(), (up).clone()) });
+    ({ __cpp2rust_tree_replace_24((header).clone(), (link).clone(), (up).clone()) });
     field!(up, left).write((link).clone());
     field!(link, parent).write((up).clone());
 }
-pub fn __cpp2rust_tree_rotate_right_27(
+pub fn __cpp2rust_tree_rotate_right_26(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut link: Ptr<std___cpp2rust_tree_link>,
 ) {
@@ -1280,11 +1276,11 @@ pub fn __cpp2rust_tree_rotate_right_27(
     if !((field!(up, right).cloned()).is_null()) {
         field!(field!(up, right).cloned(), parent).write((link).clone());
     }
-    ({ __cpp2rust_tree_replace_25((header).clone(), (link).clone(), (up).clone()) });
+    ({ __cpp2rust_tree_replace_24((header).clone(), (link).clone(), (up).clone()) });
     field!(up, right).write((link).clone());
     field!(link, parent).write((up).clone());
 }
-pub fn __cpp2rust_tree_insert_28(
+pub fn __cpp2rust_tree_insert_27(
     mut header: Ptr<std___cpp2rust_tree_link>,
     mut parent: Ptr<std___cpp2rust_tree_link>,
     mut left: bool,
@@ -1330,7 +1326,7 @@ pub fn __cpp2rust_tree_insert_28(
         if parent_left {
             if { (link).clone() } == { field!(parent, right).cloned() } {
                 {
-                    __cpp2rust_tree_rotate_left_26((header).clone(), (parent).clone())
+                    __cpp2rust_tree_rotate_left_25((header).clone(), (parent).clone())
                 };
                 link = (parent).clone();
                 parent = field!(link, parent).cloned();
@@ -1338,12 +1334,12 @@ pub fn __cpp2rust_tree_insert_28(
             field!(parent, red).write(false);
             field!(grandparent, red).write(true);
             {
-                __cpp2rust_tree_rotate_right_27((header).clone(), (grandparent).clone())
+                __cpp2rust_tree_rotate_right_26((header).clone(), (grandparent).clone())
             };
         } else {
             if { (link).clone() } == { field!(parent, left).cloned() } {
                 {
-                    __cpp2rust_tree_rotate_right_27((header).clone(), (parent).clone())
+                    __cpp2rust_tree_rotate_right_26((header).clone(), (parent).clone())
                 };
                 link = (parent).clone();
                 parent = field!(link, parent).cloned();
@@ -1351,7 +1347,7 @@ pub fn __cpp2rust_tree_insert_28(
             field!(parent, red).write(false);
             field!(grandparent, red).write(true);
             {
-                __cpp2rust_tree_rotate_left_26((header).clone(), (grandparent).clone())
+                __cpp2rust_tree_rotate_left_25((header).clone(), (grandparent).clone())
             };
         }
     }
@@ -1392,7 +1388,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_
         std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_,
     > {
         let this = this.as_pointer();
-        let __rhs = { __cpp2rust_tree_next_23(field!(this, __link_).cloned()) };
+        let __rhs = { __cpp2rust_tree_next_22(field!(this, __link_).cloned()) };
         field!(this, __link_).write(__rhs);
         return LvalueRef::bind((this).clone());
     }
@@ -1402,7 +1398,7 @@ impl std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_
     ) -> std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ {
         let this = this.as_pointer();
         let mut old : std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ = (  * this .upgrade().deref()   ).clone() ;
-        let __rhs = { __cpp2rust_tree_next_23(field!(this, __link_).cloned()) };
+        let __rhs = { __cpp2rust_tree_next_22(field!(this, __link_).cloned()) };
         field!(this, __link_).write(__rhs);
         return old;
     }
@@ -1456,7 +1452,7 @@ impl IteratorTraits
     type Reference = LvalueRef<Const<(Value<i32>, Value<CxxVector<i32, Arena_int_>>)>>;
     type IteratorCategory = BidirectionalIteratorTag;
 }
-pub fn operator_ne_29(
+pub fn operator_ne_28(
     a: LvalueRef<
         Const<
             std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_,
@@ -1493,7 +1489,7 @@ pub struct std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_in
 }
 impl std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ { pub  fn constructor_3(this: Ptr<Self>, allocator: LvalueRef<Const<std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____ >>, ) { let allocator = allocator.const_cast(); field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(<std_less_int_ >::default() ); std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____::constructor_3(field_ptr!(this, allocator_), LvalueRef::bind((allocator ).clone() )) ;
   { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
-} pub  fn constructor_10(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ >>, ) { let other = other.const_cast(); field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(field!(other, compare_).read() );   { __cpp2rust_copied_16 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+} pub  fn constructor_10(this: Ptr<Self>, other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ >>, ) { let other = other.const_cast(); field!(this, header_).write(Ptr::alloc( <std___cpp2rust_tree_link >::default() ) ); field!(this, size_).write(0_usize ); field!(this, compare_).write(field!(other, compare_).read() );   { __cpp2rust_copied_15 ( field_ptr!(this, allocator_) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
   { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
   { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } pub  fn constructor_12(this: Ptr<Self>, other: RvalueRef<std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ >, ) { let other = other.as_pointer(); field!(this, header_).write(field!(other, header_).cloned() ); field!(this, size_).write(field!(other, size_).read() ); field!(this, compare_).write(field!(other, compare_).read() ); std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____::constructor_2_1(field_ptr!(this, allocator_), RvalueRef::bind(field_ptr!(other , allocator_) )) ;
@@ -1508,8 +1504,8 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
   { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::__reset ( LvalueRef::bind(this.clone()) , ) }   ;
 } pub fn lower_bound_60 ( this: LvalueRef<Self> , key: LvalueRef<Const<i32 >>, ) -> std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ { let this = this.as_pointer(); let key = key.const_cast(); return { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_::constructor_2(__v.as_pointer(),   { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::__lower_bound_81_int ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (key ).clone() ) , ) }   ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
-} fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > , ) { let this = this.const_cast();   { __cpp2rust_delete_14 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
-} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if   { __cpp2rust_same_allocator_17 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   { swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
+} fn __delete ( this: LvalueRef<Const<Self>> , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > , ) { let this = this.const_cast();   { __cpp2rust_delete_13 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , (node ).clone() , ) }   ;
+} fn __take ( this: LvalueRef<Self> , other: LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ >, ) { let this = this.as_pointer(); let other = other.as_pointer(); if   { __cpp2rust_same_allocator_16 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   { swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
 swap(((field_ptr!(this , size_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , size_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
 ;
 return ;
@@ -1517,7 +1513,7 @@ return ;
 } { let position : Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ > = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::begin_18 ( LvalueRef::bind((other ).clone()) , ) }   )) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_5: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_5 = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::end_21 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_ne_29 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_5.as_pointer() ) , ) }   } { 'for_body: { { temporary!(__tmp_6: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::__insert_hint ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_6 = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::end_21 ( LvalueRef::bind(this.clone()) , ) }   ))) )) ;
+'loop_: while { temporary!(__tmp_5: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { temporary!(__tmp_5 = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::end_21 ( LvalueRef::bind((other ).clone()) , ) }   ))); operator_ne_28 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_5.as_pointer() ) , ) }   } { 'for_body: { { temporary!(__tmp_6: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::__insert_hint ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_6 = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::end_21 ( LvalueRef::bind(this.clone()) , ) }   ))) )) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ,   { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::__new_77_struct_std_pair_const_int__class_std_vector_int__struct_Arena_int_____ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (  { std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ :: operator_deref ( LvalueRef::bind(position .as_pointer() ) , ) }   ).as_pointer() ) , ) }   , ) }   } ;
 } std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ :: operator_inc_6 ( LvalueRef::bind(position .as_pointer() ) , ) ;
 } } ( { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::clear ( LvalueRef::bind((other ).clone()) , ) } ) ;
@@ -1538,12 +1534,12 @@ link = if left { field!(link , left).cloned() } else { field!(link , right).clon
 ;
 ;
 if left { if  { (parent ).clone() } == { field!(field!(this , header_).cloned() , left).cloned()  }  { return parent ;
-} previous =   { __cpp2rust_tree_previous_24 ( (parent ).clone() , ) }   ;
+} previous =   { __cpp2rust_tree_previous_23 ( (parent ).clone() , ) }   ;
 } return if   { std_less_int_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::__key ( previous , ) }   ).const_cast() ) , LvalueRef ::bind ( (key ).clone() ) , ) }   { parent } else { Ptr::<std___cpp2rust_tree_link>::null() } ;
 } fn __attach ( this: LvalueRef<Self> , mut parent : Ptr< std___cpp2rust_tree_link > , mut node : Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > , ) -> std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ { let this = this.as_pointer(); let mut left : bool = (  { (parent ).clone() } == { field!(this , header_).cloned()  }  ) || (   { std_less_int_ :: operator_call ( LvalueRef::bind(field_ptr!(this , compare_) ) , LvalueRef ::bind ( (  { std___cpp2rust_key_of_map_int__std_vector_int__Arena_int___::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast() ) , LvalueRef ::bind ( (  { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::__key ( (parent ).clone() , ) }   ).const_cast() ) , ) }   ) ;
 ;
 ;
-  { __cpp2rust_tree_insert_28 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
+  { __cpp2rust_tree_insert_27 ( field!(this , header_).cloned() , (parent ).clone() , left , (node ).map_non_null(|__p| field_ptr!(__p, __base)) , ) }   ;
 field!(this , size_) .with_mut(|__v| { __v. prefix_inc (); }) ;
 return { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_::constructor_2(__v.as_pointer(), (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
@@ -1596,10 +1592,10 @@ field!(field!(this , header_).cloned() , left) .write( field!(field!(this , head
 } field!(field!(this , header_).cloned() , right) .write( field!(field!(this , header_).cloned() , parent).cloned() ) ;
 'loop_: while ! ( ( field!(field!(field!(this , header_).cloned() , right).cloned() , right).cloned() ).is_null() ) { field!(field!(this , header_).cloned() , right) .write( field!(field!(field!(this , header_).cloned() , right).cloned() , right).cloned() ) ;
 } field!(this , size_) .write( field!(other, size_).read() ) ;
-} fn __new_77_struct_std___cpp2rust_mapped_int ( this: LvalueRef<Const<Self>> , args_0: RvalueRef<std___cpp2rust_mapped >, args_1: RvalueRef<i32 >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > { let this = this.const_cast(); let args_0 = args_0.as_pointer(); let args_1 = args_1.as_pointer(); return   { __cpp2rust_new_node_8 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args_0 ).clone() ) , RvalueRef ::bind ( (args_1 ).clone() ) , ) }   ;
-} fn __new_77_struct_std___cpp2rust_mapped_int_class_std_vector_int__struct_Arena_int___ ( this: LvalueRef<Const<Self>> , args_0: RvalueRef<std___cpp2rust_mapped >, args_1: RvalueRef<i32 >, args_2: RvalueRef<CxxVector<i32, Arena_int_> >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > { let this = this.const_cast(); let args_0 = args_0.as_pointer(); let args_1 = args_1.as_pointer(); let args_2 = args_2.as_pointer(); return   { __cpp2rust_new_node_9 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args_0 ).clone() ) , RvalueRef ::bind ( (args_1 ).clone() ) , RvalueRef ::bind ( (args_2 ).clone() ) , ) }   ;
-} fn __new_77_const_struct_std_pair_const_int__class_std_vector_int__struct_Arena_int______ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<(Value<i32>, Value<CxxVector<i32, Arena_int_>>) >>, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > { let this = this.const_cast(); let args = args.const_cast(); return   { __cpp2rust_new_node_10 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
-} fn __new_77_struct_std_pair_const_int__class_std_vector_int__struct_Arena_int_____ ( this: LvalueRef<Const<Self>> , args: RvalueRef<(Value<i32>, Value<CxxVector<i32, Arena_int_>>) >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_11 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __new_77_struct_std___cpp2rust_mapped_int ( this: LvalueRef<Const<Self>> , args_0: RvalueRef<std___cpp2rust_mapped >, args_1: RvalueRef<i32 >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > { let this = this.const_cast(); let args_0 = args_0.as_pointer(); let args_1 = args_1.as_pointer(); return   { __cpp2rust_new_node_7 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args_0 ).clone() ) , RvalueRef ::bind ( (args_1 ).clone() ) , ) }   ;
+} fn __new_77_struct_std___cpp2rust_mapped_int_class_std_vector_int__struct_Arena_int___ ( this: LvalueRef<Const<Self>> , args_0: RvalueRef<std___cpp2rust_mapped >, args_1: RvalueRef<i32 >, args_2: RvalueRef<CxxVector<i32, Arena_int_> >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > { let this = this.const_cast(); let args_0 = args_0.as_pointer(); let args_1 = args_1.as_pointer(); let args_2 = args_2.as_pointer(); return   { __cpp2rust_new_node_8 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args_0 ).clone() ) , RvalueRef ::bind ( (args_1 ).clone() ) , RvalueRef ::bind ( (args_2 ).clone() ) , ) }   ;
+} fn __new_77_const_struct_std_pair_const_int__class_std_vector_int__struct_Arena_int______ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<(Value<i32>, Value<CxxVector<i32, Arena_int_>>) >>, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > { let this = this.const_cast(); let args = args.const_cast(); return   { __cpp2rust_new_node_9 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( (args ).clone() ) , ) }   ;
+} fn __new_77_struct_std_pair_const_int__class_std_vector_int__struct_Arena_int_____ ( this: LvalueRef<Const<Self>> , args: RvalueRef<(Value<i32>, Value<CxxVector<i32, Arena_int_>>) >, ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > { let this = this.const_cast(); let args = args.as_pointer(); return   { __cpp2rust_new_node_10 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , RvalueRef ::bind ( (args ).clone() ) , ) }   ;
 } fn __lower_bound_81_int ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<i32 >>, ) -> Ptr< std___cpp2rust_tree_link > { let this = this.const_cast(); let key = key.const_cast(); let mut bound : Ptr< std___cpp2rust_tree_link > = field!(this , header_).cloned() ;
 ;
 ;
@@ -1616,12 +1612,12 @@ field!(this , header_).cloned() .delete() ;
 } }
 impl CopyAssignable for std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ { fn copy_assign ( this: LvalueRef<Self> , other: LvalueRef<Const<std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ >>, ) -> LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ > { let this = this.as_pointer(); let other = other.const_cast(); if   this != ( other )   {   { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::clear ( LvalueRef::bind(this.clone()) , ) }   ;
 field!(this , compare_) .write( field!(other, compare_).read() ) ;
-  { __cpp2rust_copy_allocator_21 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+  { __cpp2rust_copy_allocator_20 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
   { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::__copy_from ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
 } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
 impl MoveAssignable for std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ { fn move_assign ( this: LvalueRef<Self> , other: RvalueRef<std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ >, ) -> LvalueRef<std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_ > { let this = this.as_pointer(); let other = other.as_pointer(); if   this != ( other )   {   { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::clear ( LvalueRef::bind(this.clone()) , ) }   ;
-if   { __cpp2rust_takes_memory_19 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { __cpp2rust_move_allocator_20 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
+if   { __cpp2rust_takes_memory_18 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   {   { __cpp2rust_move_allocator_19 ( LvalueRef ::bind ( field_ptr!(this , allocator_) ) , LvalueRef ::bind ( field_ptr!(other , allocator_) ) , ) }   ;
 swap((field_ptr!(this , header_) ).bind_lvalue(), (field_ptr!(other , header_) ).bind_lvalue()) ;
 swap(((field_ptr!(this , size_) ).reinterpret_cast::<u64 >()).bind_lvalue(), ((field_ptr!(other , size_) ).reinterpret_cast::<u64 >()).bind_lvalue()) ;
 } else {   { std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::__take ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (other ).clone() ) , ) }   ;
@@ -1761,7 +1757,7 @@ impl std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____ {
     pub fn allocate(this: LvalueRef<Self>, mut count: usize) -> Ptr<CxxVector<i32, Arena_int_>> {
         let this = this.as_pointer();
         return {
-            allocator_traits_allocate_30 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , count , )
+            allocator_traits_allocate_29 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , count , )
         };
     }
     pub fn deallocate(
@@ -1771,7 +1767,7 @@ impl std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____ {
     ) {
         let this = this.as_pointer();
         {
-            allocator_traits_deallocate_31 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , (memory ).clone() , count , )
+            allocator_traits_deallocate_30 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int____::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , (memory ).clone() , count , )
         };
     }
     pub fn max_size(this: LvalueRef<Const<Self>>) -> usize {
@@ -2087,7 +2083,7 @@ impl std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Aren
     ) -> Ptr<(Value<i32>, Value<CxxVector<i32, Arena_int_>>)> {
         let this = this.as_pointer();
         return {
-            allocator_traits_allocate_32 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , count , )
+            allocator_traits_allocate_31 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , count , )
         };
     }
     pub fn deallocate(
@@ -2097,7 +2093,7 @@ impl std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Aren
     ) {
         let this = this.as_pointer();
         {
-            allocator_traits_deallocate_33 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , (memory ).clone() , count , )
+            allocator_traits_deallocate_32 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , (memory ).clone() , count , )
         };
     }
     pub fn max_size(this: LvalueRef<Const<Self>>) -> usize {
@@ -2205,7 +2201,7 @@ impl std_scoped_allocator_adaptor_std_allocator_int__ {
     pub fn allocate(this: LvalueRef<Self>, mut count: usize) -> Ptr<i32> {
         let this = this.as_pointer();
         return {
-            allocator_traits_allocate_34(
+            allocator_traits_allocate_33(
                 LvalueRef::bind(
                     ({
                         std_scoped_allocator_adaptor_std_allocator_int__::outer_allocator_8(
@@ -2221,7 +2217,7 @@ impl std_scoped_allocator_adaptor_std_allocator_int__ {
     pub fn deallocate(this: LvalueRef<Self>, mut memory: Ptr<i32>, mut count: usize) {
         let this = this.as_pointer();
         {
-            allocator_traits_deallocate_35(
+            allocator_traits_deallocate_34(
                 LvalueRef::bind(
                     ({
                         std_scoped_allocator_adaptor_std_allocator_int__::outer_allocator_8(
@@ -2309,8 +2305,8 @@ pub struct std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vecto
 impl std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ { pub  fn constructor_3(this: Ptr<Self>, other: LvalueRef<Const<std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ >>, ) { let other = other.const_cast(); field!(this, __base).write( *(  { std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__::outer_allocator_9 ( LvalueRef::bind((other ).clone()) , ) }   ).const_cast().upgrade().deref()  ); std___cpp2rust_scoped_inner_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__::constructor_5(field_ptr!(this, inner_), LvalueRef::bind(field_ptr!(other , inner_) )) ;
 } pub fn outer_allocator_8 ( this: LvalueRef<Self> , ) -> LvalueRef<Arena_std___cpp2rust_list_node_std_vector_int__Arena_int____ > { let this = this.as_pointer(); return LvalueRef ::bind ( field_ptr!(this , __base) ) ;
 } pub fn outer_allocator_9 ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<Arena_std___cpp2rust_list_node_std_vector_int__Arena_int____ >> { let this = this.const_cast(); return LvalueRef ::bind ( field_ptr!(this , __base) ) ;
-} pub fn allocate ( this: LvalueRef<Self> , mut count : usize , ) -> Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > { let this = this.as_pointer(); return   { allocator_traits_allocate_36 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , count , ) }   ;
-} pub fn deallocate ( this: LvalueRef<Self> , mut memory : Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > , mut count : usize , ) { let this = this.as_pointer();   { allocator_traits_deallocate_37 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , (memory ).clone() , count , ) }   ;
+} pub fn allocate ( this: LvalueRef<Self> , mut count : usize , ) -> Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > { let this = this.as_pointer(); return   { allocator_traits_allocate_35 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , count , ) }   ;
+} pub fn deallocate ( this: LvalueRef<Self> , mut memory : Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > , mut count : usize , ) { let this = this.as_pointer();   { allocator_traits_deallocate_36 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , (memory ).clone() , count , ) }   ;
 } pub fn destroy_14_struct_std___cpp2rust_list_node_class_std_vector_int__struct_Arena_int_____ ( this: LvalueRef<Self> , mut object : Ptr< std___cpp2rust_list_node_std_vector_int__Arena_int___ > , ) { let this = this.as_pointer(); Destructible::destroy(ReferenceBinding::bind_lvalue((object ).clone())) ;
 } }
 impl std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ { pub  fn constructor_4_1(this: Ptr<Self>, other: LvalueRef<Const<std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____ >>, ) { let other = other.const_cast(); Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____::constructor_2_1(field_ptr!(this, __base), LvalueRef::bind((  { std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____::outer_allocator_9 ( LvalueRef::bind((other ).clone()) , ) }   ).const_cast() )) ;
@@ -2324,8 +2320,8 @@ std___cpp2rust_scoped_inner_Arena_std___cpp2rust_tree_node_std_pair_const_int__s
 pub struct std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ { #[offset(0)] #[byte_size(4)] pub __base : Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____ , #[offset(4)] #[byte_size(1)] inner_ : std___cpp2rust_scoped_inner_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ , }
 impl std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ { pub  fn constructor_3(this: Ptr<Self>, other: LvalueRef<Const<std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ >>, ) { let other = other.const_cast(); field!(this, __base).write( *(  { std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______::outer_allocator_9 ( LvalueRef::bind((other ).clone()) , ) }   ).const_cast().upgrade().deref()  ); field!(this, inner_).write(field!(other, inner_).read() ); } pub fn outer_allocator_8 ( this: LvalueRef<Self> , ) -> LvalueRef<Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____ > { let this = this.as_pointer(); return LvalueRef ::bind ( field_ptr!(this , __base) ) ;
 } pub fn outer_allocator_9 ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____ >> { let this = this.const_cast(); return LvalueRef ::bind ( field_ptr!(this , __base) ) ;
-} pub fn allocate ( this: LvalueRef<Self> , mut count : usize , ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > { let this = this.as_pointer(); return   { allocator_traits_allocate_38 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , count , ) }   ;
-} pub fn deallocate ( this: LvalueRef<Self> , mut memory : Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > , mut count : usize , ) { let this = this.as_pointer();   { allocator_traits_deallocate_39 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , (memory ).clone() , count , ) }   ;
+} pub fn allocate ( this: LvalueRef<Self> , mut count : usize , ) -> Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > { let this = this.as_pointer(); return   { allocator_traits_allocate_37 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , count , ) }   ;
+} pub fn deallocate ( this: LvalueRef<Self> , mut memory : Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > , mut count : usize , ) { let this = this.as_pointer();   { allocator_traits_deallocate_38 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______::outer_allocator_8 ( LvalueRef::bind(this.clone()) , ) }   ).as_pointer() ) , (memory ).clone() , count , ) }   ;
 } pub fn destroy_14_struct_std___cpp2rust_tree_node_struct_std_pair_const_int__class_std_vector_int__struct_Arena_int_______ ( this: LvalueRef<Self> , mut object : Ptr< std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____ > , ) { let this = this.as_pointer(); Destructible::destroy(ReferenceBinding::bind_lvalue((object ).clone())) ;
 } }
 #[derive(TypeTraits)]
@@ -2481,7 +2477,7 @@ impl std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Aren
 impl std_scoped_allocator_adaptor_std_allocator_int__ {}
 impl std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ { }
 impl std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ { }
-pub fn operator_eq_18(
+pub fn operator_eq_17(
     a: LvalueRef<
         Const<
             std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____,
@@ -2496,7 +2492,7 @@ pub fn operator_eq_18(
     let a = a.const_cast();
     let b = b.const_cast();
     if !({
-        operator_eq_40 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____::outer_allocator_9 ( LvalueRef::bind((a ).clone()) , ) }   ).const_cast() ) , LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____::outer_allocator_9 ( LvalueRef::bind((b ).clone()) , ) }   ).const_cast() ) , )
+        operator_eq_39 ( LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____::outer_allocator_9 ( LvalueRef::bind((a ).clone()) , ) }   ).const_cast() ) , LvalueRef ::bind ( (  { std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_____::outer_allocator_9 ( LvalueRef::bind((b ).clone()) , ) }   ).const_cast() ) , )
     }) {
         return false;
     }
@@ -2714,12 +2710,12 @@ impl Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_in
         };
     }
 }
-pub fn operator_eq_41(a: LvalueRef<Const<Arena_int_>>, b: LvalueRef<Const<Arena_int_>>) -> bool {
+pub fn operator_eq_40(a: LvalueRef<Const<Arena_int_>>, b: LvalueRef<Const<Arena_int_>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return { field!(a, id).read() } == { field!(b, id).read() };
 }
-pub fn operator_eq_40(
+pub fn operator_eq_39(
     a: LvalueRef<Const<Arena_std_pair_const_int__std_vector_int__Arena_int____>>,
     b: LvalueRef<Const<Arena_std_pair_const_int__std_vector_int__Arena_int____>>,
 ) -> bool {
@@ -2727,7 +2723,7 @@ pub fn operator_eq_40(
     let b = b.const_cast();
     return { field!(a, id).read() } == { field!(b, id).read() };
 }
-pub fn operator_ne_42(a: LvalueRef<Const<Arena_int_>>, b: LvalueRef<Const<Arena_int_>>) -> bool {
+pub fn operator_ne_41(a: LvalueRef<Const<Arena_int_>>, b: LvalueRef<Const<Arena_int_>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return { field!(a, id).read() } != { field!(b, id).read() };
@@ -2869,7 +2865,7 @@ fn main_0() -> i32 {
                 std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::end_22 ( LvalueRef::bind(list .as_pointer() ) , )
             }));
         'loop_: while {
-            operator_ne_22(
+            operator_ne_21(
                 LvalueRef::bind(__begin1.as_pointer()),
                 LvalueRef::bind(__end1.as_pointer()),
             )
@@ -2984,7 +2980,7 @@ fn main_0() -> i32 {
             std___cpp2rust_tree_int__std_pair_const_int__std_vector_int__Arena_int_____std___cpp2rust_key_of_map_int__std_vector_int__Arena_int_____std_less_int___std_scoped_allocator_adaptor_Arena_std_pair_const_int__std_vector_int__Arena_int_______true_::end_21 ( LvalueRef::bind(field_ptr!(map .as_pointer() , __base) ) , )
         }));
         'loop_: while {
-            operator_ne_29(
+            operator_ne_28(
                 LvalueRef::bind(__begin1.as_pointer()),
                 LvalueRef::bind(__end1.as_pointer()),
             )
@@ -3056,7 +3052,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn allocator_traits_allocate_2(
+pub fn allocator_traits_allocate_1(
     allocator: LvalueRef<std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ >,
     mut size: usize,
 ) -> Ptr<std___cpp2rust_list_node_std_vector_int__Arena_int___> {
@@ -3065,7 +3061,7 @@ pub fn allocator_traits_allocate_2(
         std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__::allocate ( LvalueRef::bind((allocator ).clone()) , size , )
     };
 }
-pub fn allocator_traits_allocate_4(
+pub fn allocator_traits_allocate_3(
     allocator: LvalueRef<std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ >,
     mut size: usize,
 ) -> Ptr<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____> {
@@ -3074,7 +3070,7 @@ pub fn allocator_traits_allocate_4(
         std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______::allocate ( LvalueRef::bind((allocator ).clone()) , size , )
     };
 }
-pub fn allocator_traits_allocate_30(
+pub fn allocator_traits_allocate_29(
     allocator: LvalueRef<Arena_std_vector_int__Arena_int___>,
     mut size: usize,
 ) -> Ptr<CxxVector<i32, Arena_int_>> {
@@ -3083,7 +3079,7 @@ pub fn allocator_traits_allocate_30(
         Arena_std_vector_int__Arena_int___::allocate(LvalueRef::bind((allocator).clone()), size)
     };
 }
-pub fn allocator_traits_allocate_32(
+pub fn allocator_traits_allocate_31(
     allocator: LvalueRef<Arena_std_pair_const_int__std_vector_int__Arena_int____>,
     mut size: usize,
 ) -> Ptr<(Value<i32>, Value<CxxVector<i32, Arena_int_>>)> {
@@ -3095,7 +3091,7 @@ pub fn allocator_traits_allocate_32(
         )
     };
 }
-pub fn allocator_traits_allocate_34(
+pub fn allocator_traits_allocate_33(
     allocator: LvalueRef<CxxAllocator<i32>>,
     mut size: usize,
 ) -> Ptr<i32> {
@@ -3105,7 +3101,7 @@ pub fn allocator_traits_allocate_34(
         size,
     );
 }
-pub fn allocator_traits_allocate_36(
+pub fn allocator_traits_allocate_35(
     allocator: LvalueRef<Arena_std___cpp2rust_list_node_std_vector_int__Arena_int____>,
     mut size: usize,
 ) -> Ptr<std___cpp2rust_list_node_std_vector_int__Arena_int___> {
@@ -3117,7 +3113,7 @@ pub fn allocator_traits_allocate_36(
         )
     };
 }
-pub fn allocator_traits_allocate_38(
+pub fn allocator_traits_allocate_37(
     allocator: LvalueRef<
         Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____,
     >,
@@ -3131,7 +3127,7 @@ pub fn allocator_traits_allocate_38(
         )
     };
 }
-pub fn allocator_traits_deallocate_3(
+pub fn allocator_traits_deallocate_2(
     allocator: LvalueRef<std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ >,
     mut pointer: Ptr<std___cpp2rust_list_node_std_vector_int__Arena_int___>,
     mut size: usize,
@@ -3141,7 +3137,7 @@ pub fn allocator_traits_deallocate_3(
         std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__::deallocate ( LvalueRef::bind((allocator ).clone()) , (pointer ).clone() , size , )
     };
 }
-pub fn allocator_traits_deallocate_5(
+pub fn allocator_traits_deallocate_4(
     allocator: LvalueRef<std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ >,
     mut pointer: Ptr<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____>,
     mut size: usize,
@@ -3151,7 +3147,7 @@ pub fn allocator_traits_deallocate_5(
         std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______::deallocate ( LvalueRef::bind((allocator ).clone()) , (pointer ).clone() , size , )
     };
 }
-pub fn allocator_traits_deallocate_31(
+pub fn allocator_traits_deallocate_30(
     allocator: LvalueRef<Arena_std_vector_int__Arena_int___>,
     mut pointer: Ptr<CxxVector<i32, Arena_int_>>,
     mut size: usize,
@@ -3165,7 +3161,7 @@ pub fn allocator_traits_deallocate_31(
         )
     };
 }
-pub fn allocator_traits_deallocate_33(
+pub fn allocator_traits_deallocate_32(
     allocator: LvalueRef<Arena_std_pair_const_int__std_vector_int__Arena_int____>,
     mut pointer: Ptr<(Value<i32>, Value<CxxVector<i32, Arena_int_>>)>,
     mut size: usize,
@@ -3179,7 +3175,7 @@ pub fn allocator_traits_deallocate_33(
         )
     };
 }
-pub fn allocator_traits_deallocate_35(
+pub fn allocator_traits_deallocate_34(
     allocator: LvalueRef<CxxAllocator<i32>>,
     mut pointer: Ptr<i32>,
     mut size: usize,
@@ -3191,7 +3187,7 @@ pub fn allocator_traits_deallocate_35(
         size,
     );
 }
-pub fn allocator_traits_deallocate_37(
+pub fn allocator_traits_deallocate_36(
     allocator: LvalueRef<Arena_std___cpp2rust_list_node_std_vector_int__Arena_int____>,
     mut pointer: Ptr<std___cpp2rust_list_node_std_vector_int__Arena_int___>,
     mut size: usize,
@@ -3205,7 +3201,7 @@ pub fn allocator_traits_deallocate_37(
         )
     };
 }
-pub fn allocator_traits_deallocate_39(
+pub fn allocator_traits_deallocate_38(
     allocator: LvalueRef<
         Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____,
     >,
@@ -3217,7 +3213,7 @@ pub fn allocator_traits_deallocate_39(
         Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int_____::deallocate ( LvalueRef::bind((allocator ).clone()) , (pointer ).clone() , size , )
     };
 }
-pub fn __allocator_destroy_43(
+pub fn __allocator_destroy_42(
     mut _a0: i32,
     allocator: LvalueRef<std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ >,
     mut object: Ptr<std___cpp2rust_list_node_std_vector_int__Arena_int___>,
@@ -3227,7 +3223,7 @@ pub fn __allocator_destroy_43(
         std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__::destroy_14_struct_std___cpp2rust_list_node_class_std_vector_int__struct_Arena_int_____ ( LvalueRef::bind((allocator ).clone()) , (object ).clone() , )
     };
 }
-pub fn __allocator_destroy_44(
+pub fn __allocator_destroy_43(
     mut _a0: i32,
     allocator: LvalueRef<std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ >,
     mut object: Ptr<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____>,
@@ -3237,22 +3233,22 @@ pub fn __allocator_destroy_44(
         std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______::destroy_14_struct_std___cpp2rust_tree_node_struct_std_pair_const_int__class_std_vector_int__struct_Arena_int_______ ( LvalueRef::bind((allocator ).clone()) , (object ).clone() , )
     };
 }
-pub fn allocator_traits_destroy_13(
+pub fn allocator_traits_destroy_12(
     allocator: LvalueRef<std_scoped_allocator_adaptor_Arena_std___cpp2rust_list_node_std_vector_int__Arena_int______Arena_int__ >,
     mut object: Ptr<std___cpp2rust_list_node_std_vector_int__Arena_int___>,
 ) {
     let allocator = allocator.as_pointer();
     {
-        __allocator_destroy_43(0, LvalueRef::bind((allocator).clone()), (object).clone())
+        __allocator_destroy_42(0, LvalueRef::bind((allocator).clone()), (object).clone())
     };
 }
-pub fn allocator_traits_destroy_15(
+pub fn allocator_traits_destroy_14(
     allocator: LvalueRef<std_scoped_allocator_adaptor_Arena_std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int______ >,
     mut object: Ptr<std___cpp2rust_tree_node_std_pair_const_int__std_vector_int__Arena_int____>,
 ) {
     let allocator = allocator.as_pointer();
     {
-        __allocator_destroy_44(0, LvalueRef::bind((allocator).clone()), (object).clone())
+        __allocator_destroy_43(0, LvalueRef::bind((allocator).clone()), (object).clone())
     };
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Arena_int_ {
@@ -3261,7 +3257,7 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
         let a = a.const_cast();
         let b = b.const_cast();
         __return
-            .write({ operator_eq_41(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
+            .write({ operator_eq_40(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) });
     }
 }
 pub struct OrphanRuleMarker;
@@ -3695,22 +3691,8 @@ impl Constructor<(RvalueRef<Self>,)> for std_scoped_allocator_adaptor_std_alloca
         );
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___ { fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::copy_assign is never defined") } }
 impl MoveAssignable for std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___ { fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_list_std_vector_int__Arena_int____std_scoped_allocator_adaptor_Arena_std_vector_int__Arena_int_____Arena_int___::move_assign is never defined") } }
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = allocator_arg_1.with(|_| ());
+    let _ = allocator_arg_0.with(|_| ());
 }

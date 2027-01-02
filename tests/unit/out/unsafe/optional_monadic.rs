@@ -96,9 +96,7 @@ pub struct std_in_place_t {
 }
 pub static mut in_place_0: std::cell::LazyCell<std_in_place_t> =
     std::cell::LazyCell::new(|| unsafe { <std_in_place_t>::default() });
-pub static mut in_place_index_1: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn operator_eq_2(
+pub unsafe fn operator_eq_1(
     _a0: LvalueRef<Const<std_from_chars_result>>,
     _a1: LvalueRef<Const<std_from_chars_result>>,
 ) -> bool {
@@ -115,7 +113,7 @@ pub struct std_from_chars_result {
     pub ptr: *const libc::c_char,
     pub ec: std_errc,
 }
-pub unsafe fn __charconv_digit_3(mut c: libc::c_char, mut base: i32) -> i32 {
+pub unsafe fn __charconv_digit_2(mut c: libc::c_char, mut base: i32) -> i32 {
     let mut digit: i32 = if ((c as i32) >= (('0' as libc::c_char) as i32))
         && ((c as i32) <= (('9' as libc::c_char) as i32))
     {
@@ -137,7 +135,7 @@ pub unsafe fn __charconv_digit_3(mut c: libc::c_char, mut base: i32) -> i32 {
     };
     return if (digit) < (base) { digit } else { -1_i32 };
 }
-pub unsafe fn from_chars_4(
+pub unsafe fn from_chars_3(
     mut first: *const libc::c_char,
     mut last: *const libc::c_char,
     value: LvalueRef<i32>,
@@ -157,7 +155,7 @@ pub unsafe fn from_chars_4(
     let mut overflow: bool = false;
     'loop_: while (p) != (last) {
         'for_body: {
-            let mut digit: i32 = __charconv_digit_3(*p, base);
+            let mut digit: i32 = __charconv_digit_2(*p, base);
             if (digit) < (0) {
                 break 'loop_;
             }
@@ -190,7 +188,7 @@ pub unsafe fn from_chars_4(
     (*value) = result;
     return std_from_chars_result { ptr: p, ec: 0_i32 };
 }
-pub unsafe fn __cpp2rust_invoke_memfun_ref_5(
+pub unsafe fn __cpp2rust_invoke_memfun_ref_4(
     f: RvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>>,
     object: LvalueRef<Const<M>>,
 ) -> i32 {
@@ -198,7 +196,7 @@ pub unsafe fn __cpp2rust_invoke_memfun_ref_5(
     let object = object.as_ptr() as *const M;
     return (*f).call(LvalueRef::bind(object));
 }
-pub unsafe fn __invoke_6(
+pub unsafe fn __invoke_5(
     f: RvalueRef<FnPtr<fn(i32) -> std_optional_double_>>,
     args: RvalueRef<i32>,
 ) -> std_optional_double_ {
@@ -209,7 +207,7 @@ pub unsafe fn __invoke_6(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __invoke_7(
+pub unsafe fn __invoke_6(
     __return: *mut Vec<libc::c_char>,
     f: RvalueRef<FnPtr<fn(*mut Vec<libc::c_char>, f64)>>,
     args: RvalueRef<f64>,
@@ -222,7 +220,7 @@ pub unsafe fn __invoke_7(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __invoke_8(
+pub unsafe fn __invoke_7(
     f: RvalueRef<FnPtr<fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__>) -> i32>>,
     args: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
 ) -> i32 {
@@ -246,7 +244,7 @@ pub unsafe fn __invoke_8(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __invoke_9(
+pub unsafe fn __invoke_8(
     __return: *mut Pinned,
     f: RvalueRef<FnPtr<fn(*mut Pinned, i32)>>,
     args: LvalueRef<i32>,
@@ -259,7 +257,7 @@ pub unsafe fn __invoke_9(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __invoke_10(
+pub unsafe fn __invoke_9(
     f: RvalueRef<MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>>,
     args: LvalueRef<Const<M>>,
 ) -> i32 {
@@ -267,12 +265,12 @@ pub unsafe fn __invoke_10(
     let args = args.as_ptr() as *const M;
     {
         {
-            return __cpp2rust_invoke_memfun_ref_5(RvalueRef::bind(f), LvalueRef::bind(args));
+            return __cpp2rust_invoke_memfun_ref_4(RvalueRef::bind(f), LvalueRef::bind(args));
         }
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __invoke_11(
+pub unsafe fn __invoke_10(
     f: RvalueRef<FnPtr<fn(LvalueRef<Const<M>>) -> i32>>,
     args: LvalueRef<Const<M>>,
 ) -> i32 {
@@ -283,15 +281,13 @@ pub unsafe fn __invoke_11(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub static mut disable_sized_range_12: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-pub unsafe fn __cpp2rust_construct_13(
+pub unsafe fn __cpp2rust_construct_11(
     object: LvalueRef<Vec<libc::c_char>>,
     args: RvalueRef<Vec<libc::c_char>>,
 ) {
     let object = object.as_ptr() as *mut Vec<libc::c_char>;
     let args = args.as_ptr() as *mut Vec<libc::c_char>;
-    construct_at_14(object, RvalueRef::bind(args));
+    construct_at_12(object, RvalueRef::bind(args));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -402,7 +398,7 @@ impl Destructible for std_unique_ptr_int__std_default_delete_int__ {
         (*this).data_.pointer_ = std::ptr::null_mut();
     }
 }
-pub unsafe fn make_unique_15(
+pub unsafe fn make_unique_13(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
@@ -424,7 +420,7 @@ pub struct std_nullopt_t {
 impl std_nullopt_t {
     pub unsafe fn constructor_1(this: *mut Self, mut _a0: i32) {}
 }
-pub static mut nullopt_16: std::cell::LazyCell<std_nullopt_t> =
+pub static mut nullopt_14: std::cell::LazyCell<std_nullopt_t> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let mut __v: std_nullopt_t = ZeroInitialization::zero_init();
@@ -497,7 +493,7 @@ impl std_optional_int_ {
         );
     }
 }
-static mut trivial__18: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { true });
+static mut trivial__16: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -516,16 +512,16 @@ impl std_optional_int_ {
     }
     pub unsafe fn operator_deref_25(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_ptr() as *mut std_optional_int_;
-        return LvalueRef::bind(&mut (*this).__base.anon_17.value_);
+        return LvalueRef::bind(&mut (*this).__base.anon_15.value_);
     }
     pub unsafe fn operator_deref_26(this: RvalueRef<Self>) -> RvalueRef<i32> {
         let this = this.as_ptr() as *mut std_optional_int_;
-        return RvalueRef::bind(&mut (*this).__base.anon_17.value_);
+        return RvalueRef::bind(&mut (*this).__base.anon_15.value_);
     }
     pub unsafe fn value_32(this: RvalueRef<Self>) -> RvalueRef<i32> {
         let this = this.as_ptr() as *mut std_optional_int_;
         std_optional_int_::check(LvalueRef::bind((this).cast_const()));
-        return RvalueRef::bind(&mut (*this).__base.anon_17.value_);
+        return RvalueRef::bind(&mut (*this).__base.anon_15.value_);
     }
     unsafe fn check(this: LvalueRef<Const<Self>>) {
         let this = this.as_ptr() as *const std_optional_int_;
@@ -545,7 +541,7 @@ impl std_optional_int_ {
                 __return,
                 <std_cpp2rust_invoke_t>::default(),
                 RvalueRef::bind(f),
-                LvalueRef::bind(&mut (*this).__base.anon_17.value_),
+                LvalueRef::bind(&mut (*this).__base.anon_15.value_),
             );
             return;
         }
@@ -563,9 +559,9 @@ impl std_optional_int_ {
             "cpp2rust_is_optional<__remove_cvref_t<Result>>::value"
         );;
         if (*this).__base.has_value_ {
-            return __invoke_6(
+            return __invoke_5(
                 RvalueRef::bind(f),
-                RvalueRef::bind(&mut (*this).__base.anon_17.value_),
+                RvalueRef::bind(&mut (*this).__base.anon_15.value_),
             );
         }
         return {
@@ -596,7 +592,7 @@ impl std_optional_double_ {
         );
     }
 }
-static mut trivial__21: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { true });
+static mut trivial__19: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -621,7 +617,7 @@ impl std_optional_double_ {
         let this = this.as_ptr() as *mut std_optional_double_;
         let f = f.as_ptr() as *mut FnPtr<fn(*mut Vec<libc::c_char>, f64)>;
         if (*this).__base.has_value_ {
-            std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_11_1(__return, <std_cpp2rust_invoke_t >::default() , RvalueRef::bind(f ), RvalueRef::bind(& mut ( * this ) . __base . anon_20 . value_ )) ;
+            std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_11_1(__return, <std_cpp2rust_invoke_t >::default() , RvalueRef::bind(f ), RvalueRef::bind(& mut ( * this ) . __base . anon_18 . value_ )) ;
             return;
         }
         std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_1(__return) ;
@@ -645,7 +641,7 @@ impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_ch
         std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_::constructor_3_2(&raw mut (*this).__base, <std_cpp2rust_invoke_t >::default() , RvalueRef::bind(f ), RvalueRef::bind(value )) ;
     }
 }
-static mut trivial__25: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
+static mut trivial__23: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -666,13 +662,13 @@ impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_ch
         let other =  other.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
         std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_::constructor_1(&raw mut (*this).__base) ;
         if (*other).__base.has_value_ {
-            std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::construct_47_class_std_basic_string_char_ ( LvalueRef::bind(this ) , RvalueRef ::bind ( & mut (*(&raw const ( * other ) . __base . anon_23 . value_ ).cast_mut().cast::<Vec<libc::c_char> >()) ) , ) ;
+            std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::construct_47_class_std_basic_string_char_ ( LvalueRef::bind(this ) , RvalueRef ::bind ( & mut (*(&raw const ( * other ) . __base . anon_21 . value_ ).cast_mut().cast::<Vec<libc::c_char> >()) ) , ) ;
         }
     }
     pub unsafe fn operator_deref_25(this: LvalueRef<Self>) -> LvalueRef<Vec<libc::c_char>> {
         let this =  this.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
         return LvalueRef::bind(
-            &mut (*(&raw const (*this).__base.anon_23.value_)
+            &mut (*(&raw const (*this).__base.anon_21.value_)
                 .cast_mut()
                 .cast::<Vec<libc::c_char>>()),
         );
@@ -697,9 +693,9 @@ impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_ch
     ) {
         let this =  this.as_ptr() as *mut std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___  ;
         let args = args.as_ptr() as *mut Vec<libc::c_char>;
-        __cpp2rust_construct_13(
+        __cpp2rust_construct_11(
             LvalueRef::bind(
-                &mut (*(&raw const (*this).__base.anon_23.value_)
+                &mut (*(&raw const (*this).__base.anon_21.value_)
                     .cast_mut()
                     .cast::<Vec<libc::c_char>>()),
             ),
@@ -717,7 +713,7 @@ impl std_optional_std_unique_ptr_int__std_default_delete_int___ {
         std_cpp2rust_optional_storage_std_unique_ptr_int__std_default_delete_int____false_::constructor_2_1(&raw mut (*this).__base,  *std::cell::LazyCell::force_mut(&mut *&raw mut in_place_0)  , RvalueRef::bind(value )) ;
     }
 }
-static mut trivial__28: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
+static mut trivial__26: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -744,7 +740,7 @@ impl std_optional_std_unique_ptr_int__std_default_delete_int___ {
                     <std_cpp2rust_invoke_t>::default(),
                     RvalueRef::bind(f),
                     RvalueRef::bind(
-                        &mut (*(&raw const (*this).__base.anon_27.value_)
+                        &mut (*(&raw const (*this).__base.anon_25.value_)
                             .cast_mut()
                             .cast::<std_unique_ptr_int__std_default_delete_int__>()),
                     ),
@@ -776,7 +772,7 @@ impl std_optional_Pinned_ {
         );
     }
 }
-static mut trivial__31: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
+static mut trivial__29: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_optional_Pinned_ {
@@ -788,7 +784,7 @@ impl std_optional_Pinned_ {
     }
     pub unsafe fn operator_arrow_23(this: LvalueRef<Self>) -> *mut Pinned {
         let this = this.as_ptr() as *mut std_optional_Pinned_;
-        return &mut (*this).__base.anon_30.value_;
+        return &mut (*this).__base.anon_28.value_;
     }
 }
 impl std_optional_M_ {
@@ -801,7 +797,7 @@ impl std_optional_M_ {
         );
     }
 }
-static mut trivial__34: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { true });
+static mut trivial__32: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -825,7 +821,7 @@ impl std_optional_M_ {
                     &raw mut __v,
                     <std_cpp2rust_invoke_t>::default(),
                     RvalueRef::bind(f),
-                    LvalueRef::bind(&(*this).__base.anon_33.value_),
+                    LvalueRef::bind(&(*this).__base.anon_31.value_),
                 );
                 __v
             };
@@ -849,7 +845,7 @@ impl std_optional_M_ {
                     &raw mut __v,
                     <std_cpp2rust_invoke_t>::default(),
                     RvalueRef::bind(f),
-                    LvalueRef::bind(&(*this).__base.anon_33.value_),
+                    LvalueRef::bind(&(*this).__base.anon_31.value_),
                 );
                 __v
             };
@@ -879,17 +875,17 @@ pub struct std_cpp2rust_optional_unusable_false_ {
     __empty: EmptyObject,
 }
 impl std_cpp2rust_optional_unusable_false_ {}
-pub static mut cpp2rust_is_trivial_optional_19: std::cell::LazyCell<bool> =
+pub static mut cpp2rust_is_trivial_optional_17: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && (true) && (true) });
-pub static mut cpp2rust_is_trivial_optional_22: std::cell::LazyCell<bool> =
+pub static mut cpp2rust_is_trivial_optional_20: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && (true) && (true) });
-pub static mut cpp2rust_is_trivial_optional_26: std::cell::LazyCell<bool> =
+pub static mut cpp2rust_is_trivial_optional_24: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (false) && (false) && (false) && (false) && (false) });
-pub static mut cpp2rust_is_trivial_optional_29: std::cell::LazyCell<bool> =
+pub static mut cpp2rust_is_trivial_optional_27: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (false) && (false) && (false) && (false) && (false) });
-pub static mut cpp2rust_is_trivial_optional_32: std::cell::LazyCell<bool> =
+pub static mut cpp2rust_is_trivial_optional_30: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (false) && (false) && (false) && (false) && (true) });
-pub static mut cpp2rust_is_trivial_optional_35: std::cell::LazyCell<bool> =
+pub static mut cpp2rust_is_trivial_optional_33: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { (true) && (true) && (true) && (true) && (true) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -902,7 +898,7 @@ pub struct std_cpp2rust_invoke_t {
 impl std_cpp2rust_optional_storage_int__true_ {
     pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std_in_place_t, args: RvalueRef<i32>) {
         let args = args.as_ptr() as *mut i32;
-        (&raw mut (*this).anon_17).write(anon_17 { value_: (*args) });
+        (&raw mut (*this).anon_15).write(anon_15 { value_: (*args) });
         (&raw mut (*this).has_value_).write(true);
     }
 }
@@ -918,8 +914,8 @@ impl std_cpp2rust_optional_storage_int__true_ {
         let f = f.as_ptr()
             as *mut FnPtr<fn(ParameterObject<std_unique_ptr_int__std_default_delete_int__>) -> i32>;
         let value = value.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
-        (&raw mut (*this).anon_17).write(anon_17 {
-            value_: __invoke_8(RvalueRef::bind(f), RvalueRef::bind(value)),
+        (&raw mut (*this).anon_15).write(anon_15 {
+            value_: __invoke_7(RvalueRef::bind(f), RvalueRef::bind(value)),
         });
         (&raw mut (*this).has_value_).write(true);
     }
@@ -934,8 +930,8 @@ impl std_cpp2rust_optional_storage_int__true_ {
         let f =
             f.as_ptr() as *mut MemberFunctionPointer<Option<unsafe fn(LvalueRef<Const<M>>) -> i32>>;
         let value = value.as_ptr() as *const M;
-        (&raw mut (*this).anon_17).write(anon_17 {
-            value_: __invoke_10(RvalueRef::bind(f), LvalueRef::bind(value)),
+        (&raw mut (*this).anon_15).write(anon_15 {
+            value_: __invoke_9(RvalueRef::bind(f), LvalueRef::bind(value)),
         });
         (&raw mut (*this).has_value_).write(true);
     }
@@ -949,8 +945,8 @@ impl std_cpp2rust_optional_storage_int__true_ {
     ) {
         let f = f.as_ptr() as *mut FnPtr<fn(LvalueRef<Const<M>>) -> i32>;
         let value = value.as_ptr() as *const M;
-        (&raw mut (*this).anon_17).write(anon_17 {
-            value_: __invoke_11(RvalueRef::bind(f), LvalueRef::bind(value)),
+        (&raw mut (*this).anon_15).write(anon_15 {
+            value_: __invoke_10(RvalueRef::bind(f), LvalueRef::bind(value)),
         });
         (&raw mut (*this).has_value_).write(true);
     }
@@ -960,7 +956,7 @@ impl std_cpp2rust_optional_storage_int__true_ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union anon_17 {
+pub union anon_15 {
     pub none_: libc::c_char,
     pub value_: i32,
 }
@@ -970,12 +966,12 @@ pub union anon_17 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_cpp2rust_optional_storage_int__true_ {
-    pub anon_17: anon_17,
+    pub anon_15: anon_15,
     pub has_value_: bool,
 }
 impl std_cpp2rust_optional_storage_int__true_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).anon_17).write(anon_17 {
+        (&raw mut (*this).anon_15).write(anon_15 {
             none_: (0 as libc::c_char),
         });
         (&raw mut (*this).has_value_).write(false);
@@ -984,7 +980,7 @@ impl std_cpp2rust_optional_storage_int__true_ {
 impl std_cpp2rust_optional_storage_double__true_ {
     pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std_in_place_t, args: RvalueRef<f64>) {
         let args = args.as_ptr() as *mut f64;
-        (&raw mut (*this).anon_20).write(anon_20 { value_: (*args) });
+        (&raw mut (*this).anon_18).write(anon_18 { value_: (*args) });
         (&raw mut (*this).has_value_).write(true);
     }
 }
@@ -993,7 +989,7 @@ impl std_cpp2rust_optional_storage_double__true_ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union anon_20 {
+pub union anon_18 {
     pub none_: libc::c_char,
     pub value_: f64,
 }
@@ -1003,27 +999,27 @@ pub union anon_20 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_cpp2rust_optional_storage_double__true_ {
-    pub anon_20: anon_20,
+    pub anon_18: anon_18,
     pub has_value_: bool,
 }
 impl std_cpp2rust_optional_storage_double__true_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).anon_20).write(anon_20 {
+        (&raw mut (*this).anon_18).write(anon_18 {
             none_: (0 as libc::c_char),
         });
         (&raw mut (*this).has_value_).write(false);
     }
 }
-impl std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std_in_place_t , args: *const [ libc::c_char ; 5] , ) { (&raw mut (*this).anon_23).write(anon_23 { value_ : ::std::mem::ManuallyDrop::new ( { let mut __tmp_1 = { ( * args ) .as_ptr()  }; std::slice::from_raw_parts( __tmp_1  , (0..).take_while(|&i| *(__tmp_1 ).add(i) != 0).count() + 1).to_vec() } ) } ); (&raw mut (*this).has_value_).write(true ); } }
-impl std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { pub unsafe fn constructor_3_2(this: *mut Self, mut _a0: std_cpp2rust_invoke_t , f: RvalueRef<FnPtr<fn(*mut Vec<libc::c_char> ,f64 ,)> >, value: RvalueRef<f64 >, ) { let f =  f.as_ptr() as *mut FnPtr<fn(*mut Vec<libc::c_char> ,f64 ,)>  ; let value =  value.as_ptr() as *mut f64  ; (&raw mut (*this).anon_23).write(unsafe { std::mem::zeroed() }); __invoke_7 ( (&raw const (*(&raw mut (*this).anon_23)).value_).cast_mut().cast::<Vec<libc::c_char> >() , RvalueRef ::bind ( f ) , RvalueRef ::bind ( value ) , ) ;
+impl std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std_in_place_t , args: *const [ libc::c_char ; 5] , ) { (&raw mut (*this).anon_21).write(anon_21 { value_ : ::std::mem::ManuallyDrop::new ( { let mut __tmp_1 = { ( * args ) .as_ptr()  }; std::slice::from_raw_parts( __tmp_1  , (0..).take_while(|&i| *(__tmp_1 ).add(i) != 0).count() + 1).to_vec() } ) } ); (&raw mut (*this).has_value_).write(true ); } }
+impl std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { pub unsafe fn constructor_3_2(this: *mut Self, mut _a0: std_cpp2rust_invoke_t , f: RvalueRef<FnPtr<fn(*mut Vec<libc::c_char> ,f64 ,)> >, value: RvalueRef<f64 >, ) { let f =  f.as_ptr() as *mut FnPtr<fn(*mut Vec<libc::c_char> ,f64 ,)>  ; let value =  value.as_ptr() as *mut f64  ; (&raw mut (*this).anon_21).write(unsafe { std::mem::zeroed() }); __invoke_6 ( (&raw const (*(&raw mut (*this).anon_21)).value_).cast_mut().cast::<Vec<libc::c_char> >() , RvalueRef ::bind ( f ) , RvalueRef ::bind ( value ) , ) ;
 (&raw mut (*this).has_value_).write(true ); } }
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible)]
-pub union anon_23 {
+pub union anon_21 {
     pub none_: libc::c_char,
     pub value_: ::std::mem::ManuallyDrop<Vec<libc::c_char>>,
 }
-impl Default for anon_23 {
+impl Default for anon_21 {
     fn default() -> Self {
         unsafe { std::mem::zeroed() }
     }
@@ -1032,12 +1028,12 @@ impl Default for anon_23 {
 #[derive(TypeTraits, CppRecord)]
 pub struct std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_
 {
-    pub anon_23: anon_23,
+    pub anon_21: anon_21,
     pub has_value_: bool,
 }
-impl std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).anon_23).write(anon_23 { none_ : (0 as libc::c_char) } ); (&raw mut (*this).has_value_).write(false ); } }
-impl Destructible for std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if ( * this ) . has_value_ { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_23 . value_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
-} Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_23));
+impl std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { pub unsafe fn constructor_1(this: *mut Self, ) { (&raw mut (*this).anon_21).write(anon_21 { none_ : (0 as libc::c_char) } ); (&raw mut (*this).has_value_).write(false ); } }
+impl Destructible for std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ { unsafe fn destroy ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std_cpp2rust_optional_storage_std_basic_string_char__std_char_traits_char___std_allocator_char____false_  ; if ( * this ) . has_value_ { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*(&raw const ( * this ) . anon_21 . value_ ).cast_mut().cast::<Vec<libc::c_char> >()) )) ;
+} Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_21));
 } }
 impl std_cpp2rust_optional_storage_std_unique_ptr_int__std_default_delete_int____false_ {
     pub unsafe fn constructor_2_1(
@@ -1046,9 +1042,9 @@ impl std_cpp2rust_optional_storage_std_unique_ptr_int__std_default_delete_int___
         args: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
     ) {
         let args = args.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
-        (&raw mut (*this).anon_27).write(unsafe { std::mem::zeroed() });
+        (&raw mut (*this).anon_25).write(unsafe { std::mem::zeroed() });
         std_unique_ptr_int__std_default_delete_int__::constructor_6(
-            (&raw const (*(&raw mut (*this).anon_27)).value_)
+            (&raw const (*(&raw mut (*this).anon_25)).value_)
                 .cast_mut()
                 .cast::<std_unique_ptr_int__std_default_delete_int__>(),
             RvalueRef::bind(args),
@@ -1058,11 +1054,11 @@ impl std_cpp2rust_optional_storage_std_unique_ptr_int__std_default_delete_int___
 }
 #[repr(C)]
 #[derive(TypeTraits, CppRecord, Destructible)]
-pub union anon_27 {
+pub union anon_25 {
     pub none_: libc::c_char,
     pub value_: ::std::mem::ManuallyDrop<std_unique_ptr_int__std_default_delete_int__>,
 }
-impl Default for anon_27 {
+impl Default for anon_25 {
     fn default() -> Self {
         unsafe { std::mem::zeroed() }
     }
@@ -1070,7 +1066,7 @@ impl Default for anon_27 {
 #[repr(C)]
 #[derive(TypeTraits, CppRecord)]
 pub struct std_cpp2rust_optional_storage_std_unique_ptr_int__std_default_delete_int____false_ {
-    pub anon_27: anon_27,
+    pub anon_25: anon_25,
     pub has_value_: bool,
 }
 impl std_cpp2rust_optional_storage_std_unique_ptr_int__std_default_delete_int____false_ {}
@@ -1082,13 +1078,13 @@ impl Destructible
         if (*this).has_value_ {
             <std_unique_ptr_int__std_default_delete_int__ as Destructible>::destroy(
                 LvalueRef::bind(
-                    &raw mut (*(&raw const (*this).anon_27.value_)
+                    &raw mut (*(&raw const (*this).anon_25.value_)
                         .cast_mut()
                         .cast::<std_unique_ptr_int__std_default_delete_int__>()),
                 ),
             );
         }
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_27));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).anon_25));
     }
 }
 impl std_cpp2rust_optional_storage_Pinned__true_ {
@@ -1100,9 +1096,9 @@ impl std_cpp2rust_optional_storage_Pinned__true_ {
     ) {
         let f = f.as_ptr() as *mut FnPtr<fn(*mut Pinned, i32)>;
         let value = value.as_ptr() as *mut i32;
-        (&raw mut (*this).anon_30).write(unsafe { std::mem::zeroed() });
-        __invoke_9(
-            &raw mut (*(&raw mut (*this).anon_30)).value_,
+        (&raw mut (*this).anon_28).write(unsafe { std::mem::zeroed() });
+        __invoke_8(
+            &raw mut (*(&raw mut (*this).anon_28)).value_,
             RvalueRef::bind(f),
             LvalueRef::bind(value),
         );
@@ -1111,11 +1107,11 @@ impl std_cpp2rust_optional_storage_Pinned__true_ {
 }
 #[repr(C)]
 #[derive(TypeTraits, Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub union anon_30 {
+pub union anon_28 {
     pub none_: libc::c_char,
     pub value_: Pinned,
 }
-impl Default for anon_30 {
+impl Default for anon_28 {
     fn default() -> Self {
         unsafe { std::mem::zeroed() }
     }
@@ -1123,12 +1119,12 @@ impl Default for anon_30 {
 #[repr(C)]
 #[derive(TypeTraits, Copy, Clone, CppRecord, Destructible, TriviallyDestructible)]
 pub struct std_cpp2rust_optional_storage_Pinned__true_ {
-    pub anon_30: anon_30,
+    pub anon_28: anon_28,
     pub has_value_: bool,
 }
 impl std_cpp2rust_optional_storage_Pinned__true_ {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).anon_30).write(anon_30 {
+        (&raw mut (*this).anon_28).write(anon_28 {
             none_: (0 as libc::c_char),
         });
         (&raw mut (*this).has_value_).write(false);
@@ -1137,7 +1133,7 @@ impl std_cpp2rust_optional_storage_Pinned__true_ {
 impl std_cpp2rust_optional_storage_M__true_ {
     pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std_in_place_t, args: RvalueRef<M>) {
         let args = args.as_ptr() as *mut M;
-        (&raw mut (*this).anon_33).write(anon_33 { value_: (*args) });
+        (&raw mut (*this).anon_31).write(anon_31 { value_: (*args) });
         (&raw mut (*this).has_value_).write(true);
     }
 }
@@ -1146,7 +1142,7 @@ impl std_cpp2rust_optional_storage_M__true_ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub union anon_33 {
+pub union anon_31 {
     pub none_: libc::c_char,
     pub value_: M,
 }
@@ -1156,7 +1152,7 @@ pub union anon_33 {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_cpp2rust_optional_storage_M__true_ {
-    pub anon_33: anon_33,
+    pub anon_31: anon_31,
     pub has_value_: bool,
 }
 impl std_cpp2rust_optional_storage_M__true_ {}
@@ -1170,22 +1166,22 @@ impl std_optional_std_basic_string_char__std_char_traits_char___std_allocator_ch
 impl std_optional_std_unique_ptr_int__std_default_delete_int___ {}
 impl std_optional_Pinned_ {}
 impl std_optional_M_ {}
-pub unsafe fn parse_66(s: LvalueRef<Const<Vec<libc::c_char>>>) -> std_optional_int_ {
+pub unsafe fn parse_64(s: LvalueRef<Const<Vec<libc::c_char>>>) -> std_optional_int_ {
     let s = s.as_ptr() as *const Vec<libc::c_char>;
     let mut v: i32 = 0;
-    let mut __decomp_67: std_from_chars_result = {
+    let mut __decomp_65: std_from_chars_result = {
         let _first: *const libc::c_char = (*s).as_ptr();
         let _last: *const libc::c_char = (*s).as_ptr().offset(((*s).len() - 1) as isize);
-        from_chars_4(_first, _last, LvalueRef::bind(&mut v), 10)
+        from_chars_3(_first, _last, LvalueRef::bind(&mut v), 10)
     };
-    if ((__decomp_67.ec) != (0_i32))
-        || ((__decomp_67.ptr) != ((*s).as_ptr().offset(((*s).len() - 1) as isize)))
+    if ((__decomp_65.ec) != (0_i32))
+        || ((__decomp_65.ptr) != ((*s).as_ptr().offset(((*s).len() - 1) as isize)))
     {
         return {
             let mut __v: std_optional_int_ = ZeroInitialization::zero_init();
             std_optional_int_::constructor_2(
                 &raw mut __v,
-                *std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_16),
+                *std::cell::LazyCell::force_mut(&mut *&raw mut nullopt_14),
             );
             __v
         };
@@ -1267,7 +1263,7 @@ unsafe fn main_0() -> i32 {
                             let __object = &mut (*(temporary!(
                                 __tmp_6 = {
                                     let __object = &mut (*(temporary!(
-                                        __tmp_7 = parse_66(LvalueRef::bind(&s),)
+                                        __tmp_7 = parse_64(LvalueRef::bind(&s),)
                                     )));
                                     temporary!(
                                         __tmp_8 = FnPtr::<fn(i32) -> std_optional_double_>::new(
@@ -1289,7 +1285,7 @@ unsafe fn main_0() -> i32 {
                                                                 std_optional_double_::constructor_2(
                                                                     &raw mut __v,
                                                                     *std::cell::LazyCell::force_mut(
-                                                                        &mut *&raw mut nullopt_16,
+                                                                        &mut *&raw mut nullopt_14,
                                                                     ),
                                                                 );
                                                                 __v
@@ -1352,7 +1348,7 @@ return ;
                 p,
                 RvalueRef::bind(temporary!(__tmp_12, {
                     temporary!(__tmp_13 = 4);
-                    make_unique_15(&raw mut __tmp_12, RvalueRef::bind(&mut __tmp_13))
+                    make_unique_13(&raw mut __tmp_12, RvalueRef::bind(&mut __tmp_13))
                 })),
             )
         }
@@ -1487,11 +1483,11 @@ __v } } ;
     };
     0
 }
-pub unsafe fn raw_address_68(object: LvalueRef<Vec<libc::c_char>>) -> *mut ::libc::c_void {
+pub unsafe fn raw_address_66(object: LvalueRef<Vec<libc::c_char>>) -> *mut ::libc::c_void {
     let object = object.as_ptr() as *mut Vec<libc::c_char>;
     return ((object) as *const ::libc::c_void).cast_mut();
 }
-pub unsafe fn construct_at_14(
+pub unsafe fn construct_at_12(
     mut location: *mut Vec<libc::c_char>,
     args: RvalueRef<Vec<libc::c_char>>,
 ) -> *mut Vec<libc::c_char> {
@@ -1499,15 +1495,13 @@ pub unsafe fn construct_at_14(
     {
         return {
             let __p: *mut Vec<libc::c_char> =
-                (raw_address_68(LvalueRef::bind(&mut (*location)))).cast();
+                (raw_address_66(LvalueRef::bind(&mut (*location)))).cast();
             (__p).write(std::mem::replace(&mut (*args), vec![0]));
             __p
         };
     }
     panic!("ub: non-void function does not return a value")
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable
     for std_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___
 {
@@ -1540,19 +1534,17 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const in_place_0);
-    std::cell::LazyCell::force(&*&raw const in_place_index_1);
-    std::cell::LazyCell::force(&*&raw const disable_sized_range_12);
-    std::cell::LazyCell::force(&*&raw const nullopt_16);
-    std::cell::LazyCell::force(&*&raw const trivial__18);
-    std::cell::LazyCell::force(&*&raw const trivial__21);
-    std::cell::LazyCell::force(&*&raw const trivial__25);
-    std::cell::LazyCell::force(&*&raw const trivial__28);
-    std::cell::LazyCell::force(&*&raw const trivial__31);
-    std::cell::LazyCell::force(&*&raw const trivial__34);
-    std::cell::LazyCell::force(&*&raw const cpp2rust_is_trivial_optional_19);
-    std::cell::LazyCell::force(&*&raw const cpp2rust_is_trivial_optional_22);
-    std::cell::LazyCell::force(&*&raw const cpp2rust_is_trivial_optional_26);
-    std::cell::LazyCell::force(&*&raw const cpp2rust_is_trivial_optional_29);
-    std::cell::LazyCell::force(&*&raw const cpp2rust_is_trivial_optional_32);
-    std::cell::LazyCell::force(&*&raw const cpp2rust_is_trivial_optional_35);
+    std::cell::LazyCell::force(&*&raw const nullopt_14);
+    std::cell::LazyCell::force(&*&raw const trivial__16);
+    std::cell::LazyCell::force(&*&raw const trivial__19);
+    std::cell::LazyCell::force(&*&raw const trivial__23);
+    std::cell::LazyCell::force(&*&raw const trivial__26);
+    std::cell::LazyCell::force(&*&raw const trivial__29);
+    std::cell::LazyCell::force(&*&raw const trivial__32);
+    std::cell::LazyCell::force(&*&raw const cpp2rust_is_trivial_optional_17);
+    std::cell::LazyCell::force(&*&raw const cpp2rust_is_trivial_optional_20);
+    std::cell::LazyCell::force(&*&raw const cpp2rust_is_trivial_optional_24);
+    std::cell::LazyCell::force(&*&raw const cpp2rust_is_trivial_optional_27);
+    std::cell::LazyCell::force(&*&raw const cpp2rust_is_trivial_optional_30);
+    std::cell::LazyCell::force(&*&raw const cpp2rust_is_trivial_optional_33);
 }

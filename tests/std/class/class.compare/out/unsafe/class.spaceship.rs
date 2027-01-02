@@ -7,10 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub static mut disable_sized_range_1: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -63,7 +59,7 @@ impl p1_memberwise_in_declaration_order_Date {
             && ((((*this).month) == ((*_a0).month)) && (((*this).day) == ((*_a0).day)));
     }
 }
-pub unsafe fn test_2() {
+pub unsafe fn test_0() {
     let mut earlier: p1_memberwise_in_declaration_order_Date =
         p1_memberwise_in_declaration_order_Date {
             year: 2020,
@@ -185,7 +181,7 @@ impl p2_common_comparison_category_Reading {
         return (((*this).sensor) == ((*_a0).sensor)) && (((*this).value) == ((*_a0).value));
     }
 }
-pub unsafe fn test_3() {
+pub unsafe fn test_1() {
     let mut low: p2_common_comparison_category_Reading = p2_common_comparison_category_Reading {
         sensor: 1,
         value: 0.5_f64,
@@ -247,7 +243,7 @@ impl weak_ordering_from_user_operator_Fraction {
         )));
     }
 }
-pub unsafe fn test_4() {
+pub unsafe fn test_2() {
     let mut half: weak_ordering_from_user_operator_Fraction =
         weak_ordering_from_user_operator_Fraction {
             numerator: 1,
@@ -354,7 +350,7 @@ impl partial_ordering_from_user_operator_Interval {
         return libcc2rs::PARTIAL_ORDERING_UNORDERED;
     }
 }
-pub unsafe fn test_5() {
+pub unsafe fn test_3() {
     let mut early: partial_ordering_from_user_operator_Interval =
         partial_ordering_from_user_operator_Interval { low: 1, high: 3 };
     let mut late: partial_ordering_from_user_operator_Interval =
@@ -424,10 +420,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
+    test_0();
+    test_1();
     test_2();
     test_3();
-    test_4();
-    test_5();
     return 0;
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -443,9 +439,4 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         )));
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const disable_sized_range_1);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

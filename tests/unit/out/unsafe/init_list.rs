@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn f_1(list: ParameterObject<CxxInitializerList<i32>>) {
+pub unsafe fn f_0(list: ParameterObject<CxxInitializerList<i32>>) {
     let list = list.as_ptr() as *mut CxxInitializerList<i32>;
 }
 #[repr(C)]
@@ -43,7 +41,7 @@ impl Holder {
         (&raw mut (*this).p).write(Pair { a: 0, b: 0 });
     }
 }
-pub unsafe fn sum_2(p: LvalueRef<Const<Pair>>) -> i32 {
+pub unsafe fn sum_1(p: LvalueRef<Const<Pair>>) -> i32 {
     let p = p.as_ptr() as *const Pair;
     return ((*p).a) + ((*p).b);
 }
@@ -92,14 +90,14 @@ unsafe fn main_0() -> i32 {
                 __tmp_0 =
                     CxxInitializerList::new(temporary!(__tmp_1 = [1, 2, 3, 4,]) as *const i32, 4)
             );
-            f_1(ParameterObject::bind(&mut __tmp_0))
+            f_0(ParameterObject::bind(&mut __tmp_0))
         }
     };
     let mut p: Pair = Pair { a: 1, b: 2 };
     object!(h, Holder::constructor_1());
     Holder::operator_assign_1(LvalueRef::bind(&raw mut h), RvalueRef::bind(&mut p));
     assert!(((h.p.a) == (1)) && ((h.p.b) == (2)));
-    assert!((sum_2(LvalueRef::bind(&p),)) == (3));
+    assert!((sum_1(LvalueRef::bind(&p),)) == (3));
     let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];
     {
         let mut i: i32 = 0;
@@ -112,8 +110,4 @@ unsafe fn main_0() -> i32 {
     }
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

@@ -196,10 +196,6 @@ impl std_bad_alloc {
         field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
     }
 }
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -274,7 +270,7 @@ impl Destructible for std_unique_ptr_Mem__std_default_delete_Mem__ {
         field!(field!(this, data_), pointer_).write(Ptr::<Mem>::null());
     }
 }
-pub fn make_unique_1(__return: Ptr<std_unique_ptr_Mem__std_default_delete_Mem__>) {
+pub fn make_unique_0(__return: Ptr<std_unique_ptr_Mem__std_default_delete_Mem__>) {
     std_unique_ptr_Mem__std_default_delete_Mem__::constructor_3_1(__return.clone(), {
         let __p = Ptr::alloc(<Mem as ZeroInitialization>::zero_init());
         Mem::constructor_1(__p.clone());
@@ -711,14 +707,40 @@ impl Ag2 {
         });
     }
 }
-pub fn f_3(_a0: ParameterObject<X>, _a1: ParameterObject<X>) {
+pub fn f_2(_a0: ParameterObject<X>, _a1: ParameterObject<X>) {
     let _a0 = _a0.as_pointer();
     let _a1 = _a1.as_pointer();
 }
-pub fn g_4(_a0: LvalueRef<Const<X>>, _a1: LvalueRef<Const<X>>) -> i32 {
+pub fn g_3(_a0: LvalueRef<Const<X>>, _a1: LvalueRef<Const<X>>) -> i32 {
     let _a0 = _a0.const_cast();
     let _a1 = _a1.const_cast();
     return 0;
+}
+pub fn t_4(f: FnPtr<fn()>) {
+    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
+    match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
+        {
+            (*f.borrow()).call()
+        };
+        printf!(b"ok\n");
+        ::libcc2rs::Flow::Next
+    }) {
+        Ok(::libcc2rs::Flow::Next) => {}
+        Err(__caught) => {
+            if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
+                let mut i: i32 = __thrown.read();
+                printf!(b"| %d\n", i);
+            } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
+                let e: Ptr<std_exception> = (__thrown).clone();
+                printf!(b"| %s\n", {
+                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
+                });
+            } else {
+                unreachable!()
+            }
+        }
+        _ => unreachable!(),
+    };
 }
 pub fn t_5(f: FnPtr<fn()>) {
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
@@ -1084,32 +1106,6 @@ pub fn t_18(f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub fn t_19(f: FnPtr<fn()>) {
-    let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(f));
-    match ::libcc2rs::catch::<()>(&["i", "St9exception"], || {
-        {
-            (*f.borrow()).call()
-        };
-        printf!(b"ok\n");
-        ::libcc2rs::Flow::Next
-    }) {
-        Ok(::libcc2rs::Flow::Next) => {}
-        Err(__caught) => {
-            if let Some(__thrown) = __caught.get::<Ptr<i32>>("i") {
-                let mut i: i32 = __thrown.read();
-                printf!(b"| %d\n", i);
-            } else if let Some(__thrown) = __caught.get::<Ptr<std_exception>>("St9exception") {
-                let e: Ptr<std_exception> = (__thrown).clone();
-                printf!(b"| %s\n", {
-                    std_exception::what_virtual(LvalueRef::bind((e).clone()))
-                });
-            } else {
-                unreachable!()
-            }
-        }
-        _ => unreachable!(),
-    };
-}
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
@@ -1351,7 +1347,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     {
-        t_5(FnPtr::<fn()>::new(|| {
+        t_4(FnPtr::<fn()>::new(|| {
             let a: Value<Box<[X]>> = Rc::new(RefCell::new(
                 (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
             ));
@@ -1373,7 +1369,7 @@ fn main_0() -> i32 {
         }))
     };
     {
-        t_6(FnPtr::<fn()>::new(|| {
+        t_5(FnPtr::<fn()>::new(|| {
             let a: Value<Box<[Box<[X]>]>> = Rc::new(RefCell::new(
                 (0..2)
                     .map(|_| (0..2).map(|_| ZeroInitialization::zero_init()).collect())
@@ -1421,7 +1417,7 @@ fn main_0() -> i32 {
         }))
     };
     {
-        t_7(FnPtr::<fn()>::new(|| {
+        t_6(FnPtr::<fn()>::new(|| {
             object!(a, Ag, |a| {
                 X::constructor_1(field_ptr!(a.clone(), a), 1);
                 let _unwind = ::libcc2rs::UnwindGuard::new({
@@ -1441,7 +1437,7 @@ fn main_0() -> i32 {
         }))
     };
     {
-        t_8(FnPtr::<fn()>::new(|| {
+        t_7(FnPtr::<fn()>::new(|| {
             object!(a, Ag2, |a| {
                 {
                     let mut _elements = ::libcc2rs::ElementsGuard::new({
@@ -1480,7 +1476,7 @@ fn main_0() -> i32 {
         }))
     };
     {
-        t_9(FnPtr::<fn()>::new(|| {
+        t_8(FnPtr::<fn()>::new(|| {
             object!(a, Ag2, |a| {
                 {
                     let mut _elements = ::libcc2rs::ElementsGuard::new({
@@ -1519,14 +1515,14 @@ fn main_0() -> i32 {
         }))
     };
     {
-        t_10(FnPtr::<fn()>::new(|| {
+        t_9(FnPtr::<fn()>::new(|| {
             {
                 temporary!(__tmp_4: Value<X > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_5: Value<X > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
                     temporary!(__tmp_4, X::constructor_1(__tmp_4.as_pointer(), 1));
                     temporary!(__tmp_5, X::constructor_1(__tmp_5.as_pointer(), 2));
-                    f_3(
+                    f_2(
                         ParameterObject::bind(__tmp_4.as_pointer()),
                         ParameterObject::bind(__tmp_5.as_pointer()),
                     )
@@ -1535,14 +1531,14 @@ fn main_0() -> i32 {
         }))
     };
     {
-        t_11(FnPtr::<fn()>::new(|| {
+        t_10(FnPtr::<fn()>::new(|| {
             {
                 temporary!(__tmp_6: Value<X > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_7: Value<X > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
                     temporary!(__tmp_6, X::constructor_1(__tmp_6.as_pointer(), 1));
                     temporary!(__tmp_7, X::constructor_1(__tmp_7.as_pointer(), 3));
-                    g_4(
+                    g_3(
                         LvalueRef::bind(__tmp_6.as_pointer()),
                         LvalueRef::bind(__tmp_7.as_pointer()),
                     )
@@ -1551,7 +1547,7 @@ fn main_0() -> i32 {
         }))
     };
     {
-        t_12(FnPtr::<fn()>::new(|| {
+        t_11(FnPtr::<fn()>::new(|| {
             object!(x, X::constructor_1(5));
             let y: Value<Box<[X]>> = Rc::new(RefCell::new(
                 (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
@@ -1575,22 +1571,22 @@ fn main_0() -> i32 {
         }))
     };
     {
-        t_13(FnPtr::<fn()>::new(|| {
+        t_12(FnPtr::<fn()>::new(|| {
             object!(m, Mem::constructor_1());
         }))
     };
     {
-        t_14(FnPtr::<fn()>::new(|| {
+        t_13(FnPtr::<fn()>::new(|| {
             object!(d, Dt::constructor_1());
         }))
     };
     {
-        t_15(FnPtr::<fn()>::new(|| {
+        t_14(FnPtr::<fn()>::new(|| {
             object!(d, Dm::constructor_1());
         }))
     };
     {
-        t_16(FnPtr::<fn()>::new(|| {
+        t_15(FnPtr::<fn()>::new(|| {
             let mut p: Ptr<X> = Ptr::alloc_array({
                 let __v: Value<Box<[X]>> = Rc::new(RefCell::new(
                     (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
@@ -1627,17 +1623,17 @@ fn main_0() -> i32 {
         }))
     };
     {
-        t_17(FnPtr::<fn()>::new(|| {
+        t_16(FnPtr::<fn()>::new(|| {
             object!(p, std_unique_ptr_Mem__std_default_delete_Mem__, |p| ({
-                make_unique_1(p.clone())
+                make_unique_0(p.clone())
             }));
         }))
     };
     {
-        t_18(FnPtr::<fn()>::new(|| {
+        t_17(FnPtr::<fn()>::new(|| {
             object!(v, CxxVector<X>, |v| CxxVector::construct(v.clone(), ()));
             {
-                throwing_vector_reserve_20(LvalueRef::bind(v.as_pointer()), 4_usize)
+                throwing_vector_reserve_19(LvalueRef::bind(v.as_pointer()), 4_usize)
             };
             CxxVector::emplace_back(
                 (v.as_pointer()).bind_lvalue(),
@@ -1660,7 +1656,7 @@ fn main_0() -> i32 {
         }))
     };
     {
-        t_19({
+        t_18({
             FnPtr::<fn()>::new(|| {
                 object!(x, X::constructor_1(5));
                 let l: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
@@ -1684,7 +1680,7 @@ fn main_0() -> i32 {
     };
     return 0;
 }
-pub fn throwing___throw_length_error_21(mut what: Ptr<i8>) {
+pub fn throwing___throw_length_error_20(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_length_error as ZeroInitialization>::zero_init());
@@ -1703,7 +1699,7 @@ pub fn throwing___throw_length_error_21(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_bad_alloc_22() {
+pub fn throwing___throw_bad_alloc_21() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
@@ -1719,21 +1715,21 @@ pub fn throwing___throw_bad_alloc_22() {
         ],
     );
 }
-pub fn check_memory_of_vector_23(mut n: usize) {
+pub fn check_memory_of_vector_22(mut n: usize) {
     if n > (((1_usize << 47) as u64).wrapping_div(4usize as u64) as usize) {
         {
-            throwing___throw_bad_alloc_22()
+            throwing___throw_bad_alloc_21()
         };
     }
 }
-pub fn throwing_vector_reserve_20(self_: LvalueRef<CxxVector<X>>, mut n: usize) {
+pub fn throwing_vector_reserve_19(self_: LvalueRef<CxxVector<X>>, mut n: usize) {
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).max_size() }) {
         {
-            throwing___throw_length_error_21(Ptr::<i8>::from_string_literal(b"vector::reserve"))
+            throwing___throw_length_error_20(Ptr::<i8>::from_string_literal(b"vector::reserve"))
         };
     }
-    ({ check_memory_of_vector_23(n) });
+    ({ check_memory_of_vector_22(n) });
     CxxVector::reserve(((self_).clone()).bind_lvalue(), n);
 }
 pub struct OrphanRuleMarker;
@@ -1767,24 +1763,9 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for X {
         X::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_Mem__std_default_delete_Mem__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_Mem__std_default_delete_Mem__::move_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

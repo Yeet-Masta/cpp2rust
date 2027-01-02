@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -29,13 +25,13 @@ fn main_0() -> i32 {
     printf!(
         b"%d %d\n",
         (libcc2rs::is_lt({
-            __normal_iterator_operator_Spaceship_1(
+            __normal_iterator_operator_Spaceship_0(
                 LvalueRef::bind(a.as_pointer()),
                 LvalueRef::bind(b.as_pointer()),
             )
         })) as i32,
         (libcc2rs::is_gt({
-            __normal_iterator_operator_Spaceship_1(
+            __normal_iterator_operator_Spaceship_0(
                 LvalueRef::bind(b.as_pointer()),
                 LvalueRef::bind(a.as_pointer()),
             )
@@ -43,7 +39,7 @@ fn main_0() -> i32 {
     );
     0
 }
-pub fn __normal_iterator_operator_Spaceship_1(
+pub fn __normal_iterator_operator_Spaceship_0(
     a: LvalueRef<Const<RandomAccessIterator<i32>>>,
     b: LvalueRef<Const<RandomAccessIterator<i32>>>,
 ) -> libcc2rs::StrongOrdering {
@@ -62,19 +58,4 @@ pub fn __normal_iterator_operator_Spaceship_1(
         &(0_isize),
     ));
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

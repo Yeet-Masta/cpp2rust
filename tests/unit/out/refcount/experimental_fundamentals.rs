@@ -6,11 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn make_array_1(
+pub fn make_array_0(
     __return: Ptr<Box<[i32]>>,
     t__0: RvalueRef<i32>,
     t__1: RvalueRef<i32>,
@@ -22,7 +18,7 @@ pub fn make_array_1(
     __return.write(Box::<[i32]>::from([t__0.read(), t__1.read(), t__2.read()]));
     return;
 }
-pub fn gcd_2(mut m: i32, mut n: i32) -> i32 {
+pub fn gcd_1(mut m: i32, mut n: i32) -> i32 {
     const _: () = assert!(true, "is_integral<M>::value && is_integral<N>::value");;
     const _: () = assert!(
         true,
@@ -37,17 +33,17 @@ pub fn gcd_2(mut m: i32, mut n: i32) -> i32 {
     }
     return a;
 }
-pub fn lcm_3(mut m: i32, mut n: i32) -> i32 {
+pub fn lcm_2(mut m: i32, mut n: i32) -> i32 {
     if (m == 0) || (n == 0) {
         return 0;
     }
-    let mut product: i32 = ((m as i32) / ({ gcd_2(m, n) })) * n;
+    let mut product: i32 = ((m as i32) / ({ gcd_1(m, n) })) * n;
     return if product < 0 { -product } else { product };
 }
 impl std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {
     pub fn constructor_2_1(this: Ptr<Self>, t_: RvalueRef<Vec<i8>>) {
         let t_ = t_.as_pointer();
-        std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::constructor_3_1(field_ptr!(this, __base), in_place_4 .with(|rc| *rc.borrow()) , RvalueRef::bind((t_ ).clone() )) ;
+        std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::constructor_3_1(field_ptr!(this, __base), in_place_3 .with(|rc| *rc.borrow()) , RvalueRef::bind((t_ ).clone() )) ;
     }
 }
 #[derive(TypeTraits)]
@@ -132,7 +128,7 @@ impl std_experimental_optional_std_basic_string_char__std_char_traits_char___std
 #[byte_size(1)]
 pub struct std_experimental_in_place_t {}
 thread_local!(
-    pub static in_place_4: Value<std_experimental_in_place_t> =
+    pub static in_place_3: Value<std_experimental_in_place_t> =
         Rc::new(RefCell::new(<std_experimental_in_place_t>::default()));
 );
 pub type std_experimental_nullopt_t__Construct = i32;
@@ -147,7 +143,7 @@ impl std_experimental_nullopt_t {
     pub fn constructor_1(this: Ptr<Self>, mut _a0: std_experimental_nullopt_t__Construct) {}
 }
 thread_local!(
-    pub static nullopt_7: Value<std_experimental_nullopt_t> = Rc::new(RefCell::new({
+    pub static nullopt_6: Value<std_experimental_nullopt_t> = Rc::new(RefCell::new({
         let __v: Value<std_experimental_nullopt_t> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_experimental_nullopt_t::constructor_1(
@@ -157,7 +153,7 @@ thread_local!(
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }));
 );
-impl std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ { pub  fn constructor_3_1(this: Ptr<Self>, mut _a0: std_experimental_in_place_t , args_: RvalueRef<Vec<i8> >, ) { let args_ = args_.as_pointer(); field!(this, anon_5).write({ let __u: Value<anon_5> = Rc::new(RefCell::new(<anon_5 as ZeroInitialization>::zero_init())); anon_5::_M_payload(__u.as_pointer()).write( args_.with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ); Rc::try_unwrap(__u).ok().unwrap().into_inner() } ); field!(this, _M_engaged).write(true ); } }
+impl std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ { pub  fn constructor_3_1(this: Ptr<Self>, mut _a0: std_experimental_in_place_t , args_: RvalueRef<Vec<i8> >, ) { let args_ = args_.as_pointer(); field!(this, anon_4).write({ let __u: Value<anon_4> = Rc::new(RefCell::new(<anon_4 as ZeroInitialization>::zero_init())); anon_4::_M_payload(__u.as_pointer()).write( args_.with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ); Rc::try_unwrap(__u).ok().unwrap().into_inner() } ); field!(this, _M_engaged).write(true ); } }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -166,7 +162,7 @@ impl std_experimental__Optional_base_std_basic_string_char__std_char_traits_char
 pub struct std_experimental__Optional_base_std_basic_string_char____Empty_byte {}
 #[derive(TypeTraits, CppRecord, Destructible)]
 #[byte_size(32)]
-pub struct anon_5 {
+pub struct anon_4 {
     #[offset(0)]
     #[byte_size(32)]
     #[array_len(32)]
@@ -176,7 +172,7 @@ pub struct anon_5 {
     #[byte_size(32)]
     pub _M_payload: Vec<i8>,
 }
-impl anon_5 {
+impl anon_4 {
     pub fn _M_empty(
         this: Ptr<Self>,
     ) -> Ptr<std_experimental__Optional_base_std_basic_string_char____Empty_byte> {
@@ -186,9 +182,9 @@ impl anon_5 {
         field_ptr!(this, _M_payload)
     }
 }
-impl Default for anon_5 {
+impl Default for anon_4 {
     fn default() -> Self {
-        <anon_5 as ZeroInitialization>::zero_init()
+        <anon_4 as ZeroInitialization>::zero_init()
     }
 }
 #[derive(TypeTraits)]
@@ -200,22 +196,22 @@ pub struct std_experimental__Optional_base_std_basic_string_char__std_char_trait
 {
     #[offset(0)]
     #[byte_size(32)]
-    anon_5: anon_5,
+    anon_4: anon_4,
     #[offset(32)]
     _M_engaged: bool,
 }
-impl std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ { pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, anon_5).write({ let __u: Value<anon_5> = Rc::new(RefCell::new(<anon_5 as ZeroInitialization>::zero_init())); anon_5::_M_empty(__u.as_pointer()).write( <std_experimental__Optional_base_std_basic_string_char____Empty_byte >::default() ); Rc::try_unwrap(__u).ok().unwrap().into_inner() } ); field!(this, _M_engaged).write(false ); } pub  fn constructor_5(this: Ptr<Self>, other_: LvalueRef<Const<std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ >>, ) { let other_ = other_.const_cast(); field!(this, anon_5).write(<anon_5 >::default() ); field!(this, _M_engaged).write(false ); if field!(other_, _M_engaged).read() {   { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_construct_13_const_class_std_basic_string_char__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (  { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_get_12 ( LvalueRef::bind((other_ ).clone()) , ) }   ).const_cast() ) , ) }   ;
-} } pub  fn constructor_6(this: Ptr<Self>, other_: RvalueRef<std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ >, ) { let other_ = other_.as_pointer(); field!(this, anon_5).write(<anon_5 >::default() ); field!(this, _M_engaged).write(false ); if field!(other_, _M_engaged).read() {   { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_construct_13_class_std_basic_string_char_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (  { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_get_11 ( LvalueRef::bind((other_ ).clone()) , ) }   ).as_pointer() ) , ) }   ;
+impl std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ { pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, anon_4).write({ let __u: Value<anon_4> = Rc::new(RefCell::new(<anon_4 as ZeroInitialization>::zero_init())); anon_4::_M_empty(__u.as_pointer()).write( <std_experimental__Optional_base_std_basic_string_char____Empty_byte >::default() ); Rc::try_unwrap(__u).ok().unwrap().into_inner() } ); field!(this, _M_engaged).write(false ); } pub  fn constructor_5(this: Ptr<Self>, other_: LvalueRef<Const<std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ >>, ) { let other_ = other_.const_cast(); field!(this, anon_4).write(<anon_4 >::default() ); field!(this, _M_engaged).write(false ); if field!(other_, _M_engaged).read() {   { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_construct_13_const_class_std_basic_string_char__ref ( LvalueRef::bind(this.clone()) , LvalueRef ::bind ( (  { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_get_12 ( LvalueRef::bind((other_ ).clone()) , ) }   ).const_cast() ) , ) }   ;
+} } pub  fn constructor_6(this: Ptr<Self>, other_: RvalueRef<std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ >, ) { let other_ = other_.as_pointer(); field!(this, anon_4).write(<anon_4 >::default() ); field!(this, _M_engaged).write(false ); if field!(other_, _M_engaged).read() {   { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_construct_13_class_std_basic_string_char_ ( LvalueRef::bind(this.clone()) , RvalueRef ::bind ( (  { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_get_11 ( LvalueRef::bind((other_ ).clone()) , ) }   ).as_pointer() ) , ) }   ;
 } } fn _M_is_engaged ( this: LvalueRef<Const<Self>> , ) -> bool { let this = this.const_cast(); return field!(this , _M_engaged).read() ;
-} fn _M_get_11 ( this: LvalueRef<Self> , ) -> LvalueRef<Vec<i8> > { let this = this.as_pointer(); return LvalueRef ::bind ( (anon_5::_M_payload(field_ptr!(this , anon_5) ) ).clone() ) ;
-} fn _M_get_12 ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<Vec<i8> >> { let this = this.const_cast(); return LvalueRef ::bind ( (anon_5::_M_payload(field_ptr!(this , anon_5) ) ).clone() ) ;
+} fn _M_get_11 ( this: LvalueRef<Self> , ) -> LvalueRef<Vec<i8> > { let this = this.as_pointer(); return LvalueRef ::bind ( (anon_4::_M_payload(field_ptr!(this , anon_4) ) ).clone() ) ;
+} fn _M_get_12 ( this: LvalueRef<Const<Self>> , ) -> LvalueRef<Const<Vec<i8> >> { let this = this.const_cast(); return LvalueRef ::bind ( (anon_4::_M_payload(field_ptr!(this , anon_4) ) ).clone() ) ;
 } fn _M_destruct ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); field!(this , _M_engaged) .write( false ) ;
-Destructible::destroy(ReferenceBinding::bind_lvalue((anon_5::_M_payload(field_ptr!(this , anon_5) ) ).clone())) ;
+Destructible::destroy(ReferenceBinding::bind_lvalue((anon_4::_M_payload(field_ptr!(this , anon_4) ) ).clone())) ;
 } fn _M_reset ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if field!(this , _M_engaged).read() {   { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_destruct ( LvalueRef::bind(this.clone()) , ) }   ;
-} } fn _M_construct_13_const_class_std_basic_string_char__ref ( this: LvalueRef<Self> , args_: LvalueRef<Const<Vec<i8> >>, ) { let this = this.as_pointer(); let args_ = args_.const_cast(); { let __p = (( (anon_5::_M_payload(field_ptr!(this , anon_5) ) ).clone()  ).to_any() ).reinterpret_cast::<Vec<i8> >(); (__p.clone()).write({ (  *args_.upgrade().deref()    ).clone()  }) ;
+} } fn _M_construct_13_const_class_std_basic_string_char__ref ( this: LvalueRef<Self> , args_: LvalueRef<Const<Vec<i8> >>, ) { let this = this.as_pointer(); let args_ = args_.const_cast(); { let __p = (( (anon_4::_M_payload(field_ptr!(this , anon_4) ) ).clone()  ).to_any() ).reinterpret_cast::<Vec<i8> >(); (__p.clone()).write({ (  *args_.upgrade().deref()    ).clone()  }) ;
 __p } ;
 field!(this , _M_engaged) .write( true ) ;
-} fn _M_construct_13_class_std_basic_string_char_ ( this: LvalueRef<Self> , args_: RvalueRef<Vec<i8> >, ) { let this = this.as_pointer(); let args_ = args_.as_pointer(); { let __p = (( (anon_5::_M_payload(field_ptr!(this , anon_5) ) ).clone()  ).to_any() ).reinterpret_cast::<Vec<i8> >(); (__p.clone()).write(args_.with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
+} fn _M_construct_13_class_std_basic_string_char_ ( this: LvalueRef<Self> , args_: RvalueRef<Vec<i8> >, ) { let this = this.as_pointer(); let args_ = args_.as_pointer(); { let __p = (( (anon_4::_M_payload(field_ptr!(this , anon_4) ) ).clone()  ).to_any() ).reinterpret_cast::<Vec<i8> >(); (__p.clone()).write(args_.with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
 __p } ;
 field!(this , _M_engaged) .write( true ) ;
 } }
@@ -231,11 +227,11 @@ impl MoveAssignable for std_experimental__Optional_base_std_basic_string_char__s
 } else {   { std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::_M_reset ( LvalueRef::bind(this.clone()) , ) }   ;
 } } return LvalueRef ::bind ( (this ).clone() ) ;
 } }
-impl Destructible for std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if field!(this , _M_engaged).read() { Destructible::destroy(ReferenceBinding::bind_lvalue((anon_5::_M_payload(field_ptr!(this , anon_5) ) ).clone())) ;
-} Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_5)));
+impl Destructible for std_experimental__Optional_base_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ { fn destroy ( this: LvalueRef<Self> , ) { let this = this.as_pointer(); if field!(this , _M_engaged).read() { Destructible::destroy(ReferenceBinding::bind_lvalue((anon_4::_M_payload(field_ptr!(this , anon_4) ) ).clone())) ;
+} Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, anon_4)));
 } }
 impl std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ {}
-pub fn operator_eq_8(
+pub fn operator_eq_7(
     lhs_: LvalueRef<Const<std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ >>,
     rhs_: LvalueRef<Const<std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ >>,
 ) -> bool {
@@ -243,14 +239,14 @@ pub fn operator_eq_8(
     let rhs_ = rhs_.const_cast();
     return (  {   ( { std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::to_bool ( LvalueRef::bind((lhs_ ).clone()) , ) } ) as i32    } == {   ( { std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::to_bool ( LvalueRef::bind((rhs_ ).clone()) , ) } ) as i32    }  ) && (   ( ! (   { std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___::to_bool ( LvalueRef::bind((lhs_ ).clone()) , ) }   ) ) || ( (&(*(  { std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_17 ( LvalueRef::bind((lhs_ ).clone()) , ) }   ).const_cast().upgrade().deref()) ) == (&(*(  { std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_deref_17 ( LvalueRef::bind((rhs_ ).clone()) , ) }   ).const_cast().upgrade().deref()) ) )   ) ;
 }
-pub fn operator_ne_9(
+pub fn operator_ne_8(
     lhs_: LvalueRef<Const<std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ >>,
     rhs_: LvalueRef<Const<std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ >>,
 ) -> bool {
     let lhs_ = lhs_.const_cast();
     let rhs_ = rhs_.const_cast();
     return !({
-        operator_eq_8(
+        operator_eq_7(
             LvalueRef::bind((lhs_).clone()),
             LvalueRef::bind((rhs_).clone()),
         )
@@ -558,7 +554,7 @@ impl MoveAssignable for std_unique_ptr_S__std_default_delete_S__ {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn make_unique_10(__return: Ptr<std_unique_ptr_S__std_default_delete_S__>) {
+pub fn make_unique_9(__return: Ptr<std_unique_ptr_S__std_default_delete_S__>) {
     std_unique_ptr_S__std_default_delete_S__::constructor_3_2(
         __return.clone(),
         Ptr::alloc(<S>::default()),
@@ -654,7 +650,7 @@ fn main_0() -> i32 {
         {
             let mut __tmp_12 = {
                 {
-                    operator_eq_8(
+                    operator_eq_7(
                         LvalueRef::bind(o.as_pointer()),
                         LvalueRef::bind(p.as_pointer()),
                     )
@@ -666,13 +662,13 @@ fn main_0() -> i32 {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
         }
     };
-    std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_8 ( LvalueRef::bind(p .as_pointer() ) , nullopt_7 .with(|rc| *rc.borrow()) , ) ;
+    std_experimental_optional_std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_8 ( LvalueRef::bind(p .as_pointer() ) , nullopt_6 .with(|rc| *rc.borrow()) , ) ;
     {
         match (
             {
                 let mut __tmp_14 = {
                     {
-                        operator_ne_9(
+                        operator_ne_8(
                             LvalueRef::bind(o.as_pointer()),
                             LvalueRef::bind(p.as_pointer()),
                         )
@@ -703,7 +699,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_16 = Rc::new(RefCell::new(1)));
             temporary!(__tmp_17 = Rc::new(RefCell::new(2)));
             temporary!(__tmp_18 = Rc::new(RefCell::new(3)));
-            make_array_1(
+            make_array_0(
                 a.clone(),
                 RvalueRef::bind(__tmp_16.as_pointer()),
                 RvalueRef::bind(__tmp_17.as_pointer()),
@@ -728,13 +724,13 @@ fn main_0() -> i32 {
                 },
             ) {
                 (__tmp_20,) => {
-                    __tmp_20.with_mut(|__v: &mut Stream| __v.put({ gcd_2(12, 18) }));
+                    __tmp_20.with_mut(|__v: &mut Stream| __v.put({ gcd_1(12, 18) }));
                     (__tmp_20).clone()
                 }
             },
         ) {
             (__tmp_19,) => {
-                __tmp_19.with_mut(|__v: &mut Stream| __v.put({ lcm_3(4, 6) }));
+                __tmp_19.with_mut(|__v: &mut Stream| __v.put({ lcm_2(4, 6) }));
             }
         };
         {
@@ -746,7 +742,7 @@ fn main_0() -> i32 {
         std_experimental_propagate_const_std_unique_ptr_S__std_default_delete_S___,
         |q| {
             temporary!(__tmp_23: Value<std_unique_ptr_S__std_default_delete_S__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            std_experimental_propagate_const_std_unique_ptr_S__std_default_delete_S___::constructor_6_1(q.clone(), RvalueRef::bind(temporary!(__tmp_23,   { make_unique_10 ( __tmp_23.as_pointer() , ) }   ) ))
+            std_experimental_propagate_const_std_unique_ptr_S__std_default_delete_S___::constructor_6_1(q.clone(), RvalueRef::bind(temporary!(__tmp_23,   { make_unique_9 ( __tmp_23.as_pointer() , ) }   ) ))
         }
     );
     let cq: Ptr<std_experimental_propagate_const_std_unique_ptr_S__std_default_delete_S___> =
@@ -816,21 +812,7 @@ libcc2rs::foreign_struct!(std___and__std___not__std_is_same_std_basic_string_cha
 pub struct std___and__std_is_copy_constructible_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_is_convertible_const_char__ref_arr5arr__std_basic_string_char__std_char_traits_char___std_allocator_char____
 {}
 libcc2rs::foreign_struct!(std___and__std_is_copy_constructible_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_is_convertible_const_char__ref_arr5arr__std_basic_string_char__std_char_traits_char___std_allocator_char____);
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = in_place_4.with(|_| ());
-    let _ = nullopt_7.with(|_| ());
+    let _ = in_place_3.with(|_| ());
+    let _ = nullopt_6.with(|_| ());
 }

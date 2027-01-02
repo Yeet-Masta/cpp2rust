@@ -6,11 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn mk_1(c: LvalueRef<FnPtr<fn(i32, i32) -> bool>>) -> FnPtr<Generic> {
+pub fn mk_0(c: LvalueRef<FnPtr<fn(i32, i32) -> bool>>) -> FnPtr<Generic> {
     let c = c.as_pointer();
     return lambda!(
         Generic,
@@ -59,7 +55,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_0 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_1 = Rc::new(RefCell::new((v).end())));
-            sort_2(
+            sort_1(
                 ParameterObject::bind(__tmp_0.as_pointer()),
                 ParameterObject::bind(__tmp_1.as_pointer()),
                 lambda!(Generic, {}, |mut a: i32, mut b: i32| -> bool {
@@ -75,7 +71,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_2 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_3 = Rc::new(RefCell::new((v).end())));
-            sort_3(
+            sort_2(
                 ParameterObject::bind(__tmp_2.as_pointer()),
                 ParameterObject::bind(__tmp_3.as_pointer()),
                 lambda!(
@@ -120,17 +116,17 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_4 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_5 = Rc::new(RefCell::new((v).end())));
-            sort_4(
+            sort_3(
                 ParameterObject::bind(__tmp_4.as_pointer()),
                 ParameterObject::bind(__tmp_5.as_pointer()),
-                { mk_1(LvalueRef::bind(less.as_pointer())) },
+                { mk_0(LvalueRef::bind(less.as_pointer())) },
             )
         }
     };
     printf!(b"%d\n", (v).element(0_usize).read());
     0
 }
-pub fn sort_2(
+pub fn sort_1(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     comp: FnPtr<Generic>,
@@ -156,7 +152,7 @@ pub fn sort_2(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            stable_sort_generic_5(
+            stable_sort_generic_4(
                 ParameterObject::bind(__tmp_6.as_pointer()),
                 ParameterObject::bind(__tmp_7.as_pointer()),
                 { (*comp.borrow()).copy_from() },
@@ -164,7 +160,7 @@ pub fn sort_2(
         }
     };
 }
-pub fn sort_3(
+pub fn sort_2(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     comp: FnPtr<Generic>,
@@ -190,7 +186,7 @@ pub fn sort_3(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            stable_sort_generic_6(
+            stable_sort_generic_5(
                 ParameterObject::bind(__tmp_8.as_pointer()),
                 ParameterObject::bind(__tmp_9.as_pointer()),
                 { (*comp.borrow()).copy_from() },
@@ -198,7 +194,7 @@ pub fn sort_3(
         }
     };
 }
-pub fn sort_4(
+pub fn sort_3(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     comp: FnPtr<Generic>,
@@ -224,7 +220,7 @@ pub fn sort_4(
                     (((last).clone()).bind_lvalue_const(),)
                 )
             );
-            stable_sort_generic_7(
+            stable_sort_generic_6(
                 ParameterObject::bind(__tmp_10.as_pointer()),
                 ParameterObject::bind(__tmp_11.as_pointer()),
                 { (*comp.borrow()).copy_from() },
@@ -232,7 +228,7 @@ pub fn sort_4(
         }
     };
 }
-pub fn stable_sort_generic_5(
+pub fn stable_sort_generic_4(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     comp: FnPtr<Generic>,
@@ -279,7 +275,7 @@ pub fn stable_sort_generic_5(
         )
     };
 }
-pub fn stable_sort_generic_6(
+pub fn stable_sort_generic_5(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     comp: FnPtr<Generic>,
@@ -326,7 +322,7 @@ pub fn stable_sort_generic_6(
         )
     };
 }
-pub fn stable_sort_generic_7(
+pub fn stable_sort_generic_6(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
     comp: FnPtr<Generic>,
@@ -373,19 +369,4 @@ pub fn stable_sort_generic_7(
         )
     };
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

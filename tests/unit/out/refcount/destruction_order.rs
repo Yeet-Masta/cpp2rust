@@ -17,7 +17,7 @@ pub struct A {}
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(16)]
+#[byte_size(40)]
 pub struct B {
     #[offset(0)]
     #[byte_size(8)]
@@ -80,7 +80,7 @@ impl B {
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(16)]
+#[byte_size(40)]
 pub struct C {
     #[offset(0)]
     #[byte_size(8)]
@@ -143,7 +143,7 @@ impl C {
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(16)]
+#[byte_size(40)]
 pub struct D {
     #[offset(0)]
     #[byte_size(8)]
@@ -206,7 +206,7 @@ impl D {
 #[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[byte_size(64)]
+#[byte_size(160)]
 pub struct E {
     #[offset(0)]
     #[byte_size(8)]
@@ -217,13 +217,13 @@ pub struct E {
     #[byte_size(1)]
     pub __vbase: VirtualBase<A>,
     #[offset(16)]
-    #[byte_size(16)]
+    #[byte_size(40)]
     pub __base: B,
-    #[offset(32)]
-    #[byte_size(16)]
+    #[offset(56)]
+    #[byte_size(40)]
     pub __base_1: C,
-    #[offset(48)]
-    #[byte_size(16)]
+    #[offset(96)]
+    #[byte_size(40)]
     pub __base_2: D,
 }
 impl E {
@@ -1226,7 +1226,7 @@ fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<Throws>>("6Throws") {
-                let _noexcept = ::libcc2rs::NoExcept::new();
+                let _noexcept = ::libcc2rs::NoExcept::copying();
                 object!(
                     _copy,
                     Throws::constructor_2(LvalueRef::bind((__thrown).clone()))

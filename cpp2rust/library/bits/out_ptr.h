@@ -26,6 +26,10 @@ struct __smart_pointer<S, P, __void_t<typename S::pointer>> {
   typedef typename S::pointer type;
 };
 
+template <class T, class P> struct __smart_pointer<T *, P, void> {
+  typedef T *type;
+};
+
 // Sets a smart pointer to what a function stores in a pointer.
 template <class S, class P, class... Args> class out_ptr_t {
 public:

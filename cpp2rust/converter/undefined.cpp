@@ -88,7 +88,11 @@ void Converter::DeclareUndefined() {
   // Converting a declaration may note others.
   for (size_t i = 0; i < references_.size(); ++i) {
     auto *decl = references_[i];
-    if (!IsUserDefinedDecl(decl)) {
+    auto *constant = clang::dyn_cast<clang::VarDecl>(decl);
+    if (constant && !library_constants_.contains(constant)) {
+      constant = nullptr;
+    }
+    if (!constant && !IsUserDefinedDecl(decl)) {
       continue;
     }
     Undefined undefined;
@@ -103,6 +107,11 @@ void Converter::DeclareUndefined() {
       }
       key = ConvertUndefinedFunction(
           const_cast<clang::FunctionDecl *>(function), undefined.name);
+    } else if (constant) {
+      undefined.name = key = GetNamedDeclAsString(constant);
+      undefined.is_library_constant = true;
+      ScopedValue push(is_undefined_, true);
+      VisitVarDecl(const_cast<clang::VarDecl *>(constant));
     } else if (auto *var = clang::dyn_cast<clang::VarDecl>(decl);
                var && IsGlobalVar(var) &&
                var->hasDefinition(ctx_) == clang::VarDecl::DeclarationOnly &&
@@ -190,7 +199,10 @@ void Converter::EmitUndefined(std::string &out) {
   std::string definitions;
   for (const auto &[key, undefined] : undefined_) {
     if (words.contains(undefined.name)) {
-      llvm::errs() << "WARNING: no file of the program defines " << key << '\n';
+      if (!undefined.is_library_constant) {
+        llvm::errs() << "WARNING: no file of the program defines " << key
+                     << '\n';
+      }
       definitions += undefined.code + '\n';
     }
   }

@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -166,7 +164,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn operator_eq_1(
+pub unsafe fn operator_eq_0(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
@@ -189,7 +187,7 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return (*this).num;
     }
 }
-pub unsafe fn test_2() {
+pub unsafe fn test_1() {
     let mut ratios: [p38_insert_range_by_conversion_function_Ratio; 2] = [
         p38_insert_range_by_conversion_function_Ratio { num: 1 },
         p38_insert_range_by_conversion_function_Ratio { num: 2 },
@@ -234,7 +232,7 @@ impl p38_insert_range_best_conversion_function_Level {
         return ((*this).raw_ as i64) * (100_i64);
     }
 }
-pub unsafe fn test_3() {
+pub unsafe fn test_2() {
     let mut levels: [p38_insert_range_best_conversion_function_Level; 2] = [
         p38_insert_range_best_conversion_function_Level { raw_: 3 },
         p38_insert_range_best_conversion_function_Level { raw_: 4 },
@@ -261,7 +259,7 @@ pub unsafe fn test_3() {
     };
     assert!(((*(ints).element(0_usize)) == (3)) && ((*(ints).element(1_usize)) == (4)));
 }
-pub unsafe fn test_4() {
+pub unsafe fn test_3() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -311,7 +309,7 @@ pub unsafe fn test_4() {
             && ((*(v).element(3_usize)) == (9))
     );
 }
-pub unsafe fn test_5() {
+pub unsafe fn test_4() {
     object!(
         source,
         (std_unique_ptr_int__std_default_delete_int__, i32),
@@ -327,7 +325,7 @@ pub unsafe fn test_5() {
                     )
                 );
                 temporary!(__tmp_7 = 2);
-                pair_construct_6(
+                pair_construct_5(
                     source,
                     RvalueRef::bind(&mut __tmp_6),
                     RvalueRef::bind(&mut __tmp_7),
@@ -364,11 +362,11 @@ pub unsafe fn test_5() {
     );
     assert!({
         let _p: *const std_unique_ptr_int__std_default_delete_int__ = &(source).0;
-        operator_eq_1(LvalueRef::bind(_p), std::ptr::null_mut())
+        operator_eq_0(LvalueRef::bind(_p), std::ptr::null_mut())
     });
     assert!(((source).1) == (2));
 }
-pub unsafe fn test_7() {
+pub unsafe fn test_6() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -515,7 +513,7 @@ pub unsafe fn test_7() {
         )) && (((v).size()) == (1_usize))
     );
 }
-pub unsafe fn test_8() {
+pub unsafe fn test_7() {
     let mut src: [i32; 5] = [1, 2, 3, 4, 5];
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
@@ -632,7 +630,7 @@ impl IteratorTraits for p63_assign_input_iterators_Input {
     type Reference = LvalueRef<i32>;
     type IteratorCategory = InputIteratorTag;
 }
-pub unsafe fn test_9() {
+pub unsafe fn test_8() {
     let mut src: [i32; 5] = [1, 2, 3, 4, 5];
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
@@ -686,7 +684,7 @@ pub unsafe fn test_9() {
     );
     assert!((v).empty());
 }
-pub unsafe fn test_10() {
+pub unsafe fn test_9() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -741,7 +739,7 @@ impl CopyAssignable for p67_assign_fill_Element {
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn test_11() {
+pub unsafe fn test_10() {
     object!(v, CxxVector<p67_assign_fill_Element>, |v| {
         Constructor::construct(v, ())
     });
@@ -815,7 +813,7 @@ pub unsafe fn test_11() {
             && (((*(v).element(4_usize)).value) == (9))
     );
 }
-pub unsafe fn test_12() {
+pub unsafe fn test_11() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -826,7 +824,7 @@ pub unsafe fn test_12() {
     let first: *const i32 = &*(v).front();
     assert!(((*first) == (4)) && ((*(v).front()) == (*(v).element(0_usize))));
 }
-pub unsafe fn test_13() {
+pub unsafe fn test_12() {
     object!(
         source,
         (std_unique_ptr_int__std_default_delete_int__, i32),
@@ -842,7 +840,7 @@ pub unsafe fn test_13() {
                     )
                 );
                 temporary!(__tmp_25 = 2);
-                pair_construct_6(
+                pair_construct_5(
                     source,
                     RvalueRef::bind(&mut __tmp_24),
                     RvalueRef::bind(&mut __tmp_25),
@@ -865,7 +863,7 @@ pub unsafe fn test_13() {
     );
     assert!({
         let _p: *const std_unique_ptr_int__std_default_delete_int__ = &(source).0;
-        operator_eq_1(LvalueRef::bind(_p), std::ptr::null_mut())
+        operator_eq_0(LvalueRef::bind(_p), std::ptr::null_mut())
     });
     assert!(((source).1) == (2));
 }
@@ -876,20 +874,20 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
+    test_1();
     test_2();
     test_3();
     test_4();
-    test_5();
+    test_6();
     test_7();
     test_8();
     test_9();
     test_10();
     test_11();
     test_12();
-    test_13();
     return 0;
 }
-pub unsafe fn pair_construct_6(
+pub unsafe fn pair_construct_5(
     __return: *mut (std_unique_ptr_int__std_default_delete_int__, i32),
     first: RvalueRef<std_unique_ptr_int__std_default_delete_int__>,
     second: RvalueRef<i32>,
@@ -1013,8 +1011,4 @@ impl Constructor<(RvalueRef<Self>,)> for p63_assign_input_iterators_Input {
         __return.write(*args);
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

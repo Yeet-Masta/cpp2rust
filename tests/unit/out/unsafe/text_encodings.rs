@@ -19,8 +19,6 @@ pub struct __locale_struct {
     pub __ctype_toupper: *const i32,
     pub __names: [*const libc::c_char; 13],
 }
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -38,13 +36,9 @@ impl IteratorTraits for std_reverse_iterator_const_char_ptr_ {
     type Reference = LvalueRef<Const<libc::c_char>>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
-pub unsafe fn end_1(arr_: *const [std_text_encoding__Rep; 897]) -> *const std_text_encoding__Rep {
+pub unsafe fn end_0(arr_: *const [std_text_encoding__Rep; 897]) -> *const std_text_encoding__Rep {
     return (*arr_).as_ptr().offset((897_u64) as isize);
 }
-pub static mut disable_sized_range_2: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
-pub static mut enable_borrowed_range_3: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { true });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -179,15 +173,15 @@ impl std_ranges___access__Data {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub static mut begin_4: std::cell::LazyCell<std_ranges___access__Begin> =
+pub static mut begin_1: std::cell::LazyCell<std_ranges___access__Begin> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__Begin>::default() });
-pub static mut end_5: std::cell::LazyCell<std_ranges___access__End> =
+pub static mut end_2: std::cell::LazyCell<std_ranges___access__End> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__End>::default() });
-pub static mut size_6: std::cell::LazyCell<std_ranges___access__Size> =
+pub static mut size_3: std::cell::LazyCell<std_ranges___access__Size> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__Size>::default() });
-pub static mut empty_7: std::cell::LazyCell<std_ranges___access__Empty> =
+pub static mut empty_4: std::cell::LazyCell<std_ranges___access__Empty> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__Empty>::default() });
-pub static mut data_8: std::cell::LazyCell<std_ranges___access__Data> =
+pub static mut data_5: std::cell::LazyCell<std_ranges___access__Data> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__Data>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -213,9 +207,9 @@ pub struct std_ranges___access__CBegin {
 pub struct std_ranges___access__CEnd {
     __empty: EmptyObject,
 }
-pub static mut cbegin_9: std::cell::LazyCell<std_ranges___access__CBegin> =
+pub static mut cbegin_6: std::cell::LazyCell<std_ranges___access__CBegin> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__CBegin>::default() });
-pub static mut cend_10: std::cell::LazyCell<std_ranges___access__CEnd> =
+pub static mut cend_7: std::cell::LazyCell<std_ranges___access__CEnd> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___access__CEnd>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -225,7 +219,7 @@ pub static mut cend_10: std::cell::LazyCell<std_ranges___access__CEnd> =
 pub struct std_ranges___advance_fn {
     __empty: EmptyObject,
 }
-pub static mut advance_11: std::cell::LazyCell<std_ranges___advance_fn> =
+pub static mut advance_8: std::cell::LazyCell<std_ranges___advance_fn> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___advance_fn>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -235,7 +229,7 @@ pub static mut advance_11: std::cell::LazyCell<std_ranges___advance_fn> =
 pub struct std_ranges___prev_fn {
     __empty: EmptyObject,
 }
-pub static mut prev_12: std::cell::LazyCell<std_ranges___prev_fn> =
+pub static mut prev_9: std::cell::LazyCell<std_ranges___prev_fn> =
     std::cell::LazyCell::new(|| unsafe { <std_ranges___prev_fn>::default() });
 impl std_basic_string_view_char__std_char_traits_char__ {
     pub unsafe fn constructor_5_1(
@@ -254,7 +248,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         );
     }
 }
-pub static mut npos_13: std::cell::LazyCell<usize> =
+pub static mut npos_10: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -322,7 +316,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         {
             let _from: *const libc::c_char = from.data_;
             let _n: usize = from.size_;
-            char_traits_copy_14(to, _from, _n)
+            char_traits_copy_11(to, _from, _n)
         };
         return from.size_;
     }
@@ -362,14 +356,14 @@ impl std_basic_string_view_char__std_char_traits_char__ {
                     if {
                         let _a: *const libc::c_char = &(*(*this).data_.offset((i) as isize));
                         let _b: *const libc::c_char = &(*other.data_.offset((i) as isize));
-                        char_traits_lt_15(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        char_traits_lt_12(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     } {
                         return -1_i32;
                     }
                     if {
                         let _a: *const libc::c_char = &(*other.data_.offset((i) as isize));
                         let _b: *const libc::c_char = &(*(*this).data_.offset((i) as isize));
-                        char_traits_lt_15(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        char_traits_lt_12(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     } {
                         return 1;
                     }
@@ -395,7 +389,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         let this = this.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__;
         'loop_: while (pos) < ((*this).size_) {
             'for_body: {
-                if char_traits_eq_16(
+                if char_traits_eq_13(
                     LvalueRef::bind(&(*(*this).data_.offset((pos) as isize))),
                     LvalueRef::bind(&c),
                 ) {
@@ -412,7 +406,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
             temporary!(__tmp_0: libc::c_char = ZeroInitialization::zero_init());
             !({
                 temporary!(__tmp_0 = 0 as libc::c_char);
-                char_traits_eq_16(
+                char_traits_eq_13(
                     LvalueRef::bind(&(*chars.offset((n) as isize))),
                     LvalueRef::bind(&mut __tmp_0),
                 )
@@ -433,7 +427,7 @@ impl Default for std_basic_string_view_char__std_char_traits_char__ {
         }
     }
 }
-pub unsafe fn operator_eq_17(
+pub unsafe fn operator_eq_14(
     mut a: std_basic_string_view_char__std_char_traits_char__,
     mut b: std_basic_string_view_char__std_char_traits_char__,
 ) -> bool {
@@ -446,7 +440,7 @@ pub unsafe fn operator_eq_17(
         b,
     )) == (0));
 }
-pub unsafe fn operator_eq_18(
+pub unsafe fn operator_eq_15(
     mut a: std_basic_string_view_char__std_char_traits_char__,
     mut b: std_basic_string_view_char__std_char_traits_char__,
 ) -> bool {
@@ -459,7 +453,7 @@ pub unsafe fn operator_eq_18(
         b,
     )) == (0));
 }
-pub unsafe fn __cpp2rust_next_of_encoding_19(
+pub unsafe fn __cpp2rust_next_of_encoding_16(
     mut name: std_basic_string_view_char__std_char_traits_char__,
     pos: LvalueRef<usize>,
     after_digit: LvalueRef<bool>,
@@ -500,7 +494,7 @@ pub unsafe fn __cpp2rust_next_of_encoding_19(
     }
     return 0 as libc::c_char;
 }
-pub unsafe fn __cpp2rust_same_encoding_20(
+pub unsafe fn __cpp2rust_same_encoding_17(
     mut a: std_basic_string_view_char__std_char_traits_char__,
     mut b: std_basic_string_view_char__std_char_traits_char__,
 ) -> bool {
@@ -509,13 +503,13 @@ pub unsafe fn __cpp2rust_same_encoding_20(
     let mut digit_a: bool = false;
     let mut digit_b: bool = false;
     'loop_: while true {
-        let mut c: libc::c_char = __cpp2rust_next_of_encoding_19(
+        let mut c: libc::c_char = __cpp2rust_next_of_encoding_16(
             a,
             LvalueRef::bind(&mut i),
             LvalueRef::bind(&mut digit_a),
         );
         if (c as i32)
-            != (__cpp2rust_next_of_encoding_19(
+            != (__cpp2rust_next_of_encoding_16(
                 b,
                 LvalueRef::bind(&mut j),
                 LvalueRef::bind(&mut digit_b),
@@ -529,7 +523,7 @@ pub unsafe fn __cpp2rust_same_encoding_20(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn __cpp2rust_environment_encoding_21()
+pub unsafe fn __cpp2rust_environment_encoding_18()
 -> std_basic_string_view_char__std_char_traits_char__ {
     let mut name: std_basic_string_view_char__std_char_traits_char__ =
         <std_basic_string_view_char__std_char_traits_char__>::default();
@@ -551,7 +545,7 @@ pub unsafe fn __cpp2rust_environment_encoding_21()
     }
     return name;
 }
-pub static mut max_name_length_22: std::cell::LazyCell<usize> =
+pub static mut max_name_length_19: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { 63_usize });
 pub type std_text_encoding_id = i32;
 pub const std_text_encoding_id_other: std_text_encoding_id = 1;
@@ -812,7 +806,7 @@ pub const std_text_encoding_id_windows1257: std_text_encoding_id = 2257;
 pub const std_text_encoding_id_windows1258: std_text_encoding_id = 2258;
 pub const std_text_encoding_id_TIS620: std_text_encoding_id = 2259;
 pub const std_text_encoding_id_CP50220: std_text_encoding_id = 2260;
-pub unsafe fn operator_eq_23(
+pub unsafe fn operator_eq_20(
     a_: LvalueRef<Const<std_text_encoding>>,
     b_: LvalueRef<Const<std_text_encoding>>,
 ) -> bool {
@@ -850,14 +844,14 @@ pub unsafe fn operator_eq_23(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn operator_eq_24(
+pub unsafe fn operator_eq_21(
     encoding_: LvalueRef<Const<std_text_encoding>>,
     mut i_: std_text_encoding_id,
 ) -> bool {
     let encoding_ = encoding_.as_ptr() as *const std_text_encoding;
     return (std_text_encoding::mib(LvalueRef::bind(&raw const (*encoding_)))) == (i_);
 }
-static mut _S_reps_25: std::cell::LazyCell<[std_text_encoding__Rep; 897]> =
+static mut _S_reps_22: std::cell::LazyCell<[std_text_encoding__Rep; 897]> =
     std::cell::LazyCell::new(|| unsafe {
         [
             std_text_encoding__Rep {
@@ -4450,11 +4444,11 @@ static mut _S_reps_25: std::cell::LazyCell<[std_text_encoding__Rep; 897]> =
             },
         ]
     });
-pub unsafe fn operator_lt_26(r_: LvalueRef<Const<std_text_encoding__Rep>>, mut m_: i32) -> bool {
+pub unsafe fn operator_lt_23(r_: LvalueRef<Const<std_text_encoding__Rep>>, mut m_: i32) -> bool {
     let r_ = r_.as_ptr() as *const std_text_encoding__Rep;
     return ((*r_)._M_id) < (m_);
 }
-pub unsafe fn operator_eq_27(
+pub unsafe fn operator_eq_24(
     r_: LvalueRef<Const<std_text_encoding__Rep>>,
     mut name_: std_basic_string_view_char__std_char_traits_char__,
 ) -> bool {
@@ -4469,7 +4463,7 @@ pub unsafe fn operator_eq_27(
             );
             __v
         };
-        operator_eq_18(_a, name_)
+        operator_eq_15(_a, name_)
     };
 }
 #[repr(C)]
@@ -4597,7 +4591,7 @@ impl std_text_encoding {
     pub unsafe fn environment() -> std_text_encoding {
         return {
             let mut __v: std_text_encoding = ZeroInitialization::zero_init();
-            std_text_encoding::constructor_2(&raw mut __v, __cpp2rust_environment_encoding_21());
+            std_text_encoding::constructor_2(&raw mut __v, __cpp2rust_environment_encoding_18());
             __v
         };
     }
@@ -4608,7 +4602,7 @@ impl std_text_encoding {
             {
                 let _a_: *const std_text_encoding = &(*this);
                 temporary!(__tmp_1 = std_text_encoding::environment());
-                operator_eq_23(LvalueRef::bind(_a_), LvalueRef::bind(&mut __tmp_1))
+                operator_eq_20(LvalueRef::bind(_a_), LvalueRef::bind(&mut __tmp_1))
             }
         };
     }
@@ -4616,14 +4610,14 @@ impl std_text_encoding {
         mut a_: std_basic_string_view_char__std_char_traits_char__,
         mut b_: std_basic_string_view_char__std_char_traits_char__,
     ) -> bool {
-        return __cpp2rust_same_encoding_20(a_, b_);
+        return __cpp2rust_same_encoding_17(a_, b_);
     }
     unsafe fn _S_find_name(
         mut name_: std_basic_string_view_char__std_char_traits_char__,
     ) -> *const std_text_encoding__Rep {
         if {
             let _a: std_basic_string_view_char__std_char_traits_char__ = name_;
-            operator_eq_17(_a, {
+            operator_eq_14(_a, {
                 let mut __v: std_basic_string_view_char__std_char_traits_char__ =
                     ZeroInitialization::zero_init();
                 std_basic_string_view_char__std_char_traits_char__::constructor_4(
@@ -4633,17 +4627,17 @@ impl std_text_encoding {
                 __v
             })
         } {
-            return (*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_25))
+            return (*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_22))
                 .as_ptr()
                 .offset((2) as isize)
                 .offset((414) as isize);
         }
         let first_: *const std_text_encoding__Rep =
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_25))
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_22))
                 .as_ptr()
                 .offset((2) as isize);
         let end_: *const std_text_encoding__Rep =
-            end_1(&(*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_25)))
+            end_0(&(*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_22)))
                 .offset(-((1) as isize));
         {
             let mut r_: *const std_text_encoding__Rep = first_;
@@ -4671,17 +4665,17 @@ impl std_text_encoding {
                 r_.prefix_inc();
             }
         }
-        return (*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_25)).as_ptr();
+        return (*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_22)).as_ptr();
     }
     unsafe fn _S_find_id(mut id_: std_text_encoding_id) -> *const std_text_encoding__Rep {
         let i_: i32 = id_ as i32;
         let r_: *const std_text_encoding__Rep = {
             let _first: *const std_text_encoding__Rep =
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_25)).as_ptr();
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_22)).as_ptr();
             let _last: *const std_text_encoding__Rep =
-                end_1(&(*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_25)))
+                end_0(&(*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_22)))
                     .offset(-((1) as isize));
-            lower_bound_28(_first, _last, LvalueRef::bind(&i_))
+            lower_bound_25(_first, _last, LvalueRef::bind(&i_))
         };
         if ((*r_)._M_id) == (i_) {
             return r_;
@@ -4692,7 +4686,7 @@ impl std_text_encoding {
                 __do_while = false;
                 {}
             }
-            return (*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_25))
+            return (*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_22))
                 .as_ptr()
                 .offset((1) as isize);
         }
@@ -4703,7 +4697,7 @@ impl Default for std_text_encoding {
     fn default() -> Self {
         unsafe {
             std_text_encoding {
-                _M_rep: (*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_25))
+                _M_rep: (*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_22))
                     .as_ptr()
                     .offset((1) as isize),
                 _M_name: [0 as libc::c_char; 64],
@@ -4711,21 +4705,21 @@ impl Default for std_text_encoding {
         }
     }
 }
-pub unsafe fn operator_add_29(
+pub unsafe fn operator_add_26(
     mut i_: std_text_encoding_aliases_view__Iterator,
     mut n_: i32,
 ) -> std_text_encoding_aliases_view__Iterator {
     std_text_encoding_aliases_view__Iterator::operator_add_assign(LvalueRef::bind(&raw mut i_), n_);
     return i_;
 }
-pub unsafe fn operator_add_30(
+pub unsafe fn operator_add_27(
     mut n_: i32,
     mut i_: std_text_encoding_aliases_view__Iterator,
 ) -> std_text_encoding_aliases_view__Iterator {
     std_text_encoding_aliases_view__Iterator::operator_add_assign(LvalueRef::bind(&raw mut i_), n_);
     return i_;
 }
-pub unsafe fn operator_sub_31(
+pub unsafe fn operator_sub_28(
     mut i_: std_text_encoding_aliases_view__Iterator,
     mut n_: i32,
 ) -> std_text_encoding_aliases_view__Iterator {
@@ -4833,7 +4827,7 @@ impl std_text_encoding_aliases_view__Iterator {
                 &(*(temporary!(
                     __tmp_2 = {
                         let _i_: std_text_encoding_aliases_view__Iterator = *this;
-                        operator_add_29(_i_, n_)
+                        operator_add_26(_i_, n_)
                     }
                 ))),
             ))
@@ -4847,7 +4841,7 @@ impl std_text_encoding_aliases_view__Iterator {
         if !(((*this)._M_rep).is_null()) {
             if (n_) > (0) {
                 if ((n_ as i64)
-                    < (((end_1(&(*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_25)))
+                    < (((end_0(&(*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_22)))
                         as usize)
                         .wrapping_sub((*this)._M_rep as usize)
                         .cast_signed()
@@ -4874,7 +4868,7 @@ impl std_text_encoding_aliases_view__Iterator {
                 }
             } else if (n_) < (0) {
                 if ((n_ as i64)
-                    > ((((*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_25)).as_ptr()
+                    > ((((*std::cell::LazyCell::force_mut(&mut *&raw mut _S_reps_22)).as_ptr()
                         as usize)
                         .wrapping_sub((*this)._M_rep as usize)
                         .cast_signed()
@@ -5022,7 +5016,7 @@ impl std_text_encoding_aliases_view {
         };
     }
 }
-pub unsafe fn show_32(e: LvalueRef<Const<std_text_encoding>>) {
+pub unsafe fn show_29(e: LvalueRef<Const<std_text_encoding>>) {
     let e = e.as_ptr() as *const std_text_encoding;
     libc::printf(
         c"%d \'%s\'".as_ptr() as *const libc::c_char,
@@ -5069,7 +5063,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: std_text_encoding = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_6 = <std_text_encoding>::default());
-            show_32(LvalueRef::bind(&mut __tmp_6))
+            show_29(LvalueRef::bind(&mut __tmp_6))
         }
     };
     {
@@ -5087,7 +5081,7 @@ unsafe fn main_0() -> i32 {
                     __v
                 })
             );
-            show_32(LvalueRef::bind(&mut __tmp_7))
+            show_29(LvalueRef::bind(&mut __tmp_7))
         }
     };
     {
@@ -5105,7 +5099,7 @@ unsafe fn main_0() -> i32 {
                     __v
                 })
             );
-            show_32(LvalueRef::bind(&mut __tmp_8))
+            show_29(LvalueRef::bind(&mut __tmp_8))
         }
     };
     {
@@ -5123,7 +5117,7 @@ unsafe fn main_0() -> i32 {
                     __v
                 })
             );
-            show_32(LvalueRef::bind(&mut __tmp_9))
+            show_29(LvalueRef::bind(&mut __tmp_9))
         }
     };
     {
@@ -5141,7 +5135,7 @@ unsafe fn main_0() -> i32 {
                     __v
                 })
             );
-            show_32(LvalueRef::bind(&mut __tmp_10))
+            show_29(LvalueRef::bind(&mut __tmp_10))
         }
     };
     {
@@ -5159,7 +5153,7 @@ unsafe fn main_0() -> i32 {
                     __v
                 })
             );
-            show_32(LvalueRef::bind(&mut __tmp_11))
+            show_29(LvalueRef::bind(&mut __tmp_11))
         }
     };
     {
@@ -5169,18 +5163,18 @@ unsafe fn main_0() -> i32 {
                 __tmp_12,
                 std_text_encoding::constructor_3(&raw mut __tmp_12, std_text_encoding_id_UTF16)
             );
-            show_32(LvalueRef::bind(&mut __tmp_12))
+            show_29(LvalueRef::bind(&mut __tmp_12))
         }
     };
     let literal: std_text_encoding = std_text_encoding::literal();
-    show_32(LvalueRef::bind(&literal));
+    show_29(LvalueRef::bind(&literal));
     {
         temporary!(__tmp_13: std_text_encoding = ZeroInitialization::zero_init());
         libc::printf(
             c"%d%d\n".as_ptr() as *const libc::c_char,
             ({
                 let _encoding_: *const std_text_encoding = &literal;
-                operator_eq_24(LvalueRef::bind(_encoding_), std_text_encoding_id_UTF8)
+                operator_eq_21(LvalueRef::bind(_encoding_), std_text_encoding_id_UTF8)
             }) as i32,
             ({
                 temporary!(
@@ -5195,7 +5189,7 @@ unsafe fn main_0() -> i32 {
                         __v
                     })
                 );
-                operator_eq_23(LvalueRef::bind(&mut __tmp_13), LvalueRef::bind(&literal))
+                operator_eq_20(LvalueRef::bind(&mut __tmp_13), LvalueRef::bind(&literal))
             }) as i32,
         )
     };
@@ -5223,7 +5217,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_15 = {
                         let _i_: std_text_encoding_aliases_view__Iterator =
                             std_text_encoding_aliases_view::begin(LvalueRef::bind(&raw const a));
-                        operator_add_29(_i_, 1)
+                        operator_add_26(_i_, 1)
                     }
                 ))),
             )),
@@ -5231,7 +5225,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn advance_by_33(
+pub unsafe fn advance_by_30(
     it: LvalueRef<*const std_text_encoding__Rep>,
     mut n: i64,
     mut _a2: RandomAccessIteratorTag,
@@ -5239,11 +5233,11 @@ pub unsafe fn advance_by_33(
     let it = it.as_ptr() as *mut *const std_text_encoding__Rep;
     (*it) = (*it).wrapping_add(n as usize);
 }
-pub unsafe fn advance_34(it: LvalueRef<*const std_text_encoding__Rep>, mut n: i64) {
+pub unsafe fn advance_31(it: LvalueRef<*const std_text_encoding__Rep>, mut n: i64) {
     let it = it.as_ptr() as *mut *const std_text_encoding__Rep;
-    advance_by_33(LvalueRef::bind(it), n, RandomAccessIteratorTag);
+    advance_by_30(LvalueRef::bind(it), n, RandomAccessIteratorTag);
 }
-pub unsafe fn distance_between_35(
+pub unsafe fn distance_between_32(
     mut first: *const std_text_encoding__Rep,
     mut last: *const std_text_encoding__Rep,
     mut _a2: RandomAccessIteratorTag,
@@ -5252,26 +5246,26 @@ pub unsafe fn distance_between_35(
         / ::std::mem::size_of::<std_text_encoding__Rep>().cast_signed()) as i64
         as isize;
 }
-pub unsafe fn distance_36(
+pub unsafe fn distance_33(
     mut first: *const std_text_encoding__Rep,
     mut last: *const std_text_encoding__Rep,
 ) -> isize {
-    return distance_between_35(first, last, RandomAccessIteratorTag);
+    return distance_between_32(first, last, RandomAccessIteratorTag);
 }
-pub unsafe fn lower_bound_28(
+pub unsafe fn lower_bound_25(
     mut first: *const std_text_encoding__Rep,
     mut last: *const std_text_encoding__Rep,
     value: LvalueRef<Const<i32>>,
 ) -> *const std_text_encoding__Rep {
     let value = value.as_ptr() as *const i32;
-    let mut n: isize = distance_36(first, last);
+    let mut n: isize = distance_33(first, last);
     'loop_: while (n) > (0_isize) {
         let mut half: isize = (n) / (2_isize);
         let mut middle: *const std_text_encoding__Rep = first;
-        advance_34(LvalueRef::bind(&mut middle), half as i64);
+        advance_31(LvalueRef::bind(&mut middle), half as i64);
         if {
             let _r_: *const std_text_encoding__Rep = &(*middle);
-            operator_lt_26(LvalueRef::bind(_r_), *value)
+            operator_lt_23(LvalueRef::bind(_r_), *value)
         } {
             middle.prefix_inc();
             first = middle;
@@ -5282,7 +5276,7 @@ pub unsafe fn lower_bound_28(
     }
     return first;
 }
-pub unsafe fn char_traits_eq_16(
+pub unsafe fn char_traits_eq_13(
     a: LvalueRef<Const<libc::c_char>>,
     b: LvalueRef<Const<libc::c_char>>,
 ) -> bool {
@@ -5290,7 +5284,7 @@ pub unsafe fn char_traits_eq_16(
     let b = b.as_ptr() as *const libc::c_char;
     return ((*a) as i32) == ((*b) as i32);
 }
-pub unsafe fn char_traits_lt_15(
+pub unsafe fn char_traits_lt_12(
     a: LvalueRef<Const<libc::c_char>>,
     b: LvalueRef<Const<libc::c_char>>,
 ) -> bool {
@@ -5301,7 +5295,7 @@ pub unsafe fn char_traits_lt_15(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn char_traits_copy_14(
+pub unsafe fn char_traits_copy_11(
     mut to: *mut libc::c_char,
     mut from: *const libc::c_char,
     mut n: usize,
@@ -5363,25 +5357,20 @@ impl Constructor<(RvalueRef<Self>,)> for std_text_encoding_aliases_view__Iterato
 }
 #[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
 pub struct __locale_data;
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 ::libcc2rs::foreign_function_unsafe!(newlocale_foreign = newlocale(a0: i32 , a1: *const libc::c_char , a2: *mut __locale_struct , ) -> *mut __locale_struct );
 ::libcc2rs::foreign_function_unsafe!(nl_langinfo_l_foreign = nl_langinfo_l(a0: i32 , a1: *mut __locale_struct , ) -> *mut libc::c_char );
 ::libcc2rs::foreign_function_unsafe!(freelocale_foreign = freelocale(a0: *mut __locale_struct , ) -> ());
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const disable_sized_range_2);
-    std::cell::LazyCell::force(&*&raw const enable_borrowed_range_3);
-    std::cell::LazyCell::force(&*&raw const begin_4);
-    std::cell::LazyCell::force(&*&raw const end_5);
-    std::cell::LazyCell::force(&*&raw const size_6);
-    std::cell::LazyCell::force(&*&raw const empty_7);
-    std::cell::LazyCell::force(&*&raw const data_8);
-    std::cell::LazyCell::force(&*&raw const cbegin_9);
-    std::cell::LazyCell::force(&*&raw const cend_10);
-    std::cell::LazyCell::force(&*&raw const advance_11);
-    std::cell::LazyCell::force(&*&raw const prev_12);
-    std::cell::LazyCell::force(&*&raw const npos_13);
-    std::cell::LazyCell::force(&*&raw const max_name_length_22);
-    std::cell::LazyCell::force(&*&raw const _S_reps_25);
+    std::cell::LazyCell::force(&*&raw const begin_1);
+    std::cell::LazyCell::force(&*&raw const end_2);
+    std::cell::LazyCell::force(&*&raw const size_3);
+    std::cell::LazyCell::force(&*&raw const empty_4);
+    std::cell::LazyCell::force(&*&raw const data_5);
+    std::cell::LazyCell::force(&*&raw const cbegin_6);
+    std::cell::LazyCell::force(&*&raw const cend_7);
+    std::cell::LazyCell::force(&*&raw const advance_8);
+    std::cell::LazyCell::force(&*&raw const prev_9);
+    std::cell::LazyCell::force(&*&raw const npos_10);
+    std::cell::LazyCell::force(&*&raw const max_name_length_19);
+    std::cell::LazyCell::force(&*&raw const _S_reps_22);
 }

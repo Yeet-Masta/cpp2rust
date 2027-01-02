@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn test_1() {
+pub unsafe fn test_0() {
     object!(a, CxxVector<i32>, |a| Constructor::construct(
         a,
         (
@@ -90,7 +88,7 @@ impl p4_less_than_comparable_elements_Key {
         return ((*this).v) < ((*o).v);
     }
 }
-pub unsafe fn test_2() {
+pub unsafe fn test_1() {
     object!(a, CxxVector<p4_less_than_comparable_elements_Key>, |a| {
         Constructor::construct(
             a,
@@ -196,7 +194,7 @@ impl p4_user_three_way_elements_Version {
         return ((*this).major) == ((*o).major);
     }
 }
-pub unsafe fn test_3() {
+pub unsafe fn test_2() {
     object!(a, CxxVector<p4_user_three_way_elements_Version>, |a| {
         Constructor::construct(
             a,
@@ -246,7 +244,7 @@ pub unsafe fn test_3() {
         )))
     );
 }
-pub unsafe fn test_4() {
+pub unsafe fn test_3() {
     object!(a, CxxVector<f64>, |a| Constructor::construct(
         a,
         (
@@ -287,7 +285,7 @@ pub unsafe fn test_4() {
         ))))
     );
 }
-pub unsafe fn test_5() {
+pub unsafe fn test_4() {
     object!(a, CxxVector<CxxVector<i32>>, |a| {
         temporary!(__tmp_0: [ CxxVector<i32> ; 2] = ZeroInitialization::zero_init());
         Constructor::construct(
@@ -367,15 +365,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
+    test_0();
     test_1();
     test_2();
     test_3();
     test_4();
-    test_5();
     return 0;
 }
-pub static mut disable_sized_range_6: std::cell::LazyCell<bool> =
-    std::cell::LazyCell::new(|| unsafe { false });
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     for p4_user_three_way_elements_Version
 {
@@ -511,9 +507,4 @@ impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
         __return.write(!(Self::operator_eq(LvalueRef::bind(&raw const (*a)), LvalueRef::bind(b))));
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const disable_sized_range_6);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

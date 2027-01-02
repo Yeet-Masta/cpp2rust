@@ -346,7 +346,7 @@ fn main_0() -> i32 {
         Ok(::libcc2rs::Flow::Next) => {}
         Err(__caught) => {
             if let Some(__thrown) = __caught.get::<Ptr<S>>("1S") {
-                let _noexcept = ::libcc2rs::NoExcept::new();
+                let _noexcept = ::libcc2rs::NoExcept::copying();
                 object!(s2, S::constructor_2(LvalueRef::bind((__thrown).clone())));
                 drop(_noexcept);
                 {

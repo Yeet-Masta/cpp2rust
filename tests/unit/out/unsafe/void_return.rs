@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn f1_1(
+pub unsafe fn f1_0(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) {
@@ -67,7 +65,7 @@ pub unsafe fn f1_1(
         return;
     };
 }
-pub unsafe fn f1_2(mut first: *mut i32, mut last: *mut i32) {
+pub unsafe fn f1_1(mut first: *mut i32, mut last: *mut i32) {
     {
         temporary!(__tmp_2: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_3: *mut i32 = ZeroInitialization::zero_init());
@@ -134,7 +132,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_4 = (v).begin());
             temporary!(__tmp_5 = (v).end());
-            f1_1(
+            f1_0(
                 ParameterObject::bind(&mut __tmp_4),
                 ParameterObject::bind(&mut __tmp_5),
             )
@@ -144,12 +142,8 @@ unsafe fn main_0() -> i32 {
     {
         let _first: *mut i32 = a.as_mut_ptr();
         let _last: *mut i32 = a.as_mut_ptr().offset((2) as isize);
-        f1_2(_first, _last)
+        f1_1(_first, _last)
     };
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

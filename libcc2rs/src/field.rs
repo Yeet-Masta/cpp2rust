@@ -67,6 +67,16 @@ impl<U: ByteRepr> Ptr<U> {
     }
 }
 
+// For the assignment of a union, which assigns its members.
+pub fn copy_active_member<U: ByteRepr>(
+    this: &crate::LvalueRef<U>,
+    src: &Ptr<U>,
+    member: fn(&U) -> &ActiveMember,
+) {
+    let index = src.with(|u| member(u).get());
+    this.as_pointer().set_active_member(member, index);
+}
+
 // A field of struct S. Each field has a type of its own, so that the code that
 // reaches it is compiled once, rather than for every pointer to it.
 pub trait Field<S>: Copy + 'static {

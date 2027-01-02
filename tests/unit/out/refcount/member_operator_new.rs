@@ -196,10 +196,6 @@ impl std_bad_alloc {
         field!(field!(this, __base), __vptr).write(VPtr::new(&std_bad_alloc::__VTABLE_0));
     }
 }
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -366,7 +362,7 @@ impl Destructible for std_unique_ptr_Item__std_default_delete_Item__ {
         field!(field!(this, data_), pointer_).write(Ptr::<Item>::null());
     }
 }
-pub fn make_unique_1(
+pub fn make_unique_0(
     __return: Ptr<std_unique_ptr_Item__std_default_delete_Item__>,
     args_0: Ptr<i8>,
     args_1: RvalueRef<i32>,
@@ -402,10 +398,10 @@ pub fn make_unique_1(
     return;
 }
 thread_local!(
-    pub static reused_2: Value<i32> = Rc::new(RefCell::new(0));
+    pub static reused_1: Value<i32> = Rc::new(RefCell::new(0));
 );
 thread_local!(
-    pub static list_3: Value<AnyPtr> = Rc::new(RefCell::new(AnyPtr::default()));
+    pub static list_2: Value<AnyPtr> = Rc::new(RefCell::new(AnyPtr::default()));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -415,10 +411,10 @@ thread_local!(
 pub struct Pooled_Item_ {}
 impl Pooled_Item_ {
     pub fn operator_new(mut n: usize) -> AnyPtr {
-        if !(*list_3.with(Value::clone).borrow()).is_null() {
-            let mut p: AnyPtr = (*list_3.with(Value::clone).borrow()).clone();
-            list_3.with(|rc| *rc.borrow_mut() = p.reinterpret_cast::<AnyPtr>().read());
-            (*reused_2.with(Value::clone).borrow_mut()).prefix_inc();
+        if !(*list_2.with(Value::clone).borrow()).is_null() {
+            let mut p: AnyPtr = (*list_2.with(Value::clone).borrow()).clone();
+            list_2.with(|rc| *rc.borrow_mut() = p.reinterpret_cast::<AnyPtr>().read());
+            (*reused_1.with(Value::clone).borrow_mut()).prefix_inc();
             return p;
         }
         return libcc2rs::c_malloc(if n < 8usize { 8usize as u64 } else { n as u64 } as usize);
@@ -427,8 +423,8 @@ impl Pooled_Item_ {
         let _noexcept = ::libcc2rs::NoExcept::new();
         printf!(b"pool %zu\n", n);
         p.reinterpret_cast::<AnyPtr>()
-            .write({ (*list_3.with(Value::clone).borrow()).clone() });
-        list_3.with(|rc| *rc.borrow_mut() = (p).clone());
+            .write({ (*list_2.with(Value::clone).borrow()).clone() });
+        list_2.with(|rc| *rc.borrow_mut() = (p).clone());
     }
 }
 #[derive(TypeTraits)]
@@ -520,7 +516,7 @@ impl Shape {
 impl Shape {
     pub fn operator_new(mut n: usize) -> AnyPtr {
         printf!(b"shape new %zu\n", n);
-        return { throwing_operator_New_5(n) };
+        return { throwing_operator_New_4(n) };
     }
     pub fn operator_delete(mut p: AnyPtr, mut n: usize) {
         let _noexcept = ::libcc2rs::NoExcept::new();
@@ -861,7 +857,7 @@ pub struct Maybe {
 }
 impl Maybe {
     pub fn operator_new(mut n: usize) -> AnyPtr {
-        return if fail_6.with(|rc| *rc.borrow()) {
+        return if fail_5.with(|rc| *rc.borrow()) {
             AnyPtr::default()
         } else {
             libcc2rs::c_malloc(n)
@@ -880,7 +876,7 @@ impl Default for Maybe {
     }
 }
 thread_local!(
-    pub static fail_6: Value<bool> = Rc::new(RefCell::new(false));
+    pub static fail_5: Value<bool> = Rc::new(RefCell::new(false));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1041,7 +1037,7 @@ fn main_0() -> i32 {
     };
     printf!(
         b"%d %s %d\n",
-        reused_2.with(|rc| *rc.borrow()),
+        reused_1.with(|rc| *rc.borrow()),
         field_ref!(k, name).decay(),
         field!(j, k).read()
     );
@@ -1174,7 +1170,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(__tmp_4 = Rc::new(RefCell::new(4)));
-                make_unique_1(
+                make_unique_0(
                     u.clone(),
                     Ptr::<i8>::from_string_literal(b"four"),
                     RvalueRef::bind(__tmp_4.as_pointer()),
@@ -1320,7 +1316,7 @@ fn main_0() -> i32 {
             };
         }
     };
-    fail_6.with(|rc| *rc.borrow_mut() = true);
+    fail_5.with(|rc| *rc.borrow_mut() = true);
     m = {
         let __m = { Maybe::operator_new((4_usize) as usize) };
         if __m.is_null() {
@@ -1481,17 +1477,17 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn current_new_handler_7() -> LvalueRef<FnPtr<fn()>> {
-    return LvalueRef::bind(handler_8.with(|v| v.as_pointer()));
+pub fn current_new_handler_6() -> LvalueRef<FnPtr<fn()>> {
+    return LvalueRef::bind(handler_7.with(|v| v.as_pointer()));
 }
-pub fn get_new_handler_9() -> FnPtr<fn()> {
+pub fn get_new_handler_8() -> FnPtr<fn()> {
     let _noexcept = ::libcc2rs::NoExcept::new();
-    return ({ current_new_handler_7() }).as_pointer().read();
+    return ({ current_new_handler_6() }).as_pointer().read();
 }
 thread_local!(
-    static handler_8: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::null()));
+    static handler_7: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::null()));
 );
-pub fn throwing___throw_bad_alloc_10() {
+pub fn throwing___throw_bad_alloc_9() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
@@ -1507,7 +1503,7 @@ pub fn throwing___throw_bad_alloc_10() {
         ],
     );
 }
-pub fn throwing_operator_New_5(mut size: usize) -> AnyPtr {
+pub fn throwing_operator_New_4(mut size: usize) -> AnyPtr {
     'loop_: while true {
         let mut p: AnyPtr = if (size >> 47) == 0_usize {
             libcc2rs::c_malloc(if size != 0_usize { size } else { 1_usize })
@@ -1517,29 +1513,16 @@ pub fn throwing_operator_New_5(mut size: usize) -> AnyPtr {
         if !((p).is_null()) {
             return p;
         }
-        let mut handler: FnPtr<fn()> = { get_new_handler_9() };
+        let mut handler: FnPtr<fn()> = { get_new_handler_8() };
         if (handler).is_null() {
             {
-                throwing___throw_bad_alloc_10()
+                throwing___throw_bad_alloc_9()
             };
         }
         ({ handler.call() });
     }
     panic!("ub: non-void function does not return a value")
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl MoveAssignable for std_unique_ptr_Item__std_default_delete_Item__ {
     fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
         unreachable!("std_unique_ptr_Item__std_default_delete_Item__::move_assign is never defined")
@@ -1553,8 +1536,7 @@ impl MoveAssignable for std_unique_ptr_Shape__std_default_delete_Shape__ {
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = reused_2.with(|_| ());
-    let _ = list_3.with(|_| ());
-    let _ = fail_6.with(|_| ());
+    let _ = reused_1.with(|_| ());
+    let _ = list_2.with(|_| ());
+    let _ = fail_5.with(|_| ());
 }

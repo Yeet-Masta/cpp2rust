@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -295,11 +293,11 @@ impl Destructible for std___control_block {
         Self::delete_virtual(this)
     }
 }
-pub unsafe fn __destroy_shared_1(allocator: LvalueRef<MyAlloc_int_>, mut p: *mut i32) {
+pub unsafe fn __destroy_shared_0(allocator: LvalueRef<MyAlloc_int_>, mut p: *mut i32) {
     let allocator = allocator.as_ptr() as *mut MyAlloc_int_;
     {
         {
-            allocator_traits_destroy_2(LvalueRef::bind(allocator), p);
+            allocator_traits_destroy_1(LvalueRef::bind(allocator), p);
         }
     }
 }
@@ -315,7 +313,7 @@ impl std___allocated_block_int__MyAlloc_int___std___value_initialize_ {
             &std___allocated_block_int__MyAlloc_int___std___value_initialize_::__VTABLE_0,
         ));
         (&raw mut (*this).allocator_).write((*allocator).clone());
-        (&raw mut (*this).pointer_).write(allocator_traits_allocate_3(
+        (&raw mut (*this).pointer_).write(allocator_traits_allocate_2(
             LvalueRef::bind(&mut (*this).allocator_),
             1_usize,
         ));
@@ -328,7 +326,7 @@ impl std___allocated_block_int__MyAlloc_int___std___value_initialize_ {
                     std___allocated_block_int__MyAlloc_int___std___value_initialize_::get(
                         LvalueRef::bind((this).cast_const()),
                     );
-                allocator_traits_construct_4(LvalueRef::bind(_allocator), _object)
+                allocator_traits_construct_3(LvalueRef::bind(_allocator), _object)
             };
             (*this).size_ = 1_usize;
             ::libcc2rs::Flow::Next
@@ -344,6 +342,9 @@ impl std___allocated_block_int__MyAlloc_int___std___value_initialize_ {
         };
     }
 }
+static mut units_4: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
+    (::std::mem::size_of::<i32>() as usize).wrapping_div(::std::mem::size_of::<i32>() as usize)
+});
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -458,12 +459,10 @@ impl std___allocated_block_int__MyAlloc_int___std___value_initialize_ {
     pub unsafe fn get(this: LvalueRef<Const<Self>>) -> *mut i32 {
         let this = this.as_ptr()
             as *const std___allocated_block_int__MyAlloc_int___std___value_initialize_;
-        return std___allocated_block_int__MyAlloc_int___std___value_initialize_::__address(
-            (*this).pointer_,
-        );
-    }
-    unsafe fn __address(mut pointer: *mut i32) -> *mut i32 {
-        return pointer;
+        {
+            return std___allocated_block_int__MyAlloc_int___std___value_initialize_::__address_5_int ( ( * this ) . pointer_ , ) ;
+        }
+        panic!("ub: non-void function does not return a value")
     }
     unsafe fn clear(this: LvalueRef<Self>) {
         let this =
@@ -477,13 +476,13 @@ impl std___allocated_block_int__MyAlloc_int___std___value_initialize_ {
                         LvalueRef::bind((this).cast_const()),
                     )
                     .offset(((*this).size_) as isize);
-                __destroy_shared_1(LvalueRef::bind(_allocator), _p)
+                __destroy_shared_0(LvalueRef::bind(_allocator), _p)
             };
         }
         ({
             let _allocator: *mut MyAlloc_int_ = &mut (*this).allocator_;
             let _pointer: *mut i32 = (*this).pointer_;
-            let _size: usize = (*this).capacity_;
+            let _size: usize = ((*this).capacity_).wrapping_mul(1 as usize);
             allocator_traits_deallocate_5(LvalueRef::bind(_allocator), _pointer, _size)
         });
     }
@@ -522,6 +521,9 @@ impl std___allocated_block_int__MyAlloc_int___std___value_initialize_ {
         (&raw mut (*this).pointer_).write((*_a0).pointer_);
         (&raw mut (*this).size_).write((*_a0).size_);
         (&raw mut (*this).capacity_).write((*_a0).capacity_);
+    }
+    unsafe fn __address_5_int(mut pointer: *mut i32) -> *mut i32 {
+        return pointer;
     }
 }
 pub unsafe fn allocate_shared_6(
@@ -642,7 +644,7 @@ pub unsafe fn allocator_max_size_9(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> 
     return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
         .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
 }
-pub unsafe fn allocator_traits_allocate_3(
+pub unsafe fn allocator_traits_allocate_2(
     allocator: LvalueRef<MyAlloc_int_>,
     mut size: usize,
 ) -> *mut i32 {
@@ -697,7 +699,7 @@ pub unsafe fn __allocator_construct_12(
     let allocator = allocator.as_ptr() as *mut MyAlloc_int_;
     MyAlloc_int_::construct(LvalueRef::bind(&raw mut (*allocator)), object);
 }
-pub unsafe fn allocator_traits_construct_4(
+pub unsafe fn allocator_traits_construct_3(
     allocator: LvalueRef<MyAlloc_int_>,
     mut object: *mut i32,
 ) {
@@ -712,12 +714,10 @@ pub unsafe fn __allocator_destroy_13(
     let allocator = allocator.as_ptr() as *mut MyAlloc_int_;
     MyAlloc_int_::destroy(LvalueRef::bind(&raw mut (*allocator)), object);
 }
-pub unsafe fn allocator_traits_destroy_2(allocator: LvalueRef<MyAlloc_int_>, mut object: *mut i32) {
+pub unsafe fn allocator_traits_destroy_1(allocator: LvalueRef<MyAlloc_int_>, mut object: *mut i32) {
     let allocator = allocator.as_ptr() as *mut MyAlloc_int_;
     __allocator_destroy_13(0, LvalueRef::bind(allocator), object);
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_shared_ptr_int_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_int_::copy_assign is never defined")
@@ -729,5 +729,5 @@ impl MoveAssignable for std_shared_ptr_int_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
+    std::cell::LazyCell::force(&*&raw const units_4);
 }

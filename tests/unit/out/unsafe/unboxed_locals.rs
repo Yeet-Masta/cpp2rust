@@ -7,12 +7,10 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn set_1(mut p: *mut i32, mut v: i32) {
+pub unsafe fn set_0(mut p: *mut i32, mut v: i32) {
     (*p) = v;
 }
-pub unsafe fn inc_2(r: LvalueRef<i32>) {
+pub unsafe fn inc_1(r: LvalueRef<i32>) {
     let r = r.as_ptr() as *mut i32;
     (*r).prefix_inc();
 }
@@ -25,7 +23,7 @@ pub struct Pair {
     pub first: i32,
     pub second: i32,
 }
-pub unsafe fn total_3(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
+pub unsafe fn total_2(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
     let v = v.as_ptr() as *const CxxVector<i32>;
     let mut s: i32 = 0;
     {
@@ -42,7 +40,7 @@ pub unsafe fn total_3(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
     }
     return s;
 }
-pub unsafe fn sum_4(mut arr: *const i32, mut n: i32) -> i32 {
+pub unsafe fn sum_3(mut arr: *const i32, mut n: i32) -> i32 {
     let mut s: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -55,7 +53,7 @@ pub unsafe fn sum_4(mut arr: *const i32, mut n: i32) -> i32 {
     }
     return s;
 }
-pub unsafe fn countdown_5(mut n: i32, mut step: i32) -> i32 {
+pub unsafe fn countdown_4(mut n: i32, mut step: i32) -> i32 {
     let mut steps: i32 = 0;
     'loop_: while (n) > (0) {
         n -= step;
@@ -79,7 +77,7 @@ impl Square {
         (&raw mut (*this).side).write(2);
     }
 }
-pub static mut destroyed_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut destroyed_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_copy_constructible]
@@ -100,8 +98,8 @@ impl Digit {
 impl Destructible for Digit {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut Digit;
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_6)) =
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_6)) * (10))
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_5)) =
+            ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_5)) * (10))
                 + ((*this).value);
     }
 }
@@ -125,7 +123,7 @@ impl Position {
         (&raw mut (*this).index).write(((*(*o).in_).size()) as i32);
     }
 }
-pub unsafe fn local_vectors_7(mut first: bool) {
+pub unsafe fn local_vectors_6(mut first: bool) {
     object!(v, CxxVector<i32>, |v| Constructor::construct(v, ()));
     CxxVector::push_back((&mut v).bind_lvalue(), (((v).size()) as i32) + (1));
     CxxVector::push_back(
@@ -392,7 +390,7 @@ pub unsafe fn local_vectors_7(mut first: bool) {
     add.call(3);
     assert!((*(captured).back()) == (3));
 }
-pub unsafe fn destroys_elements_8() {
+pub unsafe fn destroys_elements_7() {
     object!(boxed, CxxVector<Digit>, |boxed| Constructor::construct(
         boxed,
         ()
@@ -422,7 +420,7 @@ pub unsafe fn destroys_elements_8() {
         (<RvalueRef<i32>>::bind(&mut (7)),),
     );
 }
-pub unsafe fn copies_while_pushing_9() {
+pub unsafe fn copies_while_pushing_8() {
     object!(v, CxxVector<Position>, |v| Constructor::construct(v, ()));
     CxxVector::reserve((&mut v).bind_lvalue(), 2_usize);
     object!(
@@ -447,10 +445,10 @@ unsafe fn main_0() -> i32 {
     let mut typed: i32 = (plain) + (1);
     assert!((typed) == (5));
     let mut addr: i32 = 0;
-    set_1(&mut addr as *mut i32, 5);
+    set_0(&mut addr as *mut i32, 5);
     assert!((addr) == (5));
     let mut ref_: i32 = 1;
-    inc_2(LvalueRef::bind(&mut ref_));
+    inc_1(LvalueRef::bind(&mut ref_));
     let alias: *mut i32 = &mut ref_;
     (*alias).postfix_inc();
     assert!((ref_) == (3));
@@ -470,12 +468,12 @@ unsafe fn main_0() -> i32 {
     arr[(1) as usize].postfix_inc();
     assert!(((arr[(0) as usize]) + (arr[(1) as usize])) == (11));
     let mut elem: [i32; 2] = [0, 0];
-    set_1(&mut elem[(1) as usize] as *mut i32, 6);
+    set_0(&mut elem[(1) as usize] as *mut i32, 6);
     assert!((elem[(1) as usize]) == (6));
     let mut decayed: [i32; 3] = [1, 2, 3];
-    assert!((sum_4((decayed.as_mut_ptr()).cast_const(), 3,)) == (6));
+    assert!((sum_3((decayed.as_mut_ptr()).cast_const(), 3,)) == (6));
     let mut elem_ref: [i32; 2] = [1, 1];
-    inc_2(LvalueRef::bind(&mut elem_ref[(0) as usize]));
+    inc_1(LvalueRef::bind(&mut elem_ref[(0) as usize]));
     assert!((elem_ref[(0) as usize]) == (2));
     let mut p: *mut i32 = &mut addr as *mut i32;
     p = &mut elem[(0) as usize] as *mut i32;
@@ -490,8 +488,8 @@ unsafe fn main_0() -> i32 {
     let mut zeros: [f64; 16] = [0_f64; 16];
     zeros[(15) as usize] = 1.5_f64;
     assert!(((zeros[(0) as usize]) == (0_f64)) && ((zeros[(15) as usize]) == (1.5_f64)));
-    assert!((countdown_5(10, 1,)) == (10));
-    assert!((countdown_5(10, 3,)) == (4));
+    assert!((countdown_4(10, 1,)) == (10));
+    assert!((countdown_4(10, 3,)) == (4));
     let mut init: i32 = 3;
     let mut pair: Pair = Pair {
         first: init,
@@ -542,24 +540,24 @@ unsafe fn main_0() -> i32 {
         by_ref,
         (2_usize, (&mut (3)).bind_lvalue_const())
     ));
-    assert!((total_3(LvalueRef::bind(&by_ref),)) == (6));
+    assert!((total_2(LvalueRef::bind(&by_ref),)) == (6));
     object!(elem_ptr, CxxVector<i32>, |elem_ptr| Constructor::construct(
         elem_ptr,
         (2_usize, (&mut (0)).bind_lvalue_const())
     ));
-    set_1(&mut (*(elem_ptr).element(1_usize)) as *mut i32, 7);
+    set_0(&mut (*(elem_ptr).element(1_usize)) as *mut i32, 7);
     assert!((*(elem_ptr).element(1_usize)) == (7));
     object!(data, CxxVector<i32>, |data| Constructor::construct(
         data,
         (2_usize, (&mut (0)).bind_lvalue_const())
     ));
-    set_1((data).data(), 8);
+    set_0((data).data(), 8);
     assert!((*(data).element(0_usize)) == (8));
-    local_vectors_7(true);
-    local_vectors_7(false);
-    destroys_elements_8();
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_6)) == (7125));
-    copies_while_pushing_9();
+    local_vectors_6(true);
+    local_vectors_6(false);
+    destroys_elements_7();
+    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_5)) == (7125));
+    copies_while_pushing_8();
     object!(square, Square::constructor_1());
     let mut shape: *mut dyn Shape = &mut square as *mut Square;
     assert!(((*shape).scale(3,)) == (6));
@@ -610,14 +608,11 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Position {
         Position::constructor_2(__return, LvalueRef::bind(args));
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 unsafe impl Shape for Square {
     unsafe fn scale(&mut self, factor: i32) -> i32 {
         return (factor) * (self.side);
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const destroyed_6);
+    std::cell::LazyCell::force(&*&raw const destroyed_5);
 }

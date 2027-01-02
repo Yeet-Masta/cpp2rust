@@ -77,6 +77,7 @@ template <class R, class... Args> class function<R(Args...)> {
       int>::type;
 
 public:
+  typedef function __cpp2rust_moves_into_variant; // See <variant>.
   typedef R result_type;
 
   function() noexcept : callable_(nullptr) {}
@@ -139,9 +140,11 @@ public:
     return callable_ == nullptr ? typeid(void) : callable_->type();
   }
   template <class F> F *target() noexcept {
-    typedef __cpp2rust_callable<F, R, Args...> callable;
-    if (auto *found = dynamic_cast<callable *>(callable_)) {
-      return found->object();
+    if constexpr (is_object<F>::value) {
+      typedef __cpp2rust_callable<F, R, Args...> callable;
+      if (auto *found = dynamic_cast<callable *>(callable_)) {
+        return found->object();
+      }
     }
     return nullptr;
   }

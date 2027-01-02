@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -440,7 +438,7 @@ impl std___pointer_block_T_ {
     }
 }
 impl std_shared_ptr_T_ {}
-pub unsafe fn make_shared_1(__return: *mut std_shared_ptr_T_, args: RvalueRef<i32>) {
+pub unsafe fn make_shared_0(__return: *mut std_shared_ptr_T_, args: RvalueRef<i32>) {
     let args = args.as_ptr() as *mut i32;
     let mut p: *mut T = {
         let __p: *mut T = Box::leak(Box::new(<T>::zero_init()));
@@ -489,7 +487,7 @@ unsafe fn main_0() -> i32 {
             {
                 temporary!(__tmp_0 = 1);
                 temporary!(__tmp_1 = 2);
-                pair_construct_2(
+                pair_construct_1(
                     p,
                     RvalueRef::bind(&mut __tmp_0),
                     RvalueRef::bind(&mut __tmp_1),
@@ -501,7 +499,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_2 = 4);
-                pair_construct_3(
+                pair_construct_2(
                     q,
                     LvalueRef::bind(&mut (p).1),
                     RvalueRef::bind(&mut __tmp_2),
@@ -515,7 +513,7 @@ unsafe fn main_0() -> i32 {
             {
                 temporary!(__tmp_3 = 1);
                 temporary!(__tmp_4, T::constructor_1(&raw mut __tmp_4, 5));
-                make_pair_4(
+                make_pair_3(
                     r,
                     RvalueRef::bind(&mut __tmp_3),
                     RvalueRef::bind(&mut __tmp_4),
@@ -534,9 +532,9 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_5 = 1);
                 temporary!(__tmp_6, {
                     temporary!(__tmp_7 = 3);
-                    make_shared_1(&raw mut __tmp_6, RvalueRef::bind(&mut __tmp_7))
+                    make_shared_0(&raw mut __tmp_6, RvalueRef::bind(&mut __tmp_7))
                 });
-                pair_construct_5(
+                pair_construct_4(
                     p,
                     RvalueRef::bind(&mut __tmp_5),
                     RvalueRef::bind(&mut __tmp_6),
@@ -564,7 +562,7 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_8, {
                     temporary!(__tmp_9 = 2);
                     temporary!(__tmp_10 = 8);
-                    pair_construct_2(
+                    pair_construct_1(
                         &raw mut __tmp_8,
                         RvalueRef::bind(&mut __tmp_9),
                         RvalueRef::bind(&mut __tmp_10),
@@ -578,16 +576,16 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     0
 }
-pub unsafe fn make_pair_4(__return: *mut (i32, T), x: RvalueRef<i32>, y: RvalueRef<T>) {
+pub unsafe fn make_pair_3(__return: *mut (i32, T), x: RvalueRef<i32>, y: RvalueRef<T>) {
     let x = x.as_ptr() as *mut i32;
     let y = y.as_ptr() as *mut T;
     {
-        pair_construct_6(__return, RvalueRef::bind(x), RvalueRef::bind(y));
+        pair_construct_5(__return, RvalueRef::bind(x), RvalueRef::bind(y));
         return;
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn pair_construct_2(
+pub unsafe fn pair_construct_1(
     __return: *mut (i32, T),
     first: RvalueRef<i32>,
     second: RvalueRef<i32>,
@@ -600,7 +598,7 @@ pub unsafe fn pair_construct_2(
     };
     return;
 }
-pub unsafe fn pair_construct_3(__return: *mut (T, T), first: LvalueRef<T>, second: RvalueRef<i32>) {
+pub unsafe fn pair_construct_2(__return: *mut (T, T), first: LvalueRef<T>, second: RvalueRef<i32>) {
     let first = first.as_ptr() as *mut T;
     let second = second.as_ptr() as *mut i32;
     {
@@ -609,7 +607,7 @@ pub unsafe fn pair_construct_3(__return: *mut (T, T), first: LvalueRef<T>, secon
     };
     return;
 }
-pub unsafe fn pair_construct_5(
+pub unsafe fn pair_construct_4(
     __return: *mut (i32, std_shared_ptr_T_),
     first: RvalueRef<i32>,
     second: RvalueRef<std_shared_ptr_T_>,
@@ -622,7 +620,7 @@ pub unsafe fn pair_construct_5(
     };
     return;
 }
-pub unsafe fn pair_construct_6(
+pub unsafe fn pair_construct_5(
     __return: *mut (i32, T),
     first: RvalueRef<i32>,
     second: RvalueRef<T>,
@@ -685,8 +683,6 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for T {
 pub struct std_is_array_T_ {
     __empty: EmptyObject,
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_shared_ptr_T_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_shared_ptr_T_::copy_assign is never defined")
@@ -697,6 +693,4 @@ impl MoveAssignable for std_shared_ptr_T_ {
         unreachable!("std_shared_ptr_T_::move_assign is never defined")
     }
 }
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

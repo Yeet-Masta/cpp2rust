@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -428,7 +426,7 @@ impl std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_ {
         let this = this.as_ptr()
             as *const std___cpp2rust_callable_int__ptr__Base_ref__int___int__Base_ref__int_;
         return LvalueRef::bind(
-            (type_info_of_1(c"PFiR4BaseiE".as_ptr())).as_ptr() as *const std_type_info
+            (type_info_of_0(c"PFiR4BaseiE".as_ptr())).as_ptr() as *const std_type_info
         );
     }
     pub unsafe fn constructor_4(
@@ -685,15 +683,15 @@ impl D2 {
         (&raw mut (*this).k).write((*_a0).k);
     }
 }
-pub unsafe fn apply_2(b: LvalueRef<Base>, mut x: i32) -> i32 {
+pub unsafe fn apply_1(b: LvalueRef<Base>, mut x: i32) -> i32 {
     let b = b.as_ptr() as *mut Base;
     return Base::f_virtual(LvalueRef::bind(&raw mut (*b)), x);
 }
-pub unsafe fn viaD_3(d: LvalueRef<D1>, mut x: i32) -> i32 {
+pub unsafe fn viaD_2(d: LvalueRef<D1>, mut x: i32) -> i32 {
     let d = d.as_ptr() as *mut D1;
     return (D1::f_virtual(LvalueRef::bind(&raw mut (*d)), x)) + (100);
 }
-pub unsafe fn cb_4(s: LvalueRef<Const<Vec<libc::c_char>>>) -> i32 {
+pub unsafe fn cb_3(s: LvalueRef<Const<Vec<libc::c_char>>>) -> i32 {
     let s = s.as_ptr() as *const Vec<libc::c_char>;
     return ((*s).len() - 1) as i32;
 }
@@ -707,8 +705,8 @@ pub struct Reg {
 }
 impl Reg {
     pub unsafe fn all() -> LvalueRef<CxxVector<Option<unsafe fn(LvalueRef<Base>, i32) -> i32>>> {
-        std::cell::LazyCell::force(&*&raw const v_5);
-        return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut v_5)));
+        std::cell::LazyCell::force(&*&raw const v_4);
+        return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut v_4)));
     }
     pub unsafe fn constructor_1(
         this: *mut Self,
@@ -722,7 +720,7 @@ impl Reg {
         );
     }
 }
-static mut v_5: std::cell::LazyCell<CxxVector<Option<unsafe fn(LvalueRef<Base>, i32) -> i32>>> =
+static mut v_4: std::cell::LazyCell<CxxVector<Option<unsafe fn(LvalueRef<Base>, i32) -> i32>>> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static: CxxVector<Option<unsafe fn(LvalueRef<Base>, i32) -> i32>> = {
@@ -733,23 +731,23 @@ static mut v_5: std::cell::LazyCell<CxxVector<Option<unsafe fn(LvalueRef<Base>, 
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    std::cell::LazyCell::force_mut(&mut *&raw mut v_5),
+                    std::cell::LazyCell::force_mut(&mut *&raw mut v_4),
                 ))
             });
             __static
         }
     });
-pub static mut r1_6: std::cell::LazyCell<Reg> = std::cell::LazyCell::new(|| unsafe {
+pub static mut r1_5: std::cell::LazyCell<Reg> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Reg = ZeroInitialization::zero_init();
         Reg::constructor_1(
             &raw mut __v,
-            Some(apply_2 as unsafe fn(LvalueRef<Base>, i32) -> i32),
+            Some(apply_1 as unsafe fn(LvalueRef<Base>, i32) -> i32),
         );
         __v
     }
 });
-pub static mut r2_7: std::cell::LazyCell<Reg> = std::cell::LazyCell::new(|| unsafe {
+pub static mut r2_6: std::cell::LazyCell<Reg> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: Reg = ZeroInitialization::zero_init();
         Reg::constructor_1(
@@ -764,12 +762,12 @@ pub static mut r2_7: std::cell::LazyCell<Reg> = std::cell::LazyCell::new(|| unsa
         __v
     }
 });
-pub unsafe fn ref_out_8(a: LvalueRef<i32>, b: LvalueRef<Const<i32>>) {
+pub unsafe fn ref_out_7(a: LvalueRef<i32>, b: LvalueRef<Const<i32>>) {
     let a = a.as_ptr() as *mut i32;
     let b = b.as_ptr() as *const i32;
     (*a) += *b;
 }
-pub unsafe fn pick_9(a: LvalueRef<i32>, b: LvalueRef<i32>) -> LvalueRef<i32> {
+pub unsafe fn pick_8(a: LvalueRef<i32>, b: LvalueRef<i32>) -> LvalueRef<i32> {
     let a = a.as_ptr() as *mut i32;
     let b = b.as_ptr() as *mut i32;
     return LvalueRef::bind(if (*a) > (*b) { a } else { b });
@@ -782,11 +780,11 @@ pub unsafe fn pick_9(a: LvalueRef<i32>, b: LvalueRef<i32>) -> LvalueRef<i32> {
 pub struct W {
     pub v: i32,
 }
-pub static mut swaps_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
-pub unsafe fn swap_11(a: LvalueRef<W>, b: LvalueRef<W>) {
+pub static mut swaps_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub unsafe fn swap_10(a: LvalueRef<W>, b: LvalueRef<W>) {
     let a = a.as_ptr() as *mut W;
     let b = b.as_ptr() as *mut W;
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut swaps_10)).prefix_inc();
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut swaps_9)).prefix_inc();
     let mut t: i32 = (*a).v;
     (*a).v = (*b).v;
     (*b).v = t;
@@ -812,7 +810,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_1 = (ws).begin());
             temporary!(__tmp_2 = (ws).end());
-            reverse_12(
+            reverse_11(
                 ParameterObject::bind(&mut __tmp_1),
                 ParameterObject::bind(&mut __tmp_2),
             )
@@ -831,7 +829,7 @@ unsafe fn main_0() -> i32 {
                     (&(1_isize)).bind_lvalue_const()
                 )
             );
-            iter_swap_13(
+            iter_swap_12(
                 ParameterObject::bind(&mut __tmp_3),
                 ParameterObject::bind(&mut __tmp_4),
             )
@@ -841,7 +839,7 @@ unsafe fn main_0() -> i32 {
         c"%d %d %d\n".as_ptr() as *const libc::c_char,
         (*(ws).element(0_usize)).v,
         (*(ws).element(2_usize)).v,
-        *std::cell::LazyCell::force_mut(&mut *&raw mut swaps_10),
+        *std::cell::LazyCell::force_mut(&mut *&raw mut swaps_9),
     );
     object!(d, D2::constructor_1(3));
     {
@@ -868,13 +866,13 @@ unsafe fn main_0() -> i32 {
         std::mem::transmute::<
             Option<unsafe fn(LvalueRef<D1>, i32) -> i32>,
             Option<unsafe fn(LvalueRef<Base>, i32) -> i32>,
-        >(Some(viaD_3 as unsafe fn(LvalueRef<D1>, i32) -> i32));
+        >(Some(viaD_2 as unsafe fn(LvalueRef<D1>, i32) -> i32));
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         (!((g).is_none())) as i32,
     );
     let mut v: Option<unsafe fn(LvalueRef<i32>, LvalueRef<Const<i32>>)> =
-        Some(ref_out_8 as unsafe fn(LvalueRef<i32>, LvalueRef<Const<i32>>));
+        Some(ref_out_7 as unsafe fn(LvalueRef<i32>, LvalueRef<Const<i32>>));
     let mut a: i32 = 1;
     {
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
@@ -886,11 +884,11 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, a);
     let mut b: i32 = 9;
     let mut pk: Option<unsafe fn(LvalueRef<i32>, LvalueRef<i32>) -> LvalueRef<i32>> =
-        Some(pick_9 as unsafe fn(LvalueRef<i32>, LvalueRef<i32>) -> LvalueRef<i32>);
+        Some(pick_8 as unsafe fn(LvalueRef<i32>, LvalueRef<i32>) -> LvalueRef<i32>);
     (*(((pk).unwrap()(LvalueRef::bind(&mut a), LvalueRef::bind(&mut b))).as_ptr() as *mut i32)) = 0;
     libc::printf(c"%d %d\n".as_ptr() as *const libc::c_char, a, b);
     let mut cc: Option<unsafe fn(LvalueRef<Const<Vec<libc::c_char>>>) -> i32> =
-        Some(cb_4 as unsafe fn(LvalueRef<Const<Vec<libc::c_char>>>) -> i32);
+        Some(cb_3 as unsafe fn(LvalueRef<Const<Vec<libc::c_char>>>) -> i32);
     {
         temporary!(__tmp_6: Vec<libc::c_char> = ZeroInitialization::zero_init());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
@@ -910,7 +908,7 @@ unsafe fn main_0() -> i32 {
     object!(
         ff,
         std_function_int__Base_ref__int__::constructor_5_1(Some(
-            apply_2 as unsafe fn(LvalueRef<Base>, i32) -> i32
+            apply_1 as unsafe fn(LvalueRef<Base>, i32) -> i32
         ))
     );
     object!(d1, D1::constructor_1());
@@ -926,7 +924,7 @@ unsafe fn main_0() -> i32 {
         Option<unsafe fn(LvalueRef<Const<Vec<libc::c_char>>>) -> i32>,
         *mut ::libc::c_void,
     >(Some(
-        cb_4 as unsafe fn(LvalueRef<Const<Vec<libc::c_char>>>) -> i32,
+        cb_3 as unsafe fn(LvalueRef<Const<Vec<libc::c_char>>>) -> i32,
     ));
     let mut back: Option<unsafe fn(LvalueRef<Const<Vec<libc::c_char>>>) -> i32> =
         std::mem::transmute::<
@@ -987,7 +985,7 @@ unsafe fn main_0() -> i32 {
                     (&(1_isize)).bind_lvalue_const()
                 )
             );
-            iter_swap_14(
+            iter_swap_13(
                 ParameterObject::bind(&mut __tmp_12),
                 ParameterObject::bind(&mut __tmp_13),
             )
@@ -1038,7 +1036,7 @@ unsafe fn main_0() -> i32 {
     libc::puts(c"".as_ptr());
     return 0;
 }
-pub unsafe fn iter_swap_13(
+pub unsafe fn iter_swap_12(
     a: ParameterObject<RandomAccessIterator<W>>,
     b: ParameterObject<RandomAccessIterator<W>>,
 ) {
@@ -1049,10 +1047,10 @@ pub unsafe fn iter_swap_13(
             &mut (*((Indirection::indirection((a).bind_lvalue_const())).as_ptr() as *mut W));
         let _b: *mut W =
             &mut (*((Indirection::indirection((b).bind_lvalue_const())).as_ptr() as *mut W));
-        swap_11(LvalueRef::bind(_a), LvalueRef::bind(_b))
+        swap_10(LvalueRef::bind(_a), LvalueRef::bind(_b))
     };
 }
-pub unsafe fn iter_swap_14(
+pub unsafe fn iter_swap_13(
     a: ParameterObject<RandomAccessIterator<bool>>,
     b: ParameterObject<RandomAccessIterator<bool>>,
 ) {
@@ -1063,7 +1061,7 @@ pub unsafe fn iter_swap_14(
         Indirection::indirection((b).bind_lvalue_const()).as_ptr(),
     );
 }
-pub unsafe fn reverse_12(
+pub unsafe fn reverse_11(
     first: ParameterObject<RandomAccessIterator<W>>,
     last: ParameterObject<RandomAccessIterator<W>>,
 ) {
@@ -1092,7 +1090,7 @@ pub unsafe fn reverse_12(
                     __tmp_16,
                     Constructor::construct(&raw mut __tmp_16, ((last).bind_lvalue_const(),))
                 );
-                iter_swap_13(
+                iter_swap_12(
                     ParameterObject::bind(&mut __tmp_15),
                     ParameterObject::bind(&mut __tmp_16),
                 )
@@ -1101,12 +1099,12 @@ pub unsafe fn reverse_12(
         PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
     }
 }
-pub unsafe fn type_info_of_1(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
+pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: *mut Node_15 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_16);
+        let mut node: *mut Node_14 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_15);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -1120,26 +1118,26 @@ pub unsafe fn type_info_of_1(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_16)) = {
-        let __p: *mut Node_15 = Box::leak(Box::new(<Node_15>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_15)) = {
+        let __p: *mut Node_14 = Box::leak(Box::new(<Node_14>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_16));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_15));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_16))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_15))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_15 {
+pub struct Node_14 {
     pub info: std_type_info,
-    pub next: *mut Node_15,
+    pub next: *mut Node_14,
 }
-static mut first_16: std::cell::LazyCell<*mut Node_15> =
+static mut first_15: std::cell::LazyCell<*mut Node_14> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl Constructor<(LvalueRef<Const<Self>>,)> for W {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
@@ -1155,8 +1153,6 @@ impl Constructor<(RvalueRef<Self>,)> for W {
         __return.write(*args);
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_function_int__Base_ref__int__ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_function_int__Base_ref__int__::copy_assign is never defined")
@@ -1168,8 +1164,7 @@ impl MoveAssignable for std_function_int__Base_ref__int__ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const r1_6);
-    std::cell::LazyCell::force(&*&raw const r2_7);
-    std::cell::LazyCell::force(&*&raw const swaps_10);
+    std::cell::LazyCell::force(&*&raw const r1_5);
+    std::cell::LazyCell::force(&*&raw const r2_6);
+    std::cell::LazyCell::force(&*&raw const swaps_9);
 }

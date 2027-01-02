@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -23,7 +21,7 @@ return LvalueRef ::bind ( & mut ( * this ) ) ;
 } pub unsafe fn operator_deref ( this: LvalueRef<Self> , ) -> LvalueRef<std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ > { let this =  this.as_ptr() as *mut std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____  ; return LvalueRef ::bind ( & mut ( * this ) ) ;
 } pub unsafe fn operator_inc_5 ( this: LvalueRef<Self> , ) -> LvalueRef<std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ > { let this =  this.as_ptr() as *mut std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____  ; return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
-impl IteratorTraits for std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ { type DifferenceType = () ; type ValueType = () ; type Pointer = () ; type Reference = () ; type IteratorCategory = OutputIteratorTag ; }pub unsafe fn back_inserter_1 ( container: LvalueRef<CxxVector<Vec<libc::c_char>> >, ) -> std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____{
+impl IteratorTraits for std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ { type DifferenceType = () ; type ValueType = () ; type Pointer = () ; type Reference = () ; type IteratorCategory = OutputIteratorTag ; }pub unsafe fn back_inserter_0 ( container: LvalueRef<CxxVector<Vec<libc::c_char>> >, ) -> std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____{
     let container = container.as_ptr() as *mut CxxVector<Vec<libc::c_char>>;
     return {
         let mut __v: std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____  = ZeroInitialization::zero_init();
@@ -48,7 +46,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_0 = (v).begin());
             temporary!(__tmp_1 = (v).end());
-            fill_2(
+            fill_1(
                 ParameterObject::bind(&mut __tmp_0),
                 ParameterObject::bind(&mut __tmp_1),
                 &std::mem::transmute(*b"ab\0"),
@@ -72,7 +70,7 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_2 = (d).begin());
             temporary!(__tmp_3 = (d).end());
             temporary!(__tmp_4 = 1);
-            fill_3(
+            fill_2(
                 ParameterObject::bind(&mut __tmp_2),
                 ParameterObject::bind(&mut __tmp_3),
                 LvalueRef::bind(&mut __tmp_4),
@@ -110,7 +108,7 @@ unsafe fn main_0() -> i32 {
                 )
                 .to_vec()
             );
-            replace_4(
+            replace_3(
                 ParameterObject::bind(&mut __tmp_6),
                 ParameterObject::bind(&mut __tmp_7),
                 LvalueRef::bind(&mut __tmp_8),
@@ -124,7 +122,7 @@ unsafe fn main_0() -> i32 {
             let mut __v: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init();
             {
                 temporary!(__tmp_10 = (v).begin());
-                fill_n_5(
+                fill_n_4(
                     &raw mut __v,
                     ParameterObject::bind(&mut __tmp_10),
                     1,
@@ -165,7 +163,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_12 = (a).begin());
                 temporary!(__tmp_13 = (a).end());
                 temporary!(__tmp_14 = (b).begin());
-                copy_6(
+                copy_5(
                     &raw mut __v,
                     ParameterObject::bind(&mut __tmp_12),
                     ParameterObject::bind(&mut __tmp_13),
@@ -182,7 +180,7 @@ unsafe fn main_0() -> i32 {
     {
         let _first: *mut *const libc::c_char = w.as_mut_ptr();
         let _last: *mut *const libc::c_char = w.as_mut_ptr().offset((2) as isize);
-        copy_7(_first, _last, back_inserter_1(LvalueRef::bind(&mut s)))
+        copy_6(_first, _last, back_inserter_0(LvalueRef::bind(&mut s)))
     };
     CxxVector::assign_iterators(
         (&mut s).bind_lvalue(),
@@ -232,7 +230,7 @@ unsafe fn main_0() -> i32 {
                     {
                         temporary!(__tmp_22 = (s).begin());
                         temporary!(__tmp_23 = (s).end());
-                        binary_search_8(
+                        binary_search_7(
                             ParameterObject::bind(&mut __tmp_22),
                             ParameterObject::bind(&mut __tmp_23),
                             &std::mem::transmute(*b"x\0"),
@@ -251,7 +249,7 @@ unsafe fn main_0() -> i32 {
                             temporary!(__tmp_25, {
                                 temporary!(__tmp_26 = (s).begin());
                                 temporary!(__tmp_27 = (s).end());
-                                lower_bound_9(
+                                lower_bound_8(
                                     &raw mut __tmp_25,
                                     ParameterObject::bind(&mut __tmp_26),
                                     ParameterObject::bind(&mut __tmp_27),
@@ -282,7 +280,7 @@ unsafe fn main_0() -> i32 {
                         temporary!(__tmp_30 = (a).begin());
                         temporary!(__tmp_31 = (a).end());
                         temporary!(__tmp_32 = (b).begin());
-                        equal_10(
+                        equal_9(
                             ParameterObject::bind(&mut __tmp_30),
                             ParameterObject::bind(&mut __tmp_31),
                             ParameterObject::bind(&mut __tmp_32),
@@ -298,7 +296,7 @@ unsafe fn main_0() -> i32 {
                             temporary!(__tmp_34, {
                                 temporary!(__tmp_35 = (s).begin());
                                 temporary!(__tmp_36 = (s).end());
-                                remove_11(
+                                remove_10(
                                     &raw mut __tmp_34,
                                     ParameterObject::bind(&mut __tmp_35),
                                     ParameterObject::bind(&mut __tmp_36),
@@ -329,7 +327,7 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn advance_by_12(
+pub unsafe fn advance_by_11(
     it: LvalueRef<RandomAccessIterator<Vec<libc::c_char>>>,
     mut n: i64,
     mut _a2: RandomAccessIteratorTag,
@@ -341,11 +339,11 @@ pub unsafe fn advance_by_12(
     )
     .as_ptr();
 }
-pub unsafe fn advance_13(it: LvalueRef<RandomAccessIterator<Vec<libc::c_char>>>, mut n: i64) {
+pub unsafe fn advance_12(it: LvalueRef<RandomAccessIterator<Vec<libc::c_char>>>, mut n: i64) {
     let it = it.as_ptr() as *mut RandomAccessIterator<Vec<libc::c_char>>;
-    advance_by_12(LvalueRef::bind(it), n, RandomAccessIteratorTag);
+    advance_by_11(LvalueRef::bind(it), n, RandomAccessIteratorTag);
 }
-pub unsafe fn distance_between_14(
+pub unsafe fn distance_between_13(
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     mut _a2: RandomAccessIteratorTag,
@@ -362,7 +360,7 @@ pub unsafe fn distance_between_14(
         __r
     };
 }
-pub unsafe fn distance_15(
+pub unsafe fn distance_14(
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
 ) -> isize {
@@ -380,7 +378,7 @@ pub unsafe fn distance_15(
                 __tmp_40,
                 Constructor::construct(&raw mut __tmp_40, ((last).bind_lvalue_const(),))
             );
-            distance_between_14(
+            distance_between_13(
                 ParameterObject::bind(&mut __tmp_39),
                 ParameterObject::bind(&mut __tmp_40),
                 RandomAccessIteratorTag,
@@ -388,7 +386,7 @@ pub unsafe fn distance_15(
         };
     };
 }
-pub unsafe fn equal_10(
+pub unsafe fn equal_9(
     first1: ParameterObject<RandomAccessIterator<i32>>,
     last1: ParameterObject<RandomAccessIterator<i32>>,
     first2: ParameterObject<RandomAccessIterator<i64>>,
@@ -414,7 +412,7 @@ pub unsafe fn equal_10(
     }
     return true;
 }
-pub unsafe fn copy_6(
+pub unsafe fn copy_5(
     __return: *mut RandomAccessIterator<i64>,
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
@@ -437,7 +435,7 @@ pub unsafe fn copy_6(
     }
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
-}pub unsafe fn copy_7 ( mut first : *mut *const libc::c_char , mut last : *mut *const libc::c_char , mut out : std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ , ) -> std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____{
+}pub unsafe fn copy_6 ( mut first : *mut *const libc::c_char , mut last : *mut *const libc::c_char , mut out : std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____ , ) -> std_back_insert_iterator_std_vector_std_basic_string_char___std_allocator_std_basic_string_char____{
     'loop_: while (first) != (last) {
         'for_body: {
             {
@@ -462,7 +460,7 @@ pub unsafe fn copy_6(
     }
     return out;
 }
-pub unsafe fn replace_4(
+pub unsafe fn replace_3(
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     old_value: LvalueRef<Const<Vec<libc::c_char>>>,
@@ -494,7 +492,7 @@ pub unsafe fn replace_4(
         PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
     }
 }
-pub unsafe fn fill_2(
+pub unsafe fn fill_1(
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     value: *const [libc::c_char; 3],
@@ -522,7 +520,7 @@ pub unsafe fn fill_2(
         PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
     }
 }
-pub unsafe fn fill_3(
+pub unsafe fn fill_2(
     first: ParameterObject<RandomAccessIterator<f64>>,
     last: ParameterObject<RandomAccessIterator<f64>>,
     value: LvalueRef<Const<i32>>,
@@ -541,7 +539,7 @@ pub unsafe fn fill_3(
         PrefixIncrement::prefix_increment((first).bind_lvalue()).as_ptr();
     }
 }
-pub unsafe fn fill_n_5(
+pub unsafe fn fill_n_4(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     mut n: i32,
@@ -572,7 +570,7 @@ pub unsafe fn fill_n_5(
     Constructor::construct(__return, ((first).bind_rvalue(),));
     return;
 }
-pub unsafe fn remove_11(
+pub unsafe fn remove_10(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -646,7 +644,7 @@ pub unsafe fn remove_11(
     Constructor::construct(__return, ((&mut out).bind_rvalue(),));
     return;
 }
-pub unsafe fn lower_bound_9(
+pub unsafe fn lower_bound_8(
     __return: *mut RandomAccessIterator<Vec<libc::c_char>>,
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
@@ -666,7 +664,7 @@ pub unsafe fn lower_bound_9(
                 __tmp_55,
                 Constructor::construct(&raw mut __tmp_55, ((last).bind_lvalue_const(),))
             );
-            distance_15(
+            distance_14(
                 ParameterObject::bind(&mut __tmp_54),
                 ParameterObject::bind(&mut __tmp_55),
             )
@@ -677,8 +675,8 @@ pub unsafe fn lower_bound_9(
         object!(middle, RandomAccessIterator<Vec<libc::c_char>>, |middle| {
             Constructor::construct(middle, ((first).bind_lvalue_const(),))
         });
-        advance_13(LvalueRef::bind(&mut middle), half as i64);
-        if basic_string_operator_Less_16(
+        advance_12(LvalueRef::bind(&mut middle), half as i64);
+        if basic_string_operator_Less_15(
             LvalueRef::bind(
                 &(*((Indirection::indirection((&mut middle).bind_lvalue_const())).as_ptr()
                     as *mut Vec<libc::c_char>)),
@@ -696,7 +694,7 @@ pub unsafe fn lower_bound_9(
     Constructor::construct(__return, ((first).bind_rvalue(),));
     return;
 }
-pub unsafe fn binary_search_8(
+pub unsafe fn binary_search_7(
     first: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     last: ParameterObject<RandomAccessIterator<Vec<libc::c_char>>>,
     value: *const [libc::c_char; 2],
@@ -715,7 +713,7 @@ pub unsafe fn binary_search_8(
                 __tmp_57,
                 Constructor::construct(&raw mut __tmp_57, ((last).bind_lvalue_const(),))
             );
-            lower_bound_9(
+            lower_bound_8(
                 it,
                 ParameterObject::bind(&mut __tmp_56),
                 ParameterObject::bind(&mut __tmp_57),
@@ -726,7 +724,7 @@ pub unsafe fn binary_search_8(
     return (NotEqualComparable::is_not_equal(
         (&mut it).bind_lvalue_const(),
         (last).bind_lvalue_const(),
-    )) && (!(basic_string_operator_Less_17(
+    )) && (!(basic_string_operator_Less_16(
         (*value).as_ptr(),
         LvalueRef::bind(
             &(*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
@@ -734,7 +732,7 @@ pub unsafe fn binary_search_8(
         ),
     )));
 }
-pub unsafe fn basic_string_operator_Less_16(
+pub unsafe fn basic_string_operator_Less_15(
     a: LvalueRef<Const<Vec<libc::c_char>>>,
     mut b: *const libc::c_char,
 ) -> bool {
@@ -742,7 +740,7 @@ pub unsafe fn basic_string_operator_Less_16(
     return ((*a).compare_chars(&::std::slice::from_raw_parts(b, libc::strlen(b)).to_vec()) as i32)
         < (0);
 }
-pub unsafe fn basic_string_operator_Less_17(
+pub unsafe fn basic_string_operator_Less_16(
     mut a: *const libc::c_char,
     b: LvalueRef<Const<Vec<libc::c_char>>>,
 ) -> bool {
@@ -750,8 +748,4 @@ pub unsafe fn basic_string_operator_Less_17(
     return (0)
         < ((*b).compare_chars(&::std::slice::from_raw_parts(a, libc::strlen(a)).to_vec()) as i32);
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

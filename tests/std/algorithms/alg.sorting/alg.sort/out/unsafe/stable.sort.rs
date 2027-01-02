@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -18,7 +16,7 @@ pub struct p4_function_pointer_Item {
     pub key: i32,
     pub payload: i32,
 }
-pub unsafe fn by_key_1(
+pub unsafe fn by_key_0(
     a: LvalueRef<Const<p4_function_pointer_Item>>,
     b: LvalueRef<Const<p4_function_pointer_Item>>,
 ) -> bool {
@@ -26,7 +24,7 @@ pub unsafe fn by_key_1(
     let b = b.as_ptr() as *const p4_function_pointer_Item;
     return ((*a).key) < ((*b).key);
 }
-pub unsafe fn test_2() {
+pub unsafe fn test_1() {
     object!(v, CxxVector<p4_function_pointer_Item>, |v| {
         Constructor::construct(
             v,
@@ -47,7 +45,7 @@ pub unsafe fn test_2() {
         (&mut ((v).begin())).bind_parameter_object(),
         (&mut ((v).end())).bind_parameter_object(),
         (&mut (Some(
-            by_key_1
+            by_key_0
                 as unsafe fn(
                     LvalueRef<Const<p4_function_pointer_Item>>,
                     LvalueRef<Const<p4_function_pointer_Item>>,
@@ -81,7 +79,7 @@ impl p4_function_object_Descending {
         return (*a) > (*b);
     }
 }
-pub unsafe fn test_3() {
+pub unsafe fn test_2() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -122,7 +120,7 @@ impl p4_int_result_ByRemainder {
         return (((*a) % ((*this).divisor)) < ((*b) % ((*this).divisor))) as i32;
     }
 }
-pub unsafe fn test_4() {
+pub unsafe fn test_3() {
     object!(v, CxxVector<i32>, |v| Constructor::construct(
         v,
         (
@@ -150,9 +148,9 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
+    test_1();
     test_2();
     test_3();
-    test_4();
     return 0;
 }
 impl Invocable<(LvalueRef<i32>, LvalueRef<i32>)> for p4_function_object_Descending {
@@ -197,8 +195,4 @@ impl Constructor<(RvalueRef<Self>,)> for p4_function_pointer_Item {
         __return.write(*args);
     }
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

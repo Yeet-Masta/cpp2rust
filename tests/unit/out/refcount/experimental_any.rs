@@ -876,10 +876,6 @@ pub fn any_cast_5(mut any_: Ptr<std_experimental_any>) -> Ptr<i32> {
     }
     return Ptr::<i32>::null();
 }
-thread_local!(
-    pub static in_place_index_6: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -887,7 +883,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct std_allocator_arg_t {}
 thread_local!(
-    pub static allocator_arg_7: Value<std_allocator_arg_t> =
+    pub static allocator_arg_6: Value<std_allocator_arg_t> =
         Rc::new(RefCell::new(<std_allocator_arg_t>::default()));
 );
 impl std___cpp2rust_tuple_elements_0__std_experimental_any__int_ {
@@ -1032,13 +1028,13 @@ impl std___cpp2rust_tuple_element_std_experimental_any_ {
         panic!("ub: non-void function does not return a value")
     }
 }
-pub fn __cpp2rust_element_8(
+pub fn __cpp2rust_element_7(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__std_experimental_any__int_>,
 ) -> LvalueRef<std_experimental_any> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_9(
+pub fn __cpp2rust_element_8(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
@@ -1099,19 +1095,19 @@ impl std_tuple_std_experimental_any__int_ {
         );
     }
 }
-pub fn get_10(
+pub fn get_9(
     t: LvalueRef<std_tuple_std_experimental_any__int_>,
 ) -> LvalueRef<std_experimental_any> {
     let t = t.as_pointer();
     return LvalueRef::bind(
-        ({ __cpp2rust_element_8(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+        ({ __cpp2rust_element_7(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
-pub fn get_11(t: LvalueRef<std_tuple_std_experimental_any__int_>) -> LvalueRef<i32> {
+pub fn get_10(t: LvalueRef<std_tuple_std_experimental_any__int_>) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({
-            __cpp2rust_element_9(LvalueRef::bind(field_ptr!(
+            __cpp2rust_element_8(LvalueRef::bind(field_ptr!(
                 field_ptr!(t, __elements),
                 __base
             )))
@@ -1202,7 +1198,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_7: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_tuple_std_experimental_any__int_::constructor_10_1(
             t.clone(),
-            allocator_arg_7.with(|rc| *rc.borrow()),
+            allocator_arg_6.with(|rc| *rc.borrow()),
             LvalueRef::bind(temporary!(
                 __tmp_7 = Rc::new(RefCell::new(CxxAllocator::zero_init()))
             )),
@@ -1214,7 +1210,7 @@ fn main_0() -> i32 {
                 let mut __tmp_9 = {
                     {
                         std_experimental_any::empty(LvalueRef::bind(
-                            ({ get_10(LvalueRef::bind(t.as_pointer())) }).as_pointer(),
+                            ({ get_9(LvalueRef::bind(t.as_pointer())) }).as_pointer(),
                         ))
                     }
                 };
@@ -1222,7 +1218,7 @@ fn main_0() -> i32 {
                 libcc2rs::cout()
             },
             {
-                ({ get_11(LvalueRef::bind(t.as_pointer())) })
+                ({ get_10(LvalueRef::bind(t.as_pointer())) })
                     .as_pointer()
                     .read()
             },
@@ -1242,7 +1238,7 @@ pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         std::process::abort();
     }
     {
-        let mut node: Ptr<Node_12> = (*first_13.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_11> = (*first_12.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if {
@@ -1270,31 +1266,31 @@ pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_12 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_11 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_13.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_12.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_13.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!(*first_13.with(Value::clone).borrow(), info));
+    first_12.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!(*first_12.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_12 {
+pub struct Node_11 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_12>,
+    pub next: Ptr<Node_11>,
 }
 thread_local!(
-    static first_13: Value<Ptr<Node_12>> = Rc::new(RefCell::new(Ptr::<Node_12>::null()));
+    static first_12: Value<Ptr<Node_11>> = Rc::new(RefCell::new(Ptr::<Node_11>::null()));
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1330,19 +1326,6 @@ libcc2rs::foreign_struct!(anon_1);
 #[byte_size(1)]
 pub struct std___and__std_is_same_int__int___std_is_copy_constructible_int__ {}
 libcc2rs::foreign_struct!(std___and__std_is_same_int__int___std_is_copy_constructible_int__);
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_tuple_std_experimental_any__int_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_tuple_std_experimental_any__int_::copy_assign is never defined")
@@ -1354,6 +1337,5 @@ impl MoveAssignable for std_tuple_std_experimental_any__int_ {
     }
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_6.with(|_| ());
-    let _ = allocator_arg_7.with(|_| ());
+    let _ = allocator_arg_6.with(|_| ());
 }

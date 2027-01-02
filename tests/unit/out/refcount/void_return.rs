@@ -6,11 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
-pub fn f1_1(
+pub fn f1_0(
     first: ParameterObject<RandomAccessIterator<i32>>,
     last: ParameterObject<RandomAccessIterator<i32>>,
 ) {
@@ -58,7 +54,7 @@ pub fn f1_1(
         return;
     };
 }
-pub fn f1_2(mut first: Ptr<i32>, mut last: Ptr<i32>) {
+pub fn f1_1(mut first: Ptr<i32>, mut last: Ptr<i32>) {
     {
         temporary!(__tmp_2: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -109,7 +105,7 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_4 = Rc::new(RefCell::new((v).begin())));
             temporary!(__tmp_5 = Rc::new(RefCell::new((v).end())));
-            f1_1(
+            f1_0(
                 ParameterObject::bind(__tmp_4.as_pointer()),
                 ParameterObject::bind(__tmp_5.as_pointer()),
             )
@@ -117,23 +113,8 @@ fn main_0() -> i32 {
     };
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     {
-        f1_2(a.decay(), a.decay().offset((2) as isize))
+        f1_1(a.decay(), a.decay().offset((2) as isize))
     };
     return 0;
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

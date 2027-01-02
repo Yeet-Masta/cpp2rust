@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -438,7 +434,7 @@ impl Holder {
         );
     }
 }
-pub fn same_1(a: LvalueRef<Const<Explicit>>, b: LvalueRef<Const<Explicit>>) -> bool {
+pub fn same_0(a: LvalueRef<Const<Explicit>>, b: LvalueRef<Const<Explicit>>) -> bool {
     let a = a.const_cast();
     let b = b.const_cast();
     return ({ field!(a, v).read() } == { field!(b, v).read() })
@@ -753,17 +749,17 @@ fn main_0() -> i32 {
     let _dtor_d = DestroyGuard::new(&d);
     assert!(
         ({
-            same_1(
+            same_0(
                 LvalueRef::bind(b.as_pointer()),
                 LvalueRef::bind(a.as_pointer()),
             )
         }) && ({
-            same_1(
+            same_0(
                 LvalueRef::bind(c.as_pointer()),
                 LvalueRef::bind(a.as_pointer()),
             )
         }) && ({
-            same_1(
+            same_0(
                 LvalueRef::bind(d.as_pointer()),
                 LvalueRef::bind(a.as_pointer()),
             )
@@ -775,12 +771,12 @@ fn main_0() -> i32 {
     assign!(f = RvalueRef(c));
     assert!(
         ({
-            same_1(
+            same_0(
                 LvalueRef::bind(e.as_pointer()),
                 LvalueRef::bind(b.as_pointer()),
             )
         }) && ({
-            same_1(
+            same_0(
                 LvalueRef::bind(f.as_pointer()),
                 LvalueRef::bind(c.as_pointer()),
             )
@@ -790,12 +786,12 @@ fn main_0() -> i32 {
     assign!(g = *(assign!(e = f)).as_pointer());
     assert!(
         ({
-            same_1(
+            same_0(
                 LvalueRef::bind(g.as_pointer()),
                 LvalueRef::bind(f.as_pointer()),
             )
         }) && ({
-            same_1(
+            same_0(
                 LvalueRef::bind(e.as_pointer()),
                 LvalueRef::bind(f.as_pointer()),
             )
@@ -1184,19 +1180,4 @@ impl Constructor<(RvalueRef<Self>,)> for Buffer {
         Buffer::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

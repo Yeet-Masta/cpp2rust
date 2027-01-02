@@ -18,7 +18,7 @@ mod raw_objects;
 mod field;
 pub use field::{
     ActiveMember, ArrayElem, ElemPlace, Field, FieldPlace, FieldPtr, IndexPlace, Place, Record,
-    Root, VecElem, element_at,
+    Root, VecElem, copy_active_member, element_at,
 };
 // Used by #[derive(Record)] and size_of_field!.
 #[doc(hidden)]

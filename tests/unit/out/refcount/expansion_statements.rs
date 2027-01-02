@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -125,31 +121,24 @@ impl Default for std___cpp2rust_tuple_elements_3_ {
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct std___cpp2rust_elements_tag {}
-pub fn __cpp2rust_element_1(
+pub fn __cpp2rust_element_0(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int__long__unsigned_int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_2(
+pub fn __cpp2rust_element_1(
     elements: LvalueRef<std___cpp2rust_tuple_elements_1__long__unsigned_int_>,
 ) -> LvalueRef<i64> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-pub fn __cpp2rust_element_3(
+pub fn __cpp2rust_element_2(
     elements: LvalueRef<std___cpp2rust_tuple_elements_2__unsigned_int_>,
 ) -> LvalueRef<u32> {
     let elements = elements.as_pointer();
     return LvalueRef::bind(field_ptr!(elements, element));
 }
-thread_local!(
-    pub static __cpp2rust_tuple_dangles_4: Value<bool> =
-        Rc::new(RefCell::new((false) || ((false) || (false))));
-);
-thread_local!(
-    pub static __cpp2rust_is_tuple_5: Value<bool> = Rc::new(RefCell::new(true));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -192,17 +181,17 @@ pub struct std_tuple_int__long__unsigned_int_ {
     #[byte_size(24)]
     pub __elements: std___cpp2rust_tuple_elements_0__int__long__unsigned_int_,
 }
-pub fn get_6(t: LvalueRef<std_tuple_int__long__unsigned_int_>) -> LvalueRef<i32> {
+pub fn get_3(t: LvalueRef<std_tuple_int__long__unsigned_int_>) -> LvalueRef<i32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
-        ({ __cpp2rust_element_1(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
+        ({ __cpp2rust_element_0(LvalueRef::bind(field_ptr!(t, __elements))) }).as_pointer(),
     );
 }
-pub fn get_7(t: LvalueRef<std_tuple_int__long__unsigned_int_>) -> LvalueRef<i64> {
+pub fn get_4(t: LvalueRef<std_tuple_int__long__unsigned_int_>) -> LvalueRef<i64> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({
-            __cpp2rust_element_2(LvalueRef::bind(field_ptr!(
+            __cpp2rust_element_1(LvalueRef::bind(field_ptr!(
                 field_ptr!(t, __elements),
                 __base
             )))
@@ -210,11 +199,11 @@ pub fn get_7(t: LvalueRef<std_tuple_int__long__unsigned_int_>) -> LvalueRef<i64>
         .as_pointer(),
     );
 }
-pub fn get_8(t: LvalueRef<std_tuple_int__long__unsigned_int_>) -> LvalueRef<u32> {
+pub fn get_5(t: LvalueRef<std_tuple_int__long__unsigned_int_>) -> LvalueRef<u32> {
     let t = t.as_pointer();
     return LvalueRef::bind(
         ({
-            __cpp2rust_element_3(LvalueRef::bind(field_ptr!(
+            __cpp2rust_element_2(LvalueRef::bind(field_ptr!(
                 field_ptr!(field_ptr!(t, __elements), __base),
                 __base
             )))
@@ -222,12 +211,6 @@ pub fn get_8(t: LvalueRef<std_tuple_int__long__unsigned_int_>) -> LvalueRef<u32>
         .as_pointer(),
     );
 }
-thread_local!(
-    pub static disable_sized_range_9: Value<bool> = Rc::new(RefCell::new(false));
-);
-thread_local!(
-    pub static enable_borrowed_range_10: Value<bool> = Rc::new(RefCell::new(true));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -274,10 +257,10 @@ fn main_0() -> i32 {
     });
     let mut l: i64 = 0_i64;
     {
-        let __decomp_12: Ptr<std_tuple_int__long__unsigned_int_> = t.as_pointer();
-        let __u0: Ptr<i32> = ({ get_6(LvalueRef::bind((__decomp_12).clone())) }).as_pointer();
-        let __u1: Ptr<i64> = ({ get_7(LvalueRef::bind((__decomp_12).clone())) }).as_pointer();
-        let __u2: Ptr<u32> = ({ get_8(LvalueRef::bind((__decomp_12).clone())) }).as_pointer();
+        let __decomp_7: Ptr<std_tuple_int__long__unsigned_int_> = t.as_pointer();
+        let __u0: Ptr<i32> = ({ get_3(LvalueRef::bind((__decomp_7).clone())) }).as_pointer();
+        let __u1: Ptr<i64> = ({ get_4(LvalueRef::bind((__decomp_7).clone())) }).as_pointer();
+        let __u2: Ptr<u32> = ({ get_5(LvalueRef::bind((__decomp_7).clone())) }).as_pointer();
         {
             let x: Ptr<i32> = (__u0).clone();
             l += (x.read()) as i64;
@@ -300,10 +283,10 @@ fn main_0() -> i32 {
         }
     };
     {
-        let __decomp_13: Ptr<std_tuple_int__long__unsigned_int_> = t.as_pointer();
-        let __u0: Ptr<i32> = ({ get_6(LvalueRef::bind((__decomp_13).clone())) }).as_pointer();
-        let __u1: Ptr<i64> = ({ get_7(LvalueRef::bind((__decomp_13).clone())) }).as_pointer();
-        let __u2: Ptr<u32> = ({ get_8(LvalueRef::bind((__decomp_13).clone())) }).as_pointer();
+        let __decomp_8: Ptr<std_tuple_int__long__unsigned_int_> = t.as_pointer();
+        let __u0: Ptr<i32> = ({ get_3(LvalueRef::bind((__decomp_8).clone())) }).as_pointer();
+        let __u1: Ptr<i64> = ({ get_4(LvalueRef::bind((__decomp_8).clone())) }).as_pointer();
+        let __u2: Ptr<u32> = ({ get_5(LvalueRef::bind((__decomp_8).clone())) }).as_pointer();
         {
             let x: Ptr<i32> = (__u0).clone();
             {
@@ -357,7 +340,7 @@ fn main_0() -> i32 {
     {
         {
             let mut __tmp_6 = {
-                ({ get_7(LvalueRef::bind(t.as_pointer())) })
+                ({ get_4(LvalueRef::bind(t.as_pointer())) })
                     .as_pointer()
                     .read()
             };
@@ -378,9 +361,9 @@ fn main_0() -> i32 {
     }));
     let _dtor_p = DestroyGuard::new(&p);
     {
-        let __decomp_14: Ptr<P> = p.as_pointer();
+        let __decomp_9: Ptr<P> = p.as_pointer();
         {
-            let m: Ptr<i32> = field_ptr!(__decomp_14, a);
+            let m: Ptr<i32> = field_ptr!(__decomp_9, a);
             {
                 {
                     let mut __tmp_7 = { m.read() };
@@ -392,7 +375,7 @@ fn main_0() -> i32 {
             };
         }
         {
-            let m: Ptr<Vec<i8>> = field_ref!(__decomp_14, b).as_pointer();
+            let m: Ptr<Vec<i8>> = field_ref!(__decomp_9, b).as_pointer();
             {
                 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| {
@@ -405,7 +388,7 @@ fn main_0() -> i32 {
             };
         }
         {
-            let m: Ptr<f64> = field_ptr!(__decomp_14, c);
+            let m: Ptr<f64> = field_ptr!(__decomp_9, c);
             {
                 {
                     let mut __tmp_8 = { m.read() };
@@ -457,10 +440,10 @@ fn main_0() -> i32 {
         }
     }
     {
-        let __decomp_15: Ptr<std_tuple_int__long__unsigned_int_> = t.as_pointer();
-        let __u0: Ptr<i32> = ({ get_6(LvalueRef::bind((__decomp_15).clone())) }).as_pointer();
-        let __u1: Ptr<i64> = ({ get_7(LvalueRef::bind((__decomp_15).clone())) }).as_pointer();
-        let __u2: Ptr<u32> = ({ get_8(LvalueRef::bind((__decomp_15).clone())) }).as_pointer();
+        let __decomp_10: Ptr<std_tuple_int__long__unsigned_int_> = t.as_pointer();
+        let __u0: Ptr<i32> = ({ get_3(LvalueRef::bind((__decomp_10).clone())) }).as_pointer();
+        let __u1: Ptr<i64> = ({ get_4(LvalueRef::bind((__decomp_10).clone())) }).as_pointer();
+        let __u2: Ptr<u32> = ({ get_5(LvalueRef::bind((__decomp_10).clone())) }).as_pointer();
         {
             let mut __instance: i32 = 0;
             'loop_: while __instance < 3 {
@@ -1149,19 +1132,6 @@ fn main_0() -> i32 {
     };
     0
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_tuple_int__long__unsigned_int_ {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_tuple_int__long__unsigned_int_::copy_assign is never defined")
@@ -1172,10 +1142,4 @@ impl MoveAssignable for std_tuple_int__long__unsigned_int_ {
         unreachable!("std_tuple_int__long__unsigned_int_::move_assign is never defined")
     }
 }
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-    let _ = __cpp2rust_tuple_dangles_4.with(|_| ());
-    let _ = __cpp2rust_is_tuple_5.with(|_| ());
-    let _ = disable_sized_range_9.with(|_| ());
-    let _ = enable_borrowed_range_10.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

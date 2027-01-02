@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -166,7 +164,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn make_unique_1(
+pub unsafe fn make_unique_0(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
@@ -177,7 +175,7 @@ pub unsafe fn make_unique_1(
     );
     return;
 }
-pub unsafe fn fn_2(
+pub unsafe fn fn_1(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     u: ParameterObject<std_unique_ptr_int__std_default_delete_int__>,
 ) {
@@ -200,7 +198,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_0 = 8);
-            make_unique_1(f, RvalueRef::bind(&mut __tmp_0))
+            make_unique_0(f, RvalueRef::bind(&mut __tmp_0))
         }
     });
     (*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(&raw const f)))
@@ -220,7 +218,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_1, {
                 temporary!(__tmp_2 = 9);
-                make_unique_1(&raw mut __tmp_1, RvalueRef::bind(&mut __tmp_2))
+                make_unique_0(&raw mut __tmp_1, RvalueRef::bind(&mut __tmp_2))
             });
             assign!(f = RvalueRef(__tmp_1))
         }
@@ -237,7 +235,7 @@ unsafe fn main_0() -> i32 {
                         RvalueRef::bind(&mut f)
                     )
                 );
-                fn_2(&raw mut __tmp_3, ParameterObject::bind(&mut __tmp_4))
+                fn_1(&raw mut __tmp_3, ParameterObject::bind(&mut __tmp_4))
             });
             assign!(f = RvalueRef(__tmp_3))
         }
@@ -251,8 +249,4 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

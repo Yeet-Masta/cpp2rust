@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -158,7 +156,7 @@ impl MoveAssignable for std_unique_ptr_int__std_default_delete_int__ {
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn operator_eq_1(
+pub unsafe fn operator_eq_0(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
@@ -167,14 +165,14 @@ pub unsafe fn operator_eq_1(
         &raw const (*p),
     )));
 }
-pub unsafe fn operator_ne_2(
+pub unsafe fn operator_ne_1(
     p: LvalueRef<Const<std_unique_ptr_int__std_default_delete_int__>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
     let p = p.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__;
     return std_unique_ptr_int__std_default_delete_int__::to_bool(LvalueRef::bind(&raw const (*p)));
 }
-pub unsafe fn make_unique_3(
+pub unsafe fn make_unique_2(
     __return: *mut std_unique_ptr_int__std_default_delete_int__,
     args: RvalueRef<i32>,
 ) {
@@ -185,13 +183,13 @@ pub unsafe fn make_unique_3(
     );
     return;
 }
-pub unsafe fn change_4(n: LvalueRef<std_unique_ptr_int__std_default_delete_int__>) {
+pub unsafe fn change_3(n: LvalueRef<std_unique_ptr_int__std_default_delete_int__>) {
     let n = n.as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__;
     object!(m, std_unique_ptr_int__std_default_delete_int__, |m| {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_0 = 20);
-            make_unique_3(m, RvalueRef::bind(&mut __tmp_0))
+            make_unique_2(m, RvalueRef::bind(&mut __tmp_0))
         }
     });
     assign!((*n) = RvalueRef(m));
@@ -207,10 +205,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         {
             temporary!(__tmp_1 = 10);
-            make_unique_3(n, RvalueRef::bind(&mut __tmp_1))
+            make_unique_2(n, RvalueRef::bind(&mut __tmp_1))
         }
     });
-    change_4(LvalueRef::bind(&mut n));
+    change_3(LvalueRef::bind(&mut n));
     assert!(
         (*((std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(
             &raw const n
@@ -224,16 +222,12 @@ unsafe fn main_0() -> i32 {
     );
     assert!({
         let _p: *const std_unique_ptr_int__std_default_delete_int__ = &empty;
-        operator_eq_1(LvalueRef::bind(_p), std::ptr::null_mut())
+        operator_eq_0(LvalueRef::bind(_p), std::ptr::null_mut())
     });
     assert!({
         let _p: *const std_unique_ptr_int__std_default_delete_int__ = &n;
-        operator_ne_2(LvalueRef::bind(_p), std::ptr::null_mut())
+        operator_ne_1(LvalueRef::bind(_p), std::ptr::null_mut())
     });
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

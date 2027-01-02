@@ -7,9 +7,7 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
-pub unsafe fn f_1(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
+pub unsafe fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
     let bytes = bytes.as_ptr() as *mut CxxInitializerList<i32>;
     let mut buf: *mut CxxVector<i32> = {
         let __p: *mut CxxVector<i32> = Box::leak(Box::new(<CxxVector<i32>>::zero_init()));
@@ -42,7 +40,7 @@ unsafe fn main_0() -> i32 {
                     __tmp_0 =
                         CxxInitializerList::new(temporary!(__tmp_1 = [1, 2, 3,]) as *const i32, 3)
                 );
-                f_1(ParameterObject::bind(&mut __tmp_0))
+                f_0(ParameterObject::bind(&mut __tmp_0))
             }) == (3_usize)
         )
     };
@@ -63,8 +61,4 @@ unsafe fn main_0() -> i32 {
     assert!(((l).size()) == (2_usize));
     return 0;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

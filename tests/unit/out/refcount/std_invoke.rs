@@ -196,10 +196,6 @@ pub fn __invoke_13(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) ->
     }
     panic!("ub: non-void function does not return a value")
 }
-thread_local!(
-    pub static in_place_index_14: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -229,7 +225,7 @@ impl F {
         return x * 2;
     }
 }
-pub fn twice_15(mut x: i32) -> i32 {
+pub fn twice_14(mut x: i32) -> i32 {
     return 2 * x;
 }
 pub fn main() {
@@ -248,7 +244,7 @@ fn main_0() -> i32 {
                         offset_of_field!(H, b) as isize
                     )))
                 );
-                invoke_16(
+                invoke_15(
                     RvalueRef::bind(__tmp_0.as_pointer()),
                     LvalueRef::bind(r.as_pointer()),
                 )
@@ -271,7 +267,7 @@ fn main_0() -> i32 {
                     ))))
                 );
                 temporary!(__tmp_2 = Rc::new(RefCell::new(3)));
-                invoke_17(
+                invoke_16(
                     RvalueRef::bind(__tmp_1.as_pointer()),
                     LvalueRef::bind(r.as_pointer()),
                     RvalueRef::bind(__tmp_2.as_pointer()),
@@ -293,7 +289,7 @@ fn main_0() -> i32 {
                     ))))
                 );
                 temporary!(__tmp_4 = Rc::new(RefCell::new(3)));
-                invoke_18(
+                invoke_17(
                     RvalueRef::bind(__tmp_3.as_pointer()),
                     LvalueRef::bind(p.as_pointer()),
                     RvalueRef::bind(__tmp_4.as_pointer()),
@@ -306,8 +302,8 @@ fn main_0() -> i32 {
         assert!(
             ({
                 temporary!(__tmp_5 = Rc::new(RefCell::new(4)));
-                invoke_19(
-                    FnPtr::<fn(i32) -> i32>::new(twice_15),
+                invoke_18(
+                    FnPtr::<fn(i32) -> i32>::new(twice_14),
                     RvalueRef::bind(__tmp_5.as_pointer()),
                 )
             }) == 8
@@ -320,7 +316,7 @@ fn main_0() -> i32 {
             ({
                 temporary!(__tmp_6 = Rc::new(RefCell::new(<F>::default())));
                 temporary!(__tmp_7 = Rc::new(RefCell::new(4)));
-                invoke_20(
+                invoke_19(
                     RvalueRef::bind(__tmp_6.as_pointer()),
                     RvalueRef::bind(__tmp_7.as_pointer()),
                 )
@@ -332,9 +328,9 @@ fn main_0() -> i32 {
         temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
-                temporary!(__tmp_8 = Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::new(twice_15))));
+                temporary!(__tmp_8 = Rc::new(RefCell::new(FnPtr::<fn(i32) -> i32>::new(twice_14))));
                 temporary!(__tmp_9 = Rc::new(RefCell::new(4)));
-                invoke_21(
+                invoke_20(
                     RvalueRef::bind(__tmp_8.as_pointer()),
                     RvalueRef::bind(__tmp_9.as_pointer()),
                 )
@@ -350,7 +346,7 @@ fn main_0() -> i32 {
                         offset_of_field!(H, a) as isize
                     )))
                 );
-                invoke_22(
+                invoke_21(
                     RvalueRef::bind(__tmp_10.as_pointer()),
                     LvalueRef::bind(p.as_pointer()),
                 )
@@ -368,7 +364,7 @@ fn main_0() -> i32 {
                     offset_of_field!(H, a) as isize
                 )))
             );
-            invoke_23(
+            invoke_22(
                 RvalueRef::bind(__tmp_11.as_pointer()),
                 LvalueRef::bind(h.as_pointer()),
             )
@@ -392,7 +388,7 @@ fn main_0() -> i32 {
                     )))
                 );
                 temporary!(__tmp_13 = Rc::new(RefCell::new(3)));
-                invoke_24(
+                invoke_23(
                     RvalueRef::bind(__tmp_12.as_pointer()),
                     RvalueRef::bind(__tmp_13.as_pointer()),
                 )
@@ -401,7 +397,7 @@ fn main_0() -> i32 {
     };
     0
 }
-pub fn invoke_16(f: RvalueRef<DataMemberPointer>, args: LvalueRef<Ptr<H>>) -> LvalueRef<i32> {
+pub fn invoke_15(f: RvalueRef<DataMemberPointer>, args: LvalueRef<Ptr<H>>) -> LvalueRef<i32> {
     let f = f.as_pointer();
     let args = args.as_pointer();
     return LvalueRef::bind(
@@ -414,7 +410,7 @@ pub fn invoke_16(f: RvalueRef<DataMemberPointer>, args: LvalueRef<Ptr<H>>) -> Lv
         .as_pointer(),
     );
 }
-pub fn invoke_17(
+pub fn invoke_16(
     f: RvalueRef<MemberFunctionPointer<FnPtr<fn(LvalueRef<H>, i32) -> i32>>>,
     args_1: LvalueRef<Ptr<H>>,
     args_2: RvalueRef<i32>,
@@ -430,7 +426,7 @@ pub fn invoke_17(
         )
     };
 }
-pub fn invoke_18(
+pub fn invoke_17(
     f: RvalueRef<MemberFunctionPointer<FnPtr<fn(LvalueRef<H>, i32) -> i32>>>,
     args_1: LvalueRef<Ptr<H>>,
     args_2: RvalueRef<i32>,
@@ -446,11 +442,11 @@ pub fn invoke_18(
         )
     };
 }
-pub fn invoke_19(f: FnPtr<fn(i32) -> i32>, args: RvalueRef<i32>) -> i32 {
+pub fn invoke_18(f: FnPtr<fn(i32) -> i32>, args: RvalueRef<i32>) -> i32 {
     let args = args.as_pointer();
     return { __invoke_8((f).clone(), RvalueRef::bind((args).clone())) };
 }
-pub fn invoke_20(f: RvalueRef<F>, args: RvalueRef<i32>) -> i32 {
+pub fn invoke_19(f: RvalueRef<F>, args: RvalueRef<i32>) -> i32 {
     let f = f.as_pointer();
     let args = args.as_pointer();
     return {
@@ -460,7 +456,7 @@ pub fn invoke_20(f: RvalueRef<F>, args: RvalueRef<i32>) -> i32 {
         )
     };
 }
-pub fn invoke_21(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
+pub fn invoke_20(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
     let f = f.as_pointer();
     let args = args.as_pointer();
     return {
@@ -470,7 +466,7 @@ pub fn invoke_21(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i
         )
     };
 }
-pub fn invoke_22(f: RvalueRef<DataMemberPointer>, args: LvalueRef<Ptr<H>>) -> LvalueRef<i32> {
+pub fn invoke_21(f: RvalueRef<DataMemberPointer>, args: LvalueRef<Ptr<H>>) -> LvalueRef<i32> {
     let f = f.as_pointer();
     let args = args.as_pointer();
     return LvalueRef::bind(
@@ -483,7 +479,7 @@ pub fn invoke_22(f: RvalueRef<DataMemberPointer>, args: LvalueRef<Ptr<H>>) -> Lv
         .as_pointer(),
     );
 }
-pub fn invoke_23(f: RvalueRef<DataMemberPointer>, args: LvalueRef<H>) -> LvalueRef<i32> {
+pub fn invoke_22(f: RvalueRef<DataMemberPointer>, args: LvalueRef<H>) -> LvalueRef<i32> {
     let f = f.as_pointer();
     let args = args.as_pointer();
     return LvalueRef::bind(
@@ -496,7 +492,7 @@ pub fn invoke_23(f: RvalueRef<DataMemberPointer>, args: LvalueRef<H>) -> LvalueR
         .as_pointer(),
     );
 }
-pub fn invoke_24(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
+pub fn invoke_23(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i32 {
     let f = f.as_pointer();
     let args = args.as_pointer();
     return {
@@ -506,19 +502,4 @@ pub fn invoke_24(f: RvalueRef<FnPtr<fn(i32) -> i32>>, args: RvalueRef<i32>) -> i
         )
     };
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_14.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

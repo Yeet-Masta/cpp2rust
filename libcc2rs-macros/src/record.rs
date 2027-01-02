@@ -37,7 +37,7 @@ pub fn is_object(field: &Field) -> bool {
 // The libcc2rs::ActiveMember of a union that has several objects, which says
 // where to search first for what may be in more than one of them. It isn't a
 // member of the union.
-fn is_active_member(field: &Field) -> bool {
+pub fn is_active_member(field: &Field) -> bool {
     field
         .ident
         .as_ref()

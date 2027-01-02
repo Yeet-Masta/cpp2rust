@@ -104,7 +104,6 @@ public:
   clang::ASTContext &GetASTContext() { return ctx_; }
 
   virtual std::string GetUnboxedTypeAsString(clang::QualType qual_type);
-
   virtual std::string GetUnboxedDefaultAsString(clang::QualType qual_type);
 
   std::string GetTemplateArgumentAsString(const clang::TemplateArgument &arg);
@@ -611,6 +610,10 @@ public:
 
   virtual bool VisitDeclStmt(clang::DeclStmt *stmt);
 
+  // Converts the classes that a statement that isn't converted declares, which
+  // may be arguments of templates.
+  void HoistLocalClasses(const clang::Stmt *stmt);
+
   virtual bool VisitReturnStmt(clang::ReturnStmt *stmt);
 
   virtual bool VisitGotoStmt(clang::GotoStmt *stmt);
@@ -927,6 +930,10 @@ public:
   void EmitCall(CallInfo &&info);
 
   void ConvertGenericCallExpr(clang::CallExpr *expr);
+
+  bool ConvertCallOfOwnArgument(clang::CallExpr *expr);
+
+  clang::Expr *BindObject(clang::Expr *object);
   static bool HoistsArgs(const CallInfo &info);
 
   virtual void EmitFnPtrCall(clang::CallExpr *expr);
@@ -1301,11 +1308,19 @@ public:
 
   virtual std::string CreateNewStorage(clang::CXXNewExpr *expr);
 
+  // Allocates __n objects that are zero.
+  virtual std::string AllocateElements(clang::QualType type);
+
   // A call of a library function that calls one that the program replaces.
   bool ConvertReplacedAllocation(clang::CallExpr *expr);
 
   // The new and delete expressions that UsesOwnAllocation is true for.
   bool ConvertOwnNew(clang::CXXNewExpr *expr);
+
+  bool ConvertNewOfList(clang::CXXNewExpr *expr);
+
+  void InitializeElements(clang::Expr *init, clang::QualType element,
+                          int64_t elements_per_object);
   bool ConvertOwnDelete(clang::CXXDeleteExpr *expr);
   std::string ConvertOwnDeletion(clang::QualType type,
                                  clang::FunctionDecl *function);
@@ -1441,10 +1456,11 @@ public:
 
   virtual bool VisitClassTemplateDecl(clang::ClassTemplateDecl *decl);
 
+  // The specializations are converted with their template. That of an explicit
+  // one, like a specialization of std::pointer_traits by the program, may not
+  // be converted.
   bool TraverseClassTemplateSpecializationDecl(
-      clang::ClassTemplateSpecializationDecl *) {
-    return true;
-  }
+      clang::ClassTemplateSpecializationDecl *decl);
 
   // The enumerators are referred to by the enumeration.
   bool TraverseUsingEnumDecl(clang::UsingEnumDecl *) { return true; }
@@ -2113,11 +2129,14 @@ protected:
   struct Undefined {
     std::string name;
     std::string code;
+    bool is_library_constant = false;
   };
   static inline std::map<std::string, Undefined> undefined_;
   static inline std::unordered_set<std::string> defined_names_;
   // The declarations that the code that is converted refers to.
   llvm::SetVector<const clang::ValueDecl *> references_;
+  // Those of them that are constants of the library whose objects are used.
+  llvm::SmallPtrSet<const clang::ValueDecl *, 4> library_constants_;
 
   // Whether the variable that is converted stands for an undefined one.
   bool is_undefined_ = false;
@@ -2369,6 +2388,7 @@ private:
   // The variables that hold the values that a ?: b gives twice.
   std::unordered_map<const clang::OpaqueValueExpr *, std::string>
       opaque_values_;
+  llvm::DenseMap<const clang::OpaqueValueExpr *, clang::Expr *> opaque_objects_;
   // The variables that the initializers of variables refer to.
   static std::unordered_map<std::string, std::vector<std::string>>
       global_references_;

@@ -6,10 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-thread_local!(
-    pub static in_place_index_0: Value<std_in_place_index_t_0_> =
-        Rc::new(RefCell::new(<std_in_place_index_t_0_>::default()));
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
@@ -58,12 +54,12 @@ impl Holder {
         CxxVector::construct(field_ptr!(this, points), ());
     }
 }
-pub fn push_and_index_1(v: LvalueRef<CxxVector<i32>>) -> i32 {
+pub fn push_and_index_0(v: LvalueRef<CxxVector<i32>>) -> i32 {
     let v = v.as_pointer();
     CxxVector::push_back(((v).clone()).bind_lvalue(), 42);
     return (((*v.upgrade().deref()).size()) as i32) - 1;
 }
-pub fn sum_ref_2(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
+pub fn sum_ref_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
     let v = v.const_cast();
     let mut s: i32 = 0;
     {
@@ -118,14 +114,14 @@ fn main_0() -> i32 {
     assert!((i == 1) && ((({ (*v.borrow()).element(0_usize) }).read()) == 3));
     assert!(
         ({
-            let mut __tmp_1 = { ({ push_and_index_1(LvalueRef::bind(v.as_pointer())) }) as usize };
+            let mut __tmp_1 = { ({ push_and_index_0(LvalueRef::bind(v.as_pointer())) }) as usize };
             { (*v.borrow()).element(__tmp_1) }
         }
         .read())
             == 42
     );
     {
-        let mut __tmp_2 = { ({ push_and_index_1(LvalueRef::bind(v.as_pointer())) }) as usize };
+        let mut __tmp_2 = { ({ push_and_index_0(LvalueRef::bind(v.as_pointer())) }) as usize };
         { (*v.borrow()).element(__tmp_2) }
     }
     .write(5);
@@ -135,7 +131,7 @@ fn main_0() -> i32 {
     let mut p: Ptr<i32> = { (*v.borrow()).element(2_usize) };
     p.write(9);
     assert!((({ (*v.borrow()).element(2_usize) }).read()) == 9);
-    assert!(({ sum_ref_2(LvalueRef::bind(v.as_pointer()),) }) == ((((3 + 0) + 9) + 42) + 5));
+    assert!(({ sum_ref_1(LvalueRef::bind(v.as_pointer()),) }) == ((((3 + 0) + 9) + 42) + 5));
     object!(h, Holder::constructor_1());
     CxxVector::resize((field_ptr!(h.as_pointer(), values)).bind_lvalue(), 2_usize);
     ({ ((*h.borrow()).values).element(1_usize) }).write(6);
@@ -220,19 +216,4 @@ impl Constructor<(RvalueRef<Self>,)> for Point {
         __return.write(args.read());
     }
 }
-#[derive(
-    Clone,
-    Copy,
-    Default,
-    ByteRepr,
-    VaArg,
-    FnPtrArg,
-    ZeroInitialization,
-    Destructible,
-    TriviallyDestructible,
-)]
-#[byte_size(1)]
-pub struct std_in_place_index_t_0_;
-pub fn __cpp2rust_init_globals() {
-    let _ = in_place_index_0.with(|_| ());
-}
+pub fn __cpp2rust_init_globals() {}

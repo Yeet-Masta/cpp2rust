@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -30,7 +28,7 @@ impl A {
             {
                 temporary!(__tmp_0 = (*s).clone());
                 temporary!(__tmp_1 = CxxAllocator::zero_init());
-                basic_string_construct_2(
+                basic_string_construct_1(
                     &raw mut (*this).__base,
                     ParameterObject::bind(&mut __tmp_0),
                     LvalueRef::bind(&mut __tmp_1),
@@ -62,7 +60,7 @@ impl B {
             temporary!(__tmp_2: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
                 temporary!(__tmp_2 = CxxAllocator::zero_init());
-                basic_string_construct_3(
+                basic_string_construct_2(
                     &raw mut (*this).__base,
                     p,
                     q,
@@ -103,7 +101,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"%s\n".as_ptr() as *const libc::c_char, (b.__base).as_ptr());
     0
 }
-pub unsafe fn basic_string_construct_3(
+pub unsafe fn basic_string_construct_2(
     __return: *mut Vec<libc::c_char>,
     mut first: *const libc::c_char,
     mut last: *const libc::c_char,
@@ -126,7 +124,7 @@ pub unsafe fn basic_string_construct_3(
     __return.write(std::mem::replace(&mut string, vec![0]));
     return;
 }
-pub unsafe fn basic_string_construct_2(
+pub unsafe fn basic_string_construct_1(
     __return: *mut Vec<libc::c_char>,
     list: ParameterObject<CxxInitializerList<libc::c_char>>,
     _a1: LvalueRef<Const<CxxAllocator<libc::c_char>>>,
@@ -143,8 +141,4 @@ pub unsafe fn basic_string_construct_2(
     );
     return;
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

@@ -139,6 +139,7 @@ template <class T> class auto_ptr;
 
 template <class T, class D = default_delete<T>> class unique_ptr {
 public:
+  typedef unique_ptr __cpp2rust_moves_into_variant; // See <variant>.
   typedef typename __deleter_pointer<T, D>::type pointer;
   typedef T element_type;
   typedef D deleter_type;
@@ -239,6 +240,7 @@ template <class T, class D> class unique_ptr<T[], D> {
                                          value>;
 
 public:
+  typedef unique_ptr __cpp2rust_moves_into_variant; // See <variant>.
   typedef typename __deleter_pointer<T, D>::type pointer;
   typedef T element_type;
   typedef D deleter_type;

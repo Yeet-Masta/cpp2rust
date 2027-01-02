@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -23,7 +21,7 @@ impl S {
         return (*this).n;
     }
 }
-pub unsafe fn test_1(mut name: *const libc::c_char) {
+pub unsafe fn test_0(mut name: *const libc::c_char) {
     match ::libcc2rs::catch::<()>(&["Pi"], || unsafe {
         ::libcc2rs::throw_unsafe(
             Box::leak(Box::new(std::ptr::null_mut())) as *mut *mut ::libc::c_void,
@@ -94,7 +92,7 @@ pub unsafe fn test_1(mut name: *const libc::c_char) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn test_2(mut name: *const libc::c_char) {
+pub unsafe fn test_1(mut name: *const libc::c_char) {
     match ::libcc2rs::catch::<()>(&["PKc"], || unsafe {
         ::libcc2rs::throw_unsafe(
             Box::leak(Box::new(std::ptr::null_mut())) as *mut *mut ::libc::c_void,
@@ -165,7 +163,7 @@ pub unsafe fn test_2(mut name: *const libc::c_char) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn test_3(mut name: *const libc::c_char) {
+pub unsafe fn test_2(mut name: *const libc::c_char) {
     match ::libcc2rs::catch::<()>(&["Pv"], || unsafe {
         ::libcc2rs::throw_unsafe(
             Box::leak(Box::new(std::ptr::null_mut())) as *mut *mut ::libc::c_void,
@@ -236,7 +234,7 @@ pub unsafe fn test_3(mut name: *const libc::c_char) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn test_4(mut name: *const libc::c_char) {
+pub unsafe fn test_3(mut name: *const libc::c_char) {
     match ::libcc2rs::catch::<()>(&["P1S"], || unsafe {
         ::libcc2rs::throw_unsafe(
             Box::leak(Box::new(std::ptr::null_mut())) as *mut *mut ::libc::c_void,
@@ -307,7 +305,7 @@ pub unsafe fn test_4(mut name: *const libc::c_char) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn test_5(mut name: *const libc::c_char) {
+pub unsafe fn test_4(mut name: *const libc::c_char) {
     match ::libcc2rs::catch::<()>(&["M1Si"], || unsafe {
         ::libcc2rs::throw_unsafe(
             Box::leak(Box::new(std::ptr::null_mut())) as *mut *mut ::libc::c_void,
@@ -378,7 +376,7 @@ pub unsafe fn test_5(mut name: *const libc::c_char) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn test_6(mut name: *const libc::c_char) {
+pub unsafe fn test_5(mut name: *const libc::c_char) {
     match ::libcc2rs::catch::<()>(&["M1SFivE"], || unsafe {
         ::libcc2rs::throw_unsafe(
             Box::leak(Box::new(std::ptr::null_mut())) as *mut *mut ::libc::c_void,
@@ -453,7 +451,7 @@ pub unsafe fn test_6(mut name: *const libc::c_char) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn test_7(mut name: *const libc::c_char) {
+pub unsafe fn test_6(mut name: *const libc::c_char) {
     match ::libcc2rs::catch::<()>(&["PFiiE"], || unsafe {
         ::libcc2rs::throw_unsafe(
             Box::leak(Box::new(std::ptr::null_mut())) as *mut *mut ::libc::c_void,
@@ -524,7 +522,7 @@ pub unsafe fn test_7(mut name: *const libc::c_char) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn test_8(mut name: *const libc::c_char) {
+pub unsafe fn test_7(mut name: *const libc::c_char) {
     match ::libcc2rs::catch::<()>(&["Dn"], || unsafe {
         ::libcc2rs::throw_unsafe(
             Box::leak(Box::new(std::ptr::null_mut())) as *mut *mut ::libc::c_void,
@@ -602,14 +600,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    test_1(c"int".as_ptr());
-    test_2(c"char".as_ptr());
-    test_3(c"void".as_ptr());
-    test_4(c"S".as_ptr());
-    test_5(c"member".as_ptr());
-    test_6(c"method".as_ptr());
-    test_7(c"function".as_ptr());
-    test_8(c"nullptr".as_ptr());
+    test_0(c"int".as_ptr());
+    test_1(c"char".as_ptr());
+    test_2(c"void".as_ptr());
+    test_3(c"S".as_ptr());
+    test_4(c"member".as_ptr());
+    test_5(c"method".as_ptr());
+    test_6(c"function".as_ptr());
+    test_7(c"nullptr".as_ptr());
     match ::libcc2rs::catch::<()>(&["i", "PK1S", "..."], || unsafe {
         ::libcc2rs::throw_unsafe(
             Box::leak(Box::new(std::ptr::null_mut())) as *mut *mut ::libc::c_void,
@@ -762,8 +760,4 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
-pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-}
+pub unsafe fn __cpp2rust_init_globals() {}

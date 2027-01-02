@@ -7,8 +7,6 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
-    std::cell::LazyCell::new(|| unsafe { <std_in_place_index_t_0_>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -17,7 +15,7 @@ pub static mut in_place_index_0: std::cell::LazyCell<std_in_place_index_t_0_> =
 pub struct std_piecewise_construct_t {
     __empty: EmptyObject,
 }
-pub static mut piecewise_construct_1: std::cell::LazyCell<std_piecewise_construct_t> =
+pub static mut piecewise_construct_0: std::cell::LazyCell<std_piecewise_construct_t> =
     std::cell::LazyCell::new(|| unsafe { <std_piecewise_construct_t>::default() });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -175,13 +173,13 @@ impl std___cpp2rust_tuple_elements_0__int_ {}
 pub struct std___cpp2rust_elements_tag {
     __empty: EmptyObject,
 }
-pub unsafe fn __cpp2rust_element_2(
+pub unsafe fn __cpp2rust_element_1(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__NoCopy_>,
 ) -> LvalueRef<NoCopy> {
     let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__NoCopy_;
     return LvalueRef::bind(&mut (*elements).element);
 }
-pub unsafe fn __cpp2rust_element_3(
+pub unsafe fn __cpp2rust_element_2(
     elements: LvalueRef<std___cpp2rust_tuple_elements_0__int_>,
 ) -> LvalueRef<i32> {
     let elements = elements.as_ptr() as *mut std___cpp2rust_tuple_elements_0__int_;
@@ -257,19 +255,19 @@ pub struct std_tuple_int__unusable {
 pub struct std_tuple_int_ {
     pub __elements: std___cpp2rust_tuple_elements_0__int_,
 }
-pub unsafe fn get_4(t: LvalueRef<std_tuple_NoCopy_>) -> LvalueRef<NoCopy> {
+pub unsafe fn get_3(t: LvalueRef<std_tuple_NoCopy_>) -> LvalueRef<NoCopy> {
     let t = t.as_ptr() as *mut std_tuple_NoCopy_;
     return LvalueRef::bind(
-        (__cpp2rust_element_2(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut NoCopy,
+        (__cpp2rust_element_1(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut NoCopy,
     );
 }
-pub unsafe fn get_5(t: LvalueRef<std_tuple_int_>) -> LvalueRef<i32> {
+pub unsafe fn get_4(t: LvalueRef<std_tuple_int_>) -> LvalueRef<i32> {
     let t = t.as_ptr() as *mut std_tuple_int_;
     return LvalueRef::bind(
-        (__cpp2rust_element_3(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32,
+        (__cpp2rust_element_2(LvalueRef::bind(&mut (*t).__elements))).as_ptr() as *mut i32,
     );
 }
-pub unsafe fn make_tuple_6(values: RvalueRef<i32>) -> std_tuple_int_ {
+pub unsafe fn make_tuple_5(values: RvalueRef<i32>) -> std_tuple_int_ {
     let values = values.as_ptr() as *mut i32;
     return {
         let mut __v: std_tuple_int_ = ZeroInitialization::zero_init();
@@ -321,8 +319,8 @@ impl std___cpp2rust_using_allocator_std_pair_X__int__ {
         let first = first.as_ptr() as *mut std_tuple_NoCopy_;
         let second = second.as_ptr() as *mut std_tuple_int_;
         {
-            (&raw mut (*__return).0).write(std___cpp2rust_using_allocator_X_::make_1_class_std_scoped_allocator_adaptor_class_std_allocator_struct_std_pair_struct_X__int______struct_NoCopy ( LvalueRef ::bind ( allocator ) , RvalueRef ::bind (  (get_4 ( LvalueRef ::bind ( first ) , ) ).as_ptr() as *mut NoCopy   ) , ) ) ;
-            (&raw mut (*__return).1).write(std___cpp2rust_using_allocator_int_::make_1_class_std_scoped_allocator_adaptor_class_std_allocator_struct_std_pair_struct_X__int______int ( LvalueRef ::bind ( allocator ) , RvalueRef ::bind (  (get_5 ( LvalueRef ::bind ( second ) , ) ).as_ptr() as *mut i32   ) , ) ) ;
+            (&raw mut (*__return).0).write(std___cpp2rust_using_allocator_X_::make_1_class_std_scoped_allocator_adaptor_class_std_allocator_struct_std_pair_struct_X__int______struct_NoCopy ( LvalueRef ::bind ( allocator ) , RvalueRef ::bind (  (get_3 ( LvalueRef ::bind ( first ) , ) ).as_ptr() as *mut NoCopy   ) , ) ) ;
+            (&raw mut (*__return).1).write(std___cpp2rust_using_allocator_int_::make_1_class_std_scoped_allocator_adaptor_class_std_allocator_struct_std_pair_struct_X__int______int ( LvalueRef ::bind ( allocator ) , RvalueRef ::bind (  (get_4 ( LvalueRef ::bind ( second ) , ) ).as_ptr() as *mut i32   ) , ) ) ;
         };
         return;
     }
@@ -416,7 +414,7 @@ impl std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut count: usize) -> *mut (X, i32) {
         let this =
             this.as_ptr() as *mut std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___;
-        return allocator_traits_allocate_7(
+        return allocator_traits_allocate_6(
             LvalueRef::bind(
                 (std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___::outer_allocator_8(
                     LvalueRef::bind(this),
@@ -429,7 +427,7 @@ impl std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___ {
     pub unsafe fn deallocate(this: LvalueRef<Self>, mut memory: *mut (X, i32), mut count: usize) {
         let this =
             this.as_ptr() as *mut std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___;
-        allocator_traits_deallocate_8(
+        allocator_traits_deallocate_7(
             LvalueRef::bind(
                 (std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___::outer_allocator_8(
                     LvalueRef::bind(this),
@@ -602,7 +600,7 @@ unsafe fn main_0() -> i32 {
     let mut end: std_raw_storage_iterator_std_basic_string_char__ptr__std_basic_string_char__ = {
         let _first: *mut Vec<libc::c_char> = a.as_mut_ptr();
         let _last: *mut Vec<libc::c_char> = a.as_mut_ptr().offset((3) as isize);
-        copy_9(_first, _last, {
+        copy_8(_first, _last, {
             let mut __v: std_raw_storage_iterator_std_basic_string_char__ptr__std_basic_string_char__  = ZeroInitialization::zero_init();
             std_raw_storage_iterator_std_basic_string_char__ptr__std_basic_string_char__::constructor_1(&raw mut __v, p ) ;
             __v
@@ -616,7 +614,7 @@ unsafe fn main_0() -> i32 {
             LvalueRef::bind(&raw const end),
         )) == (p.offset((3) as isize))) as i32,
     );
-    destroy_n_10(p, 3);
+    destroy_n_9(p, 3);
     <CxxAllocator<Vec<libc::c_char>> as Cpp17Allocator>::deallocate(
         (&mut alloc).bind_lvalue(),
         p,
@@ -624,7 +622,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut h: Hint_int_ = <Hint_int_>::default();
     let mut i: *mut i32 =
-        allocator_traits_allocate_11(LvalueRef::bind(&mut h), 2_usize, std::ptr::null());
+        allocator_traits_allocate_10(LvalueRef::bind(&mut h), 2_usize, std::ptr::null());
     Hint_int_::deallocate(LvalueRef::bind(&raw mut h), i, 2_usize);
     object!(
         s,
@@ -645,10 +643,10 @@ unsafe fn main_0() -> i32 {
             temporary!(
                 __tmp_3 = {
                     temporary!(__tmp_4 = 7);
-                    make_tuple_6(RvalueRef::bind(&mut __tmp_4))
+                    make_tuple_5(RvalueRef::bind(&mut __tmp_4))
                 }
             );
-            std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___::construct_13_struct_std_pair_struct_X__int__const_struct_std_piecewise_construct_t_ref_class_std_tuple_struct_NoCopy__class_std_tuple_int_ ( LvalueRef::bind(__object) , q , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_1)) ) , RvalueRef ::bind ( & mut __tmp_2 ) , RvalueRef ::bind ( & mut __tmp_3 ) , )
+            std_scoped_allocator_adaptor_std_allocator_std_pair_X__int___::construct_13_struct_std_pair_struct_X__int__const_struct_std_piecewise_construct_t_ref_class_std_tuple_struct_NoCopy__class_std_tuple_int_ ( LvalueRef::bind(__object) , q , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_0)) ) , RvalueRef ::bind ( & mut __tmp_2 ) , RvalueRef ::bind ( & mut __tmp_3 ) , )
         }
     };
     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (*q).1);
@@ -659,7 +657,7 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
-pub unsafe fn copy_9(
+pub unsafe fn copy_8(
     mut first: *mut Vec<libc::c_char>,
     mut last: *mut Vec<libc::c_char>,
     mut out: std_raw_storage_iterator_std_basic_string_char__ptr__std_basic_string_char__,
@@ -673,18 +671,15 @@ pub unsafe fn copy_9(
     }
     return out;
 }
-pub unsafe fn destroy_object_12(mut location: *mut Vec<libc::c_char>) {
+pub unsafe fn destroy_object_11(mut location: *mut Vec<libc::c_char>) {
     {
         Destructible::destroy(ReferenceBinding::bind_lvalue(location));
     }
 }
-pub unsafe fn destroy_n_10(
-    mut first: *mut Vec<libc::c_char>,
-    mut n: i32,
-) -> *mut Vec<libc::c_char> {
+pub unsafe fn destroy_n_9(mut first: *mut Vec<libc::c_char>, mut n: i32) -> *mut Vec<libc::c_char> {
     'loop_: while (n) > (0) {
         'for_body: {
-            destroy_object_12(&mut (*first) as *mut Vec<libc::c_char>);
+            destroy_object_11(&mut (*first) as *mut Vec<libc::c_char>);
         }
         {
             &(first.prefix_inc());
@@ -693,14 +688,14 @@ pub unsafe fn destroy_n_10(
     }
     return first;
 }
-pub unsafe fn allocator_traits_allocate_7(
+pub unsafe fn allocator_traits_allocate_6(
     allocator: LvalueRef<CxxAllocator<(X, i32)>>,
     mut size: usize,
 ) -> *mut (X, i32) {
     let allocator = allocator.as_ptr() as *mut CxxAllocator<(X, i32)>;
     return <CxxAllocator<(X, i32)> as Cpp17Allocator>::allocate((allocator).bind_lvalue(), size);
 }
-pub unsafe fn __allocator_allocate_13(
+pub unsafe fn __allocator_allocate_12(
     mut _a0: i32,
     allocator: LvalueRef<Hint_int_>,
     mut size: usize,
@@ -709,15 +704,15 @@ pub unsafe fn __allocator_allocate_13(
     let allocator = allocator.as_ptr() as *mut Hint_int_;
     return Hint_int_::allocate_2(LvalueRef::bind(&raw mut (*allocator)), size, hint);
 }
-pub unsafe fn allocator_traits_allocate_11(
+pub unsafe fn allocator_traits_allocate_10(
     allocator: LvalueRef<Hint_int_>,
     mut size: usize,
     mut hint: *const ::libc::c_void,
 ) -> *mut i32 {
     let allocator = allocator.as_ptr() as *mut Hint_int_;
-    return __allocator_allocate_13(0, LvalueRef::bind(allocator), size, hint);
+    return __allocator_allocate_12(0, LvalueRef::bind(allocator), size, hint);
 }
-pub unsafe fn allocator_traits_deallocate_8(
+pub unsafe fn allocator_traits_deallocate_7(
     allocator: LvalueRef<CxxAllocator<(X, i32)>>,
     mut pointer: *mut (X, i32),
     mut size: usize,
@@ -737,8 +732,6 @@ pub unsafe fn allocator_traits_deallocate_8(
 pub struct std__Index_tuple_0_ {
     __empty: EmptyObject,
 }
-#[derive(Clone, Copy, Default, VaArg, CppRecord, Destructible, TriviallyDestructible)]
-pub struct std_in_place_index_t_0_;
 impl CopyAssignable for std_tuple_NoCopy_ {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("std_tuple_NoCopy_::copy_assign is never defined")
@@ -760,6 +753,5 @@ impl MoveAssignable for std_tuple_int_ {
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {
-    std::cell::LazyCell::force(&*&raw const in_place_index_0);
-    std::cell::LazyCell::force(&*&raw const piecewise_construct_1);
+    std::cell::LazyCell::force(&*&raw const piecewise_construct_0);
 }
