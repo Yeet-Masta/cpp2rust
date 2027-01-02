@@ -592,8 +592,9 @@ pub unsafe fn lengths_1() {
     match ::libcc2rs::catch::<()>(&["St12length_error"], || unsafe {
         object!(v, CxxVector<i32>, |v| Constructor::construct(v, (3_usize,)));
         {
+            temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
             temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-            temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
             {
                 let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
                 {
@@ -602,17 +603,17 @@ pub unsafe fn lengths_1() {
                         __tmp_0,
                         Constructor::construct(
                             &raw mut __tmp_0,
-                            ((&mut ((v).begin())).bind_lvalue_const(),)
+                            ((temporary!(__tmp_1 = (v).begin())).bind_lvalue_const(),)
                         )
                     );
                     let _n: usize = (v).max_size();
-                    temporary!(__tmp_1 = 1);
+                    temporary!(__tmp_2 = 1);
                     throwing_vector_insert_4(
                         &raw mut __v,
                         LvalueRef::bind(_self_),
                         ParameterObject::bind(&mut __tmp_0),
                         _n,
-                        LvalueRef::bind(&mut __tmp_1),
+                        LvalueRef::bind(&mut __tmp_2),
                     )
                 };
             }
@@ -632,10 +633,10 @@ pub unsafe fn lengths_1() {
     };
     match ::libcc2rs::catch::<()>(&["St12length_error"], || unsafe {
         object!(v, CxxVector<libc::c_char>, |v| {
-            temporary!(__tmp_2: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_3: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_2 = CxxAllocator::zero_init());
-                throwing_vector_construct_5(v, -1_i32 as usize, LvalueRef::bind(&mut __tmp_2))
+                temporary!(__tmp_3 = CxxAllocator::zero_init());
+                throwing_vector_construct_5(v, -1_i32 as usize, LvalueRef::bind(&mut __tmp_3))
             }
         });
         ::libcc2rs::Flow::Next
@@ -900,12 +901,12 @@ pub unsafe fn throwing_vector_insert_4(
     }
     check_memory_of_vector_18(((*self_).size() as u64).wrapping_add(n as u64) as usize);
     {
-        temporary!(__tmp_3: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         __return.write(CxxVector::insert_fill(
             (self_).bind_lvalue(),
             (temporary!(
-                __tmp_3,
-                Constructor::construct(&raw mut __tmp_3, ((position).bind_lvalue_const(),))
+                __tmp_4,
+                Constructor::construct(&raw mut __tmp_4, ((position).bind_lvalue_const(),))
             ))
             .bind_parameter_object(),
             n,

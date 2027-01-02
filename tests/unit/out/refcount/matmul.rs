@@ -260,7 +260,8 @@ pub fn matalloc_2(
                     let mut j: i32 = 0;
                     'loop_: while j < p {
                         'for_body: {
-                            (  { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((  { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind((m ).clone()) ,   i as usize   , ) }   ).as_pointer() ) ,   j as usize   , ) }   ).as_pointer() .write( e ) ;
+                            let __rhs = e;
+                            (  { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((  { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind((m ).clone()) ,   i as usize   , ) }   ).as_pointer() ) ,   j as usize   , ) }   ).as_pointer() .write( __rhs ) ;
                         }
                         j.prefix_inc();
                     }
@@ -311,7 +312,8 @@ pub fn matmul_3(
                                     k.prefix_inc();
                                 }
                             }
-                            (  { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((  { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind((m3 ).clone()) ,   i as usize   , ) }   ).as_pointer() ) ,   j as usize   , ) }   ).as_pointer() .write( sum ) ;
+                            let __rhs = sum;
+                            (  { std_unique_ptr_intarrarr__std_default_delete_intarrarr__ :: operator_index ( LvalueRef::bind((  { std_unique_ptr_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__std_default_delete_std_unique_ptr_intarrarr__std_default_delete_intarrarr__arrarr__ :: operator_index ( LvalueRef::bind((m3 ).clone()) ,   i as usize   , ) }   ).as_pointer() ) ,   j as usize   , ) }   ).as_pointer() .write( __rhs ) ;
                         }
                         j.prefix_inc();
                     }

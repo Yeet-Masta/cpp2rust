@@ -951,12 +951,12 @@ fn main_0() -> i32 {
         temporary!(__tmp_10: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_12: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
-            temporary!(__tmp_10 = Rc::new(RefCell::new((vb).element(2_usize)))),
-            temporary!(__tmp_12 = Rc::new(RefCell::new((vb).element(0_usize)))),
+            temporary!(__tmp_10 = Rc::new(RefCell::new((vb).element(0_usize)))),
+            temporary!(__tmp_12 = Rc::new(RefCell::new((vb).element(2_usize)))),
         ) {
             (__tmp_9, __tmp_11) => {
-                (*__tmp_9.upgrade().deref()).write((*__tmp_11.upgrade().deref()).read());
-                { (*__tmp_9.upgrade().deref()).clone() }
+                (*__tmp_11.upgrade().deref()).write((*__tmp_9.upgrade().deref()).read());
+                { (*__tmp_11.upgrade().deref()).clone() }
             }
         }
     };

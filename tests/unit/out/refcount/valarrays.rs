@@ -54,11 +54,12 @@ impl std_valarray_bool_ {
             let mut i: usize = 0_usize;
             'loop_: while i < field!(this, size_).read() {
                 'for_body: {
+                    let __rhs = !(elem!(field!(this, data_).cloned(), i).read());
                     ({
                         std_valarray_bool_::operator_index_21(LvalueRef::bind((result).clone()), i)
                     })
                     .as_pointer()
-                    .write(!(elem!(field!(this, data_).cloned(), i).read()));
+                    .write(__rhs);
                 }
                 i.prefix_inc();
             }
@@ -1547,6 +1548,7 @@ impl std_cpp2rust_selection_double__std_slice_ {
             let mut i: usize = 0_usize;
             'loop_: while i < ({ std_slice::size(LvalueRef::bind(field_ptr!(this, indices_))) }) {
                 'for_body: {
+                    let __rhs = value.read();
                     ({
                         std_cpp2rust_selection_double__std_slice_::cpp2rust_at(
                             LvalueRef::bind(this.clone()),
@@ -1554,7 +1556,7 @@ impl std_cpp2rust_selection_double__std_slice_ {
                         )
                     })
                     .as_pointer()
-                    .write(value.read());
+                    .write(__rhs);
                 }
                 i.prefix_inc();
             }
@@ -1675,6 +1677,7 @@ impl std_cpp2rust_selection_int__std_cpp2rust_indices_ {
                 < ({ std_cpp2rust_indices::size(LvalueRef::bind(field_ptr!(this, indices_))) })
             {
                 'for_body: {
+                    let __rhs = value.read();
                     ({
                         std_cpp2rust_selection_int__std_cpp2rust_indices_::cpp2rust_at(
                             LvalueRef::bind(this.clone()),
@@ -1682,7 +1685,7 @@ impl std_cpp2rust_selection_int__std_cpp2rust_indices_ {
                         )
                     })
                     .as_pointer()
-                    .write(value.read());
+                    .write(__rhs);
                 }
                 i.prefix_inc();
             }

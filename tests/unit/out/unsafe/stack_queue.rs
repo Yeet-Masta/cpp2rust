@@ -2285,7 +2285,7 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
                 operator_ne_32(LvalueRef::bind(_a), LvalueRef::bind(&last))
             })
         {
-            match ( ((std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: operator_index_37 ( LvalueRef::bind(&raw mut (   * this   ) ) , assigned , ) ).as_ptr() as *mut Vec<libc::c_char> )  as *mut Vec<libc::c_char>  ,  ((std___cpp2rust_deque_iterator_std_basic_string_char___true_ :: operator_deref ( LvalueRef::bind(&raw const first ) , ) ).as_ptr() as *const Vec<libc::c_char> )  as *const Vec<libc::c_char>  ,) { (__tmp_10, __tmp_11,) => { {( * __tmp_10 ) =  (  * __tmp_11   ).clone()  ;
+            match ( ((std___cpp2rust_deque_iterator_std_basic_string_char___true_ :: operator_deref ( LvalueRef::bind(&raw const first ) , ) ).as_ptr() as *const Vec<libc::c_char> )  as *const Vec<libc::c_char>  ,  ((std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: operator_index_37 ( LvalueRef::bind(&raw mut (   * this   ) ) , assigned , ) ).as_ptr() as *mut Vec<libc::c_char> )  as *mut Vec<libc::c_char>  ,) { (__tmp_10, __tmp_11,) => { {( * __tmp_11 ) =  (  * __tmp_10   ).clone()  ;
 } } } ;
             assigned.prefix_inc();
             std___cpp2rust_deque_iterator_std_basic_string_char___true_::operator_inc_7(

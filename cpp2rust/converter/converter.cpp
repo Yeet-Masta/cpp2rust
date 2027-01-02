@@ -52,6 +52,7 @@
 #include "converter/symbols.h"
 #include "converter/threads.h"
 #include "converter/variable_arrays.h"
+#include "translated_headers.h"
 
 namespace cpp2rust {
 std::unordered_map<std::string, std::string> Converter::inner_structs_;
@@ -4899,7 +4900,16 @@ bool Converter::ConvertCompilerBuiltin(clang::CallExpr *expr) {
     return true;
   }
   if (name == "__builtin_addressof") {
-    EmitFresh(ConvertFreshPointer(expr->getArg(0)));
+    auto *object = expr->getArg(0);
+    if (object->getType()->isArrayType()) {
+      Convert(clang::UnaryOperator::Create(
+          ctx_, object, clang::UO_AddrOf,
+          ctx_.getPointerType(object->getType()), clang::VK_PRValue,
+          clang::OK_Ordinary, expr->getExprLoc(), false,
+          clang::FPOptionsOverride()));
+      return true;
+    }
+    EmitFresh(ConvertFreshPointer(object));
     return true;
   }
   if (name == "__builtin_clear_padding") {
@@ -5666,7 +5676,14 @@ Converter::CallInfo Converter::CollectCallInfo(clang::CallExpr *expr) {
         break;
       }
     }
-    if (!aliases) {
+    // Arguments are evaluated in order, as Clang does, which the language
+    // requires for the object of a pointer to a member.
+    bool first = MayHaveSideEffects(ctx_, ca.expr) &&
+                 llvm::any_of(info.args, [&](const CallArg &other) {
+                   return &other > &ca && other.kind == Kind::Materialized &&
+                          MayHaveSideEffects(ctx_, other.expr);
+                 });
+    if (!aliases && !first) {
       ca.kind = Kind::Inline;
     }
   }
@@ -6007,6 +6024,9 @@ void Converter::ConvertGenericCallExpr(clang::CallExpr *expr) {
   auto info = CollectCallInfo(expr);
   // The refcount model ends the borrows of the arguments with the call.
   bool block = !*keyword_unsafe_ || HoistsArgs(info);
+  ScopedValue outlive(temporaries_outlive_block_,
+                      temporaries_outlive_block_ ||
+                          (block && MayReferToObject(expr)));
   PushParen outer(*this, block);
   PushBrace brace(*this, block);
   EmitCall(std::move(info));
@@ -7687,6 +7707,21 @@ bool Converter::MayBePointedTo(const clang::VarDecl *var) {
   return boxed_vars_->contains(var);
 }
 
+bool Converter::EvaluatesValueFirst(const clang::Expr *lhs,
+                                    const clang::Expr *rhs) {
+  // The library doesn't depend on the order.
+  const auto &src_mgr = ctx_.getSourceManager();
+  if (TranslatedHeaders::Contains(
+          src_mgr.getFilename(src_mgr.getExpansionLoc(lhs->getExprLoc())))) {
+    return false;
+  }
+  if (!MayHaveSideEffects(ctx_, lhs)) {
+    return false;
+  }
+  return MayHaveSideEffects(ctx_, rhs) ||
+         (!GetAllVars(rhs).empty() && MayChangePlace(lhs, rhs));
+}
+
 bool Converter::MayChangePlace(const clang::Expr *expr,
                                const clang::Expr *lhs) {
   auto pointed_to = [this](const clang::VarDecl *var) {
@@ -8284,7 +8319,11 @@ clang::Expr *Converter::BindObject(clang::Expr *object) {
       ctx_.getTrivialTypeSourceInfo(reference, loc), clang::SC_None);
   bound_vars_[var] = {.by_value = false};
   std::string pointer;
-  {
+  if (type->isArrayType()) {
+    Buffer buf(*this);
+    ConvertVarInit(reference, object);
+    pointer = std::move(buf).str();
+  } else {
     PushExprKind push(*this, ExprKind::Object);
     pointer = MakeFresh(ConvertPointerReceiver(
         object, ToString(ctx_.getPointerType(type)), {}));
@@ -8319,7 +8358,9 @@ bool Converter::VisitBinaryConditionalOperator(
     return false;
   }
   auto *value = expr->getOpaqueValue();
-  if (common->isGLValue() && common->getType()->isRecordType()) {
+  if (common->isGLValue() &&
+      (common->getType()->isRecordType() || expr->isGLValue())) {
+    ScopedValue outlive(temporaries_outlive_block_, true);
     PushBrace block(*this);
     opaque_objects_[value] = BindObject(common);
     value->setValueKind(clang::VK_LValue);
@@ -9049,7 +9090,21 @@ bool Converter::VisitArrayInitIndexExpr(clang::ArrayInitIndexExpr *expr) {
 }
 
 bool Converter::VisitArrayInitLoopExpr(clang::ArrayInitLoopExpr *expr) {
-  if (BuildsInStorage(expr)) {
+  auto *common = expr->getCommonExpr();
+  bool in_storage = BuildsInStorage(expr);
+  // The array is evaluated once.
+  if (auto *source = common->getSourceExpr();
+      !opaque_objects_.contains(common) && source->HasSideEffects(ctx_) &&
+      (!in_storage || in_place_.expr == expr)) {
+    auto in_place = in_place_;
+    PushBrace block(*this);
+    opaque_objects_[common] = BindObject(source);
+    in_place_ = std::move(in_place);
+    Converter::VisitArrayInitLoopExpr(expr);
+    opaque_objects_.erase(common);
+    return false;
+  }
+  if (in_storage) {
     if (!ConvertInBlockStorage(expr)) {
       auto receiver = in_place_.receiver;
       array_init_outer_depth_[expr->getCommonExpr()] =
@@ -10573,6 +10628,18 @@ std::string Converter::ConvertOffsetIndex(clang::Expr *index) {
 }
 
 bool Converter::VisitOffsetOfExpr(clang::OffsetOfExpr *expr) {
+  // Nothing else uses a struct that is defined here, so it isn't translated.
+  auto *record = expr->getTypeSourceInfo()->getType()->getAsRecordDecl();
+  const auto &src_mgr = ctx_.getSourceManager();
+  if (clang::Expr::EvalResult result;
+      record &&
+      src_mgr.getExpansionRange(expr->getSourceRange())
+          .getAsRange()
+          .fullyContains(src_mgr.getExpansionLoc(record->getLocation())) &&
+      expr->EvaluateAsInt(result, ctx_)) {
+    EmitFresh(std::format("{}_usize", result.Val.getInt().getZExtValue()));
+    return false;
+  }
   // offset_of! has no indices, so each is an offset in the type of the array
   // that is added.
   std::string offset;
@@ -13099,6 +13166,13 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
     suspends |= MaySuspend(all_args[i]);
     bind[i] = bind[i] || (suspends && all_args[i]->HasSideEffects(ctx_));
   }
+  // The assigned value is evaluated before the object.
+  auto *op = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr);
+  bool value_first = op && op->isAssignmentOp() && all_args.size() == 2 &&
+                     EvaluatesValueFirst(all_args[0], all_args[1]);
+  if (value_first) {
+    bind[1] = true;
+  }
   auto first = ArgsToEvaluateFirst(expr, *tgt_ir, all_args, bind);
   std::vector<std::string> values, names;
   bool all_by_value = true;
@@ -13120,7 +13194,8 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
     }
   }
 
-  for (size_t i = 0; binding_context && i < all_args.size(); ++i) {
+  for (size_t n = 0; binding_context && n < all_args.size(); ++n) {
+    auto i = value_first ? 1 - n : n;
     if (!bind[i] && !first[i]) {
       continue;
     }

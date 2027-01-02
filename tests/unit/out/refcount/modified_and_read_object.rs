@@ -992,11 +992,12 @@ pub fn test_2_20() -> i32 {
             .bind_parameter_object(),),
         )
     });
-    match ({ (*v.borrow()).element(0_usize) }, {
-        (*({ (*v.borrow()).element(1_usize) }).upgrade().deref()).clone()
-    }) {
-        (__tmp_17, mut __tmp_18) => {
-            __tmp_17.with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_18).chars()));
+    match (
+        { (*({ (*v.borrow()).element(1_usize) }).upgrade().deref()).clone() },
+        { (*v.borrow()).element(0_usize) },
+    ) {
+        (mut __tmp_17, __tmp_18) => {
+            __tmp_18.with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_17).chars()));
         }
     };
     match ({ (*v.borrow()).element(1_usize) }, {
@@ -1042,14 +1043,17 @@ pub fn test_2_20() -> i32 {
         ((*g.borrow_mut()).a).append_chars(((*f.borrow()).a).chars());
     };
     let r: Ptr<CxxVector<Vec<i8>>> = v.as_pointer();
-    match ({ (*r.upgrade().deref()).element(0_usize) }, {
-        (*({ (*r.upgrade().deref()).element(1_usize) })
-            .upgrade()
-            .deref())
-        .clone()
-    }) {
-        (__tmp_24, mut __tmp_25) => {
-            __tmp_24.with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_25).chars()));
+    match (
+        {
+            (*({ (*r.upgrade().deref()).element(1_usize) })
+                .upgrade()
+                .deref())
+            .clone()
+        },
+        { (*r.upgrade().deref()).element(0_usize) },
+    ) {
+        (mut __tmp_24, __tmp_25) => {
+            __tmp_25.with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_24).chars()));
         }
     };
     {
@@ -1143,7 +1147,7 @@ pub fn test_3_21() -> i32 {
     {
         temporary!(__tmp_33: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_35: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match ((  { temporary!(__tmp_33 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"b" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))); std_map_std_basic_string_char___std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_basic_string_char____ :: operator_index_5 ( LvalueRef::bind((  q   ).clone()) , RvalueRef ::bind ( __tmp_33.as_pointer() ) , ) }   ).as_pointer() , (  { temporary!(__tmp_35 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"a" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))); std_map_std_basic_string_char___std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_basic_string_char____ :: operator_index_5 ( LvalueRef::bind((  q   ).clone()) , RvalueRef ::bind ( __tmp_35.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_32, __tmp_34,) => { {__tmp_32.with_mut(|__v: &mut Vec<i8>| __v.append_chars(( *__tmp_34.upgrade().deref()  ).chars()));} } }
+        match ((  { temporary!(__tmp_33 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"a" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))); std_map_std_basic_string_char___std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_basic_string_char____ :: operator_index_5 ( LvalueRef::bind((  q   ).clone()) , RvalueRef ::bind ( __tmp_33.as_pointer() ) , ) }   ).as_pointer() , (  { temporary!(__tmp_35 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"b" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))); std_map_std_basic_string_char___std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_basic_string_char____ :: operator_index_5 ( LvalueRef::bind((  q   ).clone()) , RvalueRef ::bind ( __tmp_35.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_32, __tmp_34,) => { {__tmp_34.with_mut(|__v: &mut Vec<i8>| __v.append_chars(( *__tmp_32.upgrade().deref()  ).chars()));} } }
     };
     {
         temporary!(__tmp_42: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1222,6 +1226,7 @@ impl Node {
     pub fn grow(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         match (
+            { field!(this, name).cloned() },
             field_ref!(
                 {
                     ((*this.upgrade().deref()).kids).element({
@@ -1231,45 +1236,44 @@ impl Node {
                 name
             )
             .as_pointer(),
-            { field!(this, name).cloned() },
         ) {
-            (__tmp_45, mut __tmp_46) => {
-                __tmp_45.with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_46).chars()));
+            (mut __tmp_45, __tmp_46) => {
+                __tmp_46.with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_45).chars()));
             }
         };
-        match (
-            {
-                ((*this.upgrade().deref()).tags)
-                    .element({ (((*this.upgrade().deref()).tags).size()).wrapping_sub(1_usize) })
-            },
-            { ((*this.upgrade().deref()).tags).element(0_usize) },
-        ) {
+        match ({ ((*this.upgrade().deref()).tags).element(0_usize) }, {
+            ((*this.upgrade().deref()).tags)
+                .element({ (((*this.upgrade().deref()).tags).size()).wrapping_sub(1_usize) })
+        }) {
             (__tmp_47, __tmp_48) => {
-                __tmp_47.write({ (*__tmp_48.upgrade().deref()).clone() });
+                __tmp_48.write({ (*__tmp_47.upgrade().deref()).clone() });
             }
         };
         CxxVector::push_back(
             (field_ptr!(this, tags)).bind_lvalue(),
             ({ ((*this.upgrade().deref()).tags).back() }).bind_lvalue_const(),
         );
-        match ({ ((*this.upgrade().deref()).tags).back() }, {
-            (*({ ((*this.upgrade().deref()).tags).front() })
-                .upgrade()
-                .deref())
-            .clone()
-        }) {
-            (__tmp_49, mut __tmp_50) => {
-                __tmp_49.with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_50).chars()));
+        match (
+            {
+                (*({ ((*this.upgrade().deref()).tags).front() })
+                    .upgrade()
+                    .deref())
+                .clone()
+            },
+            { ((*this.upgrade().deref()).tags).back() },
+        ) {
+            (mut __tmp_49, __tmp_50) => {
+                __tmp_50.with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_49).chars()));
             }
         };
         {
-            temporary!(__tmp_52: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            match ((  { temporary!(__tmp_52 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"k" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))); std_map_std_basic_string_char___std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_basic_string_char____ :: operator_index_5 ( LvalueRef::bind(field_ptr!(this , m) ) , RvalueRef ::bind ( __tmp_52.as_pointer() ) , ) }   ).as_pointer() ,  { ((*this .upgrade().deref()) . tags ).element( 0_usize  ) }  ,) { (__tmp_51, __tmp_53,) => { {__tmp_51 .write(  { ( *__tmp_53.upgrade().deref()  ).clone() }  ) ;
+            temporary!(__tmp_53: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            match ( { ((*this .upgrade().deref()) . tags ).element( 0_usize  ) }  , (  { temporary!(__tmp_53 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"k" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))); std_map_std_basic_string_char___std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_basic_string_char____ :: operator_index_5 ( LvalueRef::bind(field_ptr!(this , m) ) , RvalueRef ::bind ( __tmp_53.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_51, __tmp_52,) => { {__tmp_52 .write(  { ( *__tmp_51.upgrade().deref()  ).clone() }  ) ;
 } } }
         };
         {
-            temporary!(__tmp_55: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            match ((  { temporary!(__tmp_55 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"k" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))); std_map_std_basic_string_char___std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_basic_string_char____ :: operator_index_5 ( LvalueRef::bind(field_ptr!(this , m) ) , RvalueRef ::bind ( __tmp_55.as_pointer() ) , ) }   ).as_pointer() , { field!(this , name).cloned()  },) { (__tmp_54, mut __tmp_56,) => { {__tmp_54.with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_56 ).chars()));} } }
+            temporary!(__tmp_56: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            match ({ field!(this , name).cloned()  }, (  { temporary!(__tmp_56 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"k" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))); std_map_std_basic_string_char___std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_basic_string_char____ :: operator_index_5 ( LvalueRef::bind(field_ptr!(this , m) ) , RvalueRef ::bind ( __tmp_56.as_pointer() ) , ) }   ).as_pointer() ,) { (mut __tmp_54, __tmp_55,) => { {__tmp_55.with_mut(|__v: &mut Vec<i8>| __v.append_chars((__tmp_54 ).chars()));} } }
         };
         {
             temporary!(__tmp_58: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

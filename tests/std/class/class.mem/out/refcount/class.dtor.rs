@@ -32,9 +32,9 @@ impl p5_cv_semantics_not_applied_under_destruction_Recorder {
         {
             field!(this, value).with_mut(|__v| *__v = *__v + 10)
         };
+        let __rhs = field!(this, value).read();
         (*log_0.with(Value::clone).borrow_mut())
-            [((*next_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            field!(this, value).read();
+            [((*next_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] = __rhs;
     }
 }
 impl Destructible for p5_cv_semantics_not_applied_under_destruction_Recorder {
@@ -112,9 +112,9 @@ impl p13_array_elements_in_reverse_order_Tracked {
 impl Destructible for p13_array_elements_in_reverse_order_Tracked {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
+        let __rhs = field!(this, id).read();
         (*order_3.with(Value::clone).borrow_mut())
-            [((*next_4.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            field!(this, id).read();
+            [((*next_4.with(Value::clone).borrow_mut()).postfix_inc()) as usize] = __rhs;
     }
 }
 pub fn id_of_5(elems: Ptr<p13_array_elements_in_reverse_order_Tracked>, mut i: i32) -> i32 {
@@ -370,9 +370,9 @@ impl p14_1_static_array_Tracked {
 impl Destructible for p14_1_static_array_Tracked {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
+        let __rhs = field!(this, id).read();
         (*order_12.with(Value::clone).borrow_mut())
-            [((*next_13.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            field!(this, id).read();
+            [((*next_13.with(Value::clone).borrow_mut()).postfix_inc()) as usize] = __rhs;
     }
 }
 thread_local!(

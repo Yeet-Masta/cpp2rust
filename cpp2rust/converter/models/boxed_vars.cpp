@@ -186,6 +186,11 @@ public:
     return true;
   }
 
+  // The promise may be initialized with the parameters.
+  bool VisitCoroutineBodyStmt(clang::CoroutineBodyStmt *stmt) {
+    return TraverseStmt(stmt->getPromiseDecl()->getInit());
+  }
+
   bool VisitDeclRefExpr(clang::DeclRefExpr *expr) {
     if (!value_uses_.contains(expr)) {
       AddressTaken(expr->getDecl());

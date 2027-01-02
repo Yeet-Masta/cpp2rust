@@ -136,9 +136,8 @@ pub fn to_chars_0(
         };
     }
     'loop_: while size > 0 {
-        first
-            .postfix_inc()
-            .write(digits[(*size.prefix_dec()) as usize]);
+        let __rhs = digits[(*size.prefix_dec()) as usize];
+        first.postfix_inc().write(__rhs);
     }
     return std_to_chars_result {
         ptr: (first).clone(),
@@ -288,9 +287,10 @@ impl std___charconv_output {
         if { field!(this, first).cloned() } == { field!(this, last).cloned() } {
             field!(this, failed).write(true);
         } else {
+            let __rhs = c;
             field!(this, first)
                 .with_mut(|__v| __v.postfix_inc())
-                .write(c);
+                .write(__rhs);
         }
     }
     pub fn put_2(this: LvalueRef<Self>, mut s: Ptr<i8>) {

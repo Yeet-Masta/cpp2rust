@@ -77,17 +77,18 @@ unsafe fn main_0() -> i32 {
         v,
         (3_usize, (&mut (1_u8)).bind_lvalue_const())
     ));
-    match (&mut *(v).element(0_usize) as *mut u8, {
-        (((*(v).element(1_usize)) as u32) << (3)) as u8
-    }) {
-        (__tmp_4, mut __tmp_5) => {
-            (*__tmp_4) |= __tmp_5;
+    match (
+        { (((*(v).element(1_usize)) as u32) << (3)) as u8 },
+        &mut *(v).element(0_usize) as *mut u8,
+    ) {
+        (mut __tmp_4, __tmp_5) => {
+            (*__tmp_5) |= __tmp_4;
         }
     };
-    let x: *mut u8 = &mut (*match (&mut *(v).element(2_usize) as *mut u8,) {
-        (__tmp_6,) => {
-            (*__tmp_6) ^= a;
-            &mut (*__tmp_6)
+    let x: *mut u8 = &mut (*match ({ a }, &mut *(v).element(2_usize) as *mut u8) {
+        (mut __tmp_6, __tmp_7) => {
+            (*__tmp_7) ^= __tmp_6;
+            &mut (*__tmp_7)
         }
     });
     (*x) = !(*x);
@@ -102,8 +103,8 @@ unsafe fn main_0() -> i32 {
                 .as_ptr() as *mut u8);
             {
                 {
-                    let mut __tmp_7 = { to_integer_0(b) };
-                    (*libcc2rs::cout_unsafe()).put(__tmp_7);
+                    let mut __tmp_8 = { to_integer_0(b) };
+                    (*libcc2rs::cout_unsafe()).put(__tmp_8);
                 };
                 {
                     (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
@@ -114,8 +115,8 @@ unsafe fn main_0() -> i32 {
     {
         match ({
             {
-                let mut __tmp_9 = { to_integer_0(r[(1) as usize]) };
-                (*libcc2rs::cout_unsafe()).put(__tmp_9);
+                let mut __tmp_10 = { to_integer_0(r[(1) as usize]) };
+                (*libcc2rs::cout_unsafe()).put(__tmp_10);
             };
             {
                 (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
@@ -123,8 +124,8 @@ unsafe fn main_0() -> i32 {
             }
         } as *mut Stream,)
         {
-            (__tmp_8,) => {
-                (*__tmp_8).put(to_integer_0(r[(2) as usize]));
+            (__tmp_9,) => {
+                (*__tmp_9).put(to_integer_0(r[(2) as usize]));
             }
         };
         {

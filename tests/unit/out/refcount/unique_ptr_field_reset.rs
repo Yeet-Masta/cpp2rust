@@ -264,8 +264,8 @@ fn main_0() -> i32 {
         .read()
             == 4
     );
+    let __rhs = field!(hp, n).read();
     {
-        let __rhs = field!(hp, n).read();
         field!(
             {
                 std_unique_ptr_Data__std_default_delete_Data__::operator_arrow(LvalueRef::bind(

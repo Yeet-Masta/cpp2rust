@@ -851,7 +851,8 @@ fn main_0() -> i32 {
         let mut k: i32 = 100;
         'loop_: while (*i.borrow()) < 100 {
             'for_body: {
-                (  { std_map_int__double__std_less_int___std_allocator_std_pair_const_int__double___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , LvalueRef ::bind ( i .as_pointer() ) , ) }   ).as_pointer() .write(   ( k as f64 ) / 2_f64   ) ;
+                let __rhs = (k as f64) / 2_f64;
+                (  { std_map_int__double__std_less_int___std_allocator_std_pair_const_int__double___ :: operator_index_4 ( LvalueRef::bind(m .as_pointer() ) , LvalueRef ::bind ( i .as_pointer() ) , ) }   ).as_pointer() .write( __rhs ) ;
             }
             {
                 (*i.borrow_mut()).prefix_inc();

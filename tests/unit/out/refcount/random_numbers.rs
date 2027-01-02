@@ -1289,7 +1289,8 @@ impl std_seed_seq {
                             }),
                         }
                     };
-                    (x).element((k).wrapping_rem(n)).write(r2);
+                    let __rhs = r2;
+                    (x).element((k).wrapping_rem(n)).write(__rhs);
                 }
                 k.prefix_inc();
             }
@@ -1306,15 +1307,18 @@ impl std_seed_seq {
                     );
                     let mut r3: u32 = (1566083941_u32 as u32).wrapping_mul(old ^ (old >> 27));
                     let mut r4: u32 = (r3).wrapping_sub(((k).wrapping_rem(n)) as u32);
+                    let __rhs = r3;
                     {
                         (x).element(((k).wrapping_add(p)).wrapping_rem(n))
-                            .with_mut(|__v| *__v = *__v ^ r3)
+                            .with_mut(|__v| *__v = *__v ^ __rhs)
                     };
+                    let __rhs = r4;
                     {
                         (x).element(((k).wrapping_add(q)).wrapping_rem(n))
-                            .with_mut(|__v| *__v = *__v ^ r4)
+                            .with_mut(|__v| *__v = *__v ^ __rhs)
                     };
-                    (x).element((k).wrapping_rem(n)).write(r4);
+                    let __rhs = r4;
+                    (x).element((k).wrapping_rem(n)).write(__rhs);
                 }
                 k.prefix_inc();
             }
@@ -5878,9 +5882,10 @@ impl std_discrete_distribution___param_type {
             let mut i: usize = 0_usize;
             'loop_: while i < ((*this.upgrade().deref()).weights_).size() {
                 'for_body: {
+                    let __rhs = total;
                     {
                         ({ ((*this.upgrade().deref()).weights_).element(i) })
-                            .with_mut(|__v| *__v = *__v / total)
+                            .with_mut(|__v| *__v = *__v / __rhs)
                     };
                     sum += ({ ((*this.upgrade().deref()).weights_).element(i) }).read();
                     CxxVector::push_back((field_ptr!(this, sums_)).bind_lvalue(), sum);

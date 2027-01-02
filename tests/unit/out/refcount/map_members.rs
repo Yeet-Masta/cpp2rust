@@ -2230,6 +2230,7 @@ impl std_map_int__char__std_less_int___std_allocator_std_pair_const_int__char___
                 )
             }
         } {
+            let __rhs = value.read();
             (*(*({
                 std___cpp2rust_tree_iterator_std_pair_const_int__char___false_::operator_arrow(
                     LvalueRef::bind(position.as_pointer()),
@@ -2238,7 +2239,7 @@ impl std_map_int__char__std_less_int___std_allocator_std_pair_const_int__char___
             .upgrade()
             .deref())
             .1
-            .borrow_mut()) = value.read();
+            .borrow_mut()) = __rhs;
             __return.write((
                 Rc::new(RefCell::new({ (*position.borrow()).clone() })),
                 Rc::new(RefCell::new(false)),

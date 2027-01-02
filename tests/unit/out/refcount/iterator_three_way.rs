@@ -272,31 +272,13 @@ fn main_0() -> i32 {
         printf!(
             b"%d\n",
             ({
+                let _a: Ptr< std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >  = (libcc2rs::max((temporary!(__tmp_12 = Rc::new(RefCell::new(  { vector_rbegin_7 ( LvalueRef ::bind ( v .as_pointer() ) , ) }   )))).bind_lvalue_const(), (temporary!(__tmp_13 = Rc::new(RefCell::new(  { vector_rend_8 ( LvalueRef ::bind ( v .as_pointer() ) , ) }   )))).bind_lvalue_const())).const_cast() ;
                 temporary!(
-                    __tmp_12 = Rc::new(RefCell::new({
+                    __tmp_14 = Rc::new(RefCell::new({
                         vector_rend_8(LvalueRef::bind(v.as_pointer()))
                     }))
                 );
-                operator_eq_0(
-                    LvalueRef::bind(
-                        (libcc2rs::max(
-                            (temporary!(
-                                __tmp_13 = Rc::new(RefCell::new({
-                                    vector_rbegin_7(LvalueRef::bind(v.as_pointer()))
-                                }))
-                            ))
-                            .bind_lvalue_const(),
-                            (temporary!(
-                                __tmp_14 = Rc::new(RefCell::new({
-                                    vector_rend_8(LvalueRef::bind(v.as_pointer()))
-                                }))
-                            ))
-                            .bind_lvalue_const(),
-                        ))
-                        .const_cast(),
-                    ),
-                    LvalueRef::bind(__tmp_12.as_pointer()),
-                )
+                operator_eq_0(LvalueRef::bind(_a), LvalueRef::bind(__tmp_14.as_pointer()))
             }) as i32
         )
     };

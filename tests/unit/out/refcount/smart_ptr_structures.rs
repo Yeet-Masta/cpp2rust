@@ -2919,6 +2919,7 @@ fn main_0() -> i32 {
                     object!(n, std_unique_ptr_L__std_default_delete_L__, |n| ({
                         make_unique_18(n.clone())
                     }));
+                    let __rhs = i;
                     field!(
                         {
                             std_unique_ptr_L__std_default_delete_L__::operator_arrow(
@@ -2927,7 +2928,7 @@ fn main_0() -> i32 {
                         },
                         v
                     )
-                    .write(i);
+                    .write(__rhs);
                     assign!(
                         *field_ptr!(
                             {

@@ -1331,13 +1331,16 @@ pub fn __cpp2rust_construct_node_46(
             temporary!(__tmp_1: Value<std_tuple__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (allocator).clone();
+                let _p: Ptr<(Value<i32>, Value<Vec<i8>>)> = {
+                    std___cpp2rust_node_element_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char_____void_::get ( (node ).clone() , )
+                };
                 temporary!(
                     __tmp_0 = Rc::new(RefCell::new({
                         forward_as_tuple_11(RvalueRef::bind((key).clone()))
                     }))
                 );
                 temporary!(__tmp_1 = Rc::new(RefCell::new({ forward_as_tuple_12() })));
-                Counting_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char____::construct_5_struct_std_pair_const_int__class_std_basic_string_char____const_struct_std_piecewise_construct_t_ref_class_std_tuple_int_refref__class_std_tuple__ ( LvalueRef::bind(__object) ,   { std___cpp2rust_node_element_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char_____void_::get ( (node ).clone() , ) }   , LvalueRef ::bind ( piecewise_construct_0.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( __tmp_0.as_pointer() ) , RvalueRef ::bind ( __tmp_1.as_pointer() ) , )
+                Counting_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char____::construct_5_struct_std_pair_const_int__class_std_basic_string_char____const_struct_std_piecewise_construct_t_ref_class_std_tuple_int_refref__class_std_tuple__ ( LvalueRef::bind(__object) , _p , LvalueRef ::bind ( piecewise_construct_0.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( __tmp_0.as_pointer() ) , RvalueRef ::bind ( __tmp_1.as_pointer() ) , )
             }
         };
     }
@@ -1362,6 +1365,9 @@ pub fn __cpp2rust_construct_node_47(
             temporary!(__tmp_3: Value<std_tuple_const_char__ref_arr5arr_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (allocator).clone();
+                let _p: Ptr<(Value<i32>, Value<Vec<i8>>)> = {
+                    std___cpp2rust_node_element_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char_____void_::get ( (node ).clone() , )
+                };
                 temporary!(
                     __tmp_2 = Rc::new(RefCell::new({
                         forward_as_tuple_11(RvalueRef::bind((key).clone()))
@@ -1370,7 +1376,7 @@ pub fn __cpp2rust_construct_node_47(
                 temporary!(
                     __tmp_3 = Rc::new(RefCell::new({ forward_as_tuple_13((args).clone(),) }))
                 );
-                Counting_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char____::construct_5_struct_std_pair_const_int__class_std_basic_string_char____const_struct_std_piecewise_construct_t_ref_class_std_tuple_int_refref__class_std_tuple_const_char__ref_arr5arr_ ( LvalueRef::bind(__object) ,   { std___cpp2rust_node_element_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char_____void_::get ( (node ).clone() , ) }   , LvalueRef ::bind ( piecewise_construct_0.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( __tmp_2.as_pointer() ) , RvalueRef ::bind ( __tmp_3.as_pointer() ) , )
+                Counting_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char____::construct_5_struct_std_pair_const_int__class_std_basic_string_char____const_struct_std_piecewise_construct_t_ref_class_std_tuple_int_refref__class_std_tuple_const_char__ref_arr5arr_ ( LvalueRef::bind(__object) , _p , LvalueRef ::bind ( piecewise_construct_0.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( __tmp_2.as_pointer() ) , RvalueRef ::bind ( __tmp_3.as_pointer() ) , )
             }
         };
     }
@@ -1398,6 +1404,9 @@ pub fn __cpp2rust_construct_node_48(
             temporary!(__tmp_5: Value<std_tuple_int_refref__char_refref_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (allocator).clone();
+                let _p: Ptr<(Value<i32>, Value<Vec<i8>>)> = {
+                    std___cpp2rust_node_element_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char_____void_::get ( (node ).clone() , )
+                };
                 temporary!(
                     __tmp_4 = Rc::new(RefCell::new({
                         forward_as_tuple_11(RvalueRef::bind((key).clone()))
@@ -1411,7 +1420,7 @@ pub fn __cpp2rust_construct_node_48(
                         )
                     }))
                 );
-                Counting_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char____::construct_5_struct_std_pair_const_int__class_std_basic_string_char____const_struct_std_piecewise_construct_t_ref_class_std_tuple_int_refref__class_std_tuple_int_refref__char_refref_ ( LvalueRef::bind(__object) ,   { std___cpp2rust_node_element_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char_____void_::get ( (node ).clone() , ) }   , LvalueRef ::bind ( piecewise_construct_0.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( __tmp_4.as_pointer() ) , RvalueRef ::bind ( __tmp_5.as_pointer() ) , )
+                Counting_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char____::construct_5_struct_std_pair_const_int__class_std_basic_string_char____const_struct_std_piecewise_construct_t_ref_class_std_tuple_int_refref__class_std_tuple_int_refref__char_refref_ ( LvalueRef::bind(__object) , _p , LvalueRef ::bind ( piecewise_construct_0.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( __tmp_4.as_pointer() ) , RvalueRef ::bind ( __tmp_5.as_pointer() ) , )
             }
         };
     }
@@ -1435,13 +1444,16 @@ pub fn __cpp2rust_construct_node_49(
             temporary!(__tmp_7: Value<std_tuple__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = (allocator).clone();
+                let _p: Ptr<(Value<Vec<i8>>, Value<i32>)> = {
+                    std___cpp2rust_node_element_std___cpp2rust_hash_node_std_pair_const_std_basic_string_char___int____void_::get ( (node ).clone() , )
+                };
                 temporary!(
                     __tmp_6 = Rc::new(RefCell::new({
                         forward_as_tuple_15(RvalueRef::bind((key).clone()))
                     }))
                 );
                 temporary!(__tmp_7 = Rc::new(RefCell::new({ forward_as_tuple_12() })));
-                Counting_std___cpp2rust_hash_node_std_pair_const_std_basic_string_char___int___::construct_5_struct_std_pair_const_class_std_basic_string_char___int__const_struct_std_piecewise_construct_t_ref_class_std_tuple_class_std_basic_string_char__refref__class_std_tuple__ ( LvalueRef::bind(__object) ,   { std___cpp2rust_node_element_std___cpp2rust_hash_node_std_pair_const_std_basic_string_char___int____void_::get ( (node ).clone() , ) }   , LvalueRef ::bind ( piecewise_construct_0.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( __tmp_6.as_pointer() ) , RvalueRef ::bind ( __tmp_7.as_pointer() ) , )
+                Counting_std___cpp2rust_hash_node_std_pair_const_std_basic_string_char___int___::construct_5_struct_std_pair_const_class_std_basic_string_char___int__const_struct_std_piecewise_construct_t_ref_class_std_tuple_class_std_basic_string_char__refref__class_std_tuple__ ( LvalueRef::bind(__object) , _p , LvalueRef ::bind ( piecewise_construct_0.with(|v| v.as_pointer()) ) , RvalueRef ::bind ( __tmp_6.as_pointer() ) , RvalueRef ::bind ( __tmp_7.as_pointer() ) , )
             }
         };
     }
@@ -5825,7 +5837,8 @@ return ;
 ;
 } field!(link , next) .write( field!(field!(this , head_).cloned() , next).cloned() ) ;
 field!(field!(this , head_).cloned() , next) .write( (link ).clone() ) ;
-if ! ( ( field!(link , next).cloned() ).is_null() ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_hash_std_basic_string_char____std_equal_to_std_basic_string_char____Counting_std_pair_const_std_basic_string_char___int____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ! ( ( field!(link , next).cloned() ).is_null() ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_std_basic_string_char___std_pair_const_std_basic_string_char___int___std___cpp2rust_key_of_map_std_basic_string_char___int___std_hash_std_basic_string_char____std_equal_to_std_basic_string_char____Counting_std_pair_const_std_basic_string_char___int____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } elem!(field!(this , buckets_).cloned() , bucket ) .write( field!(this , head_).cloned() ) ;
 } fn __insert_node ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_char___int___false_>, Value<bool>) > , mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_std_basic_string_char___int__ > , ) { let this = this.as_pointer(); let mut code : usize = StringHash::hash( &(*(  { std___cpp2rust_key_of_map_std_basic_string_char___int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast().upgrade().deref())  ) ;
 ;
@@ -6044,7 +6057,8 @@ return ;
 ;
 } field!(link , next) .write( field!(field!(this , head_).cloned() , next).cloned() ) ;
 field!(field!(this , head_).cloned() , next) .write( (link ).clone() ) ;
-if ! ( ( field!(link , next).cloned() ).is_null() ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_Key__std_pair_const_Key__int___std___cpp2rust_key_of_map_Key__int___KeyHash__std_equal_to_Key___Own_std_pair_const_Key__int____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ! ( ( field!(link , next).cloned() ).is_null() ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_Key__std_pair_const_Key__int___std___cpp2rust_key_of_map_Key__int___KeyHash__std_equal_to_Key___Own_std_pair_const_Key__int____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } elem!(field!(this , buckets_).cloned() , bucket ) .write( field!(this , head_).cloned() ) ;
 } fn __insert_node ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_hash_iterator_std_pair_const_Key__int___false_>, Value<bool>) > , mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_Key__int__ > , ) { let this = this.as_pointer(); let mut code : usize =   { KeyHash :: operator_call ( LvalueRef::bind(field_ptr!(this , hash_) ) , LvalueRef ::bind ( (  { std___cpp2rust_key_of_map_Key__int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast() ) , ) }   ;
 ;

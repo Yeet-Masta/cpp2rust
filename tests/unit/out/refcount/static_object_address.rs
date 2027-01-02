@@ -275,7 +275,10 @@ impl Buffer {
     }
     pub fn push(this: LvalueRef<Self>, mut c: i8) {
         let this = this.as_pointer();
-        field!(this, end).with_mut(|__v| __v.postfix_inc()).write(c);
+        let __rhs = c;
+        field!(this, end)
+            .with_mut(|__v| __v.postfix_inc())
+            .write(__rhs);
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> i64 {
         let this = this.const_cast();

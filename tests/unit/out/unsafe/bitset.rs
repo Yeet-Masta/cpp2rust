@@ -890,11 +890,11 @@ impl std___cpp2rust_locale_impl {
                 'for_body: {
                     if ((categories) & ((1) << (i))) != (0) {
                         match (
-                            &mut *((*this).names).element(i as usize) as *mut Vec<libc::c_char>,
                             &*((*other).names).element(i as usize) as *const Vec<libc::c_char>,
+                            &mut *((*this).names).element(i as usize) as *mut Vec<libc::c_char>,
                         ) {
                             (__tmp_1, __tmp_2) => {
-                                (*__tmp_1) = (*__tmp_2).clone();
+                                (*__tmp_2) = (*__tmp_1).clone();
                             }
                         };
                     }
@@ -1044,18 +1044,16 @@ impl std___cpp2rust_locale_impl {
                 'loop_: while (i) < (7) {
                     'for_body: {
                         {
-                            temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                            temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());
                             match (
-                                &mut *((*impl_).names).element(i as usize)
-                                    as *mut Vec<libc::c_char>,
                                 temporary!(
-                                    __tmp_8,
+                                    __tmp_7,
                                     if !((any).len() <= 1) {
-                                        (&raw mut __tmp_8).write((any).clone());
+                                        (&raw mut __tmp_7).write((any).clone());
                                     } else {
                                         if (i) < (6) {
                                             std___cpp2rust_locale_impl::environment(
-                                                &raw mut __tmp_8,
+                                                &raw mut __tmp_7,
                                                 (*std::cell::LazyCell::force_mut(
                                                     &mut *&raw mut kinds_17,
                                                 ))
@@ -1063,13 +1061,15 @@ impl std___cpp2rust_locale_impl {
                                                 LvalueRef::bind(&other),
                                             );
                                         } else {
-                                            (&raw mut __tmp_8).write((other).clone());
+                                            (&raw mut __tmp_7).write((other).clone());
                                         };
                                     }
                                 ) as *mut Vec<libc::c_char>,
+                                &mut *((*impl_).names).element(i as usize)
+                                    as *mut Vec<libc::c_char>,
                             ) {
-                                (__tmp_6, __tmp_7) => {
-                                    (*__tmp_6) = std::mem::replace(&mut (*__tmp_7), vec![0]);
+                                (__tmp_6, __tmp_8) => {
+                                    (*__tmp_8) = std::mem::replace(&mut (*__tmp_6), vec![0]);
                                 }
                             }
                         };
@@ -1123,12 +1123,10 @@ impl std___cpp2rust_locale_impl {
                                 .wrapping_add(1_usize);
                             let mut end: usize = (text).find_chars(&[';' as libc::c_char], begin);
                             {
-                                temporary!(__tmp_13: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                                temporary!(__tmp_12: Vec<libc::c_char> = ZeroInitialization::zero_init());
                                 match (
-                                    &mut *((*impl_).names).element(i as usize)
-                                        as *mut Vec<libc::c_char>,
                                     temporary!(
-                                        __tmp_13 = {
+                                        __tmp_12 = {
                                             let __range = (begin)
                                                 ..::std::cmp::min(
                                                     (begin).saturating_add(
@@ -1145,9 +1143,11 @@ impl std___cpp2rust_locale_impl {
                                             __tmp1
                                         }
                                     ) as *mut Vec<libc::c_char>,
+                                    &mut *((*impl_).names).element(i as usize)
+                                        as *mut Vec<libc::c_char>,
                                 ) {
-                                    (__tmp_11, __tmp_12) => {
-                                        (*__tmp_11) = std::mem::replace(&mut (*__tmp_12), vec![0]);
+                                    (__tmp_11, __tmp_13) => {
+                                        (*__tmp_13) = std::mem::replace(&mut (*__tmp_11), vec![0]);
                                     }
                                 }
                             };
@@ -1157,11 +1157,11 @@ impl std___cpp2rust_locale_impl {
                 }
             }
             match (
-                &mut *((*impl_).names).element(6_usize) as *mut Vec<libc::c_char>,
                 &mut *((*impl_).names).element(0_usize) as *const Vec<libc::c_char>,
+                &mut *((*impl_).names).element(6_usize) as *mut Vec<libc::c_char>,
             ) {
                 (__tmp_14, __tmp_15) => {
-                    (*__tmp_14) = (*__tmp_15).clone();
+                    (*__tmp_15) = (*__tmp_14).clone();
                 }
             };
         }

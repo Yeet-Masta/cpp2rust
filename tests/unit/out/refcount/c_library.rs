@@ -384,7 +384,7 @@ pub fn files_6() {
     let cap: Value<usize> = Rc::new(RefCell::new(0_usize));
     let mut len: isize = 0_isize;
     'loop_: while ({
-        len = (libcc2rs::c_getdelim(line.as_pointer(), cap.as_pointer(), 10, (f).clone())) as isize;
+        len = libcc2rs::c_getdelim(line.as_pointer(), cap.as_pointer(), 10, (f).clone());
         len
     }) != (-1_i32 as isize)
     {

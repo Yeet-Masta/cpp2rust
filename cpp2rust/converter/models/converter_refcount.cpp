@@ -66,6 +66,14 @@ bool ConverterRefCount::NeedsMutAccess(const clang::CXXMethodDecl *method,
          (IsBoxedType(base_type) || IsTraitMethod(method));
 }
 
+// Whether the method is called on the object of a method of a trait, which has
+// it as self.
+bool ConverterRefCount::IsThisInTraitMethod(
+    const clang::MemberExpr *expr) const {
+  return clang::isa<clang::CXXThisExpr>(expr->getBase()->IgnoreCasts()) &&
+         !ThisIsRustPtr() && !AsLambdaOperatorCall(curr_function_);
+}
+
 // Whether `expr` is an array field whose elements are accessed through
 // array_field_ptr!, such that they are found in the memory of the struct when
 // the struct is reinterpreted from other memory.
@@ -720,16 +728,18 @@ bool ConverterRefCount::VisitArraySubscriptExpr(
   auto *base = expr->getBase();
   // An array that the variables of a structured binding are copied from, which
   // a reference refers to.
-  if (auto *opaque =
-          clang::dyn_cast<clang::OpaqueValueExpr>(base->IgnoreImpCasts());
-      opaque && opaque->getType()->isArrayType() && opaque->getSourceExpr() &&
-      clang::isa<clang::DeclRefExpr>(opaque->getSourceExpr()) &&
-      IsReferenceType(opaque->getSourceExpr())) {
+  auto *opaque =
+      clang::dyn_cast<clang::OpaqueValueExpr>(base->IgnoreImpCasts());
+  auto *array = opaque ? opaque_objects_.lookup(opaque) : nullptr;
+  if (opaque && !array) {
+    array = opaque->getSourceExpr();
+  }
+  if (array && array->getType()->isArrayType() &&
+      clang::isa<clang::DeclRefExpr>(array) && IsReferenceType(array)) {
     expr = new (ctx_) clang::ArraySubscriptExpr(
         clang::ImplicitCastExpr::Create(
-            ctx_, base->getType(), clang::CK_ArrayToPointerDecay,
-            opaque->getSourceExpr(), nullptr, clang::VK_PRValue,
-            clang::FPOptionsOverride()),
+            ctx_, base->getType(), clang::CK_ArrayToPointerDecay, array,
+            nullptr, clang::VK_PRValue, clang::FPOptionsOverride()),
         expr->getIdx(), expr->getType(), expr->getValueKind(),
         expr->getObjectKind(), expr->getRBracketLoc());
     base = expr->getBase();
@@ -2411,6 +2421,39 @@ bool ConverterRefCount::VisitMemberExpr(clang::MemberExpr *expr) {
     }
     bool needs_mut = NeedsMutAccess(method, base_type);
     PushExprKind push(*this, needs_mut ? ExprKind::LValue : ExprKind::RValue);
+    auto *record = base_type->getAsRecordDecl();
+    if (needs_mut && IsTraitMethod(method) && !IsThisInTraitMethod(expr) &&
+        !(record && IsAbstractUserClass(record))) {
+      // The methods of traits take &mut self.
+      std::string ptr;
+      if (expr->isArrow()) {
+        ptr = MayHaveSideEffects(ctx_, expr->getBase())
+                  ? ConvertFreshRValue(expr->getBase())
+                  : ToString(expr->getBase());
+      } else {
+        ptr = ConvertLValue(expr->getBase());
+        if (!pending_deref_.empty()) {
+          ptr = pending_deref_.take();
+        } else {
+          StrCat(ptr, token::kDot, GetMethodName(method));
+          MarkFresh();
+          return false;
+        }
+      }
+      // The arguments, which may be read from the object, come first.
+      std::string params;
+      for (unsigned i = 0; i < method->getNumParams(); ++i) {
+        params += std::format("__a{},", i);
+      }
+      auto call = std::format("with_mut(|__s| __s.{}({}))",
+                              GetMethodName(method), params);
+      StrCat(MayHaveSideEffects(ctx_, expr->getBase())
+                 ? std::format("({{ let __p = {}; move |{}| __p.{} }})", ptr,
+                               params, call)
+                 : std::format("(|{}| {}.{})", params, ptr, call));
+      MarkFresh();
+      return false;
+    }
     Converter::ConvertMemberExpr(expr);
     MarkFresh();
     return false;
@@ -3334,7 +3377,7 @@ void ConverterRefCount::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
     StrCat("let __access = ::libcc2rs::VolatileAccess::new();");
   } else if ((rhs_borrows && (MayAccessSameValue(ctx_, rhs, lhs, boxed) ||
                               MayChangePlace(lhs, rhs))) ||
-             MayChangePlace(rhs, lhs)) {
+             MayChangePlace(rhs, lhs) || EvaluatesValueFirst(lhs, rhs)) {
     if (CanBraceAssignedValue(lhs, rhs, assign_operator)) {
       rhs_as_string = std::format("{{ {} }}", rhs_as_string);
     } else {

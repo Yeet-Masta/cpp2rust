@@ -3466,13 +3466,13 @@ impl std_tuple_const_char_ptr__std_basic_string_char__std_char_traits_char___std
                 *((__cpp2rust_element_107(LvalueRef::bind(&(*other).__elements))).as_ptr()
                     as *const *const libc::c_char);
             match (
-                ((__cpp2rust_element_102(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
-                    as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
                 ((__cpp2rust_element_108(LvalueRef::bind(&(*other).__elements.__base))).as_ptr()
                     as *const Vec<libc::c_char>) as *const Vec<libc::c_char>,
+                ((__cpp2rust_element_102(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
+                    as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
             ) {
                 (__tmp_87, __tmp_88) => {
-                    (*__tmp_87) = (*__tmp_88).clone();
+                    (*__tmp_88) = (*__tmp_87).clone();
                 }
             }
         };
@@ -3490,13 +3490,13 @@ impl std_tuple_const_char_ptr__std_basic_string_char__std_char_traits_char___std
                 *((__cpp2rust_element_101(LvalueRef::bind(&mut (*other).__elements))).as_ptr()
                     as *mut *const libc::c_char);
             match (
-                ((__cpp2rust_element_102(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
-                    as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
                 ((__cpp2rust_element_102(LvalueRef::bind(&mut (*other).__elements.__base))).as_ptr()
+                    as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
+                ((__cpp2rust_element_102(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
                     as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
             ) {
                 (__tmp_89, __tmp_90) => {
-                    (*__tmp_89) = std::mem::replace(&mut (*__tmp_90), vec![0]);
+                    (*__tmp_90) = std::mem::replace(&mut (*__tmp_89), vec![0]);
                 }
             }
         };
@@ -18849,7 +18849,7 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(
 } pub unsafe fn assign_15_class_std___cpp2rust_deque_iterator_class_std_basic_string_char___true__0 ( this: LvalueRef<Self> , mut first : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ , mut last : std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ , ) { let this =  this.as_ptr() as *mut std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____  ; let mut assigned : usize = 0_usize ;
 ;
 ;
-'loop_: while (   ( assigned ) < ( ( * this ) . size_ )   ) && ( ! (   { let _a: *const std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  = & first ; operator_eq_251 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & last ) , ) }   ) ) { match ( ((std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: operator_index_37 ( LvalueRef::bind(&raw mut (   * this   ) ) , assigned , ) ).as_ptr() as *mut Vec<libc::c_char> )  as *mut Vec<libc::c_char>  ,  ((std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_deref ( LvalueRef::bind(&raw const first ) , ) ).as_ptr() as *const Vec<libc::c_char> )  as *const Vec<libc::c_char>  ,) { (__tmp_355, __tmp_356,) => { {( * __tmp_355 ) =  (  * __tmp_356   ).clone()  ;
+'loop_: while (   ( assigned ) < ( ( * this ) . size_ )   ) && ( ! (   { let _a: *const std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_  = & first ; operator_eq_251 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & last ) , ) }   ) ) { match ( ((std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_deref ( LvalueRef::bind(&raw const first ) , ) ).as_ptr() as *const Vec<libc::c_char> )  as *const Vec<libc::c_char>  ,  ((std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: operator_index_37 ( LvalueRef::bind(&raw mut (   * this   ) ) , assigned , ) ).as_ptr() as *mut Vec<libc::c_char> )  as *mut Vec<libc::c_char>  ,) { (__tmp_355, __tmp_356,) => { {( * __tmp_356 ) =  (  * __tmp_355   ).clone()  ;
 } } } ;
 assigned .prefix_inc() ;
 std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_inc_7 ( LvalueRef::bind(&raw mut first ) , ) ;

@@ -1038,15 +1038,23 @@ impl Destructible for VB {
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(64)]
 pub struct VD {
-    #[offset(0)]
+    #[offset(8)]
     #[byte_size(8)]
     #[not_assigned]
     pub __vbase_ptr: Ptr<VB>,
-    #[offset(8)]
+    #[offset(16)]
     #[byte_size(16)]
     pub __vbase: VirtualBase<VB>,
-    #[offset(24)]
+    #[offset(0)]
+    #[byte_size(8)]
+    pub __vptr: VPtr<VD_VTable>,
+    #[offset(32)]
     pub d: i32,
+}
+pub struct VD_VTable {
+    pub __type: TypeInfo,
+    pub __cast: fn(Ptr<VD>, ::std::any::TypeId) -> Option<Box<dyn ::std::any::Any>>,
+    pub me: fn(LvalueRef<VD>) -> Ptr<VD>,
 }
 impl VD {
     const __VTABLE_0: VB_VTable = VB_VTable {
@@ -1077,21 +1085,20 @@ impl VD {
             (__r).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()))
         },
     };
-    pub fn me_virtual(this: LvalueRef<VD>) -> Ptr<VD> {
-        let __r = VB::me_virtual(LvalueRef::bind(
-            (this.as_pointer()).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone())),
-        ));
-        {
-            let __p = __r;
-            if __p.is_null() {
-                Ptr::<VD>::null()
-            } else {
-                let __p = __p.clone();
-                let __f = __p.with(|__s| __s.__vptr).get().__cast;
-                __f(__p.clone(), ::std::any::TypeId::of::<VD>())
-                    .map_or(Ptr::<VD>::null(), |__r| *__r.downcast().unwrap())
+    const __VTABLE_1: VD_VTable = VD_VTable {
+        __type: TypeInfo::of::<VD>(c"2VD"),
+        __cast: |__this, __type| {
+            let __p = __this;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
             }
-        }
+            None
+        },
+        me: |__this| VD::me(LvalueRef::bind(__this.as_pointer())),
+    };
+    pub fn me_virtual(this: LvalueRef<VD>) -> Ptr<VD> {
+        let __f = this.as_pointer().with(|__s| __s.__vptr).get().me;
+        __f(this)
     }
 }
 impl VD {
@@ -1141,6 +1148,7 @@ impl VD {
             this.clone(),
         );
         field!(this.with(|__s| __s.__vbase_ptr.clone()), __vptr).write(VPtr::new(&VD::__VTABLE_0));
+        field!(this, __vptr).write(VPtr::new(&VD::__VTABLE_1));
         field!(this, d).write(field!(_a0, d).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<VD>) {
@@ -1170,6 +1178,7 @@ impl VD {
             this.clone(),
         );
         field!(this.with(|__s| __s.__vbase_ptr.clone()), __vptr).write(VPtr::new(&VD::__VTABLE_0));
+        field!(this, __vptr).write(VPtr::new(&VD::__VTABLE_1));
         field!(this, d).write({ (*_a0.upgrade().deref()).d });
     }
     pub fn constructor_1(this: Ptr<Self>) {
@@ -1195,6 +1204,7 @@ impl VD {
             this.clone(),
         );
         field!(this.with(|__s| __s.__vbase_ptr.clone()), __vptr).write(VPtr::new(&VD::__VTABLE_0));
+        field!(this, __vptr).write(VPtr::new(&VD::__VTABLE_1));
         field!(this, d).write(6);
     }
 }
@@ -1305,21 +1315,35 @@ impl VE {
         },
         o: |__this| Other::o(LvalueRef::bind(__this.const_cast())),
     };
-    pub fn me_virtual(this: LvalueRef<VE>) -> Ptr<VE> {
-        let __r = VB::me_virtual(LvalueRef::bind(
-            (this.as_pointer()).map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone())),
-        ));
-        {
-            let __p = __r;
-            if __p.is_null() {
-                Ptr::<VE>::null()
-            } else {
-                let __p = __p.clone();
-                let __f = __p.with(|__s| __s.__vptr).get().__cast;
-                __f(__p.clone(), ::std::any::TypeId::of::<VE>())
-                    .map_or(Ptr::<VE>::null(), |__r| *__r.downcast().unwrap())
+    const __VTABLE_2: VD_VTable = VD_VTable {
+        __type: TypeInfo::of::<VE>(c"2VE"),
+        __cast: |__this, __type| {
+            let __p = (__this).derived_ptr::<VE>(offset_of_field!(VE, __base_1));
+            if __type == ::std::any::TypeId::of::<()>() {
+                return Some(Box::new(__p.to_any().clone()));
             }
-        }
+            if __type == ::std::any::TypeId::of::<VE>() {
+                return Some(Box::new(__p.clone()));
+            }
+            if __type == ::std::any::TypeId::of::<Other>() {
+                return Some(Box::new(
+                    (__p).map_non_null(|__p| field_ptr!(__p, __base)).clone(),
+                ));
+            }
+            None
+        },
+        me: |__this| {
+            let __r = VE::me(LvalueRef::bind(
+                (__this.as_pointer()).derived_ptr::<VE>(offset_of_field!(VE, __base_1)),
+            ));
+            (__r).map_non_null(|__p| field_ptr!(__p, __base_1))
+        },
+    };
+    pub fn me_virtual(this: LvalueRef<VE>) -> Ptr<VE> {
+        let __r = VD::me_virtual(LvalueRef::bind(
+            (this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base_1)),
+        ));
+        (__r).map_non_null(|__p| __p.derived_ptr::<VE>(offset_of_field!(VE, __base_1)))
     }
 }
 impl VE {
@@ -1393,6 +1417,7 @@ impl VE {
         );
         field!(this.with(|__s| __s.__vbase_ptr.clone()), __vptr).write(VPtr::new(&VE::__VTABLE_0));
         field!(field!(this, __base), __vptr).write(VPtr::new(&VE::__VTABLE_1));
+        field!(field!(this, __base_1), __vptr).write(VPtr::new(&VE::__VTABLE_2));
         field!(this, e).write(field!(_a0, e).read());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<VE>) {
@@ -1446,6 +1471,7 @@ impl VE {
         );
         field!(this.with(|__s| __s.__vbase_ptr.clone()), __vptr).write(VPtr::new(&VE::__VTABLE_0));
         field!(field!(this, __base), __vptr).write(VPtr::new(&VE::__VTABLE_1));
+        field!(field!(this, __base_1), __vptr).write(VPtr::new(&VE::__VTABLE_2));
         field!(this, e).write({ (*_a0.upgrade().deref()).e });
     }
     pub fn constructor_1(this: Ptr<Self>) {
@@ -1488,6 +1514,7 @@ impl VE {
         );
         field!(this.with(|__s| __s.__vbase_ptr.clone()), __vptr).write(VPtr::new(&VE::__VTABLE_0));
         field!(field!(this, __base), __vptr).write(VPtr::new(&VE::__VTABLE_1));
+        field!(field!(this, __base_1), __vptr).write(VPtr::new(&VE::__VTABLE_2));
         field!(this, e).write(7);
     }
 }

@@ -64,7 +64,8 @@ pub fn __cpp2rust_mount_field_0(mut line: Ptr<Ptr<i8>>) -> Ptr<i8> {
             to.postfix_inc().write(('\\' as i32) as i8);
             from += 2;
         } else {
-            to.postfix_inc().write(from.postfix_inc().read());
+            let __rhs = from.postfix_inc().read();
+            to.postfix_inc().write(__rhs);
         }
     }
     line.write(if ((from.read()) as i32) != 0 {

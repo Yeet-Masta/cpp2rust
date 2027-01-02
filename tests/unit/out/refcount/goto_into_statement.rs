@@ -214,28 +214,36 @@ pub fn sendn_7(mut to: Ptr<i8>, mut from: Ptr<i8>, mut count: i32) {
         }
         '__l16: {}
         '__l24: {
-            to.postfix_inc().write(from.postfix_inc().read());
+            let __rhs = from.postfix_inc().read();
+            to.postfix_inc().write(__rhs);
         }
         '__l17: {
-            to.postfix_inc().write(from.postfix_inc().read());
+            let __rhs = from.postfix_inc().read();
+            to.postfix_inc().write(__rhs);
         }
         '__l18: {
-            to.postfix_inc().write(from.postfix_inc().read());
+            let __rhs = from.postfix_inc().read();
+            to.postfix_inc().write(__rhs);
         }
         '__l19: {
-            to.postfix_inc().write(from.postfix_inc().read());
+            let __rhs = from.postfix_inc().read();
+            to.postfix_inc().write(__rhs);
         }
         '__l20: {
-            to.postfix_inc().write(from.postfix_inc().read());
+            let __rhs = from.postfix_inc().read();
+            to.postfix_inc().write(__rhs);
         }
         '__l21: {
-            to.postfix_inc().write(from.postfix_inc().read());
+            let __rhs = from.postfix_inc().read();
+            to.postfix_inc().write(__rhs);
         }
         '__l22: {
-            to.postfix_inc().write(from.postfix_inc().read());
+            let __rhs = from.postfix_inc().read();
+            to.postfix_inc().write(__rhs);
         }
         '__l23: {
-            to.postfix_inc().write(from.postfix_inc().read());
+            let __rhs = from.postfix_inc().read();
+            to.postfix_inc().write(__rhs);
         }
         '__l25: {
             if !((*n.prefix_dec()) > 0) {

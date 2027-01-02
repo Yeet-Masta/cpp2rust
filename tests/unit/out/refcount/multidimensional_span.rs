@@ -2851,7 +2851,8 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while i < 24 {
             'for_body: {
-                (v).element(i as usize).write(i);
+                let __rhs = i;
+                (v).element(i as usize).write(__rhs);
             }
             i.prefix_inc();
         }

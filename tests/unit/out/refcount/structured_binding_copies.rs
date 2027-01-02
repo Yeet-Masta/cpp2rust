@@ -974,9 +974,8 @@ pub fn to_chars_9(
         };
     }
     'loop_: while size > 0 {
-        first
-            .postfix_inc()
-            .write(digits[(*size.prefix_dec()) as usize]);
+        let __rhs = digits[(*size.prefix_dec()) as usize];
+        first.postfix_inc().write(__rhs);
     }
     return std_to_chars_result {
         ptr: (first).clone(),
@@ -1143,9 +1142,10 @@ impl std___charconv_output {
         if { field!(this, first).cloned() } == { field!(this, last).cloned() } {
             field!(this, failed).write(true);
         } else {
+            let __rhs = c;
             field!(this, first)
                 .with_mut(|__v| __v.postfix_inc())
-                .write(c);
+                .write(__rhs);
         }
     }
     pub fn put_2(this: LvalueRef<Self>, mut s: Ptr<i8>) {
@@ -1979,7 +1979,8 @@ pub fn __charconv_from_chars_28(
     let mut size: i32 = 0;
     let mut p: Ptr<i8> = (first).clone();
     if ((p.read()) as i32) == (('-' as i8) as i32) {
-        elem!(text, size.postfix_inc()).write(p.postfix_inc().read());
+        let __rhs = p.postfix_inc().read();
+        elem!(text, size.postfix_inc()).write(__rhs);
     }
     if (format == std_chars_format_hex)
         && ((((p.read()) as i32) == (('.' as i8) as i32))
@@ -1989,7 +1990,8 @@ pub fn __charconv_from_chars_28(
         elem!(text, size.postfix_inc()).write('x' as i8);
     }
     'loop_: while { (p).clone() } != { (end).clone() } {
-        elem!(text, size.postfix_inc()).write(p.postfix_inc().read());
+        let __rhs = p.postfix_inc().read();
+        elem!(text, size.postfix_inc()).write(__rhs);
     }
     elem!(text, size).write('\0' as i8);
     let mut saved: i32 = libcc2rs::cpp2rust_errno().read();
@@ -2004,7 +2006,8 @@ pub fn __charconv_from_chars_28(
     }
     let mut out_of_range: bool = ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE)
         && (((result).is_infinite()) || (result == 0_f64));
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     text.delete();
     if out_of_range {
         return std_from_chars_result {

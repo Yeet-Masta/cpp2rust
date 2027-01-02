@@ -186,7 +186,8 @@ pub fn stoi_2(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base: 
     if ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE) || (value != ((value as i32) as i64)) {
         std::process::abort();
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }

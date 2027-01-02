@@ -116,9 +116,9 @@ libcc2rs::shared_static!(
     pub static used_3: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
 pub fn add_4(mut p: AnyPtr) {
+    let __rhs = p.reinterpret_cast::<i32>().read();
     (*order_2.with(Value::clone).borrow_mut())
-        [((*used_3.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-        p.reinterpret_cast::<i32>().read();
+        [((*used_3.with(Value::clone).borrow_mut()).postfix_inc()) as usize] = __rhs;
 }
 libcc2rs::shared_static!(
     pub static one_5: Value<i32> = Rc::new(RefCell::new(1));

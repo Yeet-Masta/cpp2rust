@@ -3965,15 +3965,15 @@ impl std_variant_int__std_basic_string_char__ {
         {
             if ((*this).__base.__index as u64) == (1_u64) {
                 match (
-                    ((__cpp2rust_alternative_82(LvalueRef::bind(&mut (*this).__base.__all)))
-                        .as_ptr() as *mut Vec<libc::c_char>)
-                        as *mut Vec<libc::c_char>,
                     ((__cpp2rust_alternative_84(LvalueRef::bind(&(*other).__base.__all))).as_ptr()
                         as *const Vec<libc::c_char>)
                         as *const Vec<libc::c_char>,
+                    ((__cpp2rust_alternative_82(LvalueRef::bind(&mut (*this).__base.__all)))
+                        .as_ptr() as *mut Vec<libc::c_char>)
+                        as *mut Vec<libc::c_char>,
                 ) {
                     (__tmp_13, __tmp_14) => {
-                        (*__tmp_13) = (*__tmp_14).clone();
+                        (*__tmp_14) = (*__tmp_13).clone();
                     }
                 };
             } else {
@@ -4021,15 +4021,15 @@ impl std_variant_int__std_basic_string_char__ {
         {
             if ((*this).__base.__index as u64) == (1_u64) {
                 match (
-                    ((__cpp2rust_alternative_82(LvalueRef::bind(&mut (*this).__base.__all)))
+                    ((__cpp2rust_alternative_82(LvalueRef::bind(&mut (*other).__base.__all)))
                         .as_ptr() as *mut Vec<libc::c_char>)
                         as *mut Vec<libc::c_char>,
-                    ((__cpp2rust_alternative_82(LvalueRef::bind(&mut (*other).__base.__all)))
+                    ((__cpp2rust_alternative_82(LvalueRef::bind(&mut (*this).__base.__all)))
                         .as_ptr() as *mut Vec<libc::c_char>)
                         as *mut Vec<libc::c_char>,
                 ) {
                     (__tmp_15, __tmp_16) => {
-                        (*__tmp_15) = std::mem::replace(&mut (*__tmp_16), vec![0]);
+                        (*__tmp_16) = std::mem::replace(&mut (*__tmp_15), vec![0]);
                     }
                 };
             } else {

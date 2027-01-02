@@ -68,7 +68,7 @@ pub unsafe fn operator_lt_0(
 pub unsafe fn operator_sub_2(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
-) -> isize {
+) -> i64 {
     let a =  a.as_ptr() as *const std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____  ;
     let b =  b.as_ptr() as *const std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  ;
     return {
@@ -82,12 +82,12 @@ pub unsafe fn operator_sub_2(
                 LvalueRef::bind(&mut __tmp_4),
             )
         }) as i64
-    } as isize;
+    };
 }
 pub unsafe fn operator_sub_4(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____ >>,
-) -> isize {
+) -> i64 {
     let a =  a.as_ptr() as *const std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____  ;
     let b =  b.as_ptr() as *const std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____  ;
     return {
@@ -101,7 +101,7 @@ pub unsafe fn operator_sub_4(
                 LvalueRef::bind(&mut __tmp_6),
             )
         }) as i64
-    } as isize;
+    };
 }
 pub fn main() {
     unsafe {

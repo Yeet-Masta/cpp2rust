@@ -1123,6 +1123,10 @@ public:
   // Whether evaluating expr may write to the object that lhs designates, or
   // to a value that evaluating lhs reads.
   bool MayChangePlace(const clang::Expr *expr, const clang::Expr *lhs);
+
+  // Whether the value assigned to an object has to be evaluated before the
+  // object, as either may have effects on the other.
+  bool EvaluatesValueFirst(const clang::Expr *lhs, const clang::Expr *rhs);
   // Whether the values that lhs reads that may stay borrowed while the object
   // it designates is written may be the object.
   bool MayBorrowWrittenObject(const clang::Expr *lhs);
@@ -2059,6 +2063,9 @@ protected:
   };
   InPlaceConstruct in_place_;
 
+  // The references to the objects and arrays that expressions use repeatedly.
+  llvm::DenseMap<const clang::OpaqueValueExpr *, clang::Expr *> opaque_objects_;
+
   // The type to allocate the object of the next new expression of, which
   // converts the pointer to it to a pointer to that type.
   std::optional<clang::QualType> new_pointee_;
@@ -2395,7 +2402,6 @@ private:
   // The variables that hold the values that a ?: b gives twice.
   std::unordered_map<const clang::OpaqueValueExpr *, std::string>
       opaque_values_;
-  llvm::DenseMap<const clang::OpaqueValueExpr *, clang::Expr *> opaque_objects_;
   // The variables that the initializers of variables refer to.
   static std::unordered_map<std::string, std::vector<std::string>>
       global_references_;

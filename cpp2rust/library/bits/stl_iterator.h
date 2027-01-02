@@ -287,10 +287,18 @@ operator<=>(const reverse_iterator<It> &a, const reverse_iterator<U> &b) {
 }
 #endif
 template <class It, class U>
-_GLIBCXX17_CONSTEXPR typename reverse_iterator<It>::difference_type
-operator-(const reverse_iterator<It> &a, const reverse_iterator<U> &b) {
+_GLIBCXX17_CONSTEXPR auto operator-(const reverse_iterator<It> &a,
+                                    const reverse_iterator<U> &b)
+    -> decltype(b.base() - a.base()) {
   return b.base() - a.base();
 }
+#if __cplusplus >= 202002L
+template <class It, class U>
+  requires(!sized_sentinel_for<It, U>)
+inline constexpr bool
+    disable_sized_sentinel_for<reverse_iterator<It>, reverse_iterator<U>> =
+        true;
+#endif
 template <class It>
 reverse_iterator<It> operator+(typename reverse_iterator<It>::difference_type n,
                                const reverse_iterator<It> &it) {
@@ -515,6 +523,12 @@ _GLIBCXX17_CONSTEXPR auto operator-(const move_iterator<It> &a,
     -> decltype(a.base() - b.base()) {
   return a.base() - b.base();
 }
+#if __cplusplus >= 202002L
+template <class It, class U>
+  requires(!sized_sentinel_for<It, U>)
+inline constexpr bool
+    disable_sized_sentinel_for<move_iterator<It>, move_iterator<U>> = true;
+#endif
 template <class It>
 _GLIBCXX17_CONSTEXPR move_iterator<It>
 operator+(typename move_iterator<It>::difference_type n,

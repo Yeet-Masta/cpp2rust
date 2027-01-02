@@ -253,6 +253,15 @@ pub struct DivResult<T> {
     pub rem: T,
 }
 
+impl<T: 'static> crate::FnPtrArg for DivResult<T> {
+    fn to_repr(self) -> crate::ArgRepr {
+        crate::record_to_repr(self)
+    }
+    fn from_repr(r: crate::ArgRepr) -> Self {
+        crate::record_from_repr(r)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

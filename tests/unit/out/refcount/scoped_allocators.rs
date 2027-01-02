@@ -2969,7 +2969,8 @@ fn main_0() -> i32 {
     };
     {
         temporary!(__tmp_51: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_53: Value<Arena_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_53: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_54: Value<Arena_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_52: Value<CxxVector<i32, Arena_int_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -2982,10 +2983,10 @@ fn main_0() -> i32 {
                         __tmp_52.as_pointer(),
                         (
                             2_usize,
-                            ((Rc::new(RefCell::new(8))).as_pointer()).bind_lvalue_const(),
+                            (temporary!(__tmp_53 = Rc::new(RefCell::new(8)))).bind_lvalue_const(),
                             (temporary!(
-                                __tmp_53,
-                                Arena_int_::constructor_1(__tmp_53.as_pointer(), 0)
+                                __tmp_54,
+                                Arena_int_::constructor_1(__tmp_54.as_pointer(), 0)
                             ))
                             .bind_lvalue_const()
                         )
@@ -3015,21 +3016,21 @@ fn main_0() -> i32 {
             'for_body: {
                 let entry : Ptr< (Value<i32>, Value<CxxVector<i32, Arena_int_>>) > = (  { std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ :: operator_deref ( LvalueRef::bind(__begin1 .as_pointer() ) , ) }   ).as_pointer() ;
                 {
-                    temporary!(__tmp_58: Value<Arena_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_59: Value<Arena_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         match (
                             match (
                                 {
-                                    let mut __tmp_56 = { *(*entry.upgrade().deref()).0.borrow() };
-                                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_56));
+                                    let mut __tmp_57 = { *(*entry.upgrade().deref()).0.borrow() };
+                                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_57));
                                     libcc2rs::cout()
                                 },
                                 {
                                     field!(
                                         temporary!(
-                                            __tmp_58,
+                                            __tmp_59,
                                             Constructor::construct(
-                                                __tmp_58.as_pointer(),
+                                                __tmp_59.as_pointer(),
                                                 ((*(*entry.upgrade().deref()).1.borrow())
                                                     .get_allocator(),)
                                             )
@@ -3039,15 +3040,15 @@ fn main_0() -> i32 {
                                     .read()
                                 },
                             ) {
-                                (__tmp_55, mut __tmp_57) => {
-                                    __tmp_55.with_mut(|__v: &mut Stream| __v.put(__tmp_57));
-                                    (__tmp_55).clone()
+                                (__tmp_56, mut __tmp_58) => {
+                                    __tmp_56.with_mut(|__v: &mut Stream| __v.put(__tmp_58));
+                                    (__tmp_56).clone()
                                 }
                             },
                             { ((*(*entry.upgrade().deref()).1.borrow()).size()) as u64 },
                         ) {
-                            (__tmp_54, mut __tmp_59) => {
-                                __tmp_54.with_mut(|__v: &mut Stream| __v.put(__tmp_59));
+                            (__tmp_55, mut __tmp_60) => {
+                                __tmp_55.with_mut(|__v: &mut Stream| __v.put(__tmp_60));
                             }
                         };
                         {
@@ -3070,8 +3071,8 @@ fn main_0() -> i32 {
     );
     {
         {
-            let mut __tmp_60 = { (plain).element(0_usize).read() };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_60));
+            let mut __tmp_61 = { (plain).element(0_usize).read() };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_61));
         };
         {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));

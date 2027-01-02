@@ -97,3 +97,7 @@ fn f10(a0: &mut u8, a1: u8) -> &mut u8 {
 fn f11(a0: u8) -> u8 {
     !a0
 }
+
+fn t13() -> isize {
+    0_isize
+}

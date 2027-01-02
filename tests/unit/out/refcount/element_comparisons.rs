@@ -229,13 +229,13 @@ impl std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char_
         let other = other.as_pointer();
         {
             match (
-                ({ __cpp2rust_element_2(LvalueRef::bind(field_ptr!(this, __elements))) })
-                    .as_pointer(),
                 ({ __cpp2rust_element_2(LvalueRef::bind(field_ptr!(other, __elements))) })
+                    .as_pointer(),
+                ({ __cpp2rust_element_2(LvalueRef::bind(field_ptr!(this, __elements))) })
                     .as_pointer(),
             ) {
                 (__tmp_0, __tmp_1) => {
-                    __tmp_0.write(__tmp_1.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+                    __tmp_1.write(__tmp_0.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
                 }
             };
             let __rhs = ({

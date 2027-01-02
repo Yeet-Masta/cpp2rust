@@ -954,14 +954,14 @@ pub unsafe fn operator_eq_5(
 pub unsafe fn operator_sub_6(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____ >>,
-) -> i64 {
+) -> isize {
     let a =  a.as_ptr() as *const std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____  ;
     let b =  b.as_ptr() as *const std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____  ;
-    return ({
+    return {
         temporary!(__tmp_3: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_5: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
         match ( temporary!(__tmp_3, std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_3 , ) ) as *const RandomAccessIterator<libc::c_char>  ,  temporary!(__tmp_5, std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_5 , ) ) as *const RandomAccessIterator<libc::c_char>  ,) { (__tmp_2, __tmp_4,) => { {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (__tmp_2 ).bind_lvalue_const(), (__tmp_4 ).bind_lvalue_const()); __r} } }
-    }) as i64;
+    };
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -2123,11 +2123,12 @@ impl std_tuple_int__std_basic_string_char__std_char_traits_char___std_allocator_
         (*((__cpp2rust_element_33(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
             as *mut i32)) = (*other).0;
         match (
+            &mut (*other).1 as *mut Vec<libc::c_char>,
             ((__cpp2rust_element_34(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()
                 as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
         ) {
-            (__tmp_7,) => {
-                (*__tmp_7) = std::mem::replace(&mut (*other).1, vec![0]);
+            (__tmp_7, __tmp_8) => {
+                (*__tmp_8) = std::mem::replace(&mut (*__tmp_7), vec![0]);
             }
         };
         return LvalueRef::bind(&mut (*this));
@@ -3583,13 +3584,13 @@ impl std_locale {
     ) {
         let other = other.as_ptr() as *const std_locale;
         {
-            temporary!(__tmp_8: std_locale = ZeroInitialization::zero_init());
+            temporary!(__tmp_9: std_locale = ZeroInitialization::zero_init());
             std_locale::constructor_7(
                 this,
                 LvalueRef::bind(other),
                 LvalueRef::bind(temporary!(
-                    __tmp_8,
-                    std_locale::constructor_3(&raw mut __tmp_8, name)
+                    __tmp_9,
+                    std_locale::constructor_3(&raw mut __tmp_9, name)
                 )),
                 categories,
             )
@@ -3691,11 +3692,11 @@ impl std___cpp2rust_c_locale {
         (&raw mut (*this).is_valid_).write(true);
         if (((*this).old_) == (-1_i64 as *mut __locale_struct))
             && ({
-                let mut __tmp_9 = { (libc::setlocale(category, std::ptr::null())).cast_const() };
+                let mut __tmp_10 = { (libc::setlocale(category, std::ptr::null())).cast_const() };
                 (*name) == {
                     std::slice::from_raw_parts(
-                        __tmp_9,
-                        (0..).take_while(|&i| *(__tmp_9).add(i) != 0).count() + 1,
+                        __tmp_10,
+                        (0..).take_while(|&i| *(__tmp_10).add(i) != 0).count() + 1,
                     )
                     .to_vec()
                 }
@@ -3989,11 +3990,11 @@ impl std___cpp2rust_locale_impl {
                 'for_body: {
                     if ((categories) & ((1) << (i))) != (0) {
                         match (
-                            &mut *((*this).names).element(i as usize) as *mut Vec<libc::c_char>,
                             &*((*other).names).element(i as usize) as *const Vec<libc::c_char>,
+                            &mut *((*this).names).element(i as usize) as *mut Vec<libc::c_char>,
                         ) {
-                            (__tmp_10, __tmp_11) => {
-                                (*__tmp_10) = (*__tmp_11).clone();
+                            (__tmp_11, __tmp_12) => {
+                                (*__tmp_12) = (*__tmp_11).clone();
                             }
                         };
                     }
@@ -4042,11 +4043,11 @@ impl std___cpp2rust_locale_impl {
                         };
                     }
                     {
-                        let mut __tmp_12 = {
+                        let mut __tmp_13 = {
                             (*std::cell::LazyCell::force_mut(&mut *&raw mut kinds_94))[(i) as usize]
                         };
                         let __s =
-                            ::std::slice::from_raw_parts(__tmp_12, libc::strlen(__tmp_12)).to_vec();
+                            ::std::slice::from_raw_parts(__tmp_13, libc::strlen(__tmp_13)).to_vec();
                         (result).append_chars(&__s);
                     };
                     {
@@ -4105,10 +4106,10 @@ impl std___cpp2rust_locale_impl {
         };
         if (text).len() <= 1 {
             object!(other, Vec<libc::c_char>, |other| {
-                temporary!(__tmp_13: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_14: Vec<libc::c_char> = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_13 = std::slice::from_raw_parts(
+                        __tmp_14 = std::slice::from_raw_parts(
                             c"C".as_ptr(),
                             (0..).take_while(|&i| *(c"C".as_ptr()).add(i) != 0).count() + 1
                         )
@@ -4117,15 +4118,15 @@ impl std___cpp2rust_locale_impl {
                     std___cpp2rust_locale_impl::environment(
                         other,
                         c"LANG".as_ptr(),
-                        LvalueRef::bind(&mut __tmp_13),
+                        LvalueRef::bind(&mut __tmp_14),
                     )
                 }
             });
             object!(any, Vec<libc::c_char>, |any| {
-                temporary!(__tmp_14: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_15: Vec<libc::c_char> = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_14 = std::slice::from_raw_parts(
+                        __tmp_15 = std::slice::from_raw_parts(
                             c"".as_ptr(),
                             (0..).take_while(|&i| *(c"".as_ptr()).add(i) != 0).count() + 1
                         )
@@ -4134,7 +4135,7 @@ impl std___cpp2rust_locale_impl {
                     std___cpp2rust_locale_impl::environment(
                         any,
                         c"LC_ALL".as_ptr(),
-                        LvalueRef::bind(&mut __tmp_14),
+                        LvalueRef::bind(&mut __tmp_15),
                     )
                 }
             });
@@ -4145,8 +4146,6 @@ impl std___cpp2rust_locale_impl {
                         {
                             temporary!(__tmp_17: Vec<libc::c_char> = ZeroInitialization::zero_init());
                             match (
-                                &mut *((*impl_).names).element(i as usize)
-                                    as *mut Vec<libc::c_char>,
                                 temporary!(
                                     __tmp_17,
                                     if !((any).len() <= 1) {
@@ -4166,9 +4165,11 @@ impl std___cpp2rust_locale_impl {
                                         };
                                     }
                                 ) as *mut Vec<libc::c_char>,
+                                &mut *((*impl_).names).element(i as usize)
+                                    as *mut Vec<libc::c_char>,
                             ) {
-                                (__tmp_15, __tmp_16) => {
-                                    (*__tmp_15) = std::mem::replace(&mut (*__tmp_16), vec![0]);
+                                (__tmp_16, __tmp_18) => {
+                                    (*__tmp_18) = std::mem::replace(&mut (*__tmp_16), vec![0]);
                                 }
                             }
                         };
@@ -4182,21 +4183,21 @@ impl std___cpp2rust_locale_impl {
                 'loop_: while (i) < (6) {
                     'for_body: {
                         let mut begin: usize = {
-                            temporary!(__tmp_18: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                            temporary!(__tmp_19: Vec<libc::c_char> = ZeroInitialization::zero_init());
                             (text).find_chars(
                                 (*temporary!(
-                                    __tmp_18 = {
+                                    __tmp_19 = {
                                         let mut __tmp2 = {
-                                            let mut __tmp_19 = {
+                                            let mut __tmp_20 = {
                                                 (*std::cell::LazyCell::force_mut(
                                                     &mut *&raw mut kinds_96,
                                                 ))
                                                     [(i) as usize]
                                             };
                                             std::slice::from_raw_parts(
-                                                __tmp_19,
+                                                __tmp_20,
                                                 (0..)
-                                                    .take_while(|&i| *(__tmp_19).add(i) != 0)
+                                                    .take_while(|&i| *(__tmp_20).add(i) != 0)
                                                     .count()
                                                     + 1,
                                             )
@@ -4224,8 +4225,6 @@ impl std___cpp2rust_locale_impl {
                             {
                                 temporary!(__tmp_22: Vec<libc::c_char> = ZeroInitialization::zero_init());
                                 match (
-                                    &mut *((*impl_).names).element(i as usize)
-                                        as *mut Vec<libc::c_char>,
                                     temporary!(__tmp_22, {
                                         let _pos: usize = begin;
                                         let _n: usize = if (end) == (usize::MAX) {
@@ -4241,9 +4240,11 @@ impl std___cpp2rust_locale_impl {
                                         )
                                     })
                                         as *mut Vec<libc::c_char>,
+                                    &mut *((*impl_).names).element(i as usize)
+                                        as *mut Vec<libc::c_char>,
                                 ) {
-                                    (__tmp_20, __tmp_21) => {
-                                        (*__tmp_20) = std::mem::replace(&mut (*__tmp_21), vec![0]);
+                                    (__tmp_21, __tmp_23) => {
+                                        (*__tmp_23) = std::mem::replace(&mut (*__tmp_21), vec![0]);
                                     }
                                 }
                             };
@@ -4253,11 +4254,11 @@ impl std___cpp2rust_locale_impl {
                 }
             }
             match (
-                &mut *((*impl_).names).element(6_usize) as *mut Vec<libc::c_char>,
                 &mut *((*impl_).names).element(0_usize) as *const Vec<libc::c_char>,
+                &mut *((*impl_).names).element(6_usize) as *mut Vec<libc::c_char>,
             ) {
-                (__tmp_23, __tmp_24) => {
-                    (*__tmp_23) = (*__tmp_24).clone();
+                (__tmp_24, __tmp_25) => {
+                    (*__tmp_25) = (*__tmp_24).clone();
                 }
             };
         }
@@ -4284,12 +4285,12 @@ impl std___cpp2rust_locale_impl {
                         (*it) = __s;
                     };
                 } else if {
-                    temporary!(__tmp_25: std___cpp2rust_c_locale = ZeroInitialization::zero_init());
+                    temporary!(__tmp_26: std___cpp2rust_c_locale = ZeroInitialization::zero_init());
                     !(std___cpp2rust_c_locale::is_valid(LvalueRef::bind(
                         &(*(temporary!(
-                            __tmp_25,
+                            __tmp_26,
                             std___cpp2rust_c_locale::constructor_1(
-                                &raw mut __tmp_25,
+                                &raw mut __tmp_26,
                                 6,
                                 LvalueRef::bind(it)
                             )
@@ -4503,10 +4504,10 @@ impl std_locale {
             );
         }
         if {
-            temporary!(__tmp_26: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_27: Vec<libc::c_char> = ZeroInitialization::zero_init());
             !((*temporary!(
-                __tmp_26,
-                std_locale::name(LvalueRef::bind(&raw const (*loc)), &raw mut __tmp_26,)
+                __tmp_27,
+                std_locale::name(LvalueRef::bind(&raw const (*loc)), &raw mut __tmp_27,)
             )) == {
                 std::slice::from_raw_parts(
                     c"*".as_ptr(),
@@ -4516,12 +4517,12 @@ impl std_locale {
             })
         } {
             {
-                temporary!(__tmp_27: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_28: Vec<libc::c_char> = ZeroInitialization::zero_init());
                 libc::setlocale(
                     6,
                     (*temporary!(
-                        __tmp_27,
-                        std_locale::name(LvalueRef::bind(&raw const (*loc)), &raw mut __tmp_27,)
+                        __tmp_28,
+                        std_locale::name(LvalueRef::bind(&raw const (*loc)), &raw mut __tmp_28,)
                     ))
                     .as_ptr(),
                 )
@@ -5133,8 +5134,8 @@ impl Default for std_error_condition {
 impl std_error_code {
     pub unsafe fn constructor_3_1(this: *mut Self, mut e: std_io_errc) {
         this.write({
-            temporary!(__tmp_28: std_error_code = ZeroInitialization::zero_init());
-            *(temporary!(__tmp_28 = make_error_code_110(e,)))
+            temporary!(__tmp_29: std_error_code = ZeroInitialization::zero_init());
+            *(temporary!(__tmp_29 = make_error_code_110(e,)))
         });
     }
 }
@@ -5264,15 +5265,15 @@ impl std_error_category {
         let this = this.as_ptr() as *const std_error_category;
         let condition = condition.as_ptr() as *const std_error_condition;
         return {
-            temporary!(__tmp_29: std_error_condition = ZeroInitialization::zero_init());
+            temporary!(__tmp_30: std_error_condition = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_29 = std_error_category::default_error_condition_virtual(
+                    __tmp_30 = std_error_category::default_error_condition_virtual(
                         LvalueRef::bind(this),
                         code,
                     )
                 );
-                operator_eq_112(LvalueRef::bind(&mut __tmp_29), LvalueRef::bind(condition))
+                operator_eq_112(LvalueRef::bind(&mut __tmp_30), LvalueRef::bind(condition))
             }
         };
     }
@@ -5416,10 +5417,10 @@ impl std___cpp2rust_generic_category {
     ) {
         let this = this.as_ptr() as *const std___cpp2rust_generic_category;
         __return.write({
-            let mut __tmp_30 = { (libc::strerror(code)).cast_const() };
+            let mut __tmp_31 = { (libc::strerror(code)).cast_const() };
             std::slice::from_raw_parts(
-                __tmp_30,
-                (0..).take_while(|&i| *(__tmp_30).add(i) != 0).count() + 1,
+                __tmp_31,
+                (0..).take_while(|&i| *(__tmp_31).add(i) != 0).count() + 1,
             )
             .to_vec()
         });
@@ -5569,10 +5570,10 @@ impl std___cpp2rust_system_category {
     ) {
         let this = this.as_ptr() as *const std___cpp2rust_system_category;
         __return.write({
-            let mut __tmp_31 = { (libc::strerror(code)).cast_const() };
+            let mut __tmp_32 = { (libc::strerror(code)).cast_const() };
             std::slice::from_raw_parts(
-                __tmp_31,
-                (0..).take_while(|&i| *(__tmp_31).add(i) != 0).count() + 1,
+                __tmp_32,
+                (0..).take_while(|&i| *(__tmp_32).add(i) != 0).count() + 1,
             )
             .to_vec()
         });
@@ -5688,12 +5689,12 @@ impl std_system_error {
 impl std_system_error {
     pub unsafe fn constructor_1(this: *mut Self, mut code: std_error_code) {
         {
-            temporary!(__tmp_32: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_33: Vec<libc::c_char> = ZeroInitialization::zero_init());
             std_runtime_error::constructor_1(
                 &raw mut (*this).__base,
                 LvalueRef::bind(temporary!(
-                    __tmp_32,
-                    std_error_code::message(LvalueRef::bind(&raw const code), &raw mut __tmp_32,)
+                    __tmp_33,
+                    std_error_code::message(LvalueRef::bind(&raw const code), &raw mut __tmp_33,)
                 )),
             )
         };
@@ -5713,12 +5714,12 @@ impl std_system_error {
     ) {
         let what = what.as_ptr() as *const Vec<libc::c_char>;
         {
+            temporary!(__tmp_35: Vec<libc::c_char> = ZeroInitialization::zero_init());
             temporary!(__tmp_34: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_33: Vec<libc::c_char> = ZeroInitialization::zero_init());
             std_runtime_error::constructor_1(
                 &raw mut (*this).__base,
                 LvalueRef::bind(temporary!(
-                    __tmp_33 = {
+                    __tmp_34 = {
                         let mut __s = {
                             let mut __tmp2 = (*what).clone();
                             __tmp2.pop();
@@ -5731,10 +5732,10 @@ impl std_system_error {
                         };
                         __s.append_chars(
                             (*temporary!(
-                                __tmp_34,
+                                __tmp_35,
                                 std_error_code::message(
                                     LvalueRef::bind(&raw const code),
-                                    &raw mut __tmp_34,
+                                    &raw mut __tmp_35,
                                 )
                             ))
                             .chars(),
@@ -5759,12 +5760,12 @@ impl std_system_error {
         mut what: *const libc::c_char,
     ) {
         {
-            temporary!(__tmp_35: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_36: Vec<libc::c_char> = ZeroInitialization::zero_init());
             std_system_error::constructor_2(
                 this,
                 code,
                 LvalueRef::bind(temporary!(
-                    __tmp_35 = std::slice::from_raw_parts(
+                    __tmp_36 = std::slice::from_raw_parts(
                         what,
                         (0..).take_while(|&i| *(what).add(i) != 0).count() + 1
                     )
@@ -5829,7 +5830,7 @@ impl std_system_error {
     ) {
         let category = category.as_ptr() as *const std_error_category;
         {
-            temporary!(__tmp_36: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_37: Vec<libc::c_char> = ZeroInitialization::zero_init());
             std_system_error::constructor_2(
                 this,
                 {
@@ -5838,7 +5839,7 @@ impl std_system_error {
                     __v
                 },
                 LvalueRef::bind(temporary!(
-                    __tmp_36 = std::slice::from_raw_parts(
+                    __tmp_37 = std::slice::from_raw_parts(
                         what,
                         (0..).take_while(|&i| *(what).add(i) != 0).count() + 1
                     )
@@ -5963,9 +5964,9 @@ pub unsafe fn operator_bitor_assign_118(
             },
             a as *mut std__Ios_Fmtflags,
         ) {
-            (__tmp_38, __tmp_37) => {
-                __tmp_37.write(__tmp_38);
-                __tmp_37
+            (__tmp_39, __tmp_38) => {
+                __tmp_38.write(__tmp_39);
+                __tmp_38
             }
         },
     );
@@ -5985,9 +5986,9 @@ pub unsafe fn operator_bitand_assign_119(
             },
             a as *mut std__Ios_Fmtflags,
         ) {
-            (__tmp_40, __tmp_39) => {
-                __tmp_39.write(__tmp_40);
-                __tmp_39
+            (__tmp_41, __tmp_40) => {
+                __tmp_40.write(__tmp_41);
+                __tmp_40
             }
         },
     );
@@ -6044,9 +6045,9 @@ pub unsafe fn operator_bitor_assign_124(
             },
             a as *mut std__Ios_Iostate,
         ) {
-            (__tmp_42, __tmp_41) => {
-                __tmp_41.write(__tmp_42);
-                __tmp_41
+            (__tmp_43, __tmp_42) => {
+                __tmp_42.write(__tmp_43);
+                __tmp_42
             }
         },
     );
@@ -6181,7 +6182,7 @@ impl std___cpp2rust_iostream_category {
     ) {
         let this = this.as_ptr() as *const std___cpp2rust_iostream_category;
         __return.write({
-            let mut __tmp_43 = {
+            let mut __tmp_44 = {
                 if (code) == (std_io_errc_stream as i32) {
                     c"iostream error".as_ptr()
                 } else {
@@ -6189,8 +6190,8 @@ impl std___cpp2rust_iostream_category {
                 }
             };
             std::slice::from_raw_parts(
-                __tmp_43,
-                (0..).take_while(|&i| *(__tmp_43).add(i) != 0).count() + 1,
+                __tmp_44,
+                (0..).take_while(|&i| *(__tmp_44).add(i) != 0).count() + 1,
             )
             .to_vec()
         });
@@ -6750,7 +6751,7 @@ impl std_ios_base {
             }) != 0
             {
                 {
-                    temporary!(__tmp_44: std_error_code = ZeroInitialization::zero_init());
+                    temporary!(__tmp_45: std_error_code = ZeroInitialization::zero_init());
                     ::libcc2rs::throw_unsafe(
                         {
                             let __p: *mut std_ios_base_failure =
@@ -6759,9 +6760,9 @@ impl std_ios_base {
                                 __p,
                                 c"ios_base::iword".as_ptr(),
                                 LvalueRef::bind(temporary!(
-                                    __tmp_44,
+                                    __tmp_45,
                                     std_error_code::constructor_3_1(
-                                        &raw mut __tmp_44,
+                                        &raw mut __tmp_45,
                                         std_io_errc_stream
                                     )
                                 )),
@@ -7242,18 +7243,18 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
     pub unsafe fn snextc(this: LvalueRef<Self>) -> i32 {
         let this = this.as_ptr() as *mut std_basic_streambuf_char__std_char_traits_char__;
         return if {
-            temporary!(__tmp_45: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_46: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_47: i32 = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_45 = std_basic_streambuf_char__std_char_traits_char__::sbumpc(
+                    __tmp_46 = std_basic_streambuf_char__std_char_traits_char__::sbumpc(
                         LvalueRef::bind(this),
                     )
                 );
-                temporary!(__tmp_46 = char_traits_eof_161() as i32);
+                temporary!(__tmp_47 = char_traits_eof_161() as i32);
                 char_traits_eq_int_type_162(
-                    LvalueRef::bind(&mut __tmp_45),
                     LvalueRef::bind(&mut __tmp_46),
+                    LvalueRef::bind(&mut __tmp_47),
                 )
             }
         } {
@@ -7473,10 +7474,10 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
                 LvalueRef::bind(this),
             );
             if {
-                temporary!(__tmp_47: i32 = ZeroInitialization::zero_init());
+                temporary!(__tmp_48: i32 = ZeroInitialization::zero_init());
                 {
-                    temporary!(__tmp_47 = char_traits_eof_161() as i32);
-                    char_traits_eq_int_type_162(LvalueRef::bind(&c), LvalueRef::bind(&mut __tmp_47))
+                    temporary!(__tmp_48 = char_traits_eof_161() as i32);
+                    char_traits_eq_int_type_162(LvalueRef::bind(&c), LvalueRef::bind(&mut __tmp_48))
                 }
             } {
                 break;
@@ -7494,18 +7495,18 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
     unsafe fn uflow(this: LvalueRef<Self>) -> i32 {
         let this = this.as_ptr() as *mut std_basic_streambuf_char__std_char_traits_char__;
         if {
-            temporary!(__tmp_48: i32 = ZeroInitialization::zero_init());
             temporary!(__tmp_49: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_50: i32 = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_48 = std_basic_streambuf_char__std_char_traits_char__::underflow_virtual(
+                    __tmp_49 = std_basic_streambuf_char__std_char_traits_char__::underflow_virtual(
                         LvalueRef::bind(this),
                     )
                 );
-                temporary!(__tmp_49 = char_traits_eof_161() as i32);
+                temporary!(__tmp_50 = char_traits_eof_161() as i32);
                 char_traits_eq_int_type_162(
-                    LvalueRef::bind(&mut __tmp_48),
                     LvalueRef::bind(&mut __tmp_49),
+                    LvalueRef::bind(&mut __tmp_50),
                 )
             }
         } {
@@ -7544,11 +7545,11 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
                 continue 'loop_;
             }
             if {
-                temporary!(__tmp_50: i32 = ZeroInitialization::zero_init());
                 temporary!(__tmp_51: i32 = ZeroInitialization::zero_init());
+                temporary!(__tmp_52: i32 = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_50 =
+                        __tmp_51 =
                             std_basic_streambuf_char__std_char_traits_char__::overflow_virtual(
                                 LvalueRef::bind(this),
                                 char_traits_to_int_type_163(LvalueRef::bind(
@@ -7556,10 +7557,10 @@ impl std_basic_streambuf_char__std_char_traits_char__ {
                                 ),) as i32,
                             )
                     );
-                    temporary!(__tmp_51 = char_traits_eof_161() as i32);
+                    temporary!(__tmp_52 = char_traits_eof_161() as i32);
                     char_traits_eq_int_type_162(
-                        LvalueRef::bind(&mut __tmp_50),
                         LvalueRef::bind(&mut __tmp_51),
+                        LvalueRef::bind(&mut __tmp_52),
                     )
                 }
             } {
@@ -8510,11 +8511,11 @@ impl std_ctype_byname_char_ {
         mut references: usize,
     ) {
         {
-            temporary!(__tmp_52: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_53: Vec<libc::c_char> = ZeroInitialization::zero_init());
             std_ctype_byname_char_::constructor_2(
                 this,
                 LvalueRef::bind(temporary!(
-                    __tmp_52 = std::slice::from_raw_parts(
+                    __tmp_53 = std::slice::from_raw_parts(
                         name,
                         (0..).take_while(|&i| *(name).add(i) != 0).count() + 1
                     )
@@ -8582,11 +8583,11 @@ impl std_ctype_byname_char_ {
             std___cpp2rust_c_locale::constructor_1(0, LvalueRef::bind(&(*this).name_))
         );
         return ({
-            let mut __tmp_53 = { (c as u8) as i32 };
-            if (0..=255).contains(&(__tmp_53)) {
-                ((__tmp_53) as u8).to_ascii_uppercase() as i32
+            let mut __tmp_54 = { (c as u8) as i32 };
+            if (0..=255).contains(&(__tmp_54)) {
+                ((__tmp_54) as u8).to_ascii_uppercase() as i32
             } else {
-                __tmp_53
+                __tmp_54
             }
         }) as libc::c_char;
     }
@@ -8624,9 +8625,9 @@ pub unsafe fn __cpp2rust_widen_180(
     'loop_: while ((*text) as i32) != (('\0' as libc::c_char) as i32) {
         'for_body: {
             {
-                let mut __tmp_54 = { (*text) as libc::c_char };
+                let mut __tmp_55 = { (*text) as libc::c_char };
                 (result).pop();
-                (result).push(__tmp_54);
+                (result).push(__tmp_55);
                 (result).push(0)
             };
         }
@@ -9038,13 +9039,13 @@ impl std_numpunct_byname_char_ {
                 (*this).__base.separator_ =
                     __cpp2rust_character_182(separator, ',' as libc::c_char);
                 {
-                    temporary!(__tmp_55: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_56: Vec<libc::c_char> = ZeroInitialization::zero_init());
                     {
                         (*this).__base.grouping_ = std::mem::replace(
                             &mut (*(temporary!(
-                                __tmp_55,
+                                __tmp_56,
                                 __cpp2rust_grouping_183(
-                                    &raw mut __tmp_55,
+                                    &raw mut __tmp_56,
                                     (libc::nl_langinfo((65538_u32) as i32)).cast_const(),
                                 )
                             ))),
@@ -9101,9 +9102,9 @@ pub unsafe fn __cpp2rust_group_184(
                     }
                 }
                 {
-                    let mut __tmp_56 = { (&(*digits))[(i).wrapping_sub(1_usize)] };
+                    let mut __tmp_57 = { (&(*digits))[(i).wrapping_sub(1_usize)] };
                     (reversed).pop();
-                    (reversed).push(__tmp_56);
+                    (reversed).push(__tmp_57);
                     (reversed).push(0)
                 };
                 count.prefix_inc();
@@ -9112,12 +9113,12 @@ pub unsafe fn __cpp2rust_group_184(
         }
     }
     {
-        temporary!(__tmp_57: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_58: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
         {
             let _first: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____  = basic_string_rbegin_185 ( LvalueRef ::bind ( & mut reversed ) , ) ;
             let _last: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____  = basic_string_rend_186 ( LvalueRef ::bind ( & mut reversed ) , ) ;
-            temporary!(__tmp_57 = CxxAllocator::zero_init());
-            basic_string_construct_187(__return, _first, _last, LvalueRef::bind(&mut __tmp_57))
+            temporary!(__tmp_58 = CxxAllocator::zero_init());
+            basic_string_construct_187(__return, _first, _last, LvalueRef::bind(&mut __tmp_58))
         }
     };
     return;
@@ -9563,19 +9564,19 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         )))
         .as_ptr() as *const std_numpunct_char_;
         return {
-            temporary!(__tmp_58: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_59: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_58,
+                    __tmp_59,
                     if value {
                         std_numpunct_char_::truename(
                             LvalueRef::bind(&raw const (*names)),
-                            &raw mut __tmp_58,
+                            &raw mut __tmp_59,
                         );
                     } else {
                         std_numpunct_char_::falsename(
                             LvalueRef::bind(&raw const (*names)),
-                            &raw mut __tmp_58,
+                            &raw mut __tmp_59,
                         );
                     }
                 );
@@ -9583,7 +9584,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                     out,
                     LvalueRef::bind(stream),
                     fill,
-                    LvalueRef::bind(&mut __tmp_58),
+                    LvalueRef::bind(&mut __tmp_59),
                     0_usize,
                 )
             }
@@ -9770,10 +9771,10 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         'loop_: while ((*text) as i32) != (('\0' as libc::c_char) as i32) {
             'for_body: {
                 {
-                    let mut __tmp_59 =
+                    let mut __tmp_60 =
                         { std_ctype_char_::widen_10(LvalueRef::bind(&raw const (*kinds)), *text) };
                     (result).pop();
-                    (result).push(__tmp_59);
+                    (result).push(__tmp_60);
                     (result).push(0)
                 };
             }
@@ -9831,9 +9832,9 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             ));
         if (has_base) && ((radix) == (16_u32)) {
             {
-                temporary!(__tmp_60: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_61: Vec<libc::c_char> = ZeroInitialization::zero_init());
                 {
-                    prefix = std::mem::replace( &mut ( * (temporary!(__tmp_60, std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::__widen ( &raw mut __tmp_60 , LvalueRef ::bind ( kinds ) , ( * if upper {   c"0X".as_ptr().cast::<[ libc::c_char ; 3] >()   } else {   c"0x".as_ptr().cast::<[ libc::c_char ; 3] >()   } ) .as_ptr() , ) ) ) )  , vec![0]) ;
+                    prefix = std::mem::replace( &mut ( * (temporary!(__tmp_61, std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___::__widen ( &raw mut __tmp_61 , LvalueRef ::bind ( kinds ) , ( * if upper {   c"0X".as_ptr().cast::<[ libc::c_char ; 3] >()   } else {   c"0x".as_ptr().cast::<[ libc::c_char ; 3] >()   } ) .as_ptr() , ) ) ) )  , vec![0]) ;
                 }
             };
         }
@@ -9844,7 +9845,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             __do_while = false;
             let mut digit: u32 = ((value).wrapping_rem(radix as u64)) as u32;
             {
-                let mut __tmp_61 = {
+                let mut __tmp_62 = {
                     std_ctype_char_::widen_10(
                         LvalueRef::bind(&raw const (*kinds)),
                         if (digit) < (10_u32) {
@@ -9860,18 +9861,18 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                     )
                 };
                 (reversed).pop();
-                (reversed).push(__tmp_61);
+                (reversed).push(__tmp_62);
                 (reversed).push(0)
             };
             value = (value).wrapping_div(radix as u64);
         }
         object!(digits, Vec<libc::c_char>, |digits| {
-            temporary!(__tmp_62: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_63: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
                 let _first: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____  = basic_string_rbegin_185 ( LvalueRef ::bind ( & mut reversed ) , ) ;
                 let _last: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____  = basic_string_rend_186 ( LvalueRef ::bind ( & mut reversed ) , ) ;
-                temporary!(__tmp_62 = CxxAllocator::zero_init());
-                basic_string_construct_187(digits, _first, _last, LvalueRef::bind(&mut __tmp_62))
+                temporary!(__tmp_63 = CxxAllocator::zero_init());
+                basic_string_construct_187(digits, _first, _last, LvalueRef::bind(&mut __tmp_63))
             }
         });
         let marks: *const std_numpunct_char_ = (use_facet_107(LvalueRef::bind(
@@ -9880,25 +9881,25 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         )))
         .as_ptr() as *const std_numpunct_char_;
         {
+            temporary!(__tmp_65: Vec<libc::c_char> = ZeroInitialization::zero_init());
             temporary!(__tmp_64: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_63: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
                 digits = std::mem::replace(
-                    &mut (*(temporary!(__tmp_63, {
+                    &mut (*(temporary!(__tmp_64, {
                         let _separator: libc::c_char =
                             std_numpunct_char_::thousands_sep(LvalueRef::bind(&raw const (*marks)));
                         temporary!(
-                            __tmp_64,
+                            __tmp_65,
                             std_numpunct_char_::grouping(
                                 LvalueRef::bind(&raw const (*marks)),
-                                &raw mut __tmp_64,
+                                &raw mut __tmp_65,
                             )
                         );
                         __cpp2rust_group_184(
-                            &raw mut __tmp_63,
+                            &raw mut __tmp_64,
                             LvalueRef::bind(&digits),
                             _separator,
-                            LvalueRef::bind(&mut __tmp_64),
+                            LvalueRef::bind(&mut __tmp_65),
                         )
                     }))),
                     vec![0],
@@ -9907,24 +9908,27 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         };
         if (has_base) && ((radix) == (8_u32)) {
             {
-                temporary!(__tmp_65: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_67: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_66: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
                 {
                     let mut __v: RandomAccessIterator<libc::c_char> =
                         ZeroInitialization::zero_init();
                     {
                         let _self_: *mut Vec<libc::c_char> = &mut digits;
                         temporary!(
-                            __tmp_65,
+                            __tmp_66,
                             Constructor::construct(
-                                &raw mut __tmp_65,
-                                ((&mut (RandomAccessIterator::Vec((digits).as_mut_ptr())))
-                                    .bind_lvalue_const(),)
+                                &raw mut __tmp_66,
+                                ((temporary!(
+                                    __tmp_67 = RandomAccessIterator::Vec((digits).as_mut_ptr())
+                                ))
+                                .bind_lvalue_const(),)
                             )
                         );
                         basic_string_insert_189(
                             &raw mut __v,
                             LvalueRef::bind(_self_),
-                            ParameterObject::bind(&mut __tmp_65),
+                            ParameterObject::bind(&mut __tmp_66),
                             std_ctype_char_::widen_10(
                                 LvalueRef::bind(&raw const (*kinds)),
                                 '0' as libc::c_char,
@@ -9935,10 +9939,10 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             };
         }
         return {
-            temporary!(__tmp_66: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_68: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_66 = {
+                    __tmp_68 = {
                         let mut __s = (prefix).clone();
                         __s.append_chars((digits).chars());
                         __s
@@ -9949,7 +9953,7 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                     out,
                     LvalueRef::bind(stream),
                     fill,
-                    LvalueRef::bind(&mut __tmp_66),
+                    LvalueRef::bind(&mut __tmp_68),
                     _prefix,
                 )
             }
@@ -10061,13 +10065,13 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             )
         };
         object!(text, CxxVector<libc::c_char>, |text| {
-            temporary!(__tmp_67: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_69: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_67 = CxxAllocator::zero_init());
+                temporary!(__tmp_69 = CxxAllocator::zero_init());
                 throwing_vector_construct_190(
                     text,
                     (size as usize).wrapping_add(1_usize),
-                    LvalueRef::bind(&mut __tmp_67),
+                    LvalueRef::bind(&mut __tmp_69),
                 )
             }
         });
@@ -10100,14 +10104,14 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             || (((*(text).element(0_usize)) as i32) == (('+' as libc::c_char) as i32))
         {
             {
-                let mut __tmp_68 = {
+                let mut __tmp_70 = {
                     std_ctype_char_::widen_10(
                         LvalueRef::bind(&raw const (*kinds)),
                         *(text).element(next),
                     )
                 };
                 (result).pop();
-                (result).push(__tmp_68);
+                (result).push(__tmp_70);
                 (result).push(0)
             };
             next.prefix_inc();
@@ -10121,25 +10125,25 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                     == (('X' as libc::c_char) as i32)))
         {
             {
-                let mut __tmp_69 = {
+                let mut __tmp_71 = {
                     std_ctype_char_::widen_10(
                         LvalueRef::bind(&raw const (*kinds)),
                         *(text).element(next),
                     )
                 };
                 (result).pop();
-                (result).push(__tmp_69);
+                (result).push(__tmp_71);
                 (result).push(0)
             };
             {
-                let mut __tmp_70 = {
+                let mut __tmp_72 = {
                     std_ctype_char_::widen_10(
                         LvalueRef::bind(&raw const (*kinds)),
                         *(text).element((next).wrapping_add(1_usize)),
                     )
                 };
                 (result).pop();
-                (result).push(__tmp_70);
+                (result).push(__tmp_72);
                 (result).push(0)
             };
             next = (next).wrapping_add(2_usize);
@@ -10157,44 +10161,44 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             && (((*(text).element(next)) as i32) <= (('9' as libc::c_char) as i32))
         {
             {
-                let mut __tmp_71 = {
+                let mut __tmp_73 = {
                     std_ctype_char_::widen_10(
                         LvalueRef::bind(&raw const (*kinds)),
                         *(text).element(next),
                     )
                 };
                 (digits).pop();
-                (digits).push(__tmp_71);
+                (digits).push(__tmp_73);
                 (digits).push(0)
             };
             next.prefix_inc();
         }
         {
-            temporary!(__tmp_73: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_72: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_75: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_74: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
                 (result).append_chars(
                     (*temporary!(
-                        __tmp_72,
+                        __tmp_74,
                         if is_hex {
-                            (&raw mut __tmp_72).write((digits).clone());
+                            (&raw mut __tmp_74).write((digits).clone());
                         } else {
                             {
                                 let _separator: libc::c_char = std_numpunct_char_::thousands_sep(
                                     LvalueRef::bind(&raw const (*marks)),
                                 );
                                 temporary!(
-                                    __tmp_73,
+                                    __tmp_75,
                                     std_numpunct_char_::grouping(
                                         LvalueRef::bind(&raw const (*marks)),
-                                        &raw mut __tmp_73,
+                                        &raw mut __tmp_75,
                                     )
                                 );
                                 __cpp2rust_group_184(
-                                    &raw mut __tmp_72,
+                                    &raw mut __tmp_74,
                                     LvalueRef::bind(&digits),
                                     _separator,
-                                    LvalueRef::bind(&mut __tmp_73),
+                                    LvalueRef::bind(&mut __tmp_75),
                                 )
                             };
                         }
@@ -10211,10 +10215,10 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             && (((*(text).element(next)) as i32) != (('P' as libc::c_char) as i32))
         {
             {
-                let mut __tmp_74 =
+                let mut __tmp_76 =
                     { std_numpunct_char_::decimal_point(LvalueRef::bind(&raw const (*marks))) };
                 (result).pop();
-                (result).push(__tmp_74);
+                (result).push(__tmp_76);
                 (result).push(0)
             };
             next.prefix_inc();
@@ -10222,14 +10226,14 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         'loop_: while (next) < (end) {
             'for_body: {
                 {
-                    let mut __tmp_75 = {
+                    let mut __tmp_77 = {
                         std_ctype_char_::widen_10(
                             LvalueRef::bind(&raw const (*kinds)),
                             *(text).element(next),
                         )
                     };
                     (result).pop();
-                    (result).push(__tmp_75);
+                    (result).push(__tmp_77);
                     (result).push(0)
                 };
             }
@@ -10348,13 +10352,13 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             )
         };
         object!(text, CxxVector<libc::c_char>, |text| {
-            temporary!(__tmp_76: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_78: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_76 = CxxAllocator::zero_init());
+                temporary!(__tmp_78 = CxxAllocator::zero_init());
                 throwing_vector_construct_190(
                     text,
                     (size as usize).wrapping_add(1_usize),
-                    LvalueRef::bind(&mut __tmp_76),
+                    LvalueRef::bind(&mut __tmp_78),
                 )
             }
         });
@@ -10386,14 +10390,14 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             || (((*(text).element(0_usize)) as i32) == (('+' as libc::c_char) as i32))
         {
             {
-                let mut __tmp_77 = {
+                let mut __tmp_79 = {
                     std_ctype_char_::widen_10(
                         LvalueRef::bind(&raw const (*kinds)),
                         *(text).element(next),
                     )
                 };
                 (result).pop();
-                (result).push(__tmp_77);
+                (result).push(__tmp_79);
                 (result).push(0)
             };
             next.prefix_inc();
@@ -10407,25 +10411,25 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
                     == (('X' as libc::c_char) as i32)))
         {
             {
-                let mut __tmp_78 = {
+                let mut __tmp_80 = {
                     std_ctype_char_::widen_10(
                         LvalueRef::bind(&raw const (*kinds)),
                         *(text).element(next),
                     )
                 };
                 (result).pop();
-                (result).push(__tmp_78);
+                (result).push(__tmp_80);
                 (result).push(0)
             };
             {
-                let mut __tmp_79 = {
+                let mut __tmp_81 = {
                     std_ctype_char_::widen_10(
                         LvalueRef::bind(&raw const (*kinds)),
                         *(text).element((next).wrapping_add(1_usize)),
                     )
                 };
                 (result).pop();
-                (result).push(__tmp_79);
+                (result).push(__tmp_81);
                 (result).push(0)
             };
             next = (next).wrapping_add(2_usize);
@@ -10443,44 +10447,44 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             && (((*(text).element(next)) as i32) <= (('9' as libc::c_char) as i32))
         {
             {
-                let mut __tmp_80 = {
+                let mut __tmp_82 = {
                     std_ctype_char_::widen_10(
                         LvalueRef::bind(&raw const (*kinds)),
                         *(text).element(next),
                     )
                 };
                 (digits).pop();
-                (digits).push(__tmp_80);
+                (digits).push(__tmp_82);
                 (digits).push(0)
             };
             next.prefix_inc();
         }
         {
-            temporary!(__tmp_82: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_81: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_84: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_83: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
                 (result).append_chars(
                     (*temporary!(
-                        __tmp_81,
+                        __tmp_83,
                         if is_hex {
-                            (&raw mut __tmp_81).write((digits).clone());
+                            (&raw mut __tmp_83).write((digits).clone());
                         } else {
                             {
                                 let _separator: libc::c_char = std_numpunct_char_::thousands_sep(
                                     LvalueRef::bind(&raw const (*marks)),
                                 );
                                 temporary!(
-                                    __tmp_82,
+                                    __tmp_84,
                                     std_numpunct_char_::grouping(
                                         LvalueRef::bind(&raw const (*marks)),
-                                        &raw mut __tmp_82,
+                                        &raw mut __tmp_84,
                                     )
                                 );
                                 __cpp2rust_group_184(
-                                    &raw mut __tmp_81,
+                                    &raw mut __tmp_83,
                                     LvalueRef::bind(&digits),
                                     _separator,
-                                    LvalueRef::bind(&mut __tmp_82),
+                                    LvalueRef::bind(&mut __tmp_84),
                                 )
                             };
                         }
@@ -10497,10 +10501,10 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
             && (((*(text).element(next)) as i32) != (('P' as libc::c_char) as i32))
         {
             {
-                let mut __tmp_83 =
+                let mut __tmp_85 =
                     { std_numpunct_char_::decimal_point(LvalueRef::bind(&raw const (*marks))) };
                 (result).pop();
-                (result).push(__tmp_83);
+                (result).push(__tmp_85);
                 (result).push(0)
             };
             next.prefix_inc();
@@ -10508,14 +10512,14 @@ impl std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ {
         'loop_: while (next) < (end) {
             'for_body: {
                 {
-                    let mut __tmp_84 = {
+                    let mut __tmp_86 = {
                         std_ctype_char_::widen_10(
                             LvalueRef::bind(&raw const (*kinds)),
                             *(text).element(next),
                         )
                     };
                     (result).pop();
-                    (result).push(__tmp_84);
+                    (result).push(__tmp_86);
                     (result).push(0)
                 };
             }
@@ -10621,7 +10625,7 @@ impl std_basic_ios_char__std_char_traits_char__ {
             != ((0 as std__Ios_Iostate) as i32)
         {
             {
-                temporary!(__tmp_85: std_error_code = ZeroInitialization::zero_init());
+                temporary!(__tmp_87: std_error_code = ZeroInitialization::zero_init());
                 ::libcc2rs::throw_unsafe(
                     {
                         let __p: *mut std_ios_base_failure =
@@ -10630,7 +10634,7 @@ impl std_basic_ios_char__std_char_traits_char__ {
                             __p,
                             c"basic_ios::clear".as_ptr(),
                             LvalueRef::bind(temporary!(
-                                __tmp_85 = make_error_code_110(std_io_errc_stream,)
+                                __tmp_87 = make_error_code_110(std_io_errc_stream,)
                             )),
                         );
                         __p
@@ -11220,14 +11224,14 @@ impl std_basic_ostream_char__std_char_traits_char__ {
         'loop_: while (n) > (0_isize) {
             'for_body: {
                 if {
-                    temporary!(__tmp_86: i32 = ZeroInitialization::zero_init());
-                    temporary!(__tmp_87: i32 = ZeroInitialization::zero_init());
+                    temporary!(__tmp_88: i32 = ZeroInitialization::zero_init());
+                    temporary!(__tmp_89: i32 = ZeroInitialization::zero_init());
                     {
-                        temporary!(__tmp_86 = std_basic_streambuf_char__std_char_traits_char__::sputc ( LvalueRef::bind(&raw mut ( * std_basic_ios_char__std_char_traits_char__::rdbuf_16 ( LvalueRef::bind(&raw const ( * ( * this ) . __vbase_ptr ) ) , ) ) ) , fill , ) );
-                        temporary!(__tmp_87 = char_traits_eof_161() as i32);
+                        temporary!(__tmp_88 = std_basic_streambuf_char__std_char_traits_char__::sputc ( LvalueRef::bind(&raw mut ( * std_basic_ios_char__std_char_traits_char__::rdbuf_16 ( LvalueRef::bind(&raw const ( * ( * this ) . __vbase_ptr ) ) , ) ) ) , fill , ) );
+                        temporary!(__tmp_89 = char_traits_eof_161() as i32);
                         char_traits_eq_int_type_162(
-                            LvalueRef::bind(&mut __tmp_86),
-                            LvalueRef::bind(&mut __tmp_87),
+                            LvalueRef::bind(&mut __tmp_88),
+                            LvalueRef::bind(&mut __tmp_89),
                         )
                     }
                 } {
@@ -11257,10 +11261,10 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                     )
                 );
                 if {
-                    temporary!(__tmp_88: std_ostreambuf_iterator_char__std_char_traits_char__ = ZeroInitialization::zero_init());
+                    temporary!(__tmp_90: std_ostreambuf_iterator_char__std_char_traits_char__ = ZeroInitialization::zero_init());
                     std_ostreambuf_iterator_char__std_char_traits_char__::failed(LvalueRef::bind(
                         &(*(temporary!(
-                            __tmp_88 = {
+                            __tmp_90 = {
                                 let __object = &raw const ( * ((use_facet_106 ( LvalueRef ::bind (  (std_ios_base::_M_getloc ( LvalueRef::bind(&raw const ( * ( * this ) . __vbase_ptr ) . __base ) , ) ).as_ptr() as *const std_locale   ) , ) ).as_ptr() as *const std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ ) ) ;
                                 let _stream: *mut std_ios_base = &mut (*(*this).__vbase_ptr).__base;
                                 let _fill: libc::c_char =
@@ -11312,10 +11316,10 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                     )
                 );
                 if {
-                    temporary!(__tmp_89: std_ostreambuf_iterator_char__std_char_traits_char__ = ZeroInitialization::zero_init());
+                    temporary!(__tmp_91: std_ostreambuf_iterator_char__std_char_traits_char__ = ZeroInitialization::zero_init());
                     std_ostreambuf_iterator_char__std_char_traits_char__::failed(LvalueRef::bind(
                         &(*(temporary!(
-                            __tmp_89 = {
+                            __tmp_91 = {
                                 let __object = &raw const ( * ((use_facet_106 ( LvalueRef ::bind (  (std_ios_base::_M_getloc ( LvalueRef::bind(&raw const ( * ( * this ) . __vbase_ptr ) . __base ) , ) ).as_ptr() as *const std_locale   ) , ) ).as_ptr() as *const std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ ) ) ;
                                 let _stream: *mut std_ios_base = &mut (*(*this).__vbase_ptr).__base;
                                 let _fill: libc::c_char =
@@ -11367,10 +11371,10 @@ impl std_basic_ostream_char__std_char_traits_char__ {
                     )
                 );
                 if {
-                    temporary!(__tmp_90: std_ostreambuf_iterator_char__std_char_traits_char__ = ZeroInitialization::zero_init());
+                    temporary!(__tmp_92: std_ostreambuf_iterator_char__std_char_traits_char__ = ZeroInitialization::zero_init());
                     std_ostreambuf_iterator_char__std_char_traits_char__::failed(LvalueRef::bind(
                         &(*(temporary!(
-                            __tmp_90 = {
+                            __tmp_92 = {
                                 let __object = &raw const ( * ((use_facet_106 ( LvalueRef ::bind (  (std_ios_base::_M_getloc ( LvalueRef::bind(&raw const ( * ( * this ) . __vbase_ptr ) . __base ) , ) ).as_ptr() as *const std_locale   ) , ) ).as_ptr() as *const std_num_put_char__std_ostreambuf_iterator_char__std_char_traits_char___ ) ) ;
                                 let _stream: *mut std_ios_base = &mut (*(*this).__vbase_ptr).__base;
                                 let _fill: libc::c_char =
@@ -11700,10 +11704,10 @@ impl std_basic_istream_char__std_char_traits_char__ {
     }
     pub unsafe fn __is_end(mut c: i32) -> bool {
         return {
-            temporary!(__tmp_91: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_93: i32 = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_91 = char_traits_eof_161() as i32);
-                char_traits_eq_int_type_162(LvalueRef::bind(&c), LvalueRef::bind(&mut __tmp_91))
+                temporary!(__tmp_93 = char_traits_eof_161() as i32);
+                char_traits_eq_int_type_162(LvalueRef::bind(&c), LvalueRef::bind(&mut __tmp_93))
             }
         };
     }
@@ -12185,22 +12189,22 @@ pub unsafe fn operator_shl_199(
     let os = os.as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__;
     let set = set.as_ptr() as *const std_bitset_4_;
     let facet: *const std_ctype_char_ = {
-        temporary!(__tmp_92: std_locale = ZeroInitialization::zero_init());
+        temporary!(__tmp_94: std_locale = ZeroInitialization::zero_init());
         ({
             temporary!(
-                __tmp_92,
+                __tmp_94,
                 std_ios_base::getloc(
                     LvalueRef::bind(&raw const (*(*os).__vbase_ptr).__base),
-                    &raw mut __tmp_92,
+                    &raw mut __tmp_94,
                 )
             );
-            use_facet_108(LvalueRef::bind(&mut __tmp_92))
+            use_facet_108(LvalueRef::bind(&mut __tmp_94))
         })
         .as_ptr() as *const std_ctype_char_
     };
     return LvalueRef::bind({
-        temporary!(__tmp_93: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        & mut ( * ((  { let _out: *mut std_basic_ostream_char__std_char_traits_char__  = os ; temporary!(__tmp_93,   { let __object = &raw const ( * set ) ; let _zero: libc::c_char  = std_ctype_char_::widen_10 ( LvalueRef::bind(&raw const ( * facet ) ) ,   '0' as libc::c_char   , ) ; let _one: libc::c_char  = std_ctype_char_::widen_10 ( LvalueRef::bind(&raw const ( * facet ) ) ,   '1' as libc::c_char   , ) ; std_bitset_4_::to_string_30_char_struct_std_char_traits_char__class_std_allocator_char_ ( LvalueRef::bind(__object) , &raw mut __tmp_93 , _zero , _one , ) }   ); operator_shl_194 ( LvalueRef ::bind ( _out ) , LvalueRef ::bind ( & mut __tmp_93 ) , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) )
+        temporary!(__tmp_95: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        & mut ( * ((  { let _out: *mut std_basic_ostream_char__std_char_traits_char__  = os ; temporary!(__tmp_95,   { let __object = &raw const ( * set ) ; let _zero: libc::c_char  = std_ctype_char_::widen_10 ( LvalueRef::bind(&raw const ( * facet ) ) ,   '0' as libc::c_char   , ) ; let _one: libc::c_char  = std_ctype_char_::widen_10 ( LvalueRef::bind(&raw const ( * facet ) ) ,   '1' as libc::c_char   , ) ; std_bitset_4_::to_string_30_char_struct_std_char_traits_char__class_std_allocator_char_ ( LvalueRef::bind(__object) , &raw mut __tmp_95 , _zero , _one , ) }   ); operator_shl_194 ( LvalueRef ::bind ( _out ) , LvalueRef ::bind ( & mut __tmp_95 ) , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) )
     });
 }
 pub unsafe fn operator_shr_200(
@@ -12233,12 +12237,12 @@ pub unsafe fn operator_shr_200(
                     )),
                 ));
             if {
-                temporary!(__tmp_94: i32 = ZeroInitialization::zero_init());
+                temporary!(__tmp_96: i32 = ZeroInitialization::zero_init());
                 {
-                    temporary!(__tmp_94 = char_traits_eof_161() as i32);
+                    temporary!(__tmp_96 = char_traits_eof_161() as i32);
                     char_traits_eq_int_type_162(
                         LvalueRef::bind(&next),
-                        LvalueRef::bind(&mut __tmp_94),
+                        LvalueRef::bind(&mut __tmp_96),
                     )
                 }
             } {
@@ -12611,7 +12615,7 @@ swap((& mut ( * this ) . equal_ ).bind_lvalue(), (& mut ( * other ) . equal_ ).b
 } else { { let mut position : std___cpp2rust_hash_iterator_std_unique_ptr_int__std_default_delete_int____true_ = std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::begin_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_95: std___cpp2rust_hash_iterator_std_unique_ptr_int__std_default_delete_int____true_ = ZeroInitialization::zero_init());! (   { let _a: *const std___cpp2rust_hash_iterator_std_unique_ptr_int__std_default_delete_int____true_  = & position ; temporary!(__tmp_95 = std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::end_24 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_eq_204 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_95 ) , ) }   ) } { 'for_body: { { let mut __v: (std___cpp2rust_hash_iterator_std_unique_ptr_int__std_default_delete_int____true_, bool)  = ZeroInitialization::zero_init();   { let __object = this ; let _node: *mut std___cpp2rust_hash_node_std_unique_ptr_int__std_default_delete_int___  = std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::__new_83_class_std_unique_ptr_int_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * (&raw const ( * ((std___cpp2rust_hash_iterator_std_unique_ptr_int__std_default_delete_int____true_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *const std_unique_ptr_int__std_default_delete_int__ ) )  as *mut std_unique_ptr_int__std_default_delete_int__) ) ) , ) ; std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::__insert_node ( LvalueRef::bind(__object) , &raw mut __v , _node , ) }   ;
+'loop_: while { temporary!(__tmp_97: std___cpp2rust_hash_iterator_std_unique_ptr_int__std_default_delete_int____true_ = ZeroInitialization::zero_init());! (   { let _a: *const std___cpp2rust_hash_iterator_std_unique_ptr_int__std_default_delete_int____true_  = & position ; temporary!(__tmp_97 = std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::end_24 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_eq_204 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_97 ) , ) }   ) } { 'for_body: { { let mut __v: (std___cpp2rust_hash_iterator_std_unique_ptr_int__std_default_delete_int____true_, bool)  = ZeroInitialization::zero_init();   { let __object = this ; let _node: *mut std___cpp2rust_hash_node_std_unique_ptr_int__std_default_delete_int___  = std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::__new_83_class_std_unique_ptr_int_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * (&raw const ( * ((std___cpp2rust_hash_iterator_std_unique_ptr_int__std_default_delete_int____true_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *const std_unique_ptr_int__std_default_delete_int__ ) )  as *mut std_unique_ptr_int__std_default_delete_int__) ) ) , ) ; std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::__insert_node ( LvalueRef::bind(__object) , &raw mut __v , _node , ) }   ;
 } ;
 } std___cpp2rust_hash_iterator_std_unique_ptr_int__std_default_delete_int____true_ :: operator_inc_6 ( LvalueRef::bind(&raw mut position ) , ) ;
 } } std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::clear ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
@@ -13342,7 +13346,7 @@ impl std___cpp2rust_bind_std___cpp2rust_deduced__long__ptr__int__int__int___std_
 } unsafe fn __call_4_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__long__ptr__int__int__int___class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__int__Member_ptr__void__const__struct_std___cpp2rust_placeholder_1_____struct_std___cpp2rust_placeholder_2___struct_std___cpp2rust_placeholder_2____0_1_2_struct_Member_int ( self_: LvalueRef<std___cpp2rust_bind_std___cpp2rust_deduced__long__ptr__int__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__Member_ptr____const__std___cpp2rust_placeholder_1____std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_2__ >, mut _a1 : std___cpp2rust_indices_0__1__2_ , args_2: RvalueRef<Member >, args_3: RvalueRef<i32 >, ) -> i64 { let self_ =  self_.as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__long__ptr__int__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__Member_ptr____const__std___cpp2rust_placeholder_1____std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_2__  ; let args_2 =  args_2.as_ptr() as *mut Member  ; let args_3 =  args_3.as_ptr() as *mut i32  ; let bound : *mut std_tuple_std___cpp2rust_bind_std___cpp2rust_deduced__int__Member_ptr____const__std___cpp2rust_placeholder_1____std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_2__ = & mut ( * self_ ) . bound_ ;
 ;
 ;
-{ return { temporary!(__tmp_96: i32 = ZeroInitialization::zero_init());  { temporary!(__tmp_96 = std___cpp2rust_bound_std___cpp2rust_bind_std___cpp2rust_deduced__int__Member_ptr____const__std___cpp2rust_placeholder_1____void_::get_1_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__int__Member_ptr__void__const__struct_std___cpp2rust_placeholder_1____struct_Member_int ( LvalueRef ::bind (  (get_54 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__int__Member_ptr____const__std___cpp2rust_placeholder_1__   ) , RvalueRef ::bind ( args_2 ) , RvalueRef ::bind ( args_3 ) , ) ); let _args_2: *mut i32  =  (std___cpp2rust_bound_std___cpp2rust_placeholder_2___void_::get_1_struct_std___cpp2rust_placeholder_2__struct_Member_int ( LvalueRef ::bind (  (get_55 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_2_   ) , RvalueRef ::bind ( args_2 ) , RvalueRef ::bind ( args_3 ) , ) ).as_ptr() as *mut i32   ; let _args_3: *mut i32  =  (std___cpp2rust_bound_std___cpp2rust_placeholder_2___void_::get_1_struct_std___cpp2rust_placeholder_2__struct_Member_int ( LvalueRef ::bind (  (get_56 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_2_   ) , RvalueRef ::bind ( args_2 ) , RvalueRef ::bind ( args_3 ) , ) ).as_ptr() as *mut i32   ; __invoke_17 ( LvalueRef ::bind ( & mut ( ( * self_ ) . f_ ) ) , RvalueRef ::bind ( & mut __tmp_96 ) , RvalueRef ::bind ( _args_2 ) , RvalueRef ::bind ( _args_3 ) , ) }   } ;
+{ return { temporary!(__tmp_98: i32 = ZeroInitialization::zero_init());  { temporary!(__tmp_98 = std___cpp2rust_bound_std___cpp2rust_bind_std___cpp2rust_deduced__int__Member_ptr____const__std___cpp2rust_placeholder_1____void_::get_1_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__int__Member_ptr__void__const__struct_std___cpp2rust_placeholder_1____struct_Member_int ( LvalueRef ::bind (  (get_54 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_bind_std___cpp2rust_deduced__int__Member_ptr____const__std___cpp2rust_placeholder_1__   ) , RvalueRef ::bind ( args_2 ) , RvalueRef ::bind ( args_3 ) , ) ); let _args_2: *mut i32  =  (std___cpp2rust_bound_std___cpp2rust_placeholder_2___void_::get_1_struct_std___cpp2rust_placeholder_2__struct_Member_int ( LvalueRef ::bind (  (get_55 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_2_   ) , RvalueRef ::bind ( args_2 ) , RvalueRef ::bind ( args_3 ) , ) ).as_ptr() as *mut i32   ; let _args_3: *mut i32  =  (std___cpp2rust_bound_std___cpp2rust_placeholder_2___void_::get_1_struct_std___cpp2rust_placeholder_2__struct_Member_int ( LvalueRef ::bind (  (get_56 ( LvalueRef ::bind ( bound ) , ) ).as_ptr() as *mut std___cpp2rust_placeholder_2_   ) , RvalueRef ::bind ( args_2 ) , RvalueRef ::bind ( args_3 ) , ) ).as_ptr() as *mut i32   ; __invoke_17 ( LvalueRef ::bind ( & mut ( ( * self_ ) . f_ ) ) , RvalueRef ::bind ( & mut __tmp_98 ) , RvalueRef ::bind ( _args_2 ) , RvalueRef ::bind ( _args_3 ) , ) }   } ;
 } panic!("ub: non-void function does not return a value") } }
 pub unsafe fn __cpp2rust_nth_argument_208(
     arg: RvalueRef<i32>,
@@ -14546,9 +14550,9 @@ impl std___unique_ptr_hash_int__std_default_delete_int___int_ptr__true_ {
             as *const std___unique_ptr_hash_int__std_default_delete_int___int_ptr__true_;
         let p = p.as_ptr() as *const std_unique_ptr_int__std_default_delete_int__;
         return {
-            temporary!(__tmp_97: std_hash_int_ptr_ = ZeroInitialization::zero_init());
+            temporary!(__tmp_99: std_hash_int_ptr_ = ZeroInitialization::zero_init());
             std_hash_int_ptr_::operator_call(
-                LvalueRef::bind(&(*(temporary!(__tmp_97 = <std_hash_int_ptr_>::default())))),
+                LvalueRef::bind(&(*(temporary!(__tmp_99 = <std_hash_int_ptr_>::default())))),
                 std_unique_ptr_int__std_default_delete_int__::get(LvalueRef::bind(&raw const (*p))),
             )
         };
@@ -15207,12 +15211,12 @@ pub unsafe fn __allocate_shared_array_240(
     let allocator = allocator.as_ptr() as *const CxxAllocator<i32>;
     let args = args.as_ptr() as *const i32;
     let mut block: *mut std___allocated_block_int__std_allocator_int___std___value_initialize_ = {
-        temporary!(__tmp_98: CxxAllocator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_100: CxxAllocator<i32> = ZeroInitialization::zero_init());
         {
             let __p: *mut std___allocated_block_int__std_allocator_int___std___value_initialize_  = Box::leak(Box::new(<std___allocated_block_int__std_allocator_int___std___value_initialize_ >::zero_init()));
             std___allocated_block_int__std_allocator_int___std___value_initialize_::constructor_1_1(
                 __p,
-                LvalueRef::bind(temporary!(__tmp_98 = Default::default())),
+                LvalueRef::bind(temporary!(__tmp_100 = Default::default())),
                 size,
                 LvalueRef::bind(args),
             );
@@ -15237,7 +15241,7 @@ pub unsafe fn __allocate_shared_array_241(
 ) {
     let allocator = allocator.as_ptr() as *const CxxAllocator<()>;
     let args = args.as_ptr() as *const Vec<libc::c_char>;
-    let mut block : *mut std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____std___value_initialize_ = { temporary!(__tmp_99: CxxAllocator<Vec<libc::c_char>> = ZeroInitialization::zero_init());{ let __p: *mut std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____std___value_initialize_  = Box::leak(Box::new(<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____std___value_initialize_ >::zero_init())); std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____std___value_initialize_::constructor_1_1(__p, LvalueRef::bind(temporary!(__tmp_99 = Default::default() ) ), size , LvalueRef::bind(args )) ;
+    let mut block : *mut std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____std___value_initialize_ = { temporary!(__tmp_101: CxxAllocator<Vec<libc::c_char>> = ZeroInitialization::zero_init());{ let __p: *mut std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____std___value_initialize_  = Box::leak(Box::new(<std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____std___value_initialize_ >::zero_init())); std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____std___value_initialize_::constructor_1_1(__p, LvalueRef::bind(temporary!(__tmp_101 = Default::default() ) ), size , LvalueRef::bind(args )) ;
 __p } } ;
     std_shared_ptr_std_basic_string_char__std_char_traits_char___std_allocator_char__arr2arr_::constructor_17(__return, TrueType , std___allocated_block_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char_____std___value_initialize_::get ( LvalueRef::bind(&raw const ( * ( block ) .cast_const() ) ) , ) ,  base_ptr!(block , __base) as *mut std___control_block   ) ;
     return;
@@ -15248,12 +15252,12 @@ pub unsafe fn make_shared_242(
 ) {
     let value = value.as_ptr() as *const Vec<libc::c_char>;
     {
-        temporary!(__tmp_100: CxxAllocator<()> = ZeroInitialization::zero_init());
+        temporary!(__tmp_102: CxxAllocator<()> = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_100 = CxxAllocator::zero_init());
+            temporary!(__tmp_102 = CxxAllocator::zero_init());
             __allocate_shared_array_241(
                 __return,
-                LvalueRef::bind(&mut __tmp_100),
+                LvalueRef::bind(&mut __tmp_102),
                 2 as usize,
                 LvalueRef::bind(value),
             )
@@ -15614,10 +15618,10 @@ impl std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
             return char_traits_eof_161() as i32;
         }
         if {
-            temporary!(__tmp_101: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_103: i32 = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_101 = char_traits_eof_161() as i32);
-                char_traits_eq_int_type_162(LvalueRef::bind(&c), LvalueRef::bind(&mut __tmp_101))
+                temporary!(__tmp_103 = char_traits_eof_161() as i32);
+                char_traits_eq_int_type_162(LvalueRef::bind(&c), LvalueRef::bind(&mut __tmp_103))
             }
         } {
             std_basic_streambuf_char__std_char_traits_char__::gbump(
@@ -15627,13 +15631,13 @@ impl std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
             return char_traits_not_eof_245(LvalueRef::bind(&c)) as i32;
         }
         let mut same: bool = {
-            temporary!(__tmp_102: libc::c_char = ZeroInitialization::zero_init());
+            temporary!(__tmp_104: libc::c_char = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_102 = char_traits_to_char_type_165(LvalueRef::bind(&c),) as libc::c_char
+                    __tmp_104 = char_traits_to_char_type_165(LvalueRef::bind(&c),) as libc::c_char
                 );
                 char_traits_eq_197(
-                    LvalueRef::bind(&mut __tmp_102),
+                    LvalueRef::bind(&mut __tmp_104),
                     LvalueRef::bind(
                         &(*std_basic_streambuf_char__std_char_traits_char__::gptr(
                             LvalueRef::bind(&raw const (*this).__base),
@@ -15672,10 +15676,10 @@ impl std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
             return char_traits_eof_161() as i32;
         }
         if {
-            temporary!(__tmp_103: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_105: i32 = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_103 = char_traits_eof_161() as i32);
-                char_traits_eq_int_type_162(LvalueRef::bind(&c), LvalueRef::bind(&mut __tmp_103))
+                temporary!(__tmp_105 = char_traits_eof_161() as i32);
+                char_traits_eq_int_type_162(LvalueRef::bind(&c), LvalueRef::bind(&mut __tmp_105))
             }
         } {
             return char_traits_not_eof_245(LvalueRef::bind(&c)) as i32;
@@ -15721,10 +15725,10 @@ impl std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__ {
             };
             if !(((*this).buffer_).is_null()) {
                 {
-                    temporary!(__tmp_104: *mut libc::c_char = ZeroInitialization::zero_init());
+                    temporary!(__tmp_106: *mut libc::c_char = ZeroInitialization::zero_init());
                     CxxVector::assign_iterators(
                         (&mut (*this).data_).bind_lvalue(),
-                        (temporary!(__tmp_104 = (*this).buffer_)).bind_parameter_object(),
+                        (temporary!(__tmp_106 = (*this).buffer_)).bind_parameter_object(),
                         (&mut ((*this).buffer_.offset(((*this).size_) as isize)))
                             .bind_parameter_object(),
                     )
@@ -16046,13 +16050,13 @@ __v } ;
         let this = this.as_ptr()
             as *mut std_basic_stringbuf_char__std_char_traits_char___std_allocator_char__;
         object!(data, CxxVector<libc::c_char>, |data| {
-            temporary!(__tmp_105: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_107: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_105 = CxxAllocator::zero_init());
+                temporary!(__tmp_107 = CxxAllocator::zero_init());
                 throwing_vector_construct_190(
                     data,
                     if (n) < (1_usize) { 1_usize } else { n },
-                    LvalueRef::bind(&mut __tmp_105),
+                    LvalueRef::bind(&mut __tmp_107),
                 )
             }
         });
@@ -16339,7 +16343,7 @@ impl Destructible for std_basic_stringstream_char__std_char_traits_char___std_al
 #[derive(TypeTraits, CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
 pub struct std_unordered_set_std_unique_ptr_int__std_default_delete_int____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int____ { pub __base : std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_ , }
-impl std_unordered_set_std_unique_ptr_int__std_default_delete_int____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int____ { pub unsafe fn constructor_1(this: *mut Self, ) { { temporary!(__tmp_106: std_hash_std_unique_ptr_int__std_default_delete_int___ = ZeroInitialization::zero_init());temporary!(__tmp_107: std_equal_to_std_unique_ptr_int__std_default_delete_int___ = ZeroInitialization::zero_init());temporary!(__tmp_108: CxxAllocator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::constructor_1(&raw mut (*this).__base, 0_usize , LvalueRef::bind(temporary!(__tmp_106 = <std_hash_std_unique_ptr_int__std_default_delete_int___ >::default() ) ), LvalueRef::bind(temporary!(__tmp_107 = <std_equal_to_std_unique_ptr_int__std_default_delete_int___ >::default() ) ), LvalueRef::bind(temporary!(__tmp_108 = CxxAllocator::zero_init() ) )) } ;
+impl std_unordered_set_std_unique_ptr_int__std_default_delete_int____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int____ { pub unsafe fn constructor_1(this: *mut Self, ) { { temporary!(__tmp_108: std_hash_std_unique_ptr_int__std_default_delete_int___ = ZeroInitialization::zero_init());temporary!(__tmp_109: std_equal_to_std_unique_ptr_int__std_default_delete_int___ = ZeroInitialization::zero_init());temporary!(__tmp_110: CxxAllocator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::constructor_1(&raw mut (*this).__base, 0_usize , LvalueRef::bind(temporary!(__tmp_108 = <std_hash_std_unique_ptr_int__std_default_delete_int___ >::default() ) ), LvalueRef::bind(temporary!(__tmp_109 = <std_equal_to_std_unique_ptr_int__std_default_delete_int___ >::default() ) ), LvalueRef::bind(temporary!(__tmp_110 = CxxAllocator::zero_init() ) )) } ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
  } }); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_unordered_set_std_unique_ptr_int__std_default_delete_int____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int____ >, ) { let _a0 =  _a0.as_ptr() as *mut std_unordered_set_std_unique_ptr_int__std_default_delete_int____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int____  ; std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::constructor_15(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
@@ -16509,7 +16513,7 @@ impl
         mut _a0: std_in_place_index_t_0_,
         args: *const [libc::c_char; 4],
     ) {
-        this.write(std___cpp2rust_union_false__std_basic_string_char__std_char_traits_char___std_allocator_char___ { first : ::std::mem::ManuallyDrop::new ( { let mut __tmp_109 = { ( * args ) .as_ptr()  }; std::slice::from_raw_parts( __tmp_109  , (0..).take_while(|&i| *(__tmp_109 ).add(i) != 0).count() + 1).to_vec() } ) } );
+        this.write(std___cpp2rust_union_false__std_basic_string_char__std_char_traits_char___std_allocator_char___ { first : ::std::mem::ManuallyDrop::new ( { let mut __tmp_111 = { ( * args ) .as_ptr()  }; std::slice::from_raw_parts( __tmp_111  , (0..).take_while(|&i| *(__tmp_111 ).add(i) != 0).count() + 1).to_vec() } ) } );
     }
 }
 #[repr(C)]
@@ -16661,7 +16665,7 @@ pub struct std___cpp2rust_variant_hash_true__int__std_basic_string_char__std_cha
 }
 impl std___cpp2rust_variant_hash_true__int__std_basic_string_char__std_char_traits_char___std_allocator_char___ { pub unsafe fn operator_call ( this: LvalueRef<Const<Self>> , v: LvalueRef<Const<std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char___ >>, ) -> usize { let this =  this.as_ptr() as *const std___cpp2rust_variant_hash_true__int__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; let v =  v.as_ptr() as *const std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; return if std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::valueless_by_exception ( LvalueRef::bind(&raw const ( * v ) ) , ) {  18446744073709551615 as usize   } else { std___cpp2rust_variant_hash_true__int__std_basic_string_char__std_char_traits_char___std_allocator_char___::__hash_2_0 ( LvalueRef ::bind ( v ) , ) } ;
 } unsafe fn __hash_2_0 ( v: LvalueRef<Const<std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char___ >>, ) -> usize { let v =  v.as_ptr() as *const std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; { if   ( std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::index ( LvalueRef::bind(&raw const ( * v ) ) , ) ) != (   0_u64 as usize   )   { return std___cpp2rust_variant_hash_true__int__std_basic_string_char__std_char_traits_char___std_allocator_char___::__hash_2_1 ( LvalueRef ::bind ( v ) , ) ;
-} } return   { temporary!(__tmp_110: std_hash_int_ = ZeroInitialization::zero_init());(   0_u64 as u64   ) . wrapping_add (   std_hash_int_ :: operator_call ( LvalueRef::bind(& ( * (temporary!(__tmp_110 = <std_hash_int_ >::default() ) ) ) ) ,   * ((get_279 ( LvalueRef ::bind ( v ) , ) ).as_ptr() as *const i32 )   , ) as u64   ) } as usize   ;
+} } return   { temporary!(__tmp_112: std_hash_int_ = ZeroInitialization::zero_init());(   0_u64 as u64   ) . wrapping_add (   std_hash_int_ :: operator_call ( LvalueRef::bind(& ( * (temporary!(__tmp_112 = <std_hash_int_ >::default() ) ) ) ) ,   * ((get_279 ( LvalueRef ::bind ( v ) , ) ).as_ptr() as *const i32 )   , ) as u64   ) } as usize   ;
 } unsafe fn __hash_2_1 ( v: LvalueRef<Const<std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char___ >>, ) -> usize { let v =  v.as_ptr() as *const std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char___  ; { } return   (   1_u64 as u64   ) . wrapping_add (   StringHash::hash( &( * ((get_281 ( LvalueRef ::bind ( v ) , ) ).as_ptr() as *const Vec<libc::c_char> ) )  ) as u64   ) as usize   ;
 } }
 #[repr(C)]
@@ -16700,91 +16704,91 @@ pub unsafe fn three_282(mut a: i32, mut b: i32, mut c: i32) -> i64 {
     return ((((a) * (100)) + ((b) * (10))) + (c)) as i64;
 }
 pub unsafe fn binders_283() {
-    let mut f : std___cpp2rust_bind_long__long__ptr__int__int__int___std___cpp2rust_placeholder_2___int__std___cpp2rust_placeholder_1__ = { temporary!(__tmp_111: i32 = ZeroInitialization::zero_init());  { temporary!(__tmp_111 = 5 ); bind_216 ( Some(three_282 as unsafe fn(i32 ,i32 ,i32 ,) -> i64 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _2_207)) ) , RvalueRef ::bind ( & mut __tmp_111 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_206)) ) , ) }   } ;
+    let mut f : std___cpp2rust_bind_long__long__ptr__int__int__int___std___cpp2rust_placeholder_2___int__std___cpp2rust_placeholder_1__ = { temporary!(__tmp_113: i32 = ZeroInitialization::zero_init());  { temporary!(__tmp_113 = 5 ); bind_216 ( Some(three_282 as unsafe fn(i32 ,i32 ,i32 ,) -> i64 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _2_207)) ) , RvalueRef ::bind ( & mut __tmp_113 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_206)) ) , ) }   } ;
     {
-        temporary!(__tmp_112: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_113: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_114: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_115: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_116: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_114: std___cpp2rust_bind_int__long__ptr__int__int__int___int__std___cpp2rust_placeholder_1___int_ = ZeroInitialization::zero_init());
         temporary!(__tmp_117: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_118: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_116: std___cpp2rust_bind_int__long__ptr__int__int__int___int__std___cpp2rust_placeholder_1___int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_119: i32 = ZeroInitialization::zero_init());
         {
-            let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(&raw mut ( * ((  { let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_11 ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_222)) ) ,   { temporary!(__tmp_112 = 1 ); temporary!(__tmp_113 = 2 ); std___cpp2rust_bind_long__long__ptr__int__int__int___std___cpp2rust_placeholder_2___int__std___cpp2rust_placeholder_1__ :: operator_call_2_int_int ( LvalueRef::bind(&raw mut f ) , RvalueRef ::bind ( & mut __tmp_112 ) , RvalueRef ::bind ( & mut __tmp_113 ) , ) }   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ; operator_shl_191 ( LvalueRef ::bind ( _out ) ,   ' ' as libc::c_char   , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ) ,   { let __object = &mut ( * (temporary!(__tmp_114 =   { temporary!(__tmp_115 = 1 ); temporary!(__tmp_116 = 3 ); bind_217 ( Some(three_282 as unsafe fn(i32 ,i32 ,i32 ,) -> i64 ) , RvalueRef ::bind ( & mut __tmp_115 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_206)) ) , RvalueRef ::bind ( & mut __tmp_116 ) , ) }   ) ) ) ; temporary!(__tmp_117 = 7 ); std___cpp2rust_bind_int__long__ptr__int__int__int___int__std___cpp2rust_placeholder_1___int_ :: operator_call_2_int ( LvalueRef::bind(__object) , RvalueRef ::bind ( & mut __tmp_117 ) , ) }   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ;
+            let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(&raw mut ( * ((  { let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_11 ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_222)) ) ,   { temporary!(__tmp_114 = 1 ); temporary!(__tmp_115 = 2 ); std___cpp2rust_bind_long__long__ptr__int__int__int___std___cpp2rust_placeholder_2___int__std___cpp2rust_placeholder_1__ :: operator_call_2_int_int ( LvalueRef::bind(&raw mut f ) , RvalueRef ::bind ( & mut __tmp_114 ) , RvalueRef ::bind ( & mut __tmp_115 ) , ) }   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ; operator_shl_191 ( LvalueRef ::bind ( _out ) ,   ' ' as libc::c_char   , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ) ,   { let __object = &mut ( * (temporary!(__tmp_116 =   { temporary!(__tmp_117 = 1 ); temporary!(__tmp_118 = 3 ); bind_217 ( Some(three_282 as unsafe fn(i32 ,i32 ,i32 ,) -> i64 ) , RvalueRef ::bind ( & mut __tmp_117 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_206)) ) , RvalueRef ::bind ( & mut __tmp_118 ) , ) }   ) ) ) ; temporary!(__tmp_119 = 7 ); std___cpp2rust_bind_int__long__ptr__int__int__int___int__std___cpp2rust_placeholder_1___int_ :: operator_call_2_int ( LvalueRef::bind(__object) , RvalueRef ::bind ( & mut __tmp_119 ) , ) }   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ;
             operator_shl_191(LvalueRef::bind(_out), '\n' as libc::c_char)
         }
     };
     let mut g: std___cpp2rust_bind_std___cpp2rust_deduced__Adder__std___cpp2rust_placeholder_1__ = {
-        temporary!(__tmp_118: Adder = ZeroInitialization::zero_init());
+        temporary!(__tmp_120: Adder = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_118 = Adder { n: 10 });
+            temporary!(__tmp_120 = Adder { n: 10 });
             bind_213(
-                RvalueRef::bind(&mut __tmp_118),
+                RvalueRef::bind(&mut __tmp_120),
                 LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut _1_206))),
             )
         }
     };
     let h: std___cpp2rust_bind_std___cpp2rust_deduced__Adder__std___cpp2rust_placeholder_1__ = g;
     {
-        temporary!(__tmp_119: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_120: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_121: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_122: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_123: i32 = ZeroInitialization::zero_init());
         {
-            let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(&raw mut ( * ((  { let __object = &raw mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_222)) ) ,   { temporary!(__tmp_119 = 1 ); std___cpp2rust_bind_std___cpp2rust_deduced__Adder__std___cpp2rust_placeholder_1__ :: operator_call_2_int ( LvalueRef::bind(&raw mut g ) , RvalueRef ::bind ( & mut __tmp_119 ) , ) }   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ; let _value: i32  =   { temporary!(__tmp_120 = 1 ); std___cpp2rust_bind_std___cpp2rust_deduced__Adder__std___cpp2rust_placeholder_1__ :: operator_call_2_int ( LvalueRef::bind(&raw mut g ) , RvalueRef ::bind ( & mut __tmp_120 ) , ) }   ; std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(__object) , _value , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ) ,   { temporary!(__tmp_121 = 1 ); std___cpp2rust_bind_std___cpp2rust_deduced__Adder__std___cpp2rust_placeholder_1__ :: operator_call_3_int_const_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__struct_Adder__struct_std___cpp2rust_placeholder_1___ ( LvalueRef::bind(&raw const h ) , RvalueRef ::bind ( & mut __tmp_121 ) , ) }   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ;
+            let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(&raw mut ( * ((  { let __object = &raw mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_222)) ) ,   { temporary!(__tmp_121 = 1 ); std___cpp2rust_bind_std___cpp2rust_deduced__Adder__std___cpp2rust_placeholder_1__ :: operator_call_2_int ( LvalueRef::bind(&raw mut g ) , RvalueRef ::bind ( & mut __tmp_121 ) , ) }   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ; let _value: i32  =   { temporary!(__tmp_122 = 1 ); std___cpp2rust_bind_std___cpp2rust_deduced__Adder__std___cpp2rust_placeholder_1__ :: operator_call_2_int ( LvalueRef::bind(&raw mut g ) , RvalueRef ::bind ( & mut __tmp_122 ) , ) }   ; std_basic_ostream_char__std_char_traits_char__ :: operator_shl_9 ( LvalueRef::bind(__object) , _value , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ) ,   { temporary!(__tmp_123 = 1 ); std___cpp2rust_bind_std___cpp2rust_deduced__Adder__std___cpp2rust_placeholder_1__ :: operator_call_3_int_const_class_std___cpp2rust_bind_struct_std___cpp2rust_deduced__struct_Adder__struct_std___cpp2rust_placeholder_1___ ( LvalueRef::bind(&raw const h ) , RvalueRef ::bind ( & mut __tmp_123 ) , ) }   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ;
             operator_shl_191(LvalueRef::bind(_out), '\n' as libc::c_char)
         }
     };
     {
-        temporary!(__tmp_123: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_124: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_125: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_122: std___cpp2rust_bind_void__long__ptr__int__int__int___int__int__int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_126: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_127: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_124: std___cpp2rust_bind_void__long__ptr__int__int__int___int__int__int_ = ZeroInitialization::zero_init());
         std___cpp2rust_bind_void__long__ptr__int__int__int___int__int__int_::operator_call_2(
             LvalueRef::bind(
                 &mut (*(temporary!(
-                    __tmp_122 = {
-                        temporary!(__tmp_123 = 1);
-                        temporary!(__tmp_124 = 2);
-                        temporary!(__tmp_125 = 3);
+                    __tmp_124 = {
+                        temporary!(__tmp_125 = 1);
+                        temporary!(__tmp_126 = 2);
+                        temporary!(__tmp_127 = 3);
                         bind_218(
                             Some(three_282 as unsafe fn(i32, i32, i32) -> i64),
-                            RvalueRef::bind(&mut __tmp_123),
-                            RvalueRef::bind(&mut __tmp_124),
                             RvalueRef::bind(&mut __tmp_125),
+                            RvalueRef::bind(&mut __tmp_126),
+                            RvalueRef::bind(&mut __tmp_127),
                         )
                     }
                 ))),
             ),
         )
     };
-    let mut nested : std___cpp2rust_bind_std___cpp2rust_deduced__long__ptr__int__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__Member_ptr____const__std___cpp2rust_placeholder_1____std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_2__ = { temporary!(__tmp_127: MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<Member >>,) -> i32 > > = ZeroInitialization::zero_init());temporary!(__tmp_126: std___cpp2rust_bind_std___cpp2rust_deduced__int__Member_ptr____const__std___cpp2rust_placeholder_1__ = ZeroInitialization::zero_init());  { temporary!(__tmp_126 =   { temporary!(__tmp_127 = MemberFunctionPointer::new ( Some(Member::twice as unsafe fn(LvalueRef<Const<Member >>,) -> i32 ) ) ); bind_214 ( RvalueRef ::bind ( & mut __tmp_127 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_206)) ) , ) }   ); let _args_2: *const std___cpp2rust_placeholder_2_  = & (*std::cell::LazyCell::force_mut(&mut *&raw mut _2_207)) ; let _args_3: *const std___cpp2rust_placeholder_2_  = & (*std::cell::LazyCell::force_mut(&mut *&raw mut _2_207)) ; bind_215 ( Some(three_282 as unsafe fn(i32 ,i32 ,i32 ,) -> i64 ) , RvalueRef ::bind ( & mut __tmp_126 ) , LvalueRef ::bind ( _args_2 ) , LvalueRef ::bind ( _args_3 ) , ) }   } ;
+    let mut nested : std___cpp2rust_bind_std___cpp2rust_deduced__long__ptr__int__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__Member_ptr____const__std___cpp2rust_placeholder_1____std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_2__ = { temporary!(__tmp_129: MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<Member >>,) -> i32 > > = ZeroInitialization::zero_init());temporary!(__tmp_128: std___cpp2rust_bind_std___cpp2rust_deduced__int__Member_ptr____const__std___cpp2rust_placeholder_1__ = ZeroInitialization::zero_init());  { temporary!(__tmp_128 =   { temporary!(__tmp_129 = MemberFunctionPointer::new ( Some(Member::twice as unsafe fn(LvalueRef<Const<Member >>,) -> i32 ) ) ); bind_214 ( RvalueRef ::bind ( & mut __tmp_129 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut _1_206)) ) , ) }   ); let _args_2: *const std___cpp2rust_placeholder_2_  = & (*std::cell::LazyCell::force_mut(&mut *&raw mut _2_207)) ; let _args_3: *const std___cpp2rust_placeholder_2_  = & (*std::cell::LazyCell::force_mut(&mut *&raw mut _2_207)) ; bind_215 ( Some(three_282 as unsafe fn(i32 ,i32 ,i32 ,) -> i64 ) , RvalueRef ::bind ( & mut __tmp_128 ) , LvalueRef ::bind ( _args_2 ) , LvalueRef ::bind ( _args_3 ) , ) }   } ;
     {
-        temporary!(__tmp_128: Member = ZeroInitialization::zero_init());
-        temporary!(__tmp_129: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_130: Member = ZeroInitialization::zero_init());
+        temporary!(__tmp_131: i32 = ZeroInitialization::zero_init());
         {
-            let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_11 ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_222)) ) ,   { temporary!(__tmp_128 = Member { value : 4 , } ); temporary!(__tmp_129 = 6 ); std___cpp2rust_bind_std___cpp2rust_deduced__long__ptr__int__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__Member_ptr____const__std___cpp2rust_placeholder_1____std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_2__ :: operator_call_2_struct_Member_int ( LvalueRef::bind(&raw mut nested ) , RvalueRef ::bind ( & mut __tmp_128 ) , RvalueRef ::bind ( & mut __tmp_129 ) , ) }   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ;
+            let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_11 ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_222)) ) ,   { temporary!(__tmp_130 = Member { value : 4 , } ); temporary!(__tmp_131 = 6 ); std___cpp2rust_bind_std___cpp2rust_deduced__long__ptr__int__int__int___std___cpp2rust_bind_std___cpp2rust_deduced__int__Member_ptr____const__std___cpp2rust_placeholder_1____std___cpp2rust_placeholder_2___std___cpp2rust_placeholder_2__ :: operator_call_2_struct_Member_int ( LvalueRef::bind(&raw mut nested ) , RvalueRef ::bind ( & mut __tmp_130 ) , RvalueRef ::bind ( & mut __tmp_131 ) , ) }   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ;
             operator_shl_191(LvalueRef::bind(_out), '\n' as libc::c_char)
         }
     };
     let mut no: std___cpp2rust_not_fn__lambda_at_binders_exceptions_tuples_cpp_38_25__ = {
-        temporary!(__tmp_130: FnPtr<fn(i32 ,i32 ,) -> bool > = ZeroInitialization::zero_init());
+        temporary!(__tmp_132: FnPtr<fn(i32 ,i32 ,) -> bool > = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_130 = FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
+                __tmp_132 = FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
                     unsafe {
                         return (a) < (b);
                     }
                 })
             );
-            not_fn_219(RvalueRef::bind(&mut __tmp_130))
+            not_fn_219(RvalueRef::bind(&mut __tmp_132))
         }
     };
     {
-        temporary!(__tmp_131: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_132: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_133: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_134: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_135: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_136: i32 = ZeroInitialization::zero_init());
         {
-            let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((  { let __object = &raw mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_222)) ) ,   { temporary!(__tmp_131 = 1 ); temporary!(__tmp_132 = 2 ); std___cpp2rust_not_fn__lambda_at_binders_exceptions_tuples_cpp_38_25__ :: operator_call_2_int_int ( LvalueRef::bind(&raw mut no ) , RvalueRef ::bind ( & mut __tmp_131 ) , RvalueRef ::bind ( & mut __tmp_132 ) , ) }   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ; let _value: bool  =   { temporary!(__tmp_133 = 2 ); temporary!(__tmp_134 = 1 ); std___cpp2rust_not_fn__lambda_at_binders_exceptions_tuples_cpp_38_25__ :: operator_call_3_int_int ( LvalueRef::bind(&raw const no ) , RvalueRef ::bind ( & mut __tmp_133 ) , RvalueRef ::bind ( & mut __tmp_134 ) , ) }   ; std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind(__object) , _value , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ;
+            let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((  { let __object = &raw mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_222)) ) ,   { temporary!(__tmp_133 = 1 ); temporary!(__tmp_134 = 2 ); std___cpp2rust_not_fn__lambda_at_binders_exceptions_tuples_cpp_38_25__ :: operator_call_2_int_int ( LvalueRef::bind(&raw mut no ) , RvalueRef ::bind ( & mut __tmp_133 ) , RvalueRef ::bind ( & mut __tmp_134 ) , ) }   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ; let _value: bool  =   { temporary!(__tmp_135 = 2 ); temporary!(__tmp_136 = 1 ); std___cpp2rust_not_fn__lambda_at_binders_exceptions_tuples_cpp_38_25__ :: operator_call_3_int_int ( LvalueRef::bind(&raw const no ) , RvalueRef ::bind ( & mut __tmp_135 ) , RvalueRef ::bind ( & mut __tmp_136 ) , ) }   ; std_basic_ostream_char__std_char_traits_char__ :: operator_shl_6 ( LvalueRef::bind(__object) , _value , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ;
             operator_shl_191(LvalueRef::bind(_out), '\n' as libc::c_char)
         }
     };
@@ -16793,10 +16797,10 @@ pub unsafe fn exceptions_284() {
     let mut p: ExceptionPtr = make_exception_ptr_285(3);
     let _dtor_p = DestroyGuard::new(&raw mut p);
     let mut q: ExceptionPtr = {
-        temporary!(__tmp_135: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_137: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_135 = std::slice::from_raw_parts(
+                __tmp_137 = std::slice::from_raw_parts(
                     c"text".as_ptr(),
                     (0..)
                         .take_while(|&i| *(c"text".as_ptr()).add(i) != 0)
@@ -16805,15 +16809,15 @@ pub unsafe fn exceptions_284() {
                 )
                 .to_vec()
             );
-            make_exception_ptr_286(ParameterObject::bind(&mut __tmp_135))
+            make_exception_ptr_286(ParameterObject::bind(&mut __tmp_137))
         }
     };
     let _dtor_q = DestroyGuard::new(&raw mut q);
     let mut r: ExceptionPtr = ::std::mem::take(&mut p);
     let _dtor_r = DestroyGuard::new(&raw mut r);
     {
-        temporary!(__tmp_136: ExceptionPtr = ZeroInitialization::zero_init());
-        temporary!(__tmp_137: ExceptionPtr = ZeroInitialization::zero_init());
+        temporary!(__tmp_138: ExceptionPtr = ZeroInitialization::zero_init());
+        temporary!(__tmp_139: ExceptionPtr = ZeroInitialization::zero_init());
         {
             let _out: *mut std_basic_ostream_char__std_char_traits_char__ = &mut (*(({
                 let __object =
@@ -16823,11 +16827,11 @@ pub unsafe fn exceptions_284() {
                                 &mut *&raw mut cout_222,
                             )),
                         ),
-                        (p) == (*temporary!(__tmp_136 = ExceptionPtr::default())),
+                        (p) == (*temporary!(__tmp_138 = ExceptionPtr::default())),
                     ))
                     .as_ptr()
                         as *mut std_basic_ostream_char__std_char_traits_char__));
-                let _value: bool = !((r) == (*temporary!(__tmp_137 = ExceptionPtr::default())));
+                let _value: bool = !((r) == (*temporary!(__tmp_139 = ExceptionPtr::default())));
                 std_basic_ostream_char__std_char_traits_char__::operator_shl_6(
                     LvalueRef::bind(__object),
                     _value,
@@ -16886,7 +16890,7 @@ pub unsafe fn exceptions_284() {
             if let Some(__thrown) = __caught.get::<*mut DataMemberPointer>("M6Memberi") {
                 let mut m: DataMemberPointer = *__thrown;
                 {
-                    temporary!(__tmp_138: Member = ZeroInitialization::zero_init());
+                    temporary!(__tmp_140: Member = ZeroInitialization::zero_init());
                     {
                         let _out: *mut std_basic_ostream_char__std_char_traits_char__ =
                             &mut (*((std_basic_ostream_char__std_char_traits_char__::operator_shl_9(
@@ -16895,7 +16899,7 @@ pub unsafe fn exceptions_284() {
                                         &mut *&raw mut cout_222,
                                     )),
                                 ),
-                                *(&mut (*(temporary!(__tmp_138 = Member { value: 8 })))
+                                *(&mut (*(temporary!(__tmp_140 = Member { value: 8 })))
                                     as *mut Member)
                                     .wrapping_byte_offset((m).offset())
                                     .cast::<i32>(),
@@ -16932,7 +16936,7 @@ pub unsafe fn exceptions_284() {
                     Option<unsafe fn(LvalueRef<Const<Member>>) -> i32>,
                 > = *__thrown;
                 {
-                    temporary!(__tmp_139: Member = ZeroInitialization::zero_init());
+                    temporary!(__tmp_141: Member = ZeroInitialization::zero_init());
                     {
                         let _out: *mut std_basic_ostream_char__std_char_traits_char__ =
                             &mut (*((std_basic_ostream_char__std_char_traits_char__::operator_shl_9(
@@ -16942,7 +16946,7 @@ pub unsafe fn exceptions_284() {
                                     )),
                                 ),
                                 m.call(LvalueRef::bind(temporary!(
-                                    __tmp_139 = Member { value: 8 }
+                                    __tmp_141 = Member { value: 8 }
                                 ))),
                             ))
                             .as_ptr()
@@ -16968,13 +16972,13 @@ pub unsafe fn exceptions_284() {
             Ok(::libcc2rs::Flow::Next) => {}
             Err(__caught) => {
                 {
-                    temporary!(__tmp_140: std_runtime_error = ZeroInitialization::zero_init());
+                    temporary!(__tmp_142: std_runtime_error = ZeroInitialization::zero_init());
                     {
                         temporary!(
-                            __tmp_140,
-                            std_runtime_error::constructor_2(&raw mut __tmp_140, c"outer".as_ptr())
+                            __tmp_142,
+                            std_runtime_error::constructor_2(&raw mut __tmp_142, c"outer".as_ptr())
                         );
-                        throw_with_nested_2(RvalueRef::bind(&mut __tmp_140))
+                        throw_with_nested_2(RvalueRef::bind(&mut __tmp_142))
                     }
                 };
             }
@@ -17038,15 +17042,15 @@ pub unsafe fn tuples_287() {
         t,
         std_tuple_int__std_basic_string_char__std_char_traits_char___std_allocator_char___,
         |t| {
-            temporary!(__tmp_141: (i16, *const libc::c_char) = ZeroInitialization::zero_init());
-            std_tuple_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_9_1(t, RvalueRef::bind(temporary!(__tmp_141 = (   2 as i16    ,  c"two" .as_ptr()  ) ) ))
+            temporary!(__tmp_143: (i16, *const libc::c_char) = ZeroInitialization::zero_init());
+            std_tuple_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_9_1(t, RvalueRef::bind(temporary!(__tmp_143 = (   2 as i16    ,  c"two" .as_ptr()  ) ) ))
         }
     );
     {
-        temporary!(__tmp_142: (i32, Vec<libc::c_char>) = ZeroInitialization::zero_init());
+        temporary!(__tmp_144: (i32, Vec<libc::c_char>) = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_142 = (
+                __tmp_144 = (
                     3,
                     std::slice::from_raw_parts(
                         c"three".as_ptr(),
@@ -17058,7 +17062,7 @@ pub unsafe fn tuples_287() {
                     .to_vec()
                 )
             );
-            std_tuple_int__std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_24_int_class_std_basic_string_char__0 ( LvalueRef::bind(&raw mut t ) , RvalueRef ::bind ( & mut __tmp_142 ) , )
+            std_tuple_int__std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_assign_24_int_class_std_basic_string_char__0 ( LvalueRef::bind(&raw mut t ) , RvalueRef ::bind ( & mut __tmp_144 ) , )
         }
     };
     {
@@ -17088,19 +17092,19 @@ pub unsafe fn tuples_287() {
     let mut a: i32 = 1;
     let mut b: i32 = 2;
     {
-        temporary!(__tmp_143: std_tuple_int_ref__int_ref_ = ZeroInitialization::zero_init());
-        temporary!(__tmp_144: std_tuple_int__int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_145: std_tuple_int_ref__int_ref_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_146: std_tuple_int__int_ = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_144 = make_tuple_61(LvalueRef::bind(&mut b), LvalueRef::bind(&mut a),)
+                __tmp_146 = make_tuple_61(LvalueRef::bind(&mut b), LvalueRef::bind(&mut a),)
             );
             std_tuple_int_ref__int_ref_::operator_assign_22_int_int_0(
                 LvalueRef::bind(
                     &mut (*(temporary!(
-                        __tmp_143 = tie_62(LvalueRef::bind(&mut a), LvalueRef::bind(&mut b),)
+                        __tmp_145 = tie_62(LvalueRef::bind(&mut a), LvalueRef::bind(&mut b),)
                     ))),
                 ),
-                RvalueRef::bind(&mut __tmp_144),
+                RvalueRef::bind(&mut __tmp_146),
             )
         }
     };
@@ -17111,10 +17115,10 @@ pub unsafe fn tuples_287() {
 }
 pub unsafe fn pointers_288() {
     object!(a, std_unique_ptr_int__std_default_delete_int__, |a| {
-        temporary!(__tmp_145: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_147: i32 = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_145 = 1);
-            make_unique_225(a, RvalueRef::bind(&mut __tmp_145))
+            temporary!(__tmp_147 = 1);
+            make_unique_225(a, RvalueRef::bind(&mut __tmp_147))
         }
     });
     object!(
@@ -17183,23 +17187,23 @@ pub unsafe fn pointers_288() {
         std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::insert_42 ( LvalueRef::bind(&raw mut s . __base ) , &raw mut __v , RvalueRef ::bind ( & mut a ) , ) ;
     };
     {
-        temporary!(__tmp_146: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_148: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
         {
-            let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((  { let __object = &raw mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_222)) ) ,   std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::size ( LvalueRef::bind(&raw const s . __base ) , ) as u64   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ; let _value: u64  =   ( { let __object = &raw const s . __base ; temporary!(__tmp_146, std_unique_ptr_int__std_default_delete_int__::constructor_2_2(&raw mut __tmp_146, std::ptr::null_mut() ) ); std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::count ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_146 ) , ) } ) as u64   ; std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(__object) , _value , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ;
+            let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((  { let __object = &raw mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_222)) ) ,   std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::size ( LvalueRef::bind(&raw const s . __base ) , ) as u64   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ; let _value: u64  =   ( { let __object = &raw const s . __base ; temporary!(__tmp_148, std_unique_ptr_int__std_default_delete_int__::constructor_2_2(&raw mut __tmp_148, std::ptr::null_mut() ) ); std___cpp2rust_hash_table_std_unique_ptr_int__std_default_delete_int____std_unique_ptr_int__std_default_delete_int____std___cpp2rust_key_of_set_std_unique_ptr_int__std_default_delete_int_____std_hash_std_unique_ptr_int__std_default_delete_int_____std_equal_to_std_unique_ptr_int__std_default_delete_int_____std_allocator_std_unique_ptr_int__std_default_delete_int_____true_::count ( LvalueRef::bind(__object) , LvalueRef ::bind ( & mut __tmp_148 ) , ) } ) as u64   ; std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(__object) , _value , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ;
             operator_shl_191(LvalueRef::bind(_out), '\n' as libc::c_char)
         }
     };
     object!(arr, std_shared_ptr_intarrarr_, |arr| {
-        temporary!(__tmp_147: CxxAllocator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_148: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_149: CxxAllocator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_150: i32 = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_147 = CxxAllocator::zero_init());
-            temporary!(__tmp_148 = 7);
+            temporary!(__tmp_149 = CxxAllocator::zero_init());
+            temporary!(__tmp_150 = 7);
             allocate_shared_243(
                 arr,
-                LvalueRef::bind(&mut __tmp_147),
+                LvalueRef::bind(&mut __tmp_149),
                 3_usize,
-                LvalueRef::bind(&mut __tmp_148),
+                LvalueRef::bind(&mut __tmp_150),
             )
         }
     });
@@ -17207,16 +17211,16 @@ pub unsafe fn pointers_288() {
         fixed,
         std_shared_ptr_std_basic_string_char__std_char_traits_char___std_allocator_char__arr2arr_,
         |fixed| {
-            temporary!(__tmp_149: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_151: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_149 = std::slice::from_raw_parts(
+                    __tmp_151 = std::slice::from_raw_parts(
                         c"x".as_ptr(),
                         (0..).take_while(|&i| *(c"x".as_ptr()).add(i) != 0).count() + 1
                     )
                     .to_vec()
                 );
-                make_shared_242(fixed, LvalueRef::bind(&mut __tmp_149))
+                make_shared_242(fixed, LvalueRef::bind(&mut __tmp_151))
             }
         }
     );
@@ -17230,11 +17234,11 @@ pub unsafe fn others_289() {
         s,
         std_basic_stringstream_char__std_char_traits_char___std_allocator_char__,
         |s| {
-            temporary!(__tmp_150: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_152: Vec<libc::c_char> = ZeroInitialization::zero_init());
             std_basic_stringstream_char__std_char_traits_char___std_allocator_char__::constructor_3(
                 s,
                 LvalueRef::bind(temporary!(
-                    __tmp_150 = std::slice::from_raw_parts(
+                    __tmp_152 = std::slice::from_raw_parts(
                         c"10110x".as_ptr(),
                         (0..)
                             .take_while(|&i| *(c"10110x".as_ptr()).add(i) != 0)
@@ -17279,10 +17283,10 @@ pub unsafe fn others_289() {
         .as_ptr()
             as *mut std_basic_ostream_char__std_char_traits_char__));
         {
-            temporary!(__tmp_151: std_bitset_4_ = ZeroInitialization::zero_init());
-            temporary!(__tmp_152: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_153: std_bitset_4_ = ZeroInitialization::zero_init());
+            temporary!(__tmp_154: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
-                let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((  { let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((  { let _os: *mut std_basic_ostream_char__std_char_traits_char__  = __chain0 ; temporary!(__tmp_151 =   std_bitset_4_ :: operator_shr ( LvalueRef::bind(&raw const bits ) , 1_usize , )   ); operator_shl_199 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( & mut __tmp_151 ) , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ; temporary!(__tmp_152, std_bitset_4_::to_string_30_char_struct_std_char_traits_char__class_std_allocator_char_ ( LvalueRef::bind(&raw const bits ) , &raw mut __tmp_152 ,   '.' as libc::c_char   ,   '#' as libc::c_char   , ) ); operator_shl_194 ( LvalueRef ::bind ( _out ) , LvalueRef ::bind ( & mut __tmp_152 ) , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ;
+                let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((  { let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((  { let _os: *mut std_basic_ostream_char__std_char_traits_char__  = __chain0 ; temporary!(__tmp_153 =   std_bitset_4_ :: operator_shr ( LvalueRef::bind(&raw const bits ) , 1_usize , )   ); operator_shl_199 ( LvalueRef ::bind ( _os ) , LvalueRef ::bind ( & mut __tmp_153 ) , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ; temporary!(__tmp_154, std_bitset_4_::to_string_30_char_struct_std_char_traits_char__class_std_allocator_char_ ( LvalueRef::bind(&raw const bits ) , &raw mut __tmp_154 ,   '.' as libc::c_char   ,   '#' as libc::c_char   , ) ); operator_shl_194 ( LvalueRef ::bind ( _out ) , LvalueRef ::bind ( & mut __tmp_154 ) , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ;
                 operator_shl_191(LvalueRef::bind(_out), '\n' as libc::c_char)
             }
         };
@@ -17332,9 +17336,9 @@ pub unsafe fn others_289() {
     }
     object!(v, std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::constructor_4_1(& std::mem::transmute(*b"abc\0") ));
     {
-        temporary!(__tmp_153: std_hash_std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char____ = ZeroInitialization::zero_init());
+        temporary!(__tmp_155: std_hash_std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char____ = ZeroInitialization::zero_init());
         {
-            let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((  { let __object = &raw mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_222)) ) ,   std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::index ( LvalueRef::bind(&raw const v ) , ) as u64   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ; let _value: u64  =   ( std___cpp2rust_variant_hash_true__int__std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_call ( LvalueRef::bind(& (*(&raw const ( * (temporary!(__tmp_153 = <std_hash_std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char____ >::default() ) ) ) . __base ).cast_mut().cast::<std___cpp2rust_variant_hash_true__int__std_basic_string_char__std_char_traits_char___std_allocator_char___ >()) ) , LvalueRef ::bind ( & v ) , ) ) . wrapping_rem ( 1_usize ) as u64   ; std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(__object) , _value , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ;
+            let _out: *mut std_basic_ostream_char__std_char_traits_char__  = & mut ( * ((  { let __object = &raw mut ( * ((std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(&raw mut (*&mut **std::cell::LazyCell::force_mut(&mut *&raw mut cout_222)) ) ,   std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char___::index ( LvalueRef::bind(&raw const v ) , ) as u64   , ) ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ; let _value: u64  =   ( std___cpp2rust_variant_hash_true__int__std_basic_string_char__std_char_traits_char___std_allocator_char___ :: operator_call ( LvalueRef::bind(& (*(&raw const ( * (temporary!(__tmp_155 = <std_hash_std_variant_int__std_basic_string_char__std_char_traits_char___std_allocator_char____ >::default() ) ) ) . __base ).cast_mut().cast::<std___cpp2rust_variant_hash_true__int__std_basic_string_char__std_char_traits_char___std_allocator_char___ >()) ) , LvalueRef ::bind ( & v ) , ) ) . wrapping_rem ( 1_usize ) as u64   ; std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(__object) , _value , ) }   ).as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__ ) ) ;
             operator_shl_191(LvalueRef::bind(_out), '\n' as libc::c_char)
         }
     };
@@ -17851,11 +17855,11 @@ pub unsafe fn basic_string_construct_187(
     }) {
         'for_body: {
             {
-                let mut __tmp_154 = {
+                let mut __tmp_156 = {
                     * ((std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____ :: operator_deref ( LvalueRef::bind(&raw const first ) , ) ).as_ptr() as *mut libc::c_char )
                 };
                 (string).pop();
-                (string).push(__tmp_154);
+                (string).push(__tmp_156);
                 (string).push(0)
             };
         }
@@ -17866,20 +17870,20 @@ pub unsafe fn basic_string_construct_187(
 }pub unsafe fn basic_string_rbegin_185 ( self_: LvalueRef<Vec<libc::c_char> >, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____{
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     {
-        temporary!(__tmp_155: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_157: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
         return {
             let mut __v: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____  = ZeroInitialization::zero_init();
-            std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_2(&raw mut __v, ParameterObject::bind(temporary!(__tmp_155 = RandomAccessIterator::Vec((  * self_   ).as_mut_ptr().add((  * self_   ).len() - 1)) )) ) ;
+            std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_2(&raw mut __v, ParameterObject::bind(temporary!(__tmp_157 = RandomAccessIterator::Vec((  * self_   ).as_mut_ptr().add((  * self_   ).len() - 1)) )) ) ;
             __v
         };
     };
 }pub unsafe fn basic_string_rend_186 ( self_: LvalueRef<Vec<libc::c_char> >, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____{
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     {
-        temporary!(__tmp_156: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_158: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
         return {
             let mut __v: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____  = ZeroInitialization::zero_init();
-            std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_2(&raw mut __v, ParameterObject::bind(temporary!(__tmp_156 = RandomAccessIterator::Vec((  * self_   ).as_mut_ptr()) )) ) ;
+            std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____::constructor_2(&raw mut __v, ParameterObject::bind(temporary!(__tmp_158 = RandomAccessIterator::Vec((  * self_   ).as_mut_ptr()) )) ) ;
             __v
         };
     };
@@ -17893,27 +17897,27 @@ pub unsafe fn basic_string_insert_189(
     let position = position.as_ptr() as *mut RandomAccessIterator<libc::c_char>;
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     let mut pos: usize = {
-        temporary!(__tmp_158: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_160: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
         (match (
-            temporary!(__tmp_158 = RandomAccessIterator::Vec((*self_).as_ptr().cast_mut()))
+            temporary!(__tmp_160 = RandomAccessIterator::Vec((*self_).as_ptr().cast_mut()))
                 as *const RandomAccessIterator<libc::c_char>,
         ) {
-            (__tmp_157,) => {
+            (__tmp_159,) => {
                 let mut __r: isize = 0;
                 Subtraction::subtraction(
                     &raw mut __r,
                     (position).bind_lvalue_const(),
-                    (__tmp_157).bind_lvalue_const(),
+                    (__tmp_159).bind_lvalue_const(),
                 );
                 __r
             }
         }) as usize
     };
     {
-        temporary!(__tmp_159: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_161: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_159 = vec![c; (1_usize) as usize]
+                __tmp_161 = vec![c; (1_usize) as usize]
                     .iter()
                     .cloned()
                     .chain(std::iter::once(0))
@@ -17922,7 +17926,7 @@ pub unsafe fn basic_string_insert_189(
             throwing_basic_string_insert_304(
                 LvalueRef::bind(self_),
                 pos,
-                LvalueRef::bind(&mut __tmp_159),
+                LvalueRef::bind(&mut __tmp_161),
             )
         }
     };
@@ -18006,12 +18010,12 @@ pub unsafe fn check_position_305(
     let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
     if (pos) > ((*self_).len() - 1) {
         {
-            temporary!(__tmp_161: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_163: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_164: Vec<libc::c_char> = ZeroInitialization::zero_init());
             temporary!(__tmp_162: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_160: Vec<libc::c_char> = ZeroInitialization::zero_init());
             throwing___throw_out_of_range_195(
                 (*temporary!(
-                    __tmp_160 = {
+                    __tmp_162 = {
                         let mut __tmp2 = {
                             let mut __s = {
                                 let mut __tmp2 = {
@@ -18049,7 +18053,7 @@ pub unsafe fn check_position_305(
                                     };
                                     __s.append_chars(
                                         (*temporary!(
-                                            __tmp_161 = u64::format_into(
+                                            __tmp_163 = u64::format_into(
                                                 pos as u64,
                                                 &mut std::fmt::NumBuffer::new()
                                             )
@@ -18076,7 +18080,7 @@ pub unsafe fn check_position_305(
                             };
                             __s.append_chars(
                                 (*temporary!(
-                                    __tmp_162 = u64::format_into(
+                                    __tmp_164 = u64::format_into(
                                         ((*self_).len() - 1) as u64,
                                         &mut std::fmt::NumBuffer::new()
                                     )

@@ -20976,6 +20976,17 @@ impl std_filesystem_recursive_directory_iterator {
                 |directory| {
                     temporary!(__tmp_446: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
+                        let _args_0: Ptr<std_filesystem_path> = ({
+                            std_filesystem_directory_entry::path(LvalueRef::bind(
+                                ({
+                                    std_filesystem_recursive_directory_iterator::operator_deref(
+                                        LvalueRef::bind((this).clone()),
+                                    )
+                                })
+                                .const_cast(),
+                            ))
+                        })
+                        .const_cast();
                         temporary!(
                             __tmp_446 = Rc::new(RefCell::new({
                                 std_filesystem_recursive_directory_iterator::skips_permission_denied(
@@ -20983,7 +20994,12 @@ impl std_filesystem_recursive_directory_iterator {
                                 )
                             }))
                         );
-                        make_shared_113 ( directory.clone() , LvalueRef ::bind ( (  { std_filesystem_directory_entry::path ( LvalueRef::bind(  (  { std_filesystem_recursive_directory_iterator :: operator_deref ( LvalueRef::bind((this ).clone()) , ) }   ).const_cast()   ) , ) }   ).const_cast() ) , RvalueRef ::bind ( __tmp_446.as_pointer() ) , LvalueRef ::bind ( (ec ).clone() ) , )
+                        make_shared_113(
+                            directory.clone(),
+                            LvalueRef::bind(_args_0),
+                            RvalueRef::bind(__tmp_446.as_pointer()),
+                            LvalueRef::bind((ec).clone()),
+                        )
                     }
                 }
             );
@@ -21352,6 +21368,7 @@ impl std_filesystem_recursive_directory_iterator {
                 .bind_lvalue(),
                 (directory.as_pointer()).bind_lvalue_const(),
             );
+            let __rhs = options;
             field!(
                 {
                     std_shared_ptr_std_filesystem___cpp2rust_directory_stack_::operator_arrow(
@@ -21360,7 +21377,7 @@ impl std_filesystem_recursive_directory_iterator {
                 },
                 options
             )
-            .write(options);
+            .write(__rhs);
         }
     }
     fn open_21(
@@ -22182,6 +22199,14 @@ pub fn __cpp2rust_copy_276(
                 temporary!(__tmp_465: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_464: Value<std_filesystem_path > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
+                    let _from: Ptr<std_filesystem_path> = ({
+                        std_filesystem_directory_entry::path(LvalueRef::bind({
+                            std_filesystem_directory_iterator::operator_arrow(LvalueRef::bind(
+                                it.as_pointer(),
+                            ))
+                        }))
+                    })
+                    .const_cast();
                     temporary!(__tmp_464, {
                         temporary!(__tmp_465, {
                             std_filesystem_path::filename(
@@ -22205,16 +22230,7 @@ pub fn __cpp2rust_copy_276(
                         )
                     });
                     __cpp2rust_copy_276(
-                        LvalueRef::bind(
-                            ({
-                                std_filesystem_directory_entry::path(LvalueRef::bind({
-                                    std_filesystem_directory_iterator::operator_arrow(
-                                        LvalueRef::bind(it.as_pointer()),
-                                    )
-                                }))
-                            })
-                            .const_cast(),
-                        ),
+                        LvalueRef::bind(_from),
                         LvalueRef::bind(__tmp_464.as_pointer()),
                         options,
                         true,

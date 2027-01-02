@@ -427,12 +427,12 @@ pub fn operator_sub_7(
 pub fn operator_sub_8(
     a: LvalueRef<Const<std_reverse_iterator_int_ptr_>>,
     b: LvalueRef<Const<std_reverse_iterator_int_ptr_>>,
-) -> isize {
+) -> i64 {
     let a = a.const_cast();
     let b = b.const_cast();
     return (({ std_reverse_iterator_int_ptr_::base(LvalueRef::bind((b).clone())) })
-        - ({ std_reverse_iterator_int_ptr_::base(LvalueRef::bind((a).clone())) })) as i64
-        as isize;
+        - ({ std_reverse_iterator_int_ptr_::base(LvalueRef::bind((a).clone())) }))
+        as i64;
 }
 pub fn operator_sub_9(
     a: LvalueRef<
@@ -667,7 +667,7 @@ fn main_0() -> i32 {
                         LvalueRef::bind(__tmp_47.as_pointer()),
                         LvalueRef::bind(__tmp_48.as_pointer()),
                     )
-                }) == 3_isize)
+                }) == 3_i64)
         )
     };
     let array: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from([4, 5, 6])));

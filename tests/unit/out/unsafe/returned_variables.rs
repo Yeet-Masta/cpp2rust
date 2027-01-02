@@ -973,7 +973,13 @@ pub struct VD {
     #[not_assigned]
     pub __vbase_ptr: *mut VB,
     pub __vbase: VirtualBase<VB>,
+    pub __vptr: VPtr<VD_VTable>,
     pub d: i32,
+}
+pub struct VD_VTable {
+    pub __type: TypeInfo,
+    pub __cast: unsafe fn(*mut VD, ::std::any::TypeId) -> *mut (),
+    pub me: unsafe fn(LvalueRef<VD>) -> *mut VD,
 }
 impl VD {
     const __VTABLE_0: VB_VTable = VB_VTable {
@@ -1004,21 +1010,20 @@ impl VD {
             virtual_base_ptr!(__r, __vbase_ptr) as *mut VB
         },
     };
-    pub unsafe fn me_virtual(this: LvalueRef<VD>) -> *mut VD {
-        let __r = VB::me_virtual(LvalueRef::bind(virtual_base_ptr!(
-            this.as_ptr() as *mut VD,
-            __vbase_ptr
-        ) as *mut VB));
-        {
-            let __p = __r;
-            if __p.is_null() {
-                std::ptr::null_mut()
-            } else {
-                let __p = __p as *mut VB;
-                let __f = (*__p).__vptr.get().__cast;
-                __f(__p, ::std::any::TypeId::of::<VD>()) as *mut VD
+    const __VTABLE_1: VD_VTable = VD_VTable {
+        __type: TypeInfo::of::<VD>(c"2VD"),
+        __cast: |__this, __type| unsafe {
+            let __p = __this;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return __p.cast();
             }
-        }
+            ::core::ptr::null_mut()
+        },
+        me: |__this| unsafe { VD::me(LvalueRef::bind(__this.as_ptr() as *mut VD)) },
+    };
+    pub unsafe fn me_virtual(this: LvalueRef<VD>) -> *mut VD {
+        let __f = (*(this.as_ptr() as *mut VD)).__vptr.get().me;
+        __f(this)
     }
 }
 impl VD {
@@ -1062,6 +1067,7 @@ impl VD {
         });
         VirtualBase::set_owner((*this).__vbase_ptr, this);
         (&raw mut (*(*this).__vbase_ptr).__vptr).write(VPtr::new(&VD::__VTABLE_0));
+        (&raw mut (*this).__vptr).write(VPtr::new(&VD::__VTABLE_1));
         (&raw mut (*this).d).write((*_a0).d);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<VD>) {
@@ -1085,6 +1091,7 @@ impl VD {
         });
         VirtualBase::set_owner((*this).__vbase_ptr, this);
         (&raw mut (*(*this).__vbase_ptr).__vptr).write(VPtr::new(&VD::__VTABLE_0));
+        (&raw mut (*this).__vptr).write(VPtr::new(&VD::__VTABLE_1));
         (&raw mut (*this).d).write((*_a0).d);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -1107,6 +1114,7 @@ impl VD {
         });
         VirtualBase::set_owner((*this).__vbase_ptr, this);
         (&raw mut (*(*this).__vbase_ptr).__vptr).write(VPtr::new(&VD::__VTABLE_0));
+        (&raw mut (*this).__vptr).write(VPtr::new(&VD::__VTABLE_1));
         (&raw mut (*this).d).write(6);
     }
 }
@@ -1196,21 +1204,33 @@ impl VE {
         },
         o: |__this| unsafe { Other::o(LvalueRef::bind(__this.as_ptr() as *const Other)) },
     };
-    pub unsafe fn me_virtual(this: LvalueRef<VE>) -> *mut VE {
-        let __r = VB::me_virtual(LvalueRef::bind(virtual_base_ptr!(
-            this.as_ptr() as *mut VE,
-            __vbase_ptr
-        ) as *mut VB));
-        {
-            let __p = __r;
-            if __p.is_null() {
-                std::ptr::null_mut()
-            } else {
-                let __p = __p as *mut VB;
-                let __f = (*__p).__vptr.get().__cast;
-                __f(__p, ::std::any::TypeId::of::<VE>()) as *mut VE
+    const __VTABLE_2: VD_VTable = VD_VTable {
+        __type: TypeInfo::of::<VE>(c"2VE"),
+        __cast: |__this, __type| unsafe {
+            let __p = derived_ptr!(__this, VE, __base_1) as *mut VE;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return __p.cast();
             }
-        }
+            if __type == ::std::any::TypeId::of::<VE>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<Other>() {
+                return (base_ptr!(__p, __base) as *mut Other).cast();
+            }
+            ::core::ptr::null_mut()
+        },
+        me: |__this| unsafe {
+            let __r = VE::me(LvalueRef::bind(
+                derived_ptr!(__this.as_ptr() as *mut VD, VE, __base_1) as *mut VE,
+            ));
+            base_ptr!(__r, __base_1) as *mut VD
+        },
+    };
+    pub unsafe fn me_virtual(this: LvalueRef<VE>) -> *mut VE {
+        let __r = VD::me_virtual(LvalueRef::bind(
+            base_ptr!(this.as_ptr() as *mut VE, __base_1) as *mut VD,
+        ));
+        derived_ptr!(__r, VE, __base_1) as *mut VE
     }
 }
 impl VE {
@@ -1274,6 +1294,7 @@ impl VE {
         VirtualBase::set_owner((*this).__vbase_ptr, this);
         (&raw mut (*(*this).__vbase_ptr).__vptr).write(VPtr::new(&VE::__VTABLE_0));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&VE::__VTABLE_1));
+        (&raw mut (*this).__base_1.__vptr).write(VPtr::new(&VE::__VTABLE_2));
         (&raw mut (*this).e).write((*_a0).e);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<VE>) {
@@ -1317,6 +1338,7 @@ impl VE {
         VirtualBase::set_owner((*this).__vbase_ptr, this);
         (&raw mut (*(*this).__vbase_ptr).__vptr).write(VPtr::new(&VE::__VTABLE_0));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&VE::__VTABLE_1));
+        (&raw mut (*this).__base_1.__vptr).write(VPtr::new(&VE::__VTABLE_2));
         (&raw mut (*this).e).write((*_a0).e);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -1355,6 +1377,7 @@ impl VE {
         VirtualBase::set_owner((*this).__vbase_ptr, this);
         (&raw mut (*(*this).__vbase_ptr).__vptr).write(VPtr::new(&VE::__VTABLE_0));
         (&raw mut (*this).__base.__vptr).write(VPtr::new(&VE::__VTABLE_1));
+        (&raw mut (*this).__base_1.__vptr).write(VPtr::new(&VE::__VTABLE_2));
         (&raw mut (*this).e).write(7);
     }
 }

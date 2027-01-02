@@ -2021,13 +2021,14 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ,   { std_list_int__std_allocat
                 )
             }) && ({ (first).clone() } != { (last).clone() })
         } {
+            let __rhs = first.read();
             ({
                 std___cpp2rust_list_iterator_int__false_::operator_deref(LvalueRef::bind(
                     position.as_pointer(),
                 ))
             })
             .as_pointer()
-            .write(first.read());
+            .write(__rhs);
             std___cpp2rust_list_iterator_int__false_::operator_inc_6(LvalueRef::bind(
                 position.as_pointer(),
             ));

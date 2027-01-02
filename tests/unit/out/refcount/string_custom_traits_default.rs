@@ -6597,17 +6597,20 @@ impl std___cpp2rust_locale_impl {
         ({ std___cpp2rust_locale_impl::acquire((facet).clone()) });
         let mut old: Ptr<std_locale_facet> =
             field!({ ((*this.upgrade().deref()).facets).element(index) }, facet).cloned();
-        field!({ ((*this.upgrade().deref()).facets).element(index) }, facet).write((facet).clone());
+        let __rhs = (facet).clone();
+        field!({ ((*this.upgrade().deref()).facets).element(index) }, facet).write(__rhs);
+        let __rhs = category;
         field!(
             { ((*this.upgrade().deref()).facets).element(index) },
             category
         )
-        .write(category);
+        .write(__rhs);
+        let __rhs = is_made;
         field!(
             { ((*this.upgrade().deref()).facets).element(index) },
             is_made
         )
-        .write(is_made);
+        .write(__rhs);
         {
             std___cpp2rust_locale_impl::release((old).clone())
         };
@@ -6638,13 +6641,14 @@ impl std___cpp2rust_locale_impl {
             if (field!({ ((*this.upgrade().deref()).facets).element(index) }, facet).cloned())
                 .is_null()
             {
-                field!({ ((*this.upgrade().deref()).facets).element(index) }, facet)
-                    .write((facet).clone());
+                let __rhs = (facet).clone();
+                field!({ ((*this.upgrade().deref()).facets).element(index) }, facet).write(__rhs);
+                let __rhs = category;
                 field!(
                     { ((*this.upgrade().deref()).facets).element(index) },
                     category
                 )
-                .write(category);
+                .write(__rhs);
                 field!(
                     { ((*this.upgrade().deref()).facets).element(index) },
                     is_made
@@ -6732,11 +6736,12 @@ impl std___cpp2rust_locale_impl {
             'loop_: while i < 6 {
                 'for_body: {
                     if (categories & (1 << i)) != 0 {
-                        match ({ ((*this.upgrade().deref()).names).element(i as usize) }, {
-                            ((*other.upgrade().deref()).names).element(i as usize)
-                        }) {
+                        match (
+                            { ((*other.upgrade().deref()).names).element(i as usize) },
+                            { ((*this.upgrade().deref()).names).element(i as usize) },
+                        ) {
                             (__tmp_29, __tmp_30) => {
-                                __tmp_29.write({ (*__tmp_30.upgrade().deref()).clone() });
+                                __tmp_30.write({ (*__tmp_29.upgrade().deref()).clone() });
                             }
                         };
                     }
@@ -6906,18 +6911,17 @@ impl std___cpp2rust_locale_impl {
                 'loop_: while i < 7 {
                     'for_body: {
                         {
-                            temporary!(__tmp_37: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            temporary!(__tmp_36: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                             match (
-                                { ((*impl_.upgrade().deref()).names).element(i as usize) },
                                 temporary!(
-                                    __tmp_37,
+                                    __tmp_36,
                                     if !((*any.borrow()).len() <= 1) {
-                                        (__tmp_37.as_pointer()).write((*any.borrow()).clone());
+                                        (__tmp_36.as_pointer()).write((*any.borrow()).clone());
                                     } else {
                                         if i < 6 {
                                             {
                                                 std___cpp2rust_locale_impl::environment(
-                                                    __tmp_37.as_pointer(),
+                                                    __tmp_36.as_pointer(),
                                                     {
                                                         let __idx0 = (i) as usize;
                                                         kinds_113
@@ -6927,15 +6931,16 @@ impl std___cpp2rust_locale_impl {
                                                 )
                                             };
                                         } else {
-                                            (__tmp_37.as_pointer())
+                                            (__tmp_36.as_pointer())
                                                 .write((*other.borrow()).clone());
                                         };
                                     }
                                 ),
+                                { ((*impl_.upgrade().deref()).names).element(i as usize) },
                             ) {
-                                (__tmp_35, __tmp_36) => {
-                                    __tmp_35.write(
-                                        __tmp_36.with_mut(|__v: &mut Vec<i8>| __v.take_chars()),
+                                (__tmp_35, __tmp_37) => {
+                                    __tmp_37.write(
+                                        __tmp_35.with_mut(|__v: &mut Vec<i8>| __v.take_chars()),
                                     );
                                 }
                             }
@@ -6981,11 +6986,10 @@ impl std___cpp2rust_locale_impl {
                                 .wrapping_add(1_usize);
                             let mut end: usize = (*text.borrow()).find_chars(&[';' as i8], begin);
                             {
-                                temporary!(__tmp_41: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_40: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 match (
-                                    { ((*impl_.upgrade().deref()).names).element(i as usize) },
                                     temporary!(
-                                        __tmp_41 = Rc::new(RefCell::new({
+                                        __tmp_40 = Rc::new(RefCell::new({
                                             let mut __tmp1 = (*text.borrow())[(begin)
                                                 ..::std::cmp::min(
                                                     (begin).saturating_add(if end == usize::MAX {
@@ -7000,10 +7004,11 @@ impl std___cpp2rust_locale_impl {
                                             __tmp1
                                         }))
                                     ),
+                                    { ((*impl_.upgrade().deref()).names).element(i as usize) },
                                 ) {
-                                    (__tmp_39, __tmp_40) => {
-                                        __tmp_39.write(
-                                            __tmp_40.with_mut(|__v: &mut Vec<i8>| __v.take_chars()),
+                                    (__tmp_39, __tmp_41) => {
+                                        __tmp_41.write(
+                                            __tmp_39.with_mut(|__v: &mut Vec<i8>| __v.take_chars()),
                                         );
                                     }
                                 }
@@ -7013,11 +7018,11 @@ impl std___cpp2rust_locale_impl {
                     i.prefix_inc();
                 }
             }
-            match ({ ((*impl_.upgrade().deref()).names).element(6_usize) }, {
-                ((*impl_.upgrade().deref()).names).element(0_usize)
+            match ({ ((*impl_.upgrade().deref()).names).element(0_usize) }, {
+                ((*impl_.upgrade().deref()).names).element(6_usize)
             }) {
                 (__tmp_42, __tmp_43) => {
-                    __tmp_42.write({ (*__tmp_43.upgrade().deref()).clone() });
+                    __tmp_43.write({ (*__tmp_42.upgrade().deref()).clone() });
                 }
             };
         }
@@ -19069,6 +19074,7 @@ impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
                 )
             }
         } {
+            let __rhs = value.read();
             (*(*({
                 std___cpp2rust_tree_iterator_std_pair_const_int__int___false_::operator_arrow(
                     LvalueRef::bind(position.as_pointer()),
@@ -19077,7 +19083,7 @@ impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
             .upgrade()
             .deref())
             .1
-            .borrow_mut()) = value.read();
+            .borrow_mut()) = __rhs;
             __return.write((
                 Rc::new(RefCell::new({ (*position.borrow()).clone() })),
                 Rc::new(RefCell::new(false)),
@@ -20029,7 +20035,8 @@ impl std_basic_stringbuf_char__Tr__std_allocator_char__ {
             let mut i: usize = 0_usize;
             'loop_: while i < n {
                 'for_body: {
-                    ({ (*data.borrow()).element(i) }).write(elem!(chars, i).read());
+                    let __rhs = elem!(chars, i).read();
+                    ({ (*data.borrow()).element(i) }).write(__rhs);
                 }
                 i.prefix_inc();
             }
@@ -20895,7 +20902,8 @@ if ( previous ).is_null() {   { std___cpp2rust_hash_table_int__std_pair_const_in
 } else { if ( after ) && ( ( hint ).is_null() ) { previous = field!(previous , next).cloned() ;
 } field!(field!(node , __base), next) .write( field!(previous , next).cloned() ) ;
 field!(previous , next) .write( (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
-if ( ! ( ( field!(field!(node , __base), next).cloned() ).is_null() ) ) && (  {   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(field!(node , __base), next).cloned() , ) }    } != { bucket  }  ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(field!(node , __base), next).cloned() , ) }   ) .write( (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
+if ( ! ( ( field!(field!(node , __base), next).cloned() ).is_null() ) ) && (  {   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(field!(node , __base), next).cloned() , ) }    } != { bucket  }  ) { let __rhs = (node ).map_non_null(|__p| field_ptr!(__p, __base)) ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(field!(node , __base), next).cloned() , ) }   ) .write( __rhs ) ;
 } } } field!(this , size_) .with_mut(|__v| { __v. prefix_inc (); }) ;
 return { let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_pair_const_int__int___false_::constructor_2(__v.as_pointer(), (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
@@ -20916,7 +20924,8 @@ return ;
 ;
 } field!(link , next) .write( field!(field!(this , head_).cloned() , next).cloned() ) ;
 field!(field!(this , head_).cloned() , next) .write( (link ).clone() ) ;
-if ! ( ( field!(link , next).cloned() ).is_null() ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ! ( ( field!(link , next).cloned() ).is_null() ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } elem!(field!(this , buckets_).cloned() , bucket ) .write( field!(this , head_).cloned() ) ;
 } fn __insert_node ( this: LvalueRef<Self> , mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_int__int__ > , ) -> std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ { let this = this.as_pointer(); let mut code : usize =   { std_hash_int_ :: operator_call ( LvalueRef::bind(field_ptr!(this , hash_) ) ,  (  { std___cpp2rust_key_of_map_int__int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast().read()  , ) }   ;
 ;
@@ -20945,7 +20954,8 @@ let mut bucket : usize =   { std___cpp2rust_hash_table_int__std_pair_const_int__
 ;
 if ( ! ( false ) ) && ( ! ( ( previous ).is_null() ) ) && (   previous_bucket == bucket   ) { field!(link , next) .write( field!(previous , next).cloned() ) ;
 field!(previous , next) .write( (link ).clone() ) ;
-if ( ! ( ( field!(link , next).cloned() ).is_null() ) ) && (  {   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }    } != { bucket  }  ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ( ! ( ( field!(link , next).cloned() ).is_null() ) ) && (  {   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }    } != { bucket  }  ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } } else {   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__link_first ( LvalueRef::bind(this.clone()) , (link ).clone() , bucket , ) }   ;
 } previous = (link ).clone() ;
 previous_bucket = bucket ;
@@ -21142,7 +21152,8 @@ return ;
 ;
 } field!(link , next) .write( field!(field!(this , head_).cloned() , next).cloned() ) ;
 field!(field!(this , head_).cloned() , next) .write( (link ).clone() ) ;
-if ! ( ( field!(link , next).cloned() ).is_null() ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ! ( ( field!(link , next).cloned() ).is_null() ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } elem!(field!(this , buckets_).cloned() , bucket ) .write( field!(this , head_).cloned() ) ;
 } fn __insert_node ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_>, Value<bool>) > , mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_int__int__ > , ) { let this = this.as_pointer(); let mut code : usize =   { std_hash_int_ :: operator_call ( LvalueRef::bind(field_ptr!(this , hash_) ) ,  (  { std___cpp2rust_key_of_map_int__int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast().read()  , ) }   ;
 ;
@@ -22122,18 +22133,30 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_165.
         }
     };
     {
-        temporary!(__tmp_167: Value<(Value<i64>, Value<i64>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_168: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_167: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_168: Value<(Value<i64>, Value<i64>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __object = field_ptr!(uu.as_pointer(), __base);
+            let _hint: std___cpp2rust_hash_iterator_std_pair_const_int__int___true_ = {
+                let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___true_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std___cpp2rust_hash_iterator_std_pair_const_int__int___true_::constructor_3_1(
+                    __v.as_pointer(),
+                    LvalueRef::bind(temporary!(
+                        __tmp_167 = Rc::new(RefCell::new({
+                            std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::begin_21 ( LvalueRef::bind(field_ptr!(uu .as_pointer() , __base) ) , )
+                        }))
+                    )),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            };
             temporary!(
-                __tmp_167 = Rc::new(RefCell::new((
+                __tmp_168 = Rc::new(RefCell::new((
                     Rc::new(RefCell::new(1_i64)),
                     Rc::new(RefCell::new(2_i64))
                 )))
             );
-            std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::insert_46_struct_std_pair_long__long__0 ( LvalueRef::bind(__object) , { let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_pair_const_int__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_168 = Rc::new(RefCell::new(  { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::begin_21 ( LvalueRef::bind(field_ptr!(uu .as_pointer() , __base) ) , ) }   ))) )) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_167.as_pointer() ) , )
+            std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::insert_46_struct_std_pair_long__long__0 ( LvalueRef::bind(__object) , _hint , RvalueRef ::bind ( __tmp_168.as_pointer() ) , )
         }
     };
     {

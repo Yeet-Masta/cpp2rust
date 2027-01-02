@@ -47,9 +47,9 @@ fn main_0() -> i32 {
     index_first!(*s_0.with(Value::clone).borrow_mut(), { get_3(1,) }) = 9;
     let __rhs = { get_3(2) };
     index_first!(*s_0.with(Value::clone).borrow_mut(), ({ get_3(1,) }) & 3) += __rhs;
+    let __rhs = count_2.with(|rc| *rc.borrow());
     (*hash_1.with(Value::clone).borrow_mut())
-        [((*count_2.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-        count_2.with(|rc| *rc.borrow());
+        [((*count_2.with(Value::clone).borrow_mut()).postfix_inc()) as usize] = __rhs;
     index_first!(
         *hash_1.with(Value::clone).borrow_mut(),
         ({

@@ -2472,7 +2472,7 @@ impl std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ {
                 )
             })
         {
-            match ((  { std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: operator_index_37 ( LvalueRef::bind((  this   ).clone()) , assigned , ) }   ).as_pointer() , (  { std___cpp2rust_deque_iterator_std_basic_string_char___true_ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) }   ).const_cast() ,) { (__tmp_9, __tmp_10,) => { {__tmp_9 .write(  { ( *__tmp_10.upgrade().deref()  ).clone() }  ) ;
+            match ((  { std___cpp2rust_deque_iterator_std_basic_string_char___true_ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) }   ).const_cast() , (  { std_deque_std_basic_string_char___std_allocator_std_basic_string_char___ :: operator_index_37 ( LvalueRef::bind((  this   ).clone()) , assigned , ) }   ).as_pointer() ,) { (__tmp_9, __tmp_10,) => { {__tmp_10 .write(  { ( *__tmp_9.upgrade().deref()  ).clone() }  ) ;
 } } } ;
             assigned.prefix_inc();
             std___cpp2rust_deque_iterator_std_basic_string_char___true_::operator_inc_7(

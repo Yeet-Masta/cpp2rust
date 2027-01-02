@@ -119,10 +119,10 @@ pub fn operator_cmp_1(
 pub fn operator_sub_3(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ >>,
-) -> i64 {
+) -> isize {
     let a = a.const_cast();
     let b = b.const_cast();
-    return ({
+    return {
         temporary!(__tmp_7: Value<RandomAccessIterator<Num> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_9: Value<RandomAccessIterator<Num> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
@@ -143,7 +143,7 @@ pub fn operator_sub_3(
                 __r.as_pointer().read()
             }
         }
-    }) as i64;
+    };
 }
 pub fn Root_4(mut x: f64) -> f64 {
     return (x).sqrt();
@@ -679,12 +679,12 @@ pub fn pop_heap_16(
 ) {
     let first : Value<std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ >  = Rc::new(RefCell::new(first)) ;
     let last : Value<std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ >  = Rc::new(RefCell::new(last)) ;
-    let mut n: i64 = {
+    let mut n: i64 = ({
         operator_sub_3(
             LvalueRef::bind(last.as_pointer()),
             LvalueRef::bind(first.as_pointer()),
         )
-    };
+    }) as i64;
     if n > 1_i64 {
         let value : Value<Num > = Rc::new(RefCell::new( *(  { std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ :: operator_index ( LvalueRef::bind(first .as_pointer() ) ,   n - 1_i64   , ) }   ).as_pointer().upgrade().deref()  )) ;
         let __rhs =  *(  { std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ :: operator_index ( LvalueRef::bind(first .as_pointer() ) , 0_i64 , ) }   ).as_pointer().upgrade().deref()  ;
@@ -757,12 +757,12 @@ pub fn make_heap_18(
 ) {
     let first : Value<std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ >  = Rc::new(RefCell::new(first)) ;
     let last : Value<std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ >  = Rc::new(RefCell::new(last)) ;
-    let mut n: i64 = {
+    let mut n: i64 = ({
         operator_sub_3(
             LvalueRef::bind(last.as_pointer()),
             LvalueRef::bind(first.as_pointer()),
         )
-    };
+    }) as i64;
     {
         let mut i: i64 = n / 2_i64;
         'loop_: while i > 0_i64 {
@@ -835,7 +835,7 @@ pub fn sort_heap_20(
             LvalueRef::bind(last.as_pointer()),
             LvalueRef::bind(first.as_pointer()),
         )
-    }) > 1_i64
+    }) > 1_isize
     {
         'for_body: {
             {
@@ -1008,18 +1008,18 @@ pub fn partial_sort_9(
                     {
                         heap_adjust_14(
                             { (*first.borrow()).clone() },
-                            {
+                            ({
                                 operator_sub_3(
                                     LvalueRef::bind(middle.as_pointer()),
                                     LvalueRef::bind(middle.as_pointer()),
                                 )
-                            },
-                            {
+                            }) as i64,
+                            ({
                                 operator_sub_3(
                                     LvalueRef::bind(middle.as_pointer()),
                                     LvalueRef::bind(first.as_pointer()),
                                 )
-                            },
+                            }) as i64,
                             LvalueRef::bind(value.as_pointer()),
                         )
                     };

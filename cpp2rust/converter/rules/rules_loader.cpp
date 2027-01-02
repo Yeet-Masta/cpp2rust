@@ -1774,6 +1774,8 @@ private:
 
   clang::FunctionDecl *MakeWrapper(clang::FunctionDecl *function,
                                    clang::SourceLocation loc) {
+    // A macro of a system header may name the function, as basename does.
+    loc = ctx_.getSourceManager().getExpansionLoc(loc);
     auto *unit = ctx_.getTranslationUnitDecl();
     auto *method = llvm::dyn_cast<clang::CXXMethodDecl>(function);
     auto type = method ? GetWrapperType(method) : GetPlainType(function);

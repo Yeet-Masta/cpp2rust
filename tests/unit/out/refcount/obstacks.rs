@@ -372,9 +372,10 @@ pub fn __cpp2rust_obstack_1grow_17(mut stack: Ptr<obstack>, mut c: i8) {
     {
         __cpp2rust_obstack_make_room_14((stack).clone(), 1)
     };
+    let __rhs = c;
     field!(stack, next_free)
         .with_mut(|__v| __v.postfix_inc())
-        .write(c);
+        .write(__rhs);
 }
 pub fn __cpp2rust_obstack_ptr_grow_18(mut stack: Ptr<obstack>, mut pointer: AnyPtr) {
     {

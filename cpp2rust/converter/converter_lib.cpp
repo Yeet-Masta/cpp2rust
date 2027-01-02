@@ -850,6 +850,16 @@ bool IsPolymorphicBase(const clang::CXXRecordDecl *decl) {
   return entry != hierarchies.classes.end() && entry->second.is_base;
 }
 
+// Whether the class that method returns a pointer to can't be found from the
+// virtual base that the overridden method returns a pointer to.
+static bool ReturnsVirtuallyDerived(const clang::CXXMethodDecl *method,
+                                    const clang::CXXMethodDecl *overridden) {
+  auto *derived = method->getReturnType()->getPointeeCXXRecordDecl();
+  auto *base = overridden->getReturnType()->getPointeeCXXRecordDecl();
+  return derived && base && derived->hasDefinition() &&
+         derived->isVirtuallyDerivedFrom(base);
+}
+
 const clang::CXXMethodDecl *
 GetIntroducingMethod(const clang::CXXMethodDecl *method) {
   while (true) {
@@ -857,7 +867,8 @@ GetIntroducingMethod(const clang::CXXMethodDecl *method) {
         llvm::find_if(method->overridden_methods(), [](const auto *base) {
           return UsesVTable(base->getParent());
         });
-    if (overridden == method->overridden_methods().end()) {
+    if (overridden == method->overridden_methods().end() ||
+        ReturnsVirtuallyDerived(method, *overridden)) {
       return method->getCanonicalDecl();
     }
     method = *overridden;
@@ -1177,6 +1188,8 @@ bool OmitsVPtr(const clang::RecordDecl *decl) {
 }
 
 uint64_t GetRustAlignment(const clang::ASTContext &ctx, clang::QualType type) {
+  // The name of a type may have an alignment of its own, which Rust's has not.
+  type = type.getCanonicalType();
   if (auto *record = ctx.getBaseElementType(type)->getAsRecordDecl()) {
     if (auto packed = GetPackedAlignment(record->getDefinitionOrSelf())) {
       return *packed * ctx.getCharWidth();
@@ -3194,8 +3207,14 @@ std::string GetID(const clang::Decl *decl) {
   if (auto name = GetExternalName(decl)) {
     return *std::move(name);
   }
-  return GetLexicalSpecializationID(decl) + GetLocationID(decl) +
-         GetContextID(decl) + GetParamSignature(decl);
+  auto id = GetLexicalSpecializationID(decl) + GetLocationID(decl) +
+            GetContextID(decl) + GetParamSignature(decl);
+  // The implicit operator == is at the location of the operator <=>.
+  if (auto *function = decl->getAsFunction();
+      function && function->isImplicit() && IsComparisonOperator(function)) {
+    id += "==";
+  }
+  return id;
 }
 
 std::string GetDistinctName(std::string name, const clang::NamedDecl *decl) {
@@ -3779,7 +3798,12 @@ bool IsUserOperatorCall(const clang::CXXOperatorCallExpr *expr) {
   }
   if (callee->isDefaulted() && IsComparisonOperator(callee)) {
     const clang::Decl *owner = callee;
-    if (const auto *method = clang::dyn_cast<clang::CXXMethodDecl>(callee)) {
+    // An operator <=> also declares an implicit operator ==.
+    if (const auto *record = clang::dyn_cast<clang::CXXRecordDecl>(
+            callee->getLexicalDeclContext())) {
+      owner = record;
+    } else if (const auto *method =
+                   clang::dyn_cast<clang::CXXMethodDecl>(callee)) {
       owner = method->getParent();
     }
     return IsUserDefinedDecl(owner);
@@ -4221,6 +4245,17 @@ void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
   }
   TranslationUnitScope tu_scope(sema);
   sema.ForceDeclarationOfImplicitMembers(decl);
+  // Nothing can call a defaulted member whose requirements the template
+  // arguments don't meet.
+  for (auto *method : decl->methods()) {
+    clang::ConstraintSatisfaction satisfaction;
+    if (method->isDefaulted() && method->getTrailingRequiresClause() &&
+        !method->isDependentContext() &&
+        (sema.CheckFunctionConstraints(method, satisfaction) ||
+         !satisfaction.IsSatisfied)) {
+      method->setDeletedAsWritten(true);
+    }
+  }
   for (auto *field : decl->fields()) {
     if (field->hasInClassInitializer() && !field->getInClassInitializer()) {
       RuleDecls::Trial trial(sema);

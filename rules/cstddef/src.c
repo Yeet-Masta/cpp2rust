@@ -9,3 +9,5 @@ typedef ptrdiff_t t3;
 typedef __typeof__(sizeof(0)) t5;
 typedef ssize_t t6;
 typedef max_align_t t12;
+
+typedef __ssize_t t13;

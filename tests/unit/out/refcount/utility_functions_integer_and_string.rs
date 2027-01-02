@@ -902,7 +902,8 @@ pub fn stod_27(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
     if (libcc2rs::cpp2rust_errno().read()) == libc::ERANGE {
         std::process::abort();
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }
@@ -921,7 +922,8 @@ pub fn stold_28(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
     if (libcc2rs::cpp2rust_errno().read()) == libc::ERANGE {
         std::process::abort();
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }
@@ -940,7 +942,8 @@ pub fn stol_26(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base:
     if (libcc2rs::cpp2rust_errno().read()) == libc::ERANGE {
         std::process::abort();
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }
@@ -959,7 +962,8 @@ pub fn stoul_29(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base
     if (libcc2rs::cpp2rust_errno().read()) == libc::ERANGE {
         std::process::abort();
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }
@@ -978,7 +982,8 @@ pub fn stoi_30(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base:
     if ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE) || (value != ((value as i32) as i64)) {
         std::process::abort();
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }

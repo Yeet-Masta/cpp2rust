@@ -1144,7 +1144,8 @@ fn main_0() -> i32 {
     };
     {
         temporary!(__tmp_12: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (  { temporary!(__tmp_12 = Rc::new(RefCell::new(2 ))); std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_5 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_12.as_pointer() ) , ) }   ).as_pointer() .write(  r.read()  )
+        let __rhs = r.read();
+        (  { temporary!(__tmp_12 = Rc::new(RefCell::new(2 ))); std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_5 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_12.as_pointer() ) , ) }   ).as_pointer() .write( __rhs )
     };
     {
         temporary!(__tmp_13: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -1167,7 +1168,8 @@ fn main_0() -> i32 {
     };
     let mut arr: [i32; 4] = [1, 2, 3, 0];
     let mut i: i32 = 0;
-    arr[(i.postfix_inc()) as usize] = i;
+    let __rhs = i;
+    arr[(i.postfix_inc()) as usize] = __rhs;
     let __rhs = {
         arr[(1) as usize] = 9;
         arr[(1) as usize]

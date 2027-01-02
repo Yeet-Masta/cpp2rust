@@ -3038,7 +3038,8 @@ return ;
 ;
 } field!(link , next) .write( field!(field!(this , head_).cloned() , next).cloned() ) ;
 field!(field!(this , head_).cloned() , next) .write( (link ).clone() ) ;
-if ! ( ( field!(link , next).cloned() ).is_null() ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ! ( ( field!(link , next).cloned() ).is_null() ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } elem!(field!(this , buckets_).cloned() , bucket ) .write( field!(this , head_).cloned() ) ;
 } fn __insert_node ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_>, Value<bool>) > , mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_int__int__ > , ) { let this = this.as_pointer(); let mut code : usize =   { std_hash_int_ :: operator_call ( LvalueRef::bind(field_ptr!(this , hash_) ) ,  (  { std___cpp2rust_key_of_map_int__int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast().read()  , ) }   ;
 ;
@@ -6423,7 +6424,8 @@ pub fn stod_112(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
             throwing___throw_out_of_range_33(Ptr::<i8>::from_string_literal(b"stod"))
         };
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }
@@ -6446,7 +6448,8 @@ pub fn stoul_113(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut bas
             throwing___throw_out_of_range_33(Ptr::<i8>::from_string_literal(b"stoul"))
         };
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }
@@ -6469,7 +6472,8 @@ pub fn stoull_114(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut ba
             throwing___throw_out_of_range_33(Ptr::<i8>::from_string_literal(b"stoull"))
         };
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }
@@ -6492,7 +6496,8 @@ pub fn stoi_111(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base
             throwing___throw_out_of_range_33(Ptr::<i8>::from_string_literal(b"stoi"))
         };
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }

@@ -14616,6 +14616,9 @@ __p } , )
                     if {
                         temporary!(__tmp_121: Value<std_error_condition > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         (!({
+                            let _a: Ptr<std_error_code> =
+                                ({ std_system_error::code(LvalueRef::bind((error).clone())) })
+                                    .const_cast();
                             temporary!(
                                 __tmp_121,
                                 std_error_condition::constructor_3_1(
@@ -14624,10 +14627,7 @@ __p } , )
                                 )
                             );
                             operator_eq_86(
-                                LvalueRef::bind(
-                                    ({ std_system_error::code(LvalueRef::bind((error).clone())) })
-                                        .const_cast(),
-                                ),
+                                LvalueRef::bind(_a),
                                 LvalueRef::bind(__tmp_121.as_pointer()),
                             )
                         })) || (({ operator_bitand_114(policy, std_launch_deferred) })
@@ -14704,6 +14704,9 @@ __p } , )
                     if {
                         temporary!(__tmp_124: Value<std_error_condition > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         (!({
+                            let _a: Ptr<std_error_code> =
+                                ({ std_system_error::code(LvalueRef::bind((error).clone())) })
+                                    .const_cast();
                             temporary!(
                                 __tmp_124,
                                 std_error_condition::constructor_3_1(
@@ -14712,10 +14715,7 @@ __p } , )
                                 )
                             );
                             operator_eq_86(
-                                LvalueRef::bind(
-                                    ({ std_system_error::code(LvalueRef::bind((error).clone())) })
-                                        .const_cast(),
-                                ),
+                                LvalueRef::bind(_a),
                                 LvalueRef::bind(__tmp_124.as_pointer()),
                             )
                         })) || (({ operator_bitand_114(policy, std_launch_deferred) })
@@ -14790,6 +14790,9 @@ __p } , )
                     if {
                         temporary!(__tmp_127: Value<std_error_condition > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         (!({
+                            let _a: Ptr<std_error_code> =
+                                ({ std_system_error::code(LvalueRef::bind((error).clone())) })
+                                    .const_cast();
                             temporary!(
                                 __tmp_127,
                                 std_error_condition::constructor_3_1(
@@ -14798,10 +14801,7 @@ __p } , )
                                 )
                             );
                             operator_eq_86(
-                                LvalueRef::bind(
-                                    ({ std_system_error::code(LvalueRef::bind((error).clone())) })
-                                        .const_cast(),
-                                ),
+                                LvalueRef::bind(_a),
                                 LvalueRef::bind(__tmp_127.as_pointer()),
                             )
                         })) || (({ operator_bitand_114(policy, std_launch_deferred) })
@@ -14891,6 +14891,9 @@ __p } , )
                     if {
                         temporary!(__tmp_130: Value<std_error_condition > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         (!({
+                            let _a: Ptr<std_error_code> =
+                                ({ std_system_error::code(LvalueRef::bind((error).clone())) })
+                                    .const_cast();
                             temporary!(
                                 __tmp_130,
                                 std_error_condition::constructor_3_1(
@@ -14899,10 +14902,7 @@ __p } , )
                                 )
                             );
                             operator_eq_86(
-                                LvalueRef::bind(
-                                    ({ std_system_error::code(LvalueRef::bind((error).clone())) })
-                                        .const_cast(),
-                                ),
+                                LvalueRef::bind(_a),
                                 LvalueRef::bind(__tmp_130.as_pointer()),
                             )
                         })) || (({ operator_bitand_114(policy, std_launch_deferred) })
@@ -15534,6 +15534,9 @@ fn main_0() -> i32 {
                             },
                             {
                                 {
+                                    let _a: Ptr<std_error_code> =
+                                        ({ std_future_error::code(LvalueRef::bind((x).clone())) })
+                                            .const_cast();
                                     temporary!(
                                         __tmp_159,
                                         std_error_code::constructor_3_1(
@@ -15542,12 +15545,7 @@ fn main_0() -> i32 {
                                         )
                                     );
                                     operator_eq_84(
-                                        LvalueRef::bind(
-                                            ({
-                                                std_future_error::code(LvalueRef::bind((x).clone()))
-                                            })
-                                            .const_cast(),
-                                        ),
+                                        LvalueRef::bind(_a),
                                         LvalueRef::bind(__tmp_159.as_pointer()),
                                     )
                                 }

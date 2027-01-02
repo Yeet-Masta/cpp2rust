@@ -255,10 +255,11 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while i < 20 {
             'for_body: {
-                (v).element(i as usize).write(P {
+                let __rhs = P {
                     k: ((i * 7) % 5),
                     v: i,
-                });
+                };
+                (v).element(i as usize).write(__rhs);
             }
             i.prefix_inc();
         }
@@ -602,18 +603,19 @@ fn main_0() -> i32 {
             let __v: Value<RandomAccessIterator<i8>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
+                let _first: std_istreambuf_iterator_char__std_char_traits_char__ = {
+                    let __v: Value<std_istreambuf_iterator_char__std_char_traits_char__> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    std_istreambuf_iterator_char__std_char_traits_char__::constructor_2(
+                        __v.as_pointer(),
+                        LvalueRef::bind(ss.as_pointer()),
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                };
                 temporary!(__tmp_37 = Rc::new(RefCell::new(RandomAccessIterator::Vec(o.decay()))));
                 copy_n_16(
                     __v.as_pointer(),
-                    {
-                        let __v: Value<std_istreambuf_iterator_char__std_char_traits_char__> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        std_istreambuf_iterator_char__std_char_traits_char__::constructor_2(
-                            __v.as_pointer(),
-                            LvalueRef::bind(ss.as_pointer()),
-                        );
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    },
+                    _first,
                     2,
                     ParameterObject::bind(__tmp_37.as_pointer()),
                 )
@@ -635,6 +637,15 @@ fn main_0() -> i32 {
             let __v: Value<RandomAccessIterator<i8>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
+                let _first: std_istreambuf_iterator_char__std_char_traits_char__ = {
+                    let __v: Value<std_istreambuf_iterator_char__std_char_traits_char__> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    std_istreambuf_iterator_char__std_char_traits_char__::constructor_2(
+                        __v.as_pointer(),
+                        LvalueRef::bind(ss.as_pointer()),
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                };
                 temporary!(__tmp_38, {
                     let __n: Value<isize> = Rc::new(RefCell::new(2_isize));
                     Addition::addition(
@@ -648,15 +659,7 @@ fn main_0() -> i32 {
                 });
                 copy_n_16(
                     __v.as_pointer(),
-                    {
-                        let __v: Value<std_istreambuf_iterator_char__std_char_traits_char__> =
-                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        std_istreambuf_iterator_char__std_char_traits_char__::constructor_2(
-                            __v.as_pointer(),
-                            LvalueRef::bind(ss.as_pointer()),
-                        );
-                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                    },
+                    _first,
                     3,
                     ParameterObject::bind(__tmp_38.as_pointer()),
                 )

@@ -50,9 +50,9 @@ impl Tracked {
 impl Destructible for Tracked {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
+        let __rhs = field!(this, id).read();
         (*destroyed_0.with(Value::clone).borrow_mut())
-            [((*destructions_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            field!(this, id).read();
+            [((*destructions_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] = __rhs;
     }
 }
 #[derive(TypeTraits)]
@@ -75,9 +75,9 @@ impl Source {
 impl Destructible for Source {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
+        let __rhs = -field!(this, id).read();
         (*destroyed_0.with(Value::clone).borrow_mut())
-            [((*destructions_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            -field!(this, id).read();
+            [((*destructions_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] = __rhs;
     }
 }
 #[derive(TypeTraits)]
@@ -93,9 +93,9 @@ pub struct Plain {
 impl Destructible for Plain {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
+        let __rhs = field!(this, id).read();
         (*destroyed_0.with(Value::clone).borrow_mut())
-            [((*destructions_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            field!(this, id).read();
+            [((*destructions_1.with(Value::clone).borrow_mut()).postfix_inc()) as usize] = __rhs;
     }
 }
 #[derive(TypeTraits)]
@@ -2602,9 +2602,9 @@ impl p8_extended_order_with_statics_Static {
 impl Destructible for p8_extended_order_with_statics_Static {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
+        let __rhs = field!(this, id).read();
         (*order_98.with(Value::clone).borrow_mut())
-            [((*next_99.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            field!(this, id).read();
+            [((*next_99.with(Value::clone).borrow_mut()).postfix_inc()) as usize] = __rhs;
         if field!(this, id).read() == 1 {
             assert!(
                 (next_99.with(|rc| *rc.borrow()) == 4)

@@ -940,6 +940,15 @@ impl std_ranges___equal_fn {
             temporary!(__tmp_1: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             return {
                 let __object = (this).clone();
+                let _first1_: Ptr<i8> = {
+                    std_ranges___access__Begin :: operator_call_2_class_std_basic_string_view_char__ref ( LvalueRef::bind(begin_2.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r1_ ).clone() ) , )
+                };
+                let _last1_: Ptr<i8> = {
+                    std_ranges___access__End::operator_call_2_class_std_basic_string_view_char__ref(
+                        LvalueRef::bind(end_3.with(|v| v.as_pointer())),
+                        LvalueRef::bind((r1_).clone()),
+                    )
+                };
                 temporary!(
                     __tmp_0,
                     std_ranges___access__Begin::operator_call_2_class_std_basic_string_char__ref(
@@ -956,7 +965,7 @@ impl std_ranges___equal_fn {
                         LvalueRef::bind((r2_).clone()),
                     )
                 );
-                std_ranges___equal_fn :: operator_call_1_const_char_ptr_const_char_ptr_class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char____class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char____struct_std_ranges_equal_to_struct_std_identity_struct_std_identity ( LvalueRef::bind(__object) ,   { std_ranges___access__Begin :: operator_call_2_class_std_basic_string_view_char__ref ( LvalueRef::bind(begin_2.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r1_ ).clone() ) , ) }   ,   { std_ranges___access__End :: operator_call_2_class_std_basic_string_view_char__ref ( LvalueRef::bind(end_3.with(|v| v.as_pointer()) ) , LvalueRef ::bind ( (r1_ ).clone() ) , ) }   , ParameterObject::bind(__tmp_0.as_pointer()) , ParameterObject::bind(__tmp_1.as_pointer()) , pred_ , proj1_ , proj2_ , )
+                std_ranges___equal_fn :: operator_call_1_const_char_ptr_const_char_ptr_class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char____class___gnu_cxx___normal_iterator_char_ptr__class_std_basic_string_char____struct_std_ranges_equal_to_struct_std_identity_struct_std_identity ( LvalueRef::bind(__object) , _first1_ , _last1_ , ParameterObject::bind(__tmp_0.as_pointer()) , ParameterObject::bind(__tmp_1.as_pointer()) , pred_ , proj1_ , proj2_ , )
             };
         };
     }

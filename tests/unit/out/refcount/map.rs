@@ -5519,7 +5519,8 @@ fn main_0() -> i32 {
     let mut x: i32 = 4;
     {
         temporary!(__tmp_74: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (  { temporary!(__tmp_74 = Rc::new(RefCell::new(1_i16 ))); std_map_short__unsigned_int__std_less_short___std_allocator_std_pair_const_short__unsigned_int___ :: operator_index_5 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_74.as_pointer() ) , ) }   ).as_pointer() .write(   x as u32   )
+        let __rhs = x as u32;
+        (  { temporary!(__tmp_74 = Rc::new(RefCell::new(1_i16 ))); std_map_short__unsigned_int__std_less_short___std_allocator_std_pair_const_short__unsigned_int___ :: operator_index_5 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_74.as_pointer() ) , ) }   ).as_pointer() .write( __rhs )
     };
     assert!(
         ({
@@ -5938,7 +5939,8 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ) }   ))).as_pointer()).bind_
         Rc::new(RefCell::new(1 as i64)),
     )));
     let mut value: f64 = 2_f64;
-    (  { std_map_std_pair_int__long___double__std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double___ :: operator_index_4 ( LvalueRef::bind(other_map .as_pointer() ) , LvalueRef ::bind ( key0 .as_pointer() ) , ) }   ).as_pointer() .write( value ) ;
+    let __rhs = value;
+    (  { std_map_std_pair_int__long___double__std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double___ :: operator_index_4 ( LvalueRef::bind(other_map .as_pointer() ) , LvalueRef ::bind ( key0 .as_pointer() ) , ) }   ).as_pointer() .write( __rhs ) ;
     value =  (  { std_map_std_pair_int__long___double__std_less_std_pair_int__long____std_allocator_std_pair_const_std_pair_int__long___double___ :: operator_index_4 ( LvalueRef::bind(other_map .as_pointer() ) , LvalueRef ::bind ( key0 .as_pointer() ) , ) }   ).as_pointer().read()  ;
     assert!(
         ({
@@ -6011,7 +6013,8 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ) }   ))).as_pointer()).bind_
         let mut i: u32 = 0_u32;
         'loop_: while (i as usize) < (indexes).size() {
             'for_body: {
-                (  { std_map_int__bool__std_less_int___std_allocator_std_pair_const_int__bool___ :: operator_index_4 ( LvalueRef::bind(m2 .as_pointer() ) , LvalueRef ::bind ( (indexes ).element(   i as usize    ) ) , ) }   ).as_pointer() .write(   ( i ) . wrapping_rem ( 2_u32 ) != 0   ) ;
+                let __rhs = (i).wrapping_rem(2_u32) != 0;
+                (  { std_map_int__bool__std_less_int___std_allocator_std_pair_const_int__bool___ :: operator_index_4 ( LvalueRef::bind(m2 .as_pointer() ) , LvalueRef ::bind ( (indexes ).element(   i as usize    ) ) , ) }   ).as_pointer() .write( __rhs ) ;
             }
             i.prefix_inc();
         }

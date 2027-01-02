@@ -81,7 +81,7 @@ pub fn operator_lt_0(
 pub fn operator_sub_2(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
-) -> isize {
+) -> i64 {
     let a = a.const_cast();
     let b = b.const_cast();
     return {
@@ -99,12 +99,12 @@ pub fn operator_sub_2(
                 LvalueRef::bind(__tmp_4.as_pointer()),
             )
         }) as i64
-    } as isize;
+    };
 }
 pub fn operator_sub_4(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_int_ptr__std_vector_int__std_allocator_int____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_const_int_ptr__std_vector_int__std_allocator_int____ >>,
-) -> isize {
+) -> i64 {
     let a = a.const_cast();
     let b = b.const_cast();
     return {
@@ -122,7 +122,7 @@ pub fn operator_sub_4(
                 LvalueRef::bind(__tmp_6.as_pointer()),
             )
         }) as i64
-    } as isize;
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();

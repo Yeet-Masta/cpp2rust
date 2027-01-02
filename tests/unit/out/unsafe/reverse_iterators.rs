@@ -380,7 +380,7 @@ pub unsafe fn operator_sub_7(
 pub unsafe fn operator_sub_8(
     a: LvalueRef<Const<std_reverse_iterator_int_ptr_>>,
     b: LvalueRef<Const<std_reverse_iterator_int_ptr_>>,
-) -> isize {
+) -> i64 {
     let a = a.as_ptr() as *const std_reverse_iterator_int_ptr_;
     let b = b.as_ptr() as *const std_reverse_iterator_int_ptr_;
     return ((std_reverse_iterator_int_ptr_::base(LvalueRef::bind(&raw const (*b))) as usize)
@@ -388,7 +388,7 @@ pub unsafe fn operator_sub_8(
             std_reverse_iterator_int_ptr_::base(LvalueRef::bind(&raw const (*a))) as usize,
         )
         .cast_signed()
-        / ::std::mem::size_of::<i32>().cast_signed()) as i64 as isize;
+        / ::std::mem::size_of::<i32>().cast_signed()) as i64;
 }
 pub unsafe fn operator_sub_9(
     a: LvalueRef<
@@ -596,7 +596,7 @@ unsafe fn main_0() -> i32 {
                         LvalueRef::bind(&mut __tmp_47),
                         LvalueRef::bind(&mut __tmp_48),
                     )
-                }) == (3_isize))
+                }) == (3_i64))
         )
     };
     let mut array: [i32; 3] = [4, 5, 6];

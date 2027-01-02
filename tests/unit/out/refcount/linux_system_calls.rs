@@ -459,7 +459,8 @@ pub fn getspnam_r_18(
         result.write(Ptr::<spwd>::null());
     }
     if error == libc::ENOENT {
-        libcc2rs::cpp2rust_errno().write(old_errno);
+        let __rhs = old_errno;
+        libcc2rs::cpp2rust_errno().write(__rhs);
         return 0;
     }
     return error;

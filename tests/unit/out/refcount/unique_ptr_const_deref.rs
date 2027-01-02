@@ -213,13 +213,14 @@ pub fn read_val_1(mut h: Ptr<Holder>) -> i32 {
     .read();
 }
 pub fn write_val_2(mut h: Ptr<Holder>, mut v: i32) {
+    let __rhs = v;
     ({
         std_unique_ptr_int__std_default_delete_int__::operator_deref(LvalueRef::bind(field_ptr!(
             h, val
         )))
     })
     .as_pointer()
-    .write(v);
+    .write(__rhs);
 }
 pub fn main() {
     __cpp2rust_init_globals();

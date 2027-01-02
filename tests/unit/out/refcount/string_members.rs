@@ -55,20 +55,25 @@ pub fn construct_0() {
         )
     };
     {
-        temporary!(__tmp_7: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_8: Value<Box<[ i8 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_7: Value<CxxInitializerList<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_9: Value<CxxAllocator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(__tmp_6, {
-            temporary!(__tmp_7 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
+            temporary!(
+                __tmp_7 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(
+                        __tmp_8 = Rc::new(RefCell::new(Box::<[_]>::from(['a' as i8, 'b' as i8,])))
+                    )
+                    .decay(),
+                    2
+                )))
+            );
+            temporary!(__tmp_9 = Rc::new(RefCell::new(CxxAllocator::zero_init())));
             basic_string_construct_3(
                 __tmp_6.as_pointer(),
-                ParameterObject::bind(
-                    (Rc::new(RefCell::new(CxxInitializerList::new(
-                        (Rc::new(RefCell::new(Box::<[_]>::from(['a' as i8, 'b' as i8])))).decay(),
-                        2,
-                    ))))
-                    .as_pointer(),
-                ),
-                LvalueRef::bind(__tmp_7.as_pointer()),
+                ParameterObject::bind(__tmp_7.as_pointer()),
+                LvalueRef::bind(__tmp_9.as_pointer()),
             )
         }),)
         {
@@ -90,13 +95,13 @@ pub fn modify_4() {
     }));
     let _dtor_s = DestroyGuard::new(&s);
     {
-        temporary!(__tmp_9: Value<Box<[ i8 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_8: Value<CxxInitializerList<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_11: Value<Box<[ i8 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_10: Value<CxxInitializerList<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
-                __tmp_8 = Rc::new(RefCell::new(CxxInitializerList::new(
+                __tmp_10 = Rc::new(RefCell::new(CxxInitializerList::new(
                     temporary!(
-                        __tmp_9 = Rc::new(RefCell::new(Box::<[_]>::from(['y' as i8, 'z' as i8,])))
+                        __tmp_11 = Rc::new(RefCell::new(Box::<[_]>::from(['y' as i8, 'z' as i8,])))
                     )
                     .decay(),
                     2
@@ -118,7 +123,7 @@ pub fn modify_4() {
                         })
                     }
                 }),
-                ParameterObject::bind(__tmp_8.as_pointer()),
+                ParameterObject::bind(__tmp_10.as_pointer()),
             )
         }
     };
@@ -149,35 +154,35 @@ pub fn modify_4() {
             .with_c_str(|__s| (*s.borrow())[..(*s.borrow()).len().saturating_sub(1)] == *__s)
     });
     {
-        temporary!(__tmp_10: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_13: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_12: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_11: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_16: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_15: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_14: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<RandomAccessIterator<i8>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
                 temporary!(
-                    __tmp_10,
+                    __tmp_12,
                     Constructor::construct(
-                        __tmp_10.as_pointer(),
-                        (
-                            ((Rc::new(RefCell::new(RandomAccessIterator::Vec(s.decay()))))
-                                .as_pointer())
-                            .bind_lvalue_const(),
-                        )
+                        __tmp_12.as_pointer(),
+                        ((temporary!(
+                            __tmp_13 = Rc::new(RefCell::new(RandomAccessIterator::Vec(s.decay())))
+                        ))
+                        .bind_lvalue_const(),)
                     )
                 );
                 temporary!(
-                    __tmp_11,
+                    __tmp_14,
                     Constructor::construct(
-                        __tmp_11.as_pointer(),
-                        ((temporary!(__tmp_12, {
+                        __tmp_14.as_pointer(),
+                        ((temporary!(__tmp_15, {
                             let __n: Value<isize> = Rc::new(RefCell::new(2_isize));
                             Addition::addition(
-                                __tmp_12.as_pointer(),
+                                __tmp_15.as_pointer(),
                                 (temporary!(
-                                    __tmp_13 =
+                                    __tmp_16 =
                                         Rc::new(RefCell::new(RandomAccessIterator::Vec(s.decay())))
                                 ))
                                 .bind_lvalue_const(),
@@ -190,8 +195,8 @@ pub fn modify_4() {
                 basic_string_erase_8(
                     __v.as_pointer(),
                     LvalueRef::bind(s.as_pointer()),
-                    ParameterObject::bind(__tmp_10.as_pointer()),
-                    ParameterObject::bind(__tmp_11.as_pointer()),
+                    ParameterObject::bind(__tmp_12.as_pointer()),
+                    ParameterObject::bind(__tmp_14.as_pointer()),
                 )
             };
         }
@@ -200,28 +205,29 @@ pub fn modify_4() {
         (*s.borrow_mut()).replace_chars(1_usize, 2_usize, &[]);
     };
     {
-        temporary!(__tmp_15: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_14: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_19: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_18: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_17: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((Ptr::<i8>::from_string_literal(b"abcdexxyz"))
                 .with_c_str(|__s| (*s.borrow())[..(*s.borrow()).len().saturating_sub(1)] == *__s))
                 && ((((Indirection::indirection(
-                    (temporary!(__tmp_14, {
+                    (temporary!(__tmp_17, {
                         temporary!(
-                            __tmp_15,
+                            __tmp_18,
                             Constructor::construct(
-                                __tmp_15.as_pointer(),
-                                (
-                                    ((Rc::new(RefCell::new(RandomAccessIterator::Vec(s.decay()))))
-                                        .as_pointer())
-                                    .bind_lvalue_const(),
-                                )
+                                __tmp_18.as_pointer(),
+                                ((temporary!(
+                                    __tmp_19 =
+                                        Rc::new(RefCell::new(RandomAccessIterator::Vec(s.decay())))
+                                ))
+                                .bind_lvalue_const(),)
                             )
                         );
                         basic_string_erase_9(
-                            __tmp_14.as_pointer(),
+                            __tmp_17.as_pointer(),
                             LvalueRef::bind(s.as_pointer()),
-                            ParameterObject::bind(__tmp_15.as_pointer()),
+                            ParameterObject::bind(__tmp_18.as_pointer()),
                         )
                     }))
                     .bind_lvalue_const()
@@ -272,21 +278,21 @@ pub fn modify_4() {
             })
             .as_pointer(),)
             {
-                (__tmp_16,) => (Ptr::<i8>::from_string_literal(b"kkk")).with_c_str(|__s| {
-                    (*__tmp_16.upgrade().deref())
-                        [..(*__tmp_16.upgrade().deref()).len().saturating_sub(1)]
+                (__tmp_20,) => (Ptr::<i8>::from_string_literal(b"kkk")).with_c_str(|__s| {
+                    (*__tmp_20.upgrade().deref())
+                        [..(*__tmp_20.upgrade().deref()).len().saturating_sub(1)]
                         == *__s
                 }),
             })
     });
     {
-        temporary!(__tmp_18: Value<Box<[ i8 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_17: Value<CxxInitializerList<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_22: Value<Box<[ i8 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_21: Value<CxxInitializerList<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             temporary!(
-                __tmp_17 = Rc::new(RefCell::new(CxxInitializerList::new(
+                __tmp_21 = Rc::new(RefCell::new(CxxInitializerList::new(
                     temporary!(
-                        __tmp_18 = Rc::new(RefCell::new(Box::<[_]>::from(['a' as i8, 'b' as i8,])))
+                        __tmp_22 = Rc::new(RefCell::new(Box::<[_]>::from(['a' as i8, 'b' as i8,])))
                     )
                     .decay(),
                     2
@@ -294,7 +300,7 @@ pub fn modify_4() {
             );
             basic_string_operator_PlusEqual_15(
                 LvalueRef::bind(s.as_pointer()),
-                ParameterObject::bind(__tmp_17.as_pointer()),
+                ParameterObject::bind(__tmp_21.as_pointer()),
             )
         }
     };
@@ -319,7 +325,7 @@ pub fn modify_4() {
     });
     let buffer: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_i8; 4])));
     {
-        temporary!(__tmp_20: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_24: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((({
                 basic_string_copy_17(
@@ -331,17 +337,17 @@ pub fn modify_4() {
             }) as usize)
                 == 3_usize)
                 && (match (temporary!(
-                    __tmp_20 = Rc::new(RefCell::new({
+                    __tmp_24 = Rc::new(RefCell::new({
                         let mut __bytes = (buffer.decay()).to_c_bytes();
                         __bytes.push(0);
                         __bytes
                     }))
                 ),)
                 {
-                    (__tmp_19,) => {
+                    (__tmp_23,) => {
                         (Ptr::<i8>::from_string_literal(b"the")).with_c_str(|__s| {
-                            (*__tmp_19.upgrade().deref())
-                                [..(*__tmp_19.upgrade().deref()).len().saturating_sub(1)]
+                            (*__tmp_23.upgrade().deref())
+                                [..(*__tmp_23.upgrade().deref()).len().saturating_sub(1)]
                                 == *__s
                         })
                     }
@@ -432,49 +438,49 @@ pub fn search_18() {
 pub fn numbers_26() {
     let end: Value<usize> = Rc::new(RefCell::new(0_usize));
     {
-        temporary!(__tmp_21: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_25: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(
-                    __tmp_21 = Rc::new(RefCell::new({
+                    __tmp_25 = Rc::new(RefCell::new({
                         let mut __bytes = (Ptr::<i8>::from_string_literal(b"12x")).to_c_bytes();
                         __bytes.push(0);
                         __bytes
                     }))
                 );
-                stoi_27(LvalueRef::bind(__tmp_21.as_pointer()), end.as_pointer(), 10)
+                stoi_27(LvalueRef::bind(__tmp_25.as_pointer()), end.as_pointer(), 10)
             }) == 12)
                 && ((*end.borrow()) == 2_usize)
         )
     };
     {
-        temporary!(__tmp_22: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_23: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_26: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_27: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(
-                    __tmp_22 = Rc::new(RefCell::new({
+                    __tmp_26 = Rc::new(RefCell::new({
                         let mut __bytes = (Ptr::<i8>::from_string_literal(b"ff")).to_c_bytes();
                         __bytes.push(0);
                         __bytes
                     }))
                 );
                 stol_28(
-                    LvalueRef::bind(__tmp_22.as_pointer()),
+                    LvalueRef::bind(__tmp_26.as_pointer()),
                     Ptr::<usize>::null(),
                     16,
                 )
             }) == 255_i64)
                 && (({
                     temporary!(
-                        __tmp_23 = Rc::new(RefCell::new({
+                        __tmp_27 = Rc::new(RefCell::new({
                             let mut __bytes = (Ptr::<i8>::from_string_literal(b"7")).to_c_bytes();
                             __bytes.push(0);
                             __bytes
                         }))
                     );
                     stoull_29(
-                        LvalueRef::bind(__tmp_23.as_pointer()),
+                        LvalueRef::bind(__tmp_27.as_pointer()),
                         Ptr::<usize>::null(),
                         10,
                     )
@@ -482,33 +488,33 @@ pub fn numbers_26() {
         )
     };
     {
-        temporary!(__tmp_24: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_28: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(
-                    __tmp_24 = Rc::new(RefCell::new({
+                    __tmp_28 = Rc::new(RefCell::new({
                         let mut __bytes = (Ptr::<i8>::from_string_literal(b"2.5e1")).to_c_bytes();
                         __bytes.push(0);
                         __bytes
                     }))
                 );
-                stod_30(LvalueRef::bind(__tmp_24.as_pointer()), end.as_pointer())
+                stod_30(LvalueRef::bind(__tmp_28.as_pointer()), end.as_pointer())
             }) == 25_f64)
                 && ((*end.borrow()) == 5_usize)
         )
     };
     {
-        temporary!(__tmp_25: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_29: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
                 temporary!(
-                    __tmp_25 = Rc::new(RefCell::new({
+                    __tmp_29 = Rc::new(RefCell::new({
                         let mut __bytes = (Ptr::<i8>::from_string_literal(b"-0.5")).to_c_bytes();
                         __bytes.push(0);
                         __bytes
                     }))
                 );
-                stof_31(LvalueRef::bind(__tmp_25.as_pointer()), Ptr::<usize>::null())
+                stof_31(LvalueRef::bind(__tmp_29.as_pointer()), Ptr::<usize>::null())
             }) == -0.5_f32
         )
     };
@@ -544,11 +550,11 @@ pub fn basic_string_construct_1(
         std::process::abort();
     }
     __return.write({
-        let mut __tmp_26 = { (other.decay()).offset((pos) as isize) };
-        let mut __tmp_27 =
+        let mut __tmp_30 = { (other.decay()).offset((pos) as isize) };
+        let mut __tmp_31 =
             { (((*other.upgrade().deref()).len() - 1) as u64).wrapping_sub(pos as u64) as usize };
-        let mut __v = Vec::with_capacity((__tmp_27) + 1);
-        (__tmp_26).with_slice(__tmp_27, |__s| __v.extend_from_slice(__s));
+        let mut __v = Vec::with_capacity((__tmp_31) + 1);
+        (__tmp_30).with_slice(__tmp_31, |__s| __v.extend_from_slice(__s));
         __v.push(0);
         __v
     });
@@ -565,14 +571,14 @@ pub fn basic_string_construct_2(
         std::process::abort();
     }
     __return.write({
-        let mut __tmp_28 = { (other.decay()).offset((pos) as isize) };
-        let mut __tmp_29 = {
+        let mut __tmp_32 = { (other.decay()).offset((pos) as isize) };
+        let mut __tmp_33 = {
             (libcc2rs::min(n as u64, {
                 (((*other.upgrade().deref()).len() - 1) as u64).wrapping_sub(pos as u64)
             })) as usize
         };
-        let mut __v = Vec::with_capacity((__tmp_29) + 1);
-        (__tmp_28).with_slice(__tmp_29, |__s| __v.extend_from_slice(__s));
+        let mut __v = Vec::with_capacity((__tmp_33) + 1);
+        (__tmp_32).with_slice(__tmp_33, |__s| __v.extend_from_slice(__s));
         __v.push(0);
         __v
     });
@@ -586,10 +592,10 @@ pub fn basic_string_construct_3(
     let list = list.as_pointer();
     let _a1 = _a1.const_cast();
     __return.write({
-        let mut __tmp_30 = { { (*list.upgrade().deref()).begin() } };
-        let mut __tmp_31 = { (*list.upgrade().deref()).size() };
-        let mut __v = Vec::with_capacity((__tmp_31) + 1);
-        (__tmp_30).with_slice(__tmp_31, |__s| __v.extend_from_slice(__s));
+        let mut __tmp_34 = { { (*list.upgrade().deref()).begin() } };
+        let mut __tmp_35 = { (*list.upgrade().deref()).size() };
+        let mut __v = Vec::with_capacity((__tmp_35) + 1);
+        (__tmp_34).with_slice(__tmp_35, |__s| __v.extend_from_slice(__s));
         __v.push(0);
         __v
     });
@@ -599,21 +605,21 @@ pub fn basic_string_resize_13(self_: LvalueRef<Vec<i8>>, mut n: usize, mut c: i8
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).len() - 1 }) {
         {
-            let mut __tmp_32 =
+            let mut __tmp_36 =
                 { (n as u64).wrapping_sub(((*self_.upgrade().deref()).len() - 1) as u64) as usize };
-            let mut __tmp_33 = { c };
+            let mut __tmp_37 = { c };
             self_.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).resize((*__b0).len() + (__tmp_32), __tmp_33);
+                (*__b0).resize((*__b0).len() + (__tmp_36), __tmp_37);
                 (*__b0).push(0);
             })
         };
     } else {
         {
-            let mut __tmp_34 = { n };
+            let mut __tmp_38 = { n };
             self_.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).resize((__tmp_34) as usize, 0);
+                (*__b0).resize((__tmp_38) as usize, 0);
                 (*__b0).push(0)
             })
         };
@@ -636,9 +642,9 @@ pub fn basic_string_append_5(
     let list = list.as_pointer();
     let self_ = self_.as_pointer();
     return LvalueRef::bind({
-        let mut __tmp_35 = { { (*list.upgrade().deref()).begin() } };
-        let mut __tmp_36 = { (*list.upgrade().deref()).size() };
-        let __s = (__tmp_35).with_slice(__tmp_36, |__s| __s.to_vec());
+        let mut __tmp_39 = { { (*list.upgrade().deref()).begin() } };
+        let mut __tmp_40 = { (*list.upgrade().deref()).size() };
+        let __s = (__tmp_39).with_slice(__tmp_40, |__s| __s.to_vec());
         self_.with_mut(|__v: &mut Vec<i8>| __v.append_chars(&__s));
         (self_).clone()
     });
@@ -650,9 +656,9 @@ pub fn basic_string_operator_PlusEqual_15(
     let list = list.as_pointer();
     let self_ = self_.as_pointer();
     return LvalueRef::bind({
-        let mut __tmp_37 = { { (*list.upgrade().deref()).begin() } };
-        let mut __tmp_38 = { (*list.upgrade().deref()).size() };
-        let __s = (__tmp_37).with_slice(__tmp_38, |__s| __s.to_vec());
+        let mut __tmp_41 = { { (*list.upgrade().deref()).begin() } };
+        let mut __tmp_42 = { (*list.upgrade().deref()).size() };
+        let __s = (__tmp_41).with_slice(__tmp_42, |__s| __s.to_vec());
         self_.with_mut(|__v: &mut Vec<i8>| __v.append_chars(&__s));
         (self_).clone()
     });
@@ -664,11 +670,11 @@ pub fn basic_string_assign_12(
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     return LvalueRef::bind({
-        temporary!(__tmp_39: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_43: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             self_.write(
                 (temporary!(
-                    __tmp_39 = Rc::new(RefCell::new({
+                    __tmp_43 = Rc::new(RefCell::new({
                         let mut __v = Vec::with_capacity((n) + 1);
                         (chars).with_slice(n, |__s| __v.extend_from_slice(__s));
                         __v.push(0);
@@ -692,11 +698,11 @@ pub fn basic_string_assign_14(
         (*__b0).push(0)
     });
     return LvalueRef::bind({
-        let mut __tmp_40 = { n };
-        let mut __tmp_41 = { c };
+        let mut __tmp_44 = { n };
+        let mut __tmp_45 = { c };
         self_.with_mut(|__b0| {
             (*__b0).pop();
-            (*__b0).resize((*__b0).len() + (__tmp_40), __tmp_41);
+            (*__b0).resize((*__b0).len() + (__tmp_44), __tmp_45);
             (*__b0).push(0);
             (self_).clone()
         })
@@ -710,7 +716,7 @@ pub fn basic_string_insert_6(
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     return LvalueRef::bind({
-        let mut __tmp_42 = {
+        let mut __tmp_46 = {
             {
                 let mut __v = Vec::with_capacity((n) + 1);
                 (chars).with_slice(n, |__s| __v.extend_from_slice(__s));
@@ -718,7 +724,7 @@ pub fn basic_string_insert_6(
                 __v
             }
         };
-        self_.with_mut(|__v: &mut Vec<i8>| __v.insert_chars(pos, (__tmp_42).chars()));
+        self_.with_mut(|__v: &mut Vec<i8>| __v.insert_chars(pos, (__tmp_46).chars()));
         (self_).clone()
     });
 }
@@ -730,14 +736,14 @@ pub fn basic_string_insert_7(
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     return LvalueRef::bind({
-        let mut __tmp_43 = {
+        let mut __tmp_47 = {
             vec![c; (n) as usize]
                 .iter()
                 .cloned()
                 .chain(std::iter::once(0))
                 .collect::<Vec<_>>()
         };
-        self_.with_mut(|__v: &mut Vec<i8>| __v.insert_chars(pos, (__tmp_43).chars()));
+        self_.with_mut(|__v: &mut Vec<i8>| __v.insert_chars(pos, (__tmp_47).chars()));
         (self_).clone()
     });
 }
@@ -749,17 +755,17 @@ pub fn basic_string_erase_9(
     let position = position.as_pointer();
     let self_ = self_.as_pointer();
     let mut pos: usize = {
-        temporary!(__tmp_45: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_49: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(
-            __tmp_45 = Rc::new(RefCell::new(RandomAccessIterator::Vec(self_.decay())))
+            __tmp_49 = Rc::new(RefCell::new(RandomAccessIterator::Vec(self_.decay())))
         ),)
         {
-            (__tmp_44,) => {
+            (__tmp_48,) => {
                 let __r: Value<isize> = Rc::new(RefCell::new(0));
                 Subtraction::subtraction(
                     __r.as_pointer(),
                     ((position).clone()).bind_lvalue_const(),
-                    ((__tmp_44).clone()).bind_lvalue_const(),
+                    ((__tmp_48).clone()).bind_lvalue_const(),
                 );
                 __r.as_pointer().read()
             }
@@ -769,13 +775,13 @@ pub fn basic_string_erase_9(
         self_.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(pos, 1_usize, &[]));
     };
     {
-        temporary!(__tmp_46: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_50: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __n: Value<isize> = Rc::new(RefCell::new(pos as isize));
             Addition::addition(
                 __return.clone(),
                 (temporary!(
-                    __tmp_46 = Rc::new(RefCell::new(RandomAccessIterator::Vec(self_.decay())))
+                    __tmp_50 = Rc::new(RefCell::new(RandomAccessIterator::Vec(self_.decay())))
                 ))
                 .bind_lvalue_const(),
                 __n.as_pointer().bind_lvalue_const(),
@@ -794,24 +800,24 @@ pub fn basic_string_erase_8(
     let last = last.as_pointer();
     let self_ = self_.as_pointer();
     let mut pos: usize = {
-        temporary!(__tmp_48: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_52: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(
-            __tmp_48 = Rc::new(RefCell::new(RandomAccessIterator::Vec(self_.decay())))
+            __tmp_52 = Rc::new(RefCell::new(RandomAccessIterator::Vec(self_.decay())))
         ),)
         {
-            (__tmp_47,) => {
+            (__tmp_51,) => {
                 let __r: Value<isize> = Rc::new(RefCell::new(0));
                 Subtraction::subtraction(
                     __r.as_pointer(),
                     ((first).clone()).bind_lvalue_const(),
-                    ((__tmp_47).clone()).bind_lvalue_const(),
+                    ((__tmp_51).clone()).bind_lvalue_const(),
                 );
                 __r.as_pointer().read()
             }
         }) as usize
     };
     {
-        let mut __tmp_49 = {
+        let mut __tmp_53 = {
             ({
                 let __r: Value<isize> = Rc::new(RefCell::new(0));
                 Subtraction::subtraction(
@@ -822,16 +828,16 @@ pub fn basic_string_erase_8(
                 __r.as_pointer().read()
             }) as usize
         };
-        self_.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(pos, __tmp_49, &[]));
+        self_.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(pos, __tmp_53, &[]));
     };
     {
-        temporary!(__tmp_50: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_54: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __n: Value<isize> = Rc::new(RefCell::new(pos as isize));
             Addition::addition(
                 __return.clone(),
                 (temporary!(
-                    __tmp_50 = Rc::new(RefCell::new(RandomAccessIterator::Vec(self_.decay())))
+                    __tmp_54 = Rc::new(RefCell::new(RandomAccessIterator::Vec(self_.decay())))
                 ))
                 .bind_lvalue_const(),
                 __n.as_pointer().bind_lvalue_const(),
@@ -854,9 +860,9 @@ pub fn basic_string_replace_11(
     }));
     let _dtor_copy = DestroyGuard::new(&copy);
     return LvalueRef::bind({
-        let mut __tmp_51 = { copy.decay() };
-        let mut __tmp_52 = { (*copy.borrow()).len() - 1 };
-        let __s = (__tmp_51).with_slice(__tmp_52, |__s| __s.to_vec());
+        let mut __tmp_55 = { copy.decay() };
+        let mut __tmp_56 = { (*copy.borrow()).len() - 1 };
+        let __s = (__tmp_55).with_slice(__tmp_56, |__s| __s.to_vec());
         self_.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(pos, count, &__s));
         (self_).clone()
     });
@@ -878,9 +884,9 @@ pub fn basic_string_replace_10(
     ));
     let _dtor_chars = DestroyGuard::new(&chars);
     return LvalueRef::bind({
-        let mut __tmp_53 = { chars.decay() };
-        let mut __tmp_54 = { (*chars.borrow()).len() - 1 };
-        let __s = (__tmp_53).with_slice(__tmp_54, |__s| __s.to_vec());
+        let mut __tmp_57 = { chars.decay() };
+        let mut __tmp_58 = { (*chars.borrow()).len() - 1 };
+        let __s = (__tmp_57).with_slice(__tmp_58, |__s| __s.to_vec());
         self_.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(pos, count, &__s));
         (self_).clone()
     });
@@ -925,9 +931,9 @@ pub fn basic_string_compare_24(
 ) -> i32 {
     let self_ = self_.const_cast();
     return {
-        temporary!(__tmp_55: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_59: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (*temporary!(
-            __tmp_55 = Rc::new(RefCell::new({
+            __tmp_59 = Rc::new(RefCell::new({
                 let mut __tmp1 = (*self_.upgrade().deref())[(pos)
                     ..::std::cmp::min(
                         (pos).saturating_add(count),
@@ -972,10 +978,10 @@ pub fn basic_string_find_19(
 ) -> usize {
     let self_ = self_.const_cast();
     return {
-        temporary!(__tmp_56: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_60: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (*self_.upgrade().deref()).find_chars(
             (*temporary!(
-                __tmp_56 = Rc::new(RefCell::new({
+                __tmp_60 = Rc::new(RefCell::new({
                     let mut __v = Vec::with_capacity((n) + 1);
                     (chars).with_slice(n, |__s| __v.extend_from_slice(__s));
                     __v.push(0);
@@ -1158,7 +1164,8 @@ pub fn stod_30(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
     if (libcc2rs::cpp2rust_errno().read()) == libc::ERANGE {
         std::process::abort();
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }
@@ -1177,7 +1184,8 @@ pub fn stof_31(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f32 {
     if (libcc2rs::cpp2rust_errno().read()) == libc::ERANGE {
         std::process::abort();
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }
@@ -1196,7 +1204,8 @@ pub fn stol_28(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base:
     if (libcc2rs::cpp2rust_errno().read()) == libc::ERANGE {
         std::process::abort();
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }
@@ -1215,7 +1224,8 @@ pub fn stoull_29(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut bas
     if (libcc2rs::cpp2rust_errno().read()) == libc::ERANGE {
         std::process::abort();
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }
@@ -1234,7 +1244,8 @@ pub fn stoi_27(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base:
     if ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE) || (value != ((value as i32) as i64)) {
         std::process::abort();
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }

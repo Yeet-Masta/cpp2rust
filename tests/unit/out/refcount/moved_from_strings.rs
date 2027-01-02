@@ -1205,14 +1205,14 @@ fn main_0() -> i32 {
     }));
     let _dtor_h = DestroyGuard::new(&h);
     {
-        temporary!(__tmp_24: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match ((  { temporary!(__tmp_24 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"a" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))); std_map_std_basic_string_char___std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_basic_string_char____ :: operator_index_5 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_24.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_23,) => { {__tmp_23 .write( { ( *h.borrow_mut()  ).take_chars() } ) ;
+        temporary!(__tmp_25: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (h .as_pointer() , (  { temporary!(__tmp_25 = Rc::new(RefCell::new({let mut __bytes = (Ptr::<i8 >::from_string_literal(b"a" ) ).to_c_bytes(); __bytes.push(0); __bytes} ))); std_map_std_basic_string_char___std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_basic_string_char____ :: operator_index_5 ( LvalueRef::bind(m .as_pointer() ) , RvalueRef ::bind ( __tmp_25.as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_23, __tmp_24,) => { {__tmp_24 .write( __tmp_23.with_mut(|__v: &mut Vec<i8>| __v.take_chars()) ) ;
 } } }
     };
     {
         {
-            let mut __tmp_25 = { ((*h.borrow()).len() - 1) as u64 };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_25));
+            let mut __tmp_26 = { ((*h.borrow()).len() - 1) as u64 };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_26));
         };
         {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
@@ -1276,15 +1276,15 @@ fn main_0() -> i32 {
                 },
                 { (*(v).element(0_usize).upgrade().deref()).clone() },
             ) {
-                (__tmp_27, mut __tmp_28) => {
-                    __tmp_27.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_28)));
-                    (__tmp_27).clone()
+                (__tmp_28, mut __tmp_29) => {
+                    __tmp_28.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_29)));
+                    (__tmp_28).clone()
                 }
             },
             { ((*(v).element(0_usize).upgrade().deref()).len() - 1) as u64 },
         ) {
-            (__tmp_26, mut __tmp_29) => {
-                __tmp_26.with_mut(|__v: &mut Stream| __v.put(__tmp_29));
+            (__tmp_27, mut __tmp_30) => {
+                __tmp_27.with_mut(|__v: &mut Stream| __v.put(__tmp_30));
             }
         };
         {
@@ -1305,8 +1305,8 @@ fn main_0() -> i32 {
             },
             { (*(v).element(1_usize).upgrade().deref()).clone() },
         ) {
-            (__tmp_30, mut __tmp_31) => {
-                __tmp_30.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_31)));
+            (__tmp_31, mut __tmp_32) => {
+                __tmp_31.with_mut(|__v: &mut Stream| __v.put_str(&string_bytes(&__tmp_32)));
             }
         };
         {
@@ -1322,8 +1322,8 @@ pub fn exchange_29(__return: Ptr<Vec<i8>>, object: LvalueRef<Vec<i8>>, value: Pt
     ));
     let _dtor_old = DestroyGuard::new(&old);
     {
-        let mut __tmp_32 = { (value).clone() };
-        let __s = (__tmp_32).to_c_bytes();
+        let mut __tmp_33 = { (value).clone() };
+        let __s = (__tmp_33).to_c_bytes();
         object.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
     };
     __return.write((*old.borrow_mut()).take_chars());
@@ -1363,21 +1363,21 @@ pub fn basic_string_resize_28(self_: LvalueRef<Vec<i8>>, mut n: usize, mut c: i8
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).len() - 1 }) {
         {
-            let mut __tmp_33 =
+            let mut __tmp_34 =
                 { (n as u64).wrapping_sub(((*self_.upgrade().deref()).len() - 1) as u64) as usize };
-            let mut __tmp_34 = { c };
+            let mut __tmp_35 = { c };
             self_.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).resize((*__b0).len() + (__tmp_33), __tmp_34);
+                (*__b0).resize((*__b0).len() + (__tmp_34), __tmp_35);
                 (*__b0).push(0);
             })
         };
     } else {
         {
-            let mut __tmp_35 = { n };
+            let mut __tmp_36 = { n };
             self_.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).resize((__tmp_35) as usize, 0);
+                (*__b0).resize((__tmp_36) as usize, 0);
                 (*__b0).push(0)
             })
         };

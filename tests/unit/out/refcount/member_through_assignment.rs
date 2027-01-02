@@ -58,6 +58,7 @@ fn main_0() -> i32 {
     let mut pc: Ptr<cache> = c.as_pointer();
     let mut pp: Ptr<Ptr<page>> = field_ptr!(pc, first);
     let mut p: Ptr<page> = y.as_pointer();
+    let __rhs = (p).clone();
     field!(
         {
             field!(p, next).write(pp.read());
@@ -65,7 +66,7 @@ fn main_0() -> i32 {
         },
         prev
     )
-    .write((p).clone());
+    .write(__rhs);
     pp.write((p).clone());
     printf!(
         b"%d %d\n",

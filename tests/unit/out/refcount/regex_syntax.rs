@@ -6600,7 +6600,8 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
     ) {
         let this = this.as_pointer();
         let to = to.as_pointer();
-        field!( { ((*( { std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(field_ptr!(this , automaton) ) , ) } ) .upgrade().deref()) . states ).element(   field!(to, end).read() as usize    ) }  , next) .write( id ) ;
+        let __rhs = id;
+        field!( { ((*( { std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(field_ptr!(this , automaton) ) , ) } ) .upgrade().deref()) . states ).element(   field!(to, end).read() as usize    ) }  , next) .write( __rhs ) ;
         field!(to, end).write(id);
     }
     fn append_8(
@@ -6611,7 +6612,8 @@ impl std___cpp2rust_regex_compiler_std_regex_traits_char__ {
         let this = this.as_pointer();
         let to = to.as_pointer();
         let s = s.const_cast();
-        field!( { ((*( { std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(field_ptr!(this , automaton) ) , ) } ) .upgrade().deref()) . states ).element(   field!(to, end).read() as usize    ) }  , next) .write( field!(s, start).read() ) ;
+        let __rhs = field!(s, start).read();
+        field!( { ((*( { std_shared_ptr_std___cpp2rust_regex_automaton_std_regex_traits_char___ :: operator_arrow ( LvalueRef::bind(field_ptr!(this , automaton) ) , ) } ) .upgrade().deref()) . states ).element(   field!(to, end).read() as usize    ) }  , next) .write( __rhs ) ;
         field!(to, end).write(field!(s, end).read());
     }
     fn clone(
@@ -10093,10 +10095,12 @@ return state . next ;
 }, __v if __v == std___cpp2rust_regex_opcode_alternative  => {   { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_alternative , id , 0_i64 , 0 , false , ) }   ;
 return state . alt ;
 }, __v if __v == std___cpp2rust_regex_opcode_subexpr_begin  => {   { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_begin ,   state . index as i64   , field!( { ((*this .upgrade().deref()) . captures_ ).element( state . index  ) }  , first).read() , 0 , false , ) }   ;
-field!( { ((*this .upgrade().deref()) . captures_ ).element( state . index  ) }  , first) .write( field!(this , current_).read() ) ;
+let __rhs = field!(this , current_).read() ;
+field!( { ((*this .upgrade().deref()) . captures_ ).element( state . index  ) }  , first) .write( __rhs ) ;
 return state . next ;
 }, __v if __v == std___cpp2rust_regex_opcode_subexpr_end  => {   { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_end ,   state . index as i64   , field!( { ((*this .upgrade().deref()) . captures_ ).element( state . index  ) }  , second).read() , 0 , field!( { ((*this .upgrade().deref()) . captures_ ).element( state . index  ) }  , matched).read() , ) }   ;
-field!( { ((*this .upgrade().deref()) . captures_ ).element( state . index  ) }  , second) .write( field!(this , current_).read() ) ;
+let __rhs = field!(this , current_).read() ;
+field!( { ((*this .upgrade().deref()) . captures_ ).element( state . index  ) }  , second) .write( __rhs ) ;
 field!( { ((*this .upgrade().deref()) . captures_ ).element( state . index  ) }  , matched) .write( true ) ;
 return state . next ;
 }, __v if __v == std___cpp2rust_regex_opcode_line_begin  => { return if   { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::at_line_begin ( LvalueRef::bind(this.clone()) , ) }   { state . next } else {   - 1_i32 as i64   } ;
@@ -10108,12 +10112,16 @@ return state . next ;
 return   - 1_i32 as i64   ;
 }, _ => { return state . next ;
 }, } } ;
-panic!("ub: non-void function does not return a value") } fn resume ( this: LvalueRef<Self> , last: LvalueRef<Const<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame >>, ) -> i64 { let this = this.as_pointer(); let last = last.const_cast(); 'switch: { match { field!(last, kind).read()  } { __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element(   field!(last, id).read() as usize    ) }) .write( field!(last, position).read() ) ;
-({ ((*this .upgrade().deref()) . repeat_count_ ).element(   field!(last, id).read() as usize    ) }) .write( field!(last, count).read() ) ;
+panic!("ub: non-void function does not return a value") } fn resume ( this: LvalueRef<Self> , last: LvalueRef<Const<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame >>, ) -> i64 { let this = this.as_pointer(); let last = last.const_cast(); 'switch: { match { field!(last, kind).read()  } { __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_repeat  => { let __rhs = field!(last, position).read() ;
+({ ((*this .upgrade().deref()) . repeat_position_ ).element(   field!(last, id).read() as usize    ) }) .write( __rhs ) ;
+let __rhs = field!(last, count).read() ;
+({ ((*this .upgrade().deref()) . repeat_count_ ).element(   field!(last, id).read() as usize    ) }) .write( __rhs ) ;
 return if field!(this , found_).read() {   - 1_i32 as i64   } else { field!( { ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element(   field!(last, id).read() as usize    ) }  , next).read() } ;
 }, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_lazy_repeat  => { return if ( ! ( field!(this , found_).read() ) ) && (   { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::may_repeat ( LvalueRef::bind(this.clone()) , field!(last, id).read() , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_restore_repeat , ) }   ) { field!( { ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element(   field!(last, id).read() as usize    ) }  , alt).read() } else {   - 1_i32 as i64   } ;
-}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_restore_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element(   field!(last, id).read() as usize    ) }) .write( field!(last, position).read() ) ;
-({ ((*this .upgrade().deref()) . repeat_count_ ).element(   field!(last, id).read() as usize    ) }) .write( field!(last, count).read() ) ;
+}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_restore_repeat  => { let __rhs = field!(last, position).read() ;
+({ ((*this .upgrade().deref()) . repeat_position_ ).element(   field!(last, id).read() as usize    ) }) .write( __rhs ) ;
+let __rhs = field!(last, count).read() ;
+({ ((*this .upgrade().deref()) . repeat_count_ ).element(   field!(last, id).read() as usize    ) }) .write( __rhs ) ;
 return   - 1_i32 as i64   ;
 }, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_alternative  => { if   ( (   { operator_bitand_29 ( field!(field!(this , automaton_).cloned(), flags).read() ,  16 as std_regex_constants_syntax_option_type   , ) }   ) as u32 ) != 0_u32   { return if field!(this , found_).read() {   - 1_i32 as i64   } else { field!( { ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element(   field!(last, id).read() as usize    ) }  , next).read() } ;
 } ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_merge , field!(last, id).read() , 0_i64 , 0 , field!(this , found_).read() , ) } ) ;
@@ -10121,10 +10129,13 @@ field!(this , found_) .write( false ) ;
 return field!( { ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element(   field!(last, id).read() as usize    ) }  , next).read() ;
 }, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_merge  => { field!(this , found_) .write( ( field!(this , found_).read() ) || ( field!(last, flag).read() ) ) ;
 return   - 1_i32 as i64   ;
-}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_begin  => { field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , first) .write( field!(last, position).read() ) ;
+}, __v if __v == std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind_subexpr_begin  => { let __rhs = field!(last, position).read() ;
+field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , first) .write( __rhs ) ;
 return   - 1_i32 as i64   ;
-}, _ => { field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , second) .write( field!(last, position).read() ) ;
-field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , matched) .write( field!(last, flag).read() ) ;
+}, _ => { let __rhs = field!(last, position).read() ;
+field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , second) .write( __rhs ) ;
+let __rhs = field!(last, flag).read() ;
+field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , matched) .write( __rhs ) ;
 return   - 1_i32 as i64   ;
 }, } } ;
 panic!("ub: non-void function does not return a value") } fn may_repeat ( this: LvalueRef<Self> , mut id : i64 , mut kind : std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___frame_kind , ) -> bool { let this = this.as_pointer(); let mut position : i64 =  ({ ((*this .upgrade().deref()) . repeat_position_ ).element(   id as usize    ) }) .read()  ;
@@ -10138,8 +10149,10 @@ let mut moved : bool = (   count == 0   ) || (   position != field!(this , curre
 ;
 if ( ! ( moved ) ) && (   count >= 2   ) { return false ;
 } ( { std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , kind , id , position , count , false , ) } ) ;
-({ ((*this .upgrade().deref()) . repeat_position_ ).element(   id as usize    ) }) .write( field!(this , current_).read() ) ;
-({ ((*this .upgrade().deref()) . repeat_count_ ).element(   id as usize    ) }) .write( if moved { 1 } else {   count + 1   } ) ;
+let __rhs = field!(this , current_).read() ;
+({ ((*this .upgrade().deref()) . repeat_position_ ).element(   id as usize    ) }) .write( __rhs ) ;
+let __rhs = if moved { 1 } else {   count + 1   } ;
+({ ((*this .upgrade().deref()) . repeat_count_ ).element(   id as usize    ) }) .write( __rhs ) ;
 return true ;
 } fn match_back_reference ( this: LvalueRef<Self> , group: LvalueRef<Const<std___cpp2rust_regex_executor___gnu_cxx___normal_iterator_const_char_ptr__std_basic_string_char____std_regex_traits_char___capture >>, ) -> bool { let this = this.as_pointer(); let group = group.const_cast(); if ! ( field!(group, matched).read() ) { return false ;
 } let mut length : i64 =  { field!(group, second).read()  } - { field!(group, first).read()  }  ;
@@ -10695,22 +10708,24 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
                     {
                         std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_subexpr_begin ,   state . index as i64   , field!( { ((*this .upgrade().deref()) . captures_ ).element( state . index  ) }  , first).read() , 0 , false , )
                     };
+                    let __rhs = field!(this, current_).read();
                     field!(
                         { ((*this.upgrade().deref()).captures_).element(state.index) },
                         first
                     )
-                    .write(field!(this, current_).read());
+                    .write(__rhs);
                     return state.next;
                 }
                 __v if __v == std___cpp2rust_regex_opcode_subexpr_end => {
                     {
                         std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_subexpr_end ,   state . index as i64   , field!( { ((*this .upgrade().deref()) . captures_ ).element( state . index  ) }  , second).read() , 0 , field!( { ((*this .upgrade().deref()) . captures_ ).element( state . index  ) }  , matched).read() , )
                     };
+                    let __rhs = field!(this, current_).read();
                     field!(
                         { ((*this.upgrade().deref()).captures_).element(state.index) },
                         second
                     )
-                    .write(field!(this, current_).read());
+                    .write(__rhs);
                     field!(
                         { ((*this.upgrade().deref()).captures_).element(state.index) },
                         matched
@@ -10789,12 +10804,16 @@ impl std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__ {
         let this = this.as_pointer();
         let last = last.const_cast();
         'switch: {
-            match { field!(last, kind).read()  } { __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element(   field!(last, id).read() as usize    ) }) .write( field!(last, position).read() ) ;
-({ ((*this .upgrade().deref()) . repeat_count_ ).element(   field!(last, id).read() as usize    ) }) .write( field!(last, count).read() ) ;
+            match { field!(last, kind).read()  } { __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_repeat  => { let __rhs = field!(last, position).read() ;
+({ ((*this .upgrade().deref()) . repeat_position_ ).element(   field!(last, id).read() as usize    ) }) .write( __rhs ) ;
+let __rhs = field!(last, count).read() ;
+({ ((*this .upgrade().deref()) . repeat_count_ ).element(   field!(last, id).read() as usize    ) }) .write( __rhs ) ;
 return if field!(this , found_).read() {   - 1_i32 as i64   } else { field!( { ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element(   field!(last, id).read() as usize    ) }  , next).read() } ;
 }, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_lazy_repeat  => { return if ( ! ( field!(this , found_).read() ) ) && (   { std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::may_repeat ( LvalueRef::bind(this.clone()) , field!(last, id).read() , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_restore_repeat , ) }   ) { field!( { ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element(   field!(last, id).read() as usize    ) }  , alt).read() } else {   - 1_i32 as i64   } ;
-}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_restore_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element(   field!(last, id).read() as usize    ) }) .write( field!(last, position).read() ) ;
-({ ((*this .upgrade().deref()) . repeat_count_ ).element(   field!(last, id).read() as usize    ) }) .write( field!(last, count).read() ) ;
+}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_restore_repeat  => { let __rhs = field!(last, position).read() ;
+({ ((*this .upgrade().deref()) . repeat_position_ ).element(   field!(last, id).read() as usize    ) }) .write( __rhs ) ;
+let __rhs = field!(last, count).read() ;
+({ ((*this .upgrade().deref()) . repeat_count_ ).element(   field!(last, id).read() as usize    ) }) .write( __rhs ) ;
 return   - 1_i32 as i64   ;
 }, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_alternative  => { if   ( (   { operator_bitand_29 ( field!(field!(this , automaton_).cloned(), flags).read() ,  16 as std_regex_constants_syntax_option_type   , ) }   ) as u32 ) != 0_u32   { return if field!(this , found_).read() {   - 1_i32 as i64   } else { field!( { ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element(   field!(last, id).read() as usize    ) }  , next).read() } ;
 } ( { std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_merge , field!(last, id).read() , 0_i64 , 0 , field!(this , found_).read() , ) } ) ;
@@ -10802,10 +10821,13 @@ field!(this , found_) .write( false ) ;
 return field!( { ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element(   field!(last, id).read() as usize    ) }  , next).read() ;
 }, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_merge  => { field!(this , found_) .write( ( field!(this , found_).read() ) || ( field!(last, flag).read() ) ) ;
 return   - 1_i32 as i64   ;
-}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_subexpr_begin  => { field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , first) .write( field!(last, position).read() ) ;
+}, __v if __v == std___cpp2rust_regex_executor_const_char_ptr__std_regex_traits_char___frame_kind_subexpr_begin  => { let __rhs = field!(last, position).read() ;
+field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , first) .write( __rhs ) ;
 return   - 1_i32 as i64   ;
-}, _ => { field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , second) .write( field!(last, position).read() ) ;
-field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , matched) .write( field!(last, flag).read() ) ;
+}, _ => { let __rhs = field!(last, position).read() ;
+field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , second) .write( __rhs ) ;
+let __rhs = field!(last, flag).read() ;
+field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , matched) .write( __rhs ) ;
 return   - 1_i32 as i64   ;
 }, }
         };
@@ -10835,13 +10857,10 @@ return   - 1_i32 as i64   ;
                 false,
             )
         });
-        ({ ((*this.upgrade().deref()).repeat_position_).element(id as usize) })
-            .write(field!(this, current_).read());
-        ({ ((*this.upgrade().deref()).repeat_count_).element(id as usize) }).write(if moved {
-            1
-        } else {
-            count + 1
-        });
+        let __rhs = field!(this, current_).read();
+        ({ ((*this.upgrade().deref()).repeat_position_).element(id as usize) }).write(__rhs);
+        let __rhs = if moved { 1 } else { count + 1 };
+        ({ ((*this.upgrade().deref()).repeat_count_).element(id as usize) }).write(__rhs);
         return true;
     }
     fn match_back_reference(
@@ -11763,22 +11782,24 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
                     {
                         std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_subexpr_begin ,   state . index as i64   , field!( { ((*this .upgrade().deref()) . captures_ ).element( state . index  ) }  , first).read() , 0 , false , )
                     };
+                    let __rhs = field!(this, current_).read();
                     field!(
                         { ((*this.upgrade().deref()).captures_).element(state.index) },
                         first
                     )
-                    .write(field!(this, current_).read());
+                    .write(__rhs);
                     return state.next;
                 }
                 __v if __v == std___cpp2rust_regex_opcode_subexpr_end => {
                     {
                         std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_subexpr_end ,   state . index as i64   , field!( { ((*this .upgrade().deref()) . captures_ ).element( state . index  ) }  , second).read() , 0 , field!( { ((*this .upgrade().deref()) . captures_ ).element( state . index  ) }  , matched).read() , )
                     };
+                    let __rhs = field!(this, current_).read();
                     field!(
                         { ((*this.upgrade().deref()).captures_).element(state.index) },
                         second
                     )
-                    .write(field!(this, current_).read());
+                    .write(__rhs);
                     field!(
                         { ((*this.upgrade().deref()).captures_).element(state.index) },
                         matched
@@ -11859,12 +11880,16 @@ impl std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__
         let this = this.as_pointer();
         let last = last.const_cast();
         'switch: {
-            match { field!(last, kind).read()  } { __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element(   field!(last, id).read() as usize    ) }) .write( field!(last, position).read() ) ;
-({ ((*this .upgrade().deref()) . repeat_count_ ).element(   field!(last, id).read() as usize    ) }) .write( field!(last, count).read() ) ;
+            match { field!(last, kind).read()  } { __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_repeat  => { let __rhs = field!(last, position).read() ;
+({ ((*this .upgrade().deref()) . repeat_position_ ).element(   field!(last, id).read() as usize    ) }) .write( __rhs ) ;
+let __rhs = field!(last, count).read() ;
+({ ((*this .upgrade().deref()) . repeat_count_ ).element(   field!(last, id).read() as usize    ) }) .write( __rhs ) ;
 return if field!(this , found_).read() {   - 1_i32 as i64   } else { field!( { ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element(   field!(last, id).read() as usize    ) }  , next).read() } ;
 }, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_lazy_repeat  => { return if ( ! ( field!(this , found_).read() ) ) && (   { std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::may_repeat ( LvalueRef::bind(this.clone()) , field!(last, id).read() , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_restore_repeat , ) }   ) { field!( { ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element(   field!(last, id).read() as usize    ) }  , alt).read() } else {   - 1_i32 as i64   } ;
-}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_restore_repeat  => { ({ ((*this .upgrade().deref()) . repeat_position_ ).element(   field!(last, id).read() as usize    ) }) .write( field!(last, position).read() ) ;
-({ ((*this .upgrade().deref()) . repeat_count_ ).element(   field!(last, id).read() as usize    ) }) .write( field!(last, count).read() ) ;
+}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_restore_repeat  => { let __rhs = field!(last, position).read() ;
+({ ((*this .upgrade().deref()) . repeat_position_ ).element(   field!(last, id).read() as usize    ) }) .write( __rhs ) ;
+let __rhs = field!(last, count).read() ;
+({ ((*this .upgrade().deref()) . repeat_count_ ).element(   field!(last, id).read() as usize    ) }) .write( __rhs ) ;
 return   - 1_i32 as i64   ;
 }, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_alternative  => { if   ( (   { operator_bitand_29 ( field!(field!(this , automaton_).cloned(), flags).read() ,  16 as std_regex_constants_syntax_option_type   , ) }   ) as u32 ) != 0_u32   { return if field!(this , found_).read() {   - 1_i32 as i64   } else { field!( { ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element(   field!(last, id).read() as usize    ) }  , next).read() } ;
 } ( { std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t__::push ( LvalueRef::bind(this.clone()) , std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_merge , field!(last, id).read() , 0_i64 , 0 , field!(this , found_).read() , ) } ) ;
@@ -11872,10 +11897,13 @@ field!(this , found_) .write( false ) ;
 return field!( { ((*field!(this , automaton_).cloned().upgrade().deref()) . states ).element(   field!(last, id).read() as usize    ) }  , next).read() ;
 }, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_merge  => { field!(this , found_) .write( ( field!(this , found_).read() ) || ( field!(last, flag).read() ) ) ;
 return   - 1_i32 as i64   ;
-}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_subexpr_begin  => { field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , first) .write( field!(last, position).read() ) ;
+}, __v if __v == std___cpp2rust_regex_executor_const_wchar_t_ptr__std_regex_traits_wchar_t___frame_kind_subexpr_begin  => { let __rhs = field!(last, position).read() ;
+field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , first) .write( __rhs ) ;
 return   - 1_i32 as i64   ;
-}, _ => { field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , second) .write( field!(last, position).read() ) ;
-field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , matched) .write( field!(last, flag).read() ) ;
+}, _ => { let __rhs = field!(last, position).read() ;
+field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , second) .write( __rhs ) ;
+let __rhs = field!(last, flag).read() ;
+field!( { ((*this .upgrade().deref()) . captures_ ).element(   field!(last, id).read() as usize    ) }  , matched) .write( __rhs ) ;
 return   - 1_i32 as i64   ;
 }, }
         };
@@ -11905,13 +11933,10 @@ return   - 1_i32 as i64   ;
                 false,
             )
         });
-        ({ ((*this.upgrade().deref()).repeat_position_).element(id as usize) })
-            .write(field!(this, current_).read());
-        ({ ((*this.upgrade().deref()).repeat_count_).element(id as usize) }).write(if moved {
-            1
-        } else {
-            count + 1
-        });
+        let __rhs = field!(this, current_).read();
+        ({ ((*this.upgrade().deref()).repeat_position_).element(id as usize) }).write(__rhs);
+        let __rhs = if moved { 1 } else { count + 1 };
+        ({ ((*this.upgrade().deref()).repeat_count_).element(id as usize) }).write(__rhs);
         return true;
     }
     fn match_back_reference(

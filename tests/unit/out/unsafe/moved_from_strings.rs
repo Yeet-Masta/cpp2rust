@@ -1143,8 +1143,8 @@ unsafe fn main_0() -> i32 {
     .to_vec();
     let _dtor_h = DestroyGuard::new(&raw mut h);
     {
-        temporary!(__tmp_12: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        match ( ((  { temporary!(__tmp_12 = std::slice::from_raw_parts( c"a" .as_ptr()  , (0..).take_while(|&i| *(c"a" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ); std_map_std_basic_string_char___std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_basic_string_char____ :: operator_index_5 ( LvalueRef::bind(&raw mut m ) , RvalueRef ::bind ( & mut __tmp_12 ) , ) }   ).as_ptr() as *mut Vec<libc::c_char> )  as *mut Vec<libc::c_char>  ,) { (__tmp_11,) => { {( * __tmp_11 ) = std::mem::replace( &mut h  , vec![0]) ;
+        temporary!(__tmp_13: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        match ( & mut h  as *mut Vec<libc::c_char>  ,  ((  { temporary!(__tmp_13 = std::slice::from_raw_parts( c"a" .as_ptr()  , (0..).take_while(|&i| *(c"a" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ); std_map_std_basic_string_char___std_basic_string_char___std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_basic_string_char____ :: operator_index_5 ( LvalueRef::bind(&raw mut m ) , RvalueRef ::bind ( & mut __tmp_13 ) , ) }   ).as_ptr() as *mut Vec<libc::c_char> )  as *mut Vec<libc::c_char>  ,) { (__tmp_11, __tmp_12,) => { {( * __tmp_12 ) = std::mem::replace( &mut ( * __tmp_11 )  , vec![0]) ;
 } } }
     };
     {
@@ -1199,14 +1199,14 @@ unsafe fn main_0() -> i32 {
             }
         } as *mut Stream,)
         {
-            (__tmp_14,) => {
-                (*__tmp_14).put_str(&string_bytes(&(*(v).element(0_usize))));
-                &raw mut (*__tmp_14)
+            (__tmp_15,) => {
+                (*__tmp_15).put_str(&string_bytes(&(*(v).element(0_usize))));
+                &raw mut (*__tmp_15)
             }
         } as *mut Stream,)
         {
-            (__tmp_13,) => {
-                (*__tmp_13).put(((*(v).element(0_usize)).len() - 1) as u64);
+            (__tmp_14,) => {
+                (*__tmp_14).put(((*(v).element(0_usize)).len() - 1) as u64);
             }
         };
         {
@@ -1223,8 +1223,8 @@ unsafe fn main_0() -> i32 {
             &raw mut (*libcc2rs::cout_unsafe())
         } as *mut Stream,)
         {
-            (__tmp_15,) => {
-                (*__tmp_15).put_str(&string_bytes(&(*(v).element(1_usize))));
+            (__tmp_16,) => {
+                (*__tmp_16).put_str(&string_bytes(&(*(v).element(1_usize))));
             }
         };
         {
@@ -1242,8 +1242,8 @@ pub unsafe fn exchange_29(
     let mut old: Vec<libc::c_char> = std::mem::replace(&mut (*object), vec![0]);
     let _dtor_old = DestroyGuard::new(&raw mut old);
     {
-        let mut __tmp_16 = { (*value).as_ptr() };
-        let mut __s = ::std::slice::from_raw_parts(__tmp_16, libc::strlen(__tmp_16)).to_vec();
+        let mut __tmp_17 = { (*value).as_ptr() };
+        let mut __s = ::std::slice::from_raw_parts(__tmp_17, libc::strlen(__tmp_17)).to_vec();
         __s.push(0);
         (*object) = __s;
     };
@@ -1303,9 +1303,9 @@ pub unsafe fn basic_string_resize_28(
         };
     } else {
         {
-            let mut __tmp_17 = { n };
+            let mut __tmp_18 = { n };
             (*self_).pop();
-            (*self_).resize((__tmp_17) as usize, 0);
+            (*self_).resize((__tmp_18) as usize, 0);
             (*self_).push(0)
         };
     }

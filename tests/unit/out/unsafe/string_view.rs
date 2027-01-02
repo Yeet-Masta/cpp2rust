@@ -72,7 +72,7 @@ pub unsafe fn operator_ne_0(
 pub unsafe fn operator_sub_1(
     a: LvalueRef<Const<std_reverse_iterator_const_char_ptr_>>,
     b: LvalueRef<Const<std_reverse_iterator_const_char_ptr_>>,
-) -> isize {
+) -> i64 {
     let a = a.as_ptr() as *const std_reverse_iterator_const_char_ptr_;
     let b = b.as_ptr() as *const std_reverse_iterator_const_char_ptr_;
     return ((std_reverse_iterator_const_char_ptr_::base(LvalueRef::bind(&raw const (*b))) as usize)
@@ -80,7 +80,7 @@ pub unsafe fn operator_sub_1(
             std_reverse_iterator_const_char_ptr_::base(LvalueRef::bind(&raw const (*a))) as usize,
         )
         .cast_signed()
-        / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64 as isize;
+        / ::std::mem::size_of::<libc::c_char>().cast_signed()) as i64;
 }
 #[repr(C)]
 #[derive(TypeTraits)]

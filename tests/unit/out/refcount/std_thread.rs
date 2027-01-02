@@ -6538,7 +6538,7 @@ let last : Value<std___cpp2rust_deque_iterator_std_basic_string_char__std_char_t
 let mut assigned : usize = 0_usize ;
 ;
 ;
-'loop_: while (   assigned < field!(this , size_).read()   ) && ( ! (   { operator_eq_103 ( LvalueRef ::bind ( first .as_pointer() ) , LvalueRef ::bind ( last .as_pointer() ) , ) }   ) ) { match ((  { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: operator_index_37 ( LvalueRef::bind((  this   ).clone()) , assigned , ) }   ).as_pointer() , (  { std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) }   ).const_cast() ,) { (__tmp_62, __tmp_63,) => { {__tmp_62 .write(  { ( *__tmp_63.upgrade().deref()  ).clone() }  ) ;
+'loop_: while (   assigned < field!(this , size_).read()   ) && ( ! (   { operator_eq_103 ( LvalueRef ::bind ( first .as_pointer() ) , LvalueRef ::bind ( last .as_pointer() ) , ) }   ) ) { match ((  { std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) }   ).const_cast() , (  { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: operator_index_37 ( LvalueRef::bind((  this   ).clone()) , assigned , ) }   ).as_pointer() ,) { (__tmp_62, __tmp_63,) => { {__tmp_63 .write(  { ( *__tmp_62.upgrade().deref()  ).clone() }  ) ;
 } } } ;
 assigned . prefix_inc () ;
 std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_inc_7 ( LvalueRef::bind(first .as_pointer() ) , ) ;
@@ -6902,8 +6902,9 @@ impl Bank {
             l,
             std_unique_lock_std_shared_mutex_::constructor_2(LvalueRef::bind(field_ptr!(this, m)))
         );
+        let __rhs = v;
         {
-            (  { std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(field_ptr!(this , a) ) , LvalueRef ::bind ( k .as_pointer() ) , ) }   ).as_pointer().with_mut(|__v| *__v = *__v + v )
+            (  { std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(field_ptr!(this , a) ) , LvalueRef ::bind ( k .as_pointer() ) , ) }   ).as_pointer().with_mut(|__v| *__v = *__v + __rhs)
         };
     }
     pub fn get(this: LvalueRef<Self>, k: i32) -> i32 {
@@ -7365,6 +7366,9 @@ let i : Value<i32 > = Rc::new(RefCell::new( *i.borrow()  )) ;
                             },
                             {
                                 {
+                                    let _a: Ptr<std_error_code> =
+                                        ({ std_system_error::code(LvalueRef::bind((e).clone())) })
+                                            .const_cast();
                                     temporary!(
                                         __tmp_91,
                                         std_error_condition::constructor_3_1(
@@ -7373,12 +7377,7 @@ let i : Value<i32 > = Rc::new(RefCell::new( *i.borrow()  )) ;
                                         )
                                     );
                                     operator_eq_79(
-                                        LvalueRef::bind(
-                                            ({
-                                                std_system_error::code(LvalueRef::bind((e).clone()))
-                                            })
-                                            .const_cast(),
-                                        ),
+                                        LvalueRef::bind(_a),
                                         LvalueRef::bind(__tmp_91.as_pointer()),
                                     )
                                 }

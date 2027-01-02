@@ -6290,6 +6290,9 @@ __p } , )
                     if {
                         temporary!(__tmp_29: Value<std_error_condition > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         ({
+                            let _a: Ptr<std_error_code> =
+                                ({ std_system_error::code(LvalueRef::bind((error).clone())) })
+                                    .const_cast();
                             temporary!(
                                 __tmp_29,
                                 std_error_condition::constructor_3_1(
@@ -6298,10 +6301,7 @@ __p } , )
                                 )
                             );
                             operator_ne_37(
-                                LvalueRef::bind(
-                                    ({ std_system_error::code(LvalueRef::bind((error).clone())) })
-                                        .const_cast(),
-                                ),
+                                LvalueRef::bind(_a),
                                 LvalueRef::bind(__tmp_29.as_pointer()),
                             )
                         }) || (({ operator_bitand_53(policy, std_launch_deferred) })

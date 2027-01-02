@@ -4113,11 +4113,12 @@ impl std___generator_promise_int_refref_ {
     }
     pub fn set_value(this: LvalueRef<Self>, mut value: Ptr<i32>) {
         let this = this.as_pointer();
+        let __rhs = (value).clone();
         field!(
             { std___generator_promise_int_refref_::root(LvalueRef::bind(this.clone()),) },
             value_
         )
-        .write((value).clone());
+        .write(__rhs);
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std___generator_promise_int_refref_>) {
         let _a0 = _a0.as_pointer();
@@ -4203,7 +4204,8 @@ impl std___generator_promise_std_basic_string_char__std_char_traits_char___std_a
 } pub fn resume ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast();   { std_coroutine_handle_void_::resume ( LvalueRef::bind(field_ptr!(this , top_) ) , ) }   ;
 } pub fn value ( this: LvalueRef<Const<Self>> , ) -> Ptr< Vec<i8> > { let this = this.const_cast(); return field!(this , value_).cloned() ;
 } pub fn root ( this: LvalueRef<Self> , ) -> Ptr< std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ > { let this = this.as_pointer(); return if ! ( field!(this , root_).cloned() ).is_null() { field!(this , root_).cloned() } else { (this ).clone() } ;
-} pub fn set_value ( this: LvalueRef<Self> , mut value : Ptr< Vec<i8> > , ) { let this = this.as_pointer(); field!(  { std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::root ( LvalueRef::bind(this.clone()) , ) }   , value_) .write( (value ).clone() ) ;
+} pub fn set_value ( this: LvalueRef<Self> , mut value : Ptr< Vec<i8> > , ) { let this = this.as_pointer(); let __rhs = (value ).clone() ;
+field!(  { std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_::root ( LvalueRef::bind(this.clone()) , ) }   , value_) .write( __rhs ) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_ >, ) { let _a0 = _a0.as_pointer(); field!(this, value_).write({ (*_a0.upgrade().deref()) . value_ .clone() } ); field!(this, root_).write({ (*_a0.upgrade().deref()) . root_ .clone() } ); field!(this, top_).write({ (*_a0.upgrade().deref()) . top_ .clone() } ); field!(this, parent_).write({ (*_a0.upgrade().deref()) . parent_ .clone() } ); field!(this, exception_).write(field!(_a0, exception_).with_mut(|__b0| ::std::mem::take(__b0)) ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, exception_)));
  } }); } pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, value_).write(Ptr::<Vec<i8>>::null() ); field!(this, root_).write(Ptr::<std___generator_promise_std_basic_string_char__std_char_traits_char___std_allocator_char___refref_>::null() ); field!(this, top_).write(<std_coroutine_handle_void_ >::default() ); field!(this, parent_).write(<std_coroutine_handle_void_ >::default() ); field!(this, exception_).write(ExceptionPtr::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, exception_)));
  } }); } }
@@ -4262,7 +4264,8 @@ impl std___generator_promise_const_std_basic_string_char__std_char_traits_char__
 } pub fn resume ( this: LvalueRef<Const<Self>> , ) { let this = this.const_cast();   { std_coroutine_handle_void_::resume ( LvalueRef::bind(field_ptr!(this , top_) ) , ) }   ;
 } pub fn value ( this: LvalueRef<Const<Self>> , ) -> Ptr< Vec<i8> > { let this = this.const_cast(); return field!(this , value_).cloned() ;
 } pub fn root ( this: LvalueRef<Self> , ) -> Ptr< std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ > { let this = this.as_pointer(); return if ! ( field!(this , root_).cloned() ).is_null() { field!(this , root_).cloned() } else { (this ).clone() } ;
-} pub fn set_value ( this: LvalueRef<Self> , mut value : Ptr< Vec<i8> > , ) { let this = this.as_pointer(); field!(  { std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::root ( LvalueRef::bind(this.clone()) , ) }   , value_) .write( (value ).clone() ) ;
+} pub fn set_value ( this: LvalueRef<Self> , mut value : Ptr< Vec<i8> > , ) { let this = this.as_pointer(); let __rhs = (value ).clone() ;
+field!(  { std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_::root ( LvalueRef::bind(this.clone()) , ) }   , value_) .write( __rhs ) ;
 } pub  fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_ >, ) { let _a0 = _a0.as_pointer(); field!(this, value_).write({ (*_a0.upgrade().deref()) . value_ .clone() } ); field!(this, root_).write({ (*_a0.upgrade().deref()) . root_ .clone() } ); field!(this, top_).write({ (*_a0.upgrade().deref()) . top_ .clone() } ); field!(this, parent_).write({ (*_a0.upgrade().deref()) . parent_ .clone() } ); field!(this, exception_).write(field!(_a0, exception_).with_mut(|__b0| ::std::mem::take(__b0)) ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, exception_)));
  } }); } pub  fn constructor_1(this: Ptr<Self>, ) { field!(this, value_).write(Ptr::<Vec<i8>>::null() ); field!(this, root_).write(Ptr::<std___generator_promise_const_std_basic_string_char__std_char_traits_char___std_allocator_char___ref_>::null() ); field!(this, top_).write(<std_coroutine_handle_void_ >::default() ); field!(this, parent_).write(<std_coroutine_handle_void_ >::default() ); field!(this, exception_).write(ExceptionPtr::default() ); let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, exception_)));
  } }); } }
@@ -4387,11 +4390,12 @@ impl std___generator_promise_int_ref_ {
     }
     pub fn set_value(this: LvalueRef<Self>, mut value: Ptr<i32>) {
         let this = this.as_pointer();
+        let __rhs = (value).clone();
         field!(
             { std___generator_promise_int_ref_::root(LvalueRef::bind(this.clone()),) },
             value_
         )
-        .write((value).clone());
+        .write(__rhs);
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std___generator_promise_int_ref_>) {
         let _a0 = _a0.as_pointer();
@@ -4589,11 +4593,12 @@ impl std___generator_promise_const_int_ref_ {
     }
     pub fn set_value(this: LvalueRef<Self>, mut value: Ptr<i32>) {
         let this = this.as_pointer();
+        let __rhs = (value).clone();
         field!(
             { std___generator_promise_const_int_ref_::root(LvalueRef::bind(this.clone()),) },
             value_
         )
-        .write((value).clone());
+        .write(__rhs);
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<std___generator_promise_const_int_ref_>) {
         let _a0 = _a0.as_pointer();

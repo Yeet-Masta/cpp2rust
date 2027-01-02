@@ -1524,40 +1524,44 @@ fn main_0() -> i32 {
             g,
             Gen_std_basic_string_char__std_char_traits_char___std_allocator_char___,
             |g| {
-                temporary!(__tmp_32: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+                temporary!(__tmp_33: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+                temporary!(__tmp_32: Value<CxxInitializerList<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_31: Value<CxxVector<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_33: Value<Tr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_34: Value<Tr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
                     temporary!(
                         __tmp_31,
                         CxxVector::construct(
                             __tmp_31.as_pointer(),
-                            (((Rc::new(RefCell::new(CxxInitializerList::new(
-                                temporary!(
-                                    __tmp_32 = Rc::new(RefCell::new(Box::<[_]>::from([
-                                        {
-                                            let mut __bytes =
-                                                (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
-                                            __bytes.push(0);
-                                            __bytes
-                                        },
-                                        {
-                                            let mut __bytes =
-                                                (Ptr::<i8>::from_string_literal(b"b")).to_c_bytes();
-                                            __bytes.push(0);
-                                            __bytes
-                                        },
-                                    ])))
-                                )
-                                .decay(),
-                                2
-                            ))))
-                            .as_pointer())
+                            ((temporary!(
+                                __tmp_32 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                    temporary!(
+                                        __tmp_33 = Rc::new(RefCell::new(Box::<[_]>::from([
+                                            {
+                                                let mut __bytes =
+                                                    (Ptr::<i8>::from_string_literal(b"a"))
+                                                        .to_c_bytes();
+                                                __bytes.push(0);
+                                                __bytes
+                                            },
+                                            {
+                                                let mut __bytes =
+                                                    (Ptr::<i8>::from_string_literal(b"b"))
+                                                        .to_c_bytes();
+                                                __bytes.push(0);
+                                                __bytes
+                                            },
+                                        ])))
+                                    )
+                                    .decay(),
+                                    2
+                                )))
+                            ))
                             .bind_parameter_object(),)
                         )
                     );
                     temporary!(
-                        __tmp_33 = Rc::new(RefCell::new(Tr {
+                        __tmp_34 = Rc::new(RefCell::new(Tr {
                             n: {
                                 let mut __bytes =
                                     (Ptr::<i8>::from_string_literal(b"param")).to_c_bytes();
@@ -1569,7 +1573,7 @@ fn main_0() -> i32 {
                     words_3(
                         g.clone(),
                         ParameterObject::bind(__tmp_31.as_pointer()),
-                        ParameterObject::bind(__tmp_33.as_pointer()),
+                        ParameterObject::bind(__tmp_34.as_pointer()),
                     )
                 }
             }
@@ -1609,40 +1613,44 @@ fn main_0() -> i32 {
             g,
             Gen_std_basic_string_char__std_char_traits_char___std_allocator_char___,
             |g| {
-                temporary!(__tmp_35: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-                temporary!(__tmp_34: Value<CxxVector<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_36: Value<Tr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_37: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+                temporary!(__tmp_36: Value<CxxInitializerList<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_35: Value<CxxVector<Vec<i8>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_38: Value<Tr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 {
                     temporary!(
-                        __tmp_34,
+                        __tmp_35,
                         CxxVector::construct(
-                            __tmp_34.as_pointer(),
-                            (((Rc::new(RefCell::new(CxxInitializerList::new(
-                                temporary!(
-                                    __tmp_35 = Rc::new(RefCell::new(Box::<[_]>::from([
-                                        {
-                                            let mut __bytes =
-                                                (Ptr::<i8>::from_string_literal(b"c")).to_c_bytes();
-                                            __bytes.push(0);
-                                            __bytes
-                                        },
-                                        {
-                                            let mut __bytes =
-                                                (Ptr::<i8>::from_string_literal(b"d")).to_c_bytes();
-                                            __bytes.push(0);
-                                            __bytes
-                                        },
-                                    ])))
-                                )
-                                .decay(),
-                                2
-                            ))))
-                            .as_pointer())
+                            __tmp_35.as_pointer(),
+                            ((temporary!(
+                                __tmp_36 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                    temporary!(
+                                        __tmp_37 = Rc::new(RefCell::new(Box::<[_]>::from([
+                                            {
+                                                let mut __bytes =
+                                                    (Ptr::<i8>::from_string_literal(b"c"))
+                                                        .to_c_bytes();
+                                                __bytes.push(0);
+                                                __bytes
+                                            },
+                                            {
+                                                let mut __bytes =
+                                                    (Ptr::<i8>::from_string_literal(b"d"))
+                                                        .to_c_bytes();
+                                                __bytes.push(0);
+                                                __bytes
+                                            },
+                                        ])))
+                                    )
+                                    .decay(),
+                                    2
+                                )))
+                            ))
                             .bind_parameter_object(),)
                         )
                     );
                     temporary!(
-                        __tmp_36 = Rc::new(RefCell::new(Tr {
+                        __tmp_38 = Rc::new(RefCell::new(Tr {
                             n: {
                                 let mut __bytes =
                                     (Ptr::<i8>::from_string_literal(b"q")).to_c_bytes();
@@ -1653,8 +1661,8 @@ fn main_0() -> i32 {
                     );
                     words_3(
                         g.clone(),
-                        ParameterObject::bind(__tmp_34.as_pointer()),
-                        ParameterObject::bind(__tmp_36.as_pointer()),
+                        ParameterObject::bind(__tmp_35.as_pointer()),
+                        ParameterObject::bind(__tmp_38.as_pointer()),
                     )
                 }
             }

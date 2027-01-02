@@ -106,14 +106,14 @@ pub unsafe fn operator_cmp_1(
 pub unsafe fn operator_sub_3(
     a: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ >>,
     b: LvalueRef<Const<std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ >>,
-) -> i64 {
+) -> isize {
     let a =  a.as_ptr() as *const std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____  ;
     let b =  b.as_ptr() as *const std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____  ;
-    return ({
+    return {
         temporary!(__tmp_7: RandomAccessIterator<Num> = ZeroInitialization::zero_init());
         temporary!(__tmp_9: RandomAccessIterator<Num> = ZeroInitialization::zero_init());
         match ( temporary!(__tmp_7, std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____::base ( LvalueRef::bind(&raw const ( * b ) ) , &raw mut __tmp_7 , ) ) as *const RandomAccessIterator<Num>  ,  temporary!(__tmp_9, std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____::base ( LvalueRef::bind(&raw const ( * a ) ) , &raw mut __tmp_9 , ) ) as *const RandomAccessIterator<Num>  ,) { (__tmp_6, __tmp_8,) => { {let mut __r: isize = 0; Subtraction::subtraction(&raw mut __r, (__tmp_6 ).bind_lvalue_const(), (__tmp_8 ).bind_lvalue_const()); __r} } }
-    }) as i64;
+    };
 }
 pub unsafe fn Root_4(mut x: f64) -> f64 {
     return (x).sqrt();
@@ -547,10 +547,10 @@ pub unsafe fn pop_heap_16(
     mut first : std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____,
     mut last : std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____,
 ) {
-    let mut n: i64 = {
+    let mut n: i64 = ({
         let _a: *const std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____  = & last ;
         operator_sub_3(LvalueRef::bind(_a), LvalueRef::bind(&first))
-    };
+    }) as i64;
     if (n) > (1_i64) {
         let mut value : Num =   * ((std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ :: operator_index ( LvalueRef::bind(&raw const first ) ,   ( n ) - ( 1_i64 )   , ) ).as_ptr() as *mut Num )   ;
         ( * ((std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ :: operator_index ( LvalueRef::bind(&raw const first ) ,   ( n ) - ( 1_i64 )   , ) ).as_ptr() as *mut Num ) ) =   * ((std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ :: operator_index ( LvalueRef::bind(&raw const first ) , 0_i64 , ) ).as_ptr() as *mut Num )   ;
@@ -607,10 +607,10 @@ pub unsafe fn make_heap_18(
     mut first : std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____,
     mut last : std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____,
 ) {
-    let mut n: i64 = {
+    let mut n: i64 = ({
         let _a: *const std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____  = & last ;
         operator_sub_3(LvalueRef::bind(_a), LvalueRef::bind(&first))
-    };
+    }) as i64;
     {
         let mut i: i64 = (n) / (2_i64);
         'loop_: while (i) > (0_i64) {
@@ -666,7 +666,7 @@ pub unsafe fn sort_heap_20(
     'loop_: while ({
         let _a: *const std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____  = & last ;
         operator_sub_3(LvalueRef::bind(_a), LvalueRef::bind(&first))
-    }) > (1_i64)
+    }) > (1_isize)
     {
         'for_body: {
             pop_heap_16(first.clone(), last.clone());
@@ -808,15 +808,15 @@ pub unsafe fn partial_sort_9(
                     ( * ((std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ :: operator_deref ( LvalueRef::bind(&raw const it ) , ) ).as_ptr() as *mut Num ) ) =   * ((std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____ :: operator_deref ( LvalueRef::bind(&raw const first ) , ) ).as_ptr() as *mut Num )   ;
                     {
                         let _first: std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____  = first .clone() ;
-                        let _hole: i64 = {
+                        let _hole: i64 = ({
                             let _a: *const std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____  = & middle ;
                             let _b: *const std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____  = & middle ;
                             operator_sub_3(LvalueRef::bind(_a), LvalueRef::bind(_b))
-                        };
-                        let _n: i64 = {
+                        }) as i64;
+                        let _n: i64 = ({
                             let _a: *const std_reverse_iterator___gnu_cxx___normal_iterator_Num_ptr__std_vector_Num__std_allocator_Num____  = & middle ;
                             operator_sub_3(LvalueRef::bind(_a), LvalueRef::bind(&first))
-                        };
+                        }) as i64;
                         heap_adjust_14(_first, _hole, _n, LvalueRef::bind(&mut value))
                     };
                 }

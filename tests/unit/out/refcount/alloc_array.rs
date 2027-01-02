@@ -183,6 +183,7 @@ pub fn All_1(
         let mut i: i32 = 0;
         'loop_: while i < N {
             'for_body: {
+                let __rhs = element;
                 ({
                     std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                         LvalueRef::bind(all.as_pointer()),
@@ -190,7 +191,7 @@ pub fn All_1(
                     )
                 })
                 .as_pointer()
-                .write(element);
+                .write(__rhs);
             }
             i.prefix_inc();
         }

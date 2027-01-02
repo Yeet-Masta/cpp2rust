@@ -1289,9 +1289,10 @@ pub unsafe fn __cpp2rust_construct_node_46(
             temporary!(__tmp_1: std_tuple__ = ZeroInitialization::zero_init());
             {
                 let __object = &raw mut (*allocator);
+                let _p: *mut (i32, Vec<libc::c_char>)  = std___cpp2rust_node_element_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char_____void_::get ( node , ) ;
                 temporary!(__tmp_0 = forward_as_tuple_11(RvalueRef::bind(key),));
                 temporary!(__tmp_1 = forward_as_tuple_12());
-                Counting_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char____::construct_5_struct_std_pair_const_int__class_std_basic_string_char____const_struct_std_piecewise_construct_t_ref_class_std_tuple_int_refref__class_std_tuple__ ( LvalueRef::bind(__object) , std___cpp2rust_node_element_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char_____void_::get ( node , ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_0)) ) , RvalueRef ::bind ( & mut __tmp_0 ) , RvalueRef ::bind ( & mut __tmp_1 ) , )
+                Counting_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char____::construct_5_struct_std_pair_const_int__class_std_basic_string_char____const_struct_std_piecewise_construct_t_ref_class_std_tuple_int_refref__class_std_tuple__ ( LvalueRef::bind(__object) , _p , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_0)) ) , RvalueRef ::bind ( & mut __tmp_0 ) , RvalueRef ::bind ( & mut __tmp_1 ) , )
             }
         };
     }
@@ -1315,9 +1316,10 @@ pub unsafe fn __cpp2rust_construct_node_47(
             temporary!(__tmp_3: std_tuple_const_char__ref_arr5arr_ = ZeroInitialization::zero_init());
             {
                 let __object = &raw mut (*allocator);
+                let _p: *mut (i32, Vec<libc::c_char>)  = std___cpp2rust_node_element_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char_____void_::get ( node , ) ;
                 temporary!(__tmp_2 = forward_as_tuple_11(RvalueRef::bind(key),));
                 temporary!(__tmp_3 = forward_as_tuple_13(args,));
-                Counting_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char____::construct_5_struct_std_pair_const_int__class_std_basic_string_char____const_struct_std_piecewise_construct_t_ref_class_std_tuple_int_refref__class_std_tuple_const_char__ref_arr5arr_ ( LvalueRef::bind(__object) , std___cpp2rust_node_element_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char_____void_::get ( node , ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_0)) ) , RvalueRef ::bind ( & mut __tmp_2 ) , RvalueRef ::bind ( & mut __tmp_3 ) , )
+                Counting_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char____::construct_5_struct_std_pair_const_int__class_std_basic_string_char____const_struct_std_piecewise_construct_t_ref_class_std_tuple_int_refref__class_std_tuple_const_char__ref_arr5arr_ ( LvalueRef::bind(__object) , _p , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_0)) ) , RvalueRef ::bind ( & mut __tmp_2 ) , RvalueRef ::bind ( & mut __tmp_3 ) , )
             }
         };
     }
@@ -1344,12 +1346,13 @@ pub unsafe fn __cpp2rust_construct_node_48(
             temporary!(__tmp_5: std_tuple_int_refref__char_refref_ = ZeroInitialization::zero_init());
             {
                 let __object = &raw mut (*allocator);
+                let _p: *mut (i32, Vec<libc::c_char>)  = std___cpp2rust_node_element_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char_____void_::get ( node , ) ;
                 temporary!(__tmp_4 = forward_as_tuple_11(RvalueRef::bind(key),));
                 temporary!(
                     __tmp_5 =
                         forward_as_tuple_14(RvalueRef::bind(args_4), RvalueRef::bind(args_5),)
                 );
-                Counting_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char____::construct_5_struct_std_pair_const_int__class_std_basic_string_char____const_struct_std_piecewise_construct_t_ref_class_std_tuple_int_refref__class_std_tuple_int_refref__char_refref_ ( LvalueRef::bind(__object) , std___cpp2rust_node_element_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char_____void_::get ( node , ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_0)) ) , RvalueRef ::bind ( & mut __tmp_4 ) , RvalueRef ::bind ( & mut __tmp_5 ) , )
+                Counting_std___cpp2rust_tree_node_std_pair_const_int__std_basic_string_char____::construct_5_struct_std_pair_const_int__class_std_basic_string_char____const_struct_std_piecewise_construct_t_ref_class_std_tuple_int_refref__class_std_tuple_int_refref__char_refref_ ( LvalueRef::bind(__object) , _p , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_0)) ) , RvalueRef ::bind ( & mut __tmp_4 ) , RvalueRef ::bind ( & mut __tmp_5 ) , )
             }
         };
     }
@@ -1372,9 +1375,10 @@ pub unsafe fn __cpp2rust_construct_node_49(
             temporary!(__tmp_7: std_tuple__ = ZeroInitialization::zero_init());
             {
                 let __object = &raw mut (*allocator);
+                let _p: *mut (Vec<libc::c_char>, i32)  = std___cpp2rust_node_element_std___cpp2rust_hash_node_std_pair_const_std_basic_string_char___int____void_::get ( node , ) ;
                 temporary!(__tmp_6 = forward_as_tuple_15(RvalueRef::bind(key),));
                 temporary!(__tmp_7 = forward_as_tuple_12());
-                Counting_std___cpp2rust_hash_node_std_pair_const_std_basic_string_char___int___::construct_5_struct_std_pair_const_class_std_basic_string_char___int__const_struct_std_piecewise_construct_t_ref_class_std_tuple_class_std_basic_string_char__refref__class_std_tuple__ ( LvalueRef::bind(__object) , std___cpp2rust_node_element_std___cpp2rust_hash_node_std_pair_const_std_basic_string_char___int____void_::get ( node , ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_0)) ) , RvalueRef ::bind ( & mut __tmp_6 ) , RvalueRef ::bind ( & mut __tmp_7 ) , )
+                Counting_std___cpp2rust_hash_node_std_pair_const_std_basic_string_char___int___::construct_5_struct_std_pair_const_class_std_basic_string_char___int__const_struct_std_piecewise_construct_t_ref_class_std_tuple_class_std_basic_string_char__refref__class_std_tuple__ ( LvalueRef::bind(__object) , _p , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut piecewise_construct_0)) ) , RvalueRef ::bind ( & mut __tmp_6 ) , RvalueRef ::bind ( & mut __tmp_7 ) , )
             }
         };
     }

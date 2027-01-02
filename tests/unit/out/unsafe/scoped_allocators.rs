@@ -2858,7 +2858,8 @@ unsafe fn main_0() -> i32 {
     };
     {
         temporary!(__tmp_44: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_46: Arena_int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_46: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_47: Arena_int_ = ZeroInitialization::zero_init());
         temporary!(__tmp_45: CxxVector<i32, Arena_int_> = ZeroInitialization::zero_init());
         {
             let mut __v: (std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_, bool)  = ZeroInitialization::zero_init();
@@ -2871,8 +2872,8 @@ unsafe fn main_0() -> i32 {
                         &raw mut __tmp_45,
                         (
                             2_usize,
-                            (&mut (8)).bind_lvalue_const(),
-                            (temporary!(__tmp_46, Arena_int_::constructor_1(&raw mut __tmp_46, 0)))
+                            (temporary!(__tmp_46 = 8)).bind_lvalue_const(),
+                            (temporary!(__tmp_47, Arena_int_::constructor_1(&raw mut __tmp_47, 0)))
                                 .bind_lvalue_const()
                         )
                     )
@@ -2891,30 +2892,30 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 let entry : *const (i32, CxxVector<i32, Arena_int_>) = & ( * ((std___cpp2rust_tree_iterator_std_pair_const_int__std_vector_int__Arena_int_____false_ :: operator_deref ( LvalueRef::bind(&raw const __begin1 ) , ) ).as_ptr() as *mut (i32, CxxVector<i32, Arena_int_>) ) ) ;
                 {
-                    temporary!(__tmp_49: Arena_int_ = ZeroInitialization::zero_init());
+                    temporary!(__tmp_50: Arena_int_ = ZeroInitialization::zero_init());
                     {
                         match (match ({
                             (*libcc2rs::cout_unsafe()).put((*entry).0);
                             &raw mut (*libcc2rs::cout_unsafe())
                         } as *mut Stream,)
                         {
-                            (__tmp_48,) => {
-                                (*__tmp_48).put(
+                            (__tmp_49,) => {
+                                (*__tmp_49).put(
                                     (*temporary!(
-                                        __tmp_49,
+                                        __tmp_50,
                                         Constructor::construct(
-                                            &raw mut __tmp_49,
+                                            &raw mut __tmp_50,
                                             (((*entry).1).get_allocator(),)
                                         )
                                     ))
                                     .id,
                                 );
-                                &raw mut (*__tmp_48)
+                                &raw mut (*__tmp_49)
                             }
                         } as *mut Stream,)
                         {
-                            (__tmp_47,) => {
-                                (*__tmp_47).put((((*entry).1).size()) as u64);
+                            (__tmp_48,) => {
+                                (*__tmp_48).put((((*entry).1).size()) as u64);
                             }
                         };
                         {
@@ -2934,8 +2935,8 @@ unsafe fn main_0() -> i32 {
     CxxVector::push_back((&mut plain).bind_lvalue(), (&mut (3)).bind_rvalue());
     {
         {
-            let mut __tmp_50 = { *(plain).element(0_usize) };
-            (*libcc2rs::cout_unsafe()).put(__tmp_50);
+            let mut __tmp_51 = { *(plain).element(0_usize) };
+            (*libcc2rs::cout_unsafe()).put(__tmp_51);
         };
         {
             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);

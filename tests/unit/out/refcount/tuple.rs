@@ -1593,22 +1593,22 @@ impl std_tuple_int_ref__std_basic_string_char__ref__const_std___cpp2rust_ignore_
             {
                 match (
                     ({
-                        __cpp2rust_element_27(LvalueRef::bind(field_ptr!(
-                            field_ptr!(this, __elements),
-                            __base
-                        )))
-                    })
-                    .as_pointer(),
-                    ({
                         __cpp2rust_element_28(LvalueRef::bind(field_ptr!(
                             field_ptr!(other, __elements),
                             __base
                         )))
                     })
                     .as_pointer(),
+                    ({
+                        __cpp2rust_element_27(LvalueRef::bind(field_ptr!(
+                            field_ptr!(this, __elements),
+                            __base
+                        )))
+                    })
+                    .as_pointer(),
                 ) {
                     (__tmp_0, __tmp_1) => {
-                        __tmp_0.write(__tmp_1.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+                        __tmp_1.write(__tmp_0.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
                     }
                 };
                 {

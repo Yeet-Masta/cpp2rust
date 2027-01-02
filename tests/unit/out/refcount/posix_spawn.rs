@@ -238,7 +238,8 @@ pub fn sigprocmask_8(
 ) -> i32 {
     let mut error: i32 = { pthread_sigmask_7(how, (set).clone(), (old).clone()) };
     if error != 0 {
-        libcc2rs::cpp2rust_errno().write(error);
+        let __rhs = error;
+        libcc2rs::cpp2rust_errno().write(__rhs);
         return -1_i32;
     }
     return 0;
@@ -748,7 +749,8 @@ pub fn __cpp2rust_spawn_25(
         Rc::new(RefCell::new((0..2).map(|_| 0_i32).collect::<Box<[i32]>>()));
     if libcc2rs::c_pipe2(status.decay(), ::libc::O_CLOEXEC) != 0 {
         let mut error: i32 = libcc2rs::cpp2rust_errno().read();
-        libcc2rs::cpp2rust_errno().write(saved);
+        let __rhs = saved;
+        libcc2rs::cpp2rust_errno().write(__rhs);
         return error;
     }
     let mut child: i32 = libcc2rs::c_fork();
@@ -795,7 +797,8 @@ pub fn __cpp2rust_spawn_25(
         }
     }
     FdRegistry::close({ (*status.borrow())[(0) as usize] });
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     return *error.borrow();
 }
 pub fn posix_spawn_26(

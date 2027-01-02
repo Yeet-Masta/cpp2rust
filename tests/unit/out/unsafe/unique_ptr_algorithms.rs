@@ -2816,8 +2816,9 @@ unsafe fn main_0() -> i32 {
     show_52(LvalueRef::bind(&v));
     {
         temporary!(__tmp_38: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
-        temporary!(__tmp_39: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
         temporary!(__tmp_40: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
+        temporary!(__tmp_39: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
+        temporary!(__tmp_41: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> =
                 ZeroInitialization::zero_init();
@@ -2827,43 +2828,43 @@ unsafe fn main_0() -> i32 {
                     __tmp_39,
                     Addition::addition(
                         &raw mut __tmp_39,
-                        (&mut ((v).begin())).bind_lvalue_const(),
+                        (temporary!(__tmp_40 = (v).begin())).bind_lvalue_const(),
                         (&(1_isize)).bind_lvalue_const()
                     )
                 );
-                temporary!(__tmp_40 = (v).end());
+                temporary!(__tmp_41 = (v).end());
                 rotate_58(
                     &raw mut __v,
                     ParameterObject::bind(&mut __tmp_38),
                     ParameterObject::bind(&mut __tmp_39),
-                    ParameterObject::bind(&mut __tmp_40),
+                    ParameterObject::bind(&mut __tmp_41),
                 )
             };
         }
     };
     show_52(LvalueRef::bind(&v));
     {
-        temporary!(__tmp_41: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
         temporary!(__tmp_42: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
+        temporary!(__tmp_43: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_41 = (v).begin());
-            temporary!(__tmp_42 = (v).end());
+            temporary!(__tmp_42 = (v).begin());
+            temporary!(__tmp_43 = (v).end());
             make_heap_59(
-                ParameterObject::bind(&mut __tmp_41),
                 ParameterObject::bind(&mut __tmp_42),
+                ParameterObject::bind(&mut __tmp_43),
                 less.copy_from(),
             )
         }
     };
     {
-        temporary!(__tmp_43: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
         temporary!(__tmp_44: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
+        temporary!(__tmp_45: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_43 = (v).begin());
-            temporary!(__tmp_44 = (v).end());
+            temporary!(__tmp_44 = (v).begin());
+            temporary!(__tmp_45 = (v).end());
             pop_heap_60(
-                ParameterObject::bind(&mut __tmp_43),
                 ParameterObject::bind(&mut __tmp_44),
+                ParameterObject::bind(&mut __tmp_45),
                 less.copy_from(),
             )
         }
@@ -2876,20 +2877,20 @@ unsafe fn main_0() -> i32 {
         .as_ptr() as *mut i32),
     );
     {
+        temporary!(__tmp_47: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
         temporary!(__tmp_46: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
-        temporary!(__tmp_45: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
-        temporary!(__tmp_48: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_47: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_49: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_48: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
         CxxVector::insert(
             (&mut v).bind_lvalue(),
             (temporary!(
-                __tmp_45,
+                __tmp_46,
                 Constructor::construct(
-                    &raw mut __tmp_45,
+                    &raw mut __tmp_46,
                     ((temporary!(
-                        __tmp_46,
+                        __tmp_47,
                         Addition::addition(
-                            &raw mut __tmp_46,
+                            &raw mut __tmp_47,
                             (&mut ((v).begin())).bind_lvalue_const(),
                             (&(1_isize)).bind_lvalue_const()
                         )
@@ -2898,15 +2899,15 @@ unsafe fn main_0() -> i32 {
                 )
             ))
             .bind_parameter_object(),
-            (temporary!(__tmp_47, {
-                temporary!(__tmp_48 = 42);
-                make_unique_41(&raw mut __tmp_47, RvalueRef::bind(&mut __tmp_48))
+            (temporary!(__tmp_48, {
+                temporary!(__tmp_49 = 42);
+                make_unique_41(&raw mut __tmp_48, RvalueRef::bind(&mut __tmp_49))
             }))
             .bind_rvalue(),
         )
     };
     show_52(LvalueRef::bind(&v));
-    object!(d,  std_deque_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____  , |d| { temporary!(__tmp_49: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());temporary!(__tmp_50: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());temporary!(__tmp_51: CxxAllocator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());std_deque_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::constructor_5_1(d,   { temporary!(__tmp_49 = (v ).begin() ); make_move_iterator_3 ( ParameterObject::bind(& mut __tmp_49) , ) }   ,   { temporary!(__tmp_50 = (v ).end() ); make_move_iterator_3 ( ParameterObject::bind(& mut __tmp_50) , ) }   , LvalueRef::bind(temporary!(__tmp_51 = CxxAllocator::zero_init() ) ))  });
+    object!(d,  std_deque_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____  , |d| { temporary!(__tmp_50: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());temporary!(__tmp_51: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());temporary!(__tmp_52: CxxAllocator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());std_deque_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::constructor_5_1(d,   { temporary!(__tmp_50 = (v ).begin() ); make_move_iterator_3 ( ParameterObject::bind(& mut __tmp_50) , ) }   ,   { temporary!(__tmp_51 = (v ).end() ); make_move_iterator_3 ( ParameterObject::bind(& mut __tmp_51) , ) }   , LvalueRef::bind(temporary!(__tmp_52 = CxxAllocator::zero_init() ) ))  });
     show_53(LvalueRef::bind(&d));
     show_52(LvalueRef::bind(&v));
     object!(l, std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::constructor_1());
@@ -2919,60 +2920,60 @@ unsafe fn main_0() -> i32 {
     show_54(LvalueRef::bind(&l));
     object!(m, std_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____::constructor_1());
     {
-        temporary!(__tmp_52: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_53: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             let _other: *mut std_unique_ptr_int__std_default_delete_int__  =  (std_list_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int____::front_36 ( LvalueRef::bind(&raw mut l ) , ) ).as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__   ;
-            assign!(( * ((  { temporary!(__tmp_52 = std::slice::from_raw_parts( c"a" .as_ptr()  , (0..).take_while(|&i| *(c"a" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ); std_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____ :: operator_index_5 ( LvalueRef::bind(&raw mut m ) , RvalueRef ::bind ( & mut __tmp_52 ) , ) }   ).as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__ ) )  = RvalueRef(*_other))
+            assign!(( * ((  { temporary!(__tmp_53 = std::slice::from_raw_parts( c"a" .as_ptr()  , (0..).take_while(|&i| *(c"a" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ); std_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____ :: operator_index_5 ( LvalueRef::bind(&raw mut m ) , RvalueRef ::bind ( & mut __tmp_53 ) , ) }   ).as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__ ) )  = RvalueRef(*_other))
         }
     };
     {
-        temporary!(__tmp_53: *mut ::libc::c_void = ZeroInitialization::zero_init());
+        temporary!(__tmp_54: *mut ::libc::c_void = ZeroInitialization::zero_init());
         {
             let mut __v: (std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____false_, bool)  = ZeroInitialization::zero_init();
             {
-                temporary!(__tmp_53 = std::ptr::null_mut());
-                std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______true_::emplace_45_const_char__ref_arr2arr_nullptr_t ( LvalueRef::bind(&raw mut m . __base ) , &raw mut __v , & std::mem::transmute(*b"b\0") , RvalueRef ::bind ( & mut __tmp_53 ) , )
+                temporary!(__tmp_54 = std::ptr::null_mut());
+                std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______true_::emplace_45_const_char__ref_arr2arr_nullptr_t ( LvalueRef::bind(&raw mut m . __base ) , &raw mut __v , & std::mem::transmute(*b"b\0") , RvalueRef ::bind ( & mut __tmp_54 ) , )
             };
         }
     };
     {
-        temporary!(__tmp_54: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_55: *mut i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_55: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_56: *mut i32 = ZeroInitialization::zero_init());
         {
             let mut __v: (std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____false_, bool)  = ZeroInitialization::zero_init();
             {
                 temporary!(
-                    __tmp_54 = std::slice::from_raw_parts(
+                    __tmp_55 = std::slice::from_raw_parts(
                         c"c".as_ptr(),
                         (0..).take_while(|&i| *(c"c".as_ptr()).add(i) != 0).count() + 1
                     )
                     .to_vec()
                 );
-                temporary!(__tmp_55 = Box::leak(Box::new(7)) as *mut i32);
-                std_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____::try_emplace_11_int_ptr ( LvalueRef::bind(&raw mut m ) , &raw mut __v , RvalueRef ::bind ( & mut __tmp_54 ) , RvalueRef ::bind ( & mut __tmp_55 ) , )
+                temporary!(__tmp_56 = Box::leak(Box::new(7)) as *mut i32);
+                std_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____::try_emplace_11_int_ptr ( LvalueRef::bind(&raw mut m ) , &raw mut __v , RvalueRef ::bind ( & mut __tmp_55 ) , RvalueRef ::bind ( & mut __tmp_56 ) , )
             };
         }
     };
     {
-        temporary!(__tmp_56: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_58: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_57: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_57: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_59: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_58: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
         {
             let mut __v: (std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____false_, bool)  = ZeroInitialization::zero_init();
             {
                 let __object = &raw mut m;
                 temporary!(
-                    __tmp_56 = std::slice::from_raw_parts(
+                    __tmp_57 = std::slice::from_raw_parts(
                         c"b".as_ptr(),
                         (0..).take_while(|&i| *(c"b".as_ptr()).add(i) != 0).count() + 1
                     )
                     .to_vec()
                 );
-                temporary!(__tmp_57, {
-                    temporary!(__tmp_58 = 9);
-                    make_unique_41(&raw mut __tmp_57, RvalueRef::bind(&mut __tmp_58))
+                temporary!(__tmp_58, {
+                    temporary!(__tmp_59 = 9);
+                    make_unique_41(&raw mut __tmp_58, RvalueRef::bind(&mut __tmp_59))
                 });
-                std_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____::insert_or_assign_13_class_std_unique_ptr_int_ ( LvalueRef::bind(__object) , &raw mut __v , RvalueRef ::bind ( & mut __tmp_56 ) , RvalueRef ::bind ( & mut __tmp_57 ) , )
+                std_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____::insert_or_assign_13_class_std_unique_ptr_int_ ( LvalueRef::bind(__object) , &raw mut __v , RvalueRef ::bind ( & mut __tmp_57 ) , RvalueRef ::bind ( & mut __tmp_58 ) , )
             };
         }
     };
@@ -3001,17 +3002,17 @@ unsafe fn main_0() -> i32 {
         }
     }
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
-    object!(node,  std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____  , |node| { temporary!(__tmp_59: Vec<libc::c_char> = ZeroInitialization::zero_init());  { temporary!(__tmp_59 = std::slice::from_raw_parts( c"a" .as_ptr()  , (0..).take_while(|&i| *(c"a" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ); std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______true_::extract_51 ( LvalueRef::bind(&raw mut m . __base ) , node , LvalueRef ::bind ( & mut __tmp_59 ) , ) }    });
-    match ( ((std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____::key_10_struct_std_pair_const_class_std_basic_string_char___class_std_unique_ptr_int___ ( LvalueRef::bind(&raw const node ) , ) ).as_ptr() as *mut Vec<libc::c_char> )  as *mut Vec<libc::c_char>  ,) { (__tmp_60,) => { {let mut __s = ::std::slice::from_raw_parts( c"z" .as_ptr()  , libc::strlen( c"z" .as_ptr()  )).to_vec(); __s.push(0); (  * __tmp_60   ) = __s;} } } ;
+    object!(node,  std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____  , |node| { temporary!(__tmp_60: Vec<libc::c_char> = ZeroInitialization::zero_init());  { temporary!(__tmp_60 = std::slice::from_raw_parts( c"a" .as_ptr()  , (0..).take_while(|&i| *(c"a" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ); std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______true_::extract_51 ( LvalueRef::bind(&raw mut m . __base ) , node , LvalueRef ::bind ( & mut __tmp_60 ) , ) }    });
+    match ( ((std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____::key_10_struct_std_pair_const_class_std_basic_string_char___class_std_unique_ptr_int___ ( LvalueRef::bind(&raw const node ) , ) ).as_ptr() as *mut Vec<libc::c_char> )  as *mut Vec<libc::c_char>  ,) { (__tmp_61,) => { {let mut __s = ::std::slice::from_raw_parts( c"z" .as_ptr()  , libc::strlen( c"z" .as_ptr()  )).to_vec(); __s.push(0); (  * __tmp_61   ) = __s;} } } ;
     {
-        temporary!(__tmp_61: std___cpp2rust_insert_return_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____false___std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______ = ZeroInitialization::zero_init());
+        temporary!(__tmp_62: std___cpp2rust_insert_return_std___cpp2rust_tree_iterator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____false___std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______ = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_61, std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______true_::insert_52 ( LvalueRef::bind(&raw mut m . __base ) , &raw mut __tmp_61 , RvalueRef ::bind ( & mut node ) , ) );
+            temporary!(__tmp_62, std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______true_::insert_52 ( LvalueRef::bind(&raw mut m . __base ) , &raw mut __tmp_62 , RvalueRef ::bind ( & mut node ) , ) );
         }
     };
     {
-        temporary!(__tmp_62: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        libc:: printf ( c"%d %zu\n" .as_ptr() as *const libc::c_char ,     * ((std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind(&raw const ( * ((  { temporary!(__tmp_62 = std::slice::from_raw_parts( c"z" .as_ptr()  , (0..).take_while(|&i| *(c"z" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ); std_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____::at_6 ( LvalueRef::bind(&raw mut m ) , LvalueRef ::bind ( & mut __tmp_62 ) , ) }   ).as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__ ) ) ) , ) ).as_ptr() as *mut i32 )     ,   std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______true_::size ( LvalueRef::bind(&raw const m . __base ) , )   , )
+        temporary!(__tmp_63: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        libc:: printf ( c"%d %zu\n" .as_ptr() as *const libc::c_char ,     * ((std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind(&raw const ( * ((  { temporary!(__tmp_63 = std::slice::from_raw_parts( c"z" .as_ptr()  , (0..).take_while(|&i| *(c"z" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ); std_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____::at_6 ( LvalueRef::bind(&raw mut m ) , LvalueRef ::bind ( & mut __tmp_63 ) , ) }   ).as_ptr() as *mut std_unique_ptr_int__std_default_delete_int__ ) ) ) , ) ).as_ptr() as *mut i32 )     ,   std___cpp2rust_tree_std_basic_string_char___std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std___cpp2rust_key_of_map_std_basic_string_char___std_unique_ptr_int__std_default_delete_int_____std_less_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_unique_ptr_int__std_default_delete_int______true_::size ( LvalueRef::bind(&raw const m . __base ) , )   , )
     };
     object!(
         shapes,
@@ -3029,23 +3030,23 @@ unsafe fn main_0() -> i32 {
         ),),
     );
     {
-        temporary!(__tmp_65: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_66: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_64: std_unique_ptr_Rect__std_default_delete_Rect__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_63: std_unique_ptr_Shape__std_default_delete_Shape__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_67: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_65: std_unique_ptr_Rect__std_default_delete_Rect__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_64: std_unique_ptr_Shape__std_default_delete_Shape__ = ZeroInitialization::zero_init());
         CxxVector::push_back(
             (&mut shapes).bind_lvalue(),
             (temporary!(
-                __tmp_63,
+                __tmp_64,
                 std_unique_ptr_Shape__std_default_delete_Shape__::constructor_7_2(
-                    &raw mut __tmp_63,
-                    RvalueRef::bind(temporary!(__tmp_64, {
-                        temporary!(__tmp_65 = 2);
-                        temporary!(__tmp_66 = 5);
+                    &raw mut __tmp_64,
+                    RvalueRef::bind(temporary!(__tmp_65, {
+                        temporary!(__tmp_66 = 2);
+                        temporary!(__tmp_67 = 5);
                         make_unique_42(
-                            &raw mut __tmp_64,
-                            RvalueRef::bind(&mut __tmp_65),
+                            &raw mut __tmp_65,
                             RvalueRef::bind(&mut __tmp_66),
+                            RvalueRef::bind(&mut __tmp_67),
                         )
                     }))
                 )
@@ -3064,14 +3065,14 @@ unsafe fn main_0() -> i32 {
         ),),
     );
     {
-        temporary!(__tmp_67: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
         temporary!(__tmp_68: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
+        temporary!(__tmp_69: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_67 = (shapes).begin());
-            temporary!(__tmp_68 = (shapes).end());
+            temporary!(__tmp_68 = (shapes).begin());
+            temporary!(__tmp_69 = (shapes).end());
             stable_sort_generic_63(
-                ParameterObject::bind(&mut __tmp_67),
                 ParameterObject::bind(&mut __tmp_68),
+                ParameterObject::bind(&mut __tmp_69),
                 lambda!(
                     Generic,
                     {},
@@ -3112,14 +3113,14 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_69: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
         temporary!(__tmp_70: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
+        temporary!(__tmp_71: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
         libc::printf(c"%d\n".as_ptr() as *const libc::c_char, {
-            temporary!(__tmp_69 = (shapes).begin());
-            temporary!(__tmp_70 = (shapes).end());
+            temporary!(__tmp_70 = (shapes).begin());
+            temporary!(__tmp_71 = (shapes).end());
             accumulate_64(
-                ParameterObject::bind(&mut __tmp_69),
                 ParameterObject::bind(&mut __tmp_70),
+                ParameterObject::bind(&mut __tmp_71),
                 0,
                 lambda!(Generic, {}, |mut n: i32,
                                       s: LvalueRef<
@@ -3136,15 +3137,15 @@ unsafe fn main_0() -> i32 {
         it,
         RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__>,
         |it| {
-            temporary!(__tmp_71: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
             temporary!(__tmp_72: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
+            temporary!(__tmp_73: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_71 = (shapes).begin());
-                temporary!(__tmp_72 = (shapes).end());
+                temporary!(__tmp_72 = (shapes).begin());
+                temporary!(__tmp_73 = (shapes).end());
                 partition_65(
                     it,
-                    ParameterObject::bind(&mut __tmp_71),
                     ParameterObject::bind(&mut __tmp_72),
+                    ParameterObject::bind(&mut __tmp_73),
                     lambda!(Generic, {}, |s: LvalueRef<
                         std_unique_ptr_Shape__std_default_delete_Shape__,
                     >|
@@ -3157,19 +3158,19 @@ unsafe fn main_0() -> i32 {
         }
     );
     {
-        temporary!(__tmp_73: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
         temporary!(__tmp_74: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
+        temporary!(__tmp_75: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
         CxxVector::erase_range(
             (&mut shapes).bind_lvalue(),
             (temporary!(
-                __tmp_73,
-                Constructor::construct(&raw mut __tmp_73, ((&mut it).bind_lvalue_const(),))
+                __tmp_74,
+                Constructor::construct(&raw mut __tmp_74, ((&mut it).bind_lvalue_const(),))
             ))
             .bind_parameter_object(),
             (temporary!(
-                __tmp_74,
+                __tmp_75,
                 Constructor::construct(
-                    &raw mut __tmp_74,
+                    &raw mut __tmp_75,
                     ((&mut ((shapes).end())).bind_lvalue_const(),)
                 )
             ))
@@ -3207,27 +3208,27 @@ unsafe fn main_0() -> i32 {
     );
     object!(q, std_priority_queue_std_unique_ptr_int__std_default_delete_int____std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int_______lambda_at_unique_ptr_algorithms_cpp_92_14__::constructor_2(LvalueRef::bind(& cmp )));
     {
-        temporary!(__tmp_76: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_75: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_77: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_76: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
         {
             let __object = &raw mut q;
-            temporary!(__tmp_75, {
-                temporary!(__tmp_76 = 4);
-                make_unique_41(&raw mut __tmp_75, RvalueRef::bind(&mut __tmp_76))
+            temporary!(__tmp_76, {
+                temporary!(__tmp_77 = 4);
+                make_unique_41(&raw mut __tmp_76, RvalueRef::bind(&mut __tmp_77))
             });
-            std_priority_queue_std_unique_ptr_int__std_default_delete_int____std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int_______lambda_at_unique_ptr_algorithms_cpp_92_14__::push_18 ( LvalueRef::bind(__object) , RvalueRef ::bind ( & mut __tmp_75 ) , )
+            std_priority_queue_std_unique_ptr_int__std_default_delete_int____std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int_______lambda_at_unique_ptr_algorithms_cpp_92_14__::push_18 ( LvalueRef::bind(__object) , RvalueRef ::bind ( & mut __tmp_76 ) , )
         }
     };
     {
-        temporary!(__tmp_78: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_77: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_79: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_78: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
         {
             let __object = &raw mut q;
-            temporary!(__tmp_77, {
-                temporary!(__tmp_78 = 2);
-                make_unique_41(&raw mut __tmp_77, RvalueRef::bind(&mut __tmp_78))
+            temporary!(__tmp_78, {
+                temporary!(__tmp_79 = 2);
+                make_unique_41(&raw mut __tmp_78, RvalueRef::bind(&mut __tmp_79))
             });
-            std_priority_queue_std_unique_ptr_int__std_default_delete_int____std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int_______lambda_at_unique_ptr_algorithms_cpp_92_14__::push_18 ( LvalueRef::bind(__object) , RvalueRef ::bind ( & mut __tmp_77 ) , )
+            std_priority_queue_std_unique_ptr_int__std_default_delete_int____std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int_______lambda_at_unique_ptr_algorithms_cpp_92_14__::push_18 ( LvalueRef::bind(__object) , RvalueRef ::bind ( & mut __tmp_78 ) , )
         }
     };
     libc:: printf ( c"%d\n" .as_ptr() as *const libc::c_char ,     * ((std_unique_ptr_int__std_default_delete_int__ :: operator_deref ( LvalueRef::bind(&raw const ( * ((std_priority_queue_std_unique_ptr_int__std_default_delete_int____std_vector_std_unique_ptr_int__std_default_delete_int____std_allocator_std_unique_ptr_int__std_default_delete_int_______lambda_at_unique_ptr_algorithms_cpp_92_14__::top ( LvalueRef::bind(&raw const q ) , ) ).as_ptr() as *const std_unique_ptr_int__std_default_delete_int__ ) ) ) , ) ).as_ptr() as *mut i32 )     , ) ;
@@ -3235,13 +3236,13 @@ unsafe fn main_0() -> i32 {
         o,
         std_optional_std_unique_ptr_int__std_default_delete_int___,
         |o| {
-            temporary!(__tmp_80: i32 = ZeroInitialization::zero_init());
-            temporary!(__tmp_79: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_81: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_80: std_unique_ptr_int__std_default_delete_int__ = ZeroInitialization::zero_init());
             std_optional_std_unique_ptr_int__std_default_delete_int___::constructor_6_1(
                 o,
-                RvalueRef::bind(temporary!(__tmp_79, {
-                    temporary!(__tmp_80 = 6);
-                    make_unique_41(&raw mut __tmp_79, RvalueRef::bind(&mut __tmp_80))
+                RvalueRef::bind(temporary!(__tmp_80, {
+                    temporary!(__tmp_81 = 6);
+                    make_unique_41(&raw mut __tmp_80, RvalueRef::bind(&mut __tmp_81))
                 })),
             )
         }
@@ -3496,26 +3497,26 @@ pub unsafe fn rotate_58(
                     .as_ptr();
                 }
                 {
-                    temporary!(__tmp_81: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
                     temporary!(__tmp_82: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_83: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
                     {
-                        temporary!(
-                            __tmp_81,
-                            Constructor::construct(
-                                &raw mut __tmp_81,
-                                ((&mut write).bind_lvalue_const(),)
-                            )
-                        );
                         temporary!(
                             __tmp_82,
                             Constructor::construct(
                                 &raw mut __tmp_82,
+                                ((&mut write).bind_lvalue_const(),)
+                            )
+                        );
+                        temporary!(
+                            __tmp_83,
+                            Constructor::construct(
+                                &raw mut __tmp_83,
                                 ((&mut read).bind_lvalue_const(),)
                             )
                         );
                         iter_swap_66(
-                            ParameterObject::bind(&mut __tmp_81),
                             ParameterObject::bind(&mut __tmp_82),
+                            ParameterObject::bind(&mut __tmp_83),
                         )
                     }
                 };
@@ -3568,26 +3569,26 @@ pub unsafe fn rotate_58(
                         .as_ptr();
                     }
                     {
-                        temporary!(__tmp_83: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
                         temporary!(__tmp_84: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
+                        temporary!(__tmp_85: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
                         {
-                            temporary!(
-                                __tmp_83,
-                                Constructor::construct(
-                                    &raw mut __tmp_83,
-                                    ((&mut write).bind_lvalue_const(),)
-                                )
-                            );
                             temporary!(
                                 __tmp_84,
                                 Constructor::construct(
                                     &raw mut __tmp_84,
+                                    ((&mut write).bind_lvalue_const(),)
+                                )
+                            );
+                            temporary!(
+                                __tmp_85,
+                                Constructor::construct(
+                                    &raw mut __tmp_85,
                                     ((&mut read).bind_lvalue_const(),)
                                 )
                             );
                             iter_swap_66(
-                                ParameterObject::bind(&mut __tmp_83),
                                 ParameterObject::bind(&mut __tmp_84),
+                                ParameterObject::bind(&mut __tmp_85),
                             )
                         }
                     };
@@ -3645,26 +3646,26 @@ pub unsafe fn partition_65(
                 ))
             {
                 {
-                    temporary!(__tmp_85: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
                     temporary!(__tmp_86: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_87: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
                     {
-                        temporary!(
-                            __tmp_85,
-                            Constructor::construct(
-                                &raw mut __tmp_85,
-                                ((first).bind_lvalue_const(),)
-                            )
-                        );
                         temporary!(
                             __tmp_86,
                             Constructor::construct(
                                 &raw mut __tmp_86,
+                                ((first).bind_lvalue_const(),)
+                            )
+                        );
+                        temporary!(
+                            __tmp_87,
+                            Constructor::construct(
+                                &raw mut __tmp_87,
                                 ((&mut it).bind_lvalue_const(),)
                             )
                         );
                         iter_swap_67(
-                            ParameterObject::bind(&mut __tmp_85),
                             ParameterObject::bind(&mut __tmp_86),
+                            ParameterObject::bind(&mut __tmp_87),
                         )
                     }
                 };
@@ -3856,14 +3857,14 @@ pub unsafe fn heap_adjust_70(
         hole = (child) - (1_i64);
     }
     {
-        temporary!(__tmp_87: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
+        temporary!(__tmp_88: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_87,
-                Constructor::construct(&raw mut __tmp_87, ((first).bind_lvalue_const(),))
+                __tmp_88,
+                Constructor::construct(&raw mut __tmp_88, ((first).bind_lvalue_const(),))
             );
             heap_rise_69(
-                ParameterObject::bind(&mut __tmp_87),
+                ParameterObject::bind(&mut __tmp_88),
                 hole,
                 top,
                 LvalueRef::bind(value),
@@ -3907,16 +3908,16 @@ pub unsafe fn push_heap_51(
             ))
         );
         {
-            temporary!(__tmp_88: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
+            temporary!(__tmp_89: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_88,
-                    Constructor::construct(&raw mut __tmp_88, ((first).bind_lvalue_const(),))
+                    __tmp_89,
+                    Constructor::construct(&raw mut __tmp_89, ((first).bind_lvalue_const(),))
                 );
                 let _hole: i64 = ((n) - (1_isize)) as i64;
                 let _top: i64 = ((n) - (n)) as i64;
                 heap_rise_68(
-                    ParameterObject::bind(&mut __tmp_88),
+                    ParameterObject::bind(&mut __tmp_89),
                     _hole,
                     _top,
                     LvalueRef::bind(&mut value),
@@ -3976,16 +3977,16 @@ pub unsafe fn pop_heap_60(
             )
         };
         {
-            temporary!(__tmp_89: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
+            temporary!(__tmp_90: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_89,
-                    Constructor::construct(&raw mut __tmp_89, ((first).bind_lvalue_const(),))
+                    __tmp_90,
+                    Constructor::construct(&raw mut __tmp_90, ((first).bind_lvalue_const(),))
                 );
                 let _hole: i64 = ((n) - (n)) as i64;
                 let _n: i64 = ((n) - (1_isize)) as i64;
                 heap_adjust_70(
-                    ParameterObject::bind(&mut __tmp_89),
+                    ParameterObject::bind(&mut __tmp_90),
                     _hole,
                     _n,
                     LvalueRef::bind(&mut value),
@@ -4033,14 +4034,14 @@ pub unsafe fn make_heap_59(
                 ))
             );
             {
-                temporary!(__tmp_90: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
+                temporary!(__tmp_91: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_90,
-                        Constructor::construct(&raw mut __tmp_90, ((first).bind_lvalue_const(),))
+                        __tmp_91,
+                        Constructor::construct(&raw mut __tmp_91, ((first).bind_lvalue_const(),))
                     );
                     heap_adjust_70(
-                        ParameterObject::bind(&mut __tmp_90),
+                        ParameterObject::bind(&mut __tmp_91),
                         i as i64,
                         n as i64,
                         LvalueRef::bind(&mut value),
@@ -4066,17 +4067,17 @@ pub unsafe fn sort_55(
     let last =
         last.as_ptr() as *mut RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__>;
     {
-        temporary!(__tmp_91: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
         temporary!(__tmp_92: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
+        temporary!(__tmp_93: RandomAccessIterator<std_unique_ptr_int__std_default_delete_int__> = ZeroInitialization::zero_init());
         stable_sort(
             (temporary!(
-                __tmp_91,
-                Constructor::construct(&raw mut __tmp_91, ((first).bind_lvalue_const(),))
+                __tmp_92,
+                Constructor::construct(&raw mut __tmp_92, ((first).bind_lvalue_const(),))
             ))
             .bind_parameter_object(),
             (temporary!(
-                __tmp_92,
-                Constructor::construct(&raw mut __tmp_92, ((last).bind_lvalue_const(),))
+                __tmp_93,
+                Constructor::construct(&raw mut __tmp_93, ((last).bind_lvalue_const(),))
             ))
             .bind_parameter_object(),
             (&mut (comp.copy_from())).bind_parameter_object(),
@@ -4093,17 +4094,17 @@ pub unsafe fn stable_sort_generic_63(
     let last = last.as_ptr()
         as *mut RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__>;
     {
-        temporary!(__tmp_93: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
         temporary!(__tmp_94: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
+        temporary!(__tmp_95: RandomAccessIterator<std_unique_ptr_Shape__std_default_delete_Shape__> = ZeroInitialization::zero_init());
         stable_sort(
             (temporary!(
-                __tmp_93,
-                Constructor::construct(&raw mut __tmp_93, ((first).bind_lvalue_const(),))
+                __tmp_94,
+                Constructor::construct(&raw mut __tmp_94, ((first).bind_lvalue_const(),))
             ))
             .bind_parameter_object(),
             (temporary!(
-                __tmp_94,
-                Constructor::construct(&raw mut __tmp_94, ((last).bind_lvalue_const(),))
+                __tmp_95,
+                Constructor::construct(&raw mut __tmp_95, ((last).bind_lvalue_const(),))
             ))
             .bind_parameter_object(),
             (&mut (lambda!(
@@ -4292,10 +4293,10 @@ pub unsafe fn pair_construct_26(
     let second = second.as_ptr() as *mut *mut ::libc::c_void;
     {
         (&raw mut (*__return).0).write({
-            let mut __tmp_95 = { (*first).as_ptr() };
+            let mut __tmp_96 = { (*first).as_ptr() };
             std::slice::from_raw_parts(
-                __tmp_95,
-                (0..).take_while(|&i| *(__tmp_95).add(i) != 0).count() + 1,
+                __tmp_96,
+                (0..).take_while(|&i| *(__tmp_96).add(i) != 0).count() + 1,
             )
             .to_vec()
         });

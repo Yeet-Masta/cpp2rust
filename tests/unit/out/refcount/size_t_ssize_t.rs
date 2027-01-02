@@ -1317,7 +1317,8 @@ pub fn size_t_in_rules_23() {
         temporary!(__tmp_18: Value<std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(   ( (  *(  * ( { std___cpp2rust_tree_iterator_std_pair_const_unsigned_long__unsigned_long___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_18 = Rc::new(RefCell::new(  { std___cpp2rust_tree_unsigned_long__std_pair_const_unsigned_long__unsigned_long___std___cpp2rust_key_of_map_unsigned_long__unsigned_long___std_less_unsigned_long___std_allocator_std_pair_const_unsigned_long__unsigned_long____true_::find_56 ( LvalueRef::bind(field_ptr!(m2 .as_pointer() , __base) ) , LvalueRef ::bind ( (k .as_pointer() ).reinterpret_cast::<u64 >() ) , ) }   )))) , ) } ) .upgrade().deref()   ).1.borrow()  ) as usize ) == (*k.borrow())    )
     };
-    (  { std_map_unsigned_long__unsigned_long__std_less_unsigned_long___std_allocator_std_pair_const_unsigned_long__unsigned_long___ :: operator_index_4 ( LvalueRef::bind(m2 .as_pointer() ) , LvalueRef ::bind ( (k .as_pointer() ).reinterpret_cast::<u64 >() ) , ) }   ).as_pointer() .write(   big as u64   ) ;
+    let __rhs = big as u64;
+    (  { std_map_unsigned_long__unsigned_long__std_less_unsigned_long___std_allocator_std_pair_const_unsigned_long__unsigned_long___ :: operator_index_4 ( LvalueRef::bind(m2 .as_pointer() ) , LvalueRef ::bind ( (k .as_pointer() ).reinterpret_cast::<u64 >() ) , ) }   ).as_pointer() .write( __rhs ) ;
     let mv : Ptr< usize > = ((  { std_map_unsigned_long__unsigned_long__std_less_unsigned_long___std_allocator_std_pair_const_unsigned_long__unsigned_long___ :: operator_index_4 ( LvalueRef::bind(m2 .as_pointer() ) , LvalueRef ::bind ( (k .as_pointer() ).reinterpret_cast::<u64 >() ) , ) }   ).as_pointer() ).reinterpret_cast::<usize >() ;
     mv.write(1_usize);
     (*ar3.borrow_mut())[0_usize] = { (*k.borrow()) as u64 };

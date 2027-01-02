@@ -3,8 +3,8 @@
 
 use crate::thread::runtime_static;
 use crate::{
-    AnyPtr, ByteRepr, CopyConstructible, DefaultConstructible, MoveConstructible, Ptr, Record,
-    Swappable, TriviallyCopyable, TriviallyDefaultConstructible, ZeroInitialization,
+    AnyPtr, ByteRepr, CopyConstructible, DefaultConstructible, FnPtrArg, MoveConstructible, Ptr,
+    Record, Swappable, TriviallyCopyable, TriviallyDefaultConstructible, ZeroInitialization,
     cpp2rust_errno,
 };
 use std::cell::RefCell;
@@ -268,6 +268,7 @@ pub fn c_tdestroy(root: AnyPtr, free: impl Fn(AnyPtr)) {
     MoveConstructible,
     Swappable,
     TriviallyCopyable,
+    FnPtrArg,
 )]
 #[byte_size(16)]
 pub struct TableEntry {

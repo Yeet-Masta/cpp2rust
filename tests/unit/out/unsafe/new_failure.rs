@@ -921,8 +921,9 @@ unsafe fn main_0() -> i32 {
                     || {
                         object!(v, CxxVector<i64>, |v| Constructor::construct(v, (1_usize,)));
                         {
+                            temporary!(__tmp_3: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
                             temporary!(__tmp_2: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
-                            temporary!(__tmp_3: i64 = ZeroInitialization::zero_init());
+                            temporary!(__tmp_4: i64 = ZeroInitialization::zero_init());
                             {
                                 let mut __v: RandomAccessIterator<i64> =
                                     ZeroInitialization::zero_init();
@@ -932,16 +933,17 @@ unsafe fn main_0() -> i32 {
                                         __tmp_2,
                                         Constructor::construct(
                                             &raw mut __tmp_2,
-                                            ((&mut ((v).begin())).bind_lvalue_const(),)
+                                            ((temporary!(__tmp_3 = (v).begin()))
+                                                .bind_lvalue_const(),)
                                         )
                                     );
-                                    temporary!(__tmp_3 = 2_i64);
+                                    temporary!(__tmp_4 = 2_i64);
                                     throwing_vector_insert_17(
                                         &raw mut __v,
                                         LvalueRef::bind(_self_),
                                         ParameterObject::bind(&mut __tmp_2),
                                         *n,
-                                        LvalueRef::bind(&mut __tmp_3),
+                                        LvalueRef::bind(&mut __tmp_4),
                                     )
                                 };
                             }
@@ -957,15 +959,15 @@ unsafe fn main_0() -> i32 {
         c"string".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_5: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
-                temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                (*temporary!(__tmp_4, {
-                    temporary!(__tmp_5 = CxxAllocator::zero_init());
+                temporary!(__tmp_6: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                (*temporary!(__tmp_5, {
+                    temporary!(__tmp_6 = CxxAllocator::zero_init());
                     throwing_basic_string_construct_19(
-                        &raw mut __tmp_4,
+                        &raw mut __tmp_5,
                         parse_4(c"-1".as_ptr()),
                         'x' as libc::c_char,
-                        LvalueRef::bind(&mut __tmp_5),
+                        LvalueRef::bind(&mut __tmp_6),
                     )
                 }))
                 .len()
@@ -988,8 +990,8 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d\n".as_ptr() as *const libc::c_char,
         (({
-            let mut __tmp_6 = { parse_4(c"-1".as_ptr()) };
-            c_malloc(__tmp_6)
+            let mut __tmp_7 = { parse_4(c"-1".as_ptr()) };
+            c_malloc(__tmp_7)
         })
         .is_null()) as i32,
     );
@@ -1261,9 +1263,9 @@ pub unsafe fn throwing_basic_string_resize_35(self_: LvalueRef<Vec<libc::c_char>
     }
     check_memory_of_string_36(n);
     {
-        let mut __tmp_7 = { n };
+        let mut __tmp_8 = { n };
         (*self_).pop();
-        (*self_).resize((__tmp_7) as usize, 0);
+        (*self_).resize((__tmp_8) as usize, 0);
         (*self_).push(0)
     };
 }
@@ -1327,12 +1329,12 @@ pub unsafe fn throwing_vector_insert_17(
     }
     check_memory_of_vector_37(((*self_).size() as u64).wrapping_add(n as u64) as usize);
     {
-        temporary!(__tmp_8: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
         __return.write(CxxVector::insert_fill(
             (self_).bind_lvalue(),
             (temporary!(
-                __tmp_8,
-                Constructor::construct(&raw mut __tmp_8, ((position).bind_lvalue_const(),))
+                __tmp_9,
+                Constructor::construct(&raw mut __tmp_9, ((position).bind_lvalue_const(),))
             ))
             .bind_parameter_object(),
             n,

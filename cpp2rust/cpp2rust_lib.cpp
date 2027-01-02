@@ -37,7 +37,9 @@ GetLanguageFlags(const std::vector<std::string> &args) {
       rtti = arg == "-frtti";
     }
   }
-  std::vector<std::string> flags;
+  // libstdc++ uses the deduced type of forward_like, which the builtin doesn't
+  // have. Ranges that are piped to ranges::to need it.
+  std::vector<std::string> flags{"-fno-builtin-std-forward_like"};
   if (!exceptions || !rtti) {
     flags.push_back("-Wno-builtin-macro-redefined");
   }

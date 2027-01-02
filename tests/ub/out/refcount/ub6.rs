@@ -129,6 +129,7 @@ pub fn fill_2(
             LvalueRef::bind(n2.as_pointer()),
         )
     }));
+    let __rhs = ({ (*pair.borrow()).x1.clone() }).clone();
     ({
         std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__::operator_index(
             LvalueRef::bind((arr).clone()),
@@ -136,7 +137,8 @@ pub fn fill_2(
         )
     })
     .as_pointer()
-    .write(({ (*pair.borrow()).x1.clone() }).clone());
+    .write(__rhs);
+    let __rhs = ({ (*pair.borrow()).x2.clone() }).clone();
     ({
         std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__::operator_index(
             LvalueRef::bind((arr).clone()),
@@ -144,7 +146,7 @@ pub fn fill_2(
         )
     })
     .as_pointer()
-    .write(({ (*pair.borrow()).x2.clone() }).clone());
+    .write(__rhs);
 }
 pub fn any_3(
     arr: LvalueRef<std_unique_ptr_int_ptrarrarr__std_default_delete_int_ptrarrarr__>,

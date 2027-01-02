@@ -833,11 +833,20 @@ impl<T: FnSig> ByteRepr for FnPtr<T> {
     fn byte_size() -> usize {
         std::mem::size_of::<usize>()
     }
+    // A lambda without captures, which has a byte without a value, is stored as
+    // the pointer that it converts to.
     fn to_bytes(&self, buf: &mut [u8]) {
-        self.save(0).to_bytes(buf);
+        if buf.len() >= Self::byte_size() {
+            self.save(0).to_bytes(buf);
+        }
     }
     fn from_bytes(buf: &[u8]) -> Self {
         Self::from_address(usize::from_bytes(buf), 0)
+    }
+    fn assign_bytes(&mut self, buf: &[u8]) {
+        if buf.len() >= Self::byte_size() {
+            *self = Self::from_bytes(buf);
+        }
     }
 }
 

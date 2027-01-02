@@ -38,7 +38,8 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
         let mut i: u32 = 0_u32;
         'loop_: while i < len {
             'for_body: {
-                (items).element(i as usize).write(i);
+                let __rhs = i;
+                (items).element(i as usize).write(__rhs);
             }
             i.prefix_inc();
         }

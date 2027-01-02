@@ -76,12 +76,12 @@ pub fn operator_ne_0(
 pub fn operator_sub_1(
     a: LvalueRef<Const<std_reverse_iterator_const_char_ptr_>>,
     b: LvalueRef<Const<std_reverse_iterator_const_char_ptr_>>,
-) -> isize {
+) -> i64 {
     let a = a.const_cast();
     let b = b.const_cast();
     return (({ std_reverse_iterator_const_char_ptr_::base(LvalueRef::bind((b).clone())) })
         - ({ std_reverse_iterator_const_char_ptr_::base(LvalueRef::bind((a).clone())) }))
-        as i64 as isize;
+        as i64;
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -1962,7 +1962,8 @@ return ;
 ;
 } field!(link , next) .write( field!(field!(this , head_).cloned() , next).cloned() ) ;
 field!(field!(this , head_).cloned() , next) .write( (link ).clone() ) ;
-if ! ( ( field!(link , next).cloned() ).is_null() ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_std_basic_string_view_char__std_char_traits_char____std_pair_const_std_basic_string_view_char__std_char_traits_char____int___std___cpp2rust_key_of_map_std_basic_string_view_char__std_char_traits_char____int___std_hash_std_basic_string_view_char__std_char_traits_char_____std_equal_to_std_basic_string_view_char__std_char_traits_char_____std_allocator_std_pair_const_std_basic_string_view_char__std_char_traits_char____int____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ! ( ( field!(link , next).cloned() ).is_null() ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_std_basic_string_view_char__std_char_traits_char____std_pair_const_std_basic_string_view_char__std_char_traits_char____int___std___cpp2rust_key_of_map_std_basic_string_view_char__std_char_traits_char____int___std_hash_std_basic_string_view_char__std_char_traits_char_____std_equal_to_std_basic_string_view_char__std_char_traits_char_____std_allocator_std_pair_const_std_basic_string_view_char__std_char_traits_char____int____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } elem!(field!(this , buckets_).cloned() , bucket ) .write( field!(this , head_).cloned() ) ;
 } fn __insert_node ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_view_char__std_char_traits_char____int___false_>, Value<bool>) > , mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_std_basic_string_view_char__std_char_traits_char____int__ > , ) { let this = this.as_pointer(); let mut code : usize =   { std_hash_std_basic_string_view_char__std_char_traits_char___ :: operator_call ( LvalueRef::bind(field_ptr!(this , hash_) ) , LvalueRef ::bind ( (  { std___cpp2rust_key_of_map_std_basic_string_view_char__std_char_traits_char____int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast() ) , ) }   ;
 ;
@@ -2752,31 +2753,27 @@ pub fn strings_47() {
         temporary!(__tmp_24: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_25: Value<std_basic_string_view_char__std_char_traits_char__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
+            let _self_: Ptr<Vec<i8>> = ({
+                temporary!(
+                    __tmp_24 = Rc::new(RefCell::new({
+                        operator_literal_sv_28(Ptr::<i8>::from_string_literal(b"view"), 4_usize)
+                    }))
+                );
+                basic_string_append_50(
+                    LvalueRef::bind(text.as_pointer()),
+                    LvalueRef::bind(__tmp_24.as_pointer()),
+                )
+            })
+            .as_pointer();
             temporary!(
-                __tmp_24 = Rc::new(RefCell::new({
+                __tmp_25 = Rc::new(RefCell::new({
                     operator_literal_sv_28(Ptr::<i8>::from_string_literal(b"a "), 2_usize)
                 }))
             );
-            basic_string_insert_50(
-                LvalueRef::bind(
-                    ({
-                        temporary!(
-                            __tmp_25 = Rc::new(RefCell::new({
-                                operator_literal_sv_28(
-                                    Ptr::<i8>::from_string_literal(b"view"),
-                                    4_usize,
-                                )
-                            }))
-                        );
-                        basic_string_append_51(
-                            LvalueRef::bind(text.as_pointer()),
-                            LvalueRef::bind(__tmp_25.as_pointer()),
-                        )
-                    })
-                    .as_pointer(),
-                ),
+            basic_string_insert_51(
+                LvalueRef::bind(_self_),
                 0_usize,
-                LvalueRef::bind(__tmp_24.as_pointer()),
+                LvalueRef::bind(__tmp_25.as_pointer()),
             )
         }
     };
@@ -3029,7 +3026,7 @@ pub fn basic_string_operator_PlusEqual_49(
         (self_).clone()
     });
 }
-pub fn basic_string_append_51(
+pub fn basic_string_append_50(
     self_: LvalueRef<Vec<i8>>,
     view: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
 ) -> LvalueRef<Vec<i8>> {
@@ -3055,7 +3052,7 @@ pub fn basic_string_append_51(
         (self_).clone()
     });
 }
-pub fn basic_string_insert_50(
+pub fn basic_string_insert_51(
     self_: LvalueRef<Vec<i8>>,
     mut pos: usize,
     view: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,

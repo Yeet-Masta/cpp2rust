@@ -374,7 +374,8 @@ pub fn __charconv_from_chars_9(
     let mut size: i32 = 0;
     let mut p: Ptr<i8> = (first).clone();
     if ((p.read()) as i32) == (('-' as i8) as i32) {
-        elem!(text, size.postfix_inc()).write(p.postfix_inc().read());
+        let __rhs = p.postfix_inc().read();
+        elem!(text, size.postfix_inc()).write(__rhs);
     }
     if (format == std_chars_format_hex)
         && ((((p.read()) as i32) == (('.' as i8) as i32))
@@ -384,7 +385,8 @@ pub fn __charconv_from_chars_9(
         elem!(text, size.postfix_inc()).write('x' as i8);
     }
     'loop_: while { (p).clone() } != { (end).clone() } {
-        elem!(text, size.postfix_inc()).write(p.postfix_inc().read());
+        let __rhs = p.postfix_inc().read();
+        elem!(text, size.postfix_inc()).write(__rhs);
     }
     elem!(text, size).write('\0' as i8);
     let mut saved: i32 = libcc2rs::cpp2rust_errno().read();
@@ -399,7 +401,8 @@ pub fn __charconv_from_chars_9(
     }
     let mut out_of_range: bool = ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE)
         && (((result).is_infinite()) || (result == 0_f64));
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     text.delete();
     if out_of_range {
         return std_from_chars_result {
@@ -1397,6 +1400,7 @@ impl std_variant_X__X_ptr__std_reference_wrapper_X__ {
         let this = this.as_pointer();
         let value = value.as_pointer();
         if (field!(field!(this, __base), __index).read() as u64) == 1_u64 {
+            let __rhs = value.read();
             ({
                 __cpp2rust_alternative_80(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __base),
@@ -1404,7 +1408,7 @@ impl std_variant_X__X_ptr__std_reference_wrapper_X__ {
                 )))
             })
             .as_pointer()
-            .write(value.read());
+            .write(__rhs);
         } else {
             {
                 std_variant_X__X_ptr__std_reference_wrapper_X__::emplace_12_1_struct_X_ptr_0(

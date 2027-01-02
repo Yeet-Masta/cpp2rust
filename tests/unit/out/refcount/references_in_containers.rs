@@ -722,17 +722,17 @@ impl std_tuple_std_basic_string_char__ref__int_ref_ {
         let other = other.as_pointer();
         {
             match (
-                ({ __cpp2rust_element_5(LvalueRef::bind(field_ptr!(this, __elements))) })
-                    .as_pointer(),
                 {
                     ({ __cpp2rust_element_6(LvalueRef::bind(field_ptr!(other, __elements))) })
                         .as_pointer()
                         .read()
                 },
+                ({ __cpp2rust_element_5(LvalueRef::bind(field_ptr!(this, __elements))) })
+                    .as_pointer(),
             ) {
-                (__tmp_0, mut __tmp_1) => {
-                    let __s = (__tmp_1).to_c_bytes();
-                    __tmp_0.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+                (mut __tmp_0, __tmp_1) => {
+                    let __s = (__tmp_0).to_c_bytes();
+                    __tmp_1.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
                 }
             };
             let __rhs = ({
@@ -2020,7 +2020,8 @@ return ;
 ;
 } field!(link , next) .write( field!(field!(this , head_).cloned() , next).cloned() ) ;
 field!(field!(this , head_).cloned() , next) .write( (link ).clone() ) ;
-if ! ( ( field!(link , next).cloned() ).is_null() ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__std_pair_Rec_ptr__int____std___cpp2rust_key_of_map_int__std_pair_Rec_ptr__int____std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__std_pair_Rec_ptr__int_____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ! ( ( field!(link , next).cloned() ).is_null() ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__std_pair_Rec_ptr__int____std___cpp2rust_key_of_map_int__std_pair_Rec_ptr__int____std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__std_pair_Rec_ptr__int_____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } elem!(field!(this , buckets_).cloned() , bucket ) .write( field!(this , head_).cloned() ) ;
 } fn __insert_node ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_hash_iterator_std_pair_const_int__std_pair_Rec_ptr__int____false_>, Value<bool>) > , mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_int__std_pair_Rec_ptr__int___ > , ) { let this = this.as_pointer(); let mut code : usize =   { std_hash_int_ :: operator_call ( LvalueRef::bind(field_ptr!(this , hash_) ) ,  (  { std___cpp2rust_key_of_map_int__std_pair_Rec_ptr__int__::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast().read()  , ) }   ;
 ;

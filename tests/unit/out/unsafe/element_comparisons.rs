@@ -237,13 +237,13 @@ impl std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char_
         let other =  other.as_ptr() as *mut std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_  ;
         {
             match (
-                ((__cpp2rust_element_2(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
-                    as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
                 ((__cpp2rust_element_2(LvalueRef::bind(&mut (*other).__elements))).as_ptr()
+                    as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
+                ((__cpp2rust_element_2(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
                     as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
             ) {
                 (__tmp_1, __tmp_2) => {
-                    (*__tmp_1) = std::mem::replace(&mut (*__tmp_2), vec![0]);
+                    (*__tmp_2) = std::mem::replace(&mut (*__tmp_1), vec![0]);
                 }
             };
             (*((__cpp2rust_element_3(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()

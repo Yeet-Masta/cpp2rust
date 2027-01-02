@@ -2773,6 +2773,9 @@ fn main_0() -> i32 {
                             },
                             {
                                 {
+                                    let _a: Ptr<std_error_code> =
+                                        ({ std_system_error::code(LvalueRef::bind((x).clone())) })
+                                            .const_cast();
                                     temporary!(
                                         __tmp_43,
                                         std_error_condition::constructor_3_1(
@@ -2781,12 +2784,7 @@ fn main_0() -> i32 {
                                         )
                                     );
                                     operator_eq_18(
-                                        LvalueRef::bind(
-                                            ({
-                                                std_system_error::code(LvalueRef::bind((x).clone()))
-                                            })
-                                            .const_cast(),
-                                        ),
+                                        LvalueRef::bind(_a),
                                         LvalueRef::bind(__tmp_43.as_pointer()),
                                     )
                                 }

@@ -620,32 +620,25 @@ impl std_tuple_int__std_basic_string_char___std_basic_string_char__ {
             {
                 match (
                     ({
-                        __cpp2rust_element_5(LvalueRef::bind(field_ptr!(
-                            field_ptr!(this, __elements),
-                            __base
-                        )))
-                    })
-                    .as_pointer(),
-                    ({
                         __cpp2rust_element_10(LvalueRef::bind(field_ptr!(
                             field_ptr!(other, __elements),
                             __base
                         )))
                     })
                     .const_cast(),
-                ) {
-                    (__tmp_0, __tmp_1) => {
-                        __tmp_0.write({ (*__tmp_1.upgrade().deref()).clone() });
-                    }
-                };
-                match (
                     ({
-                        __cpp2rust_element_6(LvalueRef::bind(field_ptr!(
-                            field_ptr!(field_ptr!(this, __elements), __base),
+                        __cpp2rust_element_5(LvalueRef::bind(field_ptr!(
+                            field_ptr!(this, __elements),
                             __base
                         )))
                     })
                     .as_pointer(),
+                ) {
+                    (__tmp_0, __tmp_1) => {
+                        __tmp_1.write({ (*__tmp_0.upgrade().deref()).clone() });
+                    }
+                };
+                match (
                     ({
                         __cpp2rust_element_11(LvalueRef::bind(field_ptr!(
                             field_ptr!(field_ptr!(other, __elements), __base),
@@ -653,9 +646,16 @@ impl std_tuple_int__std_basic_string_char___std_basic_string_char__ {
                         )))
                     })
                     .const_cast(),
+                    ({
+                        __cpp2rust_element_6(LvalueRef::bind(field_ptr!(
+                            field_ptr!(field_ptr!(this, __elements), __base),
+                            __base
+                        )))
+                    })
+                    .as_pointer(),
                 ) {
                     (__tmp_2, __tmp_3) => {
-                        __tmp_2.write({ (*__tmp_3.upgrade().deref()).clone() });
+                        __tmp_3.write({ (*__tmp_2.upgrade().deref()).clone() });
                     }
                 }
             }
@@ -679,31 +679,24 @@ impl std_tuple_int__std_basic_string_char___std_basic_string_char__ {
                 match (
                     ({
                         __cpp2rust_element_5(LvalueRef::bind(field_ptr!(
-                            field_ptr!(this, __elements),
+                            field_ptr!(other, __elements),
                             __base
                         )))
                     })
                     .as_pointer(),
                     ({
                         __cpp2rust_element_5(LvalueRef::bind(field_ptr!(
-                            field_ptr!(other, __elements),
+                            field_ptr!(this, __elements),
                             __base
                         )))
                     })
                     .as_pointer(),
                 ) {
                     (__tmp_4, __tmp_5) => {
-                        __tmp_4.write(__tmp_5.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+                        __tmp_5.write(__tmp_4.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
                     }
                 };
                 match (
-                    ({
-                        __cpp2rust_element_6(LvalueRef::bind(field_ptr!(
-                            field_ptr!(field_ptr!(this, __elements), __base),
-                            __base
-                        )))
-                    })
-                    .as_pointer(),
                     ({
                         __cpp2rust_element_6(LvalueRef::bind(field_ptr!(
                             field_ptr!(field_ptr!(other, __elements), __base),
@@ -711,9 +704,16 @@ impl std_tuple_int__std_basic_string_char___std_basic_string_char__ {
                         )))
                     })
                     .as_pointer(),
+                    ({
+                        __cpp2rust_element_6(LvalueRef::bind(field_ptr!(
+                            field_ptr!(field_ptr!(this, __elements), __base),
+                            __base
+                        )))
+                    })
+                    .as_pointer(),
                 ) {
                     (__tmp_6, __tmp_7) => {
-                        __tmp_6.write(__tmp_7.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+                        __tmp_7.write(__tmp_6.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
                     }
                 }
             }
@@ -3785,7 +3785,8 @@ return ;
 ;
 } field!(link , next) .write( field!(field!(this , head_).cloned() , next).cloned() ) ;
 field!(field!(this , head_).cloned() , next) .write( (link ).clone() ) ;
-if ! ( ( field!(link , next).cloned() ).is_null() ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_std_basic_string_char___std_pair_const_std_basic_string_char___std_vector_std_pair_std_basic_string_char___int___std_allocator_std_pair_std_basic_string_char___int______std___cpp2rust_key_of_map_std_basic_string_char___std_vector_std_pair_std_basic_string_char___int___std_allocator_std_pair_std_basic_string_char___int______std_hash_std_basic_string_char____std_equal_to_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_vector_std_pair_std_basic_string_char___int___std_allocator_std_pair_std_basic_string_char___int_______true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ! ( ( field!(link , next).cloned() ).is_null() ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_std_basic_string_char___std_pair_const_std_basic_string_char___std_vector_std_pair_std_basic_string_char___int___std_allocator_std_pair_std_basic_string_char___int______std___cpp2rust_key_of_map_std_basic_string_char___std_vector_std_pair_std_basic_string_char___int___std_allocator_std_pair_std_basic_string_char___int______std_hash_std_basic_string_char____std_equal_to_std_basic_string_char____std_allocator_std_pair_const_std_basic_string_char___std_vector_std_pair_std_basic_string_char___int___std_allocator_std_pair_std_basic_string_char___int_______true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } elem!(field!(this , buckets_).cloned() , bucket ) .write( field!(this , head_).cloned() ) ;
 } fn __insert_node ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_hash_iterator_std_pair_const_std_basic_string_char___std_vector_std_pair_std_basic_string_char___int___std_allocator_std_pair_std_basic_string_char___int______false_>, Value<bool>) > , mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_std_basic_string_char___std_vector_std_pair_std_basic_string_char___int___std_allocator_std_pair_std_basic_string_char___int_____ > , ) { let this = this.as_pointer(); let mut code : usize = StringHash::hash( &(*(  { std___cpp2rust_key_of_map_std_basic_string_char___std_vector_std_pair_std_basic_string_char___int___std_allocator_std_pair_std_basic_string_char___int____::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast().upgrade().deref())  ) ;
 ;
@@ -4023,7 +4024,8 @@ return ;
 ;
 } field!(link , next) .write( field!(field!(this , head_).cloned() , next).cloned() ) ;
 field!(field!(this , head_).cloned() , next) .write( (link ).clone() ) ;
-if ! ( ( field!(link , next).cloned() ).is_null() ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_Point__std_pair_const_Point__std___cpp2rust_list_iterator_std_pair_Point__std_unique_ptr_std_basic_string_char___std_default_delete_std_basic_string_char______false____std___cpp2rust_key_of_map_Point__std___cpp2rust_list_iterator_std_pair_Point__std_unique_ptr_std_basic_string_char___std_default_delete_std_basic_string_char______false____std_hash_Point___std_equal_to_Point___std_allocator_std_pair_const_Point__std___cpp2rust_list_iterator_std_pair_Point__std_unique_ptr_std_basic_string_char___std_default_delete_std_basic_string_char______false_____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ! ( ( field!(link , next).cloned() ).is_null() ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_Point__std_pair_const_Point__std___cpp2rust_list_iterator_std_pair_Point__std_unique_ptr_std_basic_string_char___std_default_delete_std_basic_string_char______false____std___cpp2rust_key_of_map_Point__std___cpp2rust_list_iterator_std_pair_Point__std_unique_ptr_std_basic_string_char___std_default_delete_std_basic_string_char______false____std_hash_Point___std_equal_to_Point___std_allocator_std_pair_const_Point__std___cpp2rust_list_iterator_std_pair_Point__std_unique_ptr_std_basic_string_char___std_default_delete_std_basic_string_char______false_____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } elem!(field!(this , buckets_).cloned() , bucket ) .write( field!(this , head_).cloned() ) ;
 } fn __insert_node ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_hash_iterator_std_pair_const_Point__std___cpp2rust_list_iterator_std_pair_Point__std_unique_ptr_std_basic_string_char___std_default_delete_std_basic_string_char______false____false_>, Value<bool>) > , mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_Point__std___cpp2rust_list_iterator_std_pair_Point__std_unique_ptr_std_basic_string_char___std_default_delete_std_basic_string_char______false___ > , ) { let this = this.as_pointer(); let mut code : usize =   { std_hash_Point_ :: operator_call ( LvalueRef::bind(field_ptr!(this , hash_) ) , LvalueRef ::bind ( (  { std___cpp2rust_key_of_map_Point__std___cpp2rust_list_iterator_std_pair_Point__std_unique_ptr_std_basic_string_char___std_default_delete_std_basic_string_char______false__::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast() ) , ) }   ;
 ;
@@ -4267,7 +4269,8 @@ return ;
 ;
 } field!(link , next) .write( field!(field!(this , head_).cloned() , next).cloned() ) ;
 field!(field!(this , head_).cloned() , next) .write( (link ).clone() ) ;
-if ! ( ( field!(link , next).cloned() ).is_null() ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_Point__Point__std___cpp2rust_key_of_set_Point___std_hash_Point___std_equal_to_Point___std_allocator_Point___true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ! ( ( field!(link , next).cloned() ).is_null() ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_Point__Point__std___cpp2rust_key_of_set_Point___std_hash_Point___std_equal_to_Point___std_allocator_Point___true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } elem!(field!(this , buckets_).cloned() , bucket ) .write( field!(this , head_).cloned() ) ;
 } fn __insert_node ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_hash_iterator_Point__true_>, Value<bool>) > , mut node : Ptr< std___cpp2rust_hash_node_Point_ > , ) { let this = this.as_pointer(); let mut code : usize =   { std_hash_Point_ :: operator_call ( LvalueRef::bind(field_ptr!(this , hash_) ) , LvalueRef ::bind ( (  { std___cpp2rust_key_of_set_Point_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast() ) , ) }   ;
 ;
@@ -6868,6 +6871,7 @@ impl std_map_int__char__std_less_int___std_allocator_std_pair_const_int__char___
                 )
             }
         } {
+            let __rhs = value.read();
             (*(*({
                 std___cpp2rust_tree_iterator_std_pair_const_int__char___false_::operator_arrow(
                     LvalueRef::bind(position.as_pointer()),
@@ -6876,7 +6880,7 @@ impl std_map_int__char__std_less_int___std_allocator_std_pair_const_int__char___
             .upgrade()
             .deref())
             .1
-            .borrow_mut()) = value.read();
+            .borrow_mut()) = __rhs;
             __return.write((
                 Rc::new(RefCell::new({ (*position.borrow()).clone() })),
                 Rc::new(RefCell::new(false)),
@@ -6918,6 +6922,7 @@ impl std_map_int__char__std_less_int___std_allocator_std_pair_const_int__char___
                 )
             }
         } {
+            let __rhs = value.read();
             (*(*({
                 std___cpp2rust_tree_iterator_std_pair_const_int__char___false_::operator_arrow(
                     LvalueRef::bind(position.as_pointer()),
@@ -6926,7 +6931,7 @@ impl std_map_int__char__std_less_int___std_allocator_std_pair_const_int__char___
             .upgrade()
             .deref())
             .1
-            .borrow_mut()) = value.read();
+            .borrow_mut()) = __rhs;
             __return.write((
                 Rc::new(RefCell::new({ (*position.borrow()).clone() })),
                 Rc::new(RefCell::new(false)),

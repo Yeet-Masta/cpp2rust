@@ -1,4 +1,4 @@
-// ADDITIONAL_COMPILE_FLAGS: -std=c++23
+// ADDITIONAL_COMPILE_FLAGS: -std=c++23 -fno-builtin-std-forward_like
 #include <cassert>
 #include <string>
 #include <utility>

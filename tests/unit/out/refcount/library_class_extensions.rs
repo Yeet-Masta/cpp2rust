@@ -2098,6 +2098,7 @@ impl std_variant_NonTrivial__int_ {
         let this = this.as_pointer();
         let value = value.as_pointer();
         if (field!(field!(this, __base), __index).read() as u64) == 1_u64 {
+            let __rhs = value.read();
             ({
                 __cpp2rust_alternative_50(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __base),
@@ -2105,7 +2106,7 @@ impl std_variant_NonTrivial__int_ {
                 )))
             })
             .as_pointer()
-            .write(value.read());
+            .write(__rhs);
         } else {
             {
                 std_variant_NonTrivial__int_::emplace_12_1_int_0(

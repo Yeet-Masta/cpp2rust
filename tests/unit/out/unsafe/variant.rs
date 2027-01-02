@@ -432,15 +432,15 @@ impl std_variant_int__std_basic_string_char___double_ {
         let this = this.as_ptr() as *mut std_variant_int__std_basic_string_char___double_;
         if ((*this).__base.__index as u64) == (1_u64) {
             match (
+                { (*value).as_ptr() },
                 ((__cpp2rust_alternative_60(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
                     as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
-                { (*value).as_ptr() },
             ) {
-                (__tmp_0, mut __tmp_1) => {
+                (mut __tmp_0, __tmp_1) => {
                     let mut __s =
-                        ::std::slice::from_raw_parts(__tmp_1, libc::strlen(__tmp_1)).to_vec();
+                        ::std::slice::from_raw_parts(__tmp_0, libc::strlen(__tmp_0)).to_vec();
                     __s.push(0);
-                    (*__tmp_0) = __s;
+                    (*__tmp_1) = __s;
                 }
             };
         } else {

@@ -867,12 +867,13 @@ pub struct hm_int__int_ {
 impl hm_int__int_ {
     pub fn add(this: LvalueRef<Self>, mut k: i32, mut v: i32) {
         let this = this.as_pointer();
+        let __rhs = hm_int__int__item { key: k, value: v };
         array_elem!(
             this,
             items,
             field!(this, n).with_mut(|__v| __v.postfix_inc())
         )
-        .write(hm_int__int__item { key: k, value: v });
+        .write(__rhs);
     }
     pub fn iter(
         this: LvalueRef<Const<Self>>,

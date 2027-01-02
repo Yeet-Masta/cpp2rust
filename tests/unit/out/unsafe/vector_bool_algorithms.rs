@@ -100,8 +100,9 @@ pub unsafe fn algorithms_0() {
     };
     {
         temporary!(__tmp_9: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
-        temporary!(__tmp_10: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
         temporary!(__tmp_11: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<bool> = ZeroInitialization::zero_init();
             {
@@ -110,16 +111,16 @@ pub unsafe fn algorithms_0() {
                     __tmp_10,
                     Addition::addition(
                         &raw mut __tmp_10,
-                        (&mut ((v).begin())).bind_lvalue_const(),
+                        (temporary!(__tmp_11 = (v).begin())).bind_lvalue_const(),
                         (&(3_isize)).bind_lvalue_const()
                     )
                 );
-                temporary!(__tmp_11 = (w).end());
+                temporary!(__tmp_12 = (w).end());
                 copy_backward_1(
                     &raw mut __v,
                     ParameterObject::bind(&mut __tmp_9),
                     ParameterObject::bind(&mut __tmp_10),
-                    ParameterObject::bind(&mut __tmp_11),
+                    ParameterObject::bind(&mut __tmp_12),
                 )
             };
         }
@@ -139,46 +140,46 @@ pub unsafe fn algorithms_0() {
         )
     ));
     {
-        temporary!(__tmp_13: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
         temporary!(__tmp_14: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
         temporary!(__tmp_15: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
         temporary!(__tmp_16: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
-        temporary!(__tmp_12: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
         temporary!(__tmp_17: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
+        temporary!(__tmp_13: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
         libc::printf(c"%td\n".as_ptr() as *const libc::c_char, {
             let mut __r: isize = 0;
             Subtraction::subtraction(
                 &raw mut __r,
-                (temporary!(__tmp_12, {
-                    temporary!(__tmp_13 = (v).begin());
-                    temporary!(__tmp_14 = (v).end());
-                    temporary!(__tmp_15 = (f).begin());
-                    temporary!(__tmp_16 = (f).end());
+                (temporary!(__tmp_13, {
+                    temporary!(__tmp_14 = (v).begin());
+                    temporary!(__tmp_15 = (v).end());
+                    temporary!(__tmp_16 = (f).begin());
+                    temporary!(__tmp_17 = (f).end());
                     find_first_of_2(
-                        &raw mut __tmp_12,
-                        ParameterObject::bind(&mut __tmp_13),
+                        &raw mut __tmp_13,
                         ParameterObject::bind(&mut __tmp_14),
                         ParameterObject::bind(&mut __tmp_15),
                         ParameterObject::bind(&mut __tmp_16),
+                        ParameterObject::bind(&mut __tmp_17),
                     )
                 }))
                 .bind_lvalue_const(),
-                (temporary!(__tmp_17 = (v).begin())).bind_lvalue_const(),
+                (temporary!(__tmp_18 = (v).begin())).bind_lvalue_const(),
             );
             __r
         })
     };
     vector_flip_3(LvalueRef::bind(&mut w));
     {
-        temporary!(__tmp_19: bool = ZeroInitialization::zero_init());
-        temporary!(__tmp_20: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
+        temporary!(__tmp_20: bool = ZeroInitialization::zero_init());
         temporary!(__tmp_21: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
-        match (temporary!(__tmp_19 = true) as *const bool,) {
-            (__tmp_18,) => {
-                let __it = (temporary!(__tmp_20 = (w).begin()))
+        temporary!(__tmp_22: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
+        match (temporary!(__tmp_20 = true) as *const bool,) {
+            (__tmp_19,) => {
+                let __it = (temporary!(__tmp_21 = (w).begin()))
                     .bind_parameter_object()
                     .as_ptr();
-                let __last = (temporary!(__tmp_21 = (w).end()))
+                let __last = (temporary!(__tmp_22 = (w).end()))
                     .bind_parameter_object()
                     .as_ptr();
                 while NotEqualComparable::is_not_equal(
@@ -187,7 +188,7 @@ pub unsafe fn algorithms_0() {
                 ) {
                     <bool as AssignableFrom<_>>::assign_from(
                         Indirection::indirection(__it.bind_lvalue_const()),
-                        (&(*__tmp_18)).bind_lvalue_const(),
+                        (&(*__tmp_19)).bind_lvalue_const(),
                     );
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }
@@ -195,17 +196,17 @@ pub unsafe fn algorithms_0() {
         }
     };
     {
-        temporary!(__tmp_22: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
         temporary!(__tmp_23: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
-        temporary!(__tmp_24: bool = ZeroInitialization::zero_init());
+        temporary!(__tmp_24: RandomAccessIterator<bool> = ZeroInitialization::zero_init());
+        temporary!(__tmp_25: bool = ZeroInitialization::zero_init());
         libc::printf(c"%td\n".as_ptr() as *const libc::c_char, {
-            temporary!(__tmp_22 = (w).begin());
-            temporary!(__tmp_23 = (w).end());
-            temporary!(__tmp_24 = true);
+            temporary!(__tmp_23 = (w).begin());
+            temporary!(__tmp_24 = (w).end());
+            temporary!(__tmp_25 = true);
             count_4(
-                ParameterObject::bind(&mut __tmp_22),
                 ParameterObject::bind(&mut __tmp_23),
-                LvalueRef::bind(&mut __tmp_24),
+                ParameterObject::bind(&mut __tmp_24),
+                LvalueRef::bind(&mut __tmp_25),
             )
         })
     };
@@ -247,22 +248,22 @@ pub unsafe fn find_first_of_2(
                 ) {
                     'for_body: {
                         if {
-                            temporary!(__tmp_25: *mut bool = ZeroInitialization::zero_init());
                             temporary!(__tmp_26: *mut bool = ZeroInitialization::zero_init());
+                            temporary!(__tmp_27: *mut bool = ZeroInitialization::zero_init());
                             {
                                 let _self_: *const *mut bool = temporary!(
-                                    __tmp_25 =
+                                    __tmp_26 =
                                         Indirection::indirection((first1).bind_lvalue_const())
                                             .as_ptr()
                                 );
                                 temporary!(
-                                    __tmp_26 =
+                                    __tmp_27 =
                                         Indirection::indirection((&mut it).bind_lvalue_const())
                                             .as_ptr()
                                 );
                                 _Bit_reference_operator_EqualEqual_5(
                                     LvalueRef::bind(_self_),
-                                    LvalueRef::bind(&mut __tmp_26),
+                                    LvalueRef::bind(&mut __tmp_27),
                                 )
                             }
                         } {
@@ -317,27 +318,27 @@ pub unsafe fn copy_backward_1(
         (last).bind_lvalue_const(),
     ) {
         {
-            temporary!(__tmp_28: *mut bool = ZeroInitialization::zero_init());
-            temporary!(__tmp_30: *mut bool = ZeroInitialization::zero_init());
+            temporary!(__tmp_29: *mut bool = ZeroInitialization::zero_init());
+            temporary!(__tmp_31: *mut bool = ZeroInitialization::zero_init());
             match (
                 temporary!(
-                    __tmp_28 = Indirection::indirection(
-                        (PrefixDecrement::prefix_decrement((out).bind_lvalue()).as_ptr())
-                            .bind_lvalue_const()
-                    )
-                    .as_ptr()
-                ) as *mut *mut bool,
-                temporary!(
-                    __tmp_30 = Indirection::indirection(
+                    __tmp_29 = Indirection::indirection(
                         (PrefixDecrement::prefix_decrement((last).bind_lvalue()).as_ptr())
                             .bind_lvalue_const()
                     )
                     .as_ptr()
                 ) as *const *mut bool,
+                temporary!(
+                    __tmp_31 = Indirection::indirection(
+                        (PrefixDecrement::prefix_decrement((out).bind_lvalue()).as_ptr())
+                            .bind_lvalue_const()
+                    )
+                    .as_ptr()
+                ) as *mut *mut bool,
             ) {
-                (__tmp_27, __tmp_29) => {
-                    *(*__tmp_27) = *(*__tmp_29);
-                    *__tmp_27
+                (__tmp_28, __tmp_30) => {
+                    *(*__tmp_30) = *(*__tmp_28);
+                    *__tmp_30
                 }
             }
         };
@@ -402,14 +403,14 @@ pub unsafe fn vector_flip_3(self_: LvalueRef<CxxVector<bool>>) {
         'loop_: while (i) < ((*self_).size()) {
             'for_body: {
                 {
-                    temporary!(__tmp_32: *mut bool = ZeroInitialization::zero_init());
+                    temporary!(__tmp_34: *mut bool = ZeroInitialization::zero_init());
                     match (
-                        temporary!(__tmp_32 = (*self_).element(i)) as *mut *mut bool,
                         { !(*((*self_).element(i))) },
+                        temporary!(__tmp_34 = (*self_).element(i)) as *mut *mut bool,
                     ) {
-                        (__tmp_31, mut __tmp_33) => {
-                            *(*__tmp_31) = __tmp_33;
-                            *__tmp_31
+                        (mut __tmp_32, __tmp_33) => {
+                            *(*__tmp_33) = __tmp_32;
+                            *__tmp_33
                         }
                     }
                 };

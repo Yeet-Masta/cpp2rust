@@ -62,9 +62,10 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while i < 4 {
             'for_body: {
+                let __rhs = 10 * i;
                 ({ Un::at_2(LvalueRef::bind((u).clone()), i as u32) })
                     .as_pointer()
-                    .write(10 * i);
+                    .write(__rhs);
             }
             i.postfix_inc();
         }

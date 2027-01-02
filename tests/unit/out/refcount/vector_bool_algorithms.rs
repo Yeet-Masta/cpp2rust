@@ -342,7 +342,7 @@ pub fn copy_backward_1(
                 temporary!(
                     __tmp_26 = Rc::new(RefCell::new(
                         Indirection::indirection(
-                            (PrefixDecrement::prefix_decrement(((out).clone()).bind_lvalue())
+                            (PrefixDecrement::prefix_decrement(((last).clone()).bind_lvalue())
                                 .as_pointer())
                             .bind_lvalue_const()
                         )
@@ -352,7 +352,7 @@ pub fn copy_backward_1(
                 temporary!(
                     __tmp_28 = Rc::new(RefCell::new(
                         Indirection::indirection(
-                            (PrefixDecrement::prefix_decrement(((last).clone()).bind_lvalue())
+                            (PrefixDecrement::prefix_decrement(((out).clone()).bind_lvalue())
                                 .as_pointer())
                             .bind_lvalue_const()
                         )
@@ -361,8 +361,8 @@ pub fn copy_backward_1(
                 ),
             ) {
                 (__tmp_25, __tmp_27) => {
-                    (*__tmp_25.upgrade().deref()).write((*__tmp_27.upgrade().deref()).read());
-                    { (*__tmp_25.upgrade().deref()).clone() }
+                    (*__tmp_27.upgrade().deref()).write((*__tmp_25.upgrade().deref()).read());
+                    { (*__tmp_27.upgrade().deref()).clone() }
                 }
             }
         };
@@ -427,17 +427,17 @@ pub fn vector_flip_3(self_: LvalueRef<CxxVector<bool>>) {
         'loop_: while { i } < { (*self_.upgrade().deref()).size() } {
             'for_body: {
                 {
-                    temporary!(__tmp_30: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_31: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     match (
+                        { !(({ (*self_.upgrade().deref()).element(i) }).read()) },
                         temporary!(
-                            __tmp_30 =
+                            __tmp_31 =
                                 Rc::new(RefCell::new({ (*self_.upgrade().deref()).element(i) }))
                         ),
-                        { !(({ (*self_.upgrade().deref()).element(i) }).read()) },
                     ) {
-                        (__tmp_29, mut __tmp_31) => {
-                            (*__tmp_29.upgrade().deref()).write(__tmp_31);
-                            { (*__tmp_29.upgrade().deref()).clone() }
+                        (mut __tmp_29, __tmp_30) => {
+                            (*__tmp_30.upgrade().deref()).write(__tmp_29);
+                            { (*__tmp_30.upgrade().deref()).clone() }
                         }
                     }
                 };

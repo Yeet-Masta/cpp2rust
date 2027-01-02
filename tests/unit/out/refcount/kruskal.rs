@@ -492,6 +492,11 @@ pub fn partition_2(
     })
     .as_pointer()
     .write(__rhs);
+    let __rhs = Edge {
+        u: tmp.u,
+        v: tmp.v,
+        weight: tmp.weight,
+    };
     ({
         std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
             LvalueRef::bind((arr).clone()),
@@ -499,11 +504,7 @@ pub fn partition_2(
         )
     })
     .as_pointer()
-    .write(Edge {
-        u: tmp.u,
-        v: tmp.v,
-        weight: tmp.weight,
-    });
+    .write(__rhs);
     let mut i: i32 = start;
     let mut j: i32 = end;
     'loop_: while (i < pidx) && (j > pidx) {
@@ -618,6 +619,11 @@ pub fn partition_2(
             })
             .as_pointer()
             .write(__rhs);
+            let __rhs = Edge {
+                u: tmp.u,
+                v: tmp.v,
+                weight: tmp.weight,
+            };
             ({
                 std_unique_ptr_Edgearrarr__std_default_delete_Edgearrarr__::operator_index(
                     LvalueRef::bind((arr).clone()),
@@ -625,11 +631,7 @@ pub fn partition_2(
                 )
             })
             .as_pointer()
-            .write(Edge {
-                u: tmp.u,
-                v: tmp.v,
-                weight: tmp.weight,
-            });
+            .write(__rhs);
             i.postfix_inc();
             j.postfix_dec();
         }
@@ -675,6 +677,7 @@ impl DisjointSet {
             let mut i: i32 = 0;
             'loop_: while i < field!(this, n).read() {
                 'for_body: {
+                    let __rhs = i;
                     ({
                         std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                             LvalueRef::bind(field_ptr!(this, parent)),
@@ -682,7 +685,7 @@ impl DisjointSet {
                         )
                     })
                     .as_pointer()
-                    .write(i);
+                    .write(__rhs);
                     ({
                         std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                             LvalueRef::bind(field_ptr!(this, rank)),
@@ -763,6 +766,7 @@ impl DisjointSet {
             .as_pointer()
             .read())
         {
+            let __rhs = yset;
             ({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(field_ptr!(this, parent)),
@@ -770,7 +774,7 @@ impl DisjointSet {
                 )
             })
             .as_pointer()
-            .write(yset);
+            .write(__rhs);
         } else if (({
             std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                 LvalueRef::bind(field_ptr!(this, rank)),
@@ -788,6 +792,7 @@ impl DisjointSet {
             .as_pointer()
             .read())
         {
+            let __rhs = xset;
             ({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(field_ptr!(this, parent)),
@@ -795,8 +800,9 @@ impl DisjointSet {
                 )
             })
             .as_pointer()
-            .write(xset);
+            .write(__rhs);
         } else {
+            let __rhs = xset;
             ({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(field_ptr!(this, parent)),
@@ -804,7 +810,7 @@ impl DisjointSet {
                 )
             })
             .as_pointer()
-            .write(xset);
+            .write(__rhs);
             let __rhs = (({
                 std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                     LvalueRef::bind(field_ptr!(this, rank)),

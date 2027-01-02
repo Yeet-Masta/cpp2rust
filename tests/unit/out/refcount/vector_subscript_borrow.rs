@@ -10,8 +10,9 @@ thread_local!(
     pub static next_0: Value<i32> = Rc::new(RefCell::new(0));
 );
 pub fn bump_1(mut v: Ptr<CxxVector<i32>>, mut x: i32) -> i32 {
+    let __rhs = x;
     {
-        ({ (*v.upgrade().deref()).element(0_usize) }).with_mut(|__v| *__v = *__v + x)
+        ({ (*v.upgrade().deref()).element(0_usize) }).with_mut(|__v| *__v = *__v + __rhs)
     };
     return (*next_0.with(Value::clone).borrow_mut()).postfix_inc();
 }
@@ -101,7 +102,8 @@ fn main_0() -> i32 {
         let mut i: u32 = 0_u32;
         'loop_: while (i as usize) < (items).size() {
             'for_body: {
-                (items).element(i as usize).write((i).wrapping_mul(2_u32));
+                let __rhs = (i).wrapping_mul(2_u32);
+                (items).element(i as usize).write(__rhs);
             }
             i.prefix_inc();
         }

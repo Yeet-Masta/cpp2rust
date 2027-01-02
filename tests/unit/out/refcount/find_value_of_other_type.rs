@@ -723,16 +723,10 @@ fn main_0() -> i32 {
                     {
                         temporary!(
                             __tmp_22 = Rc::new(RefCell::new({
+                                let _first: std___cpp2rust_list_iterator_std_basic_string_char___false_  =   { std_list_std_basic_string_char___std_allocator_std_basic_string_char___::begin_19 ( LvalueRef::bind(l .as_pointer() ) , ) }   ;
+                                let _last: std___cpp2rust_list_iterator_std_basic_string_char___false_  =   { std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_22 ( LvalueRef::bind(l .as_pointer() ) , ) }   ;
                                 temporary!(__tmp_23, std_basic_string_view_char__std_char_traits_char__::constructor_4(__tmp_23.as_pointer(), Ptr::<i8 >::from_string_literal(b"zz" ) ) );
-                                find_16(
-                                    {
-                                        std_list_std_basic_string_char___std_allocator_std_basic_string_char___::begin_19 ( LvalueRef::bind(l .as_pointer() ) , )
-                                    },
-                                    {
-                                        std_list_std_basic_string_char___std_allocator_std_basic_string_char___::end_22 ( LvalueRef::bind(l .as_pointer() ) , )
-                                    },
-                                    LvalueRef::bind(__tmp_23.as_pointer()),
-                                )
+                                find_16(_first, _last, LvalueRef::bind(__tmp_23.as_pointer()))
                             }))
                         );
                         temporary!(

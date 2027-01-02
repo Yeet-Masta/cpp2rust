@@ -2759,14 +2759,14 @@ pub unsafe fn vector_flip_27(self_: LvalueRef<CxxVector<bool>>) {
         'loop_: while (i) < ((*self_).size()) {
             'for_body: {
                 {
-                    temporary!(__tmp_60: *mut bool = ZeroInitialization::zero_init());
+                    temporary!(__tmp_61: *mut bool = ZeroInitialization::zero_init());
                     match (
-                        temporary!(__tmp_60 = (*self_).element(i)) as *mut *mut bool,
                         { !(*((*self_).element(i))) },
+                        temporary!(__tmp_61 = (*self_).element(i)) as *mut *mut bool,
                     ) {
-                        (__tmp_59, mut __tmp_61) => {
-                            *(*__tmp_59) = __tmp_61;
-                            *__tmp_59
+                        (mut __tmp_59, __tmp_60) => {
+                            *(*__tmp_60) = __tmp_59;
+                            *__tmp_60
                         }
                     }
                 };

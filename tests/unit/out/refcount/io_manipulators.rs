@@ -3016,17 +3016,17 @@ pub fn vector_flip_27(self_: LvalueRef<CxxVector<bool>>) {
         'loop_: while { i } < { (*self_.upgrade().deref()).size() } {
             'for_body: {
                 {
-                    temporary!(__tmp_89: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_90: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     match (
+                        { !(({ (*self_.upgrade().deref()).element(i) }).read()) },
                         temporary!(
-                            __tmp_89 =
+                            __tmp_90 =
                                 Rc::new(RefCell::new({ (*self_.upgrade().deref()).element(i) }))
                         ),
-                        { !(({ (*self_.upgrade().deref()).element(i) }).read()) },
                     ) {
-                        (__tmp_88, mut __tmp_90) => {
-                            (*__tmp_88.upgrade().deref()).write(__tmp_90);
-                            { (*__tmp_88.upgrade().deref()).clone() }
+                        (mut __tmp_88, __tmp_89) => {
+                            (*__tmp_89.upgrade().deref()).write(__tmp_88);
+                            { (*__tmp_89.upgrade().deref()).clone() }
                         }
                     }
                 };

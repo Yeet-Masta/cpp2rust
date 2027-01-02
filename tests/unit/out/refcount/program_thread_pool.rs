@@ -3922,22 +3922,22 @@ impl std_tuple_const_char_ptr__std_basic_string_char__std_char_traits_char___std
                 .write(__rhs);
             match (
                 ({
-                    __cpp2rust_element_102(LvalueRef::bind(field_ptr!(
-                        field_ptr!(this, __elements),
-                        __base
-                    )))
-                })
-                .as_pointer(),
-                ({
                     __cpp2rust_element_108(LvalueRef::bind(field_ptr!(
                         field_ptr!(other, __elements),
                         __base
                     )))
                 })
                 .const_cast(),
+                ({
+                    __cpp2rust_element_102(LvalueRef::bind(field_ptr!(
+                        field_ptr!(this, __elements),
+                        __base
+                    )))
+                })
+                .as_pointer(),
             ) {
                 (__tmp_87, __tmp_88) => {
-                    __tmp_87.write({ (*__tmp_88.upgrade().deref()).clone() });
+                    __tmp_88.write({ (*__tmp_87.upgrade().deref()).clone() });
                 }
             }
         };
@@ -3960,21 +3960,21 @@ impl std_tuple_const_char_ptr__std_basic_string_char__std_char_traits_char___std
             match (
                 ({
                     __cpp2rust_element_102(LvalueRef::bind(field_ptr!(
-                        field_ptr!(this, __elements),
+                        field_ptr!(other, __elements),
                         __base
                     )))
                 })
                 .as_pointer(),
                 ({
                     __cpp2rust_element_102(LvalueRef::bind(field_ptr!(
-                        field_ptr!(other, __elements),
+                        field_ptr!(this, __elements),
                         __base
                     )))
                 })
                 .as_pointer(),
             ) {
                 (__tmp_89, __tmp_90) => {
-                    __tmp_89.write(__tmp_90.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+                    __tmp_90.write(__tmp_89.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
                 }
             }
         };
@@ -15795,7 +15795,8 @@ return ;
 ;
 } field!(link , next) .write( field!(field!(this , head_).cloned() , next).cloned() ) ;
 field!(field!(this , head_).cloned() , next) .write( (link ).clone() ) ;
-if ! ( ( field!(link , next).cloned() ).is_null() ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ! ( ( field!(link , next).cloned() ).is_null() ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__long___std___cpp2rust_key_of_map_int__long___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__long____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } elem!(field!(this , buckets_).cloned() , bucket ) .write( field!(this , head_).cloned() ) ;
 } fn __insert_node ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_hash_iterator_std_pair_const_int__long___false_>, Value<bool>) > , mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_int__long__ > , ) { let this = this.as_pointer(); let mut code : usize =   { std_hash_int_ :: operator_call ( LvalueRef::bind(field_ptr!(this , hash_) ) ,  (  { std___cpp2rust_key_of_map_int__long_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast().read()  , ) }   ;
 ;
@@ -19135,6 +19136,9 @@ __p } , )
                     if {
                         temporary!(__tmp_343: Value<std_error_condition > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         (!({
+                            let _a: Ptr<std_error_code> =
+                                ({ std_system_error::code(LvalueRef::bind((error).clone())) })
+                                    .const_cast();
                             temporary!(
                                 __tmp_343,
                                 std_error_condition::constructor_3_1(
@@ -19143,10 +19147,7 @@ __p } , )
                                 )
                             );
                             operator_eq_158(
-                                LvalueRef::bind(
-                                    ({ std_system_error::code(LvalueRef::bind((error).clone())) })
-                                        .const_cast(),
-                                ),
+                                LvalueRef::bind(_a),
                                 LvalueRef::bind(__tmp_343.as_pointer()),
                             )
                         })) || (({ operator_bitand_240(policy, std_launch_deferred) })
@@ -19230,6 +19231,9 @@ __p } , )
                     if {
                         temporary!(__tmp_346: Value<std_error_condition > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         (!({
+                            let _a: Ptr<std_error_code> =
+                                ({ std_system_error::code(LvalueRef::bind((error).clone())) })
+                                    .const_cast();
                             temporary!(
                                 __tmp_346,
                                 std_error_condition::constructor_3_1(
@@ -19238,10 +19242,7 @@ __p } , )
                                 )
                             );
                             operator_eq_158(
-                                LvalueRef::bind(
-                                    ({ std_system_error::code(LvalueRef::bind((error).clone())) })
-                                        .const_cast(),
-                                ),
+                                LvalueRef::bind(_a),
                                 LvalueRef::bind(__tmp_346.as_pointer()),
                             )
                         })) || (({ operator_bitand_240(policy, std_launch_deferred) })
@@ -20257,7 +20258,7 @@ let last : Value<std___cpp2rust_deque_iterator_std_basic_string_char__std_char_t
 let mut assigned : usize = 0_usize ;
 ;
 ;
-'loop_: while (   assigned < field!(this , size_).read()   ) && ( ! (   { operator_eq_251 ( LvalueRef ::bind ( first .as_pointer() ) , LvalueRef ::bind ( last .as_pointer() ) , ) }   ) ) { match ((  { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: operator_index_37 ( LvalueRef::bind((  this   ).clone()) , assigned , ) }   ).as_pointer() , (  { std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) }   ).const_cast() ,) { (__tmp_350, __tmp_351,) => { {__tmp_350 .write(  { ( *__tmp_351.upgrade().deref()  ).clone() }  ) ;
+'loop_: while (   assigned < field!(this , size_).read()   ) && ( ! (   { operator_eq_251 ( LvalueRef ::bind ( first .as_pointer() ) , LvalueRef ::bind ( last .as_pointer() ) , ) }   ) ) { match ((  { std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) }   ).const_cast() , (  { std_deque_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____ :: operator_index_37 ( LvalueRef::bind((  this   ).clone()) , assigned , ) }   ).as_pointer() ,) { (__tmp_350, __tmp_351,) => { {__tmp_351 .write(  { ( *__tmp_350.upgrade().deref()  ).clone() }  ) ;
 } } } ;
 assigned . prefix_inc () ;
 std___cpp2rust_deque_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_inc_7 ( LvalueRef::bind(first .as_pointer() ) , ) ;

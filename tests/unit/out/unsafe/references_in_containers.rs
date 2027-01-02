@@ -701,18 +701,18 @@ impl std_tuple_std_basic_string_char__ref__int_ref_ {
         let other = other.as_ptr() as *mut std_tuple_const_char_ptr__int_;
         {
             match (
-                ((__cpp2rust_element_5(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
-                    as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
                 {
                     *((__cpp2rust_element_6(LvalueRef::bind(&mut (*other).__elements))).as_ptr()
                         as *mut *const libc::c_char)
                 },
+                ((__cpp2rust_element_5(LvalueRef::bind(&mut (*this).__elements))).as_ptr()
+                    as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
             ) {
-                (__tmp_0, mut __tmp_1) => {
+                (mut __tmp_0, __tmp_1) => {
                     let mut __s =
-                        ::std::slice::from_raw_parts(__tmp_1, libc::strlen(__tmp_1)).to_vec();
+                        ::std::slice::from_raw_parts(__tmp_0, libc::strlen(__tmp_0)).to_vec();
                     __s.push(0);
-                    (*__tmp_0) = __s;
+                    (*__tmp_1) = __s;
                 }
             };
             (*((__cpp2rust_element_3(LvalueRef::bind(&mut (*this).__elements.__base))).as_ptr()

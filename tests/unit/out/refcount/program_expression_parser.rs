@@ -8302,7 +8302,8 @@ pub fn stod_49(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
             throwing___throw_out_of_range_68(Ptr::<i8>::from_string_literal(b"stod"))
         };
     }
-    libcc2rs::cpp2rust_errno().write(saved);
+    let __rhs = saved;
+    libcc2rs::cpp2rust_errno().write(__rhs);
     if !((end).is_null()) {
         end.write({ (((*after.borrow()).clone() - (begin).clone()) as i64) as usize });
     }

@@ -926,13 +926,14 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } ,   { std_forward_list_int__std
             std___cpp2rust_forward_iterator_int__false_::operator_inc_6(LvalueRef::bind(
                 before.as_pointer(),
             ));
+            let __rhs = value.read();
             ({
                 std___cpp2rust_forward_iterator_int__false_::operator_deref(LvalueRef::bind(
                     before.as_pointer(),
                 ))
             })
             .as_pointer()
-            .write(value.read());
+            .write(__rhs);
             count.prefix_dec();
         }
         if count > 0_usize {
@@ -2086,7 +2087,7 @@ let before : Value<std___cpp2rust_forward_iterator_std_basic_string_char__std_ch
 ;
 ;
 'loop_: while ( ! ( ( field!({ (*before.borrow()) . __link_ .clone() } , next).cloned() ).is_null() ) ) && ( ! (   { operator_eq_23 ( LvalueRef ::bind ( first .as_pointer() ) , LvalueRef ::bind ( last .as_pointer() ) , ) }   ) ) { std___cpp2rust_forward_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ :: operator_inc_6 ( LvalueRef::bind(before .as_pointer() ) , ) ;
-match ((  { std___cpp2rust_forward_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ :: operator_deref ( LvalueRef::bind(before .as_pointer() ) , ) }   ).as_pointer() , (  { std___cpp2rust_forward_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) }   ).const_cast() ,) { (__tmp_22, __tmp_23,) => { {__tmp_22 .write(  { ( *__tmp_23.upgrade().deref()  ).clone() }  ) ;
+match ((  { std___cpp2rust_forward_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_deref ( LvalueRef::bind(first .as_pointer() ) , ) }   ).const_cast() , (  { std___cpp2rust_forward_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ :: operator_deref ( LvalueRef::bind(before .as_pointer() ) , ) }   ).as_pointer() ,) { (__tmp_22, __tmp_23,) => { {__tmp_23 .write(  { ( *__tmp_22.upgrade().deref()  ).clone() }  ) ;
 } } } ;
 std___cpp2rust_forward_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ :: operator_inc_6 ( LvalueRef::bind(first .as_pointer() ) , ) ;
 } if   { operator_eq_23 ( LvalueRef ::bind ( first .as_pointer() ) , LvalueRef ::bind ( last .as_pointer() ) , ) }   { { temporary!(__tmp_24: Value<std___cpp2rust_forward_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));  { std_forward_list_std_basic_string_char__std_char_traits_char___std_allocator_char____std_allocator_std_basic_string_char__std_char_traits_char___std_allocator_char____::erase_after_43 ( LvalueRef::bind(this.clone()) , { let __v: Value<std___cpp2rust_forward_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_forward_iterator_std_basic_string_char__std_char_traits_char___std_allocator_char____true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(before .as_pointer() )) ;

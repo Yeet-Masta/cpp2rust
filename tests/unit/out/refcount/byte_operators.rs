@@ -82,17 +82,18 @@ fn main_0() -> i32 {
         v,
         (3_usize, 1_u8)
     ));
-    match ((v).element(0_usize), {
-        ((((v).element(1_usize).read()) as u32) << (3)) as u8
-    }) {
-        (__tmp_8, mut __tmp_9) => __tmp_8.with_mut(|__b0| {
-            (*__b0) |= __tmp_9;
+    match (
+        { ((((v).element(1_usize).read()) as u32) << (3)) as u8 },
+        (v).element(0_usize),
+    ) {
+        (mut __tmp_8, __tmp_9) => __tmp_9.with_mut(|__b0| {
+            (*__b0) |= __tmp_8;
         }),
     };
-    let x: Ptr<u8> = match ((v).element(2_usize),) {
-        (__tmp_10,) => __tmp_10.with_mut(|__b0| {
-            (*__b0) ^= a;
-            (__tmp_10).clone()
+    let x: Ptr<u8> = match ({ a }, (v).element(2_usize)) {
+        (mut __tmp_10, __tmp_11) => __tmp_11.with_mut(|__b0| {
+            (*__b0) ^= __tmp_10;
+            (__tmp_11).clone()
         }),
     };
     let __rhs = !(x.read());
@@ -109,8 +110,8 @@ fn main_0() -> i32 {
                 .read();
             {
                 {
-                    let mut __tmp_11 = { { to_integer_0(b) } };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_11));
+                    let mut __tmp_12 = { { to_integer_0(b) } };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_12));
                 };
                 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
@@ -122,8 +123,8 @@ fn main_0() -> i32 {
         match (
             {
                 {
-                    let mut __tmp_13 = { { to_integer_0({ (*r.borrow())[(1) as usize] }) } };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_13));
+                    let mut __tmp_14 = { { to_integer_0({ (*r.borrow())[(1) as usize] }) } };
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_14));
                 };
                 {
                     libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(' ' as i8));
@@ -132,8 +133,8 @@ fn main_0() -> i32 {
             },
             { { to_integer_0({ (*r.borrow())[(2) as usize] }) } },
         ) {
-            (__tmp_12, mut __tmp_14) => {
-                __tmp_12.with_mut(|__v: &mut Stream| __v.put(__tmp_14));
+            (__tmp_13, mut __tmp_15) => {
+                __tmp_13.with_mut(|__v: &mut Stream| __v.put(__tmp_15));
             }
         };
         {

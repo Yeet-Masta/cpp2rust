@@ -427,11 +427,11 @@ pub unsafe fn files_6() {
     let mut cap: usize = 0_usize;
     let mut len: isize = 0_isize;
     'loop_: while ({
-        len = (libc::getline(
+        len = libc::getline(
             &mut line as *mut *mut libc::c_char,
             &mut cap as *mut usize,
             f,
-        )) as isize;
+        );
         len
     }) != (-1_i32 as isize)
     {

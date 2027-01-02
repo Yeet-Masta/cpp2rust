@@ -4282,7 +4282,7 @@ return ;
 } pub fn insert_or_assign_13_const_char__ref_arr2arr ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false_>, Value<bool>) > , key: RvalueRef<i32 >, value : Ptr< i8 > , ) { let this = this.as_pointer(); let key = key.as_pointer(); let position : Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false_ > = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_::find_56 ( LvalueRef::bind(field_ptr!(this , __base) ) , LvalueRef ::bind ( (key ).clone() ) , ) }   )) ;
 ;
 ;
-if { temporary!(__tmp_30: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));! (   { temporary!(__tmp_30 = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_::end_21 ( LvalueRef::bind(field_ptr!(this , __base) ) , ) }   ))); operator_eq_47 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_30.as_pointer() ) , ) }   ) } { match ((  * ( { std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false_ :: operator_arrow ( LvalueRef::bind(position .as_pointer() ) , ) } ) .upgrade().deref()   ).1 .as_pointer() , { (value ).clone() },) { (__tmp_31, mut __tmp_32,) => { {let __s = (__tmp_32 ).to_c_bytes(); __tmp_31.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));} } } ;
+if { temporary!(__tmp_30: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));! (   { temporary!(__tmp_30 = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_::end_21 ( LvalueRef::bind(field_ptr!(this , __base) ) , ) }   ))); operator_eq_47 ( LvalueRef ::bind ( position .as_pointer() ) , LvalueRef ::bind ( __tmp_30.as_pointer() ) , ) }   ) } { match ({ (value ).clone() }, (  * ( { std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false_ :: operator_arrow ( LvalueRef::bind(position .as_pointer() ) , ) } ) .upgrade().deref()   ).1 .as_pointer() ,) { (mut __tmp_31, __tmp_32,) => { {let __s = (__tmp_31 ).to_c_bytes(); __tmp_32.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));} } } ;
 __return .write ( (Rc::new(RefCell::new( { ( *position.borrow()  ).clone() } )), Rc::new(RefCell::new( false  ))) ) ;
 return ;
 ;
@@ -5030,7 +5030,8 @@ if ( previous ).is_null() {   { std___cpp2rust_hash_table_int__std_pair_const_in
 } else { if ( after ) && ( ( hint ).is_null() ) { previous = field!(previous , next).cloned() ;
 } field!(field!(node , __base), next) .write( field!(previous , next).cloned() ) ;
 field!(previous , next) .write( (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
-if ( ! ( ( field!(field!(node , __base), next).cloned() ).is_null() ) ) && (  {   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(field!(node , __base), next).cloned() , ) }    } != { bucket  }  ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(field!(node , __base), next).cloned() , ) }   ) .write( (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
+if ( ! ( ( field!(field!(node , __base), next).cloned() ).is_null() ) ) && (  {   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(field!(node , __base), next).cloned() , ) }    } != { bucket  }  ) { let __rhs = (node ).map_non_null(|__p| field_ptr!(__p, __base)) ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(field!(node , __base), next).cloned() , ) }   ) .write( __rhs ) ;
 } } } field!(this , size_) .with_mut(|__v| { __v. prefix_inc (); }) ;
 return { let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_pair_const_int__int___false_::constructor_2(__v.as_pointer(), (node ).map_non_null(|__p| field_ptr!(__p, __base)) ) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } ;
@@ -5051,7 +5052,8 @@ return ;
 ;
 } field!(link , next) .write( field!(field!(this , head_).cloned() , next).cloned() ) ;
 field!(field!(this , head_).cloned() , next) .write( (link ).clone() ) ;
-if ! ( ( field!(link , next).cloned() ).is_null() ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ! ( ( field!(link , next).cloned() ).is_null() ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } elem!(field!(this , buckets_).cloned() , bucket ) .write( field!(this , head_).cloned() ) ;
 } fn __insert_node ( this: LvalueRef<Self> , mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_int__int__ > , ) -> std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ { let this = this.as_pointer(); let mut code : usize =   { std_hash_int_ :: operator_call ( LvalueRef::bind(field_ptr!(this , hash_) ) ,  (  { std___cpp2rust_key_of_map_int__int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast().read()  , ) }   ;
 ;
@@ -5080,7 +5082,8 @@ let mut bucket : usize =   { std___cpp2rust_hash_table_int__std_pair_const_int__
 ;
 if ( ! ( false ) ) && ( ! ( ( previous ).is_null() ) ) && (   previous_bucket == bucket   ) { field!(link , next) .write( field!(previous , next).cloned() ) ;
 field!(previous , next) .write( (link ).clone() ) ;
-if ( ! ( ( field!(link , next).cloned() ).is_null() ) ) && (  {   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }    } != { bucket  }  ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ( ! ( ( field!(link , next).cloned() ).is_null() ) ) && (  {   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }    } != { bucket  }  ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } } else {   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::__link_first ( LvalueRef::bind(this.clone()) , (link ).clone() , bucket , ) }   ;
 } previous = (link ).clone() ;
 previous_bucket = bucket ;
@@ -5253,7 +5256,8 @@ return ;
 ;
 } field!(link , next) .write( field!(field!(this , head_).cloned() , next).cloned() ) ;
 field!(field!(this , head_).cloned() , next) .write( (link ).clone() ) ;
-if ! ( ( field!(link , next).cloned() ).is_null() ) { elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( (link ).clone() ) ;
+if ! ( ( field!(link , next).cloned() ).is_null() ) { let __rhs = (link ).clone() ;
+elem!(field!(this , buckets_).cloned() ,   { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::__bucket ( LvalueRef::bind(this.clone()) , field!(link , next).cloned() , ) }   ) .write( __rhs ) ;
 } elem!(field!(this , buckets_).cloned() , bucket ) .write( field!(this , head_).cloned() ) ;
 } fn __insert_node ( this: LvalueRef<Self> , __return: Ptr< (Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_>, Value<bool>) > , mut node : Ptr< std___cpp2rust_hash_node_std_pair_const_int__int__ > , ) { let this = this.as_pointer(); let mut code : usize =   { std_hash_int_ :: operator_call ( LvalueRef::bind(field_ptr!(this , hash_) ) ,  (  { std___cpp2rust_key_of_map_int__int_::key ( LvalueRef ::bind ( field_ptr!(node , value) ) , ) }   ).const_cast().read()  , ) }   ;
 ;
@@ -5773,17 +5777,19 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( n .as_poin
         }
     };
     {
-        temporary!(__tmp_60: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        MoveAssignable::move_assign((it .as_pointer() ).bind_lvalue(), ((Rc::new(RefCell::new(  { let __object = m .as_pointer() ; std_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____::try_emplace_15_const_char__ref_arr2arr ( LvalueRef::bind(__object) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_60 = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_::begin_18 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , ) }   ))) )) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( (Rc::new(RefCell::new(5 ))).as_pointer() ) , Ptr::<i8 >::from_string_literal(b"x" ) , ) }   ))).as_pointer()).bind_rvalue()).as_pointer()
+        temporary!(__tmp_60: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_61: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        MoveAssignable::move_assign((it .as_pointer() ).bind_lvalue(), ((Rc::new(RefCell::new(  { let __object = m .as_pointer() ; temporary!(__tmp_60 = Rc::new(RefCell::new(5 ))); std_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____::try_emplace_15_const_char__ref_arr2arr ( LvalueRef::bind(__object) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_61 = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_::begin_18 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , ) }   ))) )) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_60.as_pointer() ) , Ptr::<i8 >::from_string_literal(b"x" ) , ) }   ))).as_pointer()).bind_rvalue()).as_pointer()
     };
     {
         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put_str(&string_bytes( &(*(  * ( { std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false_ :: operator_arrow ( LvalueRef::bind(it .as_pointer() ) , ) } ) .upgrade().deref()   ).1.borrow())  )));
     };
     {
-        temporary!(__tmp_61: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        MoveAssignable::move_assign((it .as_pointer() ).bind_lvalue(), ((Rc::new(RefCell::new(  { let __object = m .as_pointer() ; std_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____::insert_or_assign_17_const_char__ref_arr2arr ( LvalueRef::bind(__object) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_61 = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_::end_21 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , ) }   ))) )) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( (Rc::new(RefCell::new(5 ))).as_pointer() ) , Ptr::<i8 >::from_string_literal(b"y" ) , ) }   ))).as_pointer()).bind_rvalue()).as_pointer()
+        temporary!(__tmp_62: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_63: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        MoveAssignable::move_assign((it .as_pointer() ).bind_lvalue(), ((Rc::new(RefCell::new(  { let __object = m .as_pointer() ; temporary!(__tmp_62 = Rc::new(RefCell::new(5 ))); std_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____::insert_or_assign_17_const_char__ref_arr2arr ( LvalueRef::bind(__object) , { let __v: Value<std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_tree_iterator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_63 = Rc::new(RefCell::new(  { std___cpp2rust_tree_int__std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std___cpp2rust_key_of_map_int__std_basic_string_char__std_char_traits_char___std_allocator_char_____std_less_int___std_allocator_std_pair_const_int__std_basic_string_char__std_char_traits_char___std_allocator_char______true_::end_21 ( LvalueRef::bind(field_ptr!(m .as_pointer() , __base) ) , ) }   ))) )) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_62.as_pointer() ) , Ptr::<i8 >::from_string_literal(b"y" ) , ) }   ))).as_pointer()).bind_rvalue()).as_pointer()
     };
     {
         {
@@ -5799,59 +5805,34 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( (Rc::new(R
     };
     let i1: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_> = Rc::new(
         RefCell::new({
-            temporary!(__tmp_62: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_64: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 temporary!(
-                    __tmp_62 = Rc::new(RefCell::new((
+                    __tmp_64 = Rc::new(RefCell::new((
                         Rc::new(RefCell::new(0)),
                         Rc::new(RefCell::new(0))
                     )))
                 );
-                std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::insert_42 ( LvalueRef::bind(field_ptr!(um .as_pointer() , __base) ) , RvalueRef ::bind ( __tmp_62.as_pointer() ) , )
+                std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::insert_42 ( LvalueRef::bind(field_ptr!(um .as_pointer() , __base) ) , RvalueRef ::bind ( __tmp_64.as_pointer() ) , )
             }
         }),
     );
     let i2: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_> = Rc::new(
         RefCell::new({
-            temporary!(__tmp_63: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_65: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __object = field_ptr!(um.as_pointer(), __base);
                 temporary!(
-                    __tmp_63 = Rc::new(RefCell::new((
+                    __tmp_65 = Rc::new(RefCell::new((
                         Rc::new(RefCell::new(0)),
                         Rc::new(RefCell::new(2))
                     )))
                 );
                 std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::insert_45 ( LvalueRef::bind(__object) , { let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_pair_const_int__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(i1 .as_pointer() )) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_63.as_pointer() ) , )
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_65.as_pointer() ) , )
             }
         }),
     );
-    {
-        temporary!(__tmp_65: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let mut __tmp_64 = {
-                {
-                    temporary!(
-                        __tmp_65 = Rc::new(RefCell::new({
-                            next_77({ (*i1.borrow()).clone() }, 1_isize)
-                        }))
-                    );
-                    operator_eq_74(
-                        LvalueRef::bind(i2.as_pointer()),
-                        LvalueRef::bind(__tmp_65.as_pointer()),
-                    )
-                }
-            };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_64));
-        }
-    };
-    let p: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(0)),
-        Rc::new(RefCell::new(1)),
-    )));
-    MoveAssignable::move_assign((i2 .as_pointer() ).bind_lvalue(), ((Rc::new(RefCell::new(  { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::insert_46_struct_std_pair_const_int__int__ref_0 ( LvalueRef::bind(field_ptr!(um .as_pointer() , __base) ) , { let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_pair_const_int__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(i1 .as_pointer() )) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( p .as_pointer() ) , ) }   ))).as_pointer()).bind_rvalue()).as_pointer() ;
     {
         temporary!(__tmp_67: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
@@ -5871,6 +5852,31 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( p .as_poin
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_66));
         }
     };
+    let p: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
+        Rc::new(RefCell::new(0)),
+        Rc::new(RefCell::new(1)),
+    )));
+    MoveAssignable::move_assign((i2 .as_pointer() ).bind_lvalue(), ((Rc::new(RefCell::new(  { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::insert_46_struct_std_pair_const_int__int__ref_0 ( LvalueRef::bind(field_ptr!(um .as_pointer() , __base) ) , { let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_pair_const_int__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(i1 .as_pointer() )) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } , LvalueRef ::bind ( p .as_pointer() ) , ) }   ))).as_pointer()).bind_rvalue()).as_pointer() ;
+    {
+        temporary!(__tmp_69: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let mut __tmp_68 = {
+                {
+                    temporary!(
+                        __tmp_69 = Rc::new(RefCell::new({
+                            next_77({ (*i1.borrow()).clone() }, 1_isize)
+                        }))
+                    );
+                    operator_eq_74(
+                        LvalueRef::bind(i2.as_pointer()),
+                        LvalueRef::bind(__tmp_69.as_pointer()),
+                    )
+                }
+            };
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_68));
+        }
+    };
     object!(un,  std___cpp2rust_node_handle_std___cpp2rust_hash_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___  , |un| ( { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::extract_54 ( LvalueRef::bind(field_ptr!(um .as_pointer() , __base) ) , un.clone() , { let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_pair_const_int__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(i2 .as_pointer() )) ;
 Rc::try_unwrap(__v).ok().unwrap().into_inner() } , ) } ) );
     MoveAssignable::move_assign((i2 .as_pointer() ).bind_lvalue(), ((Rc::new(RefCell::new(  { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____false_::insert_57 ( LvalueRef::bind(field_ptr!(um .as_pointer() , __base) ) , { let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_pair_const_int__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(i1 .as_pointer() )) ;
@@ -5878,10 +5884,10 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( un .as_poi
     {
         match (
             {
-                let mut __tmp_69 = {
+                let mut __tmp_71 = {
                     *(  * ( { std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ :: operator_arrow ( LvalueRef::bind(i2 .as_pointer() ) , ) } ) .upgrade().deref()   ).1.borrow()
                 };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_69));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_71));
                 libcc2rs::cout()
             },
             {
@@ -5890,8 +5896,8 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( un .as_poi
                 }) as u64
             },
         ) {
-            (__tmp_68, mut __tmp_70) => {
-                __tmp_68.with_mut(|__v: &mut Stream| __v.put(__tmp_70));
+            (__tmp_70, mut __tmp_72) => {
+                __tmp_70.with_mut(|__v: &mut Stream| __v.put(__tmp_72));
             }
         };
         {
@@ -5900,62 +5906,74 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( un .as_poi
     };
     object!(uu, std_unordered_map_int__int__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int___::constructor_1());
     {
-        temporary!(__tmp_71: Value<(Value<i64>, Value<i64>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_72: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_73: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_74: Value<(Value<i64>, Value<i64>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __object = field_ptr!(uu.as_pointer(), __base);
+            let _hint: std___cpp2rust_hash_iterator_std_pair_const_int__int___true_ = {
+                let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___true_> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                std___cpp2rust_hash_iterator_std_pair_const_int__int___true_::constructor_3_1(
+                    __v.as_pointer(),
+                    LvalueRef::bind(temporary!(
+                        __tmp_73 = Rc::new(RefCell::new({
+                            std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::begin_21 ( LvalueRef::bind(field_ptr!(uu .as_pointer() , __base) ) , )
+                        }))
+                    )),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            };
             temporary!(
-                __tmp_71 = Rc::new(RefCell::new((
+                __tmp_74 = Rc::new(RefCell::new((
                     Rc::new(RefCell::new(1_i64)),
                     Rc::new(RefCell::new(2_i64))
                 )))
             );
-            std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::insert_46_struct_std_pair_long__long__0 ( LvalueRef::bind(__object) , { let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_pair_const_int__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_72 = Rc::new(RefCell::new(  { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::begin_21 ( LvalueRef::bind(field_ptr!(uu .as_pointer() , __base) ) , ) }   ))) )) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_71.as_pointer() ) , )
+            std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::insert_46_struct_std_pair_long__long__0 ( LvalueRef::bind(__object) , _hint , RvalueRef ::bind ( __tmp_74.as_pointer() ) , )
         }
     };
     {
-        temporary!(__tmp_73: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_74: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_75: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __object = uu.as_pointer();
-            temporary!(__tmp_73 = Rc::new(RefCell::new(4)));
-            temporary!(__tmp_74 = Rc::new(RefCell::new(5)));
-            std_unordered_map_int__int__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int___::try_emplace_12_int ( LvalueRef::bind(__object) , { let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_pair_const_int__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_75 = Rc::new(RefCell::new(  { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::begin_21 ( LvalueRef::bind(field_ptr!(uu .as_pointer() , __base) ) , ) }   ))) )) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_73.as_pointer() ) , RvalueRef ::bind ( __tmp_74.as_pointer() ) , )
-        }
-    };
-    {
+        temporary!(__tmp_75: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_76: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_77: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_78: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_77: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __object = uu.as_pointer();
-            temporary!(__tmp_76 = Rc::new(RefCell::new(1)));
-            temporary!(__tmp_77 = Rc::new(RefCell::new(7)));
-            std_unordered_map_int__int__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int___::insert_or_assign_14_int ( LvalueRef::bind(__object) , { let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_pair_const_int__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_78 = Rc::new(RefCell::new(  { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::begin_21 ( LvalueRef::bind(field_ptr!(uu .as_pointer() , __base) ) , ) }   ))) )) ;
-Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.as_pointer() ) , RvalueRef ::bind ( __tmp_77.as_pointer() ) , )
+            temporary!(__tmp_75 = Rc::new(RefCell::new(4)));
+            temporary!(__tmp_76 = Rc::new(RefCell::new(5)));
+            std_unordered_map_int__int__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int___::try_emplace_12_int ( LvalueRef::bind(__object) , { let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_pair_const_int__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_77 = Rc::new(RefCell::new(  { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::begin_21 ( LvalueRef::bind(field_ptr!(uu .as_pointer() , __base) ) , ) }   ))) )) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_75.as_pointer() ) , RvalueRef ::bind ( __tmp_76.as_pointer() ) , )
         }
     };
     {
-        temporary!(__tmp_81: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_78: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_79: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_80: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __object = uu.as_pointer();
+            temporary!(__tmp_78 = Rc::new(RefCell::new(1)));
+            temporary!(__tmp_79 = Rc::new(RefCell::new(7)));
+            std_unordered_map_int__int__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int___::insert_or_assign_14_int ( LvalueRef::bind(__object) , { let __v: Value<std___cpp2rust_hash_iterator_std_pair_const_int__int___true_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); std___cpp2rust_hash_iterator_std_pair_const_int__int___true_::constructor_3_1(__v.as_pointer(), LvalueRef::bind(temporary!(__tmp_80 = Rc::new(RefCell::new(  { std___cpp2rust_hash_table_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int____true_::begin_21 ( LvalueRef::bind(field_ptr!(uu .as_pointer() , __base) ) , ) }   ))) )) ;
+Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_78.as_pointer() ) , RvalueRef ::bind ( __tmp_79.as_pointer() ) , )
+        }
+    };
+    {
         temporary!(__tmp_83: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_85: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             match (
                 {
-                    let mut __tmp_80 = {
-                        (  { temporary!(__tmp_81 = Rc::new(RefCell::new(1 ))); std_unordered_map_int__int__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(uu .as_pointer() ) , RvalueRef ::bind ( __tmp_81.as_pointer() ) , ) }   ).as_pointer().read()
+                    let mut __tmp_82 = {
+                        (  { temporary!(__tmp_83 = Rc::new(RefCell::new(1 ))); std_unordered_map_int__int__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(uu .as_pointer() ) , RvalueRef ::bind ( __tmp_83.as_pointer() ) , ) }   ).as_pointer().read()
                     };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_80));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_82));
                     libcc2rs::cout()
                 },
                 {
-                    (  { temporary!(__tmp_83 = Rc::new(RefCell::new(4 ))); std_unordered_map_int__int__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(uu .as_pointer() ) , RvalueRef ::bind ( __tmp_83.as_pointer() ) , ) }   ).as_pointer().read()
+                    (  { temporary!(__tmp_85 = Rc::new(RefCell::new(4 ))); std_unordered_map_int__int__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int___ :: operator_index_4 ( LvalueRef::bind(uu .as_pointer() ) , RvalueRef ::bind ( __tmp_85.as_pointer() ) , ) }   ).as_pointer().read()
                 },
             ) {
-                (__tmp_79, mut __tmp_82) => {
-                    __tmp_79.with_mut(|__v: &mut Stream| __v.put(__tmp_82));
+                (__tmp_81, mut __tmp_84) => {
+                    __tmp_81.with_mut(|__v: &mut Stream| __v.put(__tmp_84));
                 }
             };
             {
@@ -5964,15 +5982,15 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
         }
     };
     object!(l, std_list_int__std_allocator_int__, |l| {
-        temporary!(__tmp_85: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..8).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_84: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_86: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_87: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..8).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_86: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_88: Value<CxxAllocator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_list_int__std_allocator_int__::constructor_6(
             l.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_84 = Rc::new(RefCell::new(CxxInitializerList::new(
+                __tmp_86 = Rc::new(RefCell::new(CxxInitializerList::new(
                     temporary!(
-                        __tmp_85 =
+                        __tmp_87 =
                             Rc::new(RefCell::new(Box::<[_]>::from([5, 6, 7, 1, 2, 3, 9, 8,])))
                     )
                     .decay(),
@@ -5980,7 +5998,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
                 )))
             )),
             LvalueRef::bind(temporary!(
-                __tmp_86 = Rc::new(RefCell::new(CxxAllocator::zero_init()))
+                __tmp_88 = Rc::new(RefCell::new(CxxAllocator::zero_init()))
             )),
         )
     });
@@ -6009,11 +6027,11 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
     };
     {
         {
-            let mut __tmp_87 = {
+            let mut __tmp_89 = {
                 ({ std_list_int__std_allocator_int__::size(LvalueRef::bind(l.as_pointer())) })
                     as u64
             };
-            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_87));
+            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_89));
         };
         {
             libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put('\n' as i8));
@@ -6028,12 +6046,12 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
         std_stack_int__std_deque_int__std_allocator_int___::constructor_1()
     );
     {
-        temporary!(__tmp_88: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_90: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_88 = Rc::new(RefCell::new(1)));
+            temporary!(__tmp_90 = Rc::new(RefCell::new(1)));
             std_stack_int__std_deque_int__std_allocator_int___::push_14(
                 LvalueRef::bind(s1.as_pointer()),
-                RvalueRef::bind(__tmp_88.as_pointer()),
+                RvalueRef::bind(__tmp_90.as_pointer()),
             )
         }
     };
@@ -6041,7 +6059,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
         match (
             match (
                 {
-                    let mut __tmp_92 = {
+                    let mut __tmp_94 = {
                         libcc2rs::is_lt({
                             operator_cmp_70(
                                 LvalueRef::bind(s1.as_pointer()),
@@ -6049,7 +6067,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
                             )
                         })
                     };
-                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_92));
+                    libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_94));
                     libcc2rs::cout()
                 },
                 {
@@ -6061,9 +6079,9 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
                     })
                 },
             ) {
-                (__tmp_91, mut __tmp_93) => {
-                    __tmp_91.with_mut(|__v: &mut Stream| __v.put(__tmp_93));
-                    (__tmp_91).clone()
+                (__tmp_93, mut __tmp_95) => {
+                    __tmp_93.with_mut(|__v: &mut Stream| __v.put(__tmp_95));
+                    (__tmp_93).clone()
                 }
             },
             {
@@ -6075,9 +6093,9 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
                 })
             },
         ) {
-            (__tmp_90, mut __tmp_94) => {
-                __tmp_90.with_mut(|__v: &mut Stream| __v.put(__tmp_94));
-                (__tmp_90).clone()
+            (__tmp_92, mut __tmp_96) => {
+                __tmp_92.with_mut(|__v: &mut Stream| __v.put(__tmp_96));
+                (__tmp_92).clone()
             }
         },
         {
@@ -6089,8 +6107,8 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
             })
         },
     ) {
-        (__tmp_89, mut __tmp_95) => {
-            __tmp_89.with_mut(|__v: &mut Stream| __v.put(__tmp_95));
+        (__tmp_91, mut __tmp_97) => {
+            __tmp_91.with_mut(|__v: &mut Stream| __v.put(__tmp_97));
         }
     };
     object!(
@@ -6102,19 +6120,19 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
         std_queue_int__std_deque_int__std_allocator_int___::constructor_1()
     );
     {
-        temporary!(__tmp_96: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_98: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            temporary!(__tmp_96 = Rc::new(RefCell::new(1)));
+            temporary!(__tmp_98 = Rc::new(RefCell::new(1)));
             std_queue_int__std_deque_int__std_allocator_int___::push_16(
                 LvalueRef::bind(q2.as_pointer()),
-                RvalueRef::bind(__tmp_96.as_pointer()),
+                RvalueRef::bind(__tmp_98.as_pointer()),
             )
         }
     };
     {
         match (
             {
-                let mut __tmp_98 = {
+                let mut __tmp_100 = {
                     !({
                         operator_eq_68(
                             LvalueRef::bind(q1.as_pointer()),
@@ -6122,7 +6140,7 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
                         )
                     })
                 };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_98));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_100));
                 libcc2rs::cout()
             },
             {
@@ -6134,8 +6152,8 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
                 })
             },
         ) {
-            (__tmp_97, mut __tmp_99) => {
-                __tmp_97.with_mut(|__v: &mut Stream| __v.put(__tmp_99));
+            (__tmp_99, mut __tmp_101) => {
+                __tmp_99.with_mut(|__v: &mut Stream| __v.put(__tmp_101));
             }
         };
         {
@@ -6167,14 +6185,14 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
         _ => unreachable!(),
     };
     {
-        temporary!(__tmp_105: Value<std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_106: Value<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_107: Value<std_reverse_iterator_std___cpp2rust_deque_iterator_int__true__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_108: Value<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             match (
                 match (
                     match (
                         {
-                            let mut __tmp_103 = {
+                            let mut __tmp_105 = {
                                 libcc2rs::is_lt({
                                     operator_cmp_69(
                                         LvalueRef::bind(q1.as_pointer()),
@@ -6182,35 +6200,35 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
                                     )
                                 })
                             };
-                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_103));
+                            libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_105));
                             libcc2rs::cout()
                         },
                         {
                             libcc2rs::is_eq({
                                 temporary!(
-                                    __tmp_105 = Rc::new(RefCell::new({
+                                    __tmp_107 = Rc::new(RefCell::new({
                                         std_deque_int__std_allocator_int__::crbegin(
                                             LvalueRef::bind(d.as_pointer()),
                                         )
                                     }))
                                 );
                                 temporary!(
-                                    __tmp_106 = Rc::new(RefCell::new({
+                                    __tmp_108 = Rc::new(RefCell::new({
                                         std_deque_int__std_allocator_int__::rbegin_25(
                                             LvalueRef::bind(d.as_pointer()),
                                         )
                                     }))
                                 );
                                 operator_cmp_0(
-                                    LvalueRef::bind(__tmp_105.as_pointer()),
-                                    LvalueRef::bind(__tmp_106.as_pointer()),
+                                    LvalueRef::bind(__tmp_107.as_pointer()),
+                                    LvalueRef::bind(__tmp_108.as_pointer()),
                                 )
                             })
                         },
                     ) {
-                        (__tmp_102, mut __tmp_104) => {
-                            __tmp_102.with_mut(|__v: &mut Stream| __v.put(__tmp_104));
-                            (__tmp_102).clone()
+                        (__tmp_104, mut __tmp_106) => {
+                            __tmp_104.with_mut(|__v: &mut Stream| __v.put(__tmp_106));
+                            (__tmp_104).clone()
                         }
                     },
                     {
@@ -6228,9 +6246,9 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
                         }) as u64
                     },
                 ) {
-                    (__tmp_101, mut __tmp_107) => {
-                        __tmp_101.with_mut(|__v: &mut Stream| __v.put(__tmp_107));
-                        (__tmp_101).clone()
+                    (__tmp_103, mut __tmp_109) => {
+                        __tmp_103.with_mut(|__v: &mut Stream| __v.put(__tmp_109));
+                        (__tmp_103).clone()
                     }
                 },
                 {
@@ -6239,8 +6257,8 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
                     }) as u64
                 },
             ) {
-                (__tmp_100, mut __tmp_108) => {
-                    __tmp_100.with_mut(|__v: &mut Stream| __v.put(__tmp_108));
+                (__tmp_102, mut __tmp_110) => {
+                    __tmp_102.with_mut(|__v: &mut Stream| __v.put(__tmp_110));
                 }
             };
             {
@@ -6251,26 +6269,26 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
         }
     };
     object!(a, std_set_int__std_less_int___std_allocator_int__, |a| {
-        temporary!(__tmp_110: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_109: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_112: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_111: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_set_int__std_less_int___std_allocator_int__::constructor_11(
             a.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_109 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_110 = Rc::new(RefCell::new(Box::<[_]>::from([1,])))).decay(),
+                __tmp_111 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_112 = Rc::new(RefCell::new(Box::<[_]>::from([1,])))).decay(),
                     1
                 )))
             )),
         )
     });
     object!(b, std_set_int__std_less_int___std_allocator_int__, |b| {
-        temporary!(__tmp_112: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_111: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_114: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_113: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         std_set_int__std_less_int___std_allocator_int__::constructor_11(
             b.clone(),
             ParameterObject::bind(temporary!(
-                __tmp_111 = Rc::new(RefCell::new(CxxInitializerList::new(
-                    temporary!(__tmp_112 = Rc::new(RefCell::new(Box::<[_]>::from([2, 3,]))))
+                __tmp_113 = Rc::new(RefCell::new(CxxInitializerList::new(
+                    temporary!(__tmp_114 = Rc::new(RefCell::new(Box::<[_]>::from([2, 3,]))))
                         .decay(),
                     2
                 )))
@@ -6286,12 +6304,12 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
     {
         match (
             {
-                let mut __tmp_114 = {
+                let mut __tmp_116 = {
                     ({
                         std___cpp2rust_tree_int__int__std___cpp2rust_key_of_set_int___std_less_int___std_allocator_int___true_::size ( LvalueRef::bind(field_ptr!(a .as_pointer() , __base) ) , )
                     }) as u64
                 };
-                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_114));
+                libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_116));
                 libcc2rs::cout()
             },
             {
@@ -6300,8 +6318,8 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } , RvalueRef ::bind ( __tmp_76.a
                 }) as u64
             },
         ) {
-            (__tmp_113, mut __tmp_115) => {
-                __tmp_113.with_mut(|__v: &mut Stream| __v.put(__tmp_115));
+            (__tmp_115, mut __tmp_117) => {
+                __tmp_115.with_mut(|__v: &mut Stream| __v.put(__tmp_117));
             }
         };
         {

@@ -55,6 +55,37 @@
 // Not a system header, even if one includes it.
 # 57 "functional"
 namespace std {
+// The others have a translation rule, which can't refer to functions.
+#if __cplusplus >= 201703L
+template <class R, class... Args, bool IsNoexcept>
+class reference_wrapper<R(Args...) noexcept(IsNoexcept)> {
+public:
+  typedef R type(Args...) noexcept(IsNoexcept);
+#else
+template <class R, class... Args> class reference_wrapper<R(Args...)> {
+public:
+  typedef R type(Args...);
+#endif
+#if __cplusplus <= 201703L
+  typedef R result_type;
+#endif
+
+  _GLIBCXX20_CONSTEXPR reference_wrapper(type &function) noexcept
+      : function_(&function) {}
+
+  _GLIBCXX20_CONSTEXPR operator type &() const noexcept { return *function_; }
+  _GLIBCXX20_CONSTEXPR type &get() const noexcept { return *function_; }
+
+  template <class... Params>
+  _GLIBCXX20_CONSTEXPR typename __invoke_result<type &, Params...>::type
+  operator()(Params &&...params) const {
+    return function_(std::forward<Params>(params)...);
+  }
+
+private:
+  type *function_;
+};
+
 template <int N> struct __cpp2rust_placeholder {};
 template <int N>
 struct is_placeholder<__cpp2rust_placeholder<N>> : integral_constant<int, N> {};

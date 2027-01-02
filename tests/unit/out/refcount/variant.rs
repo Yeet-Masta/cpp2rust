@@ -506,6 +506,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         let this = this.as_pointer();
         if (field!(field!(this, __base), __index).read() as u64) == 1_u64 {
             match (
+                { (value).clone() },
                 ({
                     __cpp2rust_alternative_60(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __base),
@@ -513,11 +514,10 @@ impl std_variant_int__std_basic_string_char___double_ {
                     )))
                 })
                 .as_pointer(),
-                { (value).clone() },
             ) {
-                (__tmp_0, mut __tmp_1) => {
-                    let __s = (__tmp_1).to_c_bytes();
-                    __tmp_0.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+                (mut __tmp_0, __tmp_1) => {
+                    let __s = (__tmp_0).to_c_bytes();
+                    __tmp_1.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
                 }
             };
         } else {
@@ -544,6 +544,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         let this = this.as_pointer();
         let value = value.as_pointer();
         if (field!(field!(this, __base), __index).read() as u64) == 2_u64 {
+            let __rhs = value.read();
             ({
                 __cpp2rust_alternative_61(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __base),
@@ -551,7 +552,7 @@ impl std_variant_int__std_basic_string_char___double_ {
                 )))
             })
             .as_pointer()
-            .write(value.read());
+            .write(__rhs);
         } else {
             {
                 std_variant_int__std_basic_string_char___double_::emplace_12_2_double_0(
@@ -569,6 +570,7 @@ impl std_variant_int__std_basic_string_char___double_ {
         let this = this.as_pointer();
         let value = value.as_pointer();
         if (field!(field!(this, __base), __index).read() as u64) == 0_u64 {
+            let __rhs = value.read();
             ({
                 __cpp2rust_alternative_62(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __base),
@@ -576,7 +578,7 @@ impl std_variant_int__std_basic_string_char___double_ {
                 )))
             })
             .as_pointer()
-            .write(value.read());
+            .write(__rhs);
         } else {
             {
                 std_variant_int__std_basic_string_char___double_::emplace_12_0_int_0(
@@ -1188,6 +1190,7 @@ impl std_variant_std_monostate__int_ {
         let this = this.as_pointer();
         let value = value.as_pointer();
         if (field!(field!(this, __base), __index).read() as u64) == 1_u64 {
+            let __rhs = value.read();
             ({
                 __cpp2rust_alternative_76(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __base),
@@ -1195,7 +1198,7 @@ impl std_variant_std_monostate__int_ {
                 )))
             })
             .as_pointer()
-            .write(value.read());
+            .write(__rhs);
         } else {
             {
                 std_variant_std_monostate__int_::emplace_12_1_int_0(

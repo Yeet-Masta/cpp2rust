@@ -1919,7 +1919,7 @@ pub unsafe fn operator_eq_7(
 pub unsafe fn operator_sub_9(
     a: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
     b: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
-) -> i64 {
+) -> isize {
     let a = a.as_ptr() as *const std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__;
     let b = b.as_ptr() as *const std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__;
     return {
@@ -1938,7 +1938,7 @@ pub unsafe fn operator_sub_9(
             );
             operator_sub_10(LvalueRef::bind(&mut __tmp_2), LvalueRef::bind(&mut __tmp_3))
         }
-    } as i64;
+    };
 }
 pub unsafe fn make_reverse_iterator_11(
     mut it: std___cpp2rust_deque_iterator_int__false_,
@@ -4846,20 +4846,20 @@ impl std_ranges___advance_fn {
         let it_ =
             it_.as_ptr() as *mut std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__;
         {
-            let diff_: i64 = {
+            let diff_: isize = {
                 let _a: *const std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__ =
                     &bound_;
                 operator_sub_9(LvalueRef::bind(_a), LvalueRef::bind(it_))
             };
-            if (diff_) == (0_i64) {
+            if (diff_) == (0_isize) {
                 return n_;
-            } else if if (diff_) > (0_i64) {
-                (n_) >= (diff_)
+            } else if if (diff_) > (0_isize) {
+                (n_ as isize) >= (diff_)
             } else {
-                (n_) <= (diff_)
+                (n_ as isize) <= (diff_)
             } {
                 std_ranges___advance_fn :: operator_call_2_class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false____class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false___ ( LvalueRef::bind(&raw const (   * this   ) ) , LvalueRef ::bind ( it_ ) , bound_ , ) ;
-                return (n_) - (diff_);
+                return ((n_ as isize) - (diff_)) as i64;
             } else if (n_) != (0_i64) {
                 let mut __do_while = true;
                 'loop_: while __do_while || (false) {

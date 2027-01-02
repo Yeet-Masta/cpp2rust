@@ -211,7 +211,8 @@ pub fn sigprocmask_6(
 ) -> i32 {
     let mut error: i32 = { pthread_sigmask_5(how, (set).clone(), (old).clone()) };
     if error != 0 {
-        libcc2rs::cpp2rust_errno().write(error);
+        let __rhs = error;
+        libcc2rs::cpp2rust_errno().write(__rhs);
         return -1_i32;
     }
     return 0;

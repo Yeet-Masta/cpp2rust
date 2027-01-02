@@ -164,9 +164,9 @@ pub struct Tagged {
 impl Destructible for Tagged {
     fn destroy(this: LvalueRef<Self>) {
         let this = this.as_pointer();
+        let __rhs = field!(this, tag).read();
         (*order_1.with(Value::clone).borrow_mut())
-            [((*order_count_2.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
-            field!(this, tag).read();
+            [((*order_count_2.with(Value::clone).borrow_mut()).postfix_inc()) as usize] = __rhs;
     }
 }
 #[derive(TypeTraits)]

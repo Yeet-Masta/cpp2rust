@@ -963,12 +963,12 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_9: *mut bool = ZeroInitialization::zero_init());
         temporary!(__tmp_11: *mut bool = ZeroInitialization::zero_init());
         match (
-            temporary!(__tmp_9 = (vb).element(2_usize)) as *mut *mut bool,
-            temporary!(__tmp_11 = (vb).element(0_usize)) as *const *mut bool,
+            temporary!(__tmp_9 = (vb).element(0_usize)) as *const *mut bool,
+            temporary!(__tmp_11 = (vb).element(2_usize)) as *mut *mut bool,
         ) {
             (__tmp_8, __tmp_10) => {
-                *(*__tmp_8) = *(*__tmp_10);
-                *__tmp_8
+                *(*__tmp_10) = *(*__tmp_8);
+                *__tmp_10
             }
         }
     };

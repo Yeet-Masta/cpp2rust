@@ -1735,7 +1735,7 @@ pub fn operator_eq_7(
 pub fn operator_sub_9(
     a: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
     b: LvalueRef<Const<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__>>,
-) -> i64 {
+) -> isize {
     let a = a.const_cast();
     let b = b.const_cast();
     return {
@@ -1761,7 +1761,7 @@ pub fn operator_sub_9(
                 LvalueRef::bind(__tmp_3.as_pointer()),
             )
         }
-    } as i64;
+    };
 }
 pub fn make_reverse_iterator_11(
     mut it: std___cpp2rust_deque_iterator_int__false_,
@@ -4764,21 +4764,21 @@ impl std_ranges___advance_fn {
         let bound_: Value<std_reverse_iterator_std___cpp2rust_deque_iterator_int__false__> =
             Rc::new(RefCell::new(bound_));
         {
-            let mut diff_: i64 = {
+            let mut diff_: isize = {
                 operator_sub_9(
                     LvalueRef::bind(bound_.as_pointer()),
                     LvalueRef::bind((it_).clone()),
                 )
             };
-            if diff_ == 0_i64 {
+            if diff_ == 0_isize {
                 return n_;
-            } else if if diff_ > 0_i64 {
-                n_ >= diff_
+            } else if if diff_ > 0_isize {
+                (n_ as isize) >= diff_
             } else {
-                n_ <= diff_
+                (n_ as isize) <= diff_
             } {
                 std_ranges___advance_fn :: operator_call_2_class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false____class_std_reverse_iterator_class_std___cpp2rust_deque_iterator_int__false___ ( LvalueRef::bind((  this   ).clone()) , LvalueRef ::bind ( (it_ ).clone() ) , { ( *bound_.borrow()  ).clone()  } , ) ;
-                return n_ - diff_;
+                return ((n_ as isize) - diff_) as i64;
             } else if n_ != 0_i64 {
                 let mut __do_while = true;
                 'loop_: while __do_while || (false) {

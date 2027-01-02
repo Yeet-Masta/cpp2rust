@@ -1066,15 +1066,15 @@ impl std_variant_int__A__B__std_basic_string_char___double_ {
         let this = this.as_ptr() as *mut std_variant_int__A__B__std_basic_string_char___double_;
         if ((*this).__base.__index as u64) == (3_u64) {
             match (
+                { (*value).as_ptr() },
                 ((__cpp2rust_alternative_60(LvalueRef::bind(&mut (*this).__base.__all))).as_ptr()
                     as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>,
-                { (*value).as_ptr() },
             ) {
-                (__tmp_0, mut __tmp_1) => {
+                (mut __tmp_0, __tmp_1) => {
                     let mut __s =
-                        ::std::slice::from_raw_parts(__tmp_1, libc::strlen(__tmp_1)).to_vec();
+                        ::std::slice::from_raw_parts(__tmp_0, libc::strlen(__tmp_0)).to_vec();
                     __s.push(0);
-                    (*__tmp_0) = __s;
+                    (*__tmp_1) = __s;
                 }
             };
         } else {
@@ -1776,15 +1776,15 @@ impl std_variant_int__A__B__std_basic_string_char___double_ {
         {
             if ((*this).__base.__index as u64) == (3_u64) {
                 match (
-                    ((__cpp2rust_alternative_60(LvalueRef::bind(&mut (*this).__base.__all)))
-                        .as_ptr() as *mut Vec<libc::c_char>)
-                        as *mut Vec<libc::c_char>,
                     ((__cpp2rust_alternative_66(LvalueRef::bind(&(*other).__base.__all))).as_ptr()
                         as *const Vec<libc::c_char>)
                         as *const Vec<libc::c_char>,
+                    ((__cpp2rust_alternative_60(LvalueRef::bind(&mut (*this).__base.__all)))
+                        .as_ptr() as *mut Vec<libc::c_char>)
+                        as *mut Vec<libc::c_char>,
                 ) {
                     (__tmp_7, __tmp_8) => {
-                        (*__tmp_7) = (*__tmp_8).clone();
+                        (*__tmp_8) = (*__tmp_7).clone();
                     }
                 };
             } else {
@@ -1902,15 +1902,15 @@ impl std_variant_int__A__B__std_basic_string_char___double_ {
         {
             if ((*this).__base.__index as u64) == (3_u64) {
                 match (
-                    ((__cpp2rust_alternative_60(LvalueRef::bind(&mut (*this).__base.__all)))
+                    ((__cpp2rust_alternative_60(LvalueRef::bind(&mut (*other).__base.__all)))
                         .as_ptr() as *mut Vec<libc::c_char>)
                         as *mut Vec<libc::c_char>,
-                    ((__cpp2rust_alternative_60(LvalueRef::bind(&mut (*other).__base.__all)))
+                    ((__cpp2rust_alternative_60(LvalueRef::bind(&mut (*this).__base.__all)))
                         .as_ptr() as *mut Vec<libc::c_char>)
                         as *mut Vec<libc::c_char>,
                 ) {
                     (__tmp_9, __tmp_10) => {
-                        (*__tmp_9) = std::mem::replace(&mut (*__tmp_10), vec![0]);
+                        (*__tmp_10) = std::mem::replace(&mut (*__tmp_9), vec![0]);
                     }
                 };
             } else {

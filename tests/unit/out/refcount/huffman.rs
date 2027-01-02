@@ -756,7 +756,13 @@ pub struct MinHeap {
 impl MinHeap {
     pub fn Alloc(this: LvalueRef<Self>, mut data: i8, mut freq: i32) -> Ptr<MinHeapNode> {
         let this = this.as_pointer();
-        (  { std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__ :: operator_index ( LvalueRef::bind(field_ptr!(this , alloc) ) ,   field!(this , next).read() as usize   , ) }   ).as_pointer() .write( MinHeapNode { data : data , freq : freq , left : Ptr::<MinHeapNode>::null() , right : Ptr::<MinHeapNode>::null() , } ) ;
+        let __rhs = MinHeapNode {
+            data: data,
+            freq: freq,
+            left: Ptr::<MinHeapNode>::null(),
+            right: Ptr::<MinHeapNode>::null(),
+        };
+        (  { std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__ :: operator_index ( LvalueRef::bind(field_ptr!(this , alloc) ) ,   field!(this , next).read() as usize   , ) }   ).as_pointer() .write( __rhs ) ;
         return   (  { std_unique_ptr_MinHeapNodearrarr__std_default_delete_MinHeapNodearrarr__ :: operator_index ( LvalueRef::bind(field_ptr!(this , alloc) ) ,   field!(this , next) .with_mut(|__v| __v. postfix_inc ()) as usize   , ) }   ).as_pointer()   ;
     }
     pub fn Heapify(this: LvalueRef<Self>, mut idx: i32) {
@@ -806,7 +812,8 @@ impl MinHeap {
             (  { std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ :: operator_index ( LvalueRef::bind(field_ptr!(this , arr) ) ,   i as usize   , ) }   ).as_pointer() .write( __rhs ) ;
             i = (i - 1) / 2;
         }
-        (  { std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ :: operator_index ( LvalueRef::bind(field_ptr!(this , arr) ) ,   i as usize   , ) }   ).as_pointer() .write( (node ).clone() ) ;
+        let __rhs = (node).clone();
+        (  { std_unique_ptr_MinHeapNode_ptrarrarr__std_default_delete_MinHeapNode_ptrarrarr__ :: operator_index ( LvalueRef::bind(field_ptr!(this , arr) ) ,   i as usize   , ) }   ).as_pointer() .write( __rhs ) ;
     }
     pub fn Build(
         this: LvalueRef<Self>,
@@ -1203,6 +1210,7 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while i < size {
             'for_body: {
+                let __rhs = arr1[(i) as usize];
                 ({
                     std_unique_ptr_chararrarr__std_default_delete_chararrarr__::operator_index(
                         LvalueRef::bind(data.as_pointer()),
@@ -1210,7 +1218,8 @@ fn main_0() -> i32 {
                     )
                 })
                 .as_pointer()
-                .write(arr1[(i) as usize]);
+                .write(__rhs);
+                let __rhs = arr2[(i) as usize];
                 ({
                     std_unique_ptr_intarrarr__std_default_delete_intarrarr__::operator_index(
                         LvalueRef::bind(freq.as_pointer()),
@@ -1218,7 +1227,7 @@ fn main_0() -> i32 {
                     )
                 })
                 .as_pointer()
-                .write(arr2[(i) as usize]);
+                .write(__rhs);
             }
             i.prefix_inc();
         }

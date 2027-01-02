@@ -337,16 +337,18 @@ fn main_0() -> i32 {
     {
         let v: Value<Vec_W_> = Rc::new(RefCell::new(<Vec_W_>::default()));
         let _dtor_v = DestroyGuard::new(&v);
+        let __rhs = c.as_pointer();
         field!(
             field!({ Vec_W_::add(LvalueRef::bind(v.as_pointer()),) }, a),
             p
         )
-        .write(c.as_pointer());
+        .write(__rhs);
+        let __rhs = c.as_pointer();
         field!(
             field!({ Vec_W_::add(LvalueRef::bind(v.as_pointer()),) }, b),
             p
         )
-        .write(c.as_pointer());
+        .write(__rhs);
         let w: Value<Ptr<W>> = Rc::new(RefCell::new(Ptr::<W>::null()));
         {
             Vec_W_::get(LvalueRef::bind(v.as_pointer()), w.as_pointer())

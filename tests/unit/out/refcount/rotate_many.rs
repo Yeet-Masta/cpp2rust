@@ -1179,8 +1179,10 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while i < 10000 {
             'for_body: {
-                (w).element(i as usize).write(2 * i);
-                (w).element((i + 10000) as usize).write((2 * i) + 1);
+                let __rhs = 2 * i;
+                (w).element(i as usize).write(__rhs);
+                let __rhs = (2 * i) + 1;
+                (w).element((i + 10000) as usize).write(__rhs);
             }
             i.prefix_inc();
         }

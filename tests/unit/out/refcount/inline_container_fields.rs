@@ -147,13 +147,15 @@ pub fn fill_1(mut s: Ptr<State>) {
         let mut i: i32 = 0;
         'loop_: while i < 3 {
             'for_body: {
-                field!({ ((*s.upgrade().deref()).elems).element(i as usize) }, id).write(i);
+                let __rhs = i;
+                field!({ ((*s.upgrade().deref()).elems).element(i as usize) }, id).write(__rhs);
+                let __rhs = 10 * i;
                 array_elem!(
                     { ((*s.upgrade().deref()).elems).element(i as usize) },
                     hist,
                     i
                 )
-                .write(10 * i);
+                .write(__rhs);
                 CxxVector::resize_value(
                     (field_ptr!(
                         { ((*s.upgrade().deref()).elems).element(i as usize) },
@@ -367,11 +369,10 @@ fn main_0() -> i32 {
             == 7
     );
     let mut p: Ptr<State> = t.as_pointer();
-    array_elem!({ ((*p.upgrade().deref()).elems).element(0_usize) }, hist, 3).write(
-        { index!(index!(field!(p, grid), 1), 1).read() } + {
-            elem!(field_ref!(p, arr).decay(), 1_usize).read()
-        },
-    );
+    let __rhs = { index!(index!(field!(p, grid), 1), 1).read() } + {
+        elem!(field_ref!(p, arr).decay(), 1_usize).read()
+    };
+    array_elem!({ ((*p.upgrade().deref()).elems).element(0_usize) }, hist, 3).write(__rhs);
     assert!((array_elem!({ ((*t.borrow()).elems).element(0_usize) }, hist, 3).read()) == 11);
     CxxVector::push_back(
         (field_ptr!(p, elems)).bind_lvalue(),

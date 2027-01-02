@@ -1553,15 +1553,15 @@ impl std_tuple_int_ref__std_basic_string_char__ref__const_std___cpp2rust_ignore_
                 .as_ptr() as *mut i32);
             {
                 match (
-                    ((__cpp2rust_element_27(LvalueRef::bind(&mut (*this).__elements.__base)))
+                    ((__cpp2rust_element_28(LvalueRef::bind(&mut (*other).__elements.__base)))
                         .as_ptr() as *mut Vec<libc::c_char>)
                         as *mut Vec<libc::c_char>,
-                    ((__cpp2rust_element_28(LvalueRef::bind(&mut (*other).__elements.__base)))
+                    ((__cpp2rust_element_27(LvalueRef::bind(&mut (*this).__elements.__base)))
                         .as_ptr() as *mut Vec<libc::c_char>)
                         as *mut Vec<libc::c_char>,
                 ) {
                     (__tmp_1, __tmp_2) => {
-                        (*__tmp_1) = std::mem::replace(&mut (*__tmp_2), vec![0]);
+                        (*__tmp_2) = std::mem::replace(&mut (*__tmp_1), vec![0]);
                     }
                 };
                 {

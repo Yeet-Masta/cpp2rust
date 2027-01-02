@@ -342,7 +342,11 @@ pub fn fft_5(
                         },
                     )
                 };
-                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((y ).clone()) ,   k as usize   , ) }   ).as_pointer() .write( Complex_ { re : yk . re , img : yk . img , } ) ;
+                let __rhs = Complex_ {
+                    re: yk.re,
+                    img: yk.img,
+                };
+                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((y ).clone()) ,   k as usize   , ) }   ).as_pointer() .write( __rhs ) ;
                 let mut yk_n2: Complex_ = {
                     Sum_3(
                         {
@@ -362,7 +366,11 @@ pub fn fft_5(
                         },
                     )
                 };
-                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((y ).clone()) ,   (   k + ( N / 2 )   ) as usize   , ) }   ).as_pointer() .write( Complex_ { re : yk_n2 . re , img : yk_n2 . img , } ) ;
+                let __rhs = Complex_ {
+                    re: yk_n2.re,
+                    img: yk_n2.img,
+                };
+                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind((y ).clone()) ,   (   k + ( N / 2 )   ) as usize   , ) }   ).as_pointer() .write( __rhs ) ;
             }
             k.postfix_inc();
         }
@@ -388,7 +396,11 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while i < N {
             'for_body: {
-                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(a .as_pointer() ) ,   i as usize   , ) }   ).as_pointer() .write( Complex_ { re : ( ( i as f64 ) + 1_f64 ) , img : 0_f64 , } ) ;
+                let __rhs = Complex_ {
+                    re: ((i as f64) + 1_f64),
+                    img: 0_f64,
+                };
+                (  { std_unique_ptr_Complexarrarr__std_default_delete_Complexarrarr__ :: operator_index ( LvalueRef::bind(a .as_pointer() ) ,   i as usize   , ) }   ).as_pointer() .write( __rhs ) ;
             }
             i.postfix_inc();
         }

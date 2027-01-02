@@ -1155,6 +1155,7 @@ impl std_variant_int__A__B__std_basic_string_char___double_ {
         let this = this.as_pointer();
         if (field!(field!(this, __base), __index).read() as u64) == 3_u64 {
             match (
+                { (value).clone() },
                 ({
                     __cpp2rust_alternative_60(LvalueRef::bind(field_ptr!(
                         field_ptr!(this, __base),
@@ -1162,11 +1163,10 @@ impl std_variant_int__A__B__std_basic_string_char___double_ {
                     )))
                 })
                 .as_pointer(),
-                { (value).clone() },
             ) {
-                (__tmp_0, mut __tmp_1) => {
-                    let __s = (__tmp_1).to_c_bytes();
-                    __tmp_0.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
+                (mut __tmp_0, __tmp_1) => {
+                    let __s = (__tmp_0).to_c_bytes();
+                    __tmp_1.with_mut(|__v: &mut Vec<i8>| __v.replace_chars(0, usize::MAX, &__s));
                 }
             };
         } else {
@@ -1194,6 +1194,7 @@ impl std_variant_int__A__B__std_basic_string_char___double_ {
         let this = this.as_pointer();
         let value = value.as_pointer();
         if (field!(field!(this, __base), __index).read() as u64) == 4_u64 {
+            let __rhs = value.read();
             ({
                 __cpp2rust_alternative_61(LvalueRef::bind(field_ptr!(
                     field_ptr!(this, __base),
@@ -1201,7 +1202,7 @@ impl std_variant_int__A__B__std_basic_string_char___double_ {
                 )))
             })
             .as_pointer()
-            .write(value.read());
+            .write(__rhs);
         } else {
             {
                 std_variant_int__A__B__std_basic_string_char___double_::emplace_12_4_double_0(
@@ -2087,22 +2088,22 @@ impl std_variant_int__A__B__std_basic_string_char___double_ {
             if (field!(field!(this, __base), __index).read() as u64) == 3_u64 {
                 match (
                     ({
-                        __cpp2rust_alternative_60(LvalueRef::bind(field_ptr!(
-                            field_ptr!(this, __base),
-                            __all
-                        )))
-                    })
-                    .as_pointer(),
-                    ({
                         __cpp2rust_alternative_66(LvalueRef::bind(field_ptr!(
                             field_ptr!(other, __base),
                             __all
                         )))
                     })
                     .const_cast(),
+                    ({
+                        __cpp2rust_alternative_60(LvalueRef::bind(field_ptr!(
+                            field_ptr!(this, __base),
+                            __all
+                        )))
+                    })
+                    .as_pointer(),
                 ) {
                     (__tmp_6, __tmp_7) => {
-                        __tmp_6.write({ (*__tmp_7.upgrade().deref()).clone() });
+                        __tmp_7.write({ (*__tmp_6.upgrade().deref()).clone() });
                     }
                 };
             } else {
@@ -2274,21 +2275,21 @@ impl std_variant_int__A__B__std_basic_string_char___double_ {
                 match (
                     ({
                         __cpp2rust_alternative_60(LvalueRef::bind(field_ptr!(
-                            field_ptr!(this, __base),
+                            field_ptr!(other, __base),
                             __all
                         )))
                     })
                     .as_pointer(),
                     ({
                         __cpp2rust_alternative_60(LvalueRef::bind(field_ptr!(
-                            field_ptr!(other, __base),
+                            field_ptr!(this, __base),
                             __all
                         )))
                     })
                     .as_pointer(),
                 ) {
                     (__tmp_8, __tmp_9) => {
-                        __tmp_8.write(__tmp_9.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+                        __tmp_9.write(__tmp_8.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
                     }
                 };
             } else {

@@ -180,8 +180,10 @@ pub fn producer_16(mut p: AnyPtr) -> AnyPtr {
                         m_1.with(|v| v.as_pointer()),
                     );
                 }
+                let __rhs = i;
                 (*queue_6.with(Value::clone).borrow_mut())
-                    [((*tail_8.with(Value::clone).borrow_mut()).postfix_inc() % 4) as usize] = i;
+                    [((*tail_8.with(Value::clone).borrow_mut()).postfix_inc() % 4) as usize] =
+                    __rhs;
                 libcc2rs::c_pthread_cond_broadcast(c_2.with(|v| v.as_pointer()));
                 libcc2rs::c_pthread_mutex_unlock(m_1.with(|v| v.as_pointer()));
             }

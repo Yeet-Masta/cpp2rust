@@ -1299,42 +1299,46 @@ unsafe fn main_0() -> i32 {
             g,
             Gen_std_basic_string_char__std_char_traits_char___std_allocator_char___,
             |g| {
-                temporary!(__tmp_32: [ Vec<libc::c_char> ; 2] = ZeroInitialization::zero_init());
+                temporary!(__tmp_33: [ Vec<libc::c_char> ; 2] = ZeroInitialization::zero_init());
+                temporary!(__tmp_32: CxxInitializerList<Vec<libc::c_char>> = ZeroInitialization::zero_init());
                 temporary!(__tmp_31: CxxVector<Vec<libc::c_char>> = ZeroInitialization::zero_init());
-                temporary!(__tmp_33: Tr = ZeroInitialization::zero_init());
+                temporary!(__tmp_34: Tr = ZeroInitialization::zero_init());
                 {
                     temporary!(
                         __tmp_31,
                         Constructor::construct(
                             &raw mut __tmp_31,
-                            ((&mut (CxxInitializerList::new(
-                                temporary!(
-                                    __tmp_32 = [
-                                        std::slice::from_raw_parts(
-                                            c"a".as_ptr(),
-                                            (0..)
-                                                .take_while(|&i| *(c"a".as_ptr()).add(i) != 0)
-                                                .count()
-                                                + 1
-                                        )
-                                        .to_vec(),
-                                        std::slice::from_raw_parts(
-                                            c"b".as_ptr(),
-                                            (0..)
-                                                .take_while(|&i| *(c"b".as_ptr()).add(i) != 0)
-                                                .count()
-                                                + 1
-                                        )
-                                        .to_vec(),
-                                    ]
-                                ) as *const Vec<libc::c_char>,
-                                2
-                            )))
-                                .bind_parameter_object(),)
+                            ((temporary!(
+                                __tmp_32 = CxxInitializerList::new(
+                                    temporary!(
+                                        __tmp_33 = [
+                                            std::slice::from_raw_parts(
+                                                c"a".as_ptr(),
+                                                (0..)
+                                                    .take_while(|&i| *(c"a".as_ptr()).add(i) != 0)
+                                                    .count()
+                                                    + 1
+                                            )
+                                            .to_vec(),
+                                            std::slice::from_raw_parts(
+                                                c"b".as_ptr(),
+                                                (0..)
+                                                    .take_while(|&i| *(c"b".as_ptr()).add(i) != 0)
+                                                    .count()
+                                                    + 1
+                                            )
+                                            .to_vec(),
+                                        ]
+                                    )
+                                        as *const Vec<libc::c_char>,
+                                    2
+                                )
+                            ))
+                            .bind_parameter_object(),)
                         )
                     );
                     temporary!(
-                        __tmp_33 = Tr {
+                        __tmp_34 = Tr {
                             n: std::slice::from_raw_parts(
                                 c"param".as_ptr(),
                                 (0..)
@@ -1348,7 +1352,7 @@ unsafe fn main_0() -> i32 {
                     words_3(
                         g,
                         ParameterObject::bind(&mut __tmp_31),
-                        ParameterObject::bind(&mut __tmp_33),
+                        ParameterObject::bind(&mut __tmp_34),
                     )
                 }
             }
@@ -1381,42 +1385,46 @@ unsafe fn main_0() -> i32 {
             g,
             Gen_std_basic_string_char__std_char_traits_char___std_allocator_char___,
             |g| {
-                temporary!(__tmp_35: [ Vec<libc::c_char> ; 2] = ZeroInitialization::zero_init());
-                temporary!(__tmp_34: CxxVector<Vec<libc::c_char>> = ZeroInitialization::zero_init());
-                temporary!(__tmp_36: Tr = ZeroInitialization::zero_init());
+                temporary!(__tmp_37: [ Vec<libc::c_char> ; 2] = ZeroInitialization::zero_init());
+                temporary!(__tmp_36: CxxInitializerList<Vec<libc::c_char>> = ZeroInitialization::zero_init());
+                temporary!(__tmp_35: CxxVector<Vec<libc::c_char>> = ZeroInitialization::zero_init());
+                temporary!(__tmp_38: Tr = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_34,
+                        __tmp_35,
                         Constructor::construct(
-                            &raw mut __tmp_34,
-                            ((&mut (CxxInitializerList::new(
-                                temporary!(
-                                    __tmp_35 = [
-                                        std::slice::from_raw_parts(
-                                            c"c".as_ptr(),
-                                            (0..)
-                                                .take_while(|&i| *(c"c".as_ptr()).add(i) != 0)
-                                                .count()
-                                                + 1
-                                        )
-                                        .to_vec(),
-                                        std::slice::from_raw_parts(
-                                            c"d".as_ptr(),
-                                            (0..)
-                                                .take_while(|&i| *(c"d".as_ptr()).add(i) != 0)
-                                                .count()
-                                                + 1
-                                        )
-                                        .to_vec(),
-                                    ]
-                                ) as *const Vec<libc::c_char>,
-                                2
-                            )))
-                                .bind_parameter_object(),)
+                            &raw mut __tmp_35,
+                            ((temporary!(
+                                __tmp_36 = CxxInitializerList::new(
+                                    temporary!(
+                                        __tmp_37 = [
+                                            std::slice::from_raw_parts(
+                                                c"c".as_ptr(),
+                                                (0..)
+                                                    .take_while(|&i| *(c"c".as_ptr()).add(i) != 0)
+                                                    .count()
+                                                    + 1
+                                            )
+                                            .to_vec(),
+                                            std::slice::from_raw_parts(
+                                                c"d".as_ptr(),
+                                                (0..)
+                                                    .take_while(|&i| *(c"d".as_ptr()).add(i) != 0)
+                                                    .count()
+                                                    + 1
+                                            )
+                                            .to_vec(),
+                                        ]
+                                    )
+                                        as *const Vec<libc::c_char>,
+                                    2
+                                )
+                            ))
+                            .bind_parameter_object(),)
                         )
                     );
                     temporary!(
-                        __tmp_36 = Tr {
+                        __tmp_38 = Tr {
                             n: std::slice::from_raw_parts(
                                 c"q".as_ptr(),
                                 (0..).take_while(|&i| *(c"q".as_ptr()).add(i) != 0).count() + 1
@@ -1426,8 +1434,8 @@ unsafe fn main_0() -> i32 {
                     );
                     words_3(
                         g,
-                        ParameterObject::bind(&mut __tmp_34),
-                        ParameterObject::bind(&mut __tmp_36),
+                        ParameterObject::bind(&mut __tmp_35),
+                        ParameterObject::bind(&mut __tmp_38),
                     )
                 }
             }
