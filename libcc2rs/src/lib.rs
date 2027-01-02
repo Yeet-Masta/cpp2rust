@@ -37,10 +37,10 @@ pub mod math;
 
 mod thread;
 pub use thread::{
-    Lazy, LazyStatic, LazyThreadLocal, SharedStatic, ThreadStatic, end_if_cancelled, exit_thread,
-    get_lazy, notify_threads, register_thread_destructor, register_thread_handler, run_thread,
-    run_thread_destructors, set_thread_id, spawn_context, spawn_thread, thread_id, wait_until,
-    without_turn, yield_turn,
+    LargeStatic, Lazy, LazyStatic, LazyThreadLocal, SharedStatic, ThreadStatic, end_if_cancelled,
+    exit_thread, get_lazy, notify_threads, register_thread_destructor, register_thread_handler,
+    run_thread, run_thread_destructors, set_thread_id, spawn_context, spawn_thread, thread_id,
+    wait_until, without_turn, yield_turn,
 };
 
 mod table;

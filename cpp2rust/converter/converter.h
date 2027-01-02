@@ -272,7 +272,7 @@ public:
   // The statement that initializes a static local variable when its declaration
   // is passed, unless it can as well be initialized when it is used.
   virtual void ConvertStaticLocalInit(clang::VarDecl *decl);
-  bool HasStaticGuard(const clang::VarDecl *decl);
+  bool HasStaticGuard(const clang::VarDecl *decl) const;
   void ConvertStaticGuard(const clang::VarDecl *decl);
 
   // The value of a static variable, and its type.
@@ -302,12 +302,17 @@ public:
 
   // The type that constructs a static object when it is used first. decl is
   // null for a temporary.
-  static std::string_view GetLazyStaticType(const clang::VarDecl *decl);
+  std::string_view GetLazyStaticType(const clang::VarDecl *decl) const;
+
+  // Whether the object is initialized in memory that is allocated for it, as it
+  // is too large for the stack.
+  bool IsLargeStatic(const clang::VarDecl *decl) const;
+  void InitializeLargeStatic(clang::VarDecl *decl);
 
   // A mutable reference to the object.
   // Whether an initializer of a static variable is evaluated in the storage of
   // the variable, instead of one that is moved to it.
-  static bool ConstructsStaticInPlace(const clang::VarDecl *decl);
+  bool ConstructsStaticInPlace(const clang::VarDecl *decl) const;
 
   // The type of a static variable, and its initializer in such a place.
   virtual std::string StaticPlaceType(clang::QualType type);
@@ -687,8 +692,8 @@ public:
 
   void EmitDestroyGuard(std::string_view name, std::string_view guard,
                         const std::string &destroy);
-  bool EmitElementsGuard(clang::QualType element_type,
-                         const std::string &first);
+  bool EmitElementsGuard(clang::QualType element_type, const std::string &first,
+                         const std::string &element = "");
   virtual std::string DestroyElement(std::string_view first,
                                      std::string_view index) const;
 
@@ -1294,6 +1299,11 @@ public:
   void EmitUnionConstructorInit(const clang::CXXConstructorDecl *decl);
   virtual void ConvertArrayInitList(clang::InitListExpr *expr);
   bool IsBroadcastArrayInitList(clang::InitListExpr *expr);
+  bool HasManyImplicitElements(clang::InitListExpr *expr);
+  std::string GetElementOfList(clang::InitListExpr *expr);
+
+  // Objects of this many bytes aren't made on the stack.
+  static constexpr int64_t kLargeObject = 1 << 20;
   bool VisitOpaqueValueExpr(clang::OpaqueValueExpr *expr);
 
   bool VisitCoawaitExpr(clang::CoawaitExpr *expr);
@@ -1327,10 +1337,15 @@ public:
   // The new and delete expressions that UsesOwnAllocation is true for.
   bool ConvertOwnNew(clang::CXXNewExpr *expr);
 
+  bool ConvertNewOfArrays(clang::CXXNewExpr *expr);
   bool ConvertNewOfList(clang::CXXNewExpr *expr);
 
   void InitializeElements(clang::Expr *init, clang::QualType element,
-                          int64_t elements_per_object);
+                          int64_t elements_per_object,
+                          clang::QualType rows = clang::QualType());
+  virtual std::string GetElementOfRows(std::string_view rows,
+                                       clang::QualType row,
+                                       std::string_view index);
   bool ConvertOwnDelete(clang::CXXDeleteExpr *expr);
   std::string ConvertOwnDeletion(clang::QualType type,
                                  clang::FunctionDecl *function);

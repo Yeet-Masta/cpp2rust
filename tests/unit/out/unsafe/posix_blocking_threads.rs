@@ -26,7 +26,7 @@ pub static mut fds_0: libcc2rs::LazyStatic<[i32; 2]> =
 pub unsafe fn write_later_1(mut arg: *mut ::libc::c_void) -> *mut ::libc::c_void {
     libc::usleep(20000_u32);
     libc::write(
-        (*libcc2rs::LazyStatic::get(&raw mut fds_0))[(1) as usize],
+        (*libcc2rs::get_lazy(&raw mut fds_0))[(1) as usize],
         (arg).cast_const(),
         libc::strlen(arg as *const libc::c_char),
     );
@@ -34,7 +34,7 @@ pub unsafe fn write_later_1(mut arg: *mut ::libc::c_void) -> *mut ::libc::c_void
 }
 pub unsafe fn with_writer_2(mut f: Option<unsafe fn()>, mut text: *const libc::c_char) {
     let mut t: u64 = 0_u64;
-    libc::pipe((*libcc2rs::LazyStatic::get(&raw mut fds_0)).as_mut_ptr());
+    libc::pipe((*libcc2rs::get_lazy(&raw mut fds_0)).as_mut_ptr());
     libcc2rs::c_pthread_create_unsafe(
         &mut t as *mut u64,
         std::ptr::null(),
@@ -43,13 +43,13 @@ pub unsafe fn with_writer_2(mut f: Option<unsafe fn()>, mut text: *const libc::c
     );
     (f).unwrap()();
     libc::pthread_join(t, std::ptr::null_mut());
-    libc::close((*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize]);
-    libc::close((*libcc2rs::LazyStatic::get(&raw mut fds_0))[(1) as usize]);
+    libc::close((*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize]);
+    libc::close((*libcc2rs::get_lazy(&raw mut fds_0))[(1) as usize]);
 }
 pub unsafe fn use_read_3() {
     let mut b: [libc::c_char; 16] = [0 as libc::c_char; 16];
     let mut n: isize = libc::read(
-        (*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize],
+        (*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize],
         b.as_mut_ptr() as *mut ::libc::c_void,
         ::std::mem::size_of::<[libc::c_char; 16]>(),
     );
@@ -62,7 +62,7 @@ pub unsafe fn use_read_3() {
 pub unsafe fn use_poll_4() {
     let mut p: ::libc::pollfd = {
         let mut __record: ::libc::pollfd = std::mem::zeroed();
-        __record.fd = (*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize];
+        __record.fd = (*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize];
         __record.events = 1_i16;
         __record
     };
@@ -77,7 +77,7 @@ pub unsafe fn use_select_5() {
     let mut s: ::libc::fd_set = std::mem::zeroed::<::libc::fd_set>();
     libc::FD_ZERO(&mut s as *mut ::libc::fd_set);
     libc::FD_SET(
-        (*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize],
+        (*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize],
         &mut s as *mut ::libc::fd_set,
     );
     let mut t: ::libc::timeval = {
@@ -86,7 +86,7 @@ pub unsafe fn use_select_5() {
         __record
     };
     let mut n: i32 = libc::select(
-        ((*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize]) + (1),
+        ((*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize]) + (1),
         &mut s as *mut ::libc::fd_set,
         std::ptr::null_mut(),
         std::ptr::null_mut(),
@@ -96,7 +96,7 @@ pub unsafe fn use_select_5() {
         (c"select %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         n,
         ((libc::FD_ISSET(
-            (*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize],
+            (*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize],
             (&raw mut s as *mut ::libc::fd_set).cast_const(),
         ) as i32)
             != (0)) as i32,
@@ -107,27 +107,27 @@ pub unsafe fn use_epoll_6() {
     let mut ev: epoll_event = epoll_event {
         events: (1_u32),
         data: epoll_data {
-            fd: (*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize],
+            fd: (*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize],
         },
     };
     let mut out: epoll_event = <epoll_event>::default();
     epoll_ctl_foreign(
         e,
         1,
-        (*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize],
+        (*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize],
         &mut ev as *mut epoll_event,
     );
     let mut n: i32 = epoll_wait_foreign(e, &mut out as *mut epoll_event, 1, 5000);
     libc::printf(
         (c"epoll %d %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         n,
-        ((out.data.fd) == ((*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize])) as i32,
+        ((out.data.fd) == ((*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize])) as i32,
     );
     libc::close(e);
 }
 pub unsafe fn use_stream_7() {
     let mut f: *mut ::libc::FILE = libc::fdopen(
-        libc::dup((*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize]),
+        libc::dup((*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize]),
         (c"r".as_ptr().cast_mut()).cast_const(),
     );
     let mut b: [libc::c_char; 16] = [0 as libc::c_char; 16];
@@ -160,7 +160,7 @@ pub unsafe fn use_readv_8() {
         },
     ];
     let mut n: isize = libc::readv(
-        (*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize] as i32,
+        (*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize] as i32,
         (v.as_mut_ptr()).cast_const() as *const ::libc::iovec,
         2 as i32,
     );
@@ -262,7 +262,7 @@ pub unsafe fn read_all_12(mut arg: *mut ::libc::c_void) -> *mut ::libc::c_void {
     let mut n: isize = 0_isize;
     'loop_: while ({
         n = libc::read(
-            (*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize],
+            (*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize],
             (*libcc2rs::LazyStatic::get(&raw mut b_13)).as_mut_ptr() as *mut ::libc::c_void,
             ::std::mem::size_of::<[libc::c_char; 4096]>(),
         );
@@ -279,7 +279,7 @@ static mut b_13: libcc2rs::LazyStatic<[libc::c_char; 4096]> =
 pub unsafe fn big_write_14() {
     let mut t: u64 = 0_u64;
     let mut total: i64 = 0_i64;
-    libc::pipe((*libcc2rs::LazyStatic::get(&raw mut fds_0)).as_mut_ptr());
+    libc::pipe((*libcc2rs::get_lazy(&raw mut fds_0)).as_mut_ptr());
     libcc2rs::c_pthread_create_unsafe(
         &mut t as *mut u64,
         std::ptr::null(),
@@ -288,18 +288,18 @@ pub unsafe fn big_write_14() {
     );
     let mut big: *mut libc::c_char = c_calloc(1_usize, 1000000_usize) as *mut libc::c_char;
     let mut n: isize = libc::write(
-        (*libcc2rs::LazyStatic::get(&raw mut fds_0))[(1) as usize],
+        (*libcc2rs::get_lazy(&raw mut fds_0))[(1) as usize],
         big as *const ::libc::c_void,
         1000000_usize,
     );
-    libc::close((*libcc2rs::LazyStatic::get(&raw mut fds_0))[(1) as usize]);
+    libc::close((*libcc2rs::get_lazy(&raw mut fds_0))[(1) as usize]);
     libc::pthread_join(t, std::ptr::null_mut());
     libc::printf(
         (c"write %zd %ld\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         n,
         total,
     );
-    libc::close((*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize]);
+    libc::close((*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize]);
     c_free(big as *mut ::libc::c_void);
 }
 pub unsafe fn tell_child_15(mut arg: *mut ::libc::c_void) -> *mut ::libc::c_void {
@@ -312,12 +312,12 @@ pub unsafe fn tell_child_15(mut arg: *mut ::libc::c_void) -> *mut ::libc::c_void
     return 0 as *mut ::libc::c_void;
 }
 pub unsafe fn wait_child_16() {
-    libc::pipe((*libcc2rs::LazyStatic::get(&raw mut fds_0)).as_mut_ptr());
+    libc::pipe((*libcc2rs::get_lazy(&raw mut fds_0)).as_mut_ptr());
     let mut p: i32 = fork_foreign();
     if (p) == (0) {
         let mut c: libc::c_char = 0 as libc::c_char;
         libc::read(
-            (*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize],
+            (*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize],
             (&mut c as *mut libc::c_char) as *mut ::libc::c_void,
             1_usize,
         );
@@ -328,7 +328,7 @@ pub unsafe fn wait_child_16() {
         &mut t as *mut u64,
         std::ptr::null(),
         Some(tell_child_15 as unsafe fn(*mut ::libc::c_void) -> *mut ::libc::c_void),
-        (&mut (*libcc2rs::LazyStatic::get(&raw mut fds_0))[(1) as usize] as *mut i32)
+        (&mut (*libcc2rs::get_lazy(&raw mut fds_0))[(1) as usize] as *mut i32)
             as *mut ::libc::c_void,
     );
     let mut status: i32 = 0_i32;
@@ -338,8 +338,8 @@ pub unsafe fn wait_child_16() {
         (c"child %d\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         ((status) & (65280)) >> (8),
     );
-    libc::close((*libcc2rs::LazyStatic::get(&raw mut fds_0))[(0) as usize]);
-    libc::close((*libcc2rs::LazyStatic::get(&raw mut fds_0))[(1) as usize]);
+    libc::close((*libcc2rs::get_lazy(&raw mut fds_0))[(0) as usize]);
+    libc::close((*libcc2rs::get_lazy(&raw mut fds_0))[(1) as usize]);
 }
 pub fn main() {
     unsafe {
@@ -382,6 +382,6 @@ unsafe fn main_0() -> i32 {
 ::libcc2rs::foreign_function_unsafe!(epoll_wait_foreign = epoll_wait(a0: i32 , a1: *mut epoll_event , a2: i32 , a3: i32 , ) -> i32 );
 ::libcc2rs::foreign_function_unsafe!(fork_foreign = fork() -> i32 );
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut fds_0);
+    libcc2rs::get_lazy(&raw mut fds_0);
     libcc2rs::LazyStatic::get(&raw mut port_9);
 }

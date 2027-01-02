@@ -67,7 +67,7 @@ pub static mut order_2: libcc2rs::LazyStatic<[i32; 8]> =
     libcc2rs::LazyStatic::new(|| unsafe { [0_i32; 8] });
 pub static mut used_3: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 0_i32 });
 pub unsafe fn add_4(mut p: *mut ::libc::c_void) {
-    (*libcc2rs::LazyStatic::get(&raw mut order_2))
+    (*libcc2rs::get_lazy(&raw mut order_2))
         [((*libcc2rs::LazyStatic::get(&raw mut used_3)).postfix_inc()) as usize] = *(p as *mut i32);
 }
 pub static mut one_5: libcc2rs::LazyStatic<i32> = libcc2rs::LazyStatic::new(|| unsafe { 1 });
@@ -109,7 +109,7 @@ pub unsafe fn reader_9(mut arg: *mut ::libc::c_void) -> *mut ::libc::c_void {
             };
             libcc2rs::cancellable(|| unsafe {
                 libc::read(
-                    (*libcc2rs::LazyStatic::get(&raw mut fds_8))[(0) as usize],
+                    (*libcc2rs::get_lazy(&raw mut fds_8))[(0) as usize],
                     (&mut c as *mut libc::c_char) as *mut ::libc::c_void,
                     1_usize,
                 )
@@ -256,7 +256,7 @@ pub unsafe fn show_18(mut name: *const libc::c_char, mut result: *mut ::libc::c_
             'for_body: {
                 libc::printf(
                     (c" %d".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
-                    (*libcc2rs::LazyStatic::get(&raw mut order_2))[(i) as usize],
+                    (*libcc2rs::get_lazy(&raw mut order_2))[(i) as usize],
                 );
             }
             i.prefix_inc();
@@ -291,7 +291,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut t: u64 = 0_u64;
     let mut r: *mut ::libc::c_void = std::ptr::null_mut();
-    libc::pipe((*libcc2rs::LazyStatic::get(&raw mut fds_8)).as_mut_ptr());
+    libc::pipe((*libcc2rs::get_lazy(&raw mut fds_8)).as_mut_ptr());
     libcc2rs::c_pthread_create_unsafe(
         &mut t as *mut u64,
         std::ptr::null(),
@@ -387,12 +387,12 @@ unsafe fn main_0() -> i32 {
 }
 ::libcc2rs::foreign_function_unsafe!(pthread_kill_foreign = pthread_kill(a0: u64 , a1: i32 , ) -> i32 );
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut order_2);
+    libcc2rs::get_lazy(&raw mut order_2);
     libcc2rs::LazyStatic::get(&raw mut used_3);
     libcc2rs::LazyStatic::get(&raw mut one_5);
     libcc2rs::LazyStatic::get(&raw mut two_6);
     libcc2rs::LazyStatic::get(&raw mut three_7);
-    libcc2rs::LazyStatic::get(&raw mut fds_8);
+    libcc2rs::get_lazy(&raw mut fds_8);
     libcc2rs::LazyStatic::get(&raw mut m_11);
     libcc2rs::LazyStatic::get(&raw mut cv_12);
     libcc2rs::LazyStatic::get(&raw mut waiting_13);

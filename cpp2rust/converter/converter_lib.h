@@ -55,6 +55,7 @@ bool IsGlobalVar(const clang::VarDecl *decl);
 // translated, such as std::integral_constant<int, 1>::value. It is declared if
 // the program refers to it.
 bool IsLibraryConstant(const clang::VarDecl *decl);
+const clang::APValue *GetLibraryConstantValue(const clang::VarDecl *decl);
 
 bool IsGlobalVar(const clang::Expr *expr);
 

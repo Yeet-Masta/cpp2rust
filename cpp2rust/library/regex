@@ -1830,8 +1830,9 @@ public:
   int compare(const string_type &s) const { return str().compare(s); }
   int compare(const value_type *s) const { return str().compare(s); }
 
-  void swap(sub_match &other) noexcept(is_nothrow_move_constructible_v<It> &&
-                                       is_nothrow_move_assignable_v<It>) {
+  void
+  swap(sub_match &other) noexcept(is_nothrow_move_constructible<It>::value &&
+                                  is_nothrow_move_assignable<It>::value) {
     std::swap(first, other.first);
     std::swap(second, other.second);
     std::swap(matched, other.matched);

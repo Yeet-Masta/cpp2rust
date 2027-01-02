@@ -586,9 +586,7 @@ impl Arena {
             let __p = ({ Arena::raw_(LvalueRef::bind(this.clone()), 240usize, 4usize) })
                 .reinterpret_cast::<i32>()
                 .to_array(60);
-            (__p.clone()).write(Box::<[i32]>::from(std::array::from_fn::<_, 60, _>(|_| {
-                0_i32
-            })));
+            (__p.clone()).write((0..60).map(|_| 0_i32).collect());
             __p
         };
         {}

@@ -17423,9 +17423,8 @@ impl Machine {
                                 break 'switch;
                             }
                             __v if __v == Op_call => {
-                                let args: Value<Box<[f64]>> = Rc::new(RefCell::new(
-                                    Box::<[f64]>::from(std::array::from_fn::<_, 8, _>(|_| 0_f64)),
-                                ));
+                                let args: Value<Box<[f64]>> =
+                                    Rc::new(RefCell::new((0..8).map(|_| 0_f64).collect()));
                                 {
                                     let mut i: i32 =
                                         field!(anon_197::target(field_ptr!(ip, anon_197)), argc)

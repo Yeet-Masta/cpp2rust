@@ -124,12 +124,11 @@ pub unsafe fn producer_16(mut p: *mut ::libc::c_void) -> *mut ::libc::c_void {
                             as *mut ::libc::pthread_mutex_t,
                     );
                 }
-                (*libcc2rs::LazyStatic::get(&raw mut queue_6))[(((*libcc2rs::LazyStatic::get(
+                (*libcc2rs::get_lazy(&raw mut queue_6))[(((*libcc2rs::LazyStatic::get(
                     &raw mut tail_8,
                 ))
                 .postfix_inc())
-                    % (4))
-                    as usize] = i;
+                    % (4)) as usize] = i;
                 libc::pthread_cond_broadcast(
                     &raw mut (*libcc2rs::LazyStatic::get(&raw mut c_2))
                         as *mut ::libc::pthread_cond_t,
@@ -168,7 +167,7 @@ pub unsafe fn consumer_17(mut p: *mut ::libc::c_void) -> *mut ::libc::c_void {
                             as *mut ::libc::pthread_mutex_t,
                     );
                 }
-                sum += (*libcc2rs::LazyStatic::get(&raw mut queue_6))
+                sum += (*libcc2rs::get_lazy(&raw mut queue_6))
                     [(((*libcc2rs::LazyStatic::get(&raw mut head_7)).postfix_inc()) % (4)) as usize]
                     as i64;
                 libc::pthread_cond_broadcast(
@@ -373,7 +372,7 @@ pub unsafe fn __cpp2rust_init_globals() {
     libcc2rs::LazyStatic::get(&raw mut once_3);
     libcc2rs::LazyStatic::get(&raw mut key_4);
     libcc2rs::LazyStatic::get(&raw mut rw_5);
-    libcc2rs::LazyStatic::get(&raw mut queue_6);
+    libcc2rs::get_lazy(&raw mut queue_6);
     libcc2rs::LazyStatic::get(&raw mut head_7);
     libcc2rs::LazyStatic::get(&raw mut tail_8);
     libcc2rs::LazyStatic::get(&raw mut done_9);

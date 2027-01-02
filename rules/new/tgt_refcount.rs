@@ -24,7 +24,7 @@ fn f5<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
 }
 
 fn f6(a0: usize, a1: usize) -> AnyPtr {
-    libcc2rs::c_malloc(a0)
+    libcc2rs::c_aligned_alloc(a1, a0)
 }
 
 fn f7(a0: AnyPtr, a1: usize) {
@@ -32,7 +32,7 @@ fn f7(a0: AnyPtr, a1: usize) {
 }
 
 fn f8(a0: usize, a1: usize) -> AnyPtr {
-    libcc2rs::c_malloc(a0)
+    libcc2rs::c_aligned_alloc(a1, a0)
 }
 
 fn f9(a0: AnyPtr, a1: usize) {
@@ -76,11 +76,11 @@ fn f19(a0: AnyPtr, a1: usize, a2: usize) {
 }
 
 fn f20(a0: usize, a1: usize, a2: &u8) -> AnyPtr {
-    libcc2rs::c_malloc(a0)
+    libcc2rs::c_aligned_alloc(a1, a0)
 }
 
 fn f21(a0: usize, a1: usize, a2: &u8) -> AnyPtr {
-    libcc2rs::c_malloc(a0)
+    libcc2rs::c_aligned_alloc(a1, a0)
 }
 
 fn f22(a0: AnyPtr, a1: &u8) {

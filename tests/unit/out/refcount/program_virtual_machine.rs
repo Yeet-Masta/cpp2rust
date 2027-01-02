@@ -16332,9 +16332,7 @@ impl Vm {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, calls_)));
             }
         });
-        field!(this, mem_).write(Box::<[i64]>::from(std::array::from_fn::<_, 8, _>(|_| {
-            0_i64
-        })));
+        field!(this, mem_).write((0..8).map(|_| 0_i64).collect());
         field!(this, out_).write((o).clone());
         field!(this, pc_).write(0_usize);
         field!(this, run_).write(true);
@@ -16960,13 +16958,7 @@ thread_local!(
             ({
                 (FnPtr::<fn(Ptr<Box<[u32]>>)>::new(|__return: Ptr<Box<[u32]>>| {
                     let a: Value<Box<[u32]>> =
-                        Rc::new(RefCell::new(Box::<[u32]>::from(std::array::from_fn::<
-                            _,
-                            256,
-                            _,
-                        >(
-                            |_| 0_u32
-                        ))));
+                        Rc::new(RefCell::new((0..256).map(|_| 0_u32).collect()));
                     {
                         let mut i: u32 = 0_u32;
                         'loop_: while i < 256_u32 {

@@ -131,6 +131,15 @@ bool UsesOwnAllocation(const clang::CXXDeleteExpr *expr) {
                            expr->isGlobalDelete()));
 }
 
+clang::Expr *GetRequestedAlignment(const clang::CXXNewExpr *expr) {
+  auto *function = expr->getOperatorNew();
+  return function && function->isReplaceableGlobalAllocationFunction() &&
+                 expr->getNumPlacementArgs() != 0 &&
+                 expr->getPlacementArg(0)->getType()->isAlignValT()
+             ? const_cast<clang::Expr *>(expr->getPlacementArg(0))
+             : nullptr;
+}
+
 clang::FunctionDecl *ResolveAllocationFunction(clang::FunctionDecl *function) {
   if (!function->isReplaceableGlobalAllocationFunction()) {
     return function;

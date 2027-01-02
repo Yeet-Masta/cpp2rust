@@ -5541,11 +5541,7 @@ fn main_0() -> i32 {
         std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::constructor_1()
     );
     object!(cm, std_map_std_basic_string_char__std_char_traits_char___std_allocator_char____int__std_less_std_basic_string_char__std_char_traits_char___std_allocator_char_____std_allocator_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int___::constructor_1());
-    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from(std::array::from_fn::<
-        _,
-        2,
-        _,
-    >(|_| 0_i32))));
+    let a: Value<Box<[i32]>> = Rc::new(RefCell::new((0..2).map(|_| 0_i32).collect()));
     object!(um, std_unordered_map_int__int__std_hash_int___std_equal_to_int___std_allocator_std_pair_const_int__int___::constructor_1());
     {
         expect_80(

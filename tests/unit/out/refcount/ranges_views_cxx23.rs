@@ -6636,9 +6636,7 @@ impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator
     ) {
         let first_ = first_.as_pointer();
         let last_ = last_.as_pointer();
-        field!(this, _M_current).write(Box::<[RandomAccessIterator<i32>]>::from(
-            std::array::from_fn::<_, 2, _>(|_| RandomAccessIterator::default()),
-        ));
+        field!(this, _M_current).write((0..2).map(|_| RandomAccessIterator::default()).collect());
         {
             let __begin1: Value<Ptr<RandomAccessIterator<i32>>> = Rc::new(RefCell::new({
                 array_begin_190(LvalueRef::bind(field_ref!(this, _M_current).as_pointer()))
@@ -6680,9 +6678,7 @@ impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator
     ) {
         let first_ = first_.as_pointer();
         let last_ = last_.as_pointer();
-        field!(this, _M_current).write(Box::<[RandomAccessIterator<i32>]>::from(
-            std::array::from_fn::<_, 2, _>(|_| RandomAccessIterator::default()),
-        ));
+        field!(this, _M_current).write((0..2).map(|_| RandomAccessIterator::default()).collect());
         {
             {
                 let mut i_: usize = 0_usize;
@@ -6722,9 +6718,7 @@ impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator
         panic!("ub: non-void function does not return a value")
     }
     pub fn constructor_3(this: Ptr<Self>) {
-        field!(this, _M_current).write(Box::<[RandomAccessIterator<i32>]>::from(
-            std::array::from_fn::<_, 2, _>(|_| RandomAccessIterator::default()),
-        ));
+        field!(this, _M_current).write((0..2).map(|_| RandomAccessIterator::default()).collect());
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> std_tuple_int_ref__int_ref_ {
         let this = this.const_cast();
@@ -6820,9 +6814,7 @@ impl std_ranges_adjacent_view_std_ranges_ref_view_std_vector_int____2___Iterator
         panic!("ub: non-void function does not return a value")
     }
     pub fn constructor_3(this: Ptr<Self>) {
-        field!(this, _M_current).write(Box::<[RandomAccessIterator<i32>]>::from(
-            std::array::from_fn::<_, 2, _>(|_| RandomAccessIterator::default()),
-        ));
+        field!(this, _M_current).write((0..2).map(|_| RandomAccessIterator::default()).collect());
     }
     pub fn operator_deref(this: LvalueRef<Const<Self>>) -> std_tuple_int_ref__int_ref_ {
         let this = this.const_cast();

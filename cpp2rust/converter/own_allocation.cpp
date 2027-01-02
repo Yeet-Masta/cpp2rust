@@ -128,13 +128,20 @@ static clang::Expr *GetElementInit(clang::ASTContext &ctx, clang::Expr *init,
 
 // Initializes the __n objects, each of some elements, that __first points to.
 void Converter::InitializeElements(clang::Expr *init, clang::QualType element,
-                                   int64_t elements_per_object) {
+                                   int64_t elements_per_object,
+                                   clang::QualType rows) {
   auto *each = GetElementInit(ctx_, init, element);
-  bool guarded = EmitElementsGuard(element, "__first.clone()");
+  auto get_element = [&](std::string_view index) {
+    return rows.isNull()
+               ? std::format("__first.clone().offset({} as isize)", index)
+               : GetElementOfRows("__arrays", rows, index);
+  };
+  bool guarded = EmitElementsGuard(
+      element, rows.isNull() ? "__first.clone()" : "__arrays.clone()",
+      rows.isNull() ? std::string() : GetElementOfRows("__first", rows, "__i"));
   auto build = [&](clang::Expr *value, std::string_view index) {
     PushBrace element_block(*this);
-    StrCat(
-        std::format("let __p = __first.clone().offset({} as isize);", index));
+    StrCat(std::format("let __p = {};", get_element(index)));
     ConvertFullExpression([&] {
       BuildOrWriteIntoStorage(element, value, GetReturnSlotReceiver("__p"));
     });
@@ -155,8 +162,51 @@ void Converter::InitializeElements(clang::Expr *init, clang::QualType element,
   build(each, "__i");
 }
 
+// The elements of the array are arrays of objects with constructors.
+bool Converter::ConvertNewOfArrays(clang::CXXNewExpr *expr) {
+  auto type = expr->getAllocatedType().getUnqualifiedType();
+  auto *init = expr->getInitializer();
+  auto length = expr->getArraySize();
+  if (!expr->isArray() || !type->isArrayType() || !length || !*length ||
+      !init || expr->isTypeDependent()) {
+    return false;
+  }
+  auto element = ctx_.getBaseElementType(type).getUnqualifiedType();
+  auto *record = element->getAsCXXRecordDecl();
+  auto *construct =
+      clang::dyn_cast<clang::CXXConstructExpr>(init->IgnoreImplicit());
+  if (!record || !IsUserDefinedDecl(record) || !construct ||
+      construct->getConstructor()->isTrivial()) {
+    return false;
+  }
+  PushBrace block(*this);
+  StrCat(std::format("let __n = ({}) as usize;", ToString(*length)),
+         std::format("let __arrays = {};", AllocateElements(type)));
+  InitializeElements(
+      init, element,
+      ctx_.getConstantArrayElementCount(ctx_.getAsConstantArrayType(type)),
+      type);
+  StrCat("__arrays");
+  MarkFresh();
+  return true;
+}
+
+// The element with the index among all of those in the arrays of type `row`
+// that `rows` points to.
+std::string Converter::GetElementOfRows(std::string_view rows,
+                                        clang::QualType row,
+                                        std::string_view index) {
+  return std::format(
+      "{}.cast::<{}>().add({})", rows,
+      GetUnboxedTypeAsString(ctx_.getBaseElementType(row).getUnqualifiedType()),
+      index);
+}
+
 // The array may have more elements than the list.
 bool Converter::ConvertNewOfList(clang::CXXNewExpr *expr) {
+  if (ConvertNewOfArrays(expr)) {
+    return true;
+  }
   auto *list = clang::dyn_cast_or_null<clang::InitListExpr>(
       expr->isArray() ? GetNewInitializer(ctx_, expr) : nullptr);
   auto length = expr->getArraySize();
@@ -193,7 +243,9 @@ std::string Converter::AllocateElements(clang::QualType type) {
 }
 
 bool Converter::ConvertOwnNew(clang::CXXNewExpr *expr) {
-  if (!UsesOwnAllocation(expr)) {
+  // A Box is aligned as its type is.
+  if (!UsesOwnAllocation(expr) &&
+      !(EmitsReprCForRecords() && GetRequestedAlignment(expr))) {
     return false;
   }
   auto type = expr->getAllocatedType().getUnqualifiedType();
@@ -217,8 +269,15 @@ bool Converter::ConvertOwnNew(clang::CXXNewExpr *expr) {
             ? ToString(*count)
             : std::to_string(ctx_.getAsConstantArrayType(init->getType())
                                  ->getZExtSize())));
-    args.first = cookie ? std::format("(__n * {} + {})", size, cookie)
-                        : std::format("(__n * {})", size);
+    // As many bytes as no function can allocate if it overflows.
+    bool constant = !count || !*count || (*count)->isEvaluatable(ctx_);
+    args.first =
+        constant
+            ? std::format("(__n * {}{})", size,
+                          cookie ? std::format(" + {}", cookie) : "")
+            : std::format("__n.saturating_mul({}){}", size,
+                          cookie ? std::format(".saturating_add({})", cookie)
+                                 : "");
   }
   std::vector<clang::Expr *> placement(expr->placement_arguments().begin(),
                                        expr->placement_arguments().end());

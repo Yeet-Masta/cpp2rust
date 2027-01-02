@@ -103,9 +103,7 @@ impl State {
                 .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
                 .collect::<Box<[Box<[i32]>]>>(),
         );
-        field!(this, arr).write(Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| {
-            0_i32
-        })));
+        field!(this, arr).write((0..3).map(|_| 0_i32).collect());
         CxxVector::construct(field_ptr!(this, elems), ());
         CxxVector::construct(field_ptr!(this, rows), ());
     }
@@ -261,9 +259,7 @@ fn main_0() -> i32 {
                 .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
                 .collect::<Box<[Box<[i32]>]>>(),
         );
-        (field_ptr!(s.clone(), arr)).write(Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(
-            |_| 0_i32,
-        )));
+        (field_ptr!(s.clone(), arr)).write((0..3).map(|_| 0_i32).collect());
         CxxVector::construct(field_ptr!(s.clone(), elems), ());
         CxxVector::construct(field_ptr!(s.clone(), rows), ());
     });
@@ -422,9 +418,7 @@ fn main_0() -> i32 {
                 .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
                 .collect::<Box<[Box<[i32]>]>>(),
         );
-        (field_ptr!(assigned.clone(), arr)).write(Box::<[i32]>::from(
-            std::array::from_fn::<_, 3, _>(|_| 0_i32),
-        ));
+        (field_ptr!(assigned.clone(), arr)).write((0..3).map(|_| 0_i32).collect());
         CxxVector::construct(field_ptr!(assigned.clone(), elems), ());
         CxxVector::construct(field_ptr!(assigned.clone(), rows), ());
     });
@@ -449,14 +443,9 @@ fn main_0() -> i32 {
         ((elem!(field_ref!(assigned.as_pointer(), arr).decay(), 1_usize).read()) == 7)
             && ((elem!(field_ref!(moved.as_pointer(), arr).decay(), 1_usize).read()) == 7)
     );
-    let ca: Value<Box<[Counted]>> =
-        Rc::new(RefCell::new(Box::<[Counted]>::from(std::array::from_fn::<
-            _,
-            3,
-            _,
-        >(|_| {
-            <Counted>::default_constructed()
-        }))));
+    let ca: Value<Box<[Counted]>> = Rc::new(RefCell::new(
+        (0..3).map(|_| <Counted>::default_constructed()).collect(),
+    ));
     (*ca.borrow_mut())[1_usize].v = 5;
     object!(cb, Box<[Counted]>, |cb| {
         (cb.clone()).write((0..3).map(|_| ZeroInitialization::zero_init()).collect());
@@ -515,9 +504,9 @@ fn main_0() -> i32 {
             && (copies_2.with(|rc| *rc.borrow()) == 3)
             && (copy_assigns_4.with(|rc| *rc.borrow()) == 3)
     );
-    let va: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(Box::<[CxxVector<i32>]>::from(
-        std::array::from_fn::<_, 2, _>(|_| CxxVector::zero_init()),
-    )));
+    let va: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
+        (0..2).map(|_| CxxVector::zero_init()).collect(),
+    ));
     let _dtor_va = DestroyGuard::new(&va);
     CxxVector::push_back((va.decay().offset(0_usize)).bind_lvalue(), 1);
     object!(vb, Box<[CxxVector<i32>]>, |vb| {
@@ -530,9 +519,9 @@ fn main_0() -> i32 {
     assert!({
         (((*vb.borrow())[0_usize]).size() == 1_usize) && (((*va.borrow())[0_usize]).empty())
     });
-    let vc: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(Box::<[CxxVector<i32>]>::from(
-        std::array::from_fn::<_, 2, _>(|_| CxxVector::zero_init()),
-    )));
+    let vc: Value<Box<[CxxVector<i32>]>> = Rc::new(RefCell::new(
+        (0..2).map(|_| CxxVector::zero_init()).collect(),
+    ));
     let _dtor_vc = DestroyGuard::new(&vc);
     {
         for __i in 0..2 {

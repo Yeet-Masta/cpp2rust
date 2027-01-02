@@ -45,7 +45,11 @@ fn main_0() -> i32 {
         let __n = (n as usize) as usize;
         let __first = Ptr::alloc_array(
             (0..__n)
-                .map(|_| <Box<[i32]> as ZeroInitialization>::zero_init())
+                .map(|_| {
+                    (0..2_usize)
+                        .map(|_| <i32 as ZeroInitialization>::zero_init())
+                        .collect::<Box<[_]>>()
+                })
                 .collect::<Box<[Box<[i32]>]>>(),
         );
         assert!(__n >= 2);

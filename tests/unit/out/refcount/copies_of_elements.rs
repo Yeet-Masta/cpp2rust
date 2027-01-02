@@ -4564,9 +4564,7 @@ fn main_0() -> i32 {
                                 __tmp_58 = Rc::new(RefCell::new(Box::<[i32]>::from([1, 2,])))
                             );
                             temporary!(
-                                __tmp_59 = Rc::new(RefCell::new(Box::<[i32]>::from(
-                                    std::array::from_fn::<_, 2, _>(|_| { 0_i32 })
-                                )))
+                                __tmp_59 = Rc::new(RefCell::new((0..2).map(|_| 0_i32).collect()))
                             );
                             copies_63(
                                 ParameterObject::bind(__tmp_58.as_pointer()),

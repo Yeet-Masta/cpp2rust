@@ -112,7 +112,12 @@ float _Complex f50(float _Complex a0) { return cexpf(a0); }
 
 long double _Complex f51(long double _Complex a0) { return cexpl(a0); }
 
+// Not std::clog, if the program has a using directive for std.
+#ifdef __cplusplus
+double _Complex f52(double _Complex a0) { return ::clog(a0); }
+#else
 double _Complex f52(double _Complex a0) { return clog(a0); }
+#endif
 
 float _Complex f53(float _Complex a0) { return clogf(a0); }
 

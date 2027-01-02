@@ -518,6 +518,44 @@ impl<T> LazyStatic<T> {
     }
 }
 
+/// Like LazyStatic, for an object that is too large for the stack. It is
+/// initialized in memory that was allocated for it, whose bytes are zeros.
+pub struct LargeStatic<T> {
+    init: unsafe fn(*mut T),
+    once: Once,
+    object: *mut T,
+}
+
+impl<T> LargeStatic<T> {
+    pub const fn new(init: unsafe fn(*mut T)) -> Self {
+        LargeStatic {
+            init,
+            once: Once::new(),
+            object: std::ptr::null_mut(),
+        }
+    }
+
+    /// # Safety
+    ///
+    /// See [`LazyStatic::get`].
+    #[allow(clippy::mut_from_ref)]
+    pub unsafe fn get<'a>(this: *mut Self) -> &'a mut T {
+        unsafe {
+            let once = &(*this).once;
+            once.call_once(|| {
+                let layout = std::alloc::Layout::new::<T>();
+                let object = std::alloc::alloc_zeroed(layout).cast::<T>();
+                if object.is_null() {
+                    std::alloc::handle_alloc_error(layout);
+                }
+                ((*this).init)(object);
+                (&raw mut (*this).object).write(object);
+            });
+            &mut *(*this).object
+        }
+    }
+}
+
 /// The types of static objects that are constructed when they are used first.
 pub trait Lazy {
     type Object;
@@ -529,6 +567,14 @@ pub trait Lazy {
 }
 
 impl<T> Lazy for LazyStatic<T> {
+    type Object = T;
+
+    unsafe fn get_object<'a>(this: *mut Self) -> &'a mut T {
+        unsafe { Self::get(this) }
+    }
+}
+
+impl<T> Lazy for LargeStatic<T> {
     type Object = T;
 
     unsafe fn get_object<'a>(this: *mut Self) -> &'a mut T {

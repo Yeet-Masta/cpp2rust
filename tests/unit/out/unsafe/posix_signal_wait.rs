@@ -171,7 +171,7 @@ pub unsafe fn __cpp2rust_handle_info_5(
         fd,
         value,
     );
-    ((*libcc2rs::LazyStatic::get(&raw mut __cpp2rust_actions_3))[(sig) as usize]).unwrap()(
+    ((*libcc2rs::get_lazy(&raw mut __cpp2rust_actions_3))[(sig) as usize]).unwrap()(
         sig,
         &mut info as *mut siginfo_t_struct,
         std::ptr::null_mut(),
@@ -308,11 +308,11 @@ pub unsafe fn sigaction_13(
     let mut handler: Option<unsafe fn(i32)> = None;
     let mut previous: Option<unsafe fn(i32, *mut siginfo_t_struct, *mut ::libc::c_void)> = None;
     if ((sig) > (0)) && ((sig) < (65)) {
-        previous = (*libcc2rs::LazyStatic::get(&raw mut __cpp2rust_actions_3))[(sig) as usize];
+        previous = (*libcc2rs::get_lazy(&raw mut __cpp2rust_actions_3))[(sig) as usize];
     }
     if (!(act).is_null()) && ((((*act).sa_flags) & (4)) != 0) {
         if ((sig) > (0)) && ((sig) < (65)) {
-            (*libcc2rs::LazyStatic::get(&raw mut __cpp2rust_actions_3))[(sig) as usize] =
+            (*libcc2rs::get_lazy(&raw mut __cpp2rust_actions_3))[(sig) as usize] =
                 (*act).__sigaction_handler.sa_sigaction;
         }
         libcc2rs::set_siginfo_handler_unsafe(Some(
@@ -958,7 +958,7 @@ unsafe fn main_0() -> i32 {
 ::libcc2rs::foreign_function_unsafe!(__libc_current_sigrtmin_foreign = __libc_current_sigrtmin() -> i32 );
 ::libcc2rs::foreign_function_unsafe!(fork_foreign = fork() -> i32 );
 pub unsafe fn __cpp2rust_init_globals() {
-    libcc2rs::LazyStatic::get(&raw mut __cpp2rust_actions_3);
+    libcc2rs::get_lazy(&raw mut __cpp2rust_actions_3);
     libcc2rs::LazyStatic::get(&raw mut count_17);
     libcc2rs::LazyStatic::get(&raw mut object_19);
     libcc2rs::LazyStatic::get(&raw mut m_27);

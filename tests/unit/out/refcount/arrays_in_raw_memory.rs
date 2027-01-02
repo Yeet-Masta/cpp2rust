@@ -27,9 +27,7 @@ fn main_0() -> i32 {
     let mut m: AnyPtr = libcc2rs::c_malloc(4096_usize);
     let mut a: Ptr<Box<[i32]>> = {
         let __p = (m).reinterpret_cast::<i32>().to_array(6);
-        (__p.clone()).write(Box::<[i32]>::from(std::array::from_fn::<_, 6, _>(|_| {
-            0_i32
-        })));
+        (__p.clone()).write((0..6).map(|_| 0_i32).collect());
         __p
     };
     elem!((a).decay(), 5_usize).write(5);

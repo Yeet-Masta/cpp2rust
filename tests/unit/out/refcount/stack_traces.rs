@@ -799,7 +799,7 @@ impl std_pmr___cpp2rust_new_delete_resource {
     fn do_allocate(this: LvalueRef<Self>, mut bytes: usize, mut alignment: usize) -> AnyPtr {
         let this = this.as_pointer();
         if alignment > (16_u64 as usize) {
-            return libcc2rs::c_malloc(bytes);
+            return libcc2rs::c_aligned_alloc((alignment) as usize, bytes);
         }
         return { throwing_operator_New_5(bytes) };
     }

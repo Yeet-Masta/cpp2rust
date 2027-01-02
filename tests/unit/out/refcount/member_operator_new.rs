@@ -1054,7 +1054,7 @@ pub struct Wide {
 impl Wide {
     pub fn operator_new(mut n: usize, mut a: usize) -> AnyPtr {
         printf!(b"wide %zu %zu\n", n, a as usize);
-        return libcc2rs::c_malloc(n);
+        return libcc2rs::c_aligned_alloc(a, n);
     }
     pub fn operator_delete(mut p: AnyPtr, mut a: usize) {
         let _noexcept = ::libcc2rs::NoExcept::new();

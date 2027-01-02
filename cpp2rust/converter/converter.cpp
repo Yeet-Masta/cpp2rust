@@ -174,7 +174,7 @@ void Converter::DeclareRecordTraits(const clang::CXXRecordDecl *decl) {
 
 std::string Converter::ForceGlobalInit(const clang::VarDecl *decl) {
   auto name = GetNamedDeclAsString(decl);
-  return UsesThreads()
+  return UsesThreads() || IsLargeStatic(decl)
              ? GetLazyStatic(name, decl) + ";"
              : std::format("std::cell::LazyCell::force(&*&raw const {});",
                            name);
@@ -274,7 +274,7 @@ std::string Converter::ConvertSelfReferentialInit(clang::VarDecl *decl) {
   return body;
 }
 
-bool Converter::HasStaticGuard(const clang::VarDecl *decl) {
+bool Converter::HasStaticGuard(const clang::VarDecl *decl) const {
   auto *init = decl->getInit();
   return init && !HasConstantEvaluatedInit(ctx_, decl) &&
          (self_referential_statics_.contains(decl) || UsesFunctionState(init) ||
@@ -354,13 +354,131 @@ void Converter::ConvertStaticLocalInit(clang::VarDecl *decl) {
                      body, IsThreadLocal(decl) ? ")" : ""));
 }
 
-std::string_view Converter::GetLazyStaticType(const clang::VarDecl *decl) {
+std::string_view
+Converter::GetLazyStaticType(const clang::VarDecl *decl) const {
   if (IsThreadLocal(decl)) {
     return "libcc2rs::LazyThreadLocal";
+  }
+  if (decl && IsLargeStatic(decl)) {
+    return "libcc2rs::LargeStatic";
   }
   return UsesThreads() || (decl && IsConstantTable(decl))
              ? "libcc2rs::LazyStatic"
              : "std::cell::LazyCell";
+}
+
+// The functions that make and return such an object would need more than the
+// stack has. The files that declare it only know its type.
+bool Converter::IsLargeStatic(const clang::VarDecl *decl) const {
+  auto type = decl->getType();
+  auto *record = type->getAsRecordDecl();
+  return EmitsReprCForRecords() && IsGlobalVar(decl) && !IsThreadLocal(decl) &&
+         !type->isReferenceType() && !type->isIncompleteType() &&
+         !type->isDependentType() &&
+         (type->isConstantArrayType() || GetStdArray(type) ||
+          (record && IsUserDefinedDecl(record))) &&
+         ctx_.getTypeSizeInChars(type).getQuantity() >= kLargeObject &&
+         !IsConstantTable(decl) && !HasFlexibleInit(decl) &&
+         !(decl->isStaticLocal() && HasStaticGuard(decl));
+}
+
+// The type of the elements of an array that aren't arrays.
+static clang::QualType GetInnermostElement(const clang::ASTContext &ctx,
+                                           clang::QualType type) {
+  type = ctx.getBaseElementType(type).getUnqualifiedType();
+  auto array = GetStdArray(type);
+  return array ? GetInnermostElement(ctx, array->first) : type;
+}
+
+// Whether the bytes of a zero-initialized object of the type are zeros.
+static bool IsZeroedMemory(const clang::ASTContext &ctx, clang::QualType type) {
+  type = GetInnermostElement(ctx, type);
+  if (type->isArithmeticType() || type->isEnumeralType() ||
+      type->isAnyPointerType()) {
+    return true;
+  }
+  auto *record = type->getAsRecordDecl();
+  if (!record || !IsUserDefinedDecl(record)) {
+    return false;
+  }
+  auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(record);
+  return (!cxx || (!cxx->isLambda() && !cxx->isDynamicClass() &&
+                   llvm::all_of(cxx->bases(),
+                                [&](const auto &base) {
+                                  return IsZeroedMemory(ctx, base.getType());
+                                }))) &&
+         llvm::all_of(record->fields(), [&](const auto *field) {
+           return IsZeroedMemory(ctx, field->getType());
+         });
+}
+
+// Initializes the zeroed memory of a large static object, which __p points to.
+void Converter::InitializeLargeStatic(clang::VarDecl *decl) {
+  auto type = decl->getType().getUnqualifiedType();
+  auto *init = is_undefined_ ? nullptr : decl->getInit();
+  auto *construct = clang::dyn_cast_or_null<clang::CXXConstructExpr>(
+      init ? init->IgnoreImplicit() : nullptr);
+  auto element = GetInnermostElement(ctx_, type);
+  bool is_later = stores_global_later_;
+  bool is_zeroed = IsZeroedMemory(ctx_, type);
+  bool is_default = is_later || !init ||
+                    clang::isa<clang::ImplicitValueInitExpr>(init) ||
+                    (construct && construct->getNumArgs() == 0 &&
+                     (construct->getConstructor()->isTrivial() ||
+                      (GetStdArray(type) && !element->isRecordType())));
+  if (is_default && is_zeroed) {
+    return;
+  }
+  auto fill = [&](const std::string &value) {
+    StrCat(std::format("let __first = __p.cast::<{0}>(); for __i in 0..{1} {{ "
+                       "__first.add(__i).write({2}); }}",
+                       GetUnboxedTypeAsString(element),
+                       ctx_.getTypeSizeInChars(type).getQuantity() /
+                           ctx_.getTypeSizeInChars(element).getQuantity(),
+                       value));
+  };
+  auto zero = std::format("<{} as ZeroInitialization>::zero_init()",
+                          GetUnboxedTypeAsString(element));
+  bool is_array = type->isArrayType() || GetStdArray(type);
+  if (is_array && (is_later || is_undefined_)) {
+    fill(zero);
+    return;
+  }
+  ScopedValue constant(constant_evaluated_,
+                       init && HasConstantEvaluatedInit(ctx_, decl));
+  if (construct && BuildsInStorage(construct)) {
+    if (is_array && !is_zeroed) {
+      fill(zero);
+    } else if (!is_zeroed) {
+      StrCat(std::format("__p.write({});", zero));
+    }
+    if (type->isArrayType()) {
+      ConvertArrayConstructIntoStorage(construct, type, "__p");
+    } else {
+      ConvertInFullExpression([&] { ConvertIntoStorage(construct, "__p"); });
+    }
+    StrCat(token::kSemiColon);
+    return;
+  }
+  if (auto *list =
+          init ? clang::dyn_cast<clang::InitListExpr>(init->IgnoreImplicit())
+               : nullptr;
+      list && !is_later && !list->isTransparent() && !type->isUnionType() &&
+      !GetStdArray(type)) {
+    if (is_array && !is_zeroed) {
+      fill(zero);
+    }
+    ConvertInFullExpression([&] { ConvertInitListIntoStorage(list, "__p"); });
+    StrCat(token::kSemiColon);
+    return;
+  }
+  if (is_array && (!init || construct)) {
+    fill(GetDefaultAsString(element));
+    return;
+  }
+  StrCat("__p.write(");
+  ConvertVarDeclInitializer(decl);
+  StrCat(");");
 }
 
 std::string Converter::GetLazyStatic(std::string_view name,
@@ -370,10 +488,9 @@ std::string Converter::GetLazyStatic(std::string_view name,
                     !decl->getDefinition() && !IsThreadLocal(decl);
   auto type = GetLazyStaticType(decl);
   auto value =
-      type != "std::cell::LazyCell"
+      is_unknown ? std::format("libcc2rs::get_lazy(&raw mut {})", name)
+      : type != "std::cell::LazyCell"
           ? std::format("{}::get(&raw mut {})", type, name)
-      : is_unknown
-          ? std::format("libcc2rs::get_lazy(&raw mut {})", name)
           : std::format("std::cell::LazyCell::force_mut(&mut *&raw mut {})",
                         name);
   if (decl && HasFlexibleInit(decl)) {
@@ -419,8 +536,9 @@ std::string Converter::GetVarPlace(const clang::VarDecl *decl) {
          (GetStorageAlignment(decl) ? ".value" : "");
 }
 
-bool Converter::ConstructsStaticInPlace(const clang::VarDecl *decl) {
-  return IsGlobalVar(decl) && MayHoldOwnAddress(decl->getType());
+bool Converter::ConstructsStaticInPlace(const clang::VarDecl *decl) const {
+  return IsGlobalVar(decl) && MayHoldOwnAddress(decl->getType()) &&
+         !IsLargeStatic(decl);
 }
 
 std::string Converter::StaticPlaceType(clang::QualType type) {
@@ -2143,7 +2261,7 @@ bool Converter::ConvertVarDeclSkipInit(clang::VarDecl *decl) {
 
 void Converter::ConvertVarDeclInitializer(clang::VarDecl *decl) {
   if (IsLibraryConstant(decl)) {
-    const auto &value = *decl->evaluateValue();
+    const auto &value = *GetLibraryConstantValue(decl);
     auto type = decl->getType().getUnqualifiedType();
     clang::Expr *literal;
     if (type->isBooleanType()) {
@@ -2313,6 +2431,21 @@ void Converter::ConvertGlobalVarDecl(clang::VarDecl *decl) {
     StrCat(aligned ? "libcc2rs::Aligned::new(" : "");
     ConvertConstantTable(decl);
     StrCat(aligned ? ")" : "");
+    StrCat(token::kCloseParen, token::kSemiColon);
+    return;
+  }
+  if (LazyStaticInit() && IsLargeStatic(decl)) {
+    StrCat(GetLazyStaticType(decl), "::new(|__p|", keyword_unsafe_);
+    {
+      PushBrace push(*this);
+      StrCat(aligned ? "let __p = &raw mut (*__p).value;" : "");
+      InitializeLargeStatic(decl);
+      if (NeedsStaticDestructor(decl)) {
+        StrCat(std::format(
+            "libcc2rs::register_static_destructor(|| {});",
+            StaticDestructorCall(GetNamedDeclAsString(decl), decl)));
+      }
+    }
     StrCat(token::kCloseParen, token::kSemiColon);
     return;
   }
@@ -3370,13 +3503,18 @@ void Converter::EmitMemberGuards(const clang::CXXRecordDecl *decl) {
 // The elements of an array that are constructed are destroyed if the
 // constructor of another throws.
 bool Converter::EmitElementsGuard(clang::QualType element_type,
-                                  const std::string &first) {
+                                  const std::string &first,
+                                  const std::string &element) {
   if (!CatchesExceptions() || !TypeNeedsDestruction(element_type)) {
     return false;
   }
   StrCat(std::format("let mut _elements = ::libcc2rs::ElementsGuard::new({{ "
                      "let __first = {}; move |__i| {{ {} }} }});",
-                     first, DestroyElement("__first", "__i")));
+                     first,
+                     element.empty()
+                         ? DestroyElement("__first", "__i")
+                         : std::format("let __p = {}; {}", element,
+                                       DestroyElement("__p", "0"))));
   return true;
 }
 
@@ -8767,6 +8905,11 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
   std::string str;
   {
     Buffer buf(*this);
+    // The reference is made to what the member refers to.
+    std::optional<ScopedValue<std::optional<bool>>> no_autoref;
+    if (member->getType()->isReferenceType()) {
+      no_autoref.emplace(autoref_mut_, std::nullopt);
+    }
     Converter::ConvertMemberExpr(expr);
     str = std::move(buf).str();
   }
@@ -9685,7 +9828,46 @@ bool Converter::IsBroadcastArrayInitList(clang::InitListExpr *expr) {
          });
 }
 
+// Whether the list is too long to be written as the elements of an array, as
+// most of them aren't in the source.
+bool Converter::HasManyImplicitElements(clang::InitListExpr *expr) {
+  static constexpr uint64_t kManyElements = 1000;
+  auto *type = ctx_.getAsConstantArrayType(expr->getType());
+  return type && expr->hasArrayFiller() &&
+         type->getZExtSize() - expr->getNumInits() >= kManyElements &&
+         llvm::none_of(expr->inits(),
+                       [&](const clang::Expr *init) {
+                         return init->HasSideEffects(ctx_) ||
+                                !init->isConstantInitializer(ctx_, false);
+                       }) &&
+         !expr->getArrayFiller()->HasSideEffects(ctx_);
+}
+
+// The value of element __n of the array that a list initializes.
+std::string Converter::GetElementOfList(clang::InitListExpr *expr) {
+  Buffer buf(*this);
+  auto type = ctx_.getAsArrayType(expr->getType())->getElementType();
+  StrCat("match __n");
+  {
+    PushBrace arms(*this);
+    size_t index = 0;
+    for (auto *init : expr->inits()) {
+      StrCat(std::format("{} => ", index++));
+      ConvertVarInit(type, init);
+      StrCat(token::kComma);
+    }
+    StrCat("_ => ");
+    ConvertVarInit(type, expr->getArrayFiller());
+  }
+  return std::move(buf).str();
+}
+
 void Converter::ConvertArrayInitList(clang::InitListExpr *expr) {
+  if (!IsBroadcastArrayInitList(expr) && HasManyImplicitElements(expr)) {
+    StrCat(std::format("::std::array::from_fn::<_, {}, _>(|__n| {})",
+                       GetArraySize(expr->getType()), GetElementOfList(expr)));
+    return;
+  }
   PushBracket bracket(*this);
   auto element_type = ctx_.getAsArrayType(expr->getType())->getElementType();
   if (IsBroadcastArrayInitList(expr)) {
@@ -9820,10 +10002,19 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
       auto alloc_type_as_string = ToString(expr->getAllocatedType());
       auto default_alloc_type_as_string =
           GetDefaultAsString(expr->getAllocatedType());
+      auto type = expr->getAllocatedType();
+      bool is_large =
+          ctx_.getTypeSizeInChars(type).getQuantity() >= kLargeObject &&
+          IsZeroedMemory(ctx_, type);
       auto new_array_as_string =
-          std::format("Box::leak((0..{}).map(|_| {}).collect::<Box<[{}]>>())",
-                      array_size_as_string, default_alloc_type_as_string,
-                      alloc_type_as_string);
+          is_large
+              ? std::format("Box::leak(Box::<[{}]>::new_zeroed_slice(({}) as "
+                            "usize).assume_init())",
+                            alloc_type_as_string, array_size_as_string)
+              : std::format(
+                    "Box::leak((0..{}).map(|_| {}).collect::<Box<[{}]>>())",
+                    array_size_as_string, default_alloc_type_as_string,
+                    alloc_type_as_string);
       StrCat(new_array_as_string);
     }
     StrCat(destroyed ? ")" : ".as_mut_ptr()");
@@ -9837,7 +10028,6 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
                     ToString(ctx_.getPointerType(*pointee))));
   } else {
     // A large object can't be made on the stack, and then moved to the heap.
-    static constexpr int64_t kLargeObject = 1 << 20;
     auto *trivial = clang::dyn_cast_or_null<clang::CXXConstructExpr>(
         expr->getInitializer());
     if (EmitsReprCForRecords() &&
@@ -9906,13 +10096,18 @@ bool Converter::ConvertNewInStorage(clang::CXXNewExpr *expr) {
 }
 
 std::string Converter::CreateNewStorage(clang::CXXNewExpr *expr) {
-  auto type =
-      GetUnboxedTypeAsString(expr->getAllocatedType().getUnqualifiedType());
-  return std::format(
-      "let __p: *mut {} = {};", type,
-      IsPlacementNew(expr)
-          ? std::format("({}).cast()", ConvertRValue(expr->getPlacementArg(0)))
-          : std::format("Box::leak(Box::new(<{}>::zero_init()))", type));
+  auto allocated = expr->getAllocatedType();
+  auto type = GetUnboxedTypeAsString(allocated.getUnqualifiedType());
+  std::string place;
+  if (IsPlacementNew(expr)) {
+    place = std::format("({}).cast()", ConvertRValue(expr->getPlacementArg(0)));
+  } else if (ctx_.getTypeSizeInChars(allocated).getQuantity() >= kLargeObject &&
+             IsZeroedMemory(ctx_, allocated)) {
+    place = std::format("Box::into_raw(Box::<{}>::new_zeroed()).cast()", type);
+  } else {
+    place = std::format("Box::leak(Box::new(<{}>::zero_init()))", type);
+  }
+  return std::format("let __p: *mut {} = {};", type, place);
 }
 
 bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
@@ -10754,7 +10949,15 @@ bool Converter::VisitLambdaExpr(clang::LambdaExpr *expr) {
     PushBrace captures(*this);
     auto init = expr->capture_init_begin();
     for (auto field : decl->fields()) {
-      ConvertLambdaCapture(field, *init++);
+      auto *capture = *init++;
+      if (CatchesExceptions() && TypeNeedsDestruction(field->getType()) &&
+          std::any_of(init, expr->capture_init_end(),
+                      [&](const clang::Expr *later) {
+                        return sema_->canThrow(later) != clang::CT_Cannot;
+                      })) {
+        StrCat("#[guarded]");
+      }
+      ConvertLambdaCapture(field, capture);
     }
   }
   ForEachLambdaCallOperator(decl, [&](clang::CXXMethodDecl *call_operator) {
@@ -12744,7 +12947,12 @@ void Converter::ConvertDeref(clang::Expr *expr) {
   if (isAddrOf()) {
     Convert(expr);
   } else {
-    EmitDeref(ToString(expr), expr->getType()->getPointeeType());
+    std::string pointer;
+    {
+      ScopedValue no_autoref(autoref_mut_, std::nullopt);
+      pointer = ToString(expr);
+    }
+    EmitDeref(std::move(pointer), expr->getType()->getPointeeType());
   }
 }
 

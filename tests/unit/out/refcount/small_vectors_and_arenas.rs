@@ -512,8 +512,11 @@ impl SmallVec_Str__2_ {
     }
     fn grow(this: LvalueRef<Self>, mut cap: usize) {
         let this = this.as_pointer();
-        let mut p: Ptr<Str> = libcc2rs::c_malloc((cap as u64).wrapping_mul(8usize as u64) as usize)
-            .reinterpret_cast::<Str>();
+        let mut p: Ptr<Str> = libcc2rs::c_aligned_alloc(
+            (8usize) as usize,
+            (cap as u64).wrapping_mul(8usize as u64) as usize,
+        )
+        .reinterpret_cast::<Str>();
         {
             uninitialized_move_1(
                 { SmallVec_Str__2_::begin_15(LvalueRef::bind(this.clone())) },

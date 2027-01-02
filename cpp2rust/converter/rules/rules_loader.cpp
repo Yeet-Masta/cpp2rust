@@ -753,6 +753,16 @@ public:
               }
             }
           }
+          // A forwarded argument is an rvalue if its type isn't a reference, as
+          // for the packs of rules.
+          auto *params = callee->getPrimaryTemplate()->getTemplateParameters();
+          for (size_t i = params->hasParameterPack() ? params->size() - 1
+                                                     : types.size();
+               i < types.size(); ++i) {
+            if (!types[i]->isLValueReferenceType()) {
+              types[i] = ctx_.getRValueReferenceType(types[i]);
+            }
+          }
           types.front() =
               types.front().getNonReferenceType().getUnqualifiedType();
           InstantiateTrait(enclosing->getName(), types);

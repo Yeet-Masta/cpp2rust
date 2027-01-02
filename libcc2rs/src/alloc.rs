@@ -28,6 +28,14 @@ pub fn c_malloc(a0: usize) -> AnyPtr {
     }
 }
 
+/// Gives an object that was just allocated an address with the alignment.
+pub fn align_object<T: crate::ByteRepr>(align: usize, object: crate::Ptr<T>) -> crate::Ptr<T> {
+    if !object.is_null() {
+        crate::escape::align_address(&object.to_any(), align);
+    }
+    object
+}
+
 pub fn c_aligned_alloc(align: usize, size: usize) -> AnyPtr {
     if !align.is_power_of_two() {
         crate::cpp2rust_errno().write(libc::EINVAL);

@@ -7,7 +7,7 @@ refcount model translates function pointers as `FnPtr<T>`, where `T` is the Rust
 `fn` type of the target:
 
 ```rust
-pub struct FnPtr<T> { /* the function as first stored, and its current cast */ }
+pub struct FnPtr<T> { /* the function, or a pointer to a cast one or a lambda */ }
 
 impl<T> FnPtr<T> {
     pub fn null() -> Self;
@@ -21,13 +21,17 @@ impl<T> FnPtr<T> {
 
 A call through it is `fp.call(args)`. Calling a null pointer panics with `ub:`.
 
-`FnPtr` stores the function inline, together with its address, which is how
-pointers are compared; the `FnAddr` trait provides the address. Creating,
-copying, and calling a function pointer does not allocate. Rust has no way to
-write an impl for every `fn` arity at once, so `FnAddr` is implemented by a
-macro for `fn` types of zero to sixteen parameters. A function with more
-parameters cannot be wrapped in an `FnPtr`, and taking its address fails to
-compile with a missing `FnAddr` bound.
+An `FnPtr` has the size of a pointer, like a function pointer of C++ and a
+lambda with one captured reference. A program may store either in memory for
+which it compared their size with that of C++, as classes like `std::function`
+do with a small buffer. It is the address of the function itself, so creating,
+copying, and calling a function pointer does not allocate, or it points to a
+reference-counted `Shared`, whose address has the highest bit set. That has the
+address to compare pointers by and the lambda, or the function of another type
+that the pointer was cast from.
+
+Rust has no way to write an impl for every `fn` arity at once, so the traits are
+implemented by macros for `fn` types of up to 24 parameters.
 
 ```cpp
 typedef int (*int_fn)(int);

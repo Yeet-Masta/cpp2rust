@@ -156,7 +156,15 @@ bool IsLibraryConstant(const clang::VarDecl *decl) {
          decl->getType().isConstQualified() &&
          (decl->getType()->isIntegerType() ||
           decl->getType()->isRealFloatingType()) &&
-         !decl->getType()->isEnumeralType() && decl->evaluateValue();
+         !decl->getType()->isEnumeralType() && GetLibraryConstantValue(decl);
+}
+
+// Before C++17, the definition of a member isn't the declaration that has its
+// initializer.
+const clang::APValue *GetLibraryConstantValue(const clang::VarDecl *decl) {
+  const clang::VarDecl *initialized = nullptr;
+  return decl->getAnyInitializer(initialized) ? initialized->evaluateValue()
+                                              : nullptr;
 }
 
 const clang::ValueDecl *GetBuiltinDecl(const clang::Expr *expr) {

@@ -85,7 +85,9 @@ private:
         CollectCalls(child, calls);
       } else {
         for (auto *part : child->children()) {
-          if (part && clang::isa<clang::Expr>(part) && !IsBody(child, part)) {
+          // A condition may also declare a variable.
+          if (part && clang::isa<clang::Expr, clang::DeclStmt>(part) &&
+              !IsBody(child, part)) {
             CollectCalls(part, calls);
           }
         }
@@ -127,6 +129,9 @@ private:
     }
     if (auto *loop = clang::dyn_cast<clang::DoStmt>(stmt)) {
       return loop->getBody() == part;
+    }
+    if (auto *sw = clang::dyn_cast<clang::SwitchStmt>(stmt)) {
+      return sw->getBody() == part;
     }
     return !clang::isa<clang::Expr>(part);
   }

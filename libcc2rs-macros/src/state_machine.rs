@@ -188,7 +188,21 @@ impl GotoRewriter<'_> {
     }
 
     fn recurse_into_inner_goto_block(&mut self, mac: &mut syn::Macro) -> bool {
-        if mac.path.is_ident("switch") || mac.path.is_ident("goto_block") {
+        if mac.path.is_ident("goto_block") {
+            // The labels of the inner block hide the ones with the same names.
+            let mut map = self.map.clone();
+            for label in labels_of_goto_block(mac) {
+                map.remove(&label);
+            }
+            let mut inner = GotoRewriter {
+                map: &map,
+                state: self.state.clone(),
+                sm_label: self.sm_label.clone(),
+            };
+            visit_control_flow_macro(&mut inner, mac, true);
+            return true;
+        }
+        if mac.path.is_ident("switch") {
             visit_control_flow_macro(self, mac, true);
             return true;
         }
@@ -286,6 +300,21 @@ impl StateMachine for SwitchStateMachine {
 
         GotoStateMachine { names, arms }.emit()
     }
+}
+
+fn labels_of_goto_block(mac: &syn::Macro) -> Vec<String> {
+    let Ok(block) = syn::parse2::<syn::Block>(mac.tokens.clone()) else {
+        return Vec::new();
+    };
+    block
+        .stmts
+        .into_iter()
+        .filter_map(|stmt| match stmt {
+            Stmt::Expr(Expr::Block(arm), _) => arm.label,
+            _ => None,
+        })
+        .map(|label| label.name.ident.to_string())
+        .collect()
 }
 
 // Macro tokens are opaque to syn's normal traversal. A nested goto block is

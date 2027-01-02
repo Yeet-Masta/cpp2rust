@@ -17,6 +17,7 @@
 #include "converter/converter_lib.h"
 #include "converter/coroutines.h"
 #include "converter/destructors.h"
+#include "converter/embeds.h"
 #include "converter/evaluated_operands.h"
 #include "converter/exception_specifications.h"
 #include "converter/exceptions.h"
@@ -61,6 +62,7 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
     llvm::report_fatal_error(
         "the translation unit and its loaded rules do not compile");
   }
+  ExpandEmbeds(ctx);
   UnrollExpansionStatements(ctx);
   NameTemplateObjects(ctx);
   EvaluateConstantObjects(ctx);
@@ -100,6 +102,7 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
 }
 
 void HierarchyConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
+  ExpandEmbeds(ctx);
   UnrollExpansionStatements(ctx);
   CollectAllocationFunctions(ctx);
   CollectHierarchies(ctx);

@@ -24,11 +24,7 @@ thread_local!(
 );
 thread_local!(
     pub static global_array_3: Value<Box<[i32]>> =
-        Rc::new(RefCell::new(Box::<[i32]>::from(std::array::from_fn::<
-            _,
-            1,
-            _,
-        >(|_| 0_i32))));
+        Rc::new(RefCell::new((0..1).map(|_| 0_i32).collect()));
 );
 pub fn global_pick_4() -> LvalueRef<Box<[i32]>> {
     (*global_calls_2.with(Value::clone).borrow_mut()).prefix_inc();
@@ -67,11 +63,7 @@ fn main_0() -> i32 {
         size,
         global_calls_2.with(|rc| *rc.borrow())
     );
-    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from(std::array::from_fn::<
-        _,
-        1,
-        _,
-    >(|_| 0_i32))));
+    let a: Value<Box<[i32]>> = Rc::new(RefCell::new((0..1).map(|_| 0_i32).collect()));
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let mut n: usize =
         match (({ pick_1(LvalueRef::bind(a.as_pointer()), calls.as_pointer()) }).as_pointer(),) {

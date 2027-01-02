@@ -112,6 +112,7 @@ void array_swap(std::array<T, N> &self, std::array<T, N> &other) {
   }
 }
 
+#if __cplusplus >= 202002L
 // [array.creation]
 template <class T, size_t N, size_t... Is>
 std::array<typename std::remove_cv<T>::type, N>
@@ -133,3 +134,4 @@ std::array<typename std::remove_cv<T>::type, N> to_array(T (&&elements)[N]) {
   return cpp2rust_library::array_of_elements(std::move(elements),
                                              std::make_index_sequence<N>());
 }
+#endif

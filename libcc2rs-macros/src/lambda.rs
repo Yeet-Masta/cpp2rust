@@ -320,12 +320,68 @@ fn construct_capture(
     }}
 }
 
+// Makes the struct with the captures. The ones that are `guarded` are destroyed
+// if a later one throws.
+fn construct_lambda<T: quote::ToTokens>(
+    names: &[&Ident],
+    inits: &[T],
+    guarded: &[bool],
+    is_unsafe: bool,
+) -> proc_macro2::TokenStream {
+    if !guarded.contains(&true) {
+        return quote! { __Lambda { #(#names: #inits,)* } };
+    }
+    let locals: Vec<Ident> = names
+        .iter()
+        .map(|name| format_ident!("__capture_{name}"))
+        .collect();
+    let lets = names.iter().enumerate().map(|(i, _)| {
+        let (local, init) = (&locals[i], &inits[i]);
+        if !guarded[i] {
+            return quote! { let #local = #init; };
+        }
+        if is_unsafe {
+            return quote! {
+                let mut #local = #init;
+                let _unwind = ::libcc2rs::UnwindGuard::new({
+                    let __capture = &raw mut #local;
+                    move || {
+                        use ::libcc2rs::__capture::{
+                            DestroyNoneUnsafe as _, DestroyWithDtorUnsafe as _,
+                        };
+                        unsafe {
+                            (&&::libcc2rs::__capture::CaptureUnsafe(__capture)).destroy_capture();
+                        }
+                    }
+                });
+            };
+        }
+        quote! {
+            let #local = #init;
+            let _unwind = ::libcc2rs::UnwindGuard::new({
+                let __capture = ::std::clone::Clone::clone(&#local);
+                move || {
+                    use ::libcc2rs::__capture::{
+                        DestroyElems as _, DestroyNone as _, DestroyWithDtor as _,
+                    };
+                    (&&&::libcc2rs::__capture::Capture(&__capture)).destroy_capture();
+                }
+            });
+        }
+    });
+    quote! {{
+        #(#lets)*
+        __Lambda { #(#names: #locals,)* }
+    }}
+}
+
 fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenStream> {
     let mut names = Vec::new();
     let mut types = Vec::new();
     let mut inits = Vec::new();
     let mut copies = Vec::new();
     let mut moves = Vec::new();
+    let mut guarded = Vec::new();
     for stmt in &lambda.captures.stmts {
         let Stmt::Local(local) = stmt else {
             return Err(Error::new_spanned(stmt, "expected a `let` for a capture"));
@@ -342,6 +398,12 @@ fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenSt
         names.push(&name.ident);
         types.push(&pat.ty);
         inits.push(&init.expr);
+        guarded.push(
+            local
+                .attrs
+                .iter()
+                .any(|attr| attr.path().is_ident("guarded")),
+        );
         let (name, ty) = (&name.ident, &pat.ty);
         let copy = capture_constructor(local, "copy_constructor")?
             .map(|ctor| construct_capture(&ctor, name, ty, false, is_unsafe));
@@ -413,6 +475,7 @@ fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenSt
         sigs.push(quote! { fn(#(#param_types),*) #output });
         call_names.push((call_name, closure.inputs.len()));
     }
+    let copies = construct_lambda(&names, &copies, &guarded, is_unsafe);
     // The copy and move constructors of the lambda copy and move each
     // capture, and its destructor destroys them in reverse order, as chosen
     // from their types by the traits in libcc2rs::__capture.
@@ -434,7 +497,7 @@ fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenSt
                     CopyCloneUnsafe as _, CopyCtorUnsafe as _, CopyLambdaUnsafe as _, CopyNoneUnsafe as _,
                 };
                 unsafe {
-                    __Lambda { #(#names: #copies,)* }
+                    #copies
                 }
             },
             quote! {
@@ -460,7 +523,7 @@ fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenSt
                 use ::libcc2rs::__capture::{
                     CopyClone as _, CopyCtor as _, CopyLambda as _, CopyNone as _,
                 };
-                __Lambda { #(#names: #copies,)* }
+                #copies
             },
             quote! {
                 use ::libcc2rs::__capture::{MoveClone as _, MoveNone as _, MoveWithCtor as _};
@@ -489,7 +552,7 @@ fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenSt
             }
         }
     };
-    let lambda_init = quote! { __Lambda { #(#names: #inits,)* } };
+    let lambda_init = construct_lambda(&names, &inits, &guarded, is_unsafe);
 
     if !lambda.is_generic {
         let sig = &sigs[0];

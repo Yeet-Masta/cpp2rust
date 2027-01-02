@@ -3,6 +3,7 @@
 
 // The functions of <cmath> for operands of different types, or of integers, and
 // the special functions; see rules/algorithm/library.h.
+#include <bits/functexcept.h>
 #include <cmath>
 #include <limits>
 

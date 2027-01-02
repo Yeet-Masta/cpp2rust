@@ -29,6 +29,10 @@ bool HasOwnAllocation(clang::QualType type, bool is_array,
 bool UsesOwnAllocation(const clang::CXXNewExpr *expr);
 bool UsesOwnAllocation(const clang::CXXDeleteExpr *expr);
 
+// The std::align_val_t that the new expression gives to a function of the
+// library, or null.
+clang::Expr *GetRequestedAlignment(const clang::CXXNewExpr *expr);
+
 // The function that a call of a function of the library calls in the end, as
 // the default operator new[], e.g., calls operator new.
 clang::FunctionDecl *ResolveAllocationFunction(clang::FunctionDecl *function);

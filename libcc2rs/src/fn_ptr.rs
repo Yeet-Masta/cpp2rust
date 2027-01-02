@@ -6,6 +6,8 @@
 use std::any::{Any, TypeId};
 use std::cell::{RefCell, UnsafeCell};
 use std::collections::HashMap;
+use std::marker::PhantomData;
+use std::mem::ManuallyDrop;
 use std::rc::Rc;
 
 use crate::conversion::{
@@ -23,7 +25,6 @@ use crate::void::{AnyPtr, ErasedPtr};
 pub(crate) trait FnSig: Copy + 'static {
     type Args: FnPtrArgs;
     type Ret: FnPtrArg;
-    fn fn_addr(&self) -> usize;
     fn call_direct(self, args: Self::Args) -> Self::Ret;
 }
 
@@ -35,9 +36,6 @@ macro_rules! impl_fn_sig {
         impl<R: FnPtrArg $(, $a: FnPtrArg)*> FnSig for fn($($a,)*) -> R {
             type Args = ($($a,)*);
             type Ret = R;
-            #[inline]
-            fn fn_addr(&self) -> usize { *self as *const () as usize }
-
             #[inline]
             #[allow(non_snake_case)]
             fn call_direct(self, args: Self::Args) -> R {
@@ -69,9 +67,9 @@ trait Adapted: Any {
 
     fn destroy(&self) {}
 
-    // Whether this is an object, whose copies have their own captures.
-    fn is_closure(&self) -> bool {
-        false
+    // The address of the captures of an object, whose copies have their own.
+    fn closure_address(&self) -> Option<usize> {
+        None
     }
 
     fn specializations(&self) -> &[Rc<dyn Any>] {
@@ -88,8 +86,8 @@ impl<T: FnSig> Adapted for T {
 
 trait Lambda<T: FnSig> {
     fn call(&self, args: T::Args) -> T::Ret;
-    fn copy_from(&self) -> Box<dyn Lambda<T>>;
-    fn move_from(&self) -> Box<dyn Lambda<T>>;
+    fn copy_from(&self) -> Rc<dyn Lambda<T>>;
+    fn move_from(&self) -> Rc<dyn Lambda<T>>;
     fn destroy(&self);
 }
 
@@ -109,7 +107,12 @@ struct LambdaUnsafe<L, C> {
     destroy: fn(&mut L),
 }
 
-struct Closure<T: FnSig>(Box<dyn Lambda<T>>);
+// A lambda that is called through a pointer of another type.
+struct Closure<T: FnSig>(Rc<dyn Lambda<T>>);
+
+fn address_of<T: ?Sized>(object: &Rc<T>) -> usize {
+    Rc::as_ptr(object) as *const () as usize
+}
 
 impl<T: FnSig> Adapted for Closure<T> {
     fn call_adapted(&self, args: ArgList) -> ArgRepr {
@@ -129,84 +132,132 @@ impl<T: FnSig> Adapted for Closure<T> {
         self.0.destroy();
     }
 
-    fn is_closure(&self) -> bool {
-        true
+    fn closure_address(&self) -> Option<usize> {
+        Some(address_of(&self.0))
     }
 }
 
-pub struct FnPtr<T: FnSig> {
-    // Address of the function this pointer was created from. 0 for null,
-    // which is never the address of a function.
-    addr: usize,
-    // The function as directly callable through T: the fast path, taken
-    // whenever this pointer's type hasn't changed (or was cast back to a
-    // type it already had), with no conversion overhead at all.
-    current: Option<T>,
-    // The function this pointer was created from, kept type-erased (but
-    // still callable, through `Adapted`).
-    original: Option<Rc<dyn Adapted>>,
+// What a pointer refers to that isn't a function of its type.
+enum Target<T: FnSig> {
+    // An address that can only be compared.
+    Address,
+    Lambda(Rc<dyn Lambda<T>>),
+    // The function or the lambda of another type that this pointer was created
+    // from, kept type-erased (but still callable, through `Adapted`).
+    Adapted(Rc<dyn Adapted>),
 }
+
+struct Shared<T: FnSig> {
+    // Address of the function this pointer was created from.
+    addr: usize,
+    target: Target<T>,
+}
+
+// A pointer has the size of one of C++, and so does a lambda: programs store
+// them in memory for which they compare the sizes with that of C++. It is the
+// function itself, which is called without any overhead, or a `Shared` whose
+// address has the highest bit set, which no address of a function has.
+pub struct FnPtr<T: FnSig> {
+    repr: *const (),
+    shared: PhantomData<Rc<Shared<T>>>,
+}
+
+const SHARED: usize = 1 << (usize::BITS - 1);
 
 impl<T: FnSig> FnPtr<T> {
     #[inline]
     pub fn null() -> Self {
         FnPtr {
-            addr: 0,
-            current: None,
-            original: None,
+            repr: std::ptr::null(),
+            shared: PhantomData,
+        }
+    }
+
+    fn from_shared(addr: usize, target: Target<T>) -> Self {
+        let shared = Rc::into_raw(Rc::new(Shared { addr, target }));
+        FnPtr {
+            repr: shared.cast::<()>().map_addr(|addr| addr | SHARED),
+            shared: PhantomData,
+        }
+    }
+
+    #[inline]
+    fn shared_ptr(&self) -> Option<*const Shared<T>> {
+        (self.repr.addr() & SHARED != 0).then(|| self.repr.map_addr(|addr| addr & !SHARED).cast())
+    }
+
+    #[inline]
+    fn shared(&self) -> Option<&Shared<T>> {
+        // SAFETY: `repr` owns a reference to it.
+        self.shared_ptr().map(|shared| unsafe { &*shared })
+    }
+
+    // The function, if it has the type of the pointer.
+    #[inline]
+    fn function(&self) -> Option<T> {
+        if self.repr.is_null() || self.shared_ptr().is_some() {
+            return None;
+        }
+        // SAFETY: `new` stored a T.
+        Some(unsafe { std::mem::transmute_copy::<*const (), T>(&self.repr) })
+    }
+
+    fn lambda(&self) -> Option<&Rc<dyn Lambda<T>>> {
+        match &self.shared()?.target {
+            Target::Lambda(lambda) => Some(lambda),
+            _ => None,
         }
     }
 
     #[inline]
     pub(crate) fn address(&self) -> usize {
-        self.addr
+        self.shared()
+            .map_or_else(|| self.repr.addr(), |shared| shared.addr)
     }
 
     #[inline]
     pub fn is_null(&self) -> bool {
-        self.addr == 0
+        self.repr.is_null()
     }
 
     // A pointer that can only be compared, like SIG_IGN of C.
     pub fn from_int(addr: usize) -> Self {
-        FnPtr {
-            addr,
-            current: None,
-            original: None,
+        if addr == 0 {
+            return FnPtr::null();
         }
+        Self::from_shared(addr, Target::Address)
     }
 
     pub fn to_int(&self) -> usize {
-        self.addr
+        self.address()
     }
 
     #[inline]
     pub fn new(f: T) -> Self {
+        const { assert!(size_of::<T>() == size_of::<*const ()>()) };
+        // SAFETY: T is a function pointer.
+        let repr = unsafe { std::mem::transmute_copy::<T, *const ()>(&f) };
+        debug_assert!(repr.addr() & SHARED == 0);
         FnPtr {
-            addr: f.fn_addr(),
-            current: Some(f),
-            original: None,
+            repr,
+            shared: PhantomData,
         }
     }
 
-    // Calls this pointer's function with `args`, dispatching to whichever of
-    // `current`/`original` is set. Used by the per-arity `call` methods
-    // below, which are what generated code actually calls.
+    // Calls this pointer's function with `args`. Used by the per-arity `call`
+    // methods below, which are what generated code actually calls.
     fn call_args(&self, args: T::Args) -> T::Ret {
-        if self.is_null() {
-            panic!("ub: null fn pointer call");
-        }
-        if let Some(f) = self.current {
+        if let Some(f) = self.function() {
             return f.call_direct(args);
         }
-        if let Some(original) = &self.original {
-            let closure: &dyn Any = &**original;
-            if let Some(closure) = closure.downcast_ref::<Closure<T>>() {
-                return closure.0.call(args);
+        match self.shared().map(|shared| &shared.target) {
+            Some(Target::Lambda(lambda)) => lambda.call(args),
+            Some(Target::Adapted(original)) => {
+                T::Ret::from_repr(original.call_adapted(args.to_list()))
             }
-            return T::Ret::from_repr(original.call_adapted(args.to_list()));
+            Some(Target::Address) => panic!("ub: calling through incompatible fn pointer type"),
+            None => panic!("ub: null fn pointer call"),
         }
-        panic!("ub: calling through incompatible fn pointer type");
     }
 
     // Builds a `FnPtr<U>` for the same function, automatically synthesizing
@@ -214,74 +265,80 @@ impl<T: FnSig> FnPtr<T> {
     // type. Casting the result back to a type it already had recovers that
     // exact function, calling it directly rather than through an adaptor.
     pub fn cast<U: FnSig>(&self) -> FnPtr<U> {
-        if self.is_null() {
-            return FnPtr::null();
-        }
-
-        // The current function, if it already has type U.
-        let current_as_u = self.current.as_ref().and_then(|current| {
-            let current: &dyn Any = current;
-            current.downcast_ref::<U>().copied()
-        });
-        // The function this pointer was created from, if it has type U.
-        // While `original` is unset, that is the current function.
-        let original_as_u = match &self.original {
-            Some(original) => {
-                let original: &dyn Any = &**original;
-                original.downcast_ref::<U>().copied()
-            }
-            None => current_as_u,
-        };
-
         // Casting to the same type keeps the pointer as is.
-        let original = if TypeId::of::<T>() == TypeId::of::<U>() {
-            self.original.clone()
-        } else {
-            self.boxed_original()
-        };
-
-        FnPtr {
-            addr: self.addr,
-            current: current_as_u.or(original_as_u),
-            original,
+        let same: &dyn Any = self;
+        if let Some(same) = same.downcast_ref::<FnPtr<U>>() {
+            return same.clone();
         }
+        if let Some(f) = self.function() {
+            return FnPtr::from_shared(self.address(), Target::Adapted(Rc::new(f)));
+        }
+        let Some(shared) = self.shared() else {
+            return FnPtr::null();
+        };
+        let target = match &shared.target {
+            Target::Address => Target::Address,
+            Target::Lambda(lambda) => {
+                Target::Adapted(Rc::new(Closure::<T>(lambda.clone())) as Rc<dyn Adapted>)
+            }
+            Target::Adapted(original) => {
+                let any: &dyn Any = &**original;
+                if let Some(f) = any.downcast_ref::<U>() {
+                    return FnPtr::new(*f);
+                }
+                match any.downcast_ref::<Closure<U>>() {
+                    Some(closure) => Target::Lambda(closure.0.clone()),
+                    None => Target::Adapted(original.clone()),
+                }
+            }
+        };
+        FnPtr::from_shared(shared.addr, target)
     }
 
     pub fn copy_from(&self) -> Self {
-        FnPtr {
-            addr: self.addr,
-            current: self.current,
-            original: self
-                .original
-                .as_ref()
-                .map(|original| original.copy_from().unwrap_or_else(|| original.clone())),
-        }
+        self.with_captures(|lambda| lambda.copy_from(), |original| original.copy_from())
     }
 
     pub fn move_from(&self) -> Self {
-        FnPtr {
-            addr: self.addr,
-            current: self.current,
-            original: self
-                .original
-                .as_ref()
-                .map(|original| original.move_from().unwrap_or_else(|| original.clone())),
+        self.with_captures(|lambda| lambda.move_from(), |original| original.move_from())
+    }
+
+    // A copy of the pointer, but of a lambda the object with other captures.
+    fn with_captures(
+        &self,
+        lambda: impl Fn(&dyn Lambda<T>) -> Rc<dyn Lambda<T>>,
+        original: impl Fn(&dyn Adapted) -> Option<Rc<dyn Adapted>>,
+    ) -> Self {
+        let Some(shared) = self.shared() else {
+            return self.clone();
+        };
+        let target = match &shared.target {
+            Target::Address => None,
+            Target::Lambda(object) => Some(Target::Lambda(lambda(&**object))),
+            Target::Adapted(object) => original(&**object).map(Target::Adapted),
+        };
+        match target {
+            Some(target) => Self::from_shared(shared.addr, target),
+            None => self.clone(),
         }
     }
 
     pub fn destroy(&self) {
-        if let Some(original) = &self.original {
-            original.destroy();
+        match self.shared().map(|shared| &shared.target) {
+            Some(Target::Lambda(lambda)) => lambda.destroy(),
+            Some(Target::Adapted(original)) => original.destroy(),
+            Some(Target::Address) | None => return,
         }
         self.forget();
     }
+}
 
-    fn boxed_original(&self) -> Option<Rc<dyn Adapted>> {
-        match &self.original {
-            Some(original) => Some(original.clone()),
-            None => self
-                .current
-                .map(|current| Rc::new(current) as Rc<dyn Adapted>),
+impl<T: FnSig> Drop for FnPtr<T> {
+    #[inline]
+    fn drop(&mut self) {
+        if let Some(shared) = self.shared_ptr() {
+            // SAFETY: `repr` owns a reference to it.
+            drop(unsafe { Rc::from_raw(shared) });
         }
     }
 }
@@ -304,15 +361,15 @@ macro_rules! impl_fn_ptr_call {
                 if self.is_null() {
                     return FnPtr::null();
                 }
-                let mut converted = FnPtr::<fn(Object, $($a,)*) -> R>::from_lambda(
+                let converted = FnPtr::<fn(Object, $($a,)*) -> R>::from_lambda(
                     (self.clone(), object),
                     |(member, object), this $(, $a)*| member.call(object(this) $(, $a)*),
                     |captures| captures.clone(),
                     |captures| captures.clone(),
                     |_| (),
                 );
-                converted.addr = self.addr;
-                converted
+                let lambda = converted.lambda().unwrap().clone();
+                FnPtr::from_shared(self.address(), Target::Lambda(lambda))
             }
         }
 
@@ -375,11 +432,7 @@ macro_rules! impl_fn_ptr_call {
                 destroy: fn(&Captures),
             ) -> Self {
                 let lambda = LambdaSafe { captures, call, copy_from, move_from, destroy };
-                FnPtr {
-                    addr: call as usize,
-                    current: None,
-                    original: Some(Rc::new(Closure::<fn($($a,)*) -> R>(Box::new(lambda)))),
-                }
+                FnPtr::from_shared(call as usize, Target::Lambda(Rc::new(lambda)))
             }
 
             pub fn from_lambda_unsafe<Captures: 'static>(
@@ -396,11 +449,7 @@ macro_rules! impl_fn_ptr_call {
                     move_from,
                     destroy,
                 };
-                FnPtr {
-                    addr: call as usize,
-                    current: None,
-                    original: Some(Rc::new(Closure::<fn($($a,)*) -> R>(Box::new(lambda)))),
-                }
+                FnPtr::from_shared(call as usize, Target::Lambda(Rc::new(lambda)))
             }
         }
 
@@ -412,8 +461,8 @@ macro_rules! impl_fn_ptr_call {
                 (self.call)(&self.captures $(, $a)*)
             }
 
-            fn copy_from(&self) -> Box<dyn Lambda<fn($($a,)*) -> R>> {
-                Box::new(LambdaSafe {
+            fn copy_from(&self) -> Rc<dyn Lambda<fn($($a,)*) -> R>> {
+                Rc::new(LambdaSafe {
                     captures: (self.copy_from)(&self.captures),
                     call: self.call,
                     copy_from: self.copy_from,
@@ -422,8 +471,8 @@ macro_rules! impl_fn_ptr_call {
                 })
             }
 
-            fn move_from(&self) -> Box<dyn Lambda<fn($($a,)*) -> R>> {
-                Box::new(LambdaSafe {
+            fn move_from(&self) -> Rc<dyn Lambda<fn($($a,)*) -> R>> {
+                Rc::new(LambdaSafe {
                     captures: (self.move_from)(&self.captures),
                     call: self.call,
                     copy_from: self.copy_from,
@@ -445,8 +494,8 @@ macro_rules! impl_fn_ptr_call {
                 (self.call)(unsafe { &mut *self.captures.get() } $(, $a)*)
             }
 
-            fn copy_from(&self) -> Box<dyn Lambda<fn($($a,)*) -> R>> {
-                Box::new(LambdaUnsafe {
+            fn copy_from(&self) -> Rc<dyn Lambda<fn($($a,)*) -> R>> {
+                Rc::new(LambdaUnsafe {
                     captures: UnsafeCell::new((self.copy_from)(unsafe {
                         &mut *self.captures.get()
                     })),
@@ -457,8 +506,8 @@ macro_rules! impl_fn_ptr_call {
                 })
             }
 
-            fn move_from(&self) -> Box<dyn Lambda<fn($($a,)*) -> R>> {
-                Box::new(LambdaUnsafe {
+            fn move_from(&self) -> Rc<dyn Lambda<fn($($a,)*) -> R>> {
+                Rc::new(LambdaUnsafe {
                     captures: UnsafeCell::new((self.move_from)(unsafe {
                         &mut *self.captures.get()
                     })),
@@ -551,9 +600,6 @@ pub struct Generic;
 impl FnSig for Generic {
     type Args = ();
     type Ret = ();
-    fn fn_addr(&self) -> usize {
-        panic!("ub: a generic lambda has no single function address");
-    }
     fn call_direct(self, _args: ()) {
         panic!("ub: calling a generic lambda without a signature");
     }
@@ -619,16 +665,14 @@ impl FnPtr<Generic> {
             move_from,
             destroy,
         });
-        FnPtr {
-            addr: Rc::as_ptr(&lambda) as *const () as usize,
-            current: None,
-            original: Some(lambda),
-        }
+        FnPtr::from_shared(address_of(&lambda), Target::Adapted(lambda))
     }
 
     pub fn spec<U: FnSig>(&self, index: usize) -> FnPtr<U> {
-        assert!(!self.is_null(), "ub: null fn pointer call");
-        self.original.as_ref().unwrap().specializations()[index]
+        let Some(Target::Adapted(lambda)) = self.shared().map(|shared| &shared.target) else {
+            panic!("ub: null fn pointer call");
+        };
+        lambda.specializations()[index]
             .downcast_ref::<FnPtr<U>>()
             .expect("ub: calling through incompatible fn pointer type")
             .clone()
@@ -636,11 +680,15 @@ impl FnPtr<Generic> {
 }
 
 impl<T: FnSig> Clone for FnPtr<T> {
+    #[inline]
     fn clone(&self) -> Self {
+        if let Some(shared) = self.shared_ptr() {
+            // SAFETY: `repr` owns a reference to it.
+            unsafe { Rc::increment_strong_count(shared) };
+        }
         FnPtr {
-            addr: self.addr,
-            current: self.current,
-            original: self.original.clone(),
+            repr: self.repr,
+            shared: PhantomData,
         }
     }
 }
@@ -653,7 +701,7 @@ impl<T: FnSig> Default for FnPtr<T> {
 
 impl<T: FnSig> PartialEq for FnPtr<T> {
     fn eq(&self, other: &Self) -> bool {
-        self.addr == other.addr
+        self.address() == other.address()
     }
 }
 
@@ -699,7 +747,7 @@ impl<T: FnSig> crate::Cpp17EqualityComparable for FnPtr<T> {
         b: crate::LvalueRef<crate::Const<Self>>,
     ) -> bool {
         a.as_pointer()
-            .with(|a| b.as_pointer().with(|b| a.addr == b.addr))
+            .with(|a| b.as_pointer().with(|b| a.address() == b.address()))
     }
 }
 
@@ -719,7 +767,7 @@ impl<T: FnSig> crate::NotEqualComparable for FnPtr<T> {
         b: crate::LvalueRef<crate::Const<Self>>,
     ) -> bool {
         a.as_pointer()
-            .with(|a| b.as_pointer().with(|b| a.addr != b.addr))
+            .with(|a| b.as_pointer().with(|b| a.address() != b.address()))
     }
 }
 
@@ -742,7 +790,7 @@ impl<T: FnSig> crate::Cpp17EqualityComparableUnsafe for FnPtr<T> {
         a: crate::LvalueRefUnsafe<crate::Const<Self>>,
         b: crate::LvalueRefUnsafe<crate::Const<Self>>,
     ) -> bool {
-        unsafe { (*a.as_const_ptr()).addr == (*b.as_const_ptr()).addr }
+        unsafe { (*a.as_const_ptr()).address() == (*b.as_const_ptr()).address() }
     }
 }
 
@@ -765,7 +813,7 @@ impl<T: FnSig> crate::NotEqualComparableUnsafe for FnPtr<T> {
         a: crate::LvalueRefUnsafe<crate::Const<Self>>,
         b: crate::LvalueRefUnsafe<crate::Const<Self>>,
     ) -> bool {
-        unsafe { (*a.as_const_ptr()).addr != (*b.as_const_ptr()).addr }
+        unsafe { (*a.as_const_ptr()).address() != (*b.as_const_ptr()).address() }
     }
 }
 
@@ -781,8 +829,12 @@ impl<T: FnSig> FnPtr<T> {
     // The address of the function, which `from_address` gives the pointer of, or
     // that of the captures of a closure.
     pub(crate) fn save(&self, offset: isize) -> usize {
-        let addr = self.closure_address().unwrap_or(self.addr);
-        if self.current.is_some() || self.original.is_some() {
+        let addr = self.closure_address().unwrap_or_else(|| self.address());
+        let has_function = match self.shared() {
+            Some(shared) => !matches!(shared.target, Target::Address),
+            None => !self.is_null(),
+        };
+        if has_function {
             SAVED.with_borrow_mut(|saved| {
                 saved
                     .entry((addr, offset, TypeId::of::<T>()))
@@ -793,17 +845,23 @@ impl<T: FnSig> FnPtr<T> {
     }
 
     fn closure_address(&self) -> Option<usize> {
-        let original = self.original.as_ref()?;
-        original
-            .is_closure()
-            .then_some(Rc::as_ptr(original) as *const () as usize)
+        match &self.shared()?.target {
+            Target::Address => None,
+            Target::Lambda(lambda) => Some(address_of(lambda)),
+            Target::Adapted(original) => original.closure_address(),
+        }
     }
 
     // Forgets a closure that was destroyed.
     fn forget(&self) {
-        if let Some(addr) = self.closure_address()
-            && Rc::strong_count(self.original.as_ref().unwrap()) > 1
-        {
+        let Some(addr) = self.closure_address() else {
+            return;
+        };
+        let references = |shared: *const Shared<T>| {
+            // SAFETY: `repr` owns a reference to it.
+            Rc::strong_count(&*ManuallyDrop::new(unsafe { Rc::from_raw(shared) }))
+        };
+        if self.shared_ptr().map_or(0, references) > 1 {
             // The closure is dropped once the table isn't borrowed.
             let _closure =
                 SAVED.with_borrow_mut(|saved| saved.remove(&(addr, 0, TypeId::of::<T>())));
@@ -820,11 +878,7 @@ impl<T: FnSig> FnPtr<T> {
                     .and_then(|function| function.downcast_ref::<Self>())
                     .cloned()
             })
-            .unwrap_or(FnPtr {
-                addr,
-                current: None,
-                original: None,
-            })
+            .unwrap_or_else(|| FnPtr::from_int(addr))
     }
 }
 
@@ -919,6 +973,29 @@ mod tests {
 
     fn twice(x: i32) -> i32 {
         x * 2
+    }
+
+    #[test]
+    fn has_the_size_of_a_pointer() {
+        assert_eq!(size_of::<FnPtr<fn(i32) -> i32>>(), 8);
+        assert_eq!(size_of::<FnPtr<Generic>>(), 8);
+        let count = Rc::new(5);
+        let f = FnPtr::<fn(i32) -> i32>::from_lambda(
+            count.clone(),
+            |count, x| **count + x,
+            Rc::clone,
+            Rc::clone,
+            |_| (),
+        );
+        let adapted = f.cast::<fn(u32) -> u32>();
+        assert_eq!(adapted.call(1), 6);
+        let back = adapted.copy_from().cast::<fn(i32) -> i32>();
+        assert_eq!(back.call(2), 7);
+        assert!(back == f);
+        assert_eq!(Rc::strong_count(&count), 3);
+        drop((f, adapted, back));
+        assert_eq!(Rc::strong_count(&count), 1);
+        assert_eq!(FnPtr::<fn()>::from_int(usize::MAX).to_int(), usize::MAX);
     }
 
     #[test]

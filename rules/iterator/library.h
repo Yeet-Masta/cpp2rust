@@ -19,9 +19,11 @@ template <class T>
 std::reverse_iterator<const T *> rbegin(std::initializer_list<T> list) {
   return std::reverse_iterator<const T *>(list.end());
 }
+#if __cplusplus >= 201402L
 template <class C> auto crbegin(const C &c) -> decltype(std::rbegin(c)) {
   return std::rbegin(c);
 }
+#endif
 template <class T> constexpr const T *begin(std::initializer_list<T> list) {
   return list.begin();
 }
@@ -39,9 +41,11 @@ template <class T>
 std::reverse_iterator<const T *> rend(std::initializer_list<T> list) {
   return std::reverse_iterator<const T *>(list.begin());
 }
+#if __cplusplus >= 201402L
 template <class C> auto crend(const C &c) -> decltype(std::rend(c)) {
   return std::rend(c);
 }
+#endif
 
 #if __cplusplus >= 202002L
 // [pointer.conversion].

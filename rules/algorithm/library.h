@@ -2400,6 +2400,19 @@ typename std::common_type<M, N>::type gcd(M m, N n) {
   return a;
 }
 
+// The extensions of libstdc++.
+template <class T> constexpr T __lg(T n) {
+  return 63 - __builtin_clzll(static_cast<unsigned long long>(n));
+}
+template <class T> T __gcd(T m, T n) {
+  while (n != 0) {
+    T rest = m % n;
+    m = n;
+    n = rest;
+  }
+  return m;
+}
+
 template <class M, class N>
 typename std::common_type<M, N>::type lcm(M m, N n) {
   using T = typename std::common_type<M, N>::type;

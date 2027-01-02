@@ -244,6 +244,7 @@ impl<
         Self: ConstructIn<Args>,
         I::IteratorCategory: RangeInsertion<T, A, I, U>,
     {
+        this.with_mut(|_| ());
         Self::construct_in(&mut this, args);
         <I::IteratorCategory as RangeInsertion<T, A, I, U>>::insert(&mut this, 0, first, last);
     }
@@ -633,6 +634,8 @@ where
     Self: ConstructIn<Args>,
 {
     fn construct(mut this: Ptr<Self>, args: Args) {
+        // The object in raw memory begins with the first access for writing.
+        this.with_mut(|_| ());
         Self::construct_in(&mut this, args)
     }
 }
@@ -642,6 +645,8 @@ impl<T: ByteRepr, A: ByteRepr> CxxVector<T, A> {
     where
         Self: ConstructIn<Args>,
     {
+        // The object in raw memory begins with the first access for writing.
+        this.with_mut(|_| ());
         Self::construct_in(&mut this, args)
     }
 }

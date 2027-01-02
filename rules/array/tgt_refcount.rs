@@ -4,9 +4,7 @@
 use libcc2rs::*;
 
 fn t1<T1: DefaultConstructible + ZeroInitialization, const T2: usize>() -> Box<[T1]> {
-    Box::<[T1]>::from(std::array::from_fn::<_, T2, _>(|_| {
-        <T1>::default_constructed()
-    }))
+    (0..T2).map(|_| <T1>::default_constructed()).collect()
 }
 
 fn t4<T1: ByteRepr>() -> Ptr<T1> {

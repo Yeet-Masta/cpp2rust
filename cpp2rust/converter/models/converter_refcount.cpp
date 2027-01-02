@@ -2337,6 +2337,15 @@ void ConverterRefCount::ConvertArrayInitList(clang::InitListExpr *expr) {
     break;
   case ConversionKind::Pointee:
   case ConversionKind::FullRefCount:
+    if (IsBroadcastArrayInitList(expr)
+            ? ctx_.getTypeSizeInChars(expr->getType()).getQuantity() >=
+                  kLargeObject
+            : HasManyImplicitElements(expr)) {
+      StrCat(std::format("(0..{}_usize).map(|__n| {}).collect::<Box<[_]>>()",
+                         GetArraySize(expr->getType()),
+                         GetElementOfList(expr)));
+      break;
+    }
     StrCat("Box::<[_]>::from(");
     Converter::ConvertArrayInitList(expr);
     StrCat(')');
@@ -2713,10 +2722,24 @@ std::string ConverterRefCount::ReadPlace(std::string_view ptr,
 }
 
 bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
+  if (auto *alignment = GetRequestedAlignment(expr);
+      alignment && !UsesOwnAllocation(expr)) {
+    StrCat(std::format("libcc2rs::align_object({{ {} }}, ",
+                       ConvertFreshRValue(alignment)));
+    ConvertNew(expr);
+    StrCat(token::kCloseParen);
+    MarkFresh();
+  } else {
+    ConvertNew(expr);
+  }
+  return false;
+}
+
+void ConverterRefCount::ConvertNew(clang::CXXNewExpr *expr) {
   auto pointee = std::exchange(new_pointee_, std::nullopt);
   if (ConvertOwnNew(expr) || ConvertNewOfList(expr) ||
       ConvertNewInStorage(expr)) {
-    return false;
+    return;
   }
   if (expr->isArray()) {
     if (auto *init = llvm::dyn_cast_or_null<clang::InitListExpr>(
@@ -2777,7 +2800,6 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
     StrCat(')');
   }
   MarkFresh();
-  return false;
 }
 
 // The type of an array doesn't hold its length, and so a pointer to one is made
@@ -2823,10 +2845,42 @@ std::string ConverterRefCount::ConvertReinterpretCast(clang::QualType type) {
 std::string ConverterRefCount::AllocateElements(clang::QualType type) {
   PushConversionKind push(*this, type->isArrayType() ? ConversionKind::Pointee
                                                      : ConversionKind::Unboxed);
+  auto name = ToString(type);
+  auto object =
+      std::format("<{} as ZeroInitialization>::zero_init()",
+                  GetUnboxedTypeAsString(
+                      ctx_.getBaseElementType(type).getUnqualifiedType()));
+  std::vector<uint64_t> lengths;
+  for (auto *array = ctx_.getAsConstantArrayType(type); array;
+       array = ctx_.getAsConstantArrayType(array->getElementType())) {
+    lengths.push_back(array->getZExtSize());
+  }
+  for (auto length : llvm::reverse(lengths)) {
+    object = std::format("(0..{}_usize).map(|_| {}).collect::<Box<[_]>>()",
+                         length, object);
+  }
   return std::format(
-      "Ptr::alloc_array((0..__n).map(|_| <{0} as ZeroInitialization>"
-      "::zero_init()).collect::<Box<[{0}]>>())",
-      ToString(type));
+      "Ptr::alloc_array((0..__n).map(|_| {}).collect::<Box<[{}]>>())", object,
+      name);
+}
+
+// The safe pointers only point into one row.
+std::string ConverterRefCount::GetElementOfRows(std::string_view rows,
+                                                clang::QualType row,
+                                                std::string_view index) {
+  auto count = static_cast<uint64_t>(
+      ctx_.getConstantArrayElementCount(ctx_.getAsConstantArrayType(row)));
+  auto pointer =
+      std::format("{}.offset(({} / {}_usize) as isize)", rows, index, count);
+  for (auto *array = ctx_.getAsConstantArrayType(row); array;
+       array = ctx_.getAsConstantArrayType(array->getElementType())) {
+    auto length = array->getZExtSize();
+    count /= length;
+    pointer +=
+        std::format(".decay().offset(({} / {}_usize % {}_usize) as isize)",
+                    index, count, length);
+  }
+  return pointer;
 }
 
 std::string ConverterRefCount::CreateNewStorage(clang::CXXNewExpr *expr) {
@@ -3220,9 +3274,12 @@ std::string ConverterRefCount::ConvertVarInitValue(clang::QualType qual_type,
   auto *temporary = GetBoundTemporary(expr);
   bool binds_temporary = qual_type->isReferenceType() && temporary &&
                          !IsExtendedTemporary(temporary);
+  auto *record = qual_type.getNonReferenceType()->getAsCXXRecordDecl();
   if (auto lambda = clang::dyn_cast<clang::LambdaExpr>(
           expr->IgnoreUnlessSpelledInSource());
       lambda && !binds_temporary &&
+      // The lambda may be the argument of a constructor of the program.
+      (!record || record->isLambda() || !IsUserDefinedDecl(record)) &&
       // The conversion picks an instance of the operator.
       !(lambda->isGenericLambda() && qual_type->isFunctionPointerType())) {
     Buffer buf(*this);
