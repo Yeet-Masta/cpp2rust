@@ -140,3 +140,17 @@ template <typename T1, typename T2>
 bool f33(const std::pair<T1, T2> &a0, const std::pair<T1, T2> &a1) {
   return a0 == a1;
 }
+
+// A key that is const is copied.
+template <typename T1, typename T2>
+std::pair<const T1, T2> f35(std::pair<const T1, T2> &&a0) {
+  return std::pair<const T1, T2>(std::move(a0));
+}
+
+template <
+    typename T1, typename T2, typename T3, typename T4,
+    typename = typename std::enable_if<!(std::is_same<T1, const T3>::value &&
+                                         std::is_same<T2, T4>::value)>::type>
+std::pair<T1, T2> f36(std::pair<const T3, T4> &&a0) {
+  return std::pair<T1, T2>(std::move(a0));
+}

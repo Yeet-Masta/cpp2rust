@@ -2013,6 +2013,41 @@ fn main_0() -> i32 {
     };
     0
 }
+pub fn allocator_allocate_20(
+    self_: LvalueRef<CxxAllocator<std_thread>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<std_thread> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<std_thread> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_max_size_21(_a0: LvalueRef<Const<CxxAllocator<std_thread>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(8usize as u64)
+        as usize;
+}
+pub fn allocator_construct_22(
+    _a0: LvalueRef<CxxAllocator<std_thread>>,
+    mut object: Ptr<std_thread>,
+    args: RvalueRef<std_thread>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<std_thread>();
+        std_thread::constructor_4(__p.clone(), RvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_destroy_23(_a0: LvalueRef<CxxAllocator<std_thread>>, mut object: Ptr<std_thread>) {
+    let _a0 = _a0.as_pointer();
+    {
+        <std_thread as Destructible>::destroy(LvalueRef::bind((object).clone()))
+    };
+}
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (FnPtr<fn()>,), OrphanRuleMarker>
     for std_thread

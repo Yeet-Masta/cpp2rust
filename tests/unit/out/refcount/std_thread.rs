@@ -5519,7 +5519,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__int__ {
     pub fn constructor_1_3(this: Ptr<Self>, args: RvalueRef<(Value<i32>, Value<i32>)>) {
         let args = args.as_pointer();
         field!(this, __base).write(<std___cpp2rust_tree_link>::default());
-        Constructor::construct(field_ptr!(this, value), (((args).clone()).bind_rvalue(),));
+        move_keyed_pair(field_ptr!(this, value), ((args).clone()).bind_rvalue());
     }
 }
 impl std___cpp2rust_tree_node_std_pair_const_int__int__ {
@@ -6009,7 +6009,7 @@ impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
         return LvalueRef::bind({
             temporary!(__tmp_56: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_55: Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  * ( { std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_55 = Rc::new(RefCell::new(( *( *temporary!(__tmp_56,   { std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::try_emplace_9 ( LvalueRef::bind(this.clone()) , __tmp_56.as_pointer() , LvalueRef ::bind ( (key ).clone() ) , ) }   ) .upgrade().deref()  ).0.borrow()  ).clone())))) , ) } ) .upgrade().deref()   ).1 .as_pointer()
+            (  * ( { std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_55 = Rc::new(RefCell::new(( *( *temporary!(__tmp_56,   { std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::try_emplace_10 ( LvalueRef::bind(this.clone()) , __tmp_56.as_pointer() , LvalueRef ::bind ( (key ).clone() ) , ) }   ) .upgrade().deref()  ).0.borrow()  ).clone())))) , ) } ) .upgrade().deref()   ).1 .as_pointer()
         });
     }
     pub fn constructor_3(
@@ -6040,7 +6040,7 @@ impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
             }
         });
     }
-    pub fn try_emplace_9(
+    pub fn try_emplace_10(
         this: LvalueRef<Self>,
         __return: Ptr<(
             Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>,
@@ -6051,11 +6051,11 @@ impl std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___ {
         let this = this.as_pointer();
         let key = key.const_cast();
         {
-            std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::__try_emplace_17_const_int_ref ( LvalueRef::bind(this.clone()) , __return.clone() , LvalueRef ::bind ( (key ).clone() ) , )
+            std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::__try_emplace_18_const_int_ref ( LvalueRef::bind(this.clone()) , __return.clone() , LvalueRef ::bind ( (key ).clone() ) , )
         };
         return;
     }
-    fn __try_emplace_17_const_int_ref(
+    fn __try_emplace_18_const_int_ref(
         this: LvalueRef<Self>,
         __return: Ptr<(
             Value<std___cpp2rust_tree_iterator_std_pair_const_int__int___false_>,
@@ -7591,7 +7591,72 @@ pub fn ref_113(object: LvalueRef<i32>) -> Ptr<i32> {
     let object = object.as_pointer();
     return ((object).clone()).bind_lvalue().as_pointer();
 }
-pub fn throwing___throw_bad_alloc_114() {
+pub fn throwing_allocator_allocate_114(
+    self_: LvalueRef<CxxAllocator<Vec<i8>>>,
+    mut n: usize,
+) -> Ptr<Vec<i8>> {
+    let self_ = self_.as_pointer();
+    if n > ((9223372036854775807_usize as u64).wrapping_div(32usize as u64) as usize) {
+        ::libcc2rs::throw(
+            {
+                let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
+                std_bad_array_new_length::constructor_1(__p.clone());
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                }),
+                ("St9exception", |__p| {
+                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
+                }),
+            ],
+        );
+    }
+    if n > (((1_usize << 47) as u64).wrapping_div(32usize as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_115()
+        };
+    }
+    return <CxxAllocator<Vec<i8>> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn throwing_allocator_allocate_116(
+    self_: LvalueRef<CxxAllocator<std_thread>>,
+    mut n: usize,
+) -> Ptr<std_thread> {
+    let self_ = self_.as_pointer();
+    if n > ((9223372036854775807_usize as u64).wrapping_div(8usize as u64) as usize) {
+        ::libcc2rs::throw(
+            {
+                let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
+                std_bad_array_new_length::constructor_1(__p.clone());
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                }),
+                ("St9exception", |__p| {
+                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
+                }),
+            ],
+        );
+    }
+    if n > (((1_usize << 47) as u64).wrapping_div(8usize as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_115()
+        };
+    }
+    return <CxxAllocator<std_thread> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn throwing___throw_bad_alloc_115() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
@@ -7607,7 +7672,7 @@ pub fn throwing___throw_bad_alloc_114() {
         ],
     );
 }
-pub fn throwing___throw_bad_array_new_length_115() {
+pub fn throwing___throw_bad_array_new_length_117() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
@@ -7629,12 +7694,12 @@ pub fn throwing___throw_bad_array_new_length_115() {
 pub fn checked_array_size_105(mut n: usize) -> usize {
     if n > (((-1_i32 as usize) as u64).wrapping_div(8usize as u64) as usize) {
         {
-            throwing___throw_bad_array_new_length_115()
+            throwing___throw_bad_array_new_length_117()
         };
     }
     if ((n as u64).wrapping_mul(8usize as u64) >> 47) != 0_u64 {
         {
-            throwing___throw_bad_alloc_114()
+            throwing___throw_bad_alloc_115()
         };
     }
     return n;

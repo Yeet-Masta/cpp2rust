@@ -3142,6 +3142,80 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
+pub unsafe fn distance_between_21(
+    first: ParameterObject<RandomAccessIterator<std_shared_ptr_A_>>,
+    last: ParameterObject<RandomAccessIterator<std_shared_ptr_A_>>,
+    mut _a2: RandomAccessIteratorTag,
+) -> isize {
+    let first = first.as_ptr() as *mut RandomAccessIterator<std_shared_ptr_A_>;
+    let last = last.as_ptr() as *mut RandomAccessIterator<std_shared_ptr_A_>;
+    return {
+        let mut __r: isize = 0;
+        Subtraction::subtraction(
+            &raw mut __r,
+            (last).bind_lvalue_const(),
+            (first).bind_lvalue_const(),
+        );
+        __r
+    };
+}
+pub unsafe fn distance_22(
+    first: ParameterObject<RandomAccessIterator<std_shared_ptr_A_>>,
+    last: ParameterObject<RandomAccessIterator<std_shared_ptr_A_>>,
+) -> isize {
+    let first = first.as_ptr() as *mut RandomAccessIterator<std_shared_ptr_A_>;
+    let last = last.as_ptr() as *mut RandomAccessIterator<std_shared_ptr_A_>;
+    {
+        temporary!(__tmp_24: RandomAccessIterator<std_shared_ptr_A_> = ZeroInitialization::zero_init());
+        temporary!(__tmp_25: RandomAccessIterator<std_shared_ptr_A_> = ZeroInitialization::zero_init());
+        return {
+            temporary!(
+                __tmp_24,
+                Constructor::construct(&raw mut __tmp_24, ((first).bind_lvalue_const(),))
+            );
+            temporary!(
+                __tmp_25,
+                Constructor::construct(&raw mut __tmp_25, ((last).bind_lvalue_const(),))
+            );
+            distance_between_21(
+                ParameterObject::bind(&mut __tmp_24),
+                ParameterObject::bind(&mut __tmp_25),
+                RandomAccessIteratorTag,
+            )
+        };
+    };
+}
+pub unsafe fn vector_reserve_range_23(
+    self_: LvalueRef<CxxVector<std_weak_ptr_A_>>,
+    first: LvalueRef<Const<RandomAccessIterator<std_shared_ptr_A_>>>,
+    last: LvalueRef<Const<RandomAccessIterator<std_shared_ptr_A_>>>,
+    mut _a3: ForwardIteratorTag,
+) {
+    let self_ = self_.as_ptr() as *mut CxxVector<std_weak_ptr_A_>;
+    let first = first.as_ptr() as *const RandomAccessIterator<std_shared_ptr_A_>;
+    let last = last.as_ptr() as *const RandomAccessIterator<std_shared_ptr_A_>;
+    {
+        temporary!(__tmp_26: RandomAccessIterator<std_shared_ptr_A_> = ZeroInitialization::zero_init());
+        temporary!(__tmp_27: RandomAccessIterator<std_shared_ptr_A_> = ZeroInitialization::zero_init());
+        CxxVector::reserve(
+            (self_).bind_lvalue(),
+            ({
+                temporary!(
+                    __tmp_26,
+                    Constructor::construct(&raw mut __tmp_26, ((first).bind_lvalue_const(),))
+                );
+                temporary!(
+                    __tmp_27,
+                    Constructor::construct(&raw mut __tmp_27, ((last).bind_lvalue_const(),))
+                );
+                distance_22(
+                    ParameterObject::bind(&mut __tmp_26),
+                    ParameterObject::bind(&mut __tmp_27),
+                )
+            }) as usize,
+        )
+    };
+}
 pub unsafe fn vector_construct_values_20(
     __return: *mut CxxVector<std_weak_ptr_A_>,
     first: ParameterObject<RandomAccessIterator<std_shared_ptr_A_>>,
@@ -3154,6 +3228,12 @@ pub unsafe fn vector_construct_values_20(
     object!(result, CxxVector<std_weak_ptr_A_>, |result| {
         Constructor::construct(result, ((allocator).bind_lvalue_const(),))
     });
+    vector_reserve_range_23(
+        LvalueRef::bind(&mut result),
+        LvalueRef::bind(first),
+        LvalueRef::bind(last),
+        ForwardIteratorTag,
+    );
     'loop_: while NotEqualComparable::is_not_equal(
         (first).bind_lvalue_const(),
         (last).bind_lvalue_const(),

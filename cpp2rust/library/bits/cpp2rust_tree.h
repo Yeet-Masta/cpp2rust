@@ -24,6 +24,8 @@ struct __cpp2rust_tree_link {
 };
 
 template <class Value> struct __cpp2rust_tree_node : __cpp2rust_tree_link {
+  typedef __cpp2rust_tree_link __cpp2rust_links;
+
   Value value;
 
   template <class... Args>
@@ -556,10 +558,18 @@ public:
     return __insert_node(__new(std::forward<P>(value)));
   }
   iterator insert(const_iterator hint, const Value &value) {
-    return __insert_hint(hint, __new(value));
+    if constexpr (Unique) {
+      return insert(value).first;
+    } else {
+      return __insert_hint(hint, __new(value));
+    }
   }
   iterator insert(const_iterator hint, Value &&value) {
-    return __insert_hint(hint, __new(std::move(value)));
+    if constexpr (Unique) {
+      return insert(std::move(value)).first;
+    } else {
+      return __insert_hint(hint, __new(std::move(value)));
+    }
   }
   template <class P,
             typename enable_if<!is_same<Key, Value>::value &&
@@ -571,7 +581,13 @@ public:
   template <class It, __cpp2rust_enable_iterator<It> = 0>
   void insert(It first, It last) {
     while (first != last) {
-      __insert_hint(end(), __new(*first));
+      if constexpr (is_same<typename remove_cv<typename remove_reference<
+                                decltype(*first)>::type>::type,
+                            Value>::value) {
+        insert(end(), *first);
+      } else {
+        __insert_hint(end(), __new(*first));
+      }
       ++first;
     }
   }

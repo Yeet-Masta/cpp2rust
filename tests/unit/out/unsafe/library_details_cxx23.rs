@@ -2475,7 +2475,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__int__ {
     pub unsafe fn constructor_1_2(this: *mut Self, args: RvalueRef<(i32, i32)>) {
         let args = args.as_ptr() as *mut (i32, i32);
         (&raw mut (*this).__base).write(<std___cpp2rust_tree_link>::default());
-        Constructor::construct(&raw mut (*this).value, ((args).bind_rvalue(),));
+        move_keyed_pair(&raw mut (*this).value, (args).bind_rvalue());
     }
 }
 #[repr(C)]
@@ -2873,10 +2873,20 @@ return ;
 ;
 } pub unsafe fn clear ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  ;   { let _link: *mut std___cpp2rust_tree_link  = ( * ( * this ) . header_ ) . parent ; std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__destroy ( LvalueRef::bind(this ) , _link , ) }   ;
 std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__reset ( LvalueRef::bind(this ) , ) ;
-} pub unsafe fn extract_51 ( this: LvalueRef<Self> , __return: *mut std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___ , key: LvalueRef<Const<i32 >>, ) { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  ; let key =  key.as_ptr() as *const i32  ; let mut position : std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::find_56 ( LvalueRef::bind(this ) , LvalueRef ::bind ( key ) , ) ;
+} pub unsafe fn insert_37 ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_tree_iterator_std_pair_const_int__int___false_, bool) , value: LvalueRef<Const<(i32, i32) >>, ) { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  ; let value =  value.as_ptr() as *const (i32, i32)  ; { let mut parent : *mut std___cpp2rust_tree_link = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__unique_parent ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind (  (std___cpp2rust_key_of_map_int__int_::key ( LvalueRef ::bind ( value ) , ) ).as_ptr() as *const i32   ) , ) ;
 ;
 ;
-if { temporary!(__tmp_0: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());  { let _a: *const std___cpp2rust_tree_iterator_std_pair_const_int__int___false_  = & position ; temporary!(__tmp_0 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(this ) , ) ); operator_eq_160 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_0 ) , ) }   } { __return .write ( <std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___ >::default() ) ;
+if ( parent ).is_null() { __return .write ( ( std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::lower_bound_60 ( LvalueRef::bind(this ) , LvalueRef ::bind (  (std___cpp2rust_key_of_map_int__int_::key ( LvalueRef ::bind ( value ) , ) ).as_ptr() as *const i32   ) , )  ,  false  ) ) ;
+return ;
+;
+} __return .write ( (   { let __object = this ; let _node: *mut std___cpp2rust_tree_node_std_pair_const_int__int__  = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__new_79_const_struct_std_pair_const_int__int__ref ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( value ) , ) ; std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__attach ( LvalueRef::bind(__object) , parent , _node , ) }    ,  true  ) ) ;
+return ;
+;
+} panic!("ub: non-void function does not return a value") } pub unsafe fn insert_40 ( this: LvalueRef<Self> , mut hint : std___cpp2rust_tree_iterator_std_pair_const_int__int___true_ , value: LvalueRef<Const<(i32, i32) >>, ) -> std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  ; let value =  value.as_ptr() as *const (i32, i32)  ; { return { temporary!(__tmp_0: (std___cpp2rust_tree_iterator_std_pair_const_int__int___false_, bool) = ZeroInitialization::zero_init());( *temporary!(__tmp_0, std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::insert_37 ( LvalueRef::bind(this ) , &raw mut __tmp_0 , LvalueRef ::bind ( value ) , ) )   ).0 } ;
+} panic!("ub: non-void function does not return a value") } pub unsafe fn extract_51 ( this: LvalueRef<Self> , __return: *mut std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___ , key: LvalueRef<Const<i32 >>, ) { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  ; let key =  key.as_ptr() as *const i32  ; let mut position : std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::find_56 ( LvalueRef::bind(this ) , LvalueRef ::bind ( key ) , ) ;
+;
+;
+if { temporary!(__tmp_1: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());  { let _a: *const std___cpp2rust_tree_iterator_std_pair_const_int__int___false_  = & position ; temporary!(__tmp_1 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(this ) , ) ); operator_eq_160 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_1 ) , ) }   } { __return .write ( <std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___ >::default() ) ;
 return ;
 ;
 } std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___::constructor_2(__return, std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__detach ( LvalueRef::bind(this ) , position . __link_ , ) , LvalueRef::bind(& ( * this ) . allocator_ )) ;
@@ -2898,7 +2908,7 @@ return ;
 } { let mut position : std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::begin_18 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
 ;
 ;
-'loop_: while { temporary!(__tmp_1: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());! (   { let _a: *const std___cpp2rust_tree_iterator_std_pair_const_int__int___false_  = & position ; temporary!(__tmp_1 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_eq_160 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_1 ) , ) }   ) } { 'for_body: { { temporary!(__tmp_2: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());  { let __object = this ; let _hint: std___cpp2rust_tree_iterator_std_pair_const_int__int___true_  = { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_int__int___true_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_int__int___true_::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_2 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(this ) , ) ) )) ;
+'loop_: while { temporary!(__tmp_2: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());! (   { let _a: *const std___cpp2rust_tree_iterator_std_pair_const_int__int___false_  = & position ; temporary!(__tmp_2 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(&raw mut ( * other ) ) , ) ); operator_eq_160 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_2 ) , ) }   ) } { 'for_body: { { temporary!(__tmp_3: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());  { let __object = this ; let _hint: std___cpp2rust_tree_iterator_std_pair_const_int__int___true_  = { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_int__int___true_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_int__int___true_::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_3 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(this ) , ) ) )) ;
 __v } ; let _node: *mut std___cpp2rust_tree_node_std_pair_const_int__int__  = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__new_79_struct_std_pair_const_int__int_ ( LvalueRef::bind(( this ) .cast_const() ) , RvalueRef ::bind ( & mut ( * ((std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_deref ( LvalueRef::bind(&raw const position ) , ) ).as_ptr() as *mut (i32, i32) ) ) ) , ) ; std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__insert_hint ( LvalueRef::bind(__object) , _hint , _node , ) }   } ;
 } std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ :: operator_inc_6 ( LvalueRef::bind(&raw mut position ) , ) ;
 } } std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::clear ( LvalueRef::bind(&raw mut ( * other ) ) , ) ;
@@ -2941,7 +2951,7 @@ return ;
 } __return .write ( ( std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__attach ( LvalueRef::bind(this ) , parent , node , )  ,  true  ) ) ;
 return ;
 ;
-} panic!("ub: non-void function does not return a value") } unsafe fn __insert_hint ( this: LvalueRef<Self> , mut hint : std___cpp2rust_tree_iterator_std_pair_const_int__int___true_ , mut node : *mut std___cpp2rust_tree_node_std_pair_const_int__int__ , ) -> std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  ; { return { temporary!(__tmp_3: (std___cpp2rust_tree_iterator_std_pair_const_int__int___false_, bool) = ZeroInitialization::zero_init());( *temporary!(__tmp_3, std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__insert_node ( LvalueRef::bind(this ) , &raw mut __tmp_3 , node , ) )   ).0 } ;
+} panic!("ub: non-void function does not return a value") } unsafe fn __insert_hint ( this: LvalueRef<Self> , mut hint : std___cpp2rust_tree_iterator_std_pair_const_int__int___true_ , mut node : *mut std___cpp2rust_tree_node_std_pair_const_int__int__ , ) -> std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  ; { return { temporary!(__tmp_4: (std___cpp2rust_tree_iterator_std_pair_const_int__int___false_, bool) = ZeroInitialization::zero_init());( *temporary!(__tmp_4, std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__insert_node ( LvalueRef::bind(this ) , &raw mut __tmp_4 , node , ) )   ).0 } ;
 } panic!("ub: non-void function does not return a value") } unsafe fn __reset ( this: LvalueRef<Self> , ) { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  ; ( * ( * this ) . header_ ) . parent = std::ptr::null_mut() ;
 ( * ( * this ) . header_ ) . left = ( * this ) . header_ ;
 ( * ( * this ) . header_ ) . right = ( * this ) . header_ ;
@@ -2975,9 +2985,9 @@ return ;
 } ( * ( * this ) . header_ ) . right = ( * ( * this ) . header_ ) . parent ;
 'loop_: while ! ( ( ( * ( * ( * this ) . header_ ) . right ) . right ).is_null() ) { ( * ( * this ) . header_ ) . right = ( * ( * ( * this ) . header_ ) . right ) . right ;
 } ( * this ) . size_ = ( * other ) . size_ ;
-} pub unsafe fn insert_43_const_struct_std_pair_const_int__int__ptr_0 ( this: LvalueRef<Self> , mut first : *const (i32, i32) , mut last : *const (i32, i32) , ) { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  ; 'loop_: while   ( first ) != ( last )   { { temporary!(__tmp_4: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());  { let __object = this ; let _hint: std___cpp2rust_tree_iterator_std_pair_const_int__int___true_  = { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_int__int___true_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_int__int___true_::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_4 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(this ) , ) ) )) ;
-__v } ; let _node: *mut std___cpp2rust_tree_node_std_pair_const_int__int__  = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__new_79_const_struct_std_pair_const_int__int__ref ( LvalueRef::bind(( this ) .cast_const() ) , LvalueRef ::bind ( & ( * first ) ) , ) ; std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::__insert_hint ( LvalueRef::bind(__object) , _hint , _node , ) }   } ;
-first .prefix_inc() ;
+} pub unsafe fn insert_43_const_struct_std_pair_const_int__int__ptr_0 ( this: LvalueRef<Self> , mut first : *const (i32, i32) , mut last : *const (i32, i32) , ) { let this =  this.as_ptr() as *mut std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  ; 'loop_: while   ( first ) != ( last )   { { { temporary!(__tmp_5: std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ = ZeroInitialization::zero_init());  { let __object = this ; let _hint: std___cpp2rust_tree_iterator_std_pair_const_int__int___true_  = { let mut __v: std___cpp2rust_tree_iterator_std_pair_const_int__int___true_  = ZeroInitialization::zero_init(); std___cpp2rust_tree_iterator_std_pair_const_int__int___true_::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_5 = std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::end_21 ( LvalueRef::bind(this ) , ) ) )) ;
+__v } ; std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::insert_40 ( LvalueRef::bind(__object) , _hint , LvalueRef ::bind ( & ( * first ) ) , ) }   } ;
+} first .prefix_inc() ;
 } } unsafe fn __new_79_const_struct_std_pair_const_int__int__ref ( this: LvalueRef<Const<Self>> , args: LvalueRef<Const<(i32, i32) >>, ) -> *mut std___cpp2rust_tree_node_std_pair_const_int__int__ { let this =  this.as_ptr() as *const std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  ; let args =  args.as_ptr() as *const (i32, i32)  ; return __cpp2rust_new_node_47 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , LvalueRef ::bind ( args ) , ) ;
 } unsafe fn __new_79_struct_std_pair_const_int__int_ ( this: LvalueRef<Const<Self>> , args: RvalueRef<(i32, i32) >, ) -> *mut std___cpp2rust_tree_node_std_pair_const_int__int__ { let this =  this.as_ptr() as *const std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  ; let args =  args.as_ptr() as *mut (i32, i32)  ; return __cpp2rust_new_node_48 ( LvalueRef ::bind ( & ( * this ) . allocator_ ) , RvalueRef ::bind ( args ) , ) ;
 } unsafe fn __lower_bound_83_int ( this: LvalueRef<Const<Self>> , key: LvalueRef<Const<i32 >>, ) -> *mut std___cpp2rust_tree_link { let this =  this.as_ptr() as *const std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_  ; let key =  key.as_ptr() as *const i32  ; let mut bound : *mut std___cpp2rust_tree_link = ( * this ) . header_ ;
@@ -3082,37 +3092,37 @@ unsafe fn main_0() -> i32 {
         m,
         std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___,
         |m| {
-            temporary!(__tmp_6: [ (i32, i32) ; 2] = ZeroInitialization::zero_init());
-            temporary!(__tmp_5: CxxInitializerList<(i32, i32)> = ZeroInitialization::zero_init());
-            std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::constructor_11(m, ParameterObject::bind(temporary!(__tmp_5 = CxxInitializerList::new(  temporary!(__tmp_6 = [ ( 1  ,  10  ) , ( 2  ,  20  ) , ] )  as *const (i32, i32)   , 2) )) )
+            temporary!(__tmp_7: [ (i32, i32) ; 2] = ZeroInitialization::zero_init());
+            temporary!(__tmp_6: CxxInitializerList<(i32, i32)> = ZeroInitialization::zero_init());
+            std_map_int__int__std_less_int___std_allocator_std_pair_const_int__int___::constructor_11(m, ParameterObject::bind(temporary!(__tmp_6 = CxxInitializerList::new(  temporary!(__tmp_7 = [ ( 1  ,  10  ) , ( 2  ,  20  ) , ] )  as *const (i32, i32)   , 2) )) )
         }
     );
-    object!(node,  std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___  , |node| { temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());  { temporary!(__tmp_7 = 1 ); std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::extract_51 ( LvalueRef::bind(&raw mut m . __base ) , node , LvalueRef ::bind ( & mut __tmp_7 ) , ) }    });
+    object!(node,  std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___  , |node| { temporary!(__tmp_8: i32 = ZeroInitialization::zero_init());  { temporary!(__tmp_8 = 1 ); std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::extract_51 ( LvalueRef::bind(&raw mut m . __base ) , node , LvalueRef ::bind ( & mut __tmp_8 ) , ) }    });
     {
-        temporary!(__tmp_10: CxxAllocator<(i32, i32)> = ZeroInitialization::zero_init());
         temporary!(__tmp_11: CxxAllocator<(i32, i32)> = ZeroInitialization::zero_init());
         temporary!(__tmp_12: CxxAllocator<(i32, i32)> = ZeroInitialization::zero_init());
         temporary!(__tmp_13: CxxAllocator<(i32, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: CxxAllocator<(i32, i32)> = ZeroInitialization::zero_init());
         {
             match ({
-                let mut __tmp_9 = {
+                let mut __tmp_10 = {
                     {
-                        temporary!(__tmp_10, std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___::get_allocator ( LvalueRef::bind(&raw const node ) , &raw mut __tmp_10 , ) );
-                        temporary!(__tmp_11, std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::get_allocator ( LvalueRef::bind(&raw const m . __base ) , &raw mut __tmp_11 , ) );
+                        temporary!(__tmp_11, std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___::get_allocator ( LvalueRef::bind(&raw const node ) , &raw mut __tmp_11 , ) );
+                        temporary!(__tmp_12, std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::get_allocator ( LvalueRef::bind(&raw const m . __base ) , &raw mut __tmp_12 , ) );
                         allocator_operator_EqualEqual_161(
-                            LvalueRef::bind(&mut __tmp_10),
                             LvalueRef::bind(&mut __tmp_11),
+                            LvalueRef::bind(&mut __tmp_12),
                         )
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(__tmp_9);
+                    (*libcc2rs::cout_unsafe()).put(__tmp_10);
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             } as *mut Stream,)
             {
-                (__tmp_8,) => {
-                    (  * __tmp_8   ).put(     ! (   { temporary!(__tmp_12, std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___::get_allocator ( LvalueRef::bind(&raw const node ) , &raw mut __tmp_12 , ) ); temporary!(__tmp_13, std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::get_allocator ( LvalueRef::bind(&raw const m . __base ) , &raw mut __tmp_13 , ) ); allocator_operator_EqualEqual_161 ( LvalueRef ::bind ( & mut __tmp_12 ) , LvalueRef ::bind ( & mut __tmp_13 ) , ) }   )      );
+                (__tmp_9,) => {
+                    (  * __tmp_9   ).put(     ! (   { temporary!(__tmp_13, std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___::get_allocator ( LvalueRef::bind(&raw const node ) , &raw mut __tmp_13 , ) ); temporary!(__tmp_14, std___cpp2rust_tree_int__std_pair_const_int__int___std___cpp2rust_key_of_map_int__int___std_less_int___std_allocator_std_pair_const_int__int____true_::get_allocator ( LvalueRef::bind(&raw const m . __base ) , &raw mut __tmp_14 , ) ); allocator_operator_EqualEqual_161 ( LvalueRef ::bind ( & mut __tmp_13 ) , LvalueRef ::bind ( & mut __tmp_14 ) , ) }   )      );
                 }
             };
             {
@@ -3126,22 +3136,22 @@ unsafe fn main_0() -> i32 {
     };
     {
         {
-            let mut __tmp_14 = {
+            let mut __tmp_15 = {
                 std___cpp2rust_node_handle_std___cpp2rust_tree_node_std_pair_const_int__int____std_pair_const_int__int___std_allocator_std_pair_const_int__int___::empty ( LvalueRef::bind(&raw const node ) , )
             };
-            (*libcc2rs::cout_unsafe()).put(__tmp_14);
+            (*libcc2rs::cout_unsafe()).put(__tmp_15);
         };
         {
             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     {
-        temporary!(__tmp_16: [ std_chars_format ; 3] = ZeroInitialization::zero_init());
-        temporary!(__tmp_15: CxxInitializerList<std_chars_format> = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: [ std_chars_format ; 3] = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: CxxInitializerList<std_chars_format> = ZeroInitialization::zero_init());
         let __range1: *mut CxxInitializerList<std_chars_format> = temporary!(
-            __tmp_15 = CxxInitializerList::new(
+            __tmp_16 = CxxInitializerList::new(
                 temporary!(
-                    __tmp_16 = [
+                    __tmp_17 = [
                         std_chars_format_hex,
                         std_chars_format_general,
                         std_chars_format_fixed,
@@ -3158,12 +3168,12 @@ unsafe fn main_0() -> i32 {
         ) {
             let mut f: std_chars_format = *__begin1;
             {
-                temporary!(__tmp_18: [ *const libc::c_char ; 5] = ZeroInitialization::zero_init());
-                temporary!(__tmp_17: CxxInitializerList<*const libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_19: [ *const libc::c_char ; 5] = ZeroInitialization::zero_init());
+                temporary!(__tmp_18: CxxInitializerList<*const libc::c_char> = ZeroInitialization::zero_init());
                 let __range2: *mut CxxInitializerList<*const libc::c_char> = temporary!(
-                    __tmp_17 = CxxInitializerList::new(
+                    __tmp_18 = CxxInitializerList::new(
                         temporary!(
-                            __tmp_18 = [
+                            __tmp_19 = [
                                 c"inf".as_ptr(),
                                 c"-INFINITY".as_ptr(),
                                 c"nan".as_ptr(),
@@ -3181,10 +3191,10 @@ unsafe fn main_0() -> i32 {
                     (&mut __end2).bind_lvalue_const(),
                 ) {
                     let mut s: Vec<libc::c_char> = {
-                        let mut __tmp_19 = { *__begin2 };
+                        let mut __tmp_20 = { *__begin2 };
                         std::slice::from_raw_parts(
-                            __tmp_19,
-                            (0..).take_while(|&i| *(__tmp_19).add(i) != 0).count() + 1,
+                            __tmp_20,
+                            (0..).take_while(|&i| *(__tmp_20).add(i) != 0).count() + 1,
                         )
                         .to_vec()
                     };
@@ -3204,8 +3214,8 @@ unsafe fn main_0() -> i32 {
                                     &raw mut (*libcc2rs::cout_unsafe())
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_20,) => {
-                                        (*__tmp_20).put(
+                                    (__tmp_21,) => {
+                                        (*__tmp_21).put(
                                             ((r.ptr as usize)
                                                 .wrapping_sub((s).as_mut_ptr() as usize)
                                                 .cast_signed()
@@ -3239,19 +3249,19 @@ unsafe fn main_0() -> i32 {
         p2 = ::std::mem::take(&mut p1);
     };
     {
-        temporary!(__tmp_23: ExceptionPtr = ZeroInitialization::zero_init());
         temporary!(__tmp_24: ExceptionPtr = ZeroInitialization::zero_init());
+        temporary!(__tmp_25: ExceptionPtr = ZeroInitialization::zero_init());
         {
             match ({
-                let mut __tmp_22 = { (p1) == (*temporary!(__tmp_23 = ExceptionPtr::default())) };
+                let mut __tmp_23 = { (p1) == (*temporary!(__tmp_24 = ExceptionPtr::default())) };
                 {
-                    (*libcc2rs::cout_unsafe()).put(__tmp_22);
+                    (*libcc2rs::cout_unsafe()).put(__tmp_23);
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             } as *mut Stream,)
             {
-                (__tmp_21,) => {
-                    (*__tmp_21).put((p2) == (*temporary!(__tmp_24 = ExceptionPtr::default())));
+                (__tmp_22,) => {
+                    (*__tmp_22).put((p2) == (*temporary!(__tmp_25 = ExceptionPtr::default())));
                 }
             };
             {
@@ -3262,8 +3272,8 @@ unsafe fn main_0() -> i32 {
     p1 = (p2).clone();
     {
         {
-            let mut __tmp_25 = { (p1) == (p2) };
-            (*libcc2rs::cout_unsafe()).put(__tmp_25);
+            let mut __tmp_26 = { (p1) == (p2) };
+            (*libcc2rs::cout_unsafe()).put(__tmp_26);
         };
         {
             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
@@ -3283,49 +3293,49 @@ unsafe fn main_0() -> i32 {
     ));
     {
         match (match (match (match ({
-            let mut __tmp_30 = {
+            let mut __tmp_31 = {
                 !(Cpp17EqualityComparable::is_equal(
                     (&mut it).bind_lvalue_const(),
                     (&mut ci).bind_lvalue_const(),
                 ))
             };
             {
-                (*libcc2rs::cout_unsafe()).put(__tmp_30);
+                (*libcc2rs::cout_unsafe()).put(__tmp_31);
                 &raw mut (*libcc2rs::cout_unsafe())
             }
         } as *mut Stream,)
         {
-            (__tmp_29,) => {
-                (*__tmp_29).put(
+            (__tmp_30,) => {
+                (*__tmp_30).put(
                     !(Cpp17EqualityComparable::is_equal(
                         (&mut ci).bind_lvalue_const(),
                         (&mut it).bind_lvalue_const(),
                     )),
                 );
+                &raw mut (*__tmp_30)
+            }
+        } as *mut Stream,)
+        {
+            (__tmp_29,) => {
+                (*__tmp_29).put(Cpp17EqualityComparable::is_equal(
+                    (&mut ci).bind_lvalue_const(),
+                    (&mut it).bind_lvalue_const(),
+                ));
                 &raw mut (*__tmp_29)
             }
         } as *mut Stream,)
         {
             (__tmp_28,) => {
-                (*__tmp_28).put(Cpp17EqualityComparable::is_equal(
-                    (&mut ci).bind_lvalue_const(),
-                    (&mut it).bind_lvalue_const(),
-                ));
+                (*__tmp_28).put(libcc2rs::is_lt(__normal_iterator_operator_Spaceship_163(
+                    LvalueRef::bind(&it),
+                    LvalueRef::bind(&ci),
+                )));
                 &raw mut (*__tmp_28)
             }
         } as *mut Stream,)
         {
             (__tmp_27,) => {
-                (*__tmp_27).put(libcc2rs::is_lt(__normal_iterator_operator_Spaceship_163(
-                    LvalueRef::bind(&it),
-                    LvalueRef::bind(&ci),
-                )));
-                &raw mut (*__tmp_27)
-            }
-        } as *mut Stream,)
-        {
-            (__tmp_26,) => {
-                (*__tmp_26).put(__normal_iterator_operator_Minus_164(
+                (*__tmp_27).put(__normal_iterator_operator_Minus_164(
                     LvalueRef::bind(&ci),
                     LvalueRef::bind(&it),
                 ) as i64);
@@ -3340,92 +3350,92 @@ unsafe fn main_0() -> i32 {
         vobj,
         std_variant_X__X_ptr__std_reference_wrapper_X__,
         |vobj| {
-            temporary!(__tmp_31: X = ZeroInitialization::zero_init());
+            temporary!(__tmp_32: X = ZeroInitialization::zero_init());
             std_variant_X__X_ptr__std_reference_wrapper_X__::constructor_4_1(
                 vobj,
-                RvalueRef::bind(temporary!(__tmp_31 = X { n: 1 })),
+                RvalueRef::bind(temporary!(__tmp_32 = X { n: 1 })),
             )
         }
     );
     {
-        temporary!(__tmp_33: DataMemberPointer = ZeroInitialization::zero_init());
+        temporary!(__tmp_34: DataMemberPointer = ZeroInitialization::zero_init());
         {
-            let mut __tmp_32 = {
+            let mut __tmp_33 = {
                 *(({
                     temporary!(
-                        __tmp_33 =
+                        __tmp_34 =
                             DataMemberPointer::from_offset(::std::mem::offset_of!(X, n) as isize)
                     );
-                    visit_149(RvalueRef::bind(&mut __tmp_33), LvalueRef::bind(&mut vobj))
+                    visit_149(RvalueRef::bind(&mut __tmp_34), LvalueRef::bind(&mut vobj))
                 })
                 .as_ptr() as *mut i32)
             };
-            (*libcc2rs::cout_unsafe()).put(__tmp_32);
+            (*libcc2rs::cout_unsafe()).put(__tmp_33);
         }
     };
     object!(varg, std_variant_int__short_, |varg| {
-        temporary!(__tmp_34: i32 = ZeroInitialization::zero_init());
-        std_variant_int__short_::constructor_4_1(varg, RvalueRef::bind(temporary!(__tmp_34 = 2)))
+        temporary!(__tmp_35: i32 = ZeroInitialization::zero_init());
+        std_variant_int__short_::constructor_4_1(varg, RvalueRef::bind(temporary!(__tmp_35 = 2)))
     });
     {
-        temporary!(__tmp_36: MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<X >>,i32 ,) -> i32 > > = ZeroInitialization::zero_init());
+        temporary!(__tmp_37: MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<X >>,i32 ,) -> i32 > > = ZeroInitialization::zero_init());
         {
-            let mut __tmp_35 = {
+            let mut __tmp_36 = {
                 {
                     temporary!(
-                        __tmp_36 = MemberFunctionPointer::new(Some(
+                        __tmp_37 = MemberFunctionPointer::new(Some(
                             X::sum as unsafe fn(LvalueRef<Const<X>>, i32) -> i32
                         ))
                     );
                     visit_150(
-                        RvalueRef::bind(&mut __tmp_36),
+                        RvalueRef::bind(&mut __tmp_37),
                         LvalueRef::bind(&mut vobj),
                         LvalueRef::bind(&mut varg),
                     )
                 }
             };
-            (*libcc2rs::cout_unsafe()).put(__tmp_35);
+            (*libcc2rs::cout_unsafe()).put(__tmp_36);
         }
     };
     {
-        temporary!(__tmp_37: *mut X = ZeroInitialization::zero_init());
+        temporary!(__tmp_38: *mut X = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_37 = &mut x as *mut X);
+            temporary!(__tmp_38 = &mut x as *mut X);
             std_variant_X__X_ptr__std_reference_wrapper_X__::operator_assign_11_struct_X_ptr_0_1_0(
                 LvalueRef::bind(&raw mut vobj),
-                RvalueRef::bind(&mut __tmp_37),
+                RvalueRef::bind(&mut __tmp_38),
             )
         }
     };
     {
-        temporary!(__tmp_40: DataMemberPointer = ZeroInitialization::zero_init());
-        temporary!(__tmp_41: MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<X >>,i32 ,) -> i32 > > = ZeroInitialization::zero_init());
+        temporary!(__tmp_41: DataMemberPointer = ZeroInitialization::zero_init());
+        temporary!(__tmp_42: MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<X >>,i32 ,) -> i32 > > = ZeroInitialization::zero_init());
         match ({
-            let mut __tmp_39 = {
+            let mut __tmp_40 = {
                 *(({
                     temporary!(
-                        __tmp_40 =
+                        __tmp_41 =
                             DataMemberPointer::from_offset(::std::mem::offset_of!(X, n) as isize)
                     );
-                    visit_149(RvalueRef::bind(&mut __tmp_40), LvalueRef::bind(&mut vobj))
+                    visit_149(RvalueRef::bind(&mut __tmp_41), LvalueRef::bind(&mut vobj))
                 })
                 .as_ptr() as *mut i32)
             };
             {
-                (*libcc2rs::cout_unsafe()).put(__tmp_39);
+                (*libcc2rs::cout_unsafe()).put(__tmp_40);
                 &raw mut (*libcc2rs::cout_unsafe())
             }
         } as *mut Stream,)
         {
-            (__tmp_38,) => {
-                (*__tmp_38).put({
+            (__tmp_39,) => {
+                (*__tmp_39).put({
                     temporary!(
-                        __tmp_41 = MemberFunctionPointer::new(Some(
+                        __tmp_42 = MemberFunctionPointer::new(Some(
                             X::sum as unsafe fn(LvalueRef<Const<X>>, i32) -> i32
                         ))
                     );
                     visit_150(
-                        RvalueRef::bind(&mut __tmp_41),
+                        RvalueRef::bind(&mut __tmp_42),
                         LvalueRef::bind(&mut vobj),
                         LvalueRef::bind(&mut varg),
                     )
@@ -3434,44 +3444,44 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_42: *mut X = ZeroInitialization::zero_init());
+        temporary!(__tmp_43: *mut X = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_42 = ref_165(LvalueRef::bind(&mut x),));
-            std_variant_X__X_ptr__std_reference_wrapper_X__ :: operator_assign_11_class_std_reference_wrapper_struct_X__0_2_0 ( LvalueRef::bind(&raw mut vobj ) , RvalueRef ::bind ( & mut __tmp_42 ) , )
+            temporary!(__tmp_43 = ref_165(LvalueRef::bind(&mut x),));
+            std_variant_X__X_ptr__std_reference_wrapper_X__ :: operator_assign_11_class_std_reference_wrapper_struct_X__0_2_0 ( LvalueRef::bind(&raw mut vobj ) , RvalueRef ::bind ( & mut __tmp_43 ) , )
         }
     };
     x.n = 7;
     {
-        temporary!(__tmp_45: DataMemberPointer = ZeroInitialization::zero_init());
-        temporary!(__tmp_46: MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<X >>,i32 ,) -> i32 > > = ZeroInitialization::zero_init());
+        temporary!(__tmp_46: DataMemberPointer = ZeroInitialization::zero_init());
+        temporary!(__tmp_47: MemberFunctionPointer< Option<unsafe fn(LvalueRef<Const<X >>,i32 ,) -> i32 > > = ZeroInitialization::zero_init());
         {
             match ({
-                let mut __tmp_44 = {
+                let mut __tmp_45 = {
                     *(({
                         temporary!(
-                            __tmp_45 = DataMemberPointer::from_offset(
+                            __tmp_46 = DataMemberPointer::from_offset(
                                 ::std::mem::offset_of!(X, n) as isize
                             )
                         );
-                        visit_149(RvalueRef::bind(&mut __tmp_45), LvalueRef::bind(&mut vobj))
+                        visit_149(RvalueRef::bind(&mut __tmp_46), LvalueRef::bind(&mut vobj))
                     })
                     .as_ptr() as *mut i32)
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(__tmp_44);
+                    (*libcc2rs::cout_unsafe()).put(__tmp_45);
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             } as *mut Stream,)
             {
-                (__tmp_43,) => {
-                    (*__tmp_43).put({
+                (__tmp_44,) => {
+                    (*__tmp_44).put({
                         temporary!(
-                            __tmp_46 = MemberFunctionPointer::new(Some(
+                            __tmp_47 = MemberFunctionPointer::new(Some(
                                 X::sum as unsafe fn(LvalueRef<Const<X>>, i32) -> i32
                             ))
                         );
                         visit_150(
-                            RvalueRef::bind(&mut __tmp_46),
+                            RvalueRef::bind(&mut __tmp_47),
                             LvalueRef::bind(&mut vobj),
                             LvalueRef::bind(&mut varg),
                         )
@@ -3484,11 +3494,11 @@ unsafe fn main_0() -> i32 {
         }
     };
     let mut in_: Stream = {
-        temporary!(__tmp_47: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_48: Vec<libc::c_char> = ZeroInitialization::zero_init());
         Stream::from_bytes(
             string_bytes(&std::mem::replace(
                 &mut (*(temporary!(
-                    __tmp_47 = std::slice::from_raw_parts(
+                    __tmp_48 = std::slice::from_raw_parts(
                         c"3 4 5".as_ptr(),
                         (0..)
                             .take_while(|&i| *(c"3 4 5".as_ptr()).add(i) != 0)
@@ -3539,77 +3549,77 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_52: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_53: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_51: std_tuple_int__int_ = ZeroInitialization::zero_init());
-        temporary!(__tmp_54: [i32; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_56: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_54: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_52: std_tuple_int__int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_55: [i32; 2] = ZeroInitialization::zero_init());
         temporary!(__tmp_57: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_55: std_tuple_int__int_ = ZeroInitialization::zero_init());
-        temporary!(__tmp_58: [i32; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_60: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_61: i64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_59: std_tuple_int__long_ = ZeroInitialization::zero_init());
-        temporary!(__tmp_62: (i32, i32) = ZeroInitialization::zero_init());
+        temporary!(__tmp_58: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_56: std_tuple_int__int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_59: [i32; 2] = ZeroInitialization::zero_init());
+        temporary!(__tmp_61: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_62: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_60: std_tuple_int__long_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_63: (i32, i32) = ZeroInitialization::zero_init());
         {
             match (match ({
-                let mut __tmp_50 = {
+                let mut __tmp_51 = {
                     {
                         temporary!(
-                            __tmp_51,
+                            __tmp_52,
                             std_tuple_int__int_::constructor_3_1(
-                                &raw mut __tmp_51,
-                                RvalueRef::bind(temporary!(__tmp_52 = 1)),
-                                RvalueRef::bind(temporary!(__tmp_53 = 2))
+                                &raw mut __tmp_52,
+                                RvalueRef::bind(temporary!(__tmp_53 = 1)),
+                                RvalueRef::bind(temporary!(__tmp_54 = 2))
                             )
                         );
-                        temporary!(__tmp_54 = [1, 2,]);
+                        temporary!(__tmp_55 = [1, 2,]);
                         operator_eq_44(
-                            LvalueRef::bind(&mut __tmp_51),
-                            LvalueRef::bind(&mut __tmp_54),
+                            LvalueRef::bind(&mut __tmp_52),
+                            LvalueRef::bind(&mut __tmp_55),
                         )
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(__tmp_50);
+                    (*libcc2rs::cout_unsafe()).put(__tmp_51);
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             } as *mut Stream,)
             {
-                (__tmp_49,) => {
-                    (*__tmp_49).put(libcc2rs::is_lt({
+                (__tmp_50,) => {
+                    (*__tmp_50).put(libcc2rs::is_lt({
                         temporary!(
-                            __tmp_55,
+                            __tmp_56,
                             std_tuple_int__int_::constructor_3_1(
-                                &raw mut __tmp_55,
-                                RvalueRef::bind(temporary!(__tmp_56 = 1)),
-                                RvalueRef::bind(temporary!(__tmp_57 = 2))
+                                &raw mut __tmp_56,
+                                RvalueRef::bind(temporary!(__tmp_57 = 1)),
+                                RvalueRef::bind(temporary!(__tmp_58 = 2))
                             )
                         );
-                        temporary!(__tmp_58 = [1, 3,]);
+                        temporary!(__tmp_59 = [1, 3,]);
                         operator_cmp_46(
-                            LvalueRef::bind(&mut __tmp_55),
-                            LvalueRef::bind(&mut __tmp_58),
+                            LvalueRef::bind(&mut __tmp_56),
+                            LvalueRef::bind(&mut __tmp_59),
                         )
                     }));
-                    &raw mut (*__tmp_49)
+                    &raw mut (*__tmp_50)
                 }
             } as *mut Stream,)
             {
-                (__tmp_48,) => {
-                    (*__tmp_48).put({
+                (__tmp_49,) => {
+                    (*__tmp_49).put({
                         temporary!(
-                            __tmp_59,
+                            __tmp_60,
                             std_tuple_int__long_::constructor_3_1(
-                                &raw mut __tmp_59,
-                                RvalueRef::bind(temporary!(__tmp_60 = 1)),
-                                RvalueRef::bind(temporary!(__tmp_61 = 2_i64))
+                                &raw mut __tmp_60,
+                                RvalueRef::bind(temporary!(__tmp_61 = 1)),
+                                RvalueRef::bind(temporary!(__tmp_62 = 2_i64))
                             )
                         );
-                        temporary!(__tmp_62 = (1, 2));
+                        temporary!(__tmp_63 = (1, 2));
                         operator_eq_45(
-                            LvalueRef::bind(&mut __tmp_59),
-                            LvalueRef::bind(&mut __tmp_62),
+                            LvalueRef::bind(&mut __tmp_60),
+                            LvalueRef::bind(&mut __tmp_63),
                         )
                     });
                 }
@@ -3747,24 +3757,24 @@ pub unsafe fn __normal_iterator_operator_Minus_164(
     let a = a.as_ptr() as *const RandomAccessIterator<i32>;
     let b = b.as_ptr() as *const RandomAccessIterator<i32>;
     return {
-        temporary!(__tmp_64: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_65: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_66: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_65,
-                Constructor::construct(&raw mut __tmp_65, ((a).bind_lvalue_const(),))
+                __tmp_66,
+                Constructor::construct(&raw mut __tmp_66, ((a).bind_lvalue_const(),))
             );
             match (temporary!(
-                __tmp_64,
-                Constructor::construct(&raw mut __tmp_64, ((b).bind_lvalue_const(),))
+                __tmp_65,
+                Constructor::construct(&raw mut __tmp_65, ((b).bind_lvalue_const(),))
             ) as *const RandomAccessIterator<i32>,)
             {
-                (__tmp_63,) => {
+                (__tmp_64,) => {
                     let mut __r: isize = 0;
                     Subtraction::subtraction(
                         &raw mut __r,
-                        (&mut __tmp_65).bind_lvalue_const(),
-                        (__tmp_63).bind_lvalue_const(),
+                        (&mut __tmp_66).bind_lvalue_const(),
+                        (__tmp_64).bind_lvalue_const(),
                     );
                     __r
                 }
@@ -3779,24 +3789,24 @@ pub unsafe fn __normal_iterator_operator_Minus_171(
     let a = a.as_ptr() as *const RandomAccessIterator<i32>;
     let b = b.as_ptr() as *const RandomAccessIterator<i32>;
     return {
-        temporary!(__tmp_67: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_68: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_69: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_68,
-                Constructor::construct(&raw mut __tmp_68, ((b).bind_lvalue_const(),))
+                __tmp_69,
+                Constructor::construct(&raw mut __tmp_69, ((b).bind_lvalue_const(),))
             );
             match (temporary!(
-                __tmp_67,
-                Constructor::construct(&raw mut __tmp_67, ((a).bind_lvalue_const(),))
+                __tmp_68,
+                Constructor::construct(&raw mut __tmp_68, ((a).bind_lvalue_const(),))
             ) as *const RandomAccessIterator<i32>,)
             {
-                (__tmp_66,) => {
+                (__tmp_67,) => {
                     let mut __r: isize = 0;
                     Subtraction::subtraction(
                         &raw mut __r,
-                        (__tmp_66).bind_lvalue_const(),
-                        (&mut __tmp_68).bind_lvalue_const(),
+                        (__tmp_67).bind_lvalue_const(),
+                        (&mut __tmp_69).bind_lvalue_const(),
                     );
                     __r
                 }

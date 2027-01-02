@@ -174,6 +174,30 @@ fn main_0() -> i32 {
     assert!({ ((*h2.borrow()).items).size() == 0_usize });
     return 0;
 }
+pub fn allocator_allocate_2(
+    self_: LvalueRef<CxxAllocator<NoCopy>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<NoCopy> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<NoCopy> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_3(_a0: LvalueRef<Const<CxxAllocator<NoCopy>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(4usize as u64)
+        as usize;
+}
+pub fn allocator_destroy_4(_a0: LvalueRef<CxxAllocator<NoCopy>>, mut object: Ptr<NoCopy>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_operator_EqualEqual_5(
+    _a0: LvalueRef<Const<CxxAllocator<NoCopy>>>,
+    _a1: LvalueRef<Const<CxxAllocator<NoCopy>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
 impl CopyAssignable for PrivateCopy {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("PrivateCopy::copy_assign is never defined")

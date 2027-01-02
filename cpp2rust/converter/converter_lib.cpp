@@ -48,6 +48,7 @@
 #include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
 #include "converter/symbols.h"
+#include "converter/template_objects.h"
 #include "translated_headers.h"
 
 // https://doc.rust-lang.org/reference/keywords.html
@@ -1843,6 +1844,11 @@ static bool IsSpecialConstructor(const clang::CXXConstructorDecl *ctor) {
       (!IsUserWrittenMember(ctor) && !IsTranslatedSpecialMember(ctor))) {
     return false;
   }
+  // The methods of the traits aren't variadic. Without a parameter, a
+  // constructor can't use the arguments.
+  if (ctor->isVariadic() && ctor->getNumParams() != 0) {
+    return false;
+  }
   if (ctor->isDefaultConstructor()) {
     return true;
   }
@@ -3016,6 +3022,12 @@ static std::string GetLocationID(const clang::Decl *decl) {
     if (auto *function = clang::dyn_cast<clang::FunctionDecl>(decl)) {
       id += ':' + function->getNameAsString();
     }
+  }
+  // They have no place of their own.
+  if (auto *var = clang::dyn_cast<clang::VarDecl>(decl);
+      var && var->getIdentifier() &&
+      var->getName().starts_with(kTemplateObjectPrefix)) {
+    id += ':' + var->getNameAsString();
   }
   return id + GetFileOfDecl(decl);
 }

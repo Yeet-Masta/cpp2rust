@@ -294,7 +294,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__int__ {
     pub fn constructor_1_2(this: Ptr<Self>, args: RvalueRef<(Value<i32>, Value<i32>)>) {
         let args = args.as_pointer();
         field!(this, __base).write(<std___cpp2rust_tree_link>::default());
-        Constructor::construct(field_ptr!(this, value), (((args).clone()).bind_rvalue(),));
+        move_keyed_pair(field_ptr!(this, value), ((args).clone()).bind_rvalue());
     }
 }
 #[derive(TypeTraits)]
@@ -1003,6 +1003,46 @@ fn main_0() -> i32 {
         allocators_17()
     };
     0
+}
+pub fn allocator_allocate_23(
+    self_: LvalueRef<CxxAllocator<bool>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<bool> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<bool> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_24(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i32> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_25(_a0: LvalueRef<Const<CxxAllocator<bool>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<bool>() as u64) as usize;
+}
+pub fn allocator_max_size_26(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub fn allocator_construct_27(_a0: LvalueRef<CxxAllocator<bool>>, mut object: Ptr<bool>) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<bool>();
+        (__p.clone()).write(false);
+        __p
+    };
+}
+pub fn allocator_destroy_28(_a0: LvalueRef<CxxAllocator<bool>>, mut object: Ptr<bool>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_29(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
 }
 pub fn allocator_operator_EqualEqual_18(
     _a0: LvalueRef<Const<CxxAllocator<(Value<i32>, Value<i32>)>>>,

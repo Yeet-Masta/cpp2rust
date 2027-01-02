@@ -55,6 +55,8 @@ public:
     for (auto *var : variables_) {
       if (!hoisted_.contains(var)) {
         var->setType(ctx_.getLValueReferenceType(var->getType()));
+        // Its initializer isn't that of a reference.
+        var->ensureEvaluatedStmt()->WasEvaluated = true;
         returned_variables.insert(var);
       }
     }

@@ -857,6 +857,14 @@ pub fn make_pair_15(__return: Ptr<(Value<i32>, Value<u64>)>, x: LvalueRef<i32>, 
     }
     panic!("ub: non-void function does not return a value")
 }
+pub fn allocator_operator_EqualEqual_16(
+    _a0: LvalueRef<Const<CxxAllocator<(Value<i32>, Value<u64>)>>>,
+    _a1: LvalueRef<Const<CxxAllocator<(Value<i32>, Value<u64>)>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_int__unsigned_long___true_ {
     fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
         let t = t.as_pointer();

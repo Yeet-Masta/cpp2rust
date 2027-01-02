@@ -455,15 +455,65 @@ thread_local!(
     };
     static ls_12: Ptr<Vec<i8>> = __static_tmp_0.with(Value::as_pointer);
 );
-pub fn destroy_object_13(mut location: Ptr<Vec<i8>>) {
+pub fn allocator_operator_EqualEqual_13(
+    _a0: LvalueRef<Const<CxxAllocator<i32>>>,
+    _a1: LvalueRef<Const<CxxAllocator<i32>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
+pub fn destroy_object_14(mut location: Ptr<Vec<i8>>) {
     {
         Destructible::destroy(ReferenceBinding::bind_lvalue((location).clone()));
     }
 }
 pub fn destroy_at_11(mut location: Ptr<Vec<i8>>) {
     {
-        destroy_object_13((location).clone())
+        destroy_object_14((location).clone())
     };
+}
+pub fn allocator_allocate_15(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i32> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_16(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub fn allocator_construct_17(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: LvalueRef<Const<i32>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_18(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_destroy_19(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
 }
 pub fn __cpp2rust_init_globals() {
     __init_si_4();

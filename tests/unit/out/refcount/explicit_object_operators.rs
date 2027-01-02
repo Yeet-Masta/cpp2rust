@@ -622,6 +622,14 @@ fn main_0() -> i32 {
     });
     0
 }
+pub fn allocator_operator_EqualEqual_34(
+    _a0: LvalueRef<Const<CxxAllocator<std_variant_int__Tree_ptr_>>>,
+    _a1: LvalueRef<Const<CxxAllocator<std_variant_int__Tree_ptr_>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for std_variant_int__Tree_ptr_ {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;

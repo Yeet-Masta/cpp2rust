@@ -92,6 +92,30 @@ __p } ));
     assert!(   (   (  *(    * ((std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ :: operator_deref ( LvalueRef::bind(&raw const v ) , ) ).as_ptr() as *mut CxxVector<u8> )     ).element( 2_usize  )  ) as i32   ) == ( 5 )    );
     return 0;
 }
+pub unsafe fn allocator_allocate_2(
+    self_: LvalueRef<CxxAllocator<u8>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut u8 {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<u8>;
+    return <CxxAllocator<u8> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_3(_a0: LvalueRef<Const<CxxAllocator<u8>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<u8>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<u8>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_4(_a0: LvalueRef<CxxAllocator<u8>>, mut object: *mut u8) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<u8>;
+    {
+        let __p: *mut u8 = (object as *mut ::libc::c_void).cast();
+        (__p).write(0_u8);
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_5(_a0: LvalueRef<CxxAllocator<u8>>, mut object: *mut u8) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<u8>;
+}
 impl MoveAssignable for std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____::move_assign is never defined") } }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const g_0);

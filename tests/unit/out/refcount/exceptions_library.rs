@@ -2750,7 +2750,7 @@ impl std___cpp2rust_hash_node_std_pair_const_int__int__ {
         let args = args.as_pointer();
         field!(this, __base).write(<std___cpp2rust_hash_link>::default());
         field!(this, code).write(0_usize);
-        Constructor::construct(field_ptr!(this, value), (((args).clone()).bind_rvalue(),));
+        move_keyed_pair(field_ptr!(this, value), ((args).clone()).bind_rvalue());
     }
 }
 #[derive(TypeTraits)]
@@ -3469,7 +3469,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__int__ {
     pub fn constructor_1_2(this: Ptr<Self>, args: RvalueRef<(Value<i32>, Value<i32>)>) {
         let args = args.as_pointer();
         field!(this, __base).write(<std___cpp2rust_tree_link>::default());
-        Constructor::construct(field_ptr!(this, value), (((args).clone()).bind_rvalue(),));
+        move_keyed_pair(field_ptr!(this, value), ((args).clone()).bind_rvalue());
     }
 }
 #[derive(TypeTraits)]
@@ -3488,7 +3488,7 @@ pub struct std___cpp2rust_tree_node_std_pair_const_int__int__ {
 impl std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ { pub  fn constructor_1_1(this: Ptr<Self>, args: LvalueRef<Const<(Value<Vec<i8>>, Value<i32>) >>, ) { let args = args.const_cast(); field!(this, __base).write(<std___cpp2rust_tree_link >::default() ); Constructor::construct( field_ptr!(this, value) , (((args ).clone()).bind_lvalue_const(),)) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, value)));
  } }); } }
-impl std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ { pub  fn constructor_1_2(this: Ptr<Self>, args: RvalueRef<(Value<Vec<i8>>, Value<i32>) >, ) { let args = args.as_pointer(); field!(this, __base).write(<std___cpp2rust_tree_link >::default() ); Constructor::construct( field_ptr!(this, value) , (((args ).clone()).bind_rvalue(),)) ;
+impl std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ { pub  fn constructor_1_2(this: Ptr<Self>, args: RvalueRef<(Value<Vec<i8>>, Value<i32>) >, ) { let args = args.as_pointer(); field!(this, __base).write(<std___cpp2rust_tree_link >::default() ); move_keyed_pair( field_ptr!(this, value) , ((args ).clone()).bind_rvalue()) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, value)));
  } }); } }
 #[derive(TypeTraits)]
@@ -3504,7 +3504,7 @@ pub struct std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_ch
     #[byte_size(40)]
     pub value: (Value<Vec<i8>>, Value<i32>),
 }
-impl std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ { pub  fn constructor_6(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write({ (*_a0.upgrade().deref()) . __base .clone() } ); Constructor::construct( field_ptr!(this, value) , ((field_ptr!(_a0 , value) ).bind_rvalue(),)) ;
+impl std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ { pub  fn constructor_6(this: Ptr<Self>, _a0: RvalueRef<std___cpp2rust_tree_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____int__ >, ) { let _a0 = _a0.as_pointer(); field!(this, __base).write({ (*_a0.upgrade().deref()) . __base .clone() } ); move_keyed_pair( field_ptr!(this, value) , (field_ptr!(_a0 , value) ).bind_rvalue()) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, value)));
  } }); } }
 pub fn __cpp2rust_tree_next_34(
@@ -6046,6 +6046,39 @@ fn main_0() -> i32 {
     };
     0
 }
+pub fn throwing_allocator_allocate_117(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+) -> Ptr<i32> {
+    let self_ = self_.as_pointer();
+    if n > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i32>() as u64)
+        as usize)
+    {
+        ::libcc2rs::throw(
+            {
+                let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
+                std_bad_array_new_length::constructor_1(__p.clone());
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                }),
+                ("St9exception", |__p| {
+                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
+                }),
+            ],
+        );
+    }
+    if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_118()
+        };
+    }
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
 pub fn array_at_105(self_: LvalueRef<Box<[i32]>>, mut n: usize) -> LvalueRef<i32> {
     let self_ = self_.as_pointer();
     if n >= (2_u64 as usize) {
@@ -6058,11 +6091,11 @@ pub fn array_at_105(self_: LvalueRef<Box<[i32]>>, mut n: usize) -> LvalueRef<i32
 pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         {
-            throwing___throw_bad_typeid_119()
+            throwing___throw_bad_typeid_121()
         };
     }
     {
-        let mut node: Ptr<Node_117> = (*first_118.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_119> = (*first_120.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if {
@@ -6090,15 +6123,15 @@ pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_117 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_119 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_118.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_120.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_118.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!(*first_118.with(Value::clone).borrow(), info));
+    first_120.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!(*first_120.with(Value::clone).borrow(), info));
 }
 pub fn dynamic_cast_or_throw_115(object: LvalueRef<B>) -> LvalueRef<D> {
     let object = object.as_pointer();
@@ -6118,10 +6151,10 @@ pub fn dynamic_cast_or_throw_115(object: LvalueRef<B>) -> LvalueRef<D> {
             return LvalueRef::bind(p);
         }
     }
-    ({ throwing___throw_bad_cast_120() });
+    ({ throwing___throw_bad_cast_122() });
     panic!("ub: non-void function does not return a value")
 }
-pub fn throwing___throw_invalid_argument_121(mut what: Ptr<i8>) {
+pub fn throwing___throw_invalid_argument_123(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_invalid_argument as ZeroInitialization>::zero_init());
@@ -6140,7 +6173,7 @@ pub fn throwing___throw_invalid_argument_121(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_length_error_122(mut what: Ptr<i8>) {
+pub fn throwing___throw_length_error_124(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_length_error as ZeroInitialization>::zero_init());
@@ -6178,7 +6211,7 @@ pub fn throwing___throw_out_of_range_33(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_bad_alloc_123() {
+pub fn throwing___throw_bad_alloc_118() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
@@ -6194,7 +6227,7 @@ pub fn throwing___throw_bad_alloc_123() {
         ],
     );
 }
-pub fn throwing___throw_bad_array_new_length_124() {
+pub fn throwing___throw_bad_array_new_length_125() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
@@ -6216,17 +6249,17 @@ pub fn throwing___throw_bad_array_new_length_124() {
 pub fn checked_array_size_32(mut n: usize) -> usize {
     if n > (((-1_i32 as usize) as u64).wrapping_div(8usize as u64) as usize) {
         {
-            throwing___throw_bad_array_new_length_124()
+            throwing___throw_bad_array_new_length_125()
         };
     }
     if ((n as u64).wrapping_mul(8usize as u64) >> 47) != 0_u64 {
         {
-            throwing___throw_bad_alloc_123()
+            throwing___throw_bad_alloc_118()
         };
     }
     return n;
 }
-pub fn throwing___throw_bad_cast_120() {
+pub fn throwing___throw_bad_cast_122() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_cast as ZeroInitialization>::zero_init());
@@ -6242,7 +6275,7 @@ pub fn throwing___throw_bad_cast_120() {
         ],
     );
 }
-pub fn throwing___throw_bad_typeid_119() {
+pub fn throwing___throw_bad_typeid_121() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_typeid as ZeroInitialization>::zero_init());
@@ -6325,7 +6358,7 @@ pub fn throwing___throw_bad_any_cast_6() {
         ],
     );
 }
-pub fn basic_string_replace_125(
+pub fn basic_string_replace_126(
     self_: LvalueRef<Vec<i8>>,
     mut pos: usize,
     mut count: usize,
@@ -6340,7 +6373,7 @@ pub fn basic_string_replace_125(
     let _dtor_copy = DestroyGuard::new(&copy);
     return LvalueRef::bind(
         ({
-            throwing_basic_string_replace_126(
+            throwing_basic_string_replace_127(
                 LvalueRef::bind((self_).clone()),
                 pos,
                 count,
@@ -6351,7 +6384,7 @@ pub fn basic_string_replace_125(
         .as_pointer(),
     );
 }
-pub fn basic_string_compare_127(
+pub fn basic_string_compare_128(
     self_: LvalueRef<Const<Vec<i8>>>,
     mut pos: usize,
     mut count: usize,
@@ -6382,7 +6415,7 @@ pub fn stod_112(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>) -> f64 {
     let mut value: f64 = libcc2rs::c_strtod((begin).clone(), after.as_pointer());
     if { (*after.borrow()).clone() } == { (begin).clone() } {
         {
-            throwing___throw_invalid_argument_121(Ptr::<i8>::from_string_literal(b"stod"))
+            throwing___throw_invalid_argument_123(Ptr::<i8>::from_string_literal(b"stod"))
         };
     }
     if (libcc2rs::cpp2rust_errno().read()) == libc::ERANGE {
@@ -6405,7 +6438,7 @@ pub fn stoul_113(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut bas
     let mut value: u64 = libcc2rs::c_strtoul((begin).clone(), after.as_pointer(), base);
     if { (*after.borrow()).clone() } == { (begin).clone() } {
         {
-            throwing___throw_invalid_argument_121(Ptr::<i8>::from_string_literal(b"stoul"))
+            throwing___throw_invalid_argument_123(Ptr::<i8>::from_string_literal(b"stoul"))
         };
     }
     if (libcc2rs::cpp2rust_errno().read()) == libc::ERANGE {
@@ -6428,7 +6461,7 @@ pub fn stoull_114(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut ba
     let mut value: u64 = libcc2rs::c_strtoul((begin).clone(), after.as_pointer(), base);
     if { (*after.borrow()).clone() } == { (begin).clone() } {
         {
-            throwing___throw_invalid_argument_121(Ptr::<i8>::from_string_literal(b"stoull"))
+            throwing___throw_invalid_argument_123(Ptr::<i8>::from_string_literal(b"stoull"))
         };
     }
     if (libcc2rs::cpp2rust_errno().read()) == libc::ERANGE {
@@ -6451,7 +6484,7 @@ pub fn stoi_111(string: LvalueRef<Const<Vec<i8>>>, mut end: Ptr<usize>, mut base
     let mut value: i64 = libcc2rs::c_strtol((begin).clone(), after.as_pointer(), base);
     if { (*after.borrow()).clone() } == { (begin).clone() } {
         {
-            throwing___throw_invalid_argument_121(Ptr::<i8>::from_string_literal(b"stoi"))
+            throwing___throw_invalid_argument_123(Ptr::<i8>::from_string_literal(b"stoi"))
         };
     }
     if ((libcc2rs::cpp2rust_errno().read()) == libc::ERANGE) || (value != ((value as i32) as i64)) {
@@ -6542,7 +6575,7 @@ pub fn throwing_basic_string_at_104(self_: LvalueRef<Vec<i8>>, mut pos: usize) -
     }
     return LvalueRef::bind(self_.decay().offset(pos));
 }
-pub fn check_position_128(self_: LvalueRef<Const<Vec<i8>>>, mut pos: usize, mut name: Ptr<i8>) {
+pub fn check_position_129(self_: LvalueRef<Const<Vec<i8>>>, mut pos: usize, mut name: Ptr<i8>) {
     let self_ = self_.const_cast();
     if ({ pos } > { (*self_.upgrade().deref()).len() - 1 }) {
         {
@@ -6647,7 +6680,7 @@ pub fn throwing_basic_string_substr_106(
 ) {
     let self_ = self_.const_cast();
     {
-        check_position_128(
+        check_position_129(
             LvalueRef::bind((self_).clone()),
             pos,
             Ptr::<i8>::from_string_literal(b"substr"),
@@ -6672,7 +6705,7 @@ pub fn throwing_basic_string_erase_107(
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     {
-        check_position_128(
+        check_position_129(
             LvalueRef::bind((self_).clone()),
             pos,
             Ptr::<i8>::from_string_literal(b"erase"),
@@ -6690,7 +6723,7 @@ pub fn throwing_basic_string_insert_108(
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     {
-        check_position_128(
+        check_position_129(
             LvalueRef::bind((self_).clone()),
             pos,
             Ptr::<i8>::from_string_literal(b"insert"),
@@ -6710,18 +6743,18 @@ pub fn throwing_basic_string_replace_109(
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     {
-        check_position_128(
+        check_position_129(
             LvalueRef::bind((self_).clone()),
             pos,
             Ptr::<i8>::from_string_literal(b"replace"),
         )
     };
     return LvalueRef::bind(
-        ({ basic_string_replace_125(LvalueRef::bind((self_).clone()), pos, n, other) })
+        ({ basic_string_replace_126(LvalueRef::bind((self_).clone()), pos, n, other) })
             .as_pointer(),
     );
 }
-pub fn throwing_basic_string_replace_126(
+pub fn throwing_basic_string_replace_127(
     self_: LvalueRef<Vec<i8>>,
     mut pos: usize,
     mut n: usize,
@@ -6730,7 +6763,7 @@ pub fn throwing_basic_string_replace_126(
 ) -> LvalueRef<Vec<i8>> {
     let self_ = self_.as_pointer();
     {
-        check_position_128(
+        check_position_129(
             LvalueRef::bind((self_).clone()),
             pos,
             Ptr::<i8>::from_string_literal(b"replace"),
@@ -6750,13 +6783,13 @@ pub fn throwing_basic_string_compare_110(
 ) -> i32 {
     let self_ = self_.const_cast();
     {
-        check_position_128(
+        check_position_129(
             LvalueRef::bind((self_).clone()),
             pos,
             Ptr::<i8>::from_string_literal(b"compare"),
         )
     };
-    return { basic_string_compare_127(LvalueRef::bind((self_).clone()), pos, n, other) };
+    return { basic_string_compare_128(LvalueRef::bind((self_).clone()), pos, n, other) };
 }
 pub fn throwing_vector_at_103(self_: LvalueRef<CxxVector<i32>>, mut n: usize) -> LvalueRef<i32> {
     let self_ = self_.as_pointer();
@@ -6835,10 +6868,10 @@ pub fn throwing_vector_at_103(self_: LvalueRef<CxxVector<i32>>, mut n: usize) ->
     }
     return LvalueRef::bind({ (*self_.upgrade().deref()).element(n) });
 }
-pub fn check_memory_of_vector_129(mut n: usize) {
+pub fn check_memory_of_vector_130(mut n: usize) {
     if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize) {
         {
-            throwing___throw_bad_alloc_123()
+            throwing___throw_bad_alloc_118()
         };
     }
 }
@@ -6846,10 +6879,10 @@ pub fn throwing_vector_reserve_116(self_: LvalueRef<CxxVector<i32>>, mut n: usiz
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).max_size() }) {
         {
-            throwing___throw_length_error_122(Ptr::<i8>::from_string_literal(b"vector::reserve"))
+            throwing___throw_length_error_124(Ptr::<i8>::from_string_literal(b"vector::reserve"))
         };
     }
-    ({ check_memory_of_vector_129(n) });
+    ({ check_memory_of_vector_130(n) });
     CxxVector::reserve(((self_).clone()).bind_lvalue(), n);
 }
 #[derive(TypeTraits)]
@@ -6857,16 +6890,16 @@ pub fn throwing_vector_reserve_116(self_: LvalueRef<CxxVector<i32>>, mut n: usiz
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_117 {
+pub struct Node_119 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_117>,
+    pub next: Ptr<Node_119>,
 }
 thread_local!(
-    static first_118: Value<Ptr<Node_117>> = Rc::new(RefCell::new(Ptr::<Node_117>::null()));
+    static first_120: Value<Ptr<Node_119>> = Rc::new(RefCell::new(Ptr::<Node_119>::null()));
 );
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_const_int__int___false_ {
     fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {

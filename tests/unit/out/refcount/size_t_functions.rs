@@ -6683,6 +6683,83 @@ pub struct Node_68 {
 libcc2rs::shared_static!(
     static first_69: Value<Ptr<Node_68>> = Rc::new(RefCell::new(Ptr::<Node_68>::null()));
 );
+pub fn allocator_allocate_70(
+    self_: LvalueRef<CxxAllocator<u64>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<u64> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<u64> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_71(
+    self_: LvalueRef<CxxAllocator<std_thread>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<std_thread> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<std_thread> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_max_size_72(_a0: LvalueRef<Const<CxxAllocator<u64>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<u64>() as u64) as usize;
+}
+pub fn allocator_max_size_73(_a0: LvalueRef<Const<CxxAllocator<std_thread>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(8usize as u64)
+        as usize;
+}
+pub fn allocator_construct_74(
+    _a0: LvalueRef<CxxAllocator<std_thread>>,
+    mut object: Ptr<std_thread>,
+    args: RvalueRef<std_thread>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<std_thread>();
+        std_thread::constructor_4(__p.clone(), RvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_75(
+    _a0: LvalueRef<CxxAllocator<u64>>,
+    mut object: Ptr<u64>,
+    args: LvalueRef<Const<u64>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<u64>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_76(
+    _a0: LvalueRef<CxxAllocator<u64>>,
+    mut object: Ptr<u64>,
+    args: RvalueRef<u64>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<u64>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_destroy_77(_a0: LvalueRef<CxxAllocator<u64>>, mut object: Ptr<u64>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_78(_a0: LvalueRef<CxxAllocator<std_thread>>, mut object: Ptr<std_thread>) {
+    let _a0 = _a0.as_pointer();
+    {
+        <std_thread as Destructible>::destroy(LvalueRef::bind((object).clone()))
+    };
+}
 impl Constructor<(RvalueRef<Self>,)> for std_thread_id {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

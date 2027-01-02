@@ -990,6 +990,48 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     0
 }
+pub unsafe fn allocator_allocate_9(
+    self_: LvalueRef<CxxAllocator<std_unique_ptr_A__std_default_delete_A__>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut std_unique_ptr_A__std_default_delete_A__ {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<std_unique_ptr_A__std_default_delete_A__>;
+    return <CxxAllocator<std_unique_ptr_A__std_default_delete_A__> as Cpp17Allocator>::allocate(
+        (self_).bind_lvalue(),
+        n,
+    );
+}
+pub unsafe fn allocator_max_size_10(
+    _a0: LvalueRef<Const<CxxAllocator<std_unique_ptr_A__std_default_delete_A__>>>,
+) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_unique_ptr_A__std_default_delete_A__>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<std_unique_ptr_A__std_default_delete_A__>() as u64)
+        as usize;
+}
+pub unsafe fn allocator_construct_11(
+    _a0: LvalueRef<CxxAllocator<std_unique_ptr_A__std_default_delete_A__>>,
+    mut object: *mut std_unique_ptr_A__std_default_delete_A__,
+    args: RvalueRef<std_unique_ptr_A__std_default_delete_A__>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_unique_ptr_A__std_default_delete_A__>;
+    let args = args.as_ptr() as *mut std_unique_ptr_A__std_default_delete_A__;
+    {
+        let __p: *mut std_unique_ptr_A__std_default_delete_A__ =
+            (object as *mut ::libc::c_void).cast();
+        std_unique_ptr_A__std_default_delete_A__::constructor_6(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_12(
+    _a0: LvalueRef<CxxAllocator<std_unique_ptr_A__std_default_delete_A__>>,
+    mut object: *mut std_unique_ptr_A__std_default_delete_A__,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_unique_ptr_A__std_default_delete_A__>;
+    <std_unique_ptr_A__std_default_delete_A__ as Destructible>::destroy(LvalueRef::bind(
+        &raw mut (*object),
+    ));
+}
 impl Constructor<(RvalueRef<Self>,)> for std_unique_ptr_A__std_default_delete_A__ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

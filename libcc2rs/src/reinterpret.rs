@@ -661,8 +661,38 @@ impl OriginalAlloc {
         }
     }
 
+    // The raw memory of an object that was constructed there, if it is reused
+    // for bytes, and the offset in it.
+    fn reused_memory(&self, byte_offset: usize, writes: bool) -> Option<(Self, usize)> {
+        if !self.holds_objects() {
+            return None;
+        }
+        let (alloc, offset) = match &self.storage {
+            Storage::Alloc(_) => (self.clone(), byte_offset),
+            Storage::Field(root, field) => (
+                root.upgrade()?.original_alloc(root.clone()),
+                field.wrapping_add(byte_offset),
+            ),
+            Storage::Nested(_) => return None,
+        };
+        let Storage::Alloc(value) = &alloc.storage else {
+            return None;
+        };
+        let (memory, start) = raw_objects::reused_memory(value, writes)?;
+        Some((memory, start.wrapping_add(offset)))
+    }
+
+    // Called before the bytes that are changed are read.
+    #[inline]
+    pub(crate) fn start_write(&self, byte_offset: usize) {
+        let _ = self.reused_memory(byte_offset, true);
+    }
+
     #[inline]
     pub(crate) fn read_bytes(&self, byte_offset: usize, buf: &mut [u8]) {
+        if let Some((memory, offset)) = self.reused_memory(byte_offset, false) {
+            return memory.read_bytes(offset, buf);
+        }
         if let Some((array, offset)) = self.beyond_row(byte_offset, buf.len()) {
             return array.read_bytes(offset, buf);
         }
@@ -671,6 +701,9 @@ impl OriginalAlloc {
 
     #[inline]
     pub(crate) fn write_bytes(&self, byte_offset: usize, data: &[u8]) {
+        if let Some((memory, offset)) = self.reused_memory(byte_offset, true) {
+            return memory.write_bytes(offset, data);
+        }
         if let Some((array, offset)) = self.beyond_row(byte_offset, data.len()) {
             return array.write_bytes(offset, data);
         }

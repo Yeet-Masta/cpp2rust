@@ -17254,6 +17254,268 @@ fn main_0() -> i32 {
     operator_shl_142 ( LvalueRef ::bind ( (  { std_basic_ostream_char__std_char_traits_char__ :: operator_shl_12 ( LvalueRef::bind(cout_154.with(|v| v.as_pointer()) ) ,   ( { std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::size ( LvalueRef::bind(ws .as_pointer() ) , ) } ) as u64   , ) }   ).as_pointer() ) ,   '\n' as i8   , ) ;
     0
 }
+pub fn allocator_allocate_159(
+    self_: LvalueRef<CxxAllocator<std___cpp2rust_locale_facet>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<std___cpp2rust_locale_facet> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<std___cpp2rust_locale_facet> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_allocate_160(
+    self_: LvalueRef<CxxAllocator<Vec<i8>>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Vec<i8>> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Vec<i8>> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_161(
+    self_: LvalueRef<CxxAllocator<i8>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i8> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i8> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_162(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i32> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_163(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i32> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_164(
+    _a0: LvalueRef<Const<CxxAllocator<std___cpp2rust_locale_facet>>>,
+) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(16usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_165(_a0: LvalueRef<Const<CxxAllocator<Vec<i8>>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(32usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_166(_a0: LvalueRef<Const<CxxAllocator<i8>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i8>() as u64) as usize;
+}
+pub fn allocator_max_size_167(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub fn allocator_max_size_168(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub fn allocator_construct_169(
+    _a0: LvalueRef<CxxAllocator<i8>>,
+    mut object: Ptr<i8>,
+    args: LvalueRef<i8>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i8>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_170(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: LvalueRef<i32>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_171(
+    _a0: LvalueRef<CxxAllocator<std___cpp2rust_locale_facet>>,
+    mut object: Ptr<std___cpp2rust_locale_facet>,
+) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<std___cpp2rust_locale_facet>();
+        (__p.clone()).write(<std___cpp2rust_locale_facet>::default());
+        __p
+    };
+}
+pub fn allocator_construct_172(
+    _a0: LvalueRef<CxxAllocator<Vec<i8>>>,
+    mut object: Ptr<Vec<i8>>,
+    args: LvalueRef<Const<Vec<i8>>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Vec<i8>>();
+        (__p.clone()).write({ (*args.upgrade().deref()).clone() });
+        __p
+    };
+}
+pub fn allocator_construct_173(
+    _a0: LvalueRef<CxxAllocator<std___cpp2rust_locale_facet>>,
+    mut object: Ptr<std___cpp2rust_locale_facet>,
+    args: LvalueRef<Const<std___cpp2rust_locale_facet>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<std___cpp2rust_locale_facet>();
+        (__p.clone()).write((*args.upgrade().deref()).clone());
+        __p
+    };
+}
+pub fn allocator_construct_174(
+    _a0: LvalueRef<CxxAllocator<std___cpp2rust_locale_facet>>,
+    mut object: Ptr<std___cpp2rust_locale_facet>,
+    args: RvalueRef<std___cpp2rust_locale_facet>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<std___cpp2rust_locale_facet>();
+        (__p.clone()).write((*args.upgrade().deref()).clone());
+        __p
+    };
+}
+pub fn allocator_construct_175(_a0: LvalueRef<CxxAllocator<i8>>, mut object: Ptr<i8>) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i8>();
+        (__p.clone()).write(0_i8);
+        __p
+    };
+}
+pub fn allocator_construct_176(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(0_i32);
+        __p
+    };
+}
+pub fn allocator_construct_177(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: LvalueRef<Const<i32>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_178(
+    _a0: LvalueRef<CxxAllocator<i8>>,
+    mut object: Ptr<i8>,
+    args: RvalueRef<i8>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i8>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_179(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_180(
+    _a0: LvalueRef<CxxAllocator<Vec<i8>>>,
+    mut object: Ptr<Vec<i8>>,
+    args: RvalueRef<Vec<i8>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Vec<i8>>();
+        (__p.clone()).write(args.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+        __p
+    };
+}
+pub fn allocator_construct_181(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_destroy_182(
+    _a0: LvalueRef<CxxAllocator<std___cpp2rust_locale_facet>>,
+    mut object: Ptr<std___cpp2rust_locale_facet>,
+) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_183(_a0: LvalueRef<CxxAllocator<Vec<i8>>>, mut object: Ptr<Vec<i8>>) {
+    let _a0 = _a0.as_pointer();
+    Destructible::destroy(ReferenceBinding::bind_lvalue((object).clone()));
+}
+pub fn allocator_destroy_184(_a0: LvalueRef<CxxAllocator<i8>>, mut object: Ptr<i8>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_185(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_186(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_operator_EqualEqual_187(
+    _a0: LvalueRef<Const<CxxAllocator<std___cpp2rust_locale_facet>>>,
+    _a1: LvalueRef<Const<CxxAllocator<std___cpp2rust_locale_facet>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
+pub fn allocator_operator_EqualEqual_188(
+    _a0: LvalueRef<Const<CxxAllocator<Vec<i8>>>>,
+    _a1: LvalueRef<Const<CxxAllocator<Vec<i8>>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
 pub fn basic_string_construct_135(
     __return: Ptr<Vec<i8>>,
     first: std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char___,

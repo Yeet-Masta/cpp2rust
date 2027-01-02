@@ -209,6 +209,70 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
+pub unsafe fn allocator_allocate_2(
+    self_: LvalueRef<CxxAllocator<MoveOnly>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut MoveOnly {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<MoveOnly>;
+    return <CxxAllocator<MoveOnly> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_3(
+    self_: LvalueRef<CxxAllocator<NoexceptMove>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut NoexceptMove {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<NoexceptMove>;
+    return <CxxAllocator<NoexceptMove> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_4(_a0: LvalueRef<Const<CxxAllocator<MoveOnly>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<MoveOnly>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<MoveOnly>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_5(_a0: LvalueRef<Const<CxxAllocator<NoexceptMove>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<NoexceptMove>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<NoexceptMove>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_6(
+    _a0: LvalueRef<CxxAllocator<MoveOnly>>,
+    mut object: *mut MoveOnly,
+    args: RvalueRef<MoveOnly>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<MoveOnly>;
+    let args = args.as_ptr() as *mut MoveOnly;
+    {
+        let __p: *mut MoveOnly = (object as *mut ::libc::c_void).cast();
+        MoveOnly::constructor_3(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_7(
+    _a0: LvalueRef<CxxAllocator<NoexceptMove>>,
+    mut object: *mut NoexceptMove,
+    args: RvalueRef<NoexceptMove>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<NoexceptMove>;
+    let args = args.as_ptr() as *mut NoexceptMove;
+    {
+        let __p: *mut NoexceptMove = (object as *mut ::libc::c_void).cast();
+        NoexceptMove::constructor_3(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_8(
+    _a0: LvalueRef<CxxAllocator<MoveOnly>>,
+    mut object: *mut MoveOnly,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<MoveOnly>;
+}
+pub unsafe fn allocator_destroy_9(
+    _a0: LvalueRef<CxxAllocator<NoexceptMove>>,
+    mut object: *mut NoexceptMove,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<NoexceptMove>;
+}
 impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

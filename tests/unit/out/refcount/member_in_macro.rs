@@ -193,4 +193,12 @@ fn main_0() -> i32 {
     };
     0
 }
+pub fn allocator_operator_EqualEqual_0(
+    _a0: LvalueRef<Const<CxxAllocator<i32>>>,
+    _a1: LvalueRef<Const<CxxAllocator<i32>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
 pub fn __cpp2rust_init_globals() {}

@@ -200,7 +200,11 @@ public:
   _GLIBCXX17_CONSTEXPR pointer operator->() const {
     It position = base_;
     --position;
-    return std::addressof(*position);
+    if constexpr (is_pointer<pointer>::value) {
+      return std::addressof(*position);
+    } else {
+      return position.operator->();
+    }
   }
   _GLIBCXX17_CONSTEXPR reference operator[](difference_type n) const {
     return *(*this + n);

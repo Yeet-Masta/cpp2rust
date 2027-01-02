@@ -1457,6 +1457,9 @@ impl<'a> RawPlace<'a> {
     // Calls `f` with the bytes, and writes them back if it changes them. It
     // isn't generic, as the callers are built for each type.
     fn with_bytes(self, changed: bool, f: &mut dyn FnMut(&mut [u8])) {
+        if changed {
+            self.alloc.start_write(self.offset);
+        }
         with_scratch(self.size, |buf| {
             self.alloc.read_bytes(self.offset, buf);
             f(buf);
@@ -1557,12 +1560,15 @@ impl<T: CChar> Ptr<T> {
                     }
                 }
             }
-            PtrKind::Reinterpreted(data) => with_scratch(len, |buf| {
-                data.alloc.read_bytes(off, buf);
-                let r = T::with_bytes_mut(buf, f);
-                data.alloc.write_bytes(off, buf);
-                r
-            }),
+            PtrKind::Reinterpreted(data) => {
+                data.alloc.start_write(off);
+                with_scratch(len, |buf| {
+                    data.alloc.read_bytes(off, buf);
+                    let r = T::with_bytes_mut(buf, f);
+                    data.alloc.write_bytes(off, buf);
+                    r
+                })
+            }
             PtrKind::Address(_) => escape::invalid(off),
         }
     }

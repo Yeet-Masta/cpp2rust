@@ -305,7 +305,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__Tracked__ {
     pub fn constructor_1_3(this: Ptr<Self>, args: RvalueRef<(Value<i32>, Value<Tracked>)>) {
         let args = args.as_pointer();
         field!(this, __base).write(<std___cpp2rust_tree_link>::default());
-        Constructor::construct(field_ptr!(this, value), (((args).clone()).bind_rvalue(),));
+        move_keyed_pair(field_ptr!(this, value), ((args).clone()).bind_rvalue());
     }
 }
 impl std___cpp2rust_tree_node_std_pair_const_int__Tracked__ {
@@ -349,9 +349,9 @@ impl std___cpp2rust_tree_node_std_pair_const_int__Tracked__ {
     ) {
         let _a0 = _a0.as_pointer();
         field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
-        Constructor::construct(
+        move_keyed_pair(
             field_ptr!(this, value),
-            ((field_ptr!(_a0, value)).bind_rvalue(),),
+            (field_ptr!(_a0, value)).bind_rvalue(),
         );
     }
 }
@@ -828,7 +828,7 @@ impl std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Trac
         return LvalueRef::bind({
             temporary!(__tmp_4: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_int__Tracked___false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_3: Value<std___cpp2rust_tree_iterator_std_pair_const_int__Tracked___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  * ( { std___cpp2rust_tree_iterator_std_pair_const_int__Tracked___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(( *( *temporary!(__tmp_4,   { std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___::try_emplace_10 ( LvalueRef::bind(this.clone()) , __tmp_4.as_pointer() , RvalueRef ::bind ( (key ).clone() ) , ) }   ) .upgrade().deref()  ).0.borrow()  ).clone())))) , ) } ) .upgrade().deref()   ).1 .as_pointer()
+            (  * ( { std___cpp2rust_tree_iterator_std_pair_const_int__Tracked___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(( *( *temporary!(__tmp_4,   { std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___::try_emplace_11 ( LvalueRef::bind(this.clone()) , __tmp_4.as_pointer() , RvalueRef ::bind ( (key ).clone() ) , ) }   ) .upgrade().deref()  ).0.borrow()  ).clone())))) , ) } ) .upgrade().deref()   ).1 .as_pointer()
         });
     }
     pub fn constructor_3(
@@ -851,7 +851,7 @@ impl std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Trac
         let _a0 = _a0.as_pointer();
         std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_::constructor_12(field_ptr!(this, __base), RvalueRef::bind(field_ptr!(_a0 , __base) )) ;
     }
-    pub fn try_emplace_10(
+    pub fn try_emplace_11(
         this: LvalueRef<Self>,
         __return: Ptr<(
             Value<std___cpp2rust_tree_iterator_std_pair_const_int__Tracked___false_>,
@@ -862,11 +862,11 @@ impl std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Trac
         let this = this.as_pointer();
         let key = key.as_pointer();
         {
-            std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___::__try_emplace_17_int ( LvalueRef::bind(this.clone()) , __return.clone() , RvalueRef ::bind ( (key ).clone() ) , )
+            std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___::__try_emplace_18_int ( LvalueRef::bind(this.clone()) , __return.clone() , RvalueRef ::bind ( (key ).clone() ) , )
         };
         return;
     }
-    fn __try_emplace_17_int(
+    fn __try_emplace_18_int(
         this: LvalueRef<Self>,
         __return: Ptr<(
             Value<std___cpp2rust_tree_iterator_std_pair_const_int__Tracked___false_>,
@@ -1820,6 +1820,69 @@ fn main_0() -> i32 {
                 == 1)
     );
     return copies_19.with(|rc| *rc.borrow());
+}
+pub fn allocator_allocate_26(
+    self_: LvalueRef<CxxAllocator<Tracked>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Tracked> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Tracked> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_27(
+    self_: LvalueRef<CxxAllocator<CxxVector<Tracked>>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<CxxVector<Tracked>> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<CxxVector<Tracked>> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_max_size_28(_a0: LvalueRef<Const<CxxAllocator<Tracked>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(4usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_29(_a0: LvalueRef<Const<CxxAllocator<CxxVector<Tracked>>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(24usize as u64)
+        as usize;
+}
+pub fn allocator_construct_30(
+    _a0: LvalueRef<CxxAllocator<Tracked>>,
+    mut object: Ptr<Tracked>,
+    args: RvalueRef<Tracked>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Tracked>();
+        Tracked::constructor_4(__p.clone(), RvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_31(
+    _a0: LvalueRef<CxxAllocator<CxxVector<Tracked>>>,
+    mut object: Ptr<CxxVector<Tracked>>,
+) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<CxxVector<Tracked>>();
+        CxxVector::construct(__p.clone(), ());
+        __p
+    };
+}
+pub fn allocator_destroy_32(_a0: LvalueRef<CxxAllocator<Tracked>>, mut object: Ptr<Tracked>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_33(
+    _a0: LvalueRef<CxxAllocator<CxxVector<Tracked>>>,
+    mut object: Ptr<CxxVector<Tracked>>,
+) {
+    let _a0 = _a0.as_pointer();
+    Destructible::destroy(ReferenceBinding::bind_lvalue((object).clone()));
 }
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>

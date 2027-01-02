@@ -73,6 +73,8 @@ private:
   std::set<std::vector<const void *>> instantiated_;
   std::vector<const clang::FunctionDecl *> instantiations_;
   std::vector<RuleRegistry::RequirementImpl> &impls_;
+  // The references to const that the iterators of the program have.
+  std::set<const void *> iterator_references_;
 };
 
 } // namespace cpp2rust::RulesLoader

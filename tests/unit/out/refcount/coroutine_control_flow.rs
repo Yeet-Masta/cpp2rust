@@ -4098,7 +4098,38 @@ pub fn get_new_handler_43() -> FnPtr<fn()> {
 thread_local!(
     static handler_42: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::null()));
 );
-pub fn throwing___throw_bad_alloc_44() {
+pub fn throwing_allocator_allocate_44(
+    self_: LvalueRef<CxxAllocator<Vec<i8>>>,
+    mut n: usize,
+) -> Ptr<Vec<i8>> {
+    let self_ = self_.as_pointer();
+    if n > ((9223372036854775807_usize as u64).wrapping_div(32usize as u64) as usize) {
+        ::libcc2rs::throw(
+            {
+                let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
+                std_bad_array_new_length::constructor_1(__p.clone());
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                }),
+                ("St9exception", |__p| {
+                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
+                }),
+            ],
+        );
+    }
+    if n > (((1_usize << 47) as u64).wrapping_div(32usize as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_45()
+        };
+    }
+    return <CxxAllocator<Vec<i8>> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn throwing___throw_bad_alloc_45() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
@@ -4114,7 +4145,7 @@ pub fn throwing___throw_bad_alloc_44() {
         ],
     );
 }
-pub fn throwing___throw_bad_array_new_length_45() {
+pub fn throwing___throw_bad_array_new_length_46() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
@@ -4136,17 +4167,17 @@ pub fn throwing___throw_bad_array_new_length_45() {
 pub fn checked_array_size_21(mut n: usize) -> usize {
     if n > (((-1_i32 as usize) as u64).wrapping_div(8usize as u64) as usize) {
         {
-            throwing___throw_bad_array_new_length_45()
+            throwing___throw_bad_array_new_length_46()
         };
     }
     if ((n as u64).wrapping_mul(8usize as u64) >> 47) != 0_u64 {
         {
-            throwing___throw_bad_alloc_44()
+            throwing___throw_bad_alloc_45()
         };
     }
     return n;
 }
-pub fn throwing_operator_New_46(mut size: usize) -> AnyPtr {
+pub fn throwing_operator_New_47(mut size: usize) -> AnyPtr {
     'loop_: while true {
         let mut p: AnyPtr = if (size >> 47) == 0_usize {
             libcc2rs::c_malloc(if size != 0_usize { size } else { 1_usize })
@@ -4159,7 +4190,7 @@ pub fn throwing_operator_New_46(mut size: usize) -> AnyPtr {
         let mut handler: FnPtr<fn()> = { get_new_handler_43() };
         if (handler).is_null() {
             {
-                throwing___throw_bad_alloc_44()
+                throwing___throw_bad_alloc_45()
             };
         }
         ({ handler.call() });

@@ -1448,12 +1448,37 @@ pub unsafe fn invoke_20(
         (__invoke_7(RvalueRef::bind(f), LvalueRef::bind(args))).as_ptr() as *mut i32,
     );
 }
+pub unsafe fn allocator_allocate_21(
+    self_: LvalueRef<CxxAllocator<Base>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Base {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Base>;
+    return <CxxAllocator<Base> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_22(_a0: LvalueRef<Const<CxxAllocator<Base>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Base>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Base>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_23(_a0: LvalueRef<CxxAllocator<Base>>, mut object: *mut Base) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Base>;
+    {
+        let __p: *mut Base = (object as *mut ::libc::c_void).cast();
+        Base::constructor_1(__p);
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_24(_a0: LvalueRef<CxxAllocator<Base>>, mut object: *mut Base) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Base>;
+    Base::destroy_virtual(LvalueRef::bind(&raw mut (*object)));
+}
 pub unsafe fn type_info_of_8(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: *mut Node_21 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_22);
+        let mut node: *mut Node_25 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_26);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -1467,26 +1492,26 @@ pub unsafe fn type_info_of_8(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_22)) = {
-        let __p: *mut Node_21 = Box::leak(Box::new(<Node_21>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_26)) = {
+        let __p: *mut Node_25 = Box::leak(Box::new(<Node_25>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_22));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_26));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_22))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_26))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_21 {
+pub struct Node_25 {
     pub info: std_type_info,
-    pub next: *mut Node_21,
+    pub next: *mut Node_25,
 }
-static mut first_22: std::cell::LazyCell<*mut Node_21> =
+static mut first_26: std::cell::LazyCell<*mut Node_25> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl Constructor<()> for Base {
     unsafe fn construct(__return: *mut Self, __args: ()) {

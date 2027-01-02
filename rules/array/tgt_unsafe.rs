@@ -32,7 +32,7 @@ fn f1<T1, const T2: usize>(a0: &[T1; T2]) -> *const T1 {
 }
 
 fn f2<T1, const T2: usize>(a0: &[T1; T2]) -> usize {
-    T2
+    T2 as usize
 }
 
 fn f3<T1, const T2: usize>(a0: &mut [T1; T2]) -> *mut T1 {

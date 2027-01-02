@@ -78,5 +78,29 @@ __p } ));
     assert!(((elem!({ first_0(LvalueRef::bind(v.as_pointer()),) }, 2).read()) as i32) == 1);
     return 0;
 }
+pub fn allocator_allocate_1(
+    self_: LvalueRef<CxxAllocator<u8>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<u8> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<u8> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_2(_a0: LvalueRef<Const<CxxAllocator<u8>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<u8>() as u64) as usize;
+}
+pub fn allocator_construct_3(_a0: LvalueRef<CxxAllocator<u8>>, mut object: Ptr<u8>) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<u8>();
+        (__p.clone()).write(0_u8);
+        __p
+    };
+}
+pub fn allocator_destroy_4(_a0: LvalueRef<CxxAllocator<u8>>, mut object: Ptr<u8>) {
+    let _a0 = _a0.as_pointer();
+}
 impl MoveAssignable for std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____ { fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_unique_ptr_std_vector_unsigned_char__std_allocator_unsigned_char____std_default_delete_std_vector_unsigned_char__std_allocator_unsigned_char____::move_assign is never defined") } }
 pub fn __cpp2rust_init_globals() {}

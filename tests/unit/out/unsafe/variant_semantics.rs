@@ -6553,7 +6553,77 @@ _elements.constructed(); } )  as *const std_variant_int__std_basic_string_char__
     };
     0
 }
-pub unsafe fn throwing___throw_bad_alloc_243() {
+pub unsafe fn allocator_max_size_243(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<i32>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_244(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: *mut i32,
+    args: LvalueRef<Const<i32>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i32>;
+    let args = args.as_ptr() as *const i32;
+    {
+        let __p: *mut i32 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_245(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: *mut i32,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i32>;
+    let args = args.as_ptr() as *mut i32;
+    {
+        let __p: *mut i32 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_246(_a0: LvalueRef<CxxAllocator<i32>>, mut object: *mut i32) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i32>;
+}
+pub unsafe fn throwing_allocator_allocate_247(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut i32 {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<i32>;
+    if (n)
+        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i32>() as u64)
+            as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n)
+        > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_248();
+    }
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn throwing___throw_bad_alloc_248() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
@@ -6569,7 +6639,7 @@ pub unsafe fn throwing___throw_bad_alloc_243() {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_array_new_length_244() {
+pub unsafe fn throwing___throw_bad_array_new_length_249() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_array_new_length =
@@ -6595,13 +6665,13 @@ pub unsafe fn checked_array_size_25(mut n: usize) -> usize {
             .wrapping_div(::std::mem::size_of::<*mut std___cpp2rust_hash_link>() as u64)
             as usize)
     {
-        throwing___throw_bad_array_new_length_244();
+        throwing___throw_bad_array_new_length_249();
     }
     if (((n as u64).wrapping_mul(::std::mem::size_of::<*mut std___cpp2rust_hash_link>() as u64))
         >> (47))
         != (0_u64)
     {
-        throwing___throw_bad_alloc_243();
+        throwing___throw_bad_alloc_248();
     }
     return n;
 }

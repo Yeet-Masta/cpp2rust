@@ -212,10 +212,7 @@ pub fn send_fd_5(mut s: i32, fd: i32) {
             .wrapping_add((::std::mem::size_of::<i32>()) as u64)) as usize,
     );
     {
-        let mut __tmp_1 = {
-            (((h).reinterpret_cast::<cmsghdr>().offset((1) as isize)).reinterpret_cast::<u8>())
-                .to_any()
-        };
+        let mut __tmp_1 = { (((h).offset((1) as isize)).reinterpret_cast::<u8>()).to_any() };
         (__tmp_1).memcpy(&((fd.as_pointer()).to_any()), ::std::mem::size_of::<i32>());
         (__tmp_1).clone()
     };
@@ -279,9 +276,7 @@ pub fn receive_fd_7(mut s: i32) -> i32 {
                     {
                         let mut __tmp_3 = { (fd.as_pointer()).to_any() };
                         (__tmp_3).memcpy(
-                            &((((h).reinterpret_cast::<cmsghdr>().offset((1) as isize))
-                                .reinterpret_cast::<u8>())
-                            .to_any()),
+                            &((((h).offset((1) as isize)).reinterpret_cast::<u8>()).to_any()),
                             ::std::mem::size_of::<i32>(),
                         );
                         (__tmp_3).clone()

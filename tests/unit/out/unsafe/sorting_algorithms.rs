@@ -720,7 +720,7 @@ impl Default for std___cpp2rust_hash_link {
 }
 impl std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____long__ { pub unsafe fn constructor_1_2(this: *mut Self, args: LvalueRef<(Vec<libc::c_char>, i64) >, ) { let args =  args.as_ptr() as *mut (Vec<libc::c_char>, i64)  ; (&raw mut (*this).__base).write(<std___cpp2rust_hash_link >::default() ); (&raw mut (*this).code).write(0_usize ); Constructor::construct( &raw mut (*this).value , ((args ).bind_lvalue_const(),)) ;
 } }
-impl std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____long__ { pub unsafe fn constructor_1_3(this: *mut Self, args: RvalueRef<(Vec<libc::c_char>, i64) >, ) { let args =  args.as_ptr() as *mut (Vec<libc::c_char>, i64)  ; (&raw mut (*this).__base).write(<std___cpp2rust_hash_link >::default() ); (&raw mut (*this).code).write(0_usize ); Constructor::construct( &raw mut (*this).value , ((args ).bind_rvalue(),)) ;
+impl std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____long__ { pub unsafe fn constructor_1_3(this: *mut Self, args: RvalueRef<(Vec<libc::c_char>, i64) >, ) { let args =  args.as_ptr() as *mut (Vec<libc::c_char>, i64)  ; (&raw mut (*this).__base).write(<std___cpp2rust_hash_link >::default() ); (&raw mut (*this).code).write(0_usize ); move_keyed_pair( &raw mut (*this).value , (args ).bind_rvalue()) ;
 } }
 impl std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____long__ { pub unsafe fn constructor_2_1(this: *mut Self, mut _a0: std___cpp2rust_mapped , key: LvalueRef<Const<Vec<libc::c_char> >>, ) { let key =  key.as_ptr() as *const Vec<libc::c_char>  ; (&raw mut (*this).__base).write(<std___cpp2rust_hash_link >::default() ); (&raw mut (*this).code).write(0_usize ); { (&raw mut (*&raw mut (*this).value).0).write((  * key   ).clone() ) ;
 (&raw mut (*&raw mut (*this).value).1).write(0_i64 ) ;
@@ -736,7 +736,7 @@ pub struct std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_ch
     pub code: usize,
     pub value: (Vec<libc::c_char>, i64),
 }
-impl std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____long__ { pub unsafe fn constructor_6(this: *mut Self, _a0: RvalueRef<std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____long__ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____long__  ; (&raw mut (*this).__base).write(( * _a0 ) . __base ); (&raw mut (*this).code).write(( * _a0 ) . code ); Constructor::construct( &raw mut (*this).value , ((& mut ( * _a0 ) . value ).bind_rvalue(),)) ;
+impl std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____long__ { pub unsafe fn constructor_6(this: *mut Self, _a0: RvalueRef<std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____long__ >, ) { let _a0 =  _a0.as_ptr() as *mut std___cpp2rust_hash_node_std_pair_const_std_basic_string_char__std_char_traits_char___std_allocator_char____long__  ; (&raw mut (*this).__base).write(( * _a0 ) . __base ); (&raw mut (*this).code).write(( * _a0 ) . code ); move_keyed_pair( &raw mut (*this).value , (& mut ( * _a0 ) . value ).bind_rvalue()) ;
 } }
 impl std___cpp2rust_hash_node_std_pair_const_int__long__ {
     pub unsafe fn constructor_1_2(this: *mut Self, args: LvalueRef<(i32, i64)>) {
@@ -751,7 +751,7 @@ impl std___cpp2rust_hash_node_std_pair_const_int__long__ {
         let args = args.as_ptr() as *mut (i32, i64);
         (&raw mut (*this).__base).write(<std___cpp2rust_hash_link>::default());
         (&raw mut (*this).code).write(0_usize);
-        Constructor::construct(&raw mut (*this).value, ((args).bind_rvalue(),));
+        move_keyed_pair(&raw mut (*this).value, (args).bind_rvalue());
     }
 }
 impl std___cpp2rust_hash_node_std_pair_const_int__long__ {

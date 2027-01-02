@@ -660,7 +660,7 @@ unsafe fn main_0() -> i32 {
     });
     {
         match (match (match ({
-            (*libcc2rs::cout_unsafe()).put((3) as u64);
+            (*libcc2rs::cout_unsafe()).put((3 as usize) as u64);
             &raw mut (*libcc2rs::cout_unsafe())
         } as *mut Stream,)
         {

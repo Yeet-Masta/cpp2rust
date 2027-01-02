@@ -4683,6 +4683,20 @@ pub fn construct_at_37(mut location: Ptr<P>, args: LvalueRef<P>) -> Ptr<P> {
     }
     panic!("ub: non-void function does not return a value")
 }
+pub fn pair_construct_69(
+    __return: Ptr<(Value<P>, Value<i32>)>,
+    first: LvalueRef<P>,
+    second: RvalueRef<i32>,
+) {
+    let first = first.as_pointer();
+    let second = second.as_pointer();
+    {
+        ((__return.clone()).with(|__p| __p.0.as_pointer()))
+            .write((*first.upgrade().deref()).clone());
+        ((__return.clone()).with(|__p| __p.1.as_pointer())).write(second.read());
+    };
+    return;
+}
 pub fn pair_construct_65(
     __return: Ptr<(Value<P>, Value<P>)>,
     first: LvalueRef<P>,
@@ -4881,10 +4895,13 @@ impl
         let args_3 = args_3.as_pointer();
         &({
             let __p = ((p).to_any()).reinterpret_cast::<(Value<P>, Value<i32>)>();
-            (__p.clone()).write((
-                Rc::new(RefCell::new({ (*args_2.upgrade().deref()).clone() })),
-                Rc::new(RefCell::new(args_3.read())),
-            ));
+            {
+                pair_construct_69(
+                    __p.clone(),
+                    LvalueRef::bind((args_2).clone()),
+                    RvalueRef::bind((args_3).clone()),
+                )
+            };
             __p
         });
     }

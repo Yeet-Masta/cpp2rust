@@ -959,6 +959,186 @@ unsafe fn main_0() -> i32 {
     }
     return 0;
 }
+pub unsafe fn allocator_allocate_1(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut i32 {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<i32>;
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_2(
+    self_: LvalueRef<CxxAllocator<CxxVector<i32>>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut CxxVector<i32> {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<CxxVector<i32>>;
+    return <CxxAllocator<CxxVector<i32>> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_3(
+    self_: LvalueRef<CxxAllocator<Explicit>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Explicit {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Explicit>;
+    return <CxxAllocator<Explicit> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_4(
+    self_: LvalueRef<CxxAllocator<Buffer>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Buffer {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Buffer>;
+    return <CxxAllocator<Buffer> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_5(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<i32>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_6(_a0: LvalueRef<Const<CxxAllocator<CxxVector<i32>>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<CxxVector<i32>>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<CxxVector<i32>>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_7(_a0: LvalueRef<Const<CxxAllocator<Explicit>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Explicit>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Explicit>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_8(_a0: LvalueRef<Const<CxxAllocator<Buffer>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Buffer>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Buffer>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_9(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: *mut i32,
+    args: LvalueRef<Const<i32>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i32>;
+    let args = args.as_ptr() as *const i32;
+    {
+        let __p: *mut i32 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_10(
+    _a0: LvalueRef<CxxAllocator<CxxVector<i32>>>,
+    mut object: *mut CxxVector<i32>,
+    args: LvalueRef<Const<CxxVector<i32>>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<CxxVector<i32>>;
+    let args = args.as_ptr() as *const CxxVector<i32>;
+    {
+        let __p: *mut CxxVector<i32> = (object as *mut ::libc::c_void).cast();
+        Constructor::construct(__p, ((args).bind_lvalue_const(),));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_11(
+    _a0: LvalueRef<CxxAllocator<Explicit>>,
+    mut object: *mut Explicit,
+    args: LvalueRef<Const<Explicit>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Explicit>;
+    let args = args.as_ptr() as *const Explicit;
+    {
+        let __p: *mut Explicit = (object as *mut ::libc::c_void).cast();
+        (__p).write((*args).clone());
+        __p
+    };
+}
+pub unsafe fn allocator_construct_12(
+    _a0: LvalueRef<CxxAllocator<Explicit>>,
+    mut object: *mut Explicit,
+    args: RvalueRef<Explicit>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Explicit>;
+    let args = args.as_ptr() as *mut Explicit;
+    {
+        let __p: *mut Explicit = (object as *mut ::libc::c_void).cast();
+        (__p).write((*args).clone());
+        __p
+    };
+}
+pub unsafe fn allocator_construct_13(
+    _a0: LvalueRef<CxxAllocator<Buffer>>,
+    mut object: *mut Buffer,
+    args: RvalueRef<Buffer>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Buffer>;
+    let args = args.as_ptr() as *mut Buffer;
+    {
+        let __p: *mut Buffer = (object as *mut ::libc::c_void).cast();
+        Buffer::constructor_3(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_14(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: *mut i32,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i32>;
+    let args = args.as_ptr() as *mut i32;
+    {
+        let __p: *mut i32 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_15(
+    _a0: LvalueRef<CxxAllocator<CxxVector<i32>>>,
+    mut object: *mut CxxVector<i32>,
+    args: RvalueRef<CxxVector<i32>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<CxxVector<i32>>;
+    let args = args.as_ptr() as *mut CxxVector<i32>;
+    {
+        let __p: *mut CxxVector<i32> = (object as *mut ::libc::c_void).cast();
+        Constructor::construct(__p, ((args).bind_rvalue(),));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_16(_a0: LvalueRef<CxxAllocator<i32>>, mut object: *mut i32) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i32>;
+}
+pub unsafe fn allocator_destroy_17(
+    _a0: LvalueRef<CxxAllocator<CxxVector<i32>>>,
+    mut object: *mut CxxVector<i32>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<CxxVector<i32>>;
+    Destructible::destroy(ReferenceBinding::bind_lvalue(object));
+}
+pub unsafe fn allocator_destroy_18(
+    _a0: LvalueRef<CxxAllocator<Explicit>>,
+    mut object: *mut Explicit,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Explicit>;
+    <Explicit as Destructible>::destroy(LvalueRef::bind(&raw mut (*object)));
+}
+pub unsafe fn allocator_destroy_19(_a0: LvalueRef<CxxAllocator<Buffer>>, mut object: *mut Buffer) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Buffer>;
+    Destructible::destroy(ReferenceBinding::bind_lvalue(object));
+}
+pub unsafe fn allocator_operator_EqualEqual_20(
+    _a0: LvalueRef<Const<CxxAllocator<i32>>>,
+    _a1: LvalueRef<Const<CxxAllocator<i32>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<i32>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<i32>;
+    return true;
+}
+pub unsafe fn allocator_operator_EqualEqual_21(
+    _a0: LvalueRef<Const<CxxAllocator<CxxVector<i32>>>>,
+    _a1: LvalueRef<Const<CxxAllocator<CxxVector<i32>>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<CxxVector<i32>>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<CxxVector<i32>>;
+    return true;
+}
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<Self>,), OrphanRuleMarker>
     for Buffer

@@ -2342,12 +2342,60 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     0
 }
+pub unsafe fn allocator_allocate_12(
+    self_: LvalueRef<CxxAllocator<std_shared_ptr_A_>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut std_shared_ptr_A_ {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<std_shared_ptr_A_>;
+    return <CxxAllocator<std_shared_ptr_A_> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_13(
+    _a0: LvalueRef<Const<CxxAllocator<std_shared_ptr_A_>>>,
+) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_shared_ptr_A_>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<std_shared_ptr_A_>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_14(
+    _a0: LvalueRef<CxxAllocator<std_shared_ptr_A_>>,
+    mut object: *mut std_shared_ptr_A_,
+    args: RvalueRef<std_shared_ptr_A_>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_shared_ptr_A_>;
+    let args = args.as_ptr() as *mut std_shared_ptr_A_;
+    {
+        let __p: *mut std_shared_ptr_A_ = (object as *mut ::libc::c_void).cast();
+        std_shared_ptr_A_::constructor_11(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_15(
+    _a0: LvalueRef<CxxAllocator<std_shared_ptr_A_>>,
+    mut object: *mut std_shared_ptr_A_,
+    args: LvalueRef<Const<std_shared_ptr_A_>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_shared_ptr_A_>;
+    let args = args.as_ptr() as *const std_shared_ptr_A_;
+    {
+        let __p: *mut std_shared_ptr_A_ = (object as *mut ::libc::c_void).cast();
+        std_shared_ptr_A_::constructor_9(__p, LvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_16(
+    _a0: LvalueRef<CxxAllocator<std_shared_ptr_A_>>,
+    mut object: *mut std_shared_ptr_A_,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_shared_ptr_A_>;
+    <std_shared_ptr_A_ as Destructible>::destroy(LvalueRef::bind(&raw mut (*object)));
+}
 pub unsafe fn type_info_of_2(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: *mut Node_12 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_13);
+        let mut node: *mut Node_17 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_18);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -2361,26 +2409,26 @@ pub unsafe fn type_info_of_2(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_13)) = {
-        let __p: *mut Node_12 = Box::leak(Box::new(<Node_12>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_18)) = {
+        let __p: *mut Node_17 = Box::leak(Box::new(<Node_17>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_13));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_18));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_13))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_18))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_12 {
+pub struct Node_17 {
     pub info: std_type_info,
-    pub next: *mut Node_12,
+    pub next: *mut Node_17,
 }
-static mut first_13: std::cell::LazyCell<*mut Node_12> =
+static mut first_18: std::cell::LazyCell<*mut Node_17> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl Constructor<(RvalueRef<Self>,)> for std_shared_ptr_A_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {

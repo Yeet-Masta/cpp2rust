@@ -433,6 +433,103 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+pub fn allocator_allocate_4(
+    self_: LvalueRef<CxxAllocator<Counted>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Counted> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Counted> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_5(
+    self_: LvalueRef<CxxAllocator<SelfPtr>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<SelfPtr> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<SelfPtr> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_6(_a0: LvalueRef<Const<CxxAllocator<Counted>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(4usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_7(_a0: LvalueRef<Const<CxxAllocator<SelfPtr>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(8usize as u64)
+        as usize;
+}
+pub fn allocator_construct_8(
+    _a0: LvalueRef<CxxAllocator<Counted>>,
+    mut object: Ptr<Counted>,
+    args: LvalueRef<Counted>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Counted>();
+        Counted::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_9(
+    _a0: LvalueRef<CxxAllocator<Counted>>,
+    mut object: Ptr<Counted>,
+    args: LvalueRef<Const<Counted>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Counted>();
+        Counted::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_10(
+    _a0: LvalueRef<CxxAllocator<Counted>>,
+    mut object: Ptr<Counted>,
+    args: RvalueRef<Counted>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Counted>();
+        Counted::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_11(
+    _a0: LvalueRef<CxxAllocator<SelfPtr>>,
+    mut object: Ptr<SelfPtr>,
+    args: RvalueRef<SelfPtr>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<SelfPtr>();
+        SelfPtr::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_12(
+    _a0: LvalueRef<CxxAllocator<SelfPtr>>,
+    mut object: Ptr<SelfPtr>,
+    args: LvalueRef<Const<SelfPtr>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<SelfPtr>();
+        SelfPtr::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_destroy_13(_a0: LvalueRef<CxxAllocator<Counted>>, mut object: Ptr<Counted>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_14(_a0: LvalueRef<CxxAllocator<SelfPtr>>, mut object: Ptr<SelfPtr>) {
+    let _a0 = _a0.as_pointer();
+}
 impl Constructor<(LvalueRef<Self>,)> for Counted {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Self>,)) {
         let (args,) = __args;

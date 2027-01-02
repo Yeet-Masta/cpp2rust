@@ -304,7 +304,7 @@ impl std___cpp2rust_tree_node_std_pair_const_Bag__int__ {
     pub unsafe fn constructor_1_3(this: *mut Self, args: RvalueRef<(Bag, i32)>) {
         let args = args.as_ptr() as *mut (Bag, i32);
         (&raw mut (*this).__base).write(<std___cpp2rust_tree_link>::default());
-        Constructor::construct(&raw mut (*this).value, ((args).bind_rvalue(),));
+        move_keyed_pair(&raw mut (*this).value, (args).bind_rvalue());
     }
 }
 impl std___cpp2rust_tree_node_std_pair_const_Bag__int__ {
@@ -347,7 +347,7 @@ impl std___cpp2rust_tree_node_std_pair_const_Bag__int__ {
     ) {
         let _a0 = _a0.as_ptr() as *mut std___cpp2rust_tree_node_std_pair_const_Bag__int__;
         (&raw mut (*this).__base).write((*_a0).__base);
-        Constructor::construct(&raw mut (*this).value, ((&mut (*_a0).value).bind_rvalue(),));
+        move_keyed_pair(&raw mut (*this).value, (&mut (*_a0).value).bind_rvalue());
     }
 }
 pub unsafe fn __cpp2rust_tree_next_10(
@@ -786,7 +786,7 @@ impl std_map_Bag__int__std_less_Bag___std_allocator_std_pair_const_Bag__int___ {
         let key = key.as_ptr() as *mut Bag;
         return LvalueRef::bind({
             temporary!(__tmp_3: (std___cpp2rust_tree_iterator_std_pair_const_Bag__int___false_, bool) = ZeroInitialization::zero_init());
-            & mut (  * std___cpp2rust_tree_iterator_std_pair_const_Bag__int___false_ :: operator_arrow ( LvalueRef::bind(& ( *temporary!(__tmp_3, std_map_Bag__int__std_less_Bag___std_allocator_std_pair_const_Bag__int___::try_emplace_10 ( LvalueRef::bind(this ) , &raw mut __tmp_3 , RvalueRef ::bind ( key ) , ) )   ).0 ) , )   ).1
+            & mut (  * std___cpp2rust_tree_iterator_std_pair_const_Bag__int___false_ :: operator_arrow ( LvalueRef::bind(& ( *temporary!(__tmp_3, std_map_Bag__int__std_less_Bag___std_allocator_std_pair_const_Bag__int___::try_emplace_11 ( LvalueRef::bind(this ) , &raw mut __tmp_3 , RvalueRef ::bind ( key ) , ) )   ).0 ) , )   ).1
         });
     }
     pub unsafe fn constructor_3(
@@ -807,7 +807,7 @@ impl std_map_Bag__int__std_less_Bag___std_allocator_std_pair_const_Bag__int___ {
             as *mut std_map_Bag__int__std_less_Bag___std_allocator_std_pair_const_Bag__int___;
         std___cpp2rust_tree_Bag__std_pair_const_Bag__int___std___cpp2rust_key_of_map_Bag__int___std_less_Bag___std_allocator_std_pair_const_Bag__int____true_::constructor_12(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
     }
-    pub unsafe fn try_emplace_10(
+    pub unsafe fn try_emplace_11(
         this: LvalueRef<Self>,
         __return: *mut (
             std___cpp2rust_tree_iterator_std_pair_const_Bag__int___false_,
@@ -818,10 +818,10 @@ impl std_map_Bag__int__std_less_Bag___std_allocator_std_pair_const_Bag__int___ {
         let this = this.as_ptr()
             as *mut std_map_Bag__int__std_less_Bag___std_allocator_std_pair_const_Bag__int___;
         let key = key.as_ptr() as *mut Bag;
-        std_map_Bag__int__std_less_Bag___std_allocator_std_pair_const_Bag__int___::__try_emplace_17_struct_Bag ( LvalueRef::bind(this ) , __return , RvalueRef ::bind ( key ) , ) ;
+        std_map_Bag__int__std_less_Bag___std_allocator_std_pair_const_Bag__int___::__try_emplace_18_struct_Bag ( LvalueRef::bind(this ) , __return , RvalueRef ::bind ( key ) , ) ;
         return;
     }
-    unsafe fn __try_emplace_17_struct_Bag(
+    unsafe fn __try_emplace_18_struct_Bag(
         this: LvalueRef<Self>,
         __return: *mut (
             std___cpp2rust_tree_iterator_std_pair_const_Bag__int___false_,
@@ -1510,6 +1510,116 @@ unsafe fn main_0() -> i32 {
     );
     return *std::cell::LazyCell::force_mut(&mut *&raw mut copies_18);
 }
+pub unsafe fn allocator_allocate_23(
+    self_: LvalueRef<CxxAllocator<Tracked>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Tracked {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Tracked>;
+    return <CxxAllocator<Tracked> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_24(
+    self_: LvalueRef<CxxAllocator<Bag>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Bag {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Bag>;
+    return <CxxAllocator<Bag> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_25(
+    self_: LvalueRef<CxxAllocator<MoveOnly>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut MoveOnly {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<MoveOnly>;
+    return <CxxAllocator<MoveOnly> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_26(_a0: LvalueRef<Const<CxxAllocator<Tracked>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Tracked>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Tracked>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_27(_a0: LvalueRef<Const<CxxAllocator<Bag>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Bag>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Bag>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_28(_a0: LvalueRef<Const<CxxAllocator<MoveOnly>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<MoveOnly>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<MoveOnly>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_29(
+    _a0: LvalueRef<CxxAllocator<Tracked>>,
+    mut object: *mut Tracked,
+    args: LvalueRef<Const<Tracked>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Tracked>;
+    let args = args.as_ptr() as *const Tracked;
+    {
+        let __p: *mut Tracked = (object as *mut ::libc::c_void).cast();
+        Tracked::constructor_3(__p, LvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_30(
+    _a0: LvalueRef<CxxAllocator<Tracked>>,
+    mut object: *mut Tracked,
+    args: RvalueRef<Tracked>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Tracked>;
+    let args = args.as_ptr() as *mut Tracked;
+    {
+        let __p: *mut Tracked = (object as *mut ::libc::c_void).cast();
+        Tracked::constructor_4(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_31(_a0: LvalueRef<CxxAllocator<Bag>>, mut object: *mut Bag) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Bag>;
+    {
+        let __p: *mut Bag = (object as *mut ::libc::c_void).cast();
+        Bag::constructor_1(__p);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_32(
+    _a0: LvalueRef<CxxAllocator<MoveOnly>>,
+    mut object: *mut MoveOnly,
+    args: RvalueRef<MoveOnly>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<MoveOnly>;
+    let args = args.as_ptr() as *mut MoveOnly;
+    {
+        let __p: *mut MoveOnly = (object as *mut ::libc::c_void).cast();
+        MoveOnly::constructor_2(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_33(
+    _a0: LvalueRef<CxxAllocator<Tracked>>,
+    mut object: *mut Tracked,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Tracked>;
+}
+pub unsafe fn allocator_destroy_34(_a0: LvalueRef<CxxAllocator<Bag>>, mut object: *mut Bag) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Bag>;
+    Destructible::destroy(ReferenceBinding::bind_lvalue(object));
+}
+pub unsafe fn allocator_destroy_35(
+    _a0: LvalueRef<CxxAllocator<MoveOnly>>,
+    mut object: *mut MoveOnly,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<MoveOnly>;
+}
+pub unsafe fn allocator_operator_EqualEqual_36(
+    _a0: LvalueRef<Const<CxxAllocator<Tracked>>>,
+    _a1: LvalueRef<Const<CxxAllocator<Tracked>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Tracked>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<Tracked>;
+    return true;
+}
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Tracked {
     type Result = bool;
     unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
@@ -1625,13 +1735,6 @@ impl PostfixIncrement<LvalueRef<Self>>
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Bag {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
-        let (args,) = __args;
-        let args = args.as_ptr() as *const Self;
-        Bag::constructor_2(__return, LvalueRef::bind(args));
-    }
-}
-impl Constructor<(RvalueRef<Const<Self>>,)> for Bag {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_ptr() as *const Self;
         Bag::constructor_2(__return, LvalueRef::bind(args));

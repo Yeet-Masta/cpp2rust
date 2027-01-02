@@ -2093,12 +2093,105 @@ pub unsafe fn sort_5(
         )
     };
 }
+pub unsafe fn allocator_allocate_6(
+    self_: LvalueRef<CxxAllocator<std_function_int__int__>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut std_function_int__int__ {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<std_function_int__int__>;
+    return <CxxAllocator<std_function_int__int__> as Cpp17Allocator>::allocate(
+        (self_).bind_lvalue(),
+        n,
+    );
+}
+pub unsafe fn allocator_allocate_7(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut i32 {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<i32>;
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_8(
+    _a0: LvalueRef<Const<CxxAllocator<std_function_int__int__>>>,
+) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_function_int__int__>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<std_function_int__int__>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_9(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<i32>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_10(
+    _a0: LvalueRef<CxxAllocator<std_function_int__int__>>,
+    mut object: *mut std_function_int__int__,
+    args: LvalueRef<Const<std_function_int__int__>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_function_int__int__>;
+    let args = args.as_ptr() as *const std_function_int__int__;
+    {
+        let __p: *mut std_function_int__int__ = (object as *mut ::libc::c_void).cast();
+        std_function_int__int__::constructor_3(__p, LvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_11(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: *mut i32,
+    args: LvalueRef<Const<i32>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i32>;
+    let args = args.as_ptr() as *const i32;
+    {
+        let __p: *mut i32 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_12(
+    _a0: LvalueRef<CxxAllocator<std_function_int__int__>>,
+    mut object: *mut std_function_int__int__,
+    args: RvalueRef<std_function_int__int__>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_function_int__int__>;
+    let args = args.as_ptr() as *mut std_function_int__int__;
+    {
+        let __p: *mut std_function_int__int__ = (object as *mut ::libc::c_void).cast();
+        std_function_int__int__::constructor_4(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_13(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: *mut i32,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i32>;
+    let args = args.as_ptr() as *mut i32;
+    {
+        let __p: *mut i32 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_14(
+    _a0: LvalueRef<CxxAllocator<std_function_int__int__>>,
+    mut object: *mut std_function_int__int__,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_function_int__int__>;
+    <std_function_int__int__ as Destructible>::destroy(LvalueRef::bind(&raw mut (*object)));
+}
+pub unsafe fn allocator_destroy_15(_a0: LvalueRef<CxxAllocator<i32>>, mut object: *mut i32) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i32>;
+}
 pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: *mut Node_6 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_7);
+        let mut node: *mut Node_16 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_17);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -2112,26 +2205,26 @@ pub unsafe fn type_info_of_0(mut name: *const libc::c_char) -> LvalueRef<Const<s
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_7)) = {
-        let __p: *mut Node_6 = Box::leak(Box::new(<Node_6>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_17)) = {
+        let __p: *mut Node_16 = Box::leak(Box::new(<Node_16>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_7));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_17));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_7))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_17))).info);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_6 {
+pub struct Node_16 {
     pub info: std_type_info,
-    pub next: *mut Node_6,
+    pub next: *mut Node_16,
 }
-static mut first_7: std::cell::LazyCell<*mut Node_6> =
+static mut first_17: std::cell::LazyCell<*mut Node_16> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 impl Invocable<(LvalueRef<i32>, LvalueRef<i32>)> for std_greater_int_ {
     type InvocableResult = bool;

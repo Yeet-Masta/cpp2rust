@@ -3149,6 +3149,94 @@ object!(again, std_weak_ptr_A_::constructor_4_1(LvalueRef::bind(q .as_pointer() 
     });
     0
 }
+pub fn distance_between_21(
+    first: ParameterObject<RandomAccessIterator<std_shared_ptr_A_>>,
+    last: ParameterObject<RandomAccessIterator<std_shared_ptr_A_>>,
+    _a2: RandomAccessIteratorTag,
+) -> isize {
+    let first = first.as_pointer();
+    let last = last.as_pointer();
+    let _a2: Value<RandomAccessIteratorTag> = Rc::new(RefCell::new(_a2));
+    return {
+        let __r: Value<isize> = Rc::new(RefCell::new(0));
+        Subtraction::subtraction(
+            __r.as_pointer(),
+            ((last).clone()).bind_lvalue_const(),
+            ((first).clone()).bind_lvalue_const(),
+        );
+        __r.as_pointer().read()
+    };
+}
+pub fn distance_22(
+    first: ParameterObject<RandomAccessIterator<std_shared_ptr_A_>>,
+    last: ParameterObject<RandomAccessIterator<std_shared_ptr_A_>>,
+) -> isize {
+    let first = first.as_pointer();
+    let last = last.as_pointer();
+    {
+        temporary!(__tmp_22: Value<RandomAccessIterator<std_shared_ptr_A_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_23: Value<RandomAccessIterator<std_shared_ptr_A_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        return {
+            temporary!(
+                __tmp_22,
+                Constructor::construct(
+                    __tmp_22.as_pointer(),
+                    (((first).clone()).bind_lvalue_const(),)
+                )
+            );
+            temporary!(
+                __tmp_23,
+                Constructor::construct(
+                    __tmp_23.as_pointer(),
+                    (((last).clone()).bind_lvalue_const(),)
+                )
+            );
+            distance_between_21(
+                ParameterObject::bind(__tmp_22.as_pointer()),
+                ParameterObject::bind(__tmp_23.as_pointer()),
+                RandomAccessIteratorTag,
+            )
+        };
+    };
+}
+pub fn vector_reserve_range_23(
+    self_: LvalueRef<CxxVector<std_weak_ptr_A_>>,
+    first: LvalueRef<Const<RandomAccessIterator<std_shared_ptr_A_>>>,
+    last: LvalueRef<Const<RandomAccessIterator<std_shared_ptr_A_>>>,
+    _a3: ForwardIteratorTag,
+) {
+    let self_ = self_.as_pointer();
+    let first = first.const_cast();
+    let last = last.const_cast();
+    let _a3: Value<ForwardIteratorTag> = Rc::new(RefCell::new(_a3));
+    {
+        temporary!(__tmp_24: Value<RandomAccessIterator<std_shared_ptr_A_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_25: Value<RandomAccessIterator<std_shared_ptr_A_> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::reserve(
+            ((self_).clone()).bind_lvalue(),
+            ({
+                temporary!(
+                    __tmp_24,
+                    Constructor::construct(
+                        __tmp_24.as_pointer(),
+                        (((first).clone()).bind_lvalue_const(),)
+                    )
+                );
+                temporary!(
+                    __tmp_25,
+                    Constructor::construct(
+                        __tmp_25.as_pointer(),
+                        (((last).clone()).bind_lvalue_const(),)
+                    )
+                );
+                distance_22(
+                    ParameterObject::bind(__tmp_24.as_pointer()),
+                    ParameterObject::bind(__tmp_25.as_pointer()),
+                )
+            }) as usize,
+        )
+    };
+}
 pub fn vector_construct_values_20(
     __return: Ptr<CxxVector<std_weak_ptr_A_>>,
     first: ParameterObject<RandomAccessIterator<std_shared_ptr_A_>>,
@@ -3161,6 +3249,14 @@ pub fn vector_construct_values_20(
     object!(result, CxxVector<std_weak_ptr_A_>, |result| {
         CxxVector::construct(result.clone(), (((allocator).clone()).bind_lvalue_const(),))
     });
+    {
+        vector_reserve_range_23(
+            LvalueRef::bind(result.as_pointer()),
+            LvalueRef::bind((first).clone()),
+            LvalueRef::bind((last).clone()),
+            ForwardIteratorTag,
+        )
+    };
     'loop_: while NotEqualComparable::is_not_equal(
         ((first).clone()).bind_lvalue_const(),
         ((last).clone()).bind_lvalue_const(),

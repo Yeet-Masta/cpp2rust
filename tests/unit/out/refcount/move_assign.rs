@@ -142,6 +142,38 @@ fn main_0() -> i32 {
     assert!({ (*m2.borrow()).mark } == 10);
     return 0;
 }
+pub fn allocator_allocate_1(
+    self_: LvalueRef<CxxAllocator<MoveOnly>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<MoveOnly> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<MoveOnly> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_max_size_2(_a0: LvalueRef<Const<CxxAllocator<MoveOnly>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(4usize as u64)
+        as usize;
+}
+pub fn allocator_construct_3(
+    _a0: LvalueRef<CxxAllocator<MoveOnly>>,
+    mut object: Ptr<MoveOnly>,
+    args: RvalueRef<MoveOnly>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<MoveOnly>();
+        MoveOnly::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_destroy_4(_a0: LvalueRef<CxxAllocator<MoveOnly>>, mut object: Ptr<MoveOnly>) {
+    let _a0 = _a0.as_pointer();
+}
 impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

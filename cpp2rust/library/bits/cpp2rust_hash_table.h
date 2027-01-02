@@ -21,6 +21,8 @@ struct __cpp2rust_hash_link {
 };
 
 template <class Value> struct __cpp2rust_hash_node : __cpp2rust_hash_link {
+  typedef __cpp2rust_hash_link __cpp2rust_links;
+
   size_t code;
   Value value;
 

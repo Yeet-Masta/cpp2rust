@@ -167,4 +167,59 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
+pub unsafe fn allocator_allocate_1(
+    self_: LvalueRef<CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16> {
+    let self_ =
+        (self_.as_ptr() as *mut CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>);
+    return <CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16> > as Cpp17Allocator>::allocate((self_ ).bind_lvalue(),  n  ) ;
+}
+pub unsafe fn allocator_max_size_2(
+    _a0: LvalueRef<Const<CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>>>,
+) -> usize {
+    let _a0 =
+        (_a0.as_ptr() as *const CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>);
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(
+        (::std::mem::size_of::<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>() as u64),
+    ) as usize;
+}
+pub unsafe fn allocator_construct_3(
+    _a0: LvalueRef<CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>>,
+    mut object: *mut ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>,
+    args: LvalueRef<Const<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>>,
+) {
+    let _a0 =
+        (_a0.as_ptr() as *mut CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>);
+    let args = (args.as_ptr() as *const ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>);
+    {
+        let __p: *mut ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16> =
+            (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_4(
+    _a0: LvalueRef<CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>>,
+    mut object: *mut ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>,
+    args: RvalueRef<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>,
+) {
+    let _a0 =
+        (_a0.as_ptr() as *mut CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>);
+    let args = (args.as_ptr() as *mut ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>);
+    {
+        let __p: *mut ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16> =
+            (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_5(
+    _a0: LvalueRef<CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>>,
+    mut object: *mut ::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>,
+) {
+    let _a0 =
+        (_a0.as_ptr() as *mut CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>);
+}
 pub unsafe fn __cpp2rust_init_globals() {}

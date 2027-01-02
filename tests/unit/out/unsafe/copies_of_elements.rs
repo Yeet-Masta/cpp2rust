@@ -4193,6 +4193,19 @@ pub unsafe fn construct_at_37(mut location: *mut P, args: LvalueRef<P>) -> *mut 
     }
     panic!("ub: non-void function does not return a value")
 }
+pub unsafe fn pair_construct_69(
+    __return: *mut (P, i32),
+    first: LvalueRef<P>,
+    second: RvalueRef<i32>,
+) {
+    let first = first.as_ptr() as *mut P;
+    let second = second.as_ptr() as *mut i32;
+    {
+        (&raw mut (*__return).0).write((*first).clone());
+        (&raw mut (*__return).1).write(*second);
+    };
+    return;
+}
 pub unsafe fn pair_construct_65(__return: *mut (P, P), first: LvalueRef<P>, second: LvalueRef<P>) {
     let first = first.as_ptr() as *mut P;
     let second = second.as_ptr() as *mut P;
@@ -4390,7 +4403,7 @@ impl
         let args_3 = args_3.as_ptr() as *mut i32;
         &({
             let __p: *mut (P, i32) = (p as *mut ::libc::c_void).cast();
-            (__p).write(((*args_2).clone(), *args_3));
+            pair_construct_69(__p, LvalueRef::bind(args_2), RvalueRef::bind(args_3));
             __p
         });
     }

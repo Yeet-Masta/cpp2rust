@@ -245,12 +245,7 @@ pub fn pthread_attr_getaffinity_np_10(
     mut size: usize,
     mut cpus: Ptr<cpu_set_t>,
 ) -> i32 {
-    return libcc2rs::c_attr_affinity(
-        attr.reinterpret_cast::<PthreadAttr>(),
-        (0) != 0,
-        size,
-        (cpus).to_any(),
-    );
+    return libcc2rs::c_attr_affinity((attr).clone(), (0) != 0, size, (cpus).to_any());
 }
 pub fn pthread_attr_setsigmask_np_11(
     mut attr: Ptr<PthreadAttr>,
@@ -274,17 +269,12 @@ pub fn pthread_attr_getsigmask_np_12(
     mut mask: Ptr<__sigset_t_struct>,
 ) -> i32 {
     let bits: Value<u64> = Rc::new(RefCell::new(0_u64));
-    let mut error: i32 = if libcc2rs::c_attr_sigmask(
-        attr.reinterpret_cast::<PthreadAttr>(),
-        (0) != 0,
-        (0) != 0,
-        bits.as_pointer(),
-    ) != 0
-    {
-        0
-    } else {
-        -1_i32
-    };
+    let mut error: i32 =
+        if libcc2rs::c_attr_sigmask((attr).clone(), (0) != 0, (0) != 0, bits.as_pointer()) != 0 {
+            0
+        } else {
+            -1_i32
+        };
     mask.write(<__sigset_t_struct>::default());
     array_elem!(mask, __val, 0).write({ *bits.borrow() });
     return error;

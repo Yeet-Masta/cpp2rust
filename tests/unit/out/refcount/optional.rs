@@ -842,6 +842,54 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+pub fn allocator_allocate_35(
+    self_: LvalueRef<CxxAllocator<std_optional_int_>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<std_optional_int_> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<std_optional_int_> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_max_size_36(_a0: LvalueRef<Const<CxxAllocator<std_optional_int_>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(8usize as u64)
+        as usize;
+}
+pub fn allocator_construct_37(
+    _a0: LvalueRef<CxxAllocator<std_optional_int_>>,
+    mut object: Ptr<std_optional_int_>,
+    args: LvalueRef<Const<std_optional_int_>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<std_optional_int_>();
+        (__p.clone()).write((*args.upgrade().deref()).clone());
+        __p
+    };
+}
+pub fn allocator_construct_38(
+    _a0: LvalueRef<CxxAllocator<std_optional_int_>>,
+    mut object: Ptr<std_optional_int_>,
+    args: RvalueRef<std_optional_int_>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<std_optional_int_>();
+        (__p.clone()).write((*args.upgrade().deref()).clone());
+        __p
+    };
+}
+pub fn allocator_destroy_39(
+    _a0: LvalueRef<CxxAllocator<std_optional_int_>>,
+    mut object: Ptr<std_optional_int_>,
+) {
+    let _a0 = _a0.as_pointer();
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for std_optional_int_ {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;

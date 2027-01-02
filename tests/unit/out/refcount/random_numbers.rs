@@ -9669,6 +9669,130 @@ pub fn shuffle_169(
     let object = object.as_pointer();
     return ((object).clone()).bind_lvalue().as_pointer();
 }
+pub fn allocator_allocate_172(
+    self_: LvalueRef<CxxAllocator<u32>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<u32> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<u32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_173(
+    self_: LvalueRef<CxxAllocator<f64>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<f64> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<f64> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_174(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i32> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_175(_a0: LvalueRef<Const<CxxAllocator<u32>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<u32>() as u64) as usize;
+}
+pub fn allocator_max_size_176(_a0: LvalueRef<Const<CxxAllocator<f64>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<f64>() as u64) as usize;
+}
+pub fn allocator_max_size_177(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub fn allocator_construct_178(
+    _a0: LvalueRef<CxxAllocator<u32>>,
+    mut object: Ptr<u32>,
+    args: RvalueRef<u32>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<u32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_179(
+    _a0: LvalueRef<CxxAllocator<u32>>,
+    mut object: Ptr<u32>,
+    args: LvalueRef<Const<u32>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<u32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_180(_a0: LvalueRef<CxxAllocator<u32>>, mut object: Ptr<u32>) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<u32>();
+        (__p.clone()).write(0_u32);
+        __p
+    };
+}
+pub fn allocator_construct_181(
+    _a0: LvalueRef<CxxAllocator<f64>>,
+    mut object: Ptr<f64>,
+    args: LvalueRef<Const<f64>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<f64>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_182(
+    _a0: LvalueRef<CxxAllocator<f64>>,
+    mut object: Ptr<f64>,
+    args: RvalueRef<f64>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<f64>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_183(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(0_i32);
+        __p
+    };
+}
+pub fn allocator_destroy_184(_a0: LvalueRef<CxxAllocator<u32>>, mut object: Ptr<u32>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_185(_a0: LvalueRef<CxxAllocator<f64>>, mut object: Ptr<f64>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_186(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_operator_EqualEqual_187(
+    _a0: LvalueRef<Const<CxxAllocator<f64>>>,
+    _a1: LvalueRef<Const<CxxAllocator<f64>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
 impl CopyAssignable for std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> { unreachable!("std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::copy_assign is never defined") } }
 impl MoveAssignable for std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___ { fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> { unreachable!("std_tuple_std_reference_wrapper_std_mersenne_twister_engine_unsigned_long__32__624__397__31__2567483615__11__4294967295__7__2636928640__15__4022730752__18__1812433253___::move_assign is never defined") } }
 pub fn __cpp2rust_init_globals() {

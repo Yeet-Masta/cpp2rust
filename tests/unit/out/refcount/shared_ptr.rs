@@ -2529,12 +2529,63 @@ fn main_0() -> i32 {
     printf!(b"\n");
     0
 }
+pub fn allocator_allocate_12(
+    self_: LvalueRef<CxxAllocator<std_shared_ptr_A_>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<std_shared_ptr_A_> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<std_shared_ptr_A_> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_max_size_13(_a0: LvalueRef<Const<CxxAllocator<std_shared_ptr_A_>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(16usize as u64)
+        as usize;
+}
+pub fn allocator_construct_14(
+    _a0: LvalueRef<CxxAllocator<std_shared_ptr_A_>>,
+    mut object: Ptr<std_shared_ptr_A_>,
+    args: RvalueRef<std_shared_ptr_A_>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<std_shared_ptr_A_>();
+        std_shared_ptr_A_::constructor_11(__p.clone(), RvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_15(
+    _a0: LvalueRef<CxxAllocator<std_shared_ptr_A_>>,
+    mut object: Ptr<std_shared_ptr_A_>,
+    args: LvalueRef<Const<std_shared_ptr_A_>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<std_shared_ptr_A_>();
+        std_shared_ptr_A_::constructor_9(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_destroy_16(
+    _a0: LvalueRef<CxxAllocator<std_shared_ptr_A_>>,
+    mut object: Ptr<std_shared_ptr_A_>,
+) {
+    let _a0 = _a0.as_pointer();
+    {
+        <std_shared_ptr_A_ as Destructible>::destroy(LvalueRef::bind((object).clone()))
+    };
+}
 pub fn type_info_of_2(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: Ptr<Node_12> = (*first_13.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_17> = (*first_18.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if {
@@ -2562,31 +2613,31 @@ pub fn type_info_of_2(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_12 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_17 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_13.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_18.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_13.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!(*first_13.with(Value::clone).borrow(), info));
+    first_18.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!(*first_18.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_12 {
+pub struct Node_17 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_12>,
+    pub next: Ptr<Node_17>,
 }
 thread_local!(
-    static first_13: Value<Ptr<Node_12>> = Rc::new(RefCell::new(Ptr::<Node_12>::null()));
+    static first_18: Value<Ptr<Node_17>> = Rc::new(RefCell::new(Ptr::<Node_17>::null()));
 );
 impl Constructor<(RvalueRef<Self>,)> for std_shared_ptr_A_ {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {

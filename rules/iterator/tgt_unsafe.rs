@@ -8,3 +8,7 @@ fn t1() -> isize {
 fn t3<T1>() -> *mut T1 {
     ::std::ptr::null_mut()
 }
+
+fn t4<T1>() -> *const T1 {
+    ::std::ptr::null()
+}

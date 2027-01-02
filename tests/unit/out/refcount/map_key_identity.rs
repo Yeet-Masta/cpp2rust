@@ -297,7 +297,7 @@ impl std___cpp2rust_tree_node_std_pair_const_Key__Mapped__ {
     pub fn constructor_1_3(this: Ptr<Self>, args: RvalueRef<(Value<Key>, Value<Mapped>)>) {
         let args = args.as_pointer();
         field!(this, __base).write(<std___cpp2rust_tree_link>::default());
-        Constructor::construct(field_ptr!(this, value), (((args).clone()).bind_rvalue(),));
+        move_keyed_pair(field_ptr!(this, value), ((args).clone()).bind_rvalue());
     }
 }
 impl std___cpp2rust_tree_node_std_pair_const_Key__Mapped__ {
@@ -802,7 +802,7 @@ impl std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mappe
         return LvalueRef::bind({
             temporary!(__tmp_4: Value<(Value<std___cpp2rust_tree_iterator_std_pair_const_Key__Mapped___false_>, Value<bool>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_3: Value<std___cpp2rust_tree_iterator_std_pair_const_Key__Mapped___false_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (  * ( { std___cpp2rust_tree_iterator_std_pair_const_Key__Mapped___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(( *( *temporary!(__tmp_4,   { std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___::try_emplace_9 ( LvalueRef::bind(this.clone()) , __tmp_4.as_pointer() , LvalueRef ::bind ( (key ).clone() ) , ) }   ) .upgrade().deref()  ).0.borrow()  ).clone())))) , ) } ) .upgrade().deref()   ).1 .as_pointer()
+            (  * ( { std___cpp2rust_tree_iterator_std_pair_const_Key__Mapped___false_ :: operator_arrow ( LvalueRef::bind(temporary!(__tmp_3 = Rc::new(RefCell::new(( *( *temporary!(__tmp_4,   { std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___::try_emplace_10 ( LvalueRef::bind(this.clone()) , __tmp_4.as_pointer() , LvalueRef ::bind ( (key ).clone() ) , ) }   ) .upgrade().deref()  ).0.borrow()  ).clone())))) , ) } ) .upgrade().deref()   ).1 .as_pointer()
         });
     }
     pub fn constructor_3(
@@ -823,7 +823,7 @@ impl std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mappe
         let _a0 = _a0.as_pointer();
         std___cpp2rust_tree_Key__std_pair_const_Key__Mapped___std___cpp2rust_key_of_map_Key__Mapped___std_less_Key___std_allocator_std_pair_const_Key__Mapped____true_::constructor_12(field_ptr!(this, __base), RvalueRef::bind(field_ptr!(_a0 , __base) )) ;
     }
-    pub fn try_emplace_9(
+    pub fn try_emplace_10(
         this: LvalueRef<Self>,
         __return: Ptr<(
             Value<std___cpp2rust_tree_iterator_std_pair_const_Key__Mapped___false_>,
@@ -834,11 +834,11 @@ impl std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mappe
         let this = this.as_pointer();
         let key = key.const_cast();
         {
-            std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___::__try_emplace_17_const_struct_Key_ref ( LvalueRef::bind(this.clone()) , __return.clone() , LvalueRef ::bind ( (key ).clone() ) , )
+            std_map_Key__Mapped__std_less_Key___std_allocator_std_pair_const_Key__Mapped___::__try_emplace_18_const_struct_Key_ref ( LvalueRef::bind(this.clone()) , __return.clone() , LvalueRef ::bind ( (key ).clone() ) , )
         };
         return;
     }
-    fn __try_emplace_17_const_struct_Key_ref(
+    fn __try_emplace_18_const_struct_Key_ref(
         this: LvalueRef<Self>,
         __return: Ptr<(
             Value<std___cpp2rust_tree_iterator_std_pair_const_Key__Mapped___false_>,
@@ -1492,13 +1492,6 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Key {
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Mapped {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
-        let (args,) = __args;
-        let args = args.const_cast();
-        __return.write(args.read());
-    }
-}
-impl Constructor<(RvalueRef<Const<Self>>,)> for Key {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.const_cast();
         __return.write(args.read());

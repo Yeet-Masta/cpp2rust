@@ -159,10 +159,7 @@ impl D {
     pub fn compute(this: LvalueRef<Const<Self>>, __return: Ptr<B>) {
         let this = this.const_cast();
         let sub: Ptr<B> = __return.clone();
-        B::constructor_2(
-            __return.clone(),
-            LvalueRef::bind((field_ptr!(this, __base)).reinterpret_cast::<B>()),
-        );
+        B::constructor_2(__return.clone(), LvalueRef::bind(field_ptr!(this, __base)));
         return;
     }
 }

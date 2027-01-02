@@ -80,4 +80,28 @@ fn main_0() -> i32 {
     );
     0
 }
+pub fn allocator_allocate_0(
+    self_: LvalueRef<CxxAllocator<bool>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<bool> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<bool> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_1(_a0: LvalueRef<Const<CxxAllocator<bool>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<bool>() as u64) as usize;
+}
+pub fn allocator_construct_2(_a0: LvalueRef<CxxAllocator<bool>>, mut object: Ptr<bool>) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<bool>();
+        (__p.clone()).write(false);
+        __p
+    };
+}
+pub fn allocator_destroy_3(_a0: LvalueRef<CxxAllocator<bool>>, mut object: Ptr<bool>) {
+    let _a0 = _a0.as_pointer();
+}
 pub fn __cpp2rust_init_globals() {}

@@ -101,7 +101,7 @@ pub fn test_2() {
         Rc::new(RefCell::new(2 as i16)),
     )));
     object!(converted, (Value<i64>, Value<i32>), |converted| {
-        Constructor::construct(converted.clone(), ((source.as_pointer()).bind_lvalue(),))
+        construct_pair_from_lvalue(converted.clone(), (source.as_pointer()).bind_lvalue())
     });
     assert!({
         ((*(*converted.borrow()).0.borrow()) == 1_i64) && ((*(*converted.borrow()).1.borrow()) == 2)

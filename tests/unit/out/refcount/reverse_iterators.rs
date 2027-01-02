@@ -767,7 +767,49 @@ pub fn rend_21(array: Ptr<i32>) -> std_reverse_iterator_int_ptr_ {
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };
 }
-pub fn array_end_26(self_: LvalueRef<Box<[i32]>>) -> Ptr<i32> {
+pub fn allocator_allocate_26(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i32> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_27(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub fn allocator_construct_28(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: LvalueRef<Const<i32>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_29(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_destroy_30(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn array_end_31(self_: LvalueRef<Box<[i32]>>) -> Ptr<i32> {
     let self_ = self_.as_pointer();
     return (self_.decay()).offset((3_u64) as isize);
 }
@@ -777,7 +819,7 @@ pub fn array_rbegin_22(self_: LvalueRef<Box<[i32]>>) -> std_reverse_iterator_int
         let __v: Value<std_reverse_iterator_int_ptr_> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
         std_reverse_iterator_int_ptr_::constructor_2(__v.as_pointer(), {
-            array_end_26(LvalueRef::bind((self_).clone()))
+            array_end_31(LvalueRef::bind((self_).clone()))
         });
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     };

@@ -8696,6 +8696,22 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
+pub unsafe fn allocator_operator_EqualEqual_118(
+    _a0: LvalueRef<Const<CxxAllocator<std___cpp2rust_locale_facet>>>,
+    _a1: LvalueRef<Const<CxxAllocator<std___cpp2rust_locale_facet>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std___cpp2rust_locale_facet>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<std___cpp2rust_locale_facet>;
+    return true;
+}
+pub unsafe fn allocator_operator_EqualEqual_119(
+    _a0: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
+    _a1: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Vec<libc::c_char>>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<Vec<libc::c_char>>;
+    return true;
+}
 pub unsafe fn basic_string_construct_107(
     __return: *mut Vec<libc::c_char>,
     mut first : std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____,
@@ -8871,31 +8887,31 @@ impl std_error_code {}
 #[derive(CppRecord, Destructible, Memberwise)]
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
-pub struct UpperBuffer_118 {
+pub struct UpperBuffer_120 {
     pub __base: std_basic_streambuf_char__std_char_traits_char__,
     to_: *mut std_basic_streambuf_char__std_char_traits_char__,
 }
-impl UpperBuffer_118 {
+impl UpperBuffer_120 {
     const __VTABLE_0: std_basic_streambuf_char__std_char_traits_char___VTable =
         std_basic_streambuf_char__std_char_traits_char___VTable {
-            __type: TypeInfo::of::<UpperBuffer_118>(c"N12_GLOBAL__N_111UpperBufferE"),
+            __type: TypeInfo::of::<UpperBuffer_120>(c"N12_GLOBAL__N_111UpperBufferE"),
             __cast: |__this, __type| unsafe {
-                let __p = derived_ptr!(__this, UpperBuffer_118, __base) as *mut UpperBuffer_118;
+                let __p = derived_ptr!(__this, UpperBuffer_120, __base) as *mut UpperBuffer_120;
                 if __type == ::std::any::TypeId::of::<()>() {
                     return __p.cast();
                 }
-                if __type == ::std::any::TypeId::of::<UpperBuffer_118>() {
+                if __type == ::std::any::TypeId::of::<UpperBuffer_120>() {
                     return __p.cast();
                 }
                 ::core::ptr::null_mut()
             },
             __delete: |__this| unsafe {
-                let __p = derived_ptr!(__this, UpperBuffer_118, __base) as *mut UpperBuffer_118;
+                let __p = derived_ptr!(__this, UpperBuffer_120, __base) as *mut UpperBuffer_120;
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
                 ::std::mem::drop(Box::from_raw(__p));
             },
             __destroy: |__this| unsafe {
-                let __p = derived_ptr!(__this, UpperBuffer_118, __base) as *mut UpperBuffer_118;
+                let __p = derived_ptr!(__this, UpperBuffer_120, __base) as *mut UpperBuffer_120;
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
             },
             imbue: |__this, __a0| unsafe {
@@ -8981,50 +8997,50 @@ impl UpperBuffer_118 {
                 )
             },
             overflow: |__this, __a0| unsafe {
-                UpperBuffer_118::overflow(
+                UpperBuffer_120::overflow(
                     LvalueRef::bind(derived_ptr!(
                         __this.as_ptr() as *mut std_basic_streambuf_char__std_char_traits_char__,
-                        UpperBuffer_118,
+                        UpperBuffer_120,
                         __base
-                    ) as *mut UpperBuffer_118),
+                    ) as *mut UpperBuffer_120),
                     __a0,
                 )
             },
         };
-    pub unsafe fn overflow_virtual(this: LvalueRef<UpperBuffer_118>, __a0: i32) -> i32 {
+    pub unsafe fn overflow_virtual(this: LvalueRef<UpperBuffer_120>, __a0: i32) -> i32 {
         std_basic_streambuf_char__std_char_traits_char__::overflow_virtual(
-            LvalueRef::bind(base_ptr!(this.as_ptr() as *mut UpperBuffer_118, __base)
+            LvalueRef::bind(base_ptr!(this.as_ptr() as *mut UpperBuffer_120, __base)
                 as *mut std_basic_streambuf_char__std_char_traits_char__),
             __a0,
         )
     }
 }
-impl UpperBuffer_118 {
-    unsafe fn delete_virtual(__p: *mut UpperBuffer_118) {
+impl UpperBuffer_120 {
+    unsafe fn delete_virtual(__p: *mut UpperBuffer_120) {
         let __p = base_ptr!(__p, __base) as *mut std_basic_streambuf_char__std_char_traits_char__;
         let __f = (*__p).__vptr.get().__delete;
         __f(__p);
     }
 }
-impl UpperBuffer_118 {
-    unsafe fn destroy_virtual(this: LvalueRef<UpperBuffer_118>) {
-        let __p = this.as_ptr() as *mut UpperBuffer_118;
+impl UpperBuffer_120 {
+    unsafe fn destroy_virtual(this: LvalueRef<UpperBuffer_120>) {
+        let __p = this.as_ptr() as *mut UpperBuffer_120;
         let __p = base_ptr!(__p, __base) as *mut std_basic_streambuf_char__std_char_traits_char__;
         let __f = (*__p).__vptr.get().__destroy;
         __f(__p);
     }
 }
-impl UpperBuffer_118 {
+impl UpperBuffer_120 {
     pub unsafe fn constructor_1(
         this: *mut Self,
         mut to: *mut std_basic_streambuf_char__std_char_traits_char__,
     ) {
         std_basic_streambuf_char__std_char_traits_char__::constructor_1(&raw mut (*this).__base);
-        (&raw mut (*this).__base.__vptr).write(VPtr::new(&UpperBuffer_118::__VTABLE_0));
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&UpperBuffer_120::__VTABLE_0));
         (&raw mut (*this).to_).write(to);
     }
     unsafe fn overflow(this: LvalueRef<Self>, mut c: i32) -> i32 {
-        let this = this.as_ptr() as *mut UpperBuffer_118;
+        let this = this.as_ptr() as *mut UpperBuffer_120;
         if ((c) >= (('a' as libc::c_char) as i32)) && ((c) <= (('z' as libc::c_char) as i32)) {
             c += (('A' as libc::c_char) as i32) - (('a' as libc::c_char) as i32);
         }
@@ -9033,22 +9049,22 @@ impl UpperBuffer_118 {
             char_traits_to_char_type_85(LvalueRef::bind(&c)) as libc::c_char,
         );
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<UpperBuffer_118>>) {
-        let _a0 = _a0.as_ptr() as *const UpperBuffer_118;
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<UpperBuffer_120>>) {
+        let _a0 = _a0.as_ptr() as *const UpperBuffer_120;
         std_basic_streambuf_char__std_char_traits_char__::constructor_2(
             &raw mut (*this).__base,
             LvalueRef::bind(&(*_a0).__base),
         );
-        (&raw mut (*this).__base.__vptr).write(VPtr::new(&UpperBuffer_118::__VTABLE_0));
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&UpperBuffer_120::__VTABLE_0));
         (&raw mut (*this).to_).write((*_a0).to_);
     }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<UpperBuffer_118>) {
-        let _a0 = _a0.as_ptr() as *mut UpperBuffer_118;
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<UpperBuffer_120>) {
+        let _a0 = _a0.as_ptr() as *mut UpperBuffer_120;
         std_basic_streambuf_char__std_char_traits_char__::constructor_2(
             &raw mut (*this).__base,
             LvalueRef::bind(&mut (*_a0).__base),
         );
-        (&raw mut (*this).__base.__vptr).write(VPtr::new(&UpperBuffer_118::__VTABLE_0));
+        (&raw mut (*this).__base.__vptr).write(VPtr::new(&UpperBuffer_120::__VTABLE_0));
         (&raw mut (*this).to_).write((*_a0).to_);
     }
 }
@@ -9059,7 +9075,7 @@ pub unsafe fn write_upper_117(
     let out = out.as_ptr() as *mut std_basic_ostream_char__std_char_traits_char__;
     object!(
         buffer,
-        UpperBuffer_118::constructor_1(std_basic_ios_char__std_char_traits_char__::rdbuf_16(
+        UpperBuffer_120::constructor_1(std_basic_ios_char__std_char_traits_char__::rdbuf_16(
             LvalueRef::bind(&raw const (*(*out).__vbase_ptr)),
         ))
     );

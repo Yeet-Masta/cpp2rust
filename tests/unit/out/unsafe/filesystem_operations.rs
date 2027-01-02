@@ -461,6 +461,30 @@ impl IteratorTraits for std_reverse_iterator_char8_t_ptr_ {
     type Reference = LvalueRef<u8>;
     type IteratorCategory = RandomAccessIteratorTag;
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct __pthread_internal_list {
+    pub __prev: *mut __pthread_internal_list,
+    pub __next: *mut __pthread_internal_list,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct __pthread_mutex_s {
+    pub __lock: i32,
+    pub __count: u32,
+    pub __owner: i32,
+    pub __nusers: u32,
+    pub __kind: i32,
+    pub __spins: i16,
+    pub __elision: i16,
+    pub __list: __pthread_internal_list,
+}
 pub static mut num_0: std::cell::LazyCell<i64> =
     std::cell::LazyCell::new(|| unsafe { ((1_i64) * (1 as i64)) / (1 as i64) });
 pub static mut den_2: std::cell::LazyCell<i64> =
@@ -522,8 +546,32 @@ pub struct std_ratio_86400__1_ {
     __empty: EmptyObject,
 }
 pub static mut num_12: std::cell::LazyCell<i64> =
-    std::cell::LazyCell::new(|| unsafe { ((3600000000000_i64) * (1 as i64)) / (1 as i64) });
+    std::cell::LazyCell::new(|| unsafe { ((1_i64) * (1 as i64)) / (1 as i64) });
 pub static mut den_13: std::cell::LazyCell<i64> =
+    std::cell::LazyCell::new(|| unsafe { (86400 as i64) / (1 as i64) });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ratio_1__86400_ {
+    __empty: EmptyObject,
+}
+pub static mut num_15: std::cell::LazyCell<i64> =
+    std::cell::LazyCell::new(|| unsafe { ((1_i64) * (1 as i64)) / (1 as i64) });
+pub static mut den_16: std::cell::LazyCell<i64> =
+    std::cell::LazyCell::new(|| unsafe { (60 as i64) / (1 as i64) });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_ratio_1__60_ {
+    __empty: EmptyObject,
+}
+pub static mut num_18: std::cell::LazyCell<i64> =
+    std::cell::LazyCell::new(|| unsafe { ((3600000000000_i64) * (1 as i64)) / (1 as i64) });
+pub static mut den_19: std::cell::LazyCell<i64> =
     std::cell::LazyCell::new(|| unsafe { (1 as i64) / (1 as i64) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -533,9 +581,9 @@ pub static mut den_13: std::cell::LazyCell<i64> =
 pub struct std_ratio_3600000000000__1_ {
     __empty: EmptyObject,
 }
-pub static mut num_14: std::cell::LazyCell<i64> =
+pub static mut num_20: std::cell::LazyCell<i64> =
     std::cell::LazyCell::new(|| unsafe { ((60000000000_i64) * (1 as i64)) / (1 as i64) });
-pub static mut den_15: std::cell::LazyCell<i64> =
+pub static mut den_21: std::cell::LazyCell<i64> =
     std::cell::LazyCell::new(|| unsafe { (1 as i64) / (1 as i64) });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -557,7 +605,7 @@ impl std_chrono_duration_long__std_ratio_1__1000000000__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_0: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_0 = duration_cast_16 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_0: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_0 = duration_cast_22 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -566,7 +614,7 @@ impl std_chrono_duration_long__std_ratio_1__1000000000__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_1: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_1 = duration_cast_17 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_1: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_1 = duration_cast_23 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 impl std_chrono_duration_long__std_ratio_1__1000000000__ {
@@ -575,7 +623,7 @@ impl std_chrono_duration_long__std_ratio_1__1000000000__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_60__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_2: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_2 = duration_cast_18 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_2: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_2 = duration_cast_24 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 #[repr(C)]
@@ -654,7 +702,7 @@ impl std_chrono_duration_long__std_ratio_1__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_60__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_5: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_5 = duration_cast_19 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_5: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_5 = duration_cast_25 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 impl std_chrono_duration_long__std_ratio_1__1__ {
@@ -663,7 +711,7 @@ impl std_chrono_duration_long__std_ratio_1__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_6: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_6 = duration_cast_20 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_6: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_6 = duration_cast_26 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 impl std_chrono_duration_long__std_ratio_1__1__ {
@@ -672,7 +720,7 @@ impl std_chrono_duration_long__std_ratio_1__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_7: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_7 = duration_cast_21 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_7: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_7 = duration_cast_27 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 #[repr(C)]
@@ -766,7 +814,7 @@ impl std_chrono_duration_long__std_ratio_60__1__ {
         other: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
     ) {
         let other = other.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
-        (&raw mut (*this).count_).write({ temporary!(__tmp_11: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_60__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_11 = duration_cast_22 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
+        (&raw mut (*this).count_).write({ temporary!(__tmp_11: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());std_chrono_duration_long__std_ratio_60__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_11 = duration_cast_28 ( LvalueRef ::bind ( other ) , ) ) ) ) ) , ) } );
     }
 }
 #[repr(C)]
@@ -870,6 +918,60 @@ impl std_chrono_duration_long__std_ratio_86400__1__ {
         };
     }
 }
+impl std_chrono_duration_long__std_ratio_31556952__1__ {
+    pub unsafe fn constructor_3_1(this: *mut Self, count: LvalueRef<Const<i32>>) {
+        let count = count.as_ptr() as *const i32;
+        (&raw mut (*this).count_).write((*count) as i64);
+    }
+}
+impl std_chrono_duration_long__std_ratio_31556952__1__ {
+    pub unsafe fn constructor_3_2(this: *mut Self, count: LvalueRef<Const<i64>>) {
+        let count = count.as_ptr() as *const i64;
+        (&raw mut (*this).count_).write((*count) as i64);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_chrono_duration_long__std_ratio_31556952__1__ {
+    count_: i64,
+}
+impl std_chrono_duration_long__std_ratio_31556952__1__ {
+    pub unsafe fn count(this: LvalueRef<Const<Self>>) -> i64 {
+        let this = this.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+        return (*this).count_;
+    }
+}
+impl std_chrono_duration_long__std_ratio_2629746__1__ {
+    pub unsafe fn constructor_3_1(this: *mut Self, count: LvalueRef<Const<i32>>) {
+        let count = count.as_ptr() as *const i32;
+        (&raw mut (*this).count_).write((*count) as i64);
+    }
+}
+impl std_chrono_duration_long__std_ratio_2629746__1__ {
+    pub unsafe fn constructor_3_2(this: *mut Self, count: LvalueRef<Const<i64>>) {
+        let count = count.as_ptr() as *const i64;
+        (&raw mut (*this).count_).write((*count) as i64);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_chrono_duration_long__std_ratio_2629746__1__ {
+    count_: i64,
+}
+impl std_chrono_duration_long__std_ratio_2629746__1__ {
+    pub unsafe fn count(this: LvalueRef<Const<Self>>) -> i64 {
+        let this = this.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+        return (*this).count_;
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -888,14 +990,132 @@ impl std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__st
 #[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___
+{
+    since_epoch_: std_chrono_duration_long__std_ratio_1__1__,
+}
+impl std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).since_epoch_).write(std_chrono_duration_long__std_ratio_1__1__::zero());
+    }
+    pub unsafe fn constructor_2(
+        this: *mut Self,
+        d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+    ) {
+        let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+        (&raw mut (*this).since_epoch_).write(*d);
+    }
+    pub unsafe fn time_since_epoch(
+        this: LvalueRef<Const<Self>>,
+    ) -> std_chrono_duration_long__std_ratio_1__1__ {
+        let this =  this.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  ;
+        return (*this).since_epoch_;
+    }
+    pub unsafe fn min()
+    -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___
+    {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        return {
+            temporary!(__tmp_13: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+            {
+                let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = ZeroInitialization::zero_init();
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_13 = std_chrono_duration_long__std_ratio_1__1__::min ( ) ) )) ;
+                __v
+            }
+        };
+    }
+    pub unsafe fn max()
+    -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___
+    {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        return {
+            temporary!(__tmp_14: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+            {
+                let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = ZeroInitialization::zero_init();
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_14 = std_chrono_duration_long__std_ratio_1__1__::max ( ) ) )) ;
+                __v
+            }
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___
+{
+    since_epoch_: std_chrono_duration_long__std_ratio_86400__1__,
+}
+impl
+    std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___
+{
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).since_epoch_)
+            .write(std_chrono_duration_long__std_ratio_86400__1__::zero());
+    }
+    pub unsafe fn constructor_2(
+        this: *mut Self,
+        d: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+    ) {
+        let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
+        (&raw mut (*this).since_epoch_).write(*d);
+    }
+    pub unsafe fn time_since_epoch(
+        this: LvalueRef<Const<Self>>,
+    ) -> std_chrono_duration_long__std_ratio_86400__1__ {
+        let this =  this.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
+        return (*this).since_epoch_;
+    }    pub unsafe fn operator_add_assign ( this: LvalueRef<Self> , d: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__ >>, ) -> LvalueRef<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >{
+        let this =  this.as_ptr() as *mut std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
+        let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
+        std_chrono_duration_long__std_ratio_86400__1__::operator_add_assign(
+            LvalueRef::bind(&raw mut (*this).since_epoch_),
+            LvalueRef::bind(d),
+        );
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___
 {
     since_epoch_: std_chrono_duration_long__std_ratio_1__1000000000__,
 }
 impl std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ { pub unsafe fn constructor_2(this: *mut Self, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__ >>, ) { let d =  d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__  ; (&raw mut (*this).since_epoch_).write(  * d   ); } pub unsafe fn time_since_epoch ( this: LvalueRef<Const<Self>> , ) -> std_chrono_duration_long__std_ratio_1__1000000000__ { let this =  this.as_ptr() as *const std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ; return ( * this ) . since_epoch_ ;
-} pub unsafe fn min ( ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ { let _noexcept = ::libcc2rs::NoExcept::new(); return { temporary!(__tmp_13: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());{ let mut __v: std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = ZeroInitialization::zero_init(); std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_13 = std_chrono_duration_long__std_ratio_1__1000000000__::min ( ) ) )) ;
+} pub unsafe fn min ( ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ { let _noexcept = ::libcc2rs::NoExcept::new(); return { temporary!(__tmp_15: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());{ let mut __v: std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = ZeroInitialization::zero_init(); std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_15 = std_chrono_duration_long__std_ratio_1__1000000000__::min ( ) ) )) ;
 __v } } ;
 } }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___
+{
+    since_epoch_: std_chrono_duration_long__std_ratio_86400__1__,
+}
+impl std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___ {
+    pub unsafe fn constructor_2(
+        this: *mut Self,
+        d: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+    ) {
+        let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
+        (&raw mut (*this).since_epoch_).write(*d);
+    }
+    pub unsafe fn time_since_epoch(
+        this: LvalueRef<Const<Self>>,
+    ) -> std_chrono_duration_long__std_ratio_86400__1__ {
+        let this =  this.as_ptr() as *const std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___  ;
+        return (*this).since_epoch_;
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -915,19 +1135,19 @@ impl std_chrono_duration_values_long_ {
         return -9223372036854775808 as i64;
     }
 }
-pub unsafe fn duration_cast_23(
+pub unsafe fn duration_cast_29(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
     return {
-        temporary!(__tmp_14: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: i64 = ZeroInitialization::zero_init());
         {
             let mut __v: std_chrono_duration_long__std_ratio_1__1__ =
                 ZeroInitialization::zero_init();
             std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
                 &raw mut __v,
                 LvalueRef::bind(temporary!(
-                    __tmp_14 = if (1000000000 as i64) == (1_i64) {
+                    __tmp_16 = if (1000000000 as i64) == (1_i64) {
                         (std_chrono_duration_long__std_ratio_1__1000000000__::count(
                             LvalueRef::bind(&raw const (*d)),
                         ) as i64)
@@ -952,19 +1172,19 @@ pub unsafe fn duration_cast_23(
         }
     };
 }
-pub unsafe fn duration_cast_16(
+pub unsafe fn duration_cast_22(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
     return {
-        temporary!(__tmp_15: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: i64 = ZeroInitialization::zero_init());
         {
             let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
                 ZeroInitialization::zero_init();
             std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(
                 &raw mut __v,
                 LvalueRef::bind(temporary!(
-                    __tmp_15 = if (1 as i64) == (1_i64) {
+                    __tmp_17 = if (1 as i64) == (1_i64) {
                         (std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
                             &raw const (*d),
                         )) as i64)
@@ -989,19 +1209,19 @@ pub unsafe fn duration_cast_16(
         }
     };
 }
-pub unsafe fn duration_cast_22(
+pub unsafe fn duration_cast_28(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
 ) -> std_chrono_duration_long__std_ratio_60__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
     return {
-        temporary!(__tmp_16: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: i64 = ZeroInitialization::zero_init());
         {
             let mut __v: std_chrono_duration_long__std_ratio_60__1__ =
                 ZeroInitialization::zero_init();
             std_chrono_duration_long__std_ratio_60__1__::constructor_3_1(
                 &raw mut __v,
                 LvalueRef::bind(temporary!(
-                    __tmp_16 = if (1 as i64) == (1_i64) {
+                    __tmp_18 = if (1 as i64) == (1_i64) {
                         (std_chrono_duration_long__std_ratio_3600__1__::count(LvalueRef::bind(
                             &raw const (*d),
                         )) as i64)
@@ -1026,19 +1246,19 @@ pub unsafe fn duration_cast_22(
         }
     };
 }
-pub unsafe fn duration_cast_19(
+pub unsafe fn duration_cast_25(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_60__1__;
     return {
-        temporary!(__tmp_17: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_19: i64 = ZeroInitialization::zero_init());
         {
             let mut __v: std_chrono_duration_long__std_ratio_1__1__ =
                 ZeroInitialization::zero_init();
             std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
                 &raw mut __v,
                 LvalueRef::bind(temporary!(
-                    __tmp_17 = if (1 as i64) == (1_i64) {
+                    __tmp_19 = if (1 as i64) == (1_i64) {
                         (std_chrono_duration_long__std_ratio_60__1__::count(LvalueRef::bind(
                             &raw const (*d),
                         )) as i64)
@@ -1063,19 +1283,19 @@ pub unsafe fn duration_cast_19(
         }
     };
 }
-pub unsafe fn duration_cast_20(
+pub unsafe fn duration_cast_26(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
     return {
-        temporary!(__tmp_18: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_20: i64 = ZeroInitialization::zero_init());
         {
             let mut __v: std_chrono_duration_long__std_ratio_1__1__ =
                 ZeroInitialization::zero_init();
             std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
                 &raw mut __v,
                 LvalueRef::bind(temporary!(
-                    __tmp_18 = if (1 as i64) == (1_i64) {
+                    __tmp_20 = if (1 as i64) == (1_i64) {
                         (std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(
                             &raw const (*d),
                         )) as i64)
@@ -1100,19 +1320,93 @@ pub unsafe fn duration_cast_20(
         }
     };
 }
-pub unsafe fn duration_cast_21(
+pub unsafe fn duration_cast_30(
+    d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+) -> std_chrono_duration_long__std_ratio_86400__1__ {
+    let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    return {
+        temporary!(__tmp_21: i64 = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_duration_long__std_ratio_86400__1__ =
+                ZeroInitialization::zero_init();
+            std_chrono_duration_long__std_ratio_86400__1__::constructor_3_2(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_21 = if (86400 as i64) == (1_i64) {
+                        (std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
+                            &raw const (*d),
+                        )) as i64)
+                            * ((1 as i64) as i64)
+                    } else {
+                        if (1 as i64) == (1_i64) {
+                            (std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
+                                &raw const (*d),
+                            )) as i64)
+                                / ((86400 as i64) as i64)
+                        } else {
+                            ((std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
+                                &raw const (*d),
+                            )) as i64)
+                                * ((1 as i64) as i64))
+                                / ((86400 as i64) as i64)
+                        }
+                    } as i64
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn duration_cast_31(
+    d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+) -> std_chrono_duration_long__std_ratio_60__1__ {
+    let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    return {
+        temporary!(__tmp_22: i64 = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_duration_long__std_ratio_60__1__ =
+                ZeroInitialization::zero_init();
+            std_chrono_duration_long__std_ratio_60__1__::constructor_3_1(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_22 = if (60 as i64) == (1_i64) {
+                        (std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
+                            &raw const (*d),
+                        )) as i64)
+                            * ((1 as i64) as i64)
+                    } else {
+                        if (1 as i64) == (1_i64) {
+                            (std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
+                                &raw const (*d),
+                            )) as i64)
+                                / ((60 as i64) as i64)
+                        } else {
+                            ((std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
+                                &raw const (*d),
+                            )) as i64)
+                                * ((1 as i64) as i64))
+                                / ((60 as i64) as i64)
+                        }
+                    } as i64
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn duration_cast_27(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
     return {
-        temporary!(__tmp_19: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_23: i64 = ZeroInitialization::zero_init());
         {
             let mut __v: std_chrono_duration_long__std_ratio_1__1__ =
                 ZeroInitialization::zero_init();
             std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
                 &raw mut __v,
                 LvalueRef::bind(temporary!(
-                    __tmp_19 = if (1 as i64) == (1_i64) {
+                    __tmp_23 = if (1 as i64) == (1_i64) {
                         (std_chrono_duration_long__std_ratio_3600__1__::count(LvalueRef::bind(
                             &raw const (*d),
                         )) as i64)
@@ -1137,19 +1431,19 @@ pub unsafe fn duration_cast_21(
         }
     };
 }
-pub unsafe fn duration_cast_17(
+pub unsafe fn duration_cast_23(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
     return {
-        temporary!(__tmp_20: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_24: i64 = ZeroInitialization::zero_init());
         {
             let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
                 ZeroInitialization::zero_init();
             std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(
                 &raw mut __v,
                 LvalueRef::bind(temporary!(
-                    __tmp_20 = if (1 as i64) == (1_i64) {
+                    __tmp_24 = if (1 as i64) == (1_i64) {
                         (std_chrono_duration_long__std_ratio_3600__1__::count(LvalueRef::bind(
                             &raw const (*d),
                         )) as i64)
@@ -1174,19 +1468,19 @@ pub unsafe fn duration_cast_17(
         }
     };
 }
-pub unsafe fn duration_cast_18(
+pub unsafe fn duration_cast_24(
     d: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
 ) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
     let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_60__1__;
     return {
-        temporary!(__tmp_21: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_25: i64 = ZeroInitialization::zero_init());
         {
             let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
                 ZeroInitialization::zero_init();
             std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(
                 &raw mut __v,
                 LvalueRef::bind(temporary!(
-                    __tmp_21 = if (1 as i64) == (1_i64) {
+                    __tmp_25 = if (1 as i64) == (1_i64) {
                         (std_chrono_duration_long__std_ratio_60__1__::count(LvalueRef::bind(
                             &raw const (*d),
                         )) as i64)
@@ -1228,98 +1522,30 @@ impl std_chrono_duration_long__std_ratio_3600__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
 impl std_chrono_duration_long__std_ratio_86400__1__ {}
-pub unsafe fn operator_add_24(
-    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
-    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
-) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
-    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
-    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
+impl std_chrono_duration_long__std_ratio_31556952__1__ {}
+impl std_chrono_duration_long__std_ratio_31556952__1__ {}
+impl std_chrono_duration_long__std_ratio_2629746__1__ {}
+impl std_chrono_duration_long__std_ratio_2629746__1__ {}
+pub unsafe fn operator_add_32(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+) -> std_chrono_duration_long__std_ratio_86400__1__ {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
     return {
-        temporary!(__tmp_23: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_24: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_22: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_27: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_28: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_26: i64 = ZeroInitialization::zero_init());
         {
-            let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
+            let mut __v: std_chrono_duration_long__std_ratio_86400__1__ =
                 ZeroInitialization::zero_init();
-            std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_22 =   ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_23, std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_2(&raw mut __tmp_23, LvalueRef::bind(a )) ) ) ) ) , ) ) + ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_24 =   * b   ) ) ) ) , ) )   ) )) ;
-            __v
-        }
-    };
-}
-pub unsafe fn operator_add_25(
-    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
-    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
-) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
-    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
-    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
-    return {
-        temporary!(__tmp_26: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_27: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_25: i64 = ZeroInitialization::zero_init());
-        {
-            let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
-                ZeroInitialization::zero_init();
-            std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_25 =   ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_26 =   * a   ) ) ) ) , ) ) + ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_27, std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_2(&raw mut __tmp_27, LvalueRef::bind(b )) ) ) ) ) , ) )   ) )) ;
-            __v
-        }
-    };
-}
-pub unsafe fn operator_sub_26(
-    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
-    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
-) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
-    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
-    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
-    return {
-        temporary!(__tmp_29: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_30: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_28: i64 = ZeroInitialization::zero_init());
-        {
-            let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
-                ZeroInitialization::zero_init();
-            std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_28 =   ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_29 =   * a   ) ) ) ) , ) ) - ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_30, std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_2(&raw mut __tmp_30, LvalueRef::bind(b )) ) ) ) ) , ) )   ) )) ;
-            __v
-        }
-    };
-}
-pub unsafe fn operator_sub_27(
-    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
-    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
-) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
-    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
-    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
-    return {
-        temporary!(__tmp_32: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_33: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_31: i64 = ZeroInitialization::zero_init());
-        {
-            let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
-                ZeroInitialization::zero_init();
-            std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_31 =   ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_32 =   * a   ) ) ) ) , ) ) - ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_33, std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_3(&raw mut __tmp_33, LvalueRef::bind(b )) ) ) ) ) , ) )   ) )) ;
-            __v
-        }
-    };
-}
-pub unsafe fn operator_sub_28(
-    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
-    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
-) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
-    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
-    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
-    return {
-        temporary!(__tmp_35: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_36: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_34: i64 = ZeroInitialization::zero_init());
-        {
-            let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
-                ZeroInitialization::zero_init();
-            std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(
+            std_chrono_duration_long__std_ratio_86400__1__::constructor_3_2(
                 &raw mut __v,
                 LvalueRef::bind(temporary!(
-                    __tmp_34 = (std_chrono_duration_long__std_ratio_1__1000000000__::count(
-                        LvalueRef::bind(&(*(temporary!(__tmp_35 = *a)))),
-                    )) - (std_chrono_duration_long__std_ratio_1__1000000000__::count(
-                        LvalueRef::bind(&(*(temporary!(__tmp_36 = *b)))),
+                    __tmp_26 = (std_chrono_duration_long__std_ratio_86400__1__::count(
+                        LvalueRef::bind(&(*(temporary!(__tmp_27 = *a)))),
+                    )) + (std_chrono_duration_long__std_ratio_86400__1__::count(
+                        LvalueRef::bind(&(*(temporary!(__tmp_28 = *b)))),
                     ))
                 )),
             );
@@ -1327,103 +1553,554 @@ pub unsafe fn operator_sub_28(
         }
     };
 }
-pub unsafe fn operator_eq_29(
-    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
-    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
-) -> bool {
-    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
-    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
+pub unsafe fn operator_add_33(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+) -> std_chrono_duration_long__std_ratio_1__1__ {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
     return {
-        temporary!(__tmp_37: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_38: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        (std_chrono_duration_long__std_ratio_1__1000000000__::count(LvalueRef::bind(
-            &(*(temporary!(__tmp_37 = *a))),
-        ))) == (std_chrono_duration_long__std_ratio_1__1000000000__::count(LvalueRef::bind(
-            &(*(temporary!(
-                __tmp_38,
-                std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_3(
-                    &raw mut __tmp_38,
-                    LvalueRef::bind(b)
-                )
-            ))),
-        )))
-    };
-}
-pub unsafe fn operator_cmp_30(
-    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
-    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
-) -> libcc2rs::StrongOrdering {
-    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
-    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_60__1__;
-    return {
-        temporary!(__tmp_39: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_40: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(std_chrono_duration_long__std_ratio_1__1000000000__::count(LvalueRef::bind(
-                &(*(temporary!(__tmp_39 = *a))),
-            ))),
-            &(std_chrono_duration_long__std_ratio_1__1000000000__::count(LvalueRef::bind(
-                &(*(temporary!(
-                    __tmp_40,
-                    std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_4(
-                        &raw mut __tmp_40,
-                        LvalueRef::bind(b)
-                    )
-                ))),
-            ))),
-        ))
-    };
-}pub unsafe fn operator_sub_31 ( t: LvalueRef<Const<std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__ >>, ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
-    let t =  t.as_ptr() as *const std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
-    let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
-    return {
-        temporary!(__tmp_42: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_41: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_30: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_31: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_29: i64 = ZeroInitialization::zero_init());
         {
-            let mut __v: std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = ZeroInitialization::zero_init();
-            std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_41 =   { temporary!(__tmp_42 = std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) ); operator_sub_27 ( LvalueRef ::bind ( & mut __tmp_42 ) , LvalueRef ::bind ( d ) , ) }   ) )) ;
-            __v
-        }
-    };
-}
-pub unsafe fn operator_sub_32(
-    a: LvalueRef<Const<std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
-    b: LvalueRef<Const<std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
-) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
-    let a =  a.as_ptr() as *const std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
-    let b =  b.as_ptr() as *const std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
-    return {
-        temporary!(__tmp_43: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_44: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        {
-            temporary!(__tmp_43 = std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * a ) ) , ) );
-            temporary!(__tmp_44 = std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * b ) ) , ) );
-            operator_sub_28(
-                LvalueRef::bind(&mut __tmp_43),
-                LvalueRef::bind(&mut __tmp_44),
-            )
-        }
-    };
-}
-pub unsafe fn __read_clock_33(mut id: i32) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
-    let mut time: ::libc::timespec = std::mem::zeroed();
-    libc::clock_gettime(id, &mut time as *mut ::libc::timespec);
-    return {
-        temporary!(__tmp_45: i64 = ZeroInitialization::zero_init());
-        {
-            let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
+            let mut __v: std_chrono_duration_long__std_ratio_1__1__ =
                 ZeroInitialization::zero_init();
-            std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(
+            std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
                 &raw mut __v,
                 LvalueRef::bind(temporary!(
-                    __tmp_45 = ((time.tv_sec as i64) * (1000000000_i64)) + (time.tv_nsec)
+                    __tmp_29 = (std_chrono_duration_long__std_ratio_1__1__::count(
+                        LvalueRef::bind(&(*(temporary!(__tmp_30 = *a)))),
+                    )) + (std_chrono_duration_long__std_ratio_1__1__::count(
+                        LvalueRef::bind(&(*(temporary!(__tmp_31 = *b)))),
+                    ))
                 )),
             );
             __v
         }
     };
 }
-pub static mut is_steady_34: std::cell::LazyCell<bool> =
+pub unsafe fn operator_add_34(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
+) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
+    return {
+        temporary!(__tmp_33: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_34: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_32: i64 = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
+                ZeroInitialization::zero_init();
+            std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_32 =   ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_33, std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_2(&raw mut __tmp_33, LvalueRef::bind(a )) ) ) ) ) , ) ) + ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_34 =   * b   ) ) ) ) , ) )   ) )) ;
+            __v
+        }
+    };
+}
+pub unsafe fn operator_add_35(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    return {
+        temporary!(__tmp_36: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_37: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_35: i64 = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
+                ZeroInitialization::zero_init();
+            std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_35 =   ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_36 =   * a   ) ) ) ) , ) ) + ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_37, std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_2(&raw mut __tmp_37, LvalueRef::bind(b )) ) ) ) ) , ) )   ) )) ;
+            __v
+        }
+    };
+}
+pub unsafe fn operator_sub_36(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+) -> std_chrono_duration_long__std_ratio_86400__1__ {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
+    return {
+        temporary!(__tmp_39: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_40: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_38: i64 = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_duration_long__std_ratio_86400__1__ =
+                ZeroInitialization::zero_init();
+            std_chrono_duration_long__std_ratio_86400__1__::constructor_3_2(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_38 = (std_chrono_duration_long__std_ratio_86400__1__::count(
+                        LvalueRef::bind(&(*(temporary!(__tmp_39 = *a)))),
+                    )) - (std_chrono_duration_long__std_ratio_86400__1__::count(
+                        LvalueRef::bind(&(*(temporary!(__tmp_40 = *b)))),
+                    ))
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_sub_37(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+) -> std_chrono_duration_long__std_ratio_1__1__ {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    return {
+        temporary!(__tmp_42: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_43: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_41: i64 = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_duration_long__std_ratio_1__1__ =
+                ZeroInitialization::zero_init();
+            std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_41 = (std_chrono_duration_long__std_ratio_1__1__::count(
+                        LvalueRef::bind(&(*(temporary!(__tmp_42 = *a)))),
+                    )) - (std_chrono_duration_long__std_ratio_1__1__::count(
+                        LvalueRef::bind(&(*(temporary!(__tmp_43 = *b)))),
+                    ))
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_sub_38(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    return {
+        temporary!(__tmp_45: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_46: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_44: i64 = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
+                ZeroInitialization::zero_init();
+            std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_44 =   ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_45 =   * a   ) ) ) ) , ) ) - ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_46, std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_2(&raw mut __tmp_46, LvalueRef::bind(b )) ) ) ) ) , ) )   ) )) ;
+            __v
+        }
+    };
+}
+pub unsafe fn operator_sub_39(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
+) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
+    return {
+        temporary!(__tmp_48: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_49: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_47: i64 = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
+                ZeroInitialization::zero_init();
+            std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(&raw mut __v, LvalueRef::bind(temporary!(__tmp_47 =   ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_48 =   * a   ) ) ) ) , ) ) - ( std_chrono_duration_long__std_ratio_1__1000000000__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_49, std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_3(&raw mut __tmp_49, LvalueRef::bind(b )) ) ) ) ) , ) )   ) )) ;
+            __v
+        }
+    };
+}
+pub unsafe fn operator_sub_40(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
+) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
+    return {
+        temporary!(__tmp_51: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_52: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_50: i64 = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
+                ZeroInitialization::zero_init();
+            std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_50 = (std_chrono_duration_long__std_ratio_1__1000000000__::count(
+                        LvalueRef::bind(&(*(temporary!(__tmp_51 = *a)))),
+                    )) - (std_chrono_duration_long__std_ratio_1__1000000000__::count(
+                        LvalueRef::bind(&(*(temporary!(__tmp_52 = *b)))),
+                    ))
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_eq_41(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+) -> bool {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    return {
+        temporary!(__tmp_53: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_54: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        (std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
+            &(*(temporary!(__tmp_53 = *a))),
+        ))) == (std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
+            &(*(temporary!(__tmp_54 = *b))),
+        )))
+    };
+}
+pub unsafe fn operator_eq_42(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__>>,
+) -> bool {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
+    return {
+        temporary!(__tmp_55: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_56: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        (std_chrono_duration_long__std_ratio_1__1000000000__::count(LvalueRef::bind(
+            &(*(temporary!(__tmp_55 = *a))),
+        ))) == (std_chrono_duration_long__std_ratio_1__1000000000__::count(LvalueRef::bind(
+            &(*(temporary!(
+                __tmp_56,
+                std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_3(
+                    &raw mut __tmp_56,
+                    LvalueRef::bind(b)
+                )
+            ))),
+        )))
+    };
+}
+pub unsafe fn operator_cmp_43(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+) -> libcc2rs::StrongOrdering {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    return {
+        temporary!(__tmp_57: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_58: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &(std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
+                &(*(temporary!(__tmp_57 = *a))),
+            ))),
+            &(std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
+                &(*(temporary!(__tmp_58 = *b))),
+            ))),
+        ))
+    };
+}
+pub unsafe fn operator_cmp_44(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+) -> libcc2rs::StrongOrdering {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    return {
+        temporary!(__tmp_59: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_60: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &(std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
+                &(*(temporary!(
+                    __tmp_59,
+                    std_chrono_duration_long__std_ratio_1__1__::constructor_4_4(
+                        &raw mut __tmp_59,
+                        LvalueRef::bind(a)
+                    )
+                ))),
+            ))),
+            &(std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
+                &(*(temporary!(__tmp_60 = *b))),
+            ))),
+        ))
+    };
+}
+pub unsafe fn operator_cmp_45(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_60__1__>>,
+) -> libcc2rs::StrongOrdering {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_60__1__;
+    return {
+        temporary!(__tmp_61: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_62: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &(std_chrono_duration_long__std_ratio_1__1000000000__::count(LvalueRef::bind(
+                &(*(temporary!(__tmp_61 = *a))),
+            ))),
+            &(std_chrono_duration_long__std_ratio_1__1000000000__::count(LvalueRef::bind(
+                &(*(temporary!(
+                    __tmp_62,
+                    std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_4(
+                        &raw mut __tmp_62,
+                        LvalueRef::bind(b)
+                    )
+                ))),
+            ))),
+        ))
+    };
+}
+pub unsafe fn operator_cmp_46(
+    a: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+    b: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1000000000__>>,
+) -> libcc2rs::StrongOrdering {
+    let a = a.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    let b = b.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1000000000__;
+    return {
+        temporary!(__tmp_63: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_64: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &(std_chrono_duration_long__std_ratio_1__1000000000__::count(LvalueRef::bind(
+                &(*(temporary!(
+                    __tmp_63,
+                    std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_2(
+                        &raw mut __tmp_63,
+                        LvalueRef::bind(a)
+                    )
+                ))),
+            ))),
+            &(std_chrono_duration_long__std_ratio_1__1000000000__::count(LvalueRef::bind(
+                &(*(temporary!(__tmp_64 = *b))),
+            ))),
+        ))
+    };
+}
+pub unsafe fn floor_47(
+    d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+) -> std_chrono_duration_long__std_ratio_86400__1__ {
+    let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    let mut t: std_chrono_duration_long__std_ratio_86400__1__ =
+        duration_cast_30(LvalueRef::bind(d));
+    if libcc2rs::is_gt({
+        let _a: *const std_chrono_duration_long__std_ratio_86400__1__ = &t;
+        operator_cmp_44(LvalueRef::bind(_a), LvalueRef::bind(d))
+    }) {
+        return {
+            temporary!(__tmp_65: i64 = ZeroInitialization::zero_init());
+            {
+                let mut __v: std_chrono_duration_long__std_ratio_86400__1__ =
+                    ZeroInitialization::zero_init();
+                std_chrono_duration_long__std_ratio_86400__1__::constructor_3_2(
+                    &raw mut __v,
+                    LvalueRef::bind(temporary!(
+                        __tmp_65 = (std_chrono_duration_long__std_ratio_86400__1__::count(
+                            LvalueRef::bind(&raw const t),
+                        )) - (1_i64)
+                    )),
+                );
+                __v
+            }
+        };
+    }
+    return t;
+}
+pub unsafe fn floor_48(
+    t: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ >>,
+) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___
+{
+    let t =  t.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  ;
+    return {
+        temporary!(__tmp_67: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_66: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  = ZeroInitialization::zero_init();
+            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_66 =   { temporary!(__tmp_67 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) ); floor_47 ( LvalueRef ::bind ( & mut __tmp_67 ) , ) }   ) )) ;
+            __v
+        }
+    };
+}
+pub unsafe fn operator_add_49(
+    t: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >>,
+    d: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___
+{
+    let t =  t.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
+    let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
+    return {
+        temporary!(__tmp_69: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_68: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  = ZeroInitialization::zero_init();
+            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_68 =   { temporary!(__tmp_69 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) ); operator_add_32 ( LvalueRef ::bind ( & mut __tmp_69 ) , LvalueRef ::bind ( d ) , ) }   ) )) ;
+            __v
+        }
+    };
+}
+pub unsafe fn operator_add_50(
+    t: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ >>,
+    d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ {
+    let t =  t.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  ;
+    let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    return {
+        temporary!(__tmp_71: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_70: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = ZeroInitialization::zero_init();
+            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_70 =   { temporary!(__tmp_71 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) ); operator_add_33 ( LvalueRef ::bind ( & mut __tmp_71 ) , LvalueRef ::bind ( d ) , ) }   ) )) ;
+            __v
+        }
+    };
+}
+pub unsafe fn operator_sub_51(
+    t: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >>,
+    d: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___
+{
+    let t =  t.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
+    let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
+    return {
+        temporary!(__tmp_73: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_72: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  = ZeroInitialization::zero_init();
+            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_72 =   { temporary!(__tmp_73 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) ); operator_sub_36 ( LvalueRef ::bind ( & mut __tmp_73 ) , LvalueRef ::bind ( d ) , ) }   ) )) ;
+            __v
+        }
+    };
+}
+pub unsafe fn operator_sub_52(
+    t: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ >>,
+    d: LvalueRef<Const<std_chrono_duration_long__std_ratio_1__1__>>,
+) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ {
+    let t =  t.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  ;
+    let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_1__1__;
+    return {
+        temporary!(__tmp_75: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_74: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = ZeroInitialization::zero_init();
+            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_74 =   { temporary!(__tmp_75 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) ); operator_sub_37 ( LvalueRef ::bind ( & mut __tmp_75 ) , LvalueRef ::bind ( d ) , ) }   ) )) ;
+            __v
+        }
+    };
+}pub unsafe fn operator_sub_53 ( t: LvalueRef<Const<std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>, d: LvalueRef<Const<std_chrono_duration_long__std_ratio_3600__1__ >>, ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
+    let t =  t.as_ptr() as *const std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
+    let d = d.as_ptr() as *const std_chrono_duration_long__std_ratio_3600__1__;
+    return {
+        temporary!(__tmp_77: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_76: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = ZeroInitialization::zero_init();
+            std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_76 =   { temporary!(__tmp_77 = std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) ); operator_sub_39 ( LvalueRef ::bind ( & mut __tmp_77 ) , LvalueRef ::bind ( d ) , ) }   ) )) ;
+            __v
+        }
+    };
+}
+pub unsafe fn operator_sub_54(
+    a: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >>,
+    b: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >>,
+) -> std_chrono_duration_long__std_ratio_86400__1__ {
+    let a =  a.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
+    let b =  b.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
+    return {
+        temporary!(__tmp_78: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_79: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+        {
+            temporary!(__tmp_78 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * a ) ) , ) );
+            temporary!(__tmp_79 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * b ) ) , ) );
+            operator_sub_36(
+                LvalueRef::bind(&mut __tmp_78),
+                LvalueRef::bind(&mut __tmp_79),
+            )
+        }
+    };
+}
+pub unsafe fn operator_sub_55(
+    a: LvalueRef<Const<std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
+    b: LvalueRef<Const<std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
+) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
+    let a =  a.as_ptr() as *const std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
+    let b =  b.as_ptr() as *const std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
+    return {
+        temporary!(__tmp_80: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_81: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        {
+            temporary!(__tmp_80 = std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * a ) ) , ) );
+            temporary!(__tmp_81 = std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * b ) ) , ) );
+            operator_sub_40(
+                LvalueRef::bind(&mut __tmp_80),
+                LvalueRef::bind(&mut __tmp_81),
+            )
+        }
+    };
+}
+pub unsafe fn operator_eq_56(
+    a: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ >>,
+    b: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ >>,
+) -> bool {
+    let a =  a.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  ;
+    let b =  b.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  ;
+    return {
+        temporary!(__tmp_82: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_83: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        {
+            temporary!(__tmp_82 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * a ) ) , ) );
+            temporary!(__tmp_83 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * b ) ) , ) );
+            operator_eq_41(
+                LvalueRef::bind(&mut __tmp_82),
+                LvalueRef::bind(&mut __tmp_83),
+            )
+        }
+    };
+}
+pub unsafe fn operator_cmp_57(
+    a: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ >>,
+    b: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ >>,
+) -> libcc2rs::StrongOrdering {
+    let a =  a.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  ;
+    let b =  b.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  ;
+    return {
+        temporary!(__tmp_84: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_85: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        {
+            temporary!(__tmp_84 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * a ) ) , ) );
+            temporary!(__tmp_85 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * b ) ) , ) );
+            operator_cmp_43(
+                LvalueRef::bind(&mut __tmp_84),
+                LvalueRef::bind(&mut __tmp_85),
+            )
+        }
+    };
+}
+pub unsafe fn operator_cmp_58(
+    a: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ >>,
+    b: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
+) -> libcc2rs::StrongOrdering {
+    let a =  a.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  ;
+    let b =  b.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
+    return {
+        temporary!(__tmp_86: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_87: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        {
+            temporary!(__tmp_86 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * a ) ) , ) );
+            temporary!(__tmp_87 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * b ) ) , ) );
+            operator_cmp_46(
+                LvalueRef::bind(&mut __tmp_86),
+                LvalueRef::bind(&mut __tmp_87),
+            )
+        }
+    };
+}
+pub unsafe fn __read_clock_59(mut id: i32) -> std_chrono_duration_long__std_ratio_1__1000000000__ {
+    let mut time: ::libc::timespec = std::mem::zeroed();
+    libc::clock_gettime(id, &mut time as *mut ::libc::timespec);
+    return {
+        temporary!(__tmp_88: i64 = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_duration_long__std_ratio_1__1000000000__ =
+                ZeroInitialization::zero_init();
+            std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_88 = ((time.tv_sec as i64) * (1000000000_i64)) + (time.tv_nsec)
+                )),
+            );
+            __v
+        }
+    };
+}
+pub static mut is_steady_60: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1437,10 +2114,10 @@ impl std_chrono_system_clock {
     pub unsafe fn now ( ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
         let _noexcept = ::libcc2rs::NoExcept::new();
         return {
-            temporary!(__tmp_46: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_89: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
             {
                 let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = ZeroInitialization::zero_init();
-                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_46 = __read_clock_33 ( libc::CLOCK_REALTIME , ) ) )) ;
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_89 = __read_clock_59 ( libc::CLOCK_REALTIME , ) ) )) ;
                 __v
             }
         };
@@ -1451,13 +2128,13 @@ impl std_chrono_system_clock {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let t =  t.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
         return {
-            temporary!(__tmp_48: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-            temporary!(__tmp_47: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_91: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_90: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
             std_chrono_duration_long__std_ratio_1__1__::count(LvalueRef::bind(
                 &(*(temporary!(
-                    __tmp_47 = {
-                        temporary!(__tmp_48 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) );
-                        duration_cast_23(LvalueRef::bind(&mut __tmp_48))
+                    __tmp_90 = {
+                        temporary!(__tmp_91 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) );
+                        duration_cast_29(LvalueRef::bind(&mut __tmp_91))
                     }
                 ))),
             )) as ::libc::time_t
@@ -1465,17 +2142,17 @@ impl std_chrono_system_clock {
     }    pub unsafe fn from_time_t ( mut t : ::libc::time_t , ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
         let _noexcept = ::libcc2rs::NoExcept::new();
         return {
-            temporary!(__tmp_50: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
-            temporary!(__tmp_49: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_93: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_92: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
             {
                 let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = ZeroInitialization::zero_init();
-                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_49, std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_2(&raw mut __tmp_49, LvalueRef::bind(temporary!(__tmp_50, std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(&raw mut __tmp_50, LvalueRef::bind(& *(&raw const t ).cast::<i64>() )) ) )) ) )) ;
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_92, std_chrono_duration_long__std_ratio_1__1000000000__::constructor_4_2(&raw mut __tmp_92, LvalueRef::bind(temporary!(__tmp_93, std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(&raw mut __tmp_93, LvalueRef::bind(& *(&raw const t ).cast::<i64>() )) ) )) ) )) ;
                 __v
             }
         };
     }
 }
-pub static mut is_steady_35: std::cell::LazyCell<bool> =
+pub static mut is_steady_61: std::cell::LazyCell<bool> =
     std::cell::LazyCell::new(|| unsafe { false });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1488,23 +2165,23 @@ pub struct std_filesystem___file_clock {
 impl std_filesystem___file_clock {
     pub unsafe fn now ( ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
         return {
-            temporary!(__tmp_51: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = ZeroInitialization::zero_init());
+            temporary!(__tmp_94: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_51 = std_chrono_system_clock::now());
-                std_filesystem___file_clock::from_sys_2_class_std_chrono_duration_long__struct_std_ratio_1__1000000000___ ( LvalueRef ::bind ( & mut __tmp_51 ) , )
+                temporary!(__tmp_94 = std_chrono_system_clock::now());
+                std_filesystem___file_clock::from_sys_2_class_std_chrono_duration_long__struct_std_ratio_1__1000000000___ ( LvalueRef ::bind ( & mut __tmp_94 ) , )
             }
         };
     }    pub unsafe fn from_sys_2_class_std_chrono_duration_long__struct_std_ratio_1__1000000000___ ( t: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>, ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
         let _noexcept = ::libcc2rs::NoExcept::new();
         let t =  t.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
         return {
-            temporary!(__tmp_53: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-            temporary!(__tmp_55: i64 = ZeroInitialization::zero_init());
-            temporary!(__tmp_54: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
-            temporary!(__tmp_52: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_96: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_98: i64 = ZeroInitialization::zero_init());
+            temporary!(__tmp_97: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_95: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
             {
                 let mut __v: std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = ZeroInitialization::zero_init();
-                std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_52 =   { temporary!(__tmp_53 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) ); temporary!(__tmp_54, std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(&raw mut __tmp_54, LvalueRef::bind(temporary!(__tmp_55 = 6437664000_i64 ) )) ); operator_sub_26 ( LvalueRef ::bind ( & mut __tmp_53 ) , LvalueRef ::bind ( & mut __tmp_54 ) , ) }   ) )) ;
+                std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_95 =   { temporary!(__tmp_96 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const ( * t ) ) , ) ); temporary!(__tmp_97, std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(&raw mut __tmp_97, LvalueRef::bind(temporary!(__tmp_98 = 6437664000_i64 ) )) ); operator_sub_38 ( LvalueRef ::bind ( & mut __tmp_96 ) , LvalueRef ::bind ( & mut __tmp_97 ) , ) }   ) )) ;
                 __v
             }
         };
@@ -1614,7 +2291,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         );
     }
 }
-pub static mut npos_36: std::cell::LazyCell<usize> =
+pub static mut npos_62: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1669,7 +2346,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
     ) -> std_basic_string_view_char__std_char_traits_char__ {
         let this = this.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__;
         if (pos) > ((*this).size_) {
-            throwing___throw_out_of_range_37(c"basic_string_view::substr".as_ptr());
+            throwing___throw_out_of_range_63(c"basic_string_view::substr".as_ptr());
         }
         return {
             let mut __v: std_basic_string_view_char__std_char_traits_char__ =
@@ -1699,14 +2376,14 @@ impl std_basic_string_view_char__std_char_traits_char__ {
                     if {
                         let _a: *const libc::c_char = &(*(*this).data_.offset((i) as isize));
                         let _b: *const libc::c_char = &(*other.data_.offset((i) as isize));
-                        char_traits_lt_38(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        char_traits_lt_64(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     } {
                         return -1_i32;
                     }
                     if {
                         let _a: *const libc::c_char = &(*other.data_.offset((i) as isize));
                         let _b: *const libc::c_char = &(*(*this).data_.offset((i) as isize));
-                        char_traits_lt_38(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        char_traits_lt_64(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     } {
                         return 1;
                     }
@@ -1733,7 +2410,7 @@ impl std_basic_string_view_char__std_char_traits_char__ {
         let this = this.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__;
         'loop_: while (pos) < ((*this).size_) {
             'for_body: {
-                if char_traits_eq_39(
+                if char_traits_eq_65(
                     LvalueRef::bind(&(*(*this).data_.offset((pos) as isize))),
                     LvalueRef::bind(&c),
                 ) {
@@ -1747,12 +2424,12 @@ impl std_basic_string_view_char__std_char_traits_char__ {
     unsafe fn __length(mut chars: *const libc::c_char) -> usize {
         let mut n: usize = 0_usize;
         'loop_: while {
-            temporary!(__tmp_56: libc::c_char = ZeroInitialization::zero_init());
+            temporary!(__tmp_99: libc::c_char = ZeroInitialization::zero_init());
             !({
-                temporary!(__tmp_56 = 0 as libc::c_char);
-                char_traits_eq_39(
+                temporary!(__tmp_99 = 0 as libc::c_char);
+                char_traits_eq_65(
                     LvalueRef::bind(&(*chars.offset((n) as isize))),
-                    LvalueRef::bind(&mut __tmp_56),
+                    LvalueRef::bind(&mut __tmp_99),
                 )
             })
         } {
@@ -1810,14 +2487,14 @@ impl std_basic_string_view_wchar_t__std_char_traits_wchar_t__ {
                     if {
                         let _a: *const i32 = &(*(*this).data_.offset((i) as isize));
                         let _b: *const i32 = &(*other.data_.offset((i) as isize));
-                        char_traits_lt_41(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        char_traits_lt_67(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     } {
                         return -1_i32;
                     }
                     if {
                         let _a: *const i32 = &(*other.data_.offset((i) as isize));
                         let _b: *const i32 = &(*(*this).data_.offset((i) as isize));
-                        char_traits_lt_41(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        char_traits_lt_67(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     } {
                         return 1;
                     }
@@ -1893,14 +2570,14 @@ impl std_basic_string_view_char16_t__std_char_traits_char16_t__ {
                     if {
                         let _a: *const u16 = &(*(*this).data_.offset((i) as isize));
                         let _b: *const u16 = &(*other.data_.offset((i) as isize));
-                        char_traits_lt_43(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        char_traits_lt_69(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     } {
                         return -1_i32;
                     }
                     if {
                         let _a: *const u16 = &(*other.data_.offset((i) as isize));
                         let _b: *const u16 = &(*(*this).data_.offset((i) as isize));
-                        char_traits_lt_43(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        char_traits_lt_69(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     } {
                         return 1;
                     }
@@ -1921,12 +2598,12 @@ impl std_basic_string_view_char16_t__std_char_traits_char16_t__ {
     unsafe fn __length(mut chars: *const u16) -> usize {
         let mut n: usize = 0_usize;
         'loop_: while {
-            temporary!(__tmp_57: u16 = ZeroInitialization::zero_init());
+            temporary!(__tmp_100: u16 = ZeroInitialization::zero_init());
             !({
-                temporary!(__tmp_57 = 0_u16);
-                char_traits_eq_44(
+                temporary!(__tmp_100 = 0_u16);
+                char_traits_eq_70(
                     LvalueRef::bind(&(*chars.offset((n) as isize))),
-                    LvalueRef::bind(&mut __tmp_57),
+                    LvalueRef::bind(&mut __tmp_100),
                 )
             })
         } {
@@ -1979,14 +2656,14 @@ impl std_basic_string_view_char32_t__std_char_traits_char32_t__ {
                     if {
                         let _a: *const u32 = &(*(*this).data_.offset((i) as isize));
                         let _b: *const u32 = &(*other.data_.offset((i) as isize));
-                        char_traits_lt_46(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        char_traits_lt_72(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     } {
                         return -1_i32;
                     }
                     if {
                         let _a: *const u32 = &(*other.data_.offset((i) as isize));
                         let _b: *const u32 = &(*(*this).data_.offset((i) as isize));
-                        char_traits_lt_46(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        char_traits_lt_72(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     } {
                         return 1;
                     }
@@ -2007,12 +2684,12 @@ impl std_basic_string_view_char32_t__std_char_traits_char32_t__ {
     unsafe fn __length(mut chars: *const u32) -> usize {
         let mut n: usize = 0_usize;
         'loop_: while {
-            temporary!(__tmp_58: u32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_101: u32 = ZeroInitialization::zero_init());
             !({
-                temporary!(__tmp_58 = 0_u32);
-                char_traits_eq_47(
+                temporary!(__tmp_101 = 0_u32);
+                char_traits_eq_73(
                     LvalueRef::bind(&(*chars.offset((n) as isize))),
-                    LvalueRef::bind(&mut __tmp_58),
+                    LvalueRef::bind(&mut __tmp_101),
                 )
             })
         } {
@@ -2057,14 +2734,14 @@ impl std_basic_string_view_char8_t__std_char_traits_char8_t__ {
                     if {
                         let _a: *const u8 = &(*(*this).data_.offset((i) as isize));
                         let _b: *const u8 = &(*other.data_.offset((i) as isize));
-                        char_traits_lt_49(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        char_traits_lt_75(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     } {
                         return -1_i32;
                     }
                     if {
                         let _a: *const u8 = &(*other.data_.offset((i) as isize));
                         let _b: *const u8 = &(*(*this).data_.offset((i) as isize));
-                        char_traits_lt_49(LvalueRef::bind(_a), LvalueRef::bind(_b))
+                        char_traits_lt_75(LvalueRef::bind(_a), LvalueRef::bind(_b))
                     } {
                         return 1;
                     }
@@ -2083,7 +2760,7 @@ impl std_basic_string_view_char8_t__std_char_traits_char8_t__ {
         };
     }
 }
-pub unsafe fn operator_eq_50(
+pub unsafe fn operator_eq_76(
     mut a: std_basic_string_view_char__std_char_traits_char__,
     mut b: std_basic_string_view_char__std_char_traits_char__,
 ) -> bool {
@@ -2096,7 +2773,7 @@ pub unsafe fn operator_eq_50(
         b,
     )) == (0));
 }
-pub unsafe fn operator_eq_51(
+pub unsafe fn operator_eq_77(
     mut a: std_basic_string_view_char__std_char_traits_char__,
     mut b: std_basic_string_view_char__std_char_traits_char__,
 ) -> bool {
@@ -2109,7 +2786,7 @@ pub unsafe fn operator_eq_51(
         b,
     )) == (0));
 }
-pub unsafe fn operator_cmp_52(
+pub unsafe fn operator_cmp_78(
     mut a: std_basic_string_view_char__std_char_traits_char__,
     mut b: std_basic_string_view_char__std_char_traits_char__,
 ) -> libcc2rs::StrongOrdering {
@@ -2127,7 +2804,7 @@ pub unsafe fn operator_cmp_52(
         }
     };
 }
-pub unsafe fn operator_cmp_53(
+pub unsafe fn operator_cmp_79(
     mut a: std_basic_string_view_wchar_t__std_char_traits_wchar_t__,
     mut b: std_basic_string_view_wchar_t__std_char_traits_wchar_t__,
 ) -> libcc2rs::StrongOrdering {
@@ -2145,7 +2822,7 @@ pub unsafe fn operator_cmp_53(
         }
     };
 }
-pub unsafe fn operator_cmp_54(
+pub unsafe fn operator_cmp_80(
     mut a: std_basic_string_view_char8_t__std_char_traits_char8_t__,
     mut b: std_basic_string_view_char8_t__std_char_traits_char8_t__,
 ) -> libcc2rs::StrongOrdering {
@@ -2163,7 +2840,7 @@ pub unsafe fn operator_cmp_54(
         }
     };
 }
-pub unsafe fn operator_cmp_55(
+pub unsafe fn operator_cmp_81(
     mut a: std_basic_string_view_char16_t__std_char_traits_char16_t__,
     mut b: std_basic_string_view_char16_t__std_char_traits_char16_t__,
 ) -> libcc2rs::StrongOrdering {
@@ -2181,7 +2858,7 @@ pub unsafe fn operator_cmp_55(
         }
     };
 }
-pub unsafe fn operator_cmp_56(
+pub unsafe fn operator_cmp_82(
     mut a: std_basic_string_view_char32_t__std_char_traits_char32_t__,
     mut b: std_basic_string_view_char32_t__std_char_traits_char32_t__,
 ) -> libcc2rs::StrongOrdering {
@@ -2263,9 +2940,9 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
         std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::append_63_class_std_basic_string_view_wchar_t_ ( LvalueRef::bind(this ) , LvalueRef ::bind ( chars ) , ) ;
     }
 }
-pub static mut npos_57: std::cell::LazyCell<usize> =
+pub static mut npos_83: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
-pub unsafe fn operator_cmp_58(
+pub unsafe fn operator_cmp_84(
     a: LvalueRef<
         Const<std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__>,
     >,
@@ -2280,11 +2957,11 @@ pub unsafe fn operator_cmp_58(
     return {
         let _a: std_basic_string_view_wchar_t__std_char_traits_wchar_t__  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::to_std_basic_string_view_wchar_t__std_char_traits_wchar_t__ ( LvalueRef::bind(&raw const ( * a ) ) , ) ;
         let _b: std_basic_string_view_wchar_t__std_char_traits_wchar_t__  = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::to_std_basic_string_view_wchar_t__std_char_traits_wchar_t__ ( LvalueRef::bind(&raw const ( * b ) ) , ) ;
-        operator_cmp_53(_a, _b)
+        operator_cmp_79(_a, _b)
     };
 }
-pub type anon_59 = usize;
-pub const anon_59___local: anon_59 = 3;
+pub type anon_85 = usize;
+pub const anon_85___local: anon_85 = 3;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2450,10 +3127,10 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     pub unsafe fn capacity(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.as_ptr()
             as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
-        return if ((*this).capacity_) > (anon_59___local as usize) {
+        return if ((*this).capacity_) > (anon_85___local as usize) {
             (*this).capacity_
         } else {
-            anon_59___local as usize
+            anon_85___local as usize
         };
     }
     pub unsafe fn resize_41(this: LvalueRef<Self>, mut n: usize, mut c: i32) {
@@ -2602,12 +3279,12 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     unsafe fn __length(mut chars: *const i32) -> usize {
         let mut n: usize = 0_usize;
         'loop_: while {
-            temporary!(__tmp_59: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_102: i32 = ZeroInitialization::zero_init());
             !({
-                temporary!(__tmp_59 = 0_i32);
-                char_traits_eq_60(
+                temporary!(__tmp_102 = 0_i32);
+                char_traits_eq_86(
                     LvalueRef::bind(&(*chars.offset((n) as isize))),
-                    LvalueRef::bind(&mut __tmp_59),
+                    LvalueRef::bind(&mut __tmp_102),
                 )
             })
         } {
@@ -2655,7 +3332,7 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
             as *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
         {
             return Box::leak(
-                (0..checked_array_size_61((n).wrapping_add(1_usize)))
+                (0..checked_array_size_87((n).wrapping_add(1_usize)))
                     .map(|_| 0_i32)
                     .collect::<Box<[i32]>>(),
             )
@@ -2682,13 +3359,13 @@ impl std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__
     unsafe fn __next_capacity(this: LvalueRef<Const<Self>>, mut n: usize) -> usize {
         let this = this.as_ptr()
             as *const std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__;
-        if   ( n ) > ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::max_size ( LvalueRef::bind(this ) , ) )   { throwing___throw_length_error_62 ( c"basic_string::_M_create" .as_ptr() , ) ;
+        if   ( n ) > ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::max_size ( LvalueRef::bind(this ) , ) )   { throwing___throw_length_error_88 ( c"basic_string::_M_create" .as_ptr() , ) ;
 }
         return if ((n) < ((2_usize).wrapping_mul(
             std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity(
                 LvalueRef::bind(this),
             ),
-        ))) && ((n) > (anon_59___local as usize))
+        ))) && ((n) > (anon_85___local as usize))
         {
             ( 2_usize ) . wrapping_mul ( std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::capacity ( LvalueRef::bind(this ) , ) )
         } else {
@@ -2838,9 +3515,9 @@ impl Destructible for std_basic_string_wchar_t__std_char_traits_wchar_t___std_al
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).allocator_));
     }
 }
-pub static mut npos_63: std::cell::LazyCell<usize> =
+pub static mut npos_89: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
-pub unsafe fn operator_cmp_64(
+pub unsafe fn operator_cmp_90(
     a: LvalueRef<
         Const<std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__>,
     >,
@@ -2855,11 +3532,11 @@ pub unsafe fn operator_cmp_64(
     return {
         let _a: std_basic_string_view_char16_t__std_char_traits_char16_t__  = std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::to_std_basic_string_view_char16_t__std_char_traits_char16_t__ ( LvalueRef::bind(&raw const ( * a ) ) , ) ;
         let _b: std_basic_string_view_char16_t__std_char_traits_char16_t__  = std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::to_std_basic_string_view_char16_t__std_char_traits_char16_t__ ( LvalueRef::bind(&raw const ( * b ) ) , ) ;
-        operator_cmp_55(_a, _b)
+        operator_cmp_81(_a, _b)
     };
 }
-pub type anon_65 = usize;
-pub const anon_65___local: anon_65 = 7;
+pub type anon_91 = usize;
+pub const anon_91___local: anon_91 = 7;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -2973,10 +3650,10 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
     }
     pub unsafe fn capacity(this: LvalueRef<Const<Self>>) -> usize {
         let this =  this.as_ptr() as *const std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__  ;
-        return if ((*this).capacity_) > (anon_65___local as usize) {
+        return if ((*this).capacity_) > (anon_91___local as usize) {
             (*this).capacity_
         } else {
-            anon_65___local as usize
+            anon_91___local as usize
         };
     }
     pub unsafe fn append_56(
@@ -3099,7 +3776,7 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
             as *mut std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__;
         {
             return Box::leak(
-                (0..checked_array_size_66((n).wrapping_add(1_usize)))
+                (0..checked_array_size_92((n).wrapping_add(1_usize)))
                     .map(|_| 0_u16)
                     .collect::<Box<[u16]>>(),
             )
@@ -3125,9 +3802,9 @@ impl std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_
     }
     unsafe fn __next_capacity(this: LvalueRef<Const<Self>>, mut n: usize) -> usize {
         let this =  this.as_ptr() as *const std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__  ;
-        if   ( n ) > ( std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::max_size ( LvalueRef::bind(this ) , ) )   { throwing___throw_length_error_62 ( c"basic_string::_M_create" .as_ptr() , ) ;
+        if   ( n ) > ( std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::max_size ( LvalueRef::bind(this ) , ) )   { throwing___throw_length_error_88 ( c"basic_string::_M_create" .as_ptr() , ) ;
 }
-        return if (   ( n ) < ( ( 2_usize ) . wrapping_mul ( std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::capacity ( LvalueRef::bind(this ) , ) ) )   ) && (   ( n ) > (   anon_65___local as usize   )   ) { ( 2_usize ) . wrapping_mul ( std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::capacity ( LvalueRef::bind(this ) , ) ) } else { n } ;
+        return if (   ( n ) < ( ( 2_usize ) . wrapping_mul ( std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::capacity ( LvalueRef::bind(this ) , ) ) )   ) && (   ( n ) > (   anon_91___local as usize   )   ) { ( 2_usize ) . wrapping_mul ( std_basic_string_char16_t__std_char_traits_char16_t___std_allocator_char16_t__::capacity ( LvalueRef::bind(this ) , ) ) } else { n } ;
     }
     unsafe fn __grow(this: LvalueRef<Self>, mut n: usize) -> *mut u16 {
         let this = this.as_ptr()
@@ -3199,9 +3876,9 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
         std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::append_61_const_wchar_t_ptr_void ( LvalueRef::bind(this ) , first , last , ) ;
     }
 }
-pub static mut npos_67: std::cell::LazyCell<usize> =
+pub static mut npos_93: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
-pub unsafe fn operator_cmp_68(
+pub unsafe fn operator_cmp_94(
     a: LvalueRef<
         Const<std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__>,
     >,
@@ -3216,11 +3893,11 @@ pub unsafe fn operator_cmp_68(
     return {
         let _a: std_basic_string_view_char32_t__std_char_traits_char32_t__  = std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::to_std_basic_string_view_char32_t__std_char_traits_char32_t__ ( LvalueRef::bind(&raw const ( * a ) ) , ) ;
         let _b: std_basic_string_view_char32_t__std_char_traits_char32_t__  = std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::to_std_basic_string_view_char32_t__std_char_traits_char32_t__ ( LvalueRef::bind(&raw const ( * b ) ) , ) ;
-        operator_cmp_56(_a, _b)
+        operator_cmp_82(_a, _b)
     };
 }
-pub type anon_69 = usize;
-pub const anon_69___local: anon_69 = 3;
+pub type anon_95 = usize;
+pub const anon_95___local: anon_95 = 3;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -3310,10 +3987,10 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
     }
     pub unsafe fn capacity(this: LvalueRef<Const<Self>>) -> usize {
         let this =  this.as_ptr() as *const std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__  ;
-        return if ((*this).capacity_) > (anon_69___local as usize) {
+        return if ((*this).capacity_) > (anon_95___local as usize) {
             (*this).capacity_
         } else {
-            anon_69___local as usize
+            anon_95___local as usize
         };
     }
     pub unsafe fn append_56(
@@ -3441,7 +4118,7 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
             as *mut std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__;
         {
             return Box::leak(
-                (0..checked_array_size_70((n).wrapping_add(1_usize)))
+                (0..checked_array_size_96((n).wrapping_add(1_usize)))
                     .map(|_| 0_u32)
                     .collect::<Box<[u32]>>(),
             )
@@ -3467,9 +4144,9 @@ impl std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_
     }
     unsafe fn __next_capacity(this: LvalueRef<Const<Self>>, mut n: usize) -> usize {
         let this =  this.as_ptr() as *const std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__  ;
-        if   ( n ) > ( std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::max_size ( LvalueRef::bind(this ) , ) )   { throwing___throw_length_error_62 ( c"basic_string::_M_create" .as_ptr() , ) ;
+        if   ( n ) > ( std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::max_size ( LvalueRef::bind(this ) , ) )   { throwing___throw_length_error_88 ( c"basic_string::_M_create" .as_ptr() , ) ;
 }
-        return if (   ( n ) < ( ( 2_usize ) . wrapping_mul ( std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::capacity ( LvalueRef::bind(this ) , ) ) )   ) && (   ( n ) > (   anon_69___local as usize   )   ) { ( 2_usize ) . wrapping_mul ( std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::capacity ( LvalueRef::bind(this ) , ) ) } else { n } ;
+        return if (   ( n ) < ( ( 2_usize ) . wrapping_mul ( std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::capacity ( LvalueRef::bind(this ) , ) ) )   ) && (   ( n ) > (   anon_95___local as usize   )   ) { ( 2_usize ) . wrapping_mul ( std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::capacity ( LvalueRef::bind(this ) , ) ) } else { n } ;
     }
     unsafe fn __grow(this: LvalueRef<Self>, mut n: usize) -> *mut u32 {
         let this = this.as_ptr()
@@ -3561,25 +4238,25 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
             }
         });
         {
-            temporary!(__tmp_60: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_61: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_103: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_104: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_60,
-                    Constructor::construct(&raw mut __tmp_60, ((first).bind_lvalue_const(),))
+                    __tmp_103,
+                    Constructor::construct(&raw mut __tmp_103, ((first).bind_lvalue_const(),))
                 );
                 temporary!(
-                    __tmp_61,
-                    Constructor::construct(&raw mut __tmp_61, ((last).bind_lvalue_const(),))
+                    __tmp_104,
+                    Constructor::construct(&raw mut __tmp_104, ((last).bind_lvalue_const(),))
                 );
-                std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::append_61_class___gnu_cxx___normal_iterator_const_char_ptr__class_std_basic_string_char____void ( LvalueRef::bind(this ) , ParameterObject::bind(& mut __tmp_60) , ParameterObject::bind(& mut __tmp_61) , )
+                std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::append_61_class___gnu_cxx___normal_iterator_const_char_ptr__class_std_basic_string_char____void ( LvalueRef::bind(this ) , ParameterObject::bind(& mut __tmp_103) , ParameterObject::bind(& mut __tmp_104) , )
             }
         };
     }
 }
-pub static mut npos_71: std::cell::LazyCell<usize> =
+pub static mut npos_97: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { -1_i32 as usize });
-pub unsafe fn operator_cmp_72(
+pub unsafe fn operator_cmp_98(
     a: LvalueRef<
         Const<std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__>,
     >,
@@ -3594,11 +4271,11 @@ pub unsafe fn operator_cmp_72(
     return {
         let _a: std_basic_string_view_char8_t__std_char_traits_char8_t__  = std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::to_std_basic_string_view_char8_t__std_char_traits_char8_t__ ( LvalueRef::bind(&raw const ( * a ) ) , ) ;
         let _b: std_basic_string_view_char8_t__std_char_traits_char8_t__  = std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::to_std_basic_string_view_char8_t__std_char_traits_char8_t__ ( LvalueRef::bind(&raw const ( * b ) ) , ) ;
-        operator_cmp_54(_a, _b)
+        operator_cmp_80(_a, _b)
     };
 }
-pub type anon_73 = usize;
-pub const anon_73___local: anon_73 = 15;
+pub type anon_99 = usize;
+pub const anon_99___local: anon_99 = 15;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -3696,10 +4373,10 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
     pub unsafe fn capacity(this: LvalueRef<Const<Self>>) -> usize {
         let this = this.as_ptr()
             as *const std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__;
-        return if ((*this).capacity_) > (anon_73___local as usize) {
+        return if ((*this).capacity_) > (anon_99___local as usize) {
             (*this).capacity_
         } else {
-            anon_73___local as usize
+            anon_99___local as usize
         };
     }
     pub unsafe fn append_56(
@@ -3832,7 +4509,7 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
             as *mut std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__;
         {
             return Box::leak(
-                (0..checked_array_size_74((n).wrapping_add(1_usize)))
+                (0..checked_array_size_100((n).wrapping_add(1_usize)))
                     .map(|_| 0_u8)
                     .collect::<Box<[u8]>>(),
             )
@@ -3859,13 +4536,13 @@ impl std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__
     unsafe fn __next_capacity(this: LvalueRef<Const<Self>>, mut n: usize) -> usize {
         let this = this.as_ptr()
             as *const std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__;
-        if   ( n ) > ( std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::max_size ( LvalueRef::bind(this ) , ) )   { throwing___throw_length_error_62 ( c"basic_string::_M_create" .as_ptr() , ) ;
+        if   ( n ) > ( std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::max_size ( LvalueRef::bind(this ) , ) )   { throwing___throw_length_error_88 ( c"basic_string::_M_create" .as_ptr() , ) ;
 }
         return if ((n) < ((2_usize).wrapping_mul(
             std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::capacity(
                 LvalueRef::bind(this),
             ),
-        ))) && ((n) > (anon_73___local as usize))
+        ))) && ((n) > (anon_99___local as usize))
         {
             ( 2_usize ) . wrapping_mul ( std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::capacity ( LvalueRef::bind(this ) , ) )
         } else {
@@ -4706,8 +5383,8 @@ impl std_error_category {
 impl std_error_condition {
     pub unsafe fn constructor_3_1(this: *mut Self, mut e: std_errc) {
         this.write({
-            temporary!(__tmp_62: std_error_condition = ZeroInitialization::zero_init());
-            *(temporary!(__tmp_62 = make_error_condition_76(e,)))
+            temporary!(__tmp_105: std_error_condition = ZeroInitialization::zero_init());
+            *(temporary!(__tmp_105 = make_error_condition_102(e,)))
         });
     }
 }
@@ -4749,7 +5426,7 @@ impl std_error_condition {
         std_error_condition::assign(
             LvalueRef::bind(this),
             0,
-            LvalueRef::bind((generic_category_77()).as_ptr() as *const std_error_category),
+            LvalueRef::bind((generic_category_103()).as_ptr() as *const std_error_category),
         );
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> i32 {
@@ -4782,7 +5459,7 @@ impl Default for std_error_condition {
         unsafe {
             std_error_condition {
                 value_: 0,
-                category_: ((generic_category_77()).as_ptr() as *const std_error_category),
+                category_: ((generic_category_103()).as_ptr() as *const std_error_category),
             }
         }
     }
@@ -4825,7 +5502,7 @@ impl std_error_code {
         std_error_code::assign(
             LvalueRef::bind(this),
             0,
-            LvalueRef::bind((system_category_78()).as_ptr() as *const std_error_category),
+            LvalueRef::bind((system_category_104()).as_ptr() as *const std_error_category),
         );
     }
     pub unsafe fn value(this: LvalueRef<Const<Self>>) -> i32 {
@@ -4868,34 +5545,34 @@ impl Default for std_error_code {
         unsafe {
             std_error_code {
                 value_: 0,
-                category_: ((system_category_78()).as_ptr() as *const std_error_category),
+                category_: ((system_category_104()).as_ptr() as *const std_error_category),
             }
         }
     }
 }
-pub unsafe fn make_error_code_79(mut e: std_errc) -> std_error_code {
+pub unsafe fn make_error_code_105(mut e: std_errc) -> std_error_code {
     return {
         let mut __v: std_error_code = ZeroInitialization::zero_init();
         std_error_code::constructor_2(
             &raw mut __v,
             e as i32,
-            LvalueRef::bind((generic_category_77()).as_ptr() as *const std_error_category),
+            LvalueRef::bind((generic_category_103()).as_ptr() as *const std_error_category),
         );
         __v
     };
 }
-pub unsafe fn make_error_condition_76(mut e: std_errc) -> std_error_condition {
+pub unsafe fn make_error_condition_102(mut e: std_errc) -> std_error_condition {
     return {
         let mut __v: std_error_condition = ZeroInitialization::zero_init();
         std_error_condition::constructor_2(
             &raw mut __v,
             e as i32,
-            LvalueRef::bind((generic_category_77()).as_ptr() as *const std_error_category),
+            LvalueRef::bind((generic_category_103()).as_ptr() as *const std_error_category),
         );
         __v
     };
 }
-pub unsafe fn operator_eq_80(
+pub unsafe fn operator_eq_106(
     a: LvalueRef<Const<std_error_condition>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -4913,7 +5590,7 @@ pub unsafe fn operator_eq_80(
     }) && ((std_error_condition::value(LvalueRef::bind(&raw const (*a))))
         == (std_error_condition::value(LvalueRef::bind(&raw const (*b)))));
 }
-pub unsafe fn operator_eq_81(
+pub unsafe fn operator_eq_107(
     a: LvalueRef<Const<std_error_code>>,
     b: LvalueRef<Const<std_error_condition>>,
 ) -> bool {
@@ -4963,15 +5640,15 @@ impl std_error_category {
         let this = this.as_ptr() as *const std_error_category;
         let condition = condition.as_ptr() as *const std_error_condition;
         return {
-            temporary!(__tmp_63: std_error_condition = ZeroInitialization::zero_init());
+            temporary!(__tmp_106: std_error_condition = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_63 = std_error_category::default_error_condition_virtual(
+                    __tmp_106 = std_error_category::default_error_condition_virtual(
                         LvalueRef::bind(this),
                         code,
                     )
                 );
-                operator_eq_80(LvalueRef::bind(&mut __tmp_63), LvalueRef::bind(condition))
+                operator_eq_106(LvalueRef::bind(&mut __tmp_106), LvalueRef::bind(condition))
             }
         };
     }
@@ -5115,10 +5792,10 @@ impl std___cpp2rust_generic_category {
     ) {
         let this = this.as_ptr() as *const std___cpp2rust_generic_category;
         __return.write({
-            let mut __tmp_64 = { (libc::strerror(code)).cast_const() };
+            let mut __tmp_107 = { (libc::strerror(code)).cast_const() };
             std::slice::from_raw_parts(
-                __tmp_64,
-                (0..).take_while(|&i| *(__tmp_64).add(i) != 0).count() + 1,
+                __tmp_107,
+                (0..).take_while(|&i| *(__tmp_107).add(i) != 0).count() + 1,
             )
             .to_vec()
         });
@@ -5268,10 +5945,10 @@ impl std___cpp2rust_system_category {
     ) {
         let this = this.as_ptr() as *const std___cpp2rust_system_category;
         __return.write({
-            let mut __tmp_65 = { (libc::strerror(code)).cast_const() };
+            let mut __tmp_108 = { (libc::strerror(code)).cast_const() };
             std::slice::from_raw_parts(
-                __tmp_65,
-                (0..).take_while(|&i| *(__tmp_65).add(i) != 0).count() + 1,
+                __tmp_108,
+                (0..).take_while(|&i| *(__tmp_108).add(i) != 0).count() + 1,
             )
             .to_vec()
         });
@@ -5292,7 +5969,7 @@ impl std___cpp2rust_system_category {
                 std_error_condition::constructor_2(
                     &raw mut __v,
                     code,
-                    LvalueRef::bind((generic_category_77()).as_ptr() as *const std_error_category),
+                    LvalueRef::bind((generic_category_103()).as_ptr() as *const std_error_category),
                 );
                 __v
             };
@@ -5313,13 +5990,13 @@ impl std___cpp2rust_system_category {
             .write(VPtr::new(&std___cpp2rust_system_category::__VTABLE_0));
     }
 }
-pub unsafe fn generic_category_77() -> LvalueRef<Const<std_error_category>> {
-    std::cell::LazyCell::force(&*&raw const category_82);
-    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_82)).__base);
+pub unsafe fn generic_category_103() -> LvalueRef<Const<std_error_category>> {
+    std::cell::LazyCell::force(&*&raw const category_108);
+    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_108)).__base);
 }
-pub unsafe fn system_category_78() -> LvalueRef<Const<std_error_category>> {
-    std::cell::LazyCell::force(&*&raw const category_83);
-    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_83)).__base);
+pub unsafe fn system_category_104() -> LvalueRef<Const<std_error_category>> {
+    std::cell::LazyCell::force(&*&raw const category_109);
+    return LvalueRef::bind(&(*std::cell::LazyCell::force_mut(&mut *&raw mut category_109)).__base);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -5387,12 +6064,12 @@ impl std_system_error {
 impl std_system_error {
     pub unsafe fn constructor_1(this: *mut Self, mut code: std_error_code) {
         {
-            temporary!(__tmp_66: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_109: Vec<libc::c_char> = ZeroInitialization::zero_init());
             std_runtime_error::constructor_1(
                 &raw mut (*this).__base,
                 LvalueRef::bind(temporary!(
-                    __tmp_66,
-                    std_error_code::message(LvalueRef::bind(&raw const code), &raw mut __tmp_66,)
+                    __tmp_109,
+                    std_error_code::message(LvalueRef::bind(&raw const code), &raw mut __tmp_109,)
                 )),
             )
         };
@@ -5412,12 +6089,12 @@ impl std_system_error {
     ) {
         let what = what.as_ptr() as *const Vec<libc::c_char>;
         {
-            temporary!(__tmp_68: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_67: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_111: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_110: Vec<libc::c_char> = ZeroInitialization::zero_init());
             std_runtime_error::constructor_1(
                 &raw mut (*this).__base,
                 LvalueRef::bind(temporary!(
-                    __tmp_67 = {
+                    __tmp_110 = {
                         let mut __s = {
                             let mut __tmp2 = (*what).clone();
                             __tmp2.pop();
@@ -5430,10 +6107,10 @@ impl std_system_error {
                         };
                         __s.append_chars(
                             (*temporary!(
-                                __tmp_68,
+                                __tmp_111,
                                 std_error_code::message(
                                     LvalueRef::bind(&raw const code),
-                                    &raw mut __tmp_68,
+                                    &raw mut __tmp_111,
                                 )
                             ))
                             .chars(),
@@ -5458,12 +6135,12 @@ impl std_system_error {
         mut what: *const libc::c_char,
     ) {
         {
-            temporary!(__tmp_69: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_112: Vec<libc::c_char> = ZeroInitialization::zero_init());
             std_system_error::constructor_2(
                 this,
                 code,
                 LvalueRef::bind(temporary!(
-                    __tmp_69 = std::slice::from_raw_parts(
+                    __tmp_112 = std::slice::from_raw_parts(
                         what,
                         (0..).take_while(|&i| *(what).add(i) != 0).count() + 1
                     )
@@ -5528,7 +6205,7 @@ impl std_system_error {
     ) {
         let category = category.as_ptr() as *const std_error_category;
         {
-            temporary!(__tmp_70: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_113: Vec<libc::c_char> = ZeroInitialization::zero_init());
             std_system_error::constructor_2(
                 this,
                 {
@@ -5537,7 +6214,7 @@ impl std_system_error {
                     __v
                 },
                 LvalueRef::bind(temporary!(
-                    __tmp_70 = std::slice::from_raw_parts(
+                    __tmp_113 = std::slice::from_raw_parts(
                         what,
                         (0..).take_while(|&i| *(what).add(i) != 0).count() + 1
                     )
@@ -5584,7 +6261,7 @@ impl std_system_error {
         (&raw mut (*this).code_).write((*_a0).code_);
     }
 }
-static mut category_82: std::cell::LazyCell<std___cpp2rust_generic_category> =
+static mut category_108: std::cell::LazyCell<std___cpp2rust_generic_category> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static: std___cpp2rust_generic_category = {
@@ -5594,13 +6271,13 @@ static mut category_82: std::cell::LazyCell<std___cpp2rust_generic_category> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    std::cell::LazyCell::force_mut(&mut *&raw mut category_82),
+                    std::cell::LazyCell::force_mut(&mut *&raw mut category_108),
                 ))
             });
             __static
         }
     });
-static mut category_83: std::cell::LazyCell<std___cpp2rust_system_category> =
+static mut category_109: std::cell::LazyCell<std___cpp2rust_system_category> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static: std___cpp2rust_system_category = {
@@ -5610,7 +6287,7 @@ static mut category_83: std::cell::LazyCell<std___cpp2rust_system_category> =
             };
             libcc2rs::register_static_destructor(|| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(
-                    std::cell::LazyCell::force_mut(&mut *&raw mut category_83),
+                    std::cell::LazyCell::force_mut(&mut *&raw mut category_109),
                 ))
             });
             __static
@@ -5691,8 +6368,8 @@ impl CopyAssignable for std_shared_ptr_const_std_filesystem_filesystem_error___s
         let other =
             other.as_ptr() as *const std_shared_ptr_const_std_filesystem_filesystem_error___state_;
         {
-            temporary!(__tmp_71: std_shared_ptr_const_std_filesystem_filesystem_error___state_ = ZeroInitialization::zero_init());
-            std_shared_ptr_const_std_filesystem_filesystem_error___state_::swap ( LvalueRef::bind(&mut ( * (temporary!(__tmp_71, std_shared_ptr_const_std_filesystem_filesystem_error___state_::constructor_10(&raw mut __tmp_71, LvalueRef::bind(other )) ) ) ) ) , LvalueRef ::bind ( & mut ( * this ) ) , )
+            temporary!(__tmp_114: std_shared_ptr_const_std_filesystem_filesystem_error___state_ = ZeroInitialization::zero_init());
+            std_shared_ptr_const_std_filesystem_filesystem_error___state_::swap ( LvalueRef::bind(&mut ( * (temporary!(__tmp_114, std_shared_ptr_const_std_filesystem_filesystem_error___state_::constructor_10(&raw mut __tmp_114, LvalueRef::bind(other )) ) ) ) ) , LvalueRef ::bind ( & mut ( * this ) ) , )
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -5841,11 +6518,12 @@ impl std_shared_ptr_std_filesystem___cpp2rust_directory_ {
     pub unsafe fn reset(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_shared_ptr_std_filesystem___cpp2rust_directory_;
         {
-            temporary!(__tmp_72: std_shared_ptr_std_filesystem___cpp2rust_directory_ = ZeroInitialization::zero_init());
+            temporary!(__tmp_115: std_shared_ptr_std_filesystem___cpp2rust_directory_ = ZeroInitialization::zero_init());
             std_shared_ptr_std_filesystem___cpp2rust_directory_::swap(
                 LvalueRef::bind(
                     &mut (*(temporary!(
-                        __tmp_72 = <std_shared_ptr_std_filesystem___cpp2rust_directory_>::default()
+                        __tmp_115 =
+                            <std_shared_ptr_std_filesystem___cpp2rust_directory_>::default()
                     ))),
                 ),
                 LvalueRef::bind(&mut (*this)),
@@ -5937,13 +6615,13 @@ impl CopyAssignable for std_shared_ptr_std_filesystem___cpp2rust_directory_ {
         let this = this.as_ptr() as *mut std_shared_ptr_std_filesystem___cpp2rust_directory_;
         let other = other.as_ptr() as *const std_shared_ptr_std_filesystem___cpp2rust_directory_;
         {
-            temporary!(__tmp_73: std_shared_ptr_std_filesystem___cpp2rust_directory_ = ZeroInitialization::zero_init());
+            temporary!(__tmp_116: std_shared_ptr_std_filesystem___cpp2rust_directory_ = ZeroInitialization::zero_init());
             std_shared_ptr_std_filesystem___cpp2rust_directory_::swap(
                 LvalueRef::bind(
                     &mut (*(temporary!(
-                        __tmp_73,
+                        __tmp_116,
                         std_shared_ptr_std_filesystem___cpp2rust_directory_::constructor_10(
-                            &raw mut __tmp_73,
+                            &raw mut __tmp_116,
                             LvalueRef::bind(other)
                         )
                     ))),
@@ -5962,13 +6640,13 @@ impl MoveAssignable for std_shared_ptr_std_filesystem___cpp2rust_directory_ {
         let this = this.as_ptr() as *mut std_shared_ptr_std_filesystem___cpp2rust_directory_;
         let other = other.as_ptr() as *mut std_shared_ptr_std_filesystem___cpp2rust_directory_;
         {
-            temporary!(__tmp_74: std_shared_ptr_std_filesystem___cpp2rust_directory_ = ZeroInitialization::zero_init());
+            temporary!(__tmp_117: std_shared_ptr_std_filesystem___cpp2rust_directory_ = ZeroInitialization::zero_init());
             std_shared_ptr_std_filesystem___cpp2rust_directory_::swap(
                 LvalueRef::bind(
                     &mut (*(temporary!(
-                        __tmp_74,
+                        __tmp_117,
                         std_shared_ptr_std_filesystem___cpp2rust_directory_::constructor_12(
-                            &raw mut __tmp_74,
+                            &raw mut __tmp_117,
                             RvalueRef::bind(other)
                         )
                     ))),
@@ -6053,11 +6731,11 @@ impl std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ {
     pub unsafe fn reset(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_shared_ptr_std_filesystem___cpp2rust_directory_stack_;
         {
-            temporary!(__tmp_75: std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ = ZeroInitialization::zero_init());
+            temporary!(__tmp_118: std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ = ZeroInitialization::zero_init());
             std_shared_ptr_std_filesystem___cpp2rust_directory_stack_::swap(
                 LvalueRef::bind(
                     &mut (*(temporary!(
-                        __tmp_75 =
+                        __tmp_118 =
                             <std_shared_ptr_std_filesystem___cpp2rust_directory_stack_>::default()
                     ))),
                 ),
@@ -6155,13 +6833,13 @@ impl CopyAssignable for std_shared_ptr_std_filesystem___cpp2rust_directory_stack
         let other =
             other.as_ptr() as *const std_shared_ptr_std_filesystem___cpp2rust_directory_stack_;
         {
-            temporary!(__tmp_76: std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ = ZeroInitialization::zero_init());
+            temporary!(__tmp_119: std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ = ZeroInitialization::zero_init());
             std_shared_ptr_std_filesystem___cpp2rust_directory_stack_::swap(
                 LvalueRef::bind(
                     &mut (*(temporary!(
-                        __tmp_76,
+                        __tmp_119,
                         std_shared_ptr_std_filesystem___cpp2rust_directory_stack_::constructor_10(
-                            &raw mut __tmp_76,
+                            &raw mut __tmp_119,
                             LvalueRef::bind(other)
                         )
                     ))),
@@ -6181,13 +6859,13 @@ impl MoveAssignable for std_shared_ptr_std_filesystem___cpp2rust_directory_stack
         let other =
             other.as_ptr() as *mut std_shared_ptr_std_filesystem___cpp2rust_directory_stack_;
         {
-            temporary!(__tmp_77: std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ = ZeroInitialization::zero_init());
+            temporary!(__tmp_120: std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ = ZeroInitialization::zero_init());
             std_shared_ptr_std_filesystem___cpp2rust_directory_stack_::swap(
                 LvalueRef::bind(
                     &mut (*(temporary!(
-                        __tmp_77,
+                        __tmp_120,
                         std_shared_ptr_std_filesystem___cpp2rust_directory_stack_::constructor_12(
-                            &raw mut __tmp_77,
+                            &raw mut __tmp_120,
                             RvalueRef::bind(other)
                         )
                     ))),
@@ -6881,7 +7559,7 @@ impl std_shared_ptr_const_std_filesystem_filesystem_error___state_ {}
 impl std_shared_ptr_std_filesystem_filesystem_error___state_ {}
 impl std_shared_ptr_std_filesystem___cpp2rust_directory_ {}
 impl std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ {}
-pub unsafe fn make_shared_84(
+pub unsafe fn make_shared_110(
     __return: *mut std_shared_ptr_std_filesystem_filesystem_error___state_,
     args_0: RvalueRef<std_filesystem_path>,
     args_1: RvalueRef<std_filesystem_path>,
@@ -6905,7 +7583,7 @@ pub unsafe fn make_shared_84(
     std_shared_ptr_std_filesystem_filesystem_error___state_::constructor_3_1(__return, p);
     return;
 }
-pub unsafe fn make_shared_85(
+pub unsafe fn make_shared_111(
     __return: *mut std_shared_ptr_std_filesystem_filesystem_error___state_,
     args_0: LvalueRef<Const<std_filesystem_path>>,
     args_1: RvalueRef<std_filesystem_path>,
@@ -6929,7 +7607,7 @@ pub unsafe fn make_shared_85(
     std_shared_ptr_std_filesystem_filesystem_error___state_::constructor_3_1(__return, p);
     return;
 }
-pub unsafe fn make_shared_86(
+pub unsafe fn make_shared_112(
     __return: *mut std_shared_ptr_std_filesystem_filesystem_error___state_,
     args_0: LvalueRef<Const<std_filesystem_path>>,
     args_1: LvalueRef<Const<std_filesystem_path>>,
@@ -6953,7 +7631,7 @@ pub unsafe fn make_shared_86(
     std_shared_ptr_std_filesystem_filesystem_error___state_::constructor_3_1(__return, p);
     return;
 }
-pub unsafe fn make_shared_87(
+pub unsafe fn make_shared_113(
     __return: *mut std_shared_ptr_std_filesystem___cpp2rust_directory_,
     args_0: LvalueRef<Const<std_filesystem_path>>,
     args_1: RvalueRef<bool>,
@@ -6976,7 +7654,7 @@ pub unsafe fn make_shared_87(
     std_shared_ptr_std_filesystem___cpp2rust_directory_::constructor_3_1(__return, p);
     return;
 }
-pub unsafe fn make_shared_88(
+pub unsafe fn make_shared_114(
     __return: *mut std_shared_ptr_std_filesystem___cpp2rust_directory_stack_,
 ) {
     let mut p: *mut std_filesystem___cpp2rust_directory_stack = {
@@ -6989,7 +7667,7 @@ pub unsafe fn make_shared_88(
     std_shared_ptr_std_filesystem___cpp2rust_directory_stack_::constructor_3_1(__return, p);
     return;
 }
-pub unsafe fn operator_eq_89(
+pub unsafe fn operator_eq_115(
     a: LvalueRef<Const<std_shared_ptr_std_filesystem___cpp2rust_directory_>>,
     b: LvalueRef<Const<std_shared_ptr_std_filesystem___cpp2rust_directory_>>,
 ) -> bool {
@@ -7001,7 +7679,7 @@ pub unsafe fn operator_eq_89(
         &raw const (*b),
     )));
 }
-pub unsafe fn operator_eq_90(
+pub unsafe fn operator_eq_116(
     a: LvalueRef<Const<std_shared_ptr_std_filesystem___cpp2rust_directory_stack_>>,
     b: LvalueRef<Const<std_shared_ptr_std_filesystem___cpp2rust_directory_stack_>>,
 ) -> bool {
@@ -7013,7 +7691,7 @@ pub unsafe fn operator_eq_90(
         LvalueRef::bind(&raw const (*b)),
     ));
 }
-pub unsafe fn operator_eq_91(
+pub unsafe fn operator_eq_117(
     p: LvalueRef<Const<std_shared_ptr_std_filesystem___cpp2rust_directory_>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
@@ -7022,7 +7700,7 @@ pub unsafe fn operator_eq_91(
         &raw const (*p),
     )));
 }
-pub unsafe fn operator_eq_92(
+pub unsafe fn operator_eq_118(
     p: LvalueRef<Const<std_shared_ptr_std_filesystem___cpp2rust_directory_stack_>>,
     mut _a1: *mut ::libc::c_void,
 ) -> bool {
@@ -7031,13 +7709,4518 @@ pub unsafe fn operator_eq_92(
         &raw const (*p),
     )));
 }
-pub static mut preferred_separator_93: std::cell::LazyCell<libc::c_char> =
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_chrono_local_t {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_chrono_last_spec {
+    __empty: EmptyObject,
+}
+pub static mut last_119: std::cell::LazyCell<std_chrono_last_spec> =
+    std::cell::LazyCell::new(|| unsafe { <std_chrono_last_spec>::default() });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_chrono_day {
+    value_: u8,
+}
+impl std_chrono_day {
+    pub unsafe fn constructor_2(this: *mut Self, mut value: u32) {
+        (&raw mut (*this).value_).write(value as u8);
+    }
+    pub unsafe fn to_u32(this: LvalueRef<Const<Self>>) -> u32 {
+        let this = this.as_ptr() as *const std_chrono_day;
+        return (*this).value_ as u32;
+    }
+    pub unsafe fn ok(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_ptr() as *const std_chrono_day;
+        return (((*this).value_ as i32) >= (1)) && (((*this).value_ as i32) <= (31));
+    }
+    pub unsafe fn operator_inc_5(this: LvalueRef<Self>) -> LvalueRef<std_chrono_day> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_day;
+        return LvalueRef::bind({
+            temporary!(__tmp_122: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_121: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            &mut (*(({
+                temporary!(
+                    __tmp_121,
+                    std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
+                        &raw mut __tmp_121,
+                        LvalueRef::bind(temporary!(__tmp_122 = 1))
+                    )
+                );
+                std_chrono_day::operator_add_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_121),
+                )
+            })
+            .as_ptr() as *mut std_chrono_day))
+        });
+    }
+    pub unsafe fn operator_dec_6(this: LvalueRef<Self>) -> LvalueRef<std_chrono_day> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_day;
+        return LvalueRef::bind({
+            temporary!(__tmp_124: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_123: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            &mut (*(({
+                temporary!(
+                    __tmp_123,
+                    std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
+                        &raw mut __tmp_123,
+                        LvalueRef::bind(temporary!(__tmp_124 = 1))
+                    )
+                );
+                std_chrono_day::operator_sub_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_123),
+                )
+            })
+            .as_ptr() as *mut std_chrono_day))
+        });
+    }
+    pub unsafe fn operator_post_inc_7(this: LvalueRef<Self>, mut _a0: i32) -> std_chrono_day {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_day;
+        let mut old: std_chrono_day = *this;
+        {
+            temporary!(__tmp_126: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_125: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_125,
+                    std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
+                        &raw mut __tmp_125,
+                        LvalueRef::bind(temporary!(__tmp_126 = 1))
+                    )
+                );
+                std_chrono_day::operator_add_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_125),
+                )
+            }
+        };
+        return old;
+    }
+    pub unsafe fn operator_post_dec_8(this: LvalueRef<Self>, mut _a0: i32) -> std_chrono_day {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_day;
+        let mut old: std_chrono_day = *this;
+        {
+            temporary!(__tmp_128: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_127: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_127,
+                    std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
+                        &raw mut __tmp_127,
+                        LvalueRef::bind(temporary!(__tmp_128 = 1))
+                    )
+                );
+                std_chrono_day::operator_sub_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_127),
+                )
+            }
+        };
+        return old;
+    }
+    pub unsafe fn operator_add_assign(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+    ) -> LvalueRef<std_chrono_day> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_day;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
+        (*this).value_ = std_chrono_day::__add(
+            (*this).value_ as u32,
+            std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(&raw const (*n))),
+        );
+        return LvalueRef::bind(&mut (*this));
+    }
+    pub unsafe fn operator_sub_assign(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+    ) -> LvalueRef<std_chrono_day> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_day;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
+        (*this).value_ = std_chrono_day::__add(
+            (*this).value_ as u32,
+            -std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(
+                &raw const (*n),
+            )),
+        );
+        return LvalueRef::bind(&mut (*this));
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_chrono_day>>,
+    ) -> bool {
+        let this = this.as_ptr() as *const std_chrono_day;
+        let other = other.as_ptr() as *const std_chrono_day;
+        return ((*this).value_ as i32) == ((*other).value_ as i32);
+    }
+    pub unsafe fn operator_cmp(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_chrono_day>>,
+    ) -> libcc2rs::StrongOrdering {
+        let this = this.as_ptr() as *const std_chrono_day;
+        let other = other.as_ptr() as *const std_chrono_day;
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &((*this).value_ as i32),
+            &((*other).value_ as i32),
+        ));
+    }
+    unsafe fn __add(mut value: u32, mut n: i64) -> u8 {
+        return ((value as i64) + (n)) as u8;
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_chrono_month {
+    value_: u8,
+}
+impl std_chrono_month {
+    pub unsafe fn constructor_2(this: *mut Self, mut value: u32) {
+        (&raw mut (*this).value_).write(value as u8);
+    }
+    pub unsafe fn to_u32(this: LvalueRef<Const<Self>>) -> u32 {
+        let this = this.as_ptr() as *const std_chrono_month;
+        return (*this).value_ as u32;
+    }
+    pub unsafe fn ok(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_ptr() as *const std_chrono_month;
+        return (((*this).value_ as i32) >= (1)) && (((*this).value_ as i32) <= (12));
+    }
+    pub unsafe fn operator_inc_5(this: LvalueRef<Self>) -> LvalueRef<std_chrono_month> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_month;
+        return LvalueRef::bind({
+            temporary!(__tmp_130: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_129: std_chrono_duration_long__std_ratio_2629746__1__ = ZeroInitialization::zero_init());
+            &mut (*(({
+                temporary!(
+                    __tmp_129,
+                    std_chrono_duration_long__std_ratio_2629746__1__::constructor_3_1(
+                        &raw mut __tmp_129,
+                        LvalueRef::bind(temporary!(__tmp_130 = 1))
+                    )
+                );
+                std_chrono_month::operator_add_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_129),
+                )
+            })
+            .as_ptr() as *mut std_chrono_month))
+        });
+    }
+    pub unsafe fn operator_dec_6(this: LvalueRef<Self>) -> LvalueRef<std_chrono_month> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_month;
+        return LvalueRef::bind({
+            temporary!(__tmp_132: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_131: std_chrono_duration_long__std_ratio_2629746__1__ = ZeroInitialization::zero_init());
+            &mut (*(({
+                temporary!(
+                    __tmp_131,
+                    std_chrono_duration_long__std_ratio_2629746__1__::constructor_3_1(
+                        &raw mut __tmp_131,
+                        LvalueRef::bind(temporary!(__tmp_132 = 1))
+                    )
+                );
+                std_chrono_month::operator_sub_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_131),
+                )
+            })
+            .as_ptr() as *mut std_chrono_month))
+        });
+    }
+    pub unsafe fn operator_post_inc_7(this: LvalueRef<Self>, mut _a0: i32) -> std_chrono_month {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_month;
+        let mut old: std_chrono_month = *this;
+        {
+            temporary!(__tmp_134: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_133: std_chrono_duration_long__std_ratio_2629746__1__ = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_133,
+                    std_chrono_duration_long__std_ratio_2629746__1__::constructor_3_1(
+                        &raw mut __tmp_133,
+                        LvalueRef::bind(temporary!(__tmp_134 = 1))
+                    )
+                );
+                std_chrono_month::operator_add_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_133),
+                )
+            }
+        };
+        return old;
+    }
+    pub unsafe fn operator_post_dec_8(this: LvalueRef<Self>, mut _a0: i32) -> std_chrono_month {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_month;
+        let mut old: std_chrono_month = *this;
+        {
+            temporary!(__tmp_136: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_135: std_chrono_duration_long__std_ratio_2629746__1__ = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_135,
+                    std_chrono_duration_long__std_ratio_2629746__1__::constructor_3_1(
+                        &raw mut __tmp_135,
+                        LvalueRef::bind(temporary!(__tmp_136 = 1))
+                    )
+                );
+                std_chrono_month::operator_sub_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_135),
+                )
+            }
+        };
+        return old;
+    }
+    pub unsafe fn operator_add_assign(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+    ) -> LvalueRef<std_chrono_month> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_month;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+        (*this).value_ = std_chrono_month::__add(
+            (*this).value_ as u32,
+            std_chrono_duration_long__std_ratio_2629746__1__::count(LvalueRef::bind(
+                &raw const (*n),
+            )),
+        );
+        return LvalueRef::bind(&mut (*this));
+    }
+    pub unsafe fn operator_sub_assign(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+    ) -> LvalueRef<std_chrono_month> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_month;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+        (*this).value_ = std_chrono_month::__add(
+            (*this).value_ as u32,
+            -((std_chrono_duration_long__std_ratio_2629746__1__::count(LvalueRef::bind(
+                &raw const (*n),
+            ))) % (12_i64)),
+        );
+        return LvalueRef::bind(&mut (*this));
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_chrono_month>>,
+    ) -> bool {
+        let this = this.as_ptr() as *const std_chrono_month;
+        let other = other.as_ptr() as *const std_chrono_month;
+        return ((*this).value_ as i32) == ((*other).value_ as i32);
+    }
+    pub unsafe fn operator_cmp(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_chrono_month>>,
+    ) -> libcc2rs::StrongOrdering {
+        let this = this.as_ptr() as *const std_chrono_month;
+        let other = other.as_ptr() as *const std_chrono_month;
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &((*this).value_ as i32),
+            &((*other).value_ as i32),
+        ));
+    }
+    unsafe fn __add(mut value: u32, mut n: i64) -> u8 {
+        let mut month: i64 = (((value as i64) + ((n) % (12_i64))) - (1_i64)) % (12_i64);
+        return ((if (month) < (0_i64) {
+            (month) + (12_i64)
+        } else {
+            month
+        }) + (1_i64)) as u8;
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_chrono_year {
+    value_: i16,
+}
+impl std_chrono_year {
+    pub unsafe fn constructor_2(this: *mut Self, mut value: i32) {
+        (&raw mut (*this).value_).write(value as i16);
+    }
+    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_ptr() as *const std_chrono_year;
+        return (*this).value_ as i32;
+    }
+    pub unsafe fn ok(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_ptr() as *const std_chrono_year;
+        return ((*this).value_ as i32) != (-32768_i32);
+    }
+    pub unsafe fn operator_pos(this: LvalueRef<Const<Self>>) -> std_chrono_year {
+        let this = this.as_ptr() as *const std_chrono_year;
+        return *this;
+    }
+    pub unsafe fn operator_neg(this: LvalueRef<Const<Self>>) -> std_chrono_year {
+        let this = this.as_ptr() as *const std_chrono_year;
+        return {
+            let mut __v: std_chrono_year = ZeroInitialization::zero_init();
+            std_chrono_year::constructor_2(&raw mut __v, -((*this).value_ as i32));
+            __v
+        };
+    }
+    pub unsafe fn is_leap(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_ptr() as *const std_chrono_year;
+        return ((((*this).value_ as i32) % (4)) == (0))
+            && (((((*this).value_ as i32) % (100)) != (0))
+                || ((((*this).value_ as i32) % (400)) == (0)));
+    }
+    pub unsafe fn min() -> std_chrono_year {
+        return {
+            let mut __v: std_chrono_year = ZeroInitialization::zero_init();
+            std_chrono_year::constructor_2(&raw mut __v, -32767_i32);
+            __v
+        };
+    }
+    pub unsafe fn max() -> std_chrono_year {
+        return {
+            let mut __v: std_chrono_year = ZeroInitialization::zero_init();
+            std_chrono_year::constructor_2(&raw mut __v, 32767);
+            __v
+        };
+    }
+    pub unsafe fn operator_inc_10(this: LvalueRef<Self>) -> LvalueRef<std_chrono_year> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_year;
+        return LvalueRef::bind({
+            temporary!(__tmp_138: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_137: std_chrono_duration_long__std_ratio_31556952__1__ = ZeroInitialization::zero_init());
+            &mut (*(({
+                temporary!(
+                    __tmp_137,
+                    std_chrono_duration_long__std_ratio_31556952__1__::constructor_3_1(
+                        &raw mut __tmp_137,
+                        LvalueRef::bind(temporary!(__tmp_138 = 1))
+                    )
+                );
+                std_chrono_year::operator_add_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_137),
+                )
+            })
+            .as_ptr() as *mut std_chrono_year))
+        });
+    }
+    pub unsafe fn operator_dec_11(this: LvalueRef<Self>) -> LvalueRef<std_chrono_year> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_year;
+        return LvalueRef::bind({
+            temporary!(__tmp_140: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_139: std_chrono_duration_long__std_ratio_31556952__1__ = ZeroInitialization::zero_init());
+            &mut (*(({
+                temporary!(
+                    __tmp_139,
+                    std_chrono_duration_long__std_ratio_31556952__1__::constructor_3_1(
+                        &raw mut __tmp_139,
+                        LvalueRef::bind(temporary!(__tmp_140 = 1))
+                    )
+                );
+                std_chrono_year::operator_sub_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_139),
+                )
+            })
+            .as_ptr() as *mut std_chrono_year))
+        });
+    }
+    pub unsafe fn operator_post_inc_12(this: LvalueRef<Self>, mut _a0: i32) -> std_chrono_year {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_year;
+        let mut old: std_chrono_year = *this;
+        {
+            temporary!(__tmp_142: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_141: std_chrono_duration_long__std_ratio_31556952__1__ = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_141,
+                    std_chrono_duration_long__std_ratio_31556952__1__::constructor_3_1(
+                        &raw mut __tmp_141,
+                        LvalueRef::bind(temporary!(__tmp_142 = 1))
+                    )
+                );
+                std_chrono_year::operator_add_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_141),
+                )
+            }
+        };
+        return old;
+    }
+    pub unsafe fn operator_post_dec_13(this: LvalueRef<Self>, mut _a0: i32) -> std_chrono_year {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_year;
+        let mut old: std_chrono_year = *this;
+        {
+            temporary!(__tmp_144: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_143: std_chrono_duration_long__std_ratio_31556952__1__ = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_143,
+                    std_chrono_duration_long__std_ratio_31556952__1__::constructor_3_1(
+                        &raw mut __tmp_143,
+                        LvalueRef::bind(temporary!(__tmp_144 = 1))
+                    )
+                );
+                std_chrono_year::operator_sub_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_143),
+                )
+            }
+        };
+        return old;
+    }
+    pub unsafe fn operator_add_assign(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+    ) -> LvalueRef<std_chrono_year> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_year;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+        (*this).value_ = (((*this).value_ as i64)
+            + (std_chrono_duration_long__std_ratio_31556952__1__::count(LvalueRef::bind(
+                &raw const (*n),
+            )))) as i16;
+        return LvalueRef::bind(&mut (*this));
+    }
+    pub unsafe fn operator_sub_assign(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+    ) -> LvalueRef<std_chrono_year> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_year;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+        (*this).value_ = (((*this).value_ as i64)
+            - (std_chrono_duration_long__std_ratio_31556952__1__::count(LvalueRef::bind(
+                &raw const (*n),
+            )))) as i16;
+        return LvalueRef::bind(&mut (*this));
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_chrono_year>>,
+    ) -> bool {
+        let this = this.as_ptr() as *const std_chrono_year;
+        let other = other.as_ptr() as *const std_chrono_year;
+        return ((*this).value_ as i32) == ((*other).value_ as i32);
+    }
+    pub unsafe fn operator_cmp(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_chrono_year>>,
+    ) -> libcc2rs::StrongOrdering {
+        let this = this.as_ptr() as *const std_chrono_year;
+        let other = other.as_ptr() as *const std_chrono_year;
+        return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &((*this).value_ as i32),
+            &((*other).value_ as i32),
+        ));
+    }
+}
+pub unsafe fn operator_add_120(
+    a: LvalueRef<Const<std_chrono_year>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+) -> std_chrono_year {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_year;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+    return {
+        let mut __v: std_chrono_year = ZeroInitialization::zero_init();
+        std_chrono_year::constructor_2(
+            &raw mut __v,
+            ((std_chrono_year::to_i32(LvalueRef::bind(&raw const (*a))) as i64)
+                + (std_chrono_duration_long__std_ratio_31556952__1__::count(LvalueRef::bind(
+                    &raw const (*n),
+                )))) as i32,
+        );
+        __v
+    };
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_chrono_weekday {
+    value_: u8,
+}
+impl std_chrono_weekday {
+    pub unsafe fn constructor_2(this: *mut Self, mut value: u32) {
+        (&raw mut (*this).value_).write(if (value) == (7_u32) { 0_u32 } else { value } as u8);
+    }
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        date: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >>,
+    ) {
+        let date =  date.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
+        (&raw mut (*this).value_).write({ temporary!(__tmp_145: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());std_chrono_weekday::__of ( std_chrono_duration_long__std_ratio_86400__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_145 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * date ) ) , ) ) ) ) ) , ) , ) } );
+    }
+    pub unsafe fn constructor_4(
+        this: *mut Self,
+        date: LvalueRef<Const<std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___ >>,
+    ) {
+        let date =  date.as_ptr() as *const std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___  ;
+        (&raw mut (*this).value_).write({ temporary!(__tmp_146: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());std_chrono_weekday::__of ( std_chrono_duration_long__std_ratio_86400__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_146 = std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * date ) ) , ) ) ) ) ) , ) , ) } );
+    }
+    pub unsafe fn ok(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_ptr() as *const std_chrono_weekday;
+        return ((*this).value_ as i32) <= (6);
+    }
+    pub unsafe fn c_encoding(this: LvalueRef<Const<Self>>) -> u32 {
+        let this = this.as_ptr() as *const std_chrono_weekday;
+        return (*this).value_ as u32;
+    }
+    pub unsafe fn iso_encoding(this: LvalueRef<Const<Self>>) -> u32 {
+        let this = this.as_ptr() as *const std_chrono_weekday;
+        return if ((*this).value_ as i32) == (0) {
+            7
+        } else {
+            (*this).value_ as i32
+        } as u32;
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_chrono_weekday>>,
+    ) -> bool {
+        let this = this.as_ptr() as *const std_chrono_weekday;
+        let other = other.as_ptr() as *const std_chrono_weekday;
+        return ((*this).value_ as i32) == ((*other).value_ as i32);
+    }
+    pub unsafe fn operator_inc_9(this: LvalueRef<Self>) -> LvalueRef<std_chrono_weekday> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_weekday;
+        return LvalueRef::bind({
+            temporary!(__tmp_148: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_147: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            &mut (*(({
+                temporary!(
+                    __tmp_147,
+                    std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
+                        &raw mut __tmp_147,
+                        LvalueRef::bind(temporary!(__tmp_148 = 1))
+                    )
+                );
+                std_chrono_weekday::operator_add_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_147),
+                )
+            })
+            .as_ptr() as *mut std_chrono_weekday))
+        });
+    }
+    pub unsafe fn operator_dec_10(this: LvalueRef<Self>) -> LvalueRef<std_chrono_weekday> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_weekday;
+        return LvalueRef::bind({
+            temporary!(__tmp_150: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_149: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            &mut (*(({
+                temporary!(
+                    __tmp_149,
+                    std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
+                        &raw mut __tmp_149,
+                        LvalueRef::bind(temporary!(__tmp_150 = 1))
+                    )
+                );
+                std_chrono_weekday::operator_sub_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_149),
+                )
+            })
+            .as_ptr() as *mut std_chrono_weekday))
+        });
+    }
+    pub unsafe fn operator_post_inc_11(this: LvalueRef<Self>, mut _a0: i32) -> std_chrono_weekday {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_weekday;
+        let mut old: std_chrono_weekday = *this;
+        {
+            temporary!(__tmp_152: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_151: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_151,
+                    std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
+                        &raw mut __tmp_151,
+                        LvalueRef::bind(temporary!(__tmp_152 = 1))
+                    )
+                );
+                std_chrono_weekday::operator_add_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_151),
+                )
+            }
+        };
+        return old;
+    }
+    pub unsafe fn operator_post_dec_12(this: LvalueRef<Self>, mut _a0: i32) -> std_chrono_weekday {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_weekday;
+        let mut old: std_chrono_weekday = *this;
+        {
+            temporary!(__tmp_154: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_153: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_153,
+                    std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
+                        &raw mut __tmp_153,
+                        LvalueRef::bind(temporary!(__tmp_154 = 1))
+                    )
+                );
+                std_chrono_weekday::operator_sub_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_153),
+                )
+            }
+        };
+        return old;
+    }
+    pub unsafe fn operator_add_assign(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+    ) -> LvalueRef<std_chrono_weekday> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_weekday;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
+        (*this).value_ = std_chrono_weekday::__of(
+            (((*this).value_ as i64) - (4_i64))
+                + ((std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(
+                    &raw const (*n),
+                ))) % (7_i64)),
+        );
+        return LvalueRef::bind(&mut (*this));
+    }
+    pub unsafe fn operator_sub_assign(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_86400__1__>>,
+    ) -> LvalueRef<std_chrono_weekday> {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_chrono_weekday;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_86400__1__;
+        return LvalueRef::bind({
+            temporary!(__tmp_156: i64 = ZeroInitialization::zero_init());
+            temporary!(__tmp_155: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            &mut (*(({
+                temporary!(
+                    __tmp_155,
+                    std_chrono_duration_long__std_ratio_86400__1__::constructor_3_2(
+                        &raw mut __tmp_155,
+                        LvalueRef::bind(temporary!(
+                            __tmp_156 = -((std_chrono_duration_long__std_ratio_86400__1__::count(
+                                LvalueRef::bind(&raw const (*n)),
+                            )) % (7_i64))
+                        ))
+                    )
+                );
+                std_chrono_weekday::operator_add_assign(
+                    LvalueRef::bind(&raw mut (*this)),
+                    LvalueRef::bind(&mut __tmp_155),
+                )
+            })
+            .as_ptr() as *mut std_chrono_weekday))
+        });
+    }
+    unsafe fn __of(mut n: i64) -> u8 {
+        let day: i64 = ((n) + (4_i64)) % (7_i64);
+        return if (day) < (0_i64) {
+            (day) + (7_i64)
+        } else {
+            day
+        } as u8;
+    }
+}
+pub unsafe fn operator_sub_121(
+    a: LvalueRef<Const<std_chrono_weekday>>,
+    b: LvalueRef<Const<std_chrono_weekday>>,
+) -> std_chrono_duration_long__std_ratio_86400__1__ {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_weekday;
+    let b = b.as_ptr() as *const std_chrono_weekday;
+    return {
+        temporary!(__tmp_157: u32 = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_duration_long__std_ratio_86400__1__ =
+                ZeroInitialization::zero_init();
+            std_chrono_duration_long__std_ratio_86400__1__::constructor_3_3(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_157 =
+                        (((std_chrono_weekday::c_encoding(LvalueRef::bind(&raw const (*a)),))
+                            .wrapping_add(7_u32))
+                        .wrapping_sub(std_chrono_weekday::c_encoding(LvalueRef::bind(
+                            &raw const (*b)
+                        ),)))
+                        .wrapping_rem(7_u32)
+                )),
+            );
+            __v
+        }
+    };
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_chrono_weekday_indexed {
+    weekday_: std_chrono_weekday,
+    index_: u8,
+}
+impl std_chrono_weekday_indexed {
+    pub unsafe fn constructor_2(
+        this: *mut Self,
+        day: LvalueRef<Const<std_chrono_weekday>>,
+        mut index: u32,
+    ) {
+        let day = day.as_ptr() as *const std_chrono_weekday;
+        (&raw mut (*this).weekday_).write(*day);
+        (&raw mut (*this).index_).write(index as u8);
+    }
+    pub unsafe fn weekday(this: LvalueRef<Const<Self>>) -> std_chrono_weekday {
+        let this = this.as_ptr() as *const std_chrono_weekday_indexed;
+        return (*this).weekday_;
+    }
+    pub unsafe fn index(this: LvalueRef<Const<Self>>) -> u32 {
+        let this = this.as_ptr() as *const std_chrono_weekday_indexed;
+        return (*this).index_ as u32;
+    }
+    pub unsafe fn ok(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_ptr() as *const std_chrono_weekday_indexed;
+        return (std_chrono_weekday::ok(LvalueRef::bind(&raw const (*this).weekday_)))
+            && (((*this).index_ as i32) >= (1))
+            && (((*this).index_ as i32) <= (5));
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        _a0: LvalueRef<Const<std_chrono_weekday_indexed>>,
+    ) -> bool {
+        let this = this.as_ptr() as *const std_chrono_weekday_indexed;
+        let _a0 = _a0.as_ptr() as *const std_chrono_weekday_indexed;
+        return ({
+            let _other: *const std_chrono_weekday = &(*_a0).weekday_;
+            std_chrono_weekday::operator_eq(
+                LvalueRef::bind(&raw const (*this).weekday_),
+                LvalueRef::bind(_other),
+            )
+        }) && (((*this).index_ as i32) == ((*_a0).index_ as i32));
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_chrono_weekday_last {
+    weekday_: std_chrono_weekday,
+}
+impl std_chrono_weekday_last {
+    pub unsafe fn constructor_1(this: *mut Self, day: LvalueRef<Const<std_chrono_weekday>>) {
+        let day = day.as_ptr() as *const std_chrono_weekday;
+        (&raw mut (*this).weekday_).write(*day);
+    }
+    pub unsafe fn weekday(this: LvalueRef<Const<Self>>) -> std_chrono_weekday {
+        let this = this.as_ptr() as *const std_chrono_weekday_last;
+        return (*this).weekday_;
+    }
+    pub unsafe fn ok(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_ptr() as *const std_chrono_weekday_last;
+        return std_chrono_weekday::ok(LvalueRef::bind(&raw const (*this).weekday_));
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        _a0: LvalueRef<Const<std_chrono_weekday_last>>,
+    ) -> bool {
+        let this = this.as_ptr() as *const std_chrono_weekday_last;
+        let _a0 = _a0.as_ptr() as *const std_chrono_weekday_last;
+        return {
+            let _other: *const std_chrono_weekday = &(*_a0).weekday_;
+            std_chrono_weekday::operator_eq(
+                LvalueRef::bind(&raw const (*this).weekday_),
+                LvalueRef::bind(_other),
+            )
+        };
+    }
+}
+impl std_chrono_weekday {
+    pub unsafe fn operator_index_15(
+        this: LvalueRef<Const<Self>>,
+        mut index: u32,
+    ) -> std_chrono_weekday_indexed {
+        let this = this.as_ptr() as *const std_chrono_weekday;
+        return {
+            let mut __v: std_chrono_weekday_indexed = ZeroInitialization::zero_init();
+            std_chrono_weekday_indexed::constructor_2(
+                &raw mut __v,
+                LvalueRef::bind(&(*this)),
+                index,
+            );
+            __v
+        };
+    }
+}
+impl std_chrono_weekday {
+    pub unsafe fn operator_index_16(
+        this: LvalueRef<Const<Self>>,
+        mut _a0: std_chrono_last_spec,
+    ) -> std_chrono_weekday_last {
+        let this = this.as_ptr() as *const std_chrono_weekday;
+        return {
+            let mut __v: std_chrono_weekday_last = ZeroInitialization::zero_init();
+            std_chrono_weekday_last::constructor_1(&raw mut __v, LvalueRef::bind(&(*this)));
+            __v
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_chrono_month_day_last {
+    month_: std_chrono_month,
+}
+impl std_chrono_month_day_last {
+    pub unsafe fn constructor_1(this: *mut Self, m: LvalueRef<Const<std_chrono_month>>) {
+        let m = m.as_ptr() as *const std_chrono_month;
+        (&raw mut (*this).month_).write(*m);
+    }
+    pub unsafe fn month(this: LvalueRef<Const<Self>>) -> std_chrono_month {
+        let this = this.as_ptr() as *const std_chrono_month_day_last;
+        return (*this).month_;
+    }
+    pub unsafe fn ok(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_ptr() as *const std_chrono_month_day_last;
+        return std_chrono_month::ok(LvalueRef::bind(&raw const (*this).month_));
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        _a0: LvalueRef<Const<std_chrono_month_day_last>>,
+    ) -> bool {
+        let this = this.as_ptr() as *const std_chrono_month_day_last;
+        let _a0 = _a0.as_ptr() as *const std_chrono_month_day_last;
+        return {
+            let _other: *const std_chrono_month = &(*_a0).month_;
+            std_chrono_month::operator_eq(
+                LvalueRef::bind(&raw const (*this).month_),
+                LvalueRef::bind(_other),
+            )
+        };
+    }
+    pub unsafe fn operator_cmp(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_chrono_month_day_last>>,
+    ) -> libcc2rs::StrongOrdering {
+        let this = this.as_ptr() as *const std_chrono_month_day_last;
+        let other = other.as_ptr() as *const std_chrono_month_day_last;
+        return {
+            let _other: *const std_chrono_month = &(*other).month_;
+            std_chrono_month::operator_cmp(
+                LvalueRef::bind(&raw const (*this).month_),
+                LvalueRef::bind(_other),
+            )
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_chrono_year_month {
+    year_: std_chrono_year,
+    month_: std_chrono_month,
+}
+impl std_chrono_year_month {
+    pub unsafe fn constructor_2(
+        this: *mut Self,
+        y: LvalueRef<Const<std_chrono_year>>,
+        m: LvalueRef<Const<std_chrono_month>>,
+    ) {
+        let y = y.as_ptr() as *const std_chrono_year;
+        let m = m.as_ptr() as *const std_chrono_month;
+        (&raw mut (*this).year_).write(*y);
+        (&raw mut (*this).month_).write(*m);
+    }
+    pub unsafe fn year(this: LvalueRef<Const<Self>>) -> std_chrono_year {
+        let this = this.as_ptr() as *const std_chrono_year_month;
+        return (*this).year_;
+    }
+    pub unsafe fn month(this: LvalueRef<Const<Self>>) -> std_chrono_month {
+        let this = this.as_ptr() as *const std_chrono_year_month;
+        return (*this).month_;
+    }
+    pub unsafe fn ok(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_ptr() as *const std_chrono_year_month;
+        return (std_chrono_year::ok(LvalueRef::bind(&raw const (*this).year_)))
+            && (std_chrono_month::ok(LvalueRef::bind(&raw const (*this).month_)));
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        _a0: LvalueRef<Const<std_chrono_year_month>>,
+    ) -> bool {
+        let this = this.as_ptr() as *const std_chrono_year_month;
+        let _a0 = _a0.as_ptr() as *const std_chrono_year_month;
+        return ({
+            let _other: *const std_chrono_year = &(*_a0).year_;
+            std_chrono_year::operator_eq(
+                LvalueRef::bind(&raw const (*this).year_),
+                LvalueRef::bind(_other),
+            )
+        }) && ({
+            let _other: *const std_chrono_month = &(*_a0).month_;
+            std_chrono_month::operator_eq(
+                LvalueRef::bind(&raw const (*this).month_),
+                LvalueRef::bind(_other),
+            )
+        });
+    }
+    pub unsafe fn operator_cmp(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_chrono_year_month>>,
+    ) -> libcc2rs::StrongOrdering {
+        let this = this.as_ptr() as *const std_chrono_year_month;
+        let other = other.as_ptr() as *const std_chrono_year_month;
+        return if !({
+            let _other: *const std_chrono_year = &(*other).year_;
+            std_chrono_year::operator_eq(
+                LvalueRef::bind(&raw const (*this).year_),
+                LvalueRef::bind(_other),
+            )
+        }) {
+            {
+                let _other: *const std_chrono_year = &(*other).year_;
+                std_chrono_year::operator_cmp(
+                    LvalueRef::bind(&raw const (*this).year_),
+                    LvalueRef::bind(_other),
+                )
+            }
+        } else {
+            {
+                let _other: *const std_chrono_month = &(*other).month_;
+                std_chrono_month::operator_cmp(
+                    LvalueRef::bind(&raw const (*this).month_),
+                    LvalueRef::bind(_other),
+                )
+            }
+        };
+    }
+}
+pub unsafe fn operator_add_122(
+    a: LvalueRef<Const<std_chrono_year_month>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+) -> std_chrono_year_month {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_year_month;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+    let m: i64 = {
+        temporary!(__tmp_158: std_chrono_month = ZeroInitialization::zero_init());
+        ((std_chrono_month::to_u32(LvalueRef::bind(
+            &(*(temporary!(
+                __tmp_158 = std_chrono_year_month::month(LvalueRef::bind(&raw const (*a)),)
+            ))),
+        )) as i64)
+            - (1_i64))
+            + (std_chrono_duration_long__std_ratio_2629746__1__::count(LvalueRef::bind(
+                &raw const (*n),
+            )))
+    };
+    let y: i64 = if (m) >= (0_i64) {
+        (m) / (12_i64)
+    } else {
+        -(((11_i64) - (m)) / (12_i64))
+    };
+    return {
+        temporary!(__tmp_160: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_159: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_161: std_chrono_month = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_year_month = ZeroInitialization::zero_init();
+            std_chrono_year_month::constructor_2(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_159,
+                    std_chrono_year::constructor_2(
+                        &raw mut __tmp_159,
+                        ((std_chrono_year::to_i32(LvalueRef::bind(
+                            &(*(temporary!(
+                                __tmp_160 =
+                                    std_chrono_year_month::year(LvalueRef::bind(&raw const (*a)),)
+                            )))
+                        ),) as i64)
+                            + (y)) as i32
+                    )
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_161,
+                    std_chrono_month::constructor_2(
+                        &raw mut __tmp_161,
+                        (((m) - ((y) * (12_i64))) + (1_i64)) as u32
+                    )
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_add_123(
+    a: LvalueRef<Const<std_chrono_year_month>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+) -> std_chrono_year_month {
+    let a = a.as_ptr() as *const std_chrono_year_month;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+    return {
+        temporary!(__tmp_163: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_162: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_164: std_chrono_month = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_year_month = ZeroInitialization::zero_init();
+            std_chrono_year_month::constructor_2(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_162 = {
+                        temporary!(
+                            __tmp_163 =
+                                std_chrono_year_month::year(LvalueRef::bind(&raw const (*a)),)
+                        );
+                        operator_add_120(LvalueRef::bind(&mut __tmp_163), LvalueRef::bind(n))
+                    }
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_164 = std_chrono_year_month::month(LvalueRef::bind(&raw const (*a)),)
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_sub_124(
+    a: LvalueRef<Const<std_chrono_year_month>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+) -> std_chrono_year_month {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_year_month;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+    return {
+        temporary!(__tmp_166: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_165: std_chrono_duration_long__std_ratio_2629746__1__ = ZeroInitialization::zero_init());
+        {
+            let _a: *const std_chrono_year_month = a;
+            temporary!(
+                __tmp_165,
+                std_chrono_duration_long__std_ratio_2629746__1__::constructor_3_2(
+                    &raw mut __tmp_165,
+                    LvalueRef::bind(temporary!(
+                        __tmp_166 = -std_chrono_duration_long__std_ratio_2629746__1__::count(
+                            LvalueRef::bind(&raw const (*n)),
+                        )
+                    ))
+                )
+            );
+            operator_add_122(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_165))
+        }
+    };
+}
+pub unsafe fn operator_sub_125(
+    a: LvalueRef<Const<std_chrono_year_month>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+) -> std_chrono_year_month {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_year_month;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+    return {
+        temporary!(__tmp_168: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_167: std_chrono_duration_long__std_ratio_31556952__1__ = ZeroInitialization::zero_init());
+        {
+            let _a: *const std_chrono_year_month = a;
+            temporary!(
+                __tmp_167,
+                std_chrono_duration_long__std_ratio_31556952__1__::constructor_3_2(
+                    &raw mut __tmp_167,
+                    LvalueRef::bind(temporary!(
+                        __tmp_168 = -std_chrono_duration_long__std_ratio_31556952__1__::count(
+                            LvalueRef::bind(&raw const (*n)),
+                        )
+                    ))
+                )
+            );
+            operator_add_123(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_167))
+        }
+    };
+}
+impl std_chrono_year_month {
+    pub unsafe fn operator_add_assign_6(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+    ) -> LvalueRef<std_chrono_year_month> {
+        let this = this.as_ptr() as *mut std_chrono_year_month;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month = &(*this);
+            operator_add_122(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month {
+    pub unsafe fn operator_sub_assign_7(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+    ) -> LvalueRef<std_chrono_year_month> {
+        let this = this.as_ptr() as *mut std_chrono_year_month;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month = &(*this);
+            operator_sub_124(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month {
+    pub unsafe fn operator_add_assign_8(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+    ) -> LvalueRef<std_chrono_year_month> {
+        let this = this.as_ptr() as *mut std_chrono_year_month;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month = &(*this);
+            operator_add_123(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month {
+    pub unsafe fn operator_sub_assign_9(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+    ) -> LvalueRef<std_chrono_year_month> {
+        let this = this.as_ptr() as *mut std_chrono_year_month;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month = &(*this);
+            operator_sub_125(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_chrono_year_month_day {
+    year_: std_chrono_year,
+    month_: std_chrono_month,
+    day_: std_chrono_day,
+}
+impl std_chrono_year_month_day {
+    pub unsafe fn constructor_2(
+        this: *mut Self,
+        y: LvalueRef<Const<std_chrono_year>>,
+        m: LvalueRef<Const<std_chrono_month>>,
+        d: LvalueRef<Const<std_chrono_day>>,
+    ) {
+        let y = y.as_ptr() as *const std_chrono_year;
+        let m = m.as_ptr() as *const std_chrono_month;
+        let d = d.as_ptr() as *const std_chrono_day;
+        (&raw mut (*this).year_).write(*y);
+        (&raw mut (*this).month_).write(*m);
+        (&raw mut (*this).day_).write(*d);
+    }
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        date: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >>,
+    ) {
+        let date =  date.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
+        this.write ( { temporary!(__tmp_170: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());temporary!(__tmp_169: std_chrono_year_month_day = ZeroInitialization::zero_init());  * (temporary!(__tmp_169 = std_chrono_year_month_day::__of ( std_chrono_duration_long__std_ratio_86400__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_170 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * date ) ) , ) ) ) ) ) , ) , ) ) )   } ) ;
+    }
+    pub unsafe fn constructor_4(
+        this: *mut Self,
+        date: LvalueRef<Const<std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___ >>,
+    ) {
+        let date =  date.as_ptr() as *const std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___  ;
+        this.write ( { temporary!(__tmp_172: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());temporary!(__tmp_171: std_chrono_year_month_day = ZeroInitialization::zero_init());  * (temporary!(__tmp_171 = std_chrono_year_month_day::__of ( std_chrono_duration_long__std_ratio_86400__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_172 = std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * date ) ) , ) ) ) ) ) , ) , ) ) )   } ) ;
+    }
+    pub unsafe fn constructor_5(
+        this: *mut Self,
+        date: LvalueRef<Const<std_chrono_year_month_day_last>>,
+    ) {
+        let date = date.as_ptr() as *const std_chrono_year_month_day_last;
+        (&raw mut (*this).year_).write(std_chrono_year_month_day_last::year(LvalueRef::bind(
+            &raw const (*date),
+        )));
+        (&raw mut (*this).month_).write(std_chrono_year_month_day_last::month(LvalueRef::bind(
+            &raw const (*date),
+        )));
+        (&raw mut (*this).day_).write(std_chrono_year_month_day_last::day(LvalueRef::bind(
+            &raw const (*date),
+        )));
+    }
+    pub unsafe fn year(this: LvalueRef<Const<Self>>) -> std_chrono_year {
+        let this = this.as_ptr() as *const std_chrono_year_month_day;
+        return (*this).year_;
+    }
+    pub unsafe fn month(this: LvalueRef<Const<Self>>) -> std_chrono_month {
+        let this = this.as_ptr() as *const std_chrono_year_month_day;
+        return (*this).month_;
+    }
+    pub unsafe fn day(this: LvalueRef<Const<Self>>) -> std_chrono_day {
+        let this = this.as_ptr() as *const std_chrono_year_month_day;
+        return (*this).day_;
+    }
+    pub unsafe fn ok(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_ptr() as *const std_chrono_year_month_day;
+        return (std_chrono_year::ok(LvalueRef::bind(&raw const (*this).year_)))
+            && (std_chrono_month::ok(LvalueRef::bind(&raw const (*this).month_)))
+            && (std_chrono_day::ok(LvalueRef::bind(&raw const (*this).day_)))
+            && ((std_chrono_day::to_u32(LvalueRef::bind(&raw const (*this).day_)))
+                <= ({
+                    let _y: *const std_chrono_year = &(*this).year_;
+                    let _m: *const std_chrono_month = &(*this).month_;
+                    std_chrono_year_month_day::__last(LvalueRef::bind(_y), LvalueRef::bind(_m))
+                }));
+    }    pub unsafe fn to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( this: LvalueRef<Const<Self>> , ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___{
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *const std_chrono_year_month_day;
+        let m: i64 = std_chrono_month::to_u32(LvalueRef::bind(&raw const (*this).month_)) as i64;
+        let y: i64 = (std_chrono_year::to_i32(LvalueRef::bind(&raw const (*this).year_)) as i64)
+            - ((if (m) <= (2_i64) { 1 } else { 0 }) as i64);
+        let era: i64 = (if (y) >= (0_i64) { y } else { (y) - (399_i64) }) / (400_i64);
+        let of_era: i64 = (y) - ((era) * (400_i64));
+        let of_year: i64 = (((((153_i64)
+            * (if (m) > (2_i64) {
+                (m) - (3_i64)
+            } else {
+                (m) + (9_i64)
+            }))
+            + (2_i64))
+            / (5_i64))
+            + (std_chrono_day::to_u32(LvalueRef::bind(&raw const (*this).day_)) as i64))
+            - (1_i64);
+        let n: i64 =
+            ((((of_era) * (365_i64)) + ((of_era) / (4_i64))) - ((of_era) / (100_i64))) + (of_year);
+        return {
+            temporary!(__tmp_174: i64 = ZeroInitialization::zero_init());
+            temporary!(__tmp_173: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            {
+                let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  = ZeroInitialization::zero_init();
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_173, std_chrono_duration_long__std_ratio_86400__1__::constructor_3_2(&raw mut __tmp_173, LvalueRef::bind(temporary!(__tmp_174 =   (   (   ( era ) * ( 146097_i64 )   ) + ( n )   ) - ( 719468_i64 )   ) )) ) )) ;
+                __v
+            }
+        };
+    }
+    pub unsafe fn to_std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1____15(
+        this: LvalueRef<Const<Self>>,
+    ) -> std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___
+    {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *const std_chrono_year_month_day;
+        return {
+            temporary!(__tmp_176: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+            temporary!(__tmp_175: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            {
+                let mut __v: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___  = ZeroInitialization::zero_init();
+                std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_175 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(& ( * (temporary!(__tmp_176 = std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(&raw const ( * this ) ) , ) ) ) ) ) , ) ) )) ;
+                __v
+            }
+        };
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        _a0: LvalueRef<Const<std_chrono_year_month_day>>,
+    ) -> bool {
+        let this = this.as_ptr() as *const std_chrono_year_month_day;
+        let _a0 = _a0.as_ptr() as *const std_chrono_year_month_day;
+        return ({
+            let _other: *const std_chrono_year = &(*_a0).year_;
+            std_chrono_year::operator_eq(
+                LvalueRef::bind(&raw const (*this).year_),
+                LvalueRef::bind(_other),
+            )
+        }) && (({
+            let _other: *const std_chrono_month = &(*_a0).month_;
+            std_chrono_month::operator_eq(
+                LvalueRef::bind(&raw const (*this).month_),
+                LvalueRef::bind(_other),
+            )
+        }) && ({
+            let _other: *const std_chrono_day = &(*_a0).day_;
+            std_chrono_day::operator_eq(
+                LvalueRef::bind(&raw const (*this).day_),
+                LvalueRef::bind(_other),
+            )
+        }));
+    }
+    pub unsafe fn operator_cmp(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_chrono_year_month_day>>,
+    ) -> libcc2rs::StrongOrdering {
+        let this = this.as_ptr() as *const std_chrono_year_month_day;
+        let other = other.as_ptr() as *const std_chrono_year_month_day;
+        if !({
+            let _other: *const std_chrono_year = &(*other).year_;
+            std_chrono_year::operator_eq(
+                LvalueRef::bind(&raw const (*this).year_),
+                LvalueRef::bind(_other),
+            )
+        }) {
+            return {
+                let _other: *const std_chrono_year = &(*other).year_;
+                std_chrono_year::operator_cmp(
+                    LvalueRef::bind(&raw const (*this).year_),
+                    LvalueRef::bind(_other),
+                )
+            };
+        }
+        if !({
+            let _other: *const std_chrono_month = &(*other).month_;
+            std_chrono_month::operator_eq(
+                LvalueRef::bind(&raw const (*this).month_),
+                LvalueRef::bind(_other),
+            )
+        }) {
+            return {
+                let _other: *const std_chrono_month = &(*other).month_;
+                std_chrono_month::operator_cmp(
+                    LvalueRef::bind(&raw const (*this).month_),
+                    LvalueRef::bind(_other),
+                )
+            };
+        }
+        return {
+            let _other: *const std_chrono_day = &(*other).day_;
+            std_chrono_day::operator_cmp(
+                LvalueRef::bind(&raw const (*this).day_),
+                LvalueRef::bind(_other),
+            )
+        };
+    }
+    pub unsafe fn __last(
+        y: LvalueRef<Const<std_chrono_year>>,
+        m: LvalueRef<Const<std_chrono_month>>,
+    ) -> u32 {
+        let y = y.as_ptr() as *const std_chrono_year;
+        let m = m.as_ptr() as *const std_chrono_month;
+        let n: u32 = std_chrono_month::to_u32(LvalueRef::bind(&raw const (*m)));
+        if (n) == (2_u32) {
+            return if std_chrono_year::is_leap(LvalueRef::bind(&raw const (*y))) {
+                29
+            } else {
+                28
+            } as u32;
+        }
+        return if ((n) == (4_u32)) || ((n) == (6_u32)) || ((n) == (9_u32)) || ((n) == (11_u32)) {
+            30
+        } else {
+            31
+        } as u32;
+    }
+    unsafe fn __of(mut n: i64) -> std_chrono_year_month_day {
+        n += 719468_i64;
+        let era: i64 = (if (n) >= (0_i64) {
+            n
+        } else {
+            (n) - (146096_i64)
+        }) / (146097_i64);
+        let of_era: i64 = (n) - ((era) * (146097_i64));
+        let y: i64 = ((((of_era) - ((of_era) / (1460_i64))) + ((of_era) / (36524_i64)))
+            - ((of_era) / (146096_i64)))
+            / (365_i64);
+        let of_year: i64 = (of_era) - ((((365_i64) * (y)) + ((y) / (4_i64))) - ((y) / (100_i64)));
+        let m: i64 = (((5_i64) * (of_year)) + (2_i64)) / (153_i64);
+        let d: i64 = ((of_year) - ((((153_i64) * (m)) + (2_i64)) / (5_i64))) + (1_i64);
+        return {
+            temporary!(__tmp_177: std_chrono_year = ZeroInitialization::zero_init());
+            temporary!(__tmp_178: std_chrono_month = ZeroInitialization::zero_init());
+            temporary!(__tmp_179: std_chrono_day = ZeroInitialization::zero_init());
+            {
+                let mut __v: std_chrono_year_month_day = ZeroInitialization::zero_init();
+                std_chrono_year_month_day::constructor_2(
+                    &raw mut __v,
+                    LvalueRef::bind(temporary!(
+                        __tmp_177,
+                        std_chrono_year::constructor_2(
+                            &raw mut __tmp_177,
+                            (((y) + ((era) * (400_i64)))
+                                + ((if (m) >= (10_i64) { 1 } else { 0 }) as i64))
+                                as i32
+                        )
+                    )),
+                    LvalueRef::bind(temporary!(
+                        __tmp_178,
+                        std_chrono_month::constructor_2(
+                            &raw mut __tmp_178,
+                            if (m) < (10_i64) {
+                                (m) + (3_i64)
+                            } else {
+                                (m) - (9_i64)
+                            } as u32
+                        )
+                    )),
+                    LvalueRef::bind(temporary!(
+                        __tmp_179,
+                        std_chrono_day::constructor_2(&raw mut __tmp_179, d as u32)
+                    )),
+                );
+                __v
+            }
+        };
+    }
+}
+pub unsafe fn operator_add_126(
+    a: LvalueRef<Const<std_chrono_year_month_day>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+) -> std_chrono_year_month_day {
+    let a = a.as_ptr() as *const std_chrono_year_month_day;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+    let m: std_chrono_year_month = {
+        temporary!(__tmp_181: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_182: std_chrono_month = ZeroInitialization::zero_init());
+        temporary!(__tmp_180: std_chrono_year_month = ZeroInitialization::zero_init());
+        {
+            temporary!(
+                __tmp_180,
+                std_chrono_year_month::constructor_2(
+                    &raw mut __tmp_180,
+                    LvalueRef::bind(temporary!(
+                        __tmp_181 =
+                            std_chrono_year_month_day::year(LvalueRef::bind(&raw const (*a)),)
+                    )),
+                    LvalueRef::bind(temporary!(
+                        __tmp_182 =
+                            std_chrono_year_month_day::month(LvalueRef::bind(&raw const (*a)),)
+                    ))
+                )
+            );
+            operator_add_122(LvalueRef::bind(&mut __tmp_180), LvalueRef::bind(n))
+        }
+    };
+    return {
+        temporary!(__tmp_183: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_184: std_chrono_month = ZeroInitialization::zero_init());
+        temporary!(__tmp_185: std_chrono_day = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_year_month_day = ZeroInitialization::zero_init();
+            std_chrono_year_month_day::constructor_2(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_183 = std_chrono_year_month::year(LvalueRef::bind(&raw const m),)
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_184 = std_chrono_year_month::month(LvalueRef::bind(&raw const m),)
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_185 = std_chrono_year_month_day::day(LvalueRef::bind(&raw const (*a)),)
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_add_127(
+    a: LvalueRef<Const<std_chrono_year_month_day>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+) -> std_chrono_year_month_day {
+    let a = a.as_ptr() as *const std_chrono_year_month_day;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+    return {
+        temporary!(__tmp_187: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_186: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_188: std_chrono_month = ZeroInitialization::zero_init());
+        temporary!(__tmp_189: std_chrono_day = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_year_month_day = ZeroInitialization::zero_init();
+            std_chrono_year_month_day::constructor_2(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_186 = {
+                        temporary!(
+                            __tmp_187 =
+                                std_chrono_year_month_day::year(LvalueRef::bind(&raw const (*a)),)
+                        );
+                        operator_add_120(LvalueRef::bind(&mut __tmp_187), LvalueRef::bind(n))
+                    }
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_188 = std_chrono_year_month_day::month(LvalueRef::bind(&raw const (*a)),)
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_189 = std_chrono_year_month_day::day(LvalueRef::bind(&raw const (*a)),)
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_sub_128(
+    a: LvalueRef<Const<std_chrono_year_month_day>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+) -> std_chrono_year_month_day {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_year_month_day;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+    return {
+        temporary!(__tmp_191: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_190: std_chrono_duration_long__std_ratio_2629746__1__ = ZeroInitialization::zero_init());
+        {
+            let _a: *const std_chrono_year_month_day = a;
+            temporary!(
+                __tmp_190,
+                std_chrono_duration_long__std_ratio_2629746__1__::constructor_3_2(
+                    &raw mut __tmp_190,
+                    LvalueRef::bind(temporary!(
+                        __tmp_191 = -std_chrono_duration_long__std_ratio_2629746__1__::count(
+                            LvalueRef::bind(&raw const (*n)),
+                        )
+                    ))
+                )
+            );
+            operator_add_126(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_190))
+        }
+    };
+}
+pub unsafe fn operator_sub_129(
+    a: LvalueRef<Const<std_chrono_year_month_day>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+) -> std_chrono_year_month_day {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_year_month_day;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+    return {
+        temporary!(__tmp_193: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_192: std_chrono_duration_long__std_ratio_31556952__1__ = ZeroInitialization::zero_init());
+        {
+            let _a: *const std_chrono_year_month_day = a;
+            temporary!(
+                __tmp_192,
+                std_chrono_duration_long__std_ratio_31556952__1__::constructor_3_2(
+                    &raw mut __tmp_192,
+                    LvalueRef::bind(temporary!(
+                        __tmp_193 = -std_chrono_duration_long__std_ratio_31556952__1__::count(
+                            LvalueRef::bind(&raw const (*n)),
+                        )
+                    ))
+                )
+            );
+            operator_add_127(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_192))
+        }
+    };
+}
+impl std_chrono_year_month_day {
+    pub unsafe fn operator_add_assign_6(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_day> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_day;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_day = &(*this);
+            operator_add_126(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month_day {
+    pub unsafe fn operator_sub_assign_7(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_day> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_day;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_day = &(*this);
+            operator_sub_128(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month_day {
+    pub unsafe fn operator_add_assign_8(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_day> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_day;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_day = &(*this);
+            operator_add_127(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month_day {
+    pub unsafe fn operator_sub_assign_9(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_day> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_day;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_day = &(*this);
+            operator_sub_129(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_chrono_year_month_day_last {
+    year_: std_chrono_year,
+    last_: std_chrono_month_day_last,
+}
+impl std_chrono_year_month_day_last {
+    pub unsafe fn constructor_1(
+        this: *mut Self,
+        y: LvalueRef<Const<std_chrono_year>>,
+        last: LvalueRef<Const<std_chrono_month_day_last>>,
+    ) {
+        let y = y.as_ptr() as *const std_chrono_year;
+        let last = last.as_ptr() as *const std_chrono_month_day_last;
+        (&raw mut (*this).year_).write(*y);
+        (&raw mut (*this).last_).write(*last);
+    }
+    pub unsafe fn year(this: LvalueRef<Const<Self>>) -> std_chrono_year {
+        let this = this.as_ptr() as *const std_chrono_year_month_day_last;
+        return (*this).year_;
+    }
+    pub unsafe fn month(this: LvalueRef<Const<Self>>) -> std_chrono_month {
+        let this = this.as_ptr() as *const std_chrono_year_month_day_last;
+        return std_chrono_month_day_last::month(LvalueRef::bind(&raw const (*this).last_));
+    }
+    pub unsafe fn month_day_last(this: LvalueRef<Const<Self>>) -> std_chrono_month_day_last {
+        let this = this.as_ptr() as *const std_chrono_year_month_day_last;
+        return (*this).last_;
+    }
+    pub unsafe fn day(this: LvalueRef<Const<Self>>) -> std_chrono_day {
+        let this = this.as_ptr() as *const std_chrono_year_month_day_last;
+        return {
+            temporary!(__tmp_194: std_chrono_month = ZeroInitialization::zero_init());
+            {
+                let mut __v: std_chrono_day = ZeroInitialization::zero_init();
+                std_chrono_day::constructor_2(&raw mut __v, {
+                    let _y: *const std_chrono_year = &(*this).year_;
+                    temporary!(
+                        __tmp_194 = std_chrono_month_day_last::month(LvalueRef::bind(
+                            &raw const (*this).last_
+                        ),)
+                    );
+                    std_chrono_year_month_day::__last(
+                        LvalueRef::bind(_y),
+                        LvalueRef::bind(&mut __tmp_194),
+                    )
+                });
+                __v
+            }
+        };
+    }    pub unsafe fn to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____10 ( this: LvalueRef<Const<Self>> , ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___{
+        let this = this.as_ptr() as *const std_chrono_year_month_day_last;
+        return {
+            temporary!(__tmp_196: std_chrono_month = ZeroInitialization::zero_init());
+            temporary!(__tmp_197: std_chrono_day = ZeroInitialization::zero_init());
+            temporary!(__tmp_195: std_chrono_year_month_day = ZeroInitialization::zero_init());
+            std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_195, std_chrono_year_month_day::constructor_2(&raw mut __tmp_195, LvalueRef::bind(& ( * this ) . year_ ), LvalueRef::bind(temporary!(__tmp_196 = std_chrono_month_day_last::month ( LvalueRef::bind(&raw const ( * this ) . last_ ) , ) ) ), LvalueRef::bind(temporary!(__tmp_197 = std_chrono_year_month_day_last::day ( LvalueRef::bind(this ) , ) ) )) ) ) ) ) , )
+        };
+    }
+    pub unsafe fn to_std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1____11(
+        this: LvalueRef<Const<Self>>,
+    ) -> std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___
+    {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *const std_chrono_year_month_day_last;
+        return {
+            temporary!(__tmp_199: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+            temporary!(__tmp_198: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            {
+                let mut __v: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___  = ZeroInitialization::zero_init();
+                std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_198 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(& ( * (temporary!(__tmp_199 = std_chrono_year_month_day_last::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____10 ( LvalueRef::bind(&raw const ( * this ) ) , ) ) ) ) ) , ) ) )) ;
+                __v
+            }
+        };
+    }
+    pub unsafe fn ok(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_ptr() as *const std_chrono_year_month_day_last;
+        return (std_chrono_year::ok(LvalueRef::bind(&raw const (*this).year_)))
+            && (std_chrono_month_day_last::ok(LvalueRef::bind(&raw const (*this).last_)));
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        _a0: LvalueRef<Const<std_chrono_year_month_day_last>>,
+    ) -> bool {
+        let this = this.as_ptr() as *const std_chrono_year_month_day_last;
+        let _a0 = _a0.as_ptr() as *const std_chrono_year_month_day_last;
+        return ({
+            let _other: *const std_chrono_year = &(*_a0).year_;
+            std_chrono_year::operator_eq(
+                LvalueRef::bind(&raw const (*this).year_),
+                LvalueRef::bind(_other),
+            )
+        }) && ({
+            let _arg0: *const std_chrono_month_day_last = &(*_a0).last_;
+            std_chrono_month_day_last::operator_eq(
+                LvalueRef::bind(&raw const (*this).last_),
+                LvalueRef::bind(_arg0),
+            )
+        });
+    }
+    pub unsafe fn operator_cmp(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<std_chrono_year_month_day_last>>,
+    ) -> libcc2rs::StrongOrdering {
+        let this = this.as_ptr() as *const std_chrono_year_month_day_last;
+        let other = other.as_ptr() as *const std_chrono_year_month_day_last;
+        return if !({
+            let _other: *const std_chrono_year = &(*other).year_;
+            std_chrono_year::operator_eq(
+                LvalueRef::bind(&raw const (*this).year_),
+                LvalueRef::bind(_other),
+            )
+        }) {
+            {
+                let _other: *const std_chrono_year = &(*other).year_;
+                std_chrono_year::operator_cmp(
+                    LvalueRef::bind(&raw const (*this).year_),
+                    LvalueRef::bind(_other),
+                )
+            }
+        } else {
+            {
+                let _other: *const std_chrono_month_day_last = &(*other).last_;
+                std_chrono_month_day_last::operator_cmp(
+                    LvalueRef::bind(&raw const (*this).last_),
+                    LvalueRef::bind(_other),
+                )
+            }
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_chrono_year_month_weekday {
+    year_: std_chrono_year,
+    month_: std_chrono_month,
+    weekday_: std_chrono_weekday_indexed,
+}
+impl std_chrono_year_month_weekday {
+    pub unsafe fn constructor_2(
+        this: *mut Self,
+        y: LvalueRef<Const<std_chrono_year>>,
+        m: LvalueRef<Const<std_chrono_month>>,
+        day: LvalueRef<Const<std_chrono_weekday_indexed>>,
+    ) {
+        let y = y.as_ptr() as *const std_chrono_year;
+        let m = m.as_ptr() as *const std_chrono_month;
+        let day = day.as_ptr() as *const std_chrono_weekday_indexed;
+        (&raw mut (*this).year_).write(*y);
+        (&raw mut (*this).month_).write(*m);
+        (&raw mut (*this).weekday_).write(*day);
+    }
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        date: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ >>,
+    ) {
+        let date =  date.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  ;
+        {
+            temporary!(__tmp_200: std_chrono_year_month_day = ZeroInitialization::zero_init());
+            temporary!(__tmp_201: std_chrono_weekday = ZeroInitialization::zero_init());
+            std_chrono_year_month_weekday::constructor_5(
+                this,
+                LvalueRef::bind(temporary!(
+                    __tmp_200,
+                    std_chrono_year_month_day::constructor_3(
+                        &raw mut __tmp_200,
+                        LvalueRef::bind(date)
+                    )
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_201,
+                    std_chrono_weekday::constructor_3(&raw mut __tmp_201, LvalueRef::bind(date))
+                )),
+            )
+        };
+    }
+    pub unsafe fn constructor_4(
+        this: *mut Self,
+        date: LvalueRef<Const<std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___ >>,
+    ) {
+        let date =  date.as_ptr() as *const std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___  ;
+        {
+            temporary!(__tmp_202: std_chrono_year_month_day = ZeroInitialization::zero_init());
+            temporary!(__tmp_203: std_chrono_weekday = ZeroInitialization::zero_init());
+            std_chrono_year_month_weekday::constructor_5(
+                this,
+                LvalueRef::bind(temporary!(
+                    __tmp_202,
+                    std_chrono_year_month_day::constructor_4(
+                        &raw mut __tmp_202,
+                        LvalueRef::bind(date)
+                    )
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_203,
+                    std_chrono_weekday::constructor_4(&raw mut __tmp_203, LvalueRef::bind(date))
+                )),
+            )
+        };
+    }
+    pub unsafe fn year(this: LvalueRef<Const<Self>>) -> std_chrono_year {
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday;
+        return (*this).year_;
+    }
+    pub unsafe fn month(this: LvalueRef<Const<Self>>) -> std_chrono_month {
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday;
+        return (*this).month_;
+    }
+    pub unsafe fn weekday(this: LvalueRef<Const<Self>>) -> std_chrono_weekday {
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday;
+        return std_chrono_weekday_indexed::weekday(LvalueRef::bind(&raw const (*this).weekday_));
+    }
+    pub unsafe fn index(this: LvalueRef<Const<Self>>) -> u32 {
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday;
+        return std_chrono_weekday_indexed::index(LvalueRef::bind(&raw const (*this).weekday_));
+    }
+    pub unsafe fn weekday_indexed(this: LvalueRef<Const<Self>>) -> std_chrono_weekday_indexed {
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday;
+        return (*this).weekday_;
+    }    pub unsafe fn to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( this: LvalueRef<Const<Self>> , ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___{
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday;
+        let first : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = { temporary!(__tmp_205: std_chrono_day = ZeroInitialization::zero_init());temporary!(__tmp_204: std_chrono_year_month_day = ZeroInitialization::zero_init());std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_204, std_chrono_year_month_day::constructor_2(&raw mut __tmp_204, LvalueRef::bind(& ( * this ) . year_ ), LvalueRef::bind(& ( * this ) . month_ ), LvalueRef::bind(temporary!(__tmp_205, std_chrono_day::constructor_2(&raw mut __tmp_205, 1_u32 ) ) )) ) ) ) ) , ) } ;
+        return {
+            temporary!(__tmp_208: std_chrono_weekday = ZeroInitialization::zero_init());
+            temporary!(__tmp_209: std_chrono_weekday = ZeroInitialization::zero_init());
+            temporary!(__tmp_207: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_206: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+            temporary!(__tmp_211: i32 = ZeroInitialization::zero_init());
+            temporary!(__tmp_210: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_206 = {
+                        let _t: *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  = & first ;
+                        temporary!(
+                            __tmp_207 = {
+                                temporary!(
+                                    __tmp_208 = std_chrono_year_month_weekday::weekday(
+                                        LvalueRef::bind(this),
+                                    )
+                                );
+                                temporary!(
+                                    __tmp_209,
+                                    std_chrono_weekday::constructor_3(
+                                        &raw mut __tmp_209,
+                                        LvalueRef::bind(&first)
+                                    )
+                                );
+                                operator_sub_121(
+                                    LvalueRef::bind(&mut __tmp_208),
+                                    LvalueRef::bind(&mut __tmp_209),
+                                )
+                            }
+                        );
+                        operator_add_49(LvalueRef::bind(_t), LvalueRef::bind(&mut __tmp_207))
+                    }
+                );
+                temporary!(
+                    __tmp_210,
+                    std_chrono_duration_long__std_ratio_86400__1__::constructor_3_1(
+                        &raw mut __tmp_210,
+                        LvalueRef::bind(temporary!(
+                            __tmp_211 =
+                                ((std_chrono_year_month_weekday::index(LvalueRef::bind(this),)
+                                    as i32)
+                                    - (1))
+                                    * (7)
+                        ))
+                    )
+                );
+                operator_add_49(
+                    LvalueRef::bind(&mut __tmp_206),
+                    LvalueRef::bind(&mut __tmp_210),
+                )
+            }
+        };
+    }
+    pub unsafe fn to_std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1____15(
+        this: LvalueRef<Const<Self>>,
+    ) -> std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___
+    {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday;
+        return {
+            temporary!(__tmp_213: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+            temporary!(__tmp_212: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            {
+                let mut __v: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___  = ZeroInitialization::zero_init();
+                std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_212 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(& ( * (temporary!(__tmp_213 = std_chrono_year_month_weekday::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(&raw const ( * this ) ) , ) ) ) ) ) , ) ) )) ;
+                __v
+            }
+        };
+    }
+    pub unsafe fn ok(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday;
+        if (!(std_chrono_year::ok(LvalueRef::bind(&raw const (*this).year_))))
+            || (!(std_chrono_month::ok(LvalueRef::bind(&raw const (*this).month_))))
+            || (!(std_chrono_weekday_indexed::ok(LvalueRef::bind(&raw const (*this).weekday_))))
+        {
+            return false;
+        }
+        return {
+            temporary!(__tmp_216: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+            temporary!(__tmp_215: std_chrono_year_month_day = ZeroInitialization::zero_init());
+            temporary!(__tmp_214: std_chrono_month = ZeroInitialization::zero_init());
+            ((std_chrono_year_month_weekday::index(LvalueRef::bind(this))) < (5_u32))
+                || ({
+                    let __object = & ( * (temporary!(__tmp_214 = std_chrono_year_month_day::month ( LvalueRef::bind(& ( * (temporary!(__tmp_215, std_chrono_year_month_day::constructor_3(&raw mut __tmp_215, LvalueRef::bind(temporary!(__tmp_216 = std_chrono_year_month_weekday::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(&raw const ( * this ) ) , ) ) )) ) ) ) ) , ) ) ) ) ;
+                    let _other: *const std_chrono_month = &(*this).month_;
+                    std_chrono_month::operator_eq(
+                        LvalueRef::bind(__object),
+                        LvalueRef::bind(_other),
+                    )
+                })
+        };
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        _a0: LvalueRef<Const<std_chrono_year_month_weekday>>,
+    ) -> bool {
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday;
+        let _a0 = _a0.as_ptr() as *const std_chrono_year_month_weekday;
+        return ({
+            let _other: *const std_chrono_year = &(*_a0).year_;
+            std_chrono_year::operator_eq(
+                LvalueRef::bind(&raw const (*this).year_),
+                LvalueRef::bind(_other),
+            )
+        }) && (({
+            let _other: *const std_chrono_month = &(*_a0).month_;
+            std_chrono_month::operator_eq(
+                LvalueRef::bind(&raw const (*this).month_),
+                LvalueRef::bind(_other),
+            )
+        }) && ({
+            let _arg0: *const std_chrono_weekday_indexed = &(*_a0).weekday_;
+            std_chrono_weekday_indexed::operator_eq(
+                LvalueRef::bind(&raw const (*this).weekday_),
+                LvalueRef::bind(_arg0),
+            )
+        }));
+    }
+    unsafe fn constructor_5(
+        this: *mut Self,
+        date: LvalueRef<Const<std_chrono_year_month_day>>,
+        day: LvalueRef<Const<std_chrono_weekday>>,
+    ) {
+        let date = date.as_ptr() as *const std_chrono_year_month_day;
+        let day = day.as_ptr() as *const std_chrono_weekday;
+        (&raw mut (*this).year_).write(std_chrono_year_month_day::year(LvalueRef::bind(
+            &raw const (*date),
+        )));
+        (&raw mut (*this).month_).write(std_chrono_year_month_day::month(LvalueRef::bind(
+            &raw const (*date),
+        )));
+        {
+            temporary!(__tmp_217: std_chrono_day = ZeroInitialization::zero_init());
+            std_chrono_weekday_indexed::constructor_2(
+                &raw mut (*this).weekday_,
+                LvalueRef::bind(day),
+                (((std_chrono_day::to_u32(LvalueRef::bind(
+                    &(*(temporary!(
+                        __tmp_217 =
+                            std_chrono_year_month_day::day(LvalueRef::bind(&raw const (*date)),)
+                    ))),
+                )))
+                .wrapping_sub(1_u32))
+                .wrapping_div(7_u32))
+                .wrapping_add(1_u32),
+            )
+        };
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_chrono_year_month_weekday_last {
+    year_: std_chrono_year,
+    month_: std_chrono_month,
+    weekday_: std_chrono_weekday_last,
+}
+impl std_chrono_year_month_weekday_last {
+    pub unsafe fn constructor_1(
+        this: *mut Self,
+        y: LvalueRef<Const<std_chrono_year>>,
+        m: LvalueRef<Const<std_chrono_month>>,
+        day: LvalueRef<Const<std_chrono_weekday_last>>,
+    ) {
+        let y = y.as_ptr() as *const std_chrono_year;
+        let m = m.as_ptr() as *const std_chrono_month;
+        let day = day.as_ptr() as *const std_chrono_weekday_last;
+        (&raw mut (*this).year_).write(*y);
+        (&raw mut (*this).month_).write(*m);
+        (&raw mut (*this).weekday_).write(*day);
+    }
+    pub unsafe fn year(this: LvalueRef<Const<Self>>) -> std_chrono_year {
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday_last;
+        return (*this).year_;
+    }
+    pub unsafe fn month(this: LvalueRef<Const<Self>>) -> std_chrono_month {
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday_last;
+        return (*this).month_;
+    }
+    pub unsafe fn weekday(this: LvalueRef<Const<Self>>) -> std_chrono_weekday {
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday_last;
+        return std_chrono_weekday_last::weekday(LvalueRef::bind(&raw const (*this).weekday_));
+    }
+    pub unsafe fn weekday_last(this: LvalueRef<Const<Self>>) -> std_chrono_weekday_last {
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday_last;
+        return (*this).weekday_;
+    }    pub unsafe fn to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____10 ( this: LvalueRef<Const<Self>> , ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___{
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday_last;
+        let last : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = { temporary!(__tmp_219: std_chrono_month_day_last = ZeroInitialization::zero_init());temporary!(__tmp_218: std_chrono_year_month_day_last = ZeroInitialization::zero_init());std_chrono_year_month_day_last::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____10 ( LvalueRef::bind(& ( * (temporary!(__tmp_218, std_chrono_year_month_day_last::constructor_1(&raw mut __tmp_218, LvalueRef::bind(& ( * this ) . year_ ), LvalueRef::bind(temporary!(__tmp_219, std_chrono_month_day_last::constructor_1(&raw mut __tmp_219, LvalueRef::bind(& ( * this ) . month_ )) ) )) ) ) ) ) , ) } ;
+        return {
+            temporary!(__tmp_221: std_chrono_weekday = ZeroInitialization::zero_init());
+            temporary!(__tmp_222: std_chrono_weekday = ZeroInitialization::zero_init());
+            temporary!(__tmp_220: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            {
+                let _t: *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  = & last ;
+                temporary!(
+                    __tmp_220 = {
+                        temporary!(
+                            __tmp_221,
+                            std_chrono_weekday::constructor_3(
+                                &raw mut __tmp_221,
+                                LvalueRef::bind(&last)
+                            )
+                        );
+                        temporary!(
+                            __tmp_222 =
+                                std_chrono_year_month_weekday_last::weekday(LvalueRef::bind(this),)
+                        );
+                        operator_sub_121(
+                            LvalueRef::bind(&mut __tmp_221),
+                            LvalueRef::bind(&mut __tmp_222),
+                        )
+                    }
+                );
+                operator_sub_51(LvalueRef::bind(_t), LvalueRef::bind(&mut __tmp_220))
+            }
+        };
+    }
+    pub unsafe fn to_std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1____11(
+        this: LvalueRef<Const<Self>>,
+    ) -> std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___
+    {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday_last;
+        return {
+            temporary!(__tmp_224: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+            temporary!(__tmp_223: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            {
+                let mut __v: std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___  = ZeroInitialization::zero_init();
+                std_chrono_time_point_std_chrono_local_t__std_chrono_duration_long__std_ratio_86400__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_223 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(& ( * (temporary!(__tmp_224 = std_chrono_year_month_weekday_last::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____10 ( LvalueRef::bind(&raw const ( * this ) ) , ) ) ) ) ) , ) ) )) ;
+                __v
+            }
+        };
+    }
+    pub unsafe fn ok(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday_last;
+        return (std_chrono_year::ok(LvalueRef::bind(&raw const (*this).year_)))
+            && (std_chrono_month::ok(LvalueRef::bind(&raw const (*this).month_)))
+            && (std_chrono_weekday_last::ok(LvalueRef::bind(&raw const (*this).weekday_)));
+    }
+    pub unsafe fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        _a0: LvalueRef<Const<std_chrono_year_month_weekday_last>>,
+    ) -> bool {
+        let this = this.as_ptr() as *const std_chrono_year_month_weekday_last;
+        let _a0 = _a0.as_ptr() as *const std_chrono_year_month_weekday_last;
+        return ({
+            let _other: *const std_chrono_year = &(*_a0).year_;
+            std_chrono_year::operator_eq(
+                LvalueRef::bind(&raw const (*this).year_),
+                LvalueRef::bind(_other),
+            )
+        }) && (({
+            let _other: *const std_chrono_month = &(*_a0).month_;
+            std_chrono_month::operator_eq(
+                LvalueRef::bind(&raw const (*this).month_),
+                LvalueRef::bind(_other),
+            )
+        }) && ({
+            let _arg0: *const std_chrono_weekday_last = &(*_a0).weekday_;
+            std_chrono_weekday_last::operator_eq(
+                LvalueRef::bind(&raw const (*this).weekday_),
+                LvalueRef::bind(_arg0),
+            )
+        }));
+    }
+}
+pub unsafe fn operator_add_130(
+    a: LvalueRef<Const<std_chrono_year_month_day_last>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+) -> std_chrono_year_month_day_last {
+    let a = a.as_ptr() as *const std_chrono_year_month_day_last;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+    let m: std_chrono_year_month = {
+        temporary!(__tmp_226: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_227: std_chrono_month = ZeroInitialization::zero_init());
+        temporary!(__tmp_225: std_chrono_year_month = ZeroInitialization::zero_init());
+        {
+            temporary!(
+                __tmp_225,
+                std_chrono_year_month::constructor_2(
+                    &raw mut __tmp_225,
+                    LvalueRef::bind(temporary!(
+                        __tmp_226 =
+                            std_chrono_year_month_day_last::year(LvalueRef::bind(&raw const (*a)),)
+                    )),
+                    LvalueRef::bind(temporary!(
+                        __tmp_227 = std_chrono_year_month_day_last::month(LvalueRef::bind(
+                            &raw const (*a)
+                        ),)
+                    ))
+                )
+            );
+            operator_add_122(LvalueRef::bind(&mut __tmp_225), LvalueRef::bind(n))
+        }
+    };
+    return {
+        temporary!(__tmp_228: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_230: std_chrono_month = ZeroInitialization::zero_init());
+        temporary!(__tmp_229: std_chrono_month_day_last = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_year_month_day_last = ZeroInitialization::zero_init();
+            std_chrono_year_month_day_last::constructor_1(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_228 = std_chrono_year_month::year(LvalueRef::bind(&raw const m),)
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_229,
+                    std_chrono_month_day_last::constructor_1(
+                        &raw mut __tmp_229,
+                        LvalueRef::bind(temporary!(
+                            __tmp_230 =
+                                std_chrono_year_month::month(LvalueRef::bind(&raw const m),)
+                        ))
+                    )
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_add_131(
+    a: LvalueRef<Const<std_chrono_year_month_day_last>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+) -> std_chrono_year_month_day_last {
+    let a = a.as_ptr() as *const std_chrono_year_month_day_last;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+    return {
+        temporary!(__tmp_232: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_231: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_234: std_chrono_month = ZeroInitialization::zero_init());
+        temporary!(__tmp_233: std_chrono_month_day_last = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_year_month_day_last = ZeroInitialization::zero_init();
+            std_chrono_year_month_day_last::constructor_1(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_231 = {
+                        temporary!(
+                            __tmp_232 = std_chrono_year_month_day_last::year(LvalueRef::bind(
+                                &raw const (*a)
+                            ),)
+                        );
+                        operator_add_120(LvalueRef::bind(&mut __tmp_232), LvalueRef::bind(n))
+                    }
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_233,
+                    std_chrono_month_day_last::constructor_1(
+                        &raw mut __tmp_233,
+                        LvalueRef::bind(temporary!(
+                            __tmp_234 = std_chrono_year_month_day_last::month(LvalueRef::bind(
+                                &raw const (*a)
+                            ),)
+                        ))
+                    )
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_sub_132(
+    a: LvalueRef<Const<std_chrono_year_month_day_last>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+) -> std_chrono_year_month_day_last {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_year_month_day_last;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+    return {
+        temporary!(__tmp_236: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_235: std_chrono_duration_long__std_ratio_2629746__1__ = ZeroInitialization::zero_init());
+        {
+            let _a: *const std_chrono_year_month_day_last = a;
+            temporary!(
+                __tmp_235,
+                std_chrono_duration_long__std_ratio_2629746__1__::constructor_3_2(
+                    &raw mut __tmp_235,
+                    LvalueRef::bind(temporary!(
+                        __tmp_236 = -std_chrono_duration_long__std_ratio_2629746__1__::count(
+                            LvalueRef::bind(&raw const (*n)),
+                        )
+                    ))
+                )
+            );
+            operator_add_130(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_235))
+        }
+    };
+}
+pub unsafe fn operator_sub_133(
+    a: LvalueRef<Const<std_chrono_year_month_day_last>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+) -> std_chrono_year_month_day_last {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_year_month_day_last;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+    return {
+        temporary!(__tmp_238: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_237: std_chrono_duration_long__std_ratio_31556952__1__ = ZeroInitialization::zero_init());
+        {
+            let _a: *const std_chrono_year_month_day_last = a;
+            temporary!(
+                __tmp_237,
+                std_chrono_duration_long__std_ratio_31556952__1__::constructor_3_2(
+                    &raw mut __tmp_237,
+                    LvalueRef::bind(temporary!(
+                        __tmp_238 = -std_chrono_duration_long__std_ratio_31556952__1__::count(
+                            LvalueRef::bind(&raw const (*n)),
+                        )
+                    ))
+                )
+            );
+            operator_add_131(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_237))
+        }
+    };
+}
+impl std_chrono_year_month_day_last {
+    pub unsafe fn operator_add_assign_2(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_day_last> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_day_last;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_day_last = &(*this);
+            operator_add_130(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month_day_last {
+    pub unsafe fn operator_sub_assign_3(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_day_last> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_day_last;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_day_last = &(*this);
+            operator_sub_132(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month_day_last {
+    pub unsafe fn operator_add_assign_4(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_day_last> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_day_last;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_day_last = &(*this);
+            operator_add_131(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month_day_last {
+    pub unsafe fn operator_sub_assign_5(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_day_last> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_day_last;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_day_last = &(*this);
+            operator_sub_133(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+pub unsafe fn operator_add_134(
+    a: LvalueRef<Const<std_chrono_year_month_weekday>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+) -> std_chrono_year_month_weekday {
+    let a = a.as_ptr() as *const std_chrono_year_month_weekday;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+    let m: std_chrono_year_month = {
+        temporary!(__tmp_240: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_241: std_chrono_month = ZeroInitialization::zero_init());
+        temporary!(__tmp_239: std_chrono_year_month = ZeroInitialization::zero_init());
+        {
+            temporary!(
+                __tmp_239,
+                std_chrono_year_month::constructor_2(
+                    &raw mut __tmp_239,
+                    LvalueRef::bind(temporary!(
+                        __tmp_240 =
+                            std_chrono_year_month_weekday::year(LvalueRef::bind(&raw const (*a)),)
+                    )),
+                    LvalueRef::bind(temporary!(
+                        __tmp_241 =
+                            std_chrono_year_month_weekday::month(LvalueRef::bind(&raw const (*a)),)
+                    ))
+                )
+            );
+            operator_add_122(LvalueRef::bind(&mut __tmp_239), LvalueRef::bind(n))
+        }
+    };
+    return {
+        temporary!(__tmp_242: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_243: std_chrono_month = ZeroInitialization::zero_init());
+        temporary!(__tmp_244: std_chrono_weekday_indexed = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_year_month_weekday = ZeroInitialization::zero_init();
+            std_chrono_year_month_weekday::constructor_2(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_242 = std_chrono_year_month::year(LvalueRef::bind(&raw const m),)
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_243 = std_chrono_year_month::month(LvalueRef::bind(&raw const m),)
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_244 = std_chrono_year_month_weekday::weekday_indexed(LvalueRef::bind(
+                        &raw const (*a)
+                    ),)
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_add_135(
+    a: LvalueRef<Const<std_chrono_year_month_weekday>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+) -> std_chrono_year_month_weekday {
+    let a = a.as_ptr() as *const std_chrono_year_month_weekday;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+    return {
+        temporary!(__tmp_246: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_245: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_247: std_chrono_month = ZeroInitialization::zero_init());
+        temporary!(__tmp_248: std_chrono_weekday_indexed = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_year_month_weekday = ZeroInitialization::zero_init();
+            std_chrono_year_month_weekday::constructor_2(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_245 = {
+                        temporary!(
+                            __tmp_246 = std_chrono_year_month_weekday::year(LvalueRef::bind(
+                                &raw const (*a)
+                            ),)
+                        );
+                        operator_add_120(LvalueRef::bind(&mut __tmp_246), LvalueRef::bind(n))
+                    }
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_247 =
+                        std_chrono_year_month_weekday::month(LvalueRef::bind(&raw const (*a)),)
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_248 = std_chrono_year_month_weekday::weekday_indexed(LvalueRef::bind(
+                        &raw const (*a)
+                    ),)
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_sub_136(
+    a: LvalueRef<Const<std_chrono_year_month_weekday>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+) -> std_chrono_year_month_weekday {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_year_month_weekday;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+    return {
+        temporary!(__tmp_250: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_249: std_chrono_duration_long__std_ratio_2629746__1__ = ZeroInitialization::zero_init());
+        {
+            let _a: *const std_chrono_year_month_weekday = a;
+            temporary!(
+                __tmp_249,
+                std_chrono_duration_long__std_ratio_2629746__1__::constructor_3_2(
+                    &raw mut __tmp_249,
+                    LvalueRef::bind(temporary!(
+                        __tmp_250 = -std_chrono_duration_long__std_ratio_2629746__1__::count(
+                            LvalueRef::bind(&raw const (*n)),
+                        )
+                    ))
+                )
+            );
+            operator_add_134(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_249))
+        }
+    };
+}
+pub unsafe fn operator_sub_137(
+    a: LvalueRef<Const<std_chrono_year_month_weekday>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+) -> std_chrono_year_month_weekday {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_year_month_weekday;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+    return {
+        temporary!(__tmp_252: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_251: std_chrono_duration_long__std_ratio_31556952__1__ = ZeroInitialization::zero_init());
+        {
+            let _a: *const std_chrono_year_month_weekday = a;
+            temporary!(
+                __tmp_251,
+                std_chrono_duration_long__std_ratio_31556952__1__::constructor_3_2(
+                    &raw mut __tmp_251,
+                    LvalueRef::bind(temporary!(
+                        __tmp_252 = -std_chrono_duration_long__std_ratio_31556952__1__::count(
+                            LvalueRef::bind(&raw const (*n)),
+                        )
+                    ))
+                )
+            );
+            operator_add_135(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_251))
+        }
+    };
+}
+impl std_chrono_year_month_weekday {
+    pub unsafe fn operator_add_assign_5(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_weekday> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_weekday;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_weekday = &(*this);
+            operator_add_134(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month_weekday {
+    pub unsafe fn operator_sub_assign_6(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_weekday> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_weekday;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_weekday = &(*this);
+            operator_sub_136(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month_weekday {
+    pub unsafe fn operator_add_assign_7(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_weekday> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_weekday;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_weekday = &(*this);
+            operator_add_135(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month_weekday {
+    pub unsafe fn operator_sub_assign_8(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_weekday> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_weekday;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_weekday = &(*this);
+            operator_sub_137(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+pub unsafe fn operator_add_138(
+    a: LvalueRef<Const<std_chrono_year_month_weekday_last>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+) -> std_chrono_year_month_weekday_last {
+    let a = a.as_ptr() as *const std_chrono_year_month_weekday_last;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+    let m: std_chrono_year_month = {
+        temporary!(__tmp_254: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_255: std_chrono_month = ZeroInitialization::zero_init());
+        temporary!(__tmp_253: std_chrono_year_month = ZeroInitialization::zero_init());
+        {
+            temporary!(
+                __tmp_253,
+                std_chrono_year_month::constructor_2(
+                    &raw mut __tmp_253,
+                    LvalueRef::bind(temporary!(
+                        __tmp_254 = std_chrono_year_month_weekday_last::year(LvalueRef::bind(
+                            &raw const (*a)
+                        ),)
+                    )),
+                    LvalueRef::bind(temporary!(
+                        __tmp_255 = std_chrono_year_month_weekday_last::month(LvalueRef::bind(
+                            &raw const (*a)
+                        ),)
+                    ))
+                )
+            );
+            operator_add_122(LvalueRef::bind(&mut __tmp_253), LvalueRef::bind(n))
+        }
+    };
+    return {
+        temporary!(__tmp_256: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_257: std_chrono_month = ZeroInitialization::zero_init());
+        temporary!(__tmp_258: std_chrono_weekday_last = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_year_month_weekday_last = ZeroInitialization::zero_init();
+            std_chrono_year_month_weekday_last::constructor_1(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_256 = std_chrono_year_month::year(LvalueRef::bind(&raw const m),)
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_257 = std_chrono_year_month::month(LvalueRef::bind(&raw const m),)
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_258 = std_chrono_year_month_weekday_last::weekday_last(LvalueRef::bind(
+                        &raw const (*a)
+                    ),)
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_add_139(
+    a: LvalueRef<Const<std_chrono_year_month_weekday_last>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+) -> std_chrono_year_month_weekday_last {
+    let a = a.as_ptr() as *const std_chrono_year_month_weekday_last;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+    return {
+        temporary!(__tmp_260: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_259: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_261: std_chrono_month = ZeroInitialization::zero_init());
+        temporary!(__tmp_262: std_chrono_weekday_last = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_year_month_weekday_last = ZeroInitialization::zero_init();
+            std_chrono_year_month_weekday_last::constructor_1(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_259 = {
+                        temporary!(
+                            __tmp_260 = std_chrono_year_month_weekday_last::year(LvalueRef::bind(
+                                &raw const (*a)
+                            ),)
+                        );
+                        operator_add_120(LvalueRef::bind(&mut __tmp_260), LvalueRef::bind(n))
+                    }
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_261 = std_chrono_year_month_weekday_last::month(LvalueRef::bind(
+                        &raw const (*a)
+                    ),)
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_262 = std_chrono_year_month_weekday_last::weekday_last(LvalueRef::bind(
+                        &raw const (*a)
+                    ),)
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_sub_140(
+    a: LvalueRef<Const<std_chrono_year_month_weekday_last>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+) -> std_chrono_year_month_weekday_last {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_year_month_weekday_last;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+    return {
+        temporary!(__tmp_264: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_263: std_chrono_duration_long__std_ratio_2629746__1__ = ZeroInitialization::zero_init());
+        {
+            let _a: *const std_chrono_year_month_weekday_last = a;
+            temporary!(
+                __tmp_263,
+                std_chrono_duration_long__std_ratio_2629746__1__::constructor_3_2(
+                    &raw mut __tmp_263,
+                    LvalueRef::bind(temporary!(
+                        __tmp_264 = -std_chrono_duration_long__std_ratio_2629746__1__::count(
+                            LvalueRef::bind(&raw const (*n)),
+                        )
+                    ))
+                )
+            );
+            operator_add_138(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_263))
+        }
+    };
+}
+pub unsafe fn operator_sub_141(
+    a: LvalueRef<Const<std_chrono_year_month_weekday_last>>,
+    n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+) -> std_chrono_year_month_weekday_last {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_year_month_weekday_last;
+    let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+    return {
+        temporary!(__tmp_266: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_265: std_chrono_duration_long__std_ratio_31556952__1__ = ZeroInitialization::zero_init());
+        {
+            let _a: *const std_chrono_year_month_weekday_last = a;
+            temporary!(
+                __tmp_265,
+                std_chrono_duration_long__std_ratio_31556952__1__::constructor_3_2(
+                    &raw mut __tmp_265,
+                    LvalueRef::bind(temporary!(
+                        __tmp_266 = -std_chrono_duration_long__std_ratio_31556952__1__::count(
+                            LvalueRef::bind(&raw const (*n)),
+                        )
+                    ))
+                )
+            );
+            operator_add_139(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_265))
+        }
+    };
+}
+impl std_chrono_year_month_weekday_last {
+    pub unsafe fn operator_add_assign_2(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_weekday_last> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_weekday_last;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_weekday_last = &(*this);
+            operator_add_138(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month_weekday_last {
+    pub unsafe fn operator_sub_assign_3(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_2629746__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_weekday_last> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_weekday_last;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_2629746__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_weekday_last = &(*this);
+            operator_sub_140(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month_weekday_last {
+    pub unsafe fn operator_add_assign_4(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_weekday_last> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_weekday_last;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_weekday_last = &(*this);
+            operator_add_139(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+impl std_chrono_year_month_weekday_last {
+    pub unsafe fn operator_sub_assign_5(
+        this: LvalueRef<Self>,
+        n: LvalueRef<Const<std_chrono_duration_long__std_ratio_31556952__1__>>,
+    ) -> LvalueRef<std_chrono_year_month_weekday_last> {
+        let this = this.as_ptr() as *mut std_chrono_year_month_weekday_last;
+        let n = n.as_ptr() as *const std_chrono_duration_long__std_ratio_31556952__1__;
+        (*this) = {
+            let _a: *const std_chrono_year_month_weekday_last = &(*this);
+            operator_sub_141(LvalueRef::bind(_a), LvalueRef::bind(n))
+        };
+        return LvalueRef::bind(&mut (*this));
+    }
+}
+pub unsafe fn operator_div_142(
+    a: LvalueRef<Const<std_chrono_year>>,
+    b: LvalueRef<Const<std_chrono_month>>,
+) -> std_chrono_year_month {
+    let a = a.as_ptr() as *const std_chrono_year;
+    let b = b.as_ptr() as *const std_chrono_month;
+    return {
+        let mut __v: std_chrono_year_month = ZeroInitialization::zero_init();
+        std_chrono_year_month::constructor_2(&raw mut __v, LvalueRef::bind(a), LvalueRef::bind(b));
+        __v
+    };
+}
+pub unsafe fn operator_div_143(
+    a: LvalueRef<Const<std_chrono_year_month>>,
+    mut b: i32,
+) -> std_chrono_year_month_day {
+    let a = a.as_ptr() as *const std_chrono_year_month;
+    return {
+        temporary!(__tmp_267: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_268: std_chrono_month = ZeroInitialization::zero_init());
+        temporary!(__tmp_269: std_chrono_day = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_year_month_day = ZeroInitialization::zero_init();
+            std_chrono_year_month_day::constructor_2(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_267 = std_chrono_year_month::year(LvalueRef::bind(&raw const (*a)),)
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_268 = std_chrono_year_month::month(LvalueRef::bind(&raw const (*a)),)
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_269,
+                    std_chrono_day::constructor_2(&raw mut __tmp_269, b as u32)
+                )),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_div_144(
+    a: LvalueRef<Const<std_chrono_year_month>>,
+    b: LvalueRef<Const<std_chrono_weekday_indexed>>,
+) -> std_chrono_year_month_weekday {
+    let a = a.as_ptr() as *const std_chrono_year_month;
+    let b = b.as_ptr() as *const std_chrono_weekday_indexed;
+    return {
+        temporary!(__tmp_270: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_271: std_chrono_month = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_year_month_weekday = ZeroInitialization::zero_init();
+            std_chrono_year_month_weekday::constructor_2(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_270 = std_chrono_year_month::year(LvalueRef::bind(&raw const (*a)),)
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_271 = std_chrono_year_month::month(LvalueRef::bind(&raw const (*a)),)
+                )),
+                LvalueRef::bind(b),
+            );
+            __v
+        }
+    };
+}
+pub unsafe fn operator_div_145(
+    a: LvalueRef<Const<std_chrono_year_month>>,
+    b: LvalueRef<Const<std_chrono_weekday_last>>,
+) -> std_chrono_year_month_weekday_last {
+    let a = a.as_ptr() as *const std_chrono_year_month;
+    let b = b.as_ptr() as *const std_chrono_weekday_last;
+    return {
+        temporary!(__tmp_272: std_chrono_year = ZeroInitialization::zero_init());
+        temporary!(__tmp_273: std_chrono_month = ZeroInitialization::zero_init());
+        {
+            let mut __v: std_chrono_year_month_weekday_last = ZeroInitialization::zero_init();
+            std_chrono_year_month_weekday_last::constructor_1(
+                &raw mut __v,
+                LvalueRef::bind(temporary!(
+                    __tmp_272 = std_chrono_year_month::year(LvalueRef::bind(&raw const (*a)),)
+                )),
+                LvalueRef::bind(temporary!(
+                    __tmp_273 = std_chrono_year_month::month(LvalueRef::bind(&raw const (*a)),)
+                )),
+                LvalueRef::bind(b),
+            );
+            __v
+        }
+    };
+}
+pub static mut January_146: std::cell::LazyCell<std_chrono_month> =
+    std::cell::LazyCell::new(|| unsafe {
+        {
+            let mut __v: std_chrono_month = ZeroInitialization::zero_init();
+            std_chrono_month::constructor_2(&raw mut __v, 1_u32);
+            __v
+        }
+    });
+pub unsafe fn operator_eq_147(
+    a: LvalueRef<Const<std_chrono_leap_second>>,
+    b: LvalueRef<Const<std_chrono_leap_second>>,
+) -> bool {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_leap_second;
+    let b = b.as_ptr() as *const std_chrono_leap_second;
+    return {
+        let _a: *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = & ( * a ) . date_ ;
+        let _b: *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = & ( * b ) . date_ ;
+        operator_eq_56(LvalueRef::bind(_a), LvalueRef::bind(_b))
+    };
+}
+pub unsafe fn operator_cmp_148(
+    a: LvalueRef<Const<std_chrono_leap_second>>,
+    b: LvalueRef<Const<std_chrono_leap_second>>,
+) -> libcc2rs::StrongOrdering {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_leap_second;
+    let b = b.as_ptr() as *const std_chrono_leap_second;
+    return {
+        let _a: *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = & ( * a ) . date_ ;
+        let _b: *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = & ( * b ) . date_ ;
+        operator_cmp_57(LvalueRef::bind(_a), LvalueRef::bind(_b))
+    };
+}
+pub unsafe fn operator_cmp_149(
+    a: LvalueRef<Const<std_chrono_leap_second>>,
+    b: LvalueRef<Const<std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___ >>,
+) -> libcc2rs::StrongOrdering {
+    let _noexcept = ::libcc2rs::NoExcept::new();
+    let a = a.as_ptr() as *const std_chrono_leap_second;
+    let b =  b.as_ptr() as *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1000000000___  ;
+    return {
+        let _a: *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = & ( * a ) . date_ ;
+        operator_cmp_58(LvalueRef::bind(_a), LvalueRef::bind(b))
+    };
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[is_three_way_comparable]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_chrono_leap_second {
+    date_:
+        std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___,
+    value_: std_chrono_duration_long__std_ratio_1__1__,
+}
+impl std_chrono_leap_second {
+    pub unsafe fn constructor_1(
+        this: *mut Self,
+        mut date: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___,
+        mut value: std_chrono_duration_long__std_ratio_1__1__,
+    ) {
+        (&raw mut (*this).date_).write(date);
+        (&raw mut (*this).value_).write(value);
+    }
+    pub unsafe fn date(
+        this: LvalueRef<Const<Self>>,
+    ) -> std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___
+    {
+        let this = this.as_ptr() as *const std_chrono_leap_second;
+        return (*this).date_;
+    }
+    pub unsafe fn value(
+        this: LvalueRef<Const<Self>>,
+    ) -> std_chrono_duration_long__std_ratio_1__1__ {
+        let this = this.as_ptr() as *const std_chrono_leap_second;
+        return (*this).value_;
+    }
+}
+pub unsafe fn __cpp2rust_check_thread_150(mut error: i32) {
+    if (error) != (0) {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_system_error =
+                    Box::leak(Box::new(<std_system_error>::zero_init()));
+                std_system_error::constructor_4(
+                    __p,
+                    error,
+                    LvalueRef::bind((generic_category_103()).as_ptr() as *const std_error_category),
+                );
+                __p
+            },
+            "system_error",
+            [
+                ("St12system_error", |__p| Box::new(__p)),
+                ("St13runtime_error", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_runtime_error)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct std_adopt_lock_t {
+    __empty: EmptyObject,
+}
+#[repr(C)]
+#[derive(TypeTraits, CppRecord)]
+pub struct std_mutex {
+    mutex_: ::libc::pthread_mutex_t,
+}
+impl std_mutex {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).mutex_).write(std::mem::zeroed());
+    }
+    pub unsafe fn lock(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut std_mutex;
+        __cpp2rust_check_thread_150(libc::pthread_mutex_lock(
+            &mut (*this).mutex_ as *mut ::libc::pthread_mutex_t,
+        ));
+    }
+    pub unsafe fn try_lock(this: LvalueRef<Self>) -> bool {
+        let this = this.as_ptr() as *mut std_mutex;
+        return (libc::pthread_mutex_trylock(&mut (*this).mutex_ as *mut ::libc::pthread_mutex_t))
+            == (0);
+    }
+    pub unsafe fn unlock(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut std_mutex;
+        libc::pthread_mutex_unlock(&mut (*this).mutex_ as *mut ::libc::pthread_mutex_t);
+    }
+    pub unsafe fn native_handle(this: LvalueRef<Self>) -> *mut ::libc::pthread_mutex_t {
+        let this = this.as_ptr() as *mut std_mutex;
+        return &mut (*this).mutex_ as *mut ::libc::pthread_mutex_t;
+    }
+}
+impl Destructible for std_mutex {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_ptr() as *mut std_mutex;
+        libc::pthread_mutex_destroy(&mut (*this).mutex_ as *mut ::libc::pthread_mutex_t);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits, CppRecord)]
+pub struct std_lock_guard_std_mutex_ {
+    mutex_: *mut std_mutex,
+}
+impl std_lock_guard_std_mutex_ {
+    pub unsafe fn constructor_1(this: *mut Self, mutex: LvalueRef<std_mutex>) {
+        let mutex = mutex.as_ptr() as *mut std_mutex;
+        (&raw mut (*this).mutex_).write(mutex);
+        std_mutex::lock(LvalueRef::bind(&raw mut (*(*this).mutex_)));
+    }
+}
+impl Destructible for std_lock_guard_std_mutex_ {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *mut std_lock_guard_std_mutex_;
+        std_mutex::unlock(LvalueRef::bind(&raw mut (*(*this).mutex_)));
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
+pub struct std_chrono_sys_info {
+    pub begin:
+        std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___,
+    pub end:
+        std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___,
+    pub offset: std_chrono_duration_long__std_ratio_1__1__,
+    pub save: std_chrono_duration_long__std_ratio_60__1__,
+    pub abbrev: Vec<libc::c_char>,
+}
+impl std_chrono_sys_info {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std_chrono_sys_info>) {
+        let _a0 = _a0.as_ptr() as *mut std_chrono_sys_info;
+        (&raw mut (*this).begin).write((*_a0).begin);
+        (&raw mut (*this).end).write((*_a0).end);
+        (&raw mut (*this).offset).write((*_a0).offset);
+        (&raw mut (*this).save).write((*_a0).save);
+        (&raw mut (*this).abbrev).write(std::mem::replace(&mut (*_a0).abbrev, vec![0]));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).abbrev));
+            }
+        });
+    }
+    pub unsafe fn constructor_1(this: *mut Self) {
+        std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_1(&raw mut (*this).begin) ;
+        std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_1(&raw mut (*this).end) ;
+        (&raw mut (*this).offset).write(<std_chrono_duration_long__std_ratio_1__1__>::default());
+        (&raw mut (*this).save).write(<std_chrono_duration_long__std_ratio_60__1__>::default());
+        (&raw mut (*this).abbrev).write(vec![0]);
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).abbrev));
+            }
+        });
+    }
+}
+pub static mut unique_151: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub static mut nonexistent_152: std::cell::LazyCell<i32> =
+    std::cell::LazyCell::new(|| unsafe { 1 });
+pub static mut ambiguous_153: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 2 });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
+pub struct std_chrono_local_info {
+    pub result: i32,
+    pub first: std_chrono_sys_info,
+    pub second: std_chrono_sys_info,
+}
+impl std_chrono_local_info {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).result).write(0_i32);
+        std_chrono_sys_info::constructor_1(&raw mut (*this).first);
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).first));
+            }
+        });
+        std_chrono_sys_info::constructor_1(&raw mut (*this).second);
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).second));
+            }
+        });
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std_chrono_local_info>) {
+        let _a0 = _a0.as_ptr() as *mut std_chrono_local_info;
+        (&raw mut (*this).result).write((*_a0).result);
+        std_chrono_sys_info::constructor_3(
+            &raw mut (*this).first,
+            RvalueRef::bind(&mut (*_a0).first),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).first));
+            }
+        });
+        std_chrono_sys_info::constructor_3(
+            &raw mut (*this).second,
+            RvalueRef::bind(&mut (*_a0).second),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).second));
+            }
+        });
+    }
+}
+pub type std_chrono_choose = i32;
+pub const std_chrono_choose_earliest: std_chrono_choose = 0;
+pub const std_chrono_choose_latest: std_chrono_choose = 1;
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+pub struct std_chrono_nonexistent_local_time {
+    pub __base: std_runtime_error,
+}
+impl std_chrono_nonexistent_local_time {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_chrono_nonexistent_local_time>(
+            c"NSt6chrono22nonexistent_local_timeE",
+        ),
+        __cast: |__this, __type| unsafe {
+            let __p = derived_ptr!(__this, std_chrono_nonexistent_local_time, __base.__base)
+                as *mut std_chrono_nonexistent_local_time;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<std_chrono_nonexistent_local_time>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<std_runtime_error>() {
+                return (base_ptr!(__p, __base) as *mut std_runtime_error).cast();
+            }
+            ::core::ptr::null_mut()
+        },
+        __delete: |__this| unsafe {
+            let __p = derived_ptr!(__this, std_chrono_nonexistent_local_time, __base.__base)
+                as *mut std_chrono_nonexistent_local_time;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
+            ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = derived_ptr!(__this, std_chrono_nonexistent_local_time, __base.__base)
+                as *mut std_chrono_nonexistent_local_time;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| unsafe {
+            std_runtime_error::what(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *const std_exception,
+                std_runtime_error,
+                __base
+            ) as *const std_runtime_error))
+        },
+    };
+}
+impl std_chrono_nonexistent_local_time {
+    unsafe fn delete_virtual(__p: *mut std_chrono_nonexistent_local_time) {
+        let __p = base_ptr!(__p, __base.__base) as *mut std_exception;
+        let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std_chrono_nonexistent_local_time {
+    unsafe fn destroy_virtual(this: LvalueRef<std_chrono_nonexistent_local_time>) {
+        let __p = this.as_ptr() as *mut std_chrono_nonexistent_local_time;
+        let __p = base_ptr!(__p, __base.__base) as *mut std_exception;
+        let __f = (*__p).__vptr.get().__destroy;
+        __f(__p);
+    }
+}
+impl std_chrono_nonexistent_local_time {
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        _a0: LvalueRef<Const<std_chrono_nonexistent_local_time>>,
+    ) {
+        let _a0 = _a0.as_ptr() as *const std_chrono_nonexistent_local_time;
+        std_runtime_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
+        (&raw mut (*this).__base.__base.__vptr)
+            .write(VPtr::new(&std_chrono_nonexistent_local_time::__VTABLE_0));
+    }
+    pub unsafe fn constructor_4(
+        this: *mut Self,
+        _a0: RvalueRef<std_chrono_nonexistent_local_time>,
+    ) {
+        let _a0 = _a0.as_ptr() as *mut std_chrono_nonexistent_local_time;
+        std_runtime_error::constructor_4(
+            &raw mut (*this).__base,
+            RvalueRef::bind(&mut (*_a0).__base),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
+        (&raw mut (*this).__base.__base.__vptr)
+            .write(VPtr::new(&std_chrono_nonexistent_local_time::__VTABLE_0));
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+pub struct std_chrono_ambiguous_local_time {
+    pub __base: std_runtime_error,
+}
+impl std_chrono_ambiguous_local_time {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_chrono_ambiguous_local_time>(
+            c"NSt6chrono20ambiguous_local_timeE",
+        ),
+        __cast: |__this, __type| unsafe {
+            let __p = derived_ptr!(__this, std_chrono_ambiguous_local_time, __base.__base)
+                as *mut std_chrono_ambiguous_local_time;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<std_chrono_ambiguous_local_time>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<std_runtime_error>() {
+                return (base_ptr!(__p, __base) as *mut std_runtime_error).cast();
+            }
+            ::core::ptr::null_mut()
+        },
+        __delete: |__this| unsafe {
+            let __p = derived_ptr!(__this, std_chrono_ambiguous_local_time, __base.__base)
+                as *mut std_chrono_ambiguous_local_time;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
+            ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = derived_ptr!(__this, std_chrono_ambiguous_local_time, __base.__base)
+                as *mut std_chrono_ambiguous_local_time;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| unsafe {
+            std_runtime_error::what(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *const std_exception,
+                std_runtime_error,
+                __base
+            ) as *const std_runtime_error))
+        },
+    };
+}
+impl std_chrono_ambiguous_local_time {
+    unsafe fn delete_virtual(__p: *mut std_chrono_ambiguous_local_time) {
+        let __p = base_ptr!(__p, __base.__base) as *mut std_exception;
+        let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std_chrono_ambiguous_local_time {
+    unsafe fn destroy_virtual(this: LvalueRef<std_chrono_ambiguous_local_time>) {
+        let __p = this.as_ptr() as *mut std_chrono_ambiguous_local_time;
+        let __p = base_ptr!(__p, __base.__base) as *mut std_exception;
+        let __f = (*__p).__vptr.get().__destroy;
+        __f(__p);
+    }
+}
+impl std_chrono_ambiguous_local_time {
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        _a0: LvalueRef<Const<std_chrono_ambiguous_local_time>>,
+    ) {
+        let _a0 = _a0.as_ptr() as *const std_chrono_ambiguous_local_time;
+        std_runtime_error::constructor_3(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
+        (&raw mut (*this).__base.__base.__vptr)
+            .write(VPtr::new(&std_chrono_ambiguous_local_time::__VTABLE_0));
+    }
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_chrono_ambiguous_local_time>) {
+        let _a0 = _a0.as_ptr() as *mut std_chrono_ambiguous_local_time;
+        std_runtime_error::constructor_4(
+            &raw mut (*this).__base,
+            RvalueRef::bind(&mut (*_a0).__base),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
+        (&raw mut (*this).__base.__base.__vptr)
+            .write(VPtr::new(&std_chrono_ambiguous_local_time::__VTABLE_0));
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct std_chrono___zone_rule_change {
+    pub kind: libc::c_char,
+    pub month: i32,
+    pub week: i32,
+    pub day: i32,
+    pub time: i64,
+}
+impl std_chrono___zone_rule_change {
+    pub unsafe fn seconds_in(this: LvalueRef<Const<Self>>, mut year: i32) -> i64 {
+        let this = this.as_ptr() as *const std_chrono___zone_rule_change;
+        let first : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = { temporary!(__tmp_276: std_chrono_year = ZeroInitialization::zero_init());temporary!(__tmp_275: std_chrono_year_month = ZeroInitialization::zero_init());temporary!(__tmp_274: std_chrono_year_month_day = ZeroInitialization::zero_init());std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_274 =   { temporary!(__tmp_275 =   { temporary!(__tmp_276, std_chrono_year::constructor_2(&raw mut __tmp_276, year ) ); operator_div_142 ( LvalueRef ::bind ( & mut __tmp_276 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut January_146)) ) , ) }   ); operator_div_143 ( LvalueRef ::bind ( & mut __tmp_275 ) , 1 , ) }   ) ) ) ) , ) } ;
+        if ((*this).kind as i32) == (('J' as libc::c_char) as i32) {
+            let passed: bool = {
+                temporary!(__tmp_277: std_chrono_year = ZeroInitialization::zero_init());
+                (std_chrono_year::is_leap(LvalueRef::bind(
+                    &(*(temporary!(
+                        __tmp_277,
+                        std_chrono_year::constructor_2(&raw mut __tmp_277, year)
+                    ))),
+                ))) && (((*this).day) >= (60))
+            };
+            return (((((*this).day) - (if passed { 0 } else { 1 })) as i64) * (86400_i64))
+                + ((*this).time);
+        }
+        if ((*this).kind as i32) == (('n' as libc::c_char) as i32) {
+            return (((*this).day as i64) * (86400_i64)) + ((*this).time);
+        }
+        let date: std_chrono_year_month = {
+            temporary!(__tmp_278: std_chrono_year = ZeroInitialization::zero_init());
+            temporary!(__tmp_279: std_chrono_month = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_278,
+                    std_chrono_year::constructor_2(&raw mut __tmp_278, year)
+                );
+                temporary!(
+                    __tmp_279,
+                    std_chrono_month::constructor_2(&raw mut __tmp_279, (*this).month as u32)
+                );
+                operator_div_142(
+                    LvalueRef::bind(&mut __tmp_278),
+                    LvalueRef::bind(&mut __tmp_279),
+                )
+            }
+        };
+        object!(on, std_chrono_weekday::constructor_2((*this).day as u32));
+        let found : std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = { temporary!(__tmp_281: std_chrono_weekday_last = ZeroInitialization::zero_init());temporary!(__tmp_280: std_chrono_year_month_weekday_last = ZeroInitialization::zero_init());temporary!(__tmp_283: std_chrono_weekday_indexed = ZeroInitialization::zero_init());temporary!(__tmp_282: std_chrono_year_month_weekday = ZeroInitialization::zero_init());if   ( ( * this ) . week ) == ( 5 )   { std_chrono_year_month_weekday_last::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____10 ( LvalueRef::bind(& ( * (temporary!(__tmp_280 =   { let _a: *const std_chrono_year_month  = & date ; temporary!(__tmp_281 = std_chrono_weekday :: operator_index_16 ( LvalueRef::bind(&raw const on ) ,  *std::cell::LazyCell::force_mut(&mut *&raw mut last_119)  , ) ); operator_div_145 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_281 ) , ) }   ) ) ) ) , ) } else { std_chrono_year_month_weekday::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_282 =   { let _a: *const std_chrono_year_month  = & date ; temporary!(__tmp_283 = std_chrono_weekday :: operator_index_15 ( LvalueRef::bind(&raw const on ) ,   ( * this ) . week as u32   , ) ); operator_div_144 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_283 ) , ) }   ) ) ) ) , ) } } ;
+        return {
+            temporary!(__tmp_284: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+            ((std_chrono_duration_long__std_ratio_86400__1__::count(LvalueRef::bind(
+                &(*(temporary!(
+                    __tmp_284 = {
+                        let _a: *const std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___  = & found ;
+                        operator_sub_54(LvalueRef::bind(_a), LvalueRef::bind(&first))
+                    }
+                ))),
+            ))) * (86400_i64))
+                + ((*this).time)
+        };
+    }
+    pub unsafe fn constructor_1(this: *mut Self) {
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for std_chrono___zone_rule_change {
+    fn default() -> Self {
+        unsafe {
+            std_chrono___zone_rule_change {
+                kind: ('M' as libc::c_char),
+                month: 0,
+                week: 0,
+                day: 0,
+                time: 7200_i64,
+            }
+        }
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
+pub struct std_chrono___zone_rule {
+    pub is_valid: bool,
+    pub has_summer: bool,
+    pub standard_name: Vec<libc::c_char>,
+    pub summer_name: Vec<libc::c_char>,
+    pub standard_offset: i64,
+    pub summer_offset: i64,
+    pub start: std_chrono___zone_rule_change,
+    pub stop: std_chrono___zone_rule_change,
+    text_: Vec<libc::c_char>,
+    at_: usize,
+}
+impl std_chrono___zone_rule {
+    pub unsafe fn constructor_1(this: *mut Self, text: LvalueRef<Const<Vec<libc::c_char>>>) {
+        let text = text.as_ptr() as *const Vec<libc::c_char>;
+        (&raw mut (*this).is_valid).write(false);
+        (&raw mut (*this).has_summer).write(false);
+        (&raw mut (*this).standard_name).write(vec![0]);
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    &raw mut (*this).standard_name,
+                ));
+            }
+        });
+        (&raw mut (*this).summer_name).write(vec![0]);
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).summer_name));
+            }
+        });
+        (&raw mut (*this).standard_offset).write(0_i64);
+        (&raw mut (*this).summer_offset).write(0_i64);
+        (&raw mut (*this).start).write(<std_chrono___zone_rule_change>::default());
+        (&raw mut (*this).stop).write(<std_chrono___zone_rule_change>::default());
+        (&raw mut (*this).text_).write((*text).clone());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).text_));
+            }
+        });
+        (&raw mut (*this).at_).write(0_usize);
+        if ((*this).text_).len() <= 1 {
+            return;
+        }
+        {
+            temporary!(__tmp_285: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            {
+                (*this).standard_name = std::mem::replace(
+                    &mut (*(temporary!(
+                        __tmp_285,
+                        std_chrono___zone_rule::name(LvalueRef::bind(this), &raw mut __tmp_285,)
+                    ))),
+                    vec![0],
+                );
+            }
+        };
+        (*this).standard_offset = -std_chrono___zone_rule::time(LvalueRef::bind(this));
+        (*this).is_valid = true;
+        if ((*this).at_) == (((*this).text_).len() - 1) {
+            return;
+        }
+        {
+            temporary!(__tmp_286: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            {
+                (*this).summer_name = std::mem::replace(
+                    &mut (*(temporary!(
+                        __tmp_286,
+                        std_chrono___zone_rule::name(LvalueRef::bind(this), &raw mut __tmp_286,)
+                    ))),
+                    vec![0],
+                );
+            }
+        };
+        (*this).summer_offset =
+            if (std_chrono___zone_rule::peek(LvalueRef::bind((this).cast_const())) as i32)
+                == ((',' as libc::c_char) as i32)
+            {
+                ((*this).standard_offset) + (3600_i64)
+            } else {
+                -std_chrono___zone_rule::time(LvalueRef::bind(this))
+            };
+        (*this).has_summer =
+            std_chrono___zone_rule::next(LvalueRef::bind(this), ',' as libc::c_char);
+        if (*this).has_summer {
+            (*this).start = std_chrono___zone_rule::read_change(LvalueRef::bind(this));
+            std_chrono___zone_rule::next(LvalueRef::bind(this), ',' as libc::c_char);
+            (*this).stop = std_chrono___zone_rule::read_change(LvalueRef::bind(this));
+        }
+    }
+    pub unsafe fn info(
+        this: LvalueRef<Const<Self>>,
+        __return: *mut std_chrono_sys_info,
+        mut time: i64,
+    ) {
+        let this = this.as_ptr() as *const std_chrono___zone_rule;
+        let info: *mut std_chrono_sys_info = __return as *mut std_chrono_sys_info;
+        std_chrono_sys_info::constructor_1(__return);
+        let _returned_info = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
+        {
+            temporary!(__tmp_287: i32 = ZeroInitialization::zero_init());
+            (*info).save = {
+                let mut __v: std_chrono_duration_long__std_ratio_60__1__ =
+                    ZeroInitialization::zero_init();
+                std_chrono_duration_long__std_ratio_60__1__::constructor_3_2(
+                    &raw mut __v,
+                    LvalueRef::bind(temporary!(__tmp_287 = 0)),
+                );
+                __v
+            }
+        };
+        if !((*this).has_summer) {
+            ( * info ) . begin = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::min ( ) ;
+            ( * info ) . end = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::max ( ) ;
+            (*info).offset = {
+                let mut __v: std_chrono_duration_long__std_ratio_1__1__ =
+                    ZeroInitialization::zero_init();
+                std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
+                    &raw mut __v,
+                    LvalueRef::bind(&(*this).standard_offset),
+                );
+                __v
+            };
+            {
+                (*info).abbrev = ((*this).standard_name).clone();
+            };
+            _returned_info.release();
+            return;
+        }
+        let year: i32 = {
+            temporary!(__tmp_292: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_291: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___ = ZeroInitialization::zero_init());
+            temporary!(__tmp_290: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+            temporary!(__tmp_289: std_chrono_year_month_day = ZeroInitialization::zero_init());
+            temporary!(__tmp_288: std_chrono_year = ZeroInitialization::zero_init());
+            std_chrono_year::to_i32(LvalueRef::bind(
+                &(*(temporary!(
+                    __tmp_288 = std_chrono_year_month_day::year(LvalueRef::bind(
+                        &(*(temporary!(
+                            __tmp_289,
+                            std_chrono_year_month_day::constructor_3(
+                                &raw mut __tmp_289,
+                                LvalueRef::bind(temporary!(
+                                    __tmp_290 = {
+                                        temporary!(__tmp_291, std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(&raw mut __tmp_291, LvalueRef::bind(temporary!(__tmp_292, std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(&raw mut __tmp_292, LvalueRef::bind(& time )) ) )) );
+                                        floor_48(LvalueRef::bind(&mut __tmp_291))
+                                    }
+                                ))
+                            )
+                        )))
+                    ),)
+                ))),
+            ))
+        };
+        let mut before: i64 = (-9223372036854775807_i64) - (1_i64);
+        let mut after: i64 = 9223372036854775807_i64;
+        let mut is_summer: bool = false;
+        {
+            let mut y: i32 = (year) - (1);
+            'loop_: while (y) <= ((year) + (1)) {
+                'for_body: {
+                    let first: i64 = {
+                        temporary!(__tmp_297: std_chrono_year = ZeroInitialization::zero_init());
+                        temporary!(__tmp_296: std_chrono_year_month = ZeroInitialization::zero_init());
+                        temporary!(__tmp_295: std_chrono_year_month_day = ZeroInitialization::zero_init());
+                        temporary!(__tmp_294: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___ = ZeroInitialization::zero_init());
+                        temporary!(__tmp_293: std_chrono_duration_long__std_ratio_86400__1__ = ZeroInitialization::zero_init());
+                        ( std_chrono_duration_long__std_ratio_86400__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_293 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1___::time_since_epoch ( LvalueRef::bind(& ( * (temporary!(__tmp_294 = std_chrono_year_month_day::to_std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_86400__1____14 ( LvalueRef::bind(& ( * (temporary!(__tmp_295 =   { temporary!(__tmp_296 =   { temporary!(__tmp_297, std_chrono_year::constructor_2(&raw mut __tmp_297, y ) ); operator_div_142 ( LvalueRef ::bind ( & mut __tmp_297 ) , LvalueRef ::bind ( & (*std::cell::LazyCell::force_mut(&mut *&raw mut January_146)) ) , ) }   ); operator_div_143 ( LvalueRef ::bind ( & mut __tmp_296 ) , 1 , ) }   ) ) ) ) , ) ) ) ) ) , ) ) ) ) ) , ) ) * ( 86400_i64 )
+                    };
+                    let starts: i64 = ((first)
+                        + (std_chrono___zone_rule_change::seconds_in(
+                            LvalueRef::bind(&raw const (*this).start),
+                            y,
+                        )))
+                        - ((*this).standard_offset);
+                    let stops: i64 = ((first)
+                        + (std_chrono___zone_rule_change::seconds_in(
+                            LvalueRef::bind(&raw const (*this).stop),
+                            y,
+                        )))
+                        - ((*this).summer_offset);
+                    let starts_later: bool = (starts) > (stops);
+                    {
+                        let mut i: i32 = 0;
+                        'loop_: while (i) < (2) {
+                            'for_body: {
+                                let to_summer: bool =
+                                    (((i) == (1)) as i32) == (starts_later as i32);
+                                let at: i64 = if to_summer { starts } else { stops };
+                                if (at) <= (time) {
+                                    before = at;
+                                    is_summer = to_summer;
+                                } else if (at) < (after) {
+                                    after = at;
+                                }
+                            }
+                            i.prefix_inc();
+                        }
+                    }
+                }
+                y.prefix_inc();
+            }
+        }
+        {
+            temporary!(__tmp_298: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+            (*info).begin = {
+                let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = ZeroInitialization::zero_init();
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_298, std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(&raw mut __tmp_298, LvalueRef::bind(& before )) ) )) ;
+                __v
+            }
+        };
+        {
+            temporary!(__tmp_299: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+            (*info).end = {
+                let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = ZeroInitialization::zero_init();
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_299, std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(&raw mut __tmp_299, LvalueRef::bind(& after )) ) )) ;
+                __v
+            }
+        };
+        (*info).offset = {
+            let mut __v: std_chrono_duration_long__std_ratio_1__1__ =
+                ZeroInitialization::zero_init();
+            std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
+                &raw mut __v,
+                LvalueRef::bind(if is_summer {
+                    &(*this).summer_offset as *const i64
+                } else {
+                    &(*this).standard_offset as *const i64
+                }),
+            );
+            __v
+        };
+        {
+            (*info).abbrev = (*if is_summer {
+                &(*this).summer_name as *const Vec<libc::c_char>
+            } else {
+                &(*this).standard_name as *const Vec<libc::c_char>
+            })
+            .clone();
+        };
+        if is_summer {
+            {
+                temporary!(__tmp_301: i64 = ZeroInitialization::zero_init());
+                temporary!(__tmp_300: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+                (*info).save = {
+                    temporary!(
+                        __tmp_300,
+                        std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
+                            &raw mut __tmp_300,
+                            LvalueRef::bind(temporary!(
+                                __tmp_301 = ((*this).summer_offset) - ((*this).standard_offset)
+                            ))
+                        )
+                    );
+                    duration_cast_31(LvalueRef::bind(&mut __tmp_300))
+                }
+            };
+        }
+        _returned_info.release();
+        return;
+    }
+    unsafe fn peek(this: LvalueRef<Const<Self>>) -> libc::c_char {
+        let this = this.as_ptr() as *const std_chrono___zone_rule;
+        return if ((*this).at_) < (((*this).text_).len() - 1) {
+            (&(*this)).text_[(*this).at_]
+        } else {
+            '\0' as libc::c_char
+        };
+    }
+    unsafe fn next(this: LvalueRef<Self>, mut c: libc::c_char) -> bool {
+        let this = this.as_ptr() as *mut std_chrono___zone_rule;
+        if (std_chrono___zone_rule::peek(LvalueRef::bind((this).cast_const())) as i32) != (c as i32)
+        {
+            return false;
+        }
+        (*this).at_.prefix_inc();
+        return true;
+    }
+    unsafe fn name(this: LvalueRef<Self>, __return: *mut Vec<libc::c_char>) {
+        let this = this.as_ptr() as *mut std_chrono___zone_rule;
+        let mut name: Vec<libc::c_char> = vec![0];
+        let _dtor_name = DestroyGuard::new(&raw mut name);
+        if std_chrono___zone_rule::next(LvalueRef::bind(this), '<' as libc::c_char) {
+            'loop_: while (((*this).at_) < (((*this).text_).len() - 1))
+                && (!(std_chrono___zone_rule::next(LvalueRef::bind(this), '>' as libc::c_char)))
+            {
+                {
+                    let mut __tmp_302 = { (&mut (*this)).text_[(*this).at_.postfix_inc()] };
+                    (name).append_chars(&[__tmp_302]);
+                };
+            }
+            __return.write(std::mem::replace(&mut name, vec![0]));
+            return;
+        }
+        'loop_: while (((std_chrono___zone_rule::peek(LvalueRef::bind((this).cast_const()))
+            as i32)
+            >= (('a' as libc::c_char) as i32))
+            && ((std_chrono___zone_rule::peek(LvalueRef::bind((this).cast_const())) as i32)
+                <= (('z' as libc::c_char) as i32)))
+            || (((std_chrono___zone_rule::peek(LvalueRef::bind((this).cast_const())) as i32)
+                >= (('A' as libc::c_char) as i32))
+                && ((std_chrono___zone_rule::peek(LvalueRef::bind((this).cast_const())) as i32)
+                    <= (('Z' as libc::c_char) as i32)))
+        {
+            {
+                let mut __tmp_303 = { (&mut (*this)).text_[(*this).at_.postfix_inc()] };
+                (name).append_chars(&[__tmp_303]);
+            };
+        }
+        __return.write(std::mem::replace(&mut name, vec![0]));
+        return;
+    }
+    unsafe fn number(this: LvalueRef<Self>) -> i32 {
+        let this = this.as_ptr() as *mut std_chrono___zone_rule;
+        let mut n: i32 = 0;
+        'loop_: while ((std_chrono___zone_rule::peek(LvalueRef::bind((this).cast_const())) as i32)
+            >= (('0' as libc::c_char) as i32))
+            && ((std_chrono___zone_rule::peek(LvalueRef::bind((this).cast_const())) as i32)
+                <= (('9' as libc::c_char) as i32))
+        {
+            n = ((n) * (10))
+                + (((&mut (*this)).text_[(*this).at_.postfix_inc()] as i32)
+                    - (('0' as libc::c_char) as i32));
+        }
+        return n;
+    }
+    unsafe fn time(this: LvalueRef<Self>) -> i64 {
+        let this = this.as_ptr() as *mut std_chrono___zone_rule;
+        let negative: bool =
+            std_chrono___zone_rule::next(LvalueRef::bind(this), '-' as libc::c_char);
+        if !(negative) {
+            std_chrono___zone_rule::next(LvalueRef::bind(this), '+' as libc::c_char);
+        }
+        let mut seconds: i64 =
+            (std_chrono___zone_rule::number(LvalueRef::bind(this)) as i64) * (3600_i64);
+        if std_chrono___zone_rule::next(LvalueRef::bind(this), ':' as libc::c_char) {
+            seconds += ((std_chrono___zone_rule::number(LvalueRef::bind(this))) * (60)) as i64;
+            if std_chrono___zone_rule::next(LvalueRef::bind(this), ':' as libc::c_char) {
+                seconds += std_chrono___zone_rule::number(LvalueRef::bind(this)) as i64;
+            }
+        }
+        return if negative { -seconds } else { seconds };
+    }
+    unsafe fn read_change(this: LvalueRef<Self>) -> std_chrono___zone_rule_change {
+        let this = this.as_ptr() as *mut std_chrono___zone_rule;
+        let mut c: std_chrono___zone_rule_change = <std_chrono___zone_rule_change>::default();
+        if std_chrono___zone_rule::next(LvalueRef::bind(this), 'M' as libc::c_char) {
+            c.month = std_chrono___zone_rule::number(LvalueRef::bind(this));
+            std_chrono___zone_rule::next(LvalueRef::bind(this), '.' as libc::c_char);
+            c.week = std_chrono___zone_rule::number(LvalueRef::bind(this));
+            std_chrono___zone_rule::next(LvalueRef::bind(this), '.' as libc::c_char);
+            c.day = std_chrono___zone_rule::number(LvalueRef::bind(this));
+        } else {
+            c.kind = if std_chrono___zone_rule::next(LvalueRef::bind(this), 'J' as libc::c_char) {
+                'J' as libc::c_char
+            } else {
+                'n' as libc::c_char
+            };
+            c.day = std_chrono___zone_rule::number(LvalueRef::bind(this));
+        }
+        if std_chrono___zone_rule::next(LvalueRef::bind(this), '/' as libc::c_char) {
+            c.time = std_chrono___zone_rule::time(LvalueRef::bind(this));
+        }
+        return c;
+    }
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_chrono___zone_rule>) {
+        let _a0 = _a0.as_ptr() as *mut std_chrono___zone_rule;
+        (&raw mut (*this).is_valid).write((*_a0).is_valid);
+        (&raw mut (*this).has_summer).write((*_a0).has_summer);
+        (&raw mut (*this).standard_name)
+            .write(std::mem::replace(&mut (*_a0).standard_name, vec![0]));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    &raw mut (*this).standard_name,
+                ));
+            }
+        });
+        (&raw mut (*this).summer_name).write(std::mem::replace(&mut (*_a0).summer_name, vec![0]));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).summer_name));
+            }
+        });
+        (&raw mut (*this).standard_offset).write((*_a0).standard_offset);
+        (&raw mut (*this).summer_offset).write((*_a0).summer_offset);
+        (&raw mut (*this).start).write((*_a0).start);
+        (&raw mut (*this).stop).write((*_a0).stop);
+        (&raw mut (*this).text_).write(std::mem::replace(&mut (*_a0).text_, vec![0]));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).text_));
+            }
+        });
+        (&raw mut (*this).at_).write((*_a0).at_);
+    }
+}
+pub unsafe fn __zone_directory_154() -> *const libc::c_char {
+    return c"/usr/share/zoneinfo/".as_ptr();
+}
+pub unsafe fn __read_file_155(
+    __return: *mut Vec<libc::c_char>,
+    name: LvalueRef<Const<Vec<libc::c_char>>>,
+) {
+    let name = name.as_ptr() as *const Vec<libc::c_char>;
+    let mut text: Vec<libc::c_char> = vec![0];
+    let _dtor_text = DestroyGuard::new(&raw mut text);
+    let mut file: *mut ::libc::FILE = libc::fopen((*name).as_ptr(), c"rb".as_ptr());
+    if !(!(file).is_null()) {
+        __return.write(std::mem::replace(&mut text, vec![0]));
+        return;
+    }
+    object!(chars, CxxVector<libc::c_char>, |chars| {
+        Constructor::construct(chars, (4096_usize,))
+    });
+    'loop_: loop {
+        let mut n: usize = c_fread(
+            (chars).data() as *mut ::libc::c_void,
+            1_usize,
+            (chars).size(),
+            file,
+        );
+        if !(n != 0) {
+            break;
+        }
+        {
+            let mut __tmp_304 = { ((chars).data()).cast_const() };
+            (text).splice((text).len().saturating_sub(1)..(text).len(), {
+                let mut v = ::std::slice::from_raw_parts(__tmp_304, n).to_vec();
+                v.push(0);
+                v
+            });
+        };
+    }
+    libc::fclose(file);
+    __return.write(std::mem::replace(&mut text, vec![0]));
+    return;
+}
+pub unsafe fn operator_eq_156(
+    a: LvalueRef<Const<std_chrono_time_zone>>,
+    b: LvalueRef<Const<std_chrono_time_zone>>,
+) -> bool {
+    let a = a.as_ptr() as *const std_chrono_time_zone;
+    let b = b.as_ptr() as *const std_chrono_time_zone;
+    return (&(*a).name_) == (&(*b).name_);
+}
+pub unsafe fn operator_cmp_157(
+    a: LvalueRef<Const<std_chrono_time_zone>>,
+    b: LvalueRef<Const<std_chrono_time_zone>>,
+) -> libcc2rs::StrongOrdering {
+    let a = a.as_ptr() as *const std_chrono_time_zone;
+    let b = b.as_ptr() as *const std_chrono_time_zone;
+    return StrongOrdering::from(((*a).name_).compare_chars(((*b).name_).chars()));
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
+pub struct std_chrono_time_zone_period {
+    pub begin: i64,
+    pub offset: i64,
+    pub save: i64,
+    pub name: Vec<libc::c_char>,
+}
+impl std_chrono_time_zone_period {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std_chrono_time_zone_period>) {
+        let _a0 = _a0.as_ptr() as *mut std_chrono_time_zone_period;
+        (&raw mut (*this).begin).write((*_a0).begin);
+        (&raw mut (*this).offset).write((*_a0).offset);
+        (&raw mut (*this).save).write((*_a0).save);
+        (&raw mut (*this).name).write(std::mem::replace(&mut (*_a0).name, vec![0]));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).name));
+            }
+        });
+    }
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).begin).write(0_i64);
+        (&raw mut (*this).offset).write(0_i64);
+        (&raw mut (*this).save).write(0_i64);
+        (&raw mut (*this).name).write(vec![0]);
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).name));
+            }
+        });
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_three_way_comparable]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
+pub struct std_chrono_time_zone {
+    name_: Vec<libc::c_char>,
+    is_loaded_: bool,
+    periods_: CxxVector<std_chrono_time_zone_period>,
+    rule_: Vec<libc::c_char>,
+}
+impl std_chrono_time_zone {
+    pub unsafe fn constructor_1(this: *mut Self, name: ParameterObject<Vec<libc::c_char>>) {
+        let name = name.as_ptr() as *mut Vec<libc::c_char>;
+        (&raw mut (*this).name_).write(std::mem::replace(&mut (*name), vec![0]));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).name_));
+            }
+        });
+        (&raw mut (*this).is_loaded_).write(false);
+        Constructor::construct(&raw mut (*this).periods_, ());
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).periods_));
+            }
+        });
+        (&raw mut (*this).rule_).write(vec![0]);
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).rule_));
+            }
+        });
+    }
+    pub unsafe fn constructor_2(this: *mut Self, _a0: RvalueRef<std_chrono_time_zone>) {
+        let _a0 = _a0.as_ptr() as *mut std_chrono_time_zone;
+        (&raw mut (*this).name_).write(std::mem::replace(&mut (*_a0).name_, vec![0]));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).name_));
+            }
+        });
+        (&raw mut (*this).is_loaded_).write((*_a0).is_loaded_);
+        Constructor::construct(
+            &raw mut (*this).periods_,
+            ((&mut (*_a0).periods_).bind_rvalue(),),
+        );
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).periods_));
+            }
+        });
+        (&raw mut (*this).rule_).write(std::mem::replace(&mut (*_a0).rule_, vec![0]));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).rule_));
+            }
+        });
+    }
+    pub unsafe fn name(
+        this: LvalueRef<Const<Self>>,
+    ) -> std_basic_string_view_char__std_char_traits_char__ {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *const std_chrono_time_zone;
+        return basic_string_convert_158(LvalueRef::bind(&(*this).name_));
+    }
+    unsafe fn __number(
+        data: LvalueRef<Const<Vec<libc::c_char>>>,
+        mut at: usize,
+        mut size: usize,
+    ) -> i64 {
+        let data = data.as_ptr() as *const Vec<libc::c_char>;
+        let negative: bool = ((((&(*data))[at] as u8) as i32) & (128)) != (0);
+        let mut n: u64 = if negative { !0_u64 } else { 0_u64 };
+        {
+            let mut i: usize = 0_usize;
+            'loop_: while (i) < (size) {
+                'for_body: {
+                    n = ((n) << (8)) | (((&(*data))[(at).wrapping_add(i)] as u8) as u64);
+                }
+                i.prefix_inc();
+            }
+        }
+        return n as i64;
+    }
+    unsafe fn __load(this: LvalueRef<Const<Self>>) {
+        let this = this.as_ptr() as *const std_chrono_time_zone;
+        std::cell::LazyCell::force(&*&raw const loading_159);
+        object!(
+            lock,
+            std_lock_guard_std_mutex_::constructor_1(LvalueRef::bind(
+                &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut loading_159))
+            ))
+        );
+        if (*this).is_loaded_ {
+            return;
+        }
+        (*(&raw const (*this).is_loaded_).cast_mut()) = true;
+        object!(data, Vec<libc::c_char>, |data| {
+            temporary!(__tmp_305: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            {
+                temporary!(
+                    __tmp_305 = {
+                        let mut __tmp_306 = { __zone_directory_154() };
+                        let mut __s =
+                            ::std::slice::from_raw_parts(__tmp_306, libc::strlen(__tmp_306))
+                                .to_vec();
+                        __s.extend_from_slice(&(*this).name_);
+                        __s
+                    }
+                );
+                __read_file_155(data, LvalueRef::bind(&mut __tmp_305))
+            }
+        });
+        if {
+            temporary!(__tmp_307: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            (((data).len() - 1) < (44_usize))
+                || (!((*temporary!(
+                    __tmp_307,
+                    throwing_basic_string_substr_160(
+                        &raw mut __tmp_307,
+                        LvalueRef::bind(&data),
+                        0_usize,
+                        4_usize,
+                    )
+                )) == {
+                    std::slice::from_raw_parts(
+                        c"TZif".as_ptr(),
+                        (0..)
+                            .take_while(|&i| *(c"TZif".as_ptr()).add(i) != 0)
+                            .count()
+                            + 1,
+                    )
+                    .to_vec()
+                }))
+        } {
+            {
+                temporary!(__tmp_308: std_chrono_time_zone_period = ZeroInitialization::zero_init());
+                CxxVector::push_back(
+                    ((&raw const (*this).periods_).cast_mut()).bind_lvalue(),
+                    (temporary!(
+                        __tmp_308 = std_chrono_time_zone_period {
+                            begin: ((-9223372036854775807_i64) - (1_i64)),
+                            offset: 0_i64,
+                            save: 0_i64,
+                            name: std::slice::from_raw_parts(
+                                c"UTC".as_ptr(),
+                                (0..)
+                                    .take_while(|&i| *(c"UTC".as_ptr()).add(i) != 0)
+                                    .count()
+                                    + 1
+                            )
+                            .to_vec(),
+                        }
+                    ))
+                    .bind_rvalue(),
+                )
+            };
+            return;
+        }
+        let mut header: usize = 0_usize;
+        let mut width: usize = 4_usize;
+        if (data[4_usize] as i32) >= (('2' as libc::c_char) as i32) {
+            header = std_chrono_time_zone::__end(LvalueRef::bind(&data), 0_usize, 4_usize);
+            width = 8_usize;
+        }
+        let times: usize = std_chrono_time_zone::__number(
+            LvalueRef::bind(&data),
+            (header).wrapping_add(32_usize),
+            4_usize,
+        ) as usize;
+        let types: usize = std_chrono_time_zone::__number(
+            LvalueRef::bind(&data),
+            (header).wrapping_add(36_usize),
+            4_usize,
+        ) as usize;
+        let at: usize = (header).wrapping_add(44_usize);
+        let indexes: usize = (at).wrapping_add((times).wrapping_mul(width));
+        let records: usize = (indexes).wrapping_add(times);
+        let names: usize = (records).wrapping_add((types).wrapping_mul(6_usize));
+        let mut standard: i64 = 0_i64;
+        {
+            let mut i: usize = 0_usize;
+            'loop_: while (i) <= (times) {
+                'for_body: {
+                    let type_: usize = if (i) == (0_usize) {
+                        0
+                    } else {
+                        (data[((indexes).wrapping_add(i)).wrapping_sub(1_usize)] as u8) as i32
+                    } as usize;
+                    let record: usize = (records).wrapping_add((type_).wrapping_mul(6_usize));
+                    object!(p, std_chrono_time_zone_period::constructor_1());
+                    p.begin = if (i) == (0_usize) {
+                        (-9223372036854775807_i64) - (1_i64)
+                    } else {
+                        {
+                            let _at: usize =
+                                (at).wrapping_add(((i).wrapping_sub(1_usize)).wrapping_mul(width));
+                            let _size: usize = width;
+                            std_chrono_time_zone::__number(LvalueRef::bind(&data), _at, _size)
+                        }
+                    };
+                    p.offset =
+                        std_chrono_time_zone::__number(LvalueRef::bind(&data), record, 4_usize);
+                    let is_summer: bool = (data[(record).wrapping_add(4_usize)] as i32) != (0);
+                    if !(is_summer) {
+                        standard = p.offset;
+                    }
+                    if is_summer {
+                        p.save = (p.offset) - (standard);
+                        {
+                            let mut next: usize = i;
+                            'loop_: while ((p.save) != (3600_i64)) && ((next) < (times)) {
+                                'for_body: {
+                                    let other: usize = (records).wrapping_add(
+                                        ((data[(indexes).wrapping_add(next)] as u8) as usize)
+                                            .wrapping_mul(6_usize as usize),
+                                    );
+                                    if (data[(other).wrapping_add(4_usize)] as i32) == (0) {
+                                        let save: i64 = (p.offset)
+                                            - (std_chrono_time_zone::__number(
+                                                LvalueRef::bind(&data),
+                                                other,
+                                                4_usize,
+                                            ));
+                                        p.save = if ((save) == (3600_i64)) || ((p.save) <= (0_i64))
+                                        {
+                                            save
+                                        } else {
+                                            p.save
+                                        };
+                                        break 'loop_;
+                                    }
+                                }
+                                next.prefix_inc();
+                            }
+                        }
+                        p.save = if (p.save) <= (0_i64) {
+                            3600_i64
+                        } else {
+                            p.save
+                        };
+                    } else {
+                        p.save = 0_i64;
+                    }
+                    {
+                        temporary!(__tmp_309: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                        {
+                            p.name = std::mem::replace(
+                                &mut (*(temporary!(
+                                    __tmp_309 = {
+                                        let mut __tmp_310 = {
+                                            (data).as_ptr().offset((names) as isize).offset(
+                                                ((data[(record).wrapping_add(5_usize)] as u8)
+                                                    as i32)
+                                                    as isize,
+                                            )
+                                        };
+                                        std::slice::from_raw_parts(
+                                            __tmp_310,
+                                            (0..).take_while(|&i| *(__tmp_310).add(i) != 0).count()
+                                                + 1,
+                                        )
+                                        .to_vec()
+                                    }
+                                ))),
+                                vec![0],
+                            );
+                        }
+                    };
+                    if ((i) > (0_usize))
+                        && (((*((*this).periods_).back()).offset) == (p.offset))
+                        && (((*((*this).periods_).back()).save) == (p.save))
+                        && ((&(*((*this).periods_).back()).name) == (&p.name))
+                    {
+                        break 'for_body;
+                    }
+                    if ((i) > (0_usize)) && ((p.begin) <= (-((1_i64) << (59)))) {
+                        assign!((*((*this).periods_).back()) = p);
+                        (*((*this).periods_).back()).begin = (-9223372036854775807_i64) - (1_i64);
+                        break 'for_body;
+                    }
+                    CxxVector::push_back(
+                        ((&raw const (*this).periods_).cast_mut()).bind_lvalue(),
+                        (&mut p).bind_lvalue_const(),
+                    );
+                }
+                i.prefix_inc();
+            }
+        }
+        if (width) == (8_usize) {
+            let rule: usize =
+                (std_chrono_time_zone::__end(LvalueRef::bind(&data), header, 8_usize))
+                    .wrapping_add(1_usize);
+            let end: usize = (data).find_chars(&['\n' as libc::c_char], rule);
+            if ((rule) < ((data).len() - 1)) && ((end) != (usize::MAX)) {
+                {
+                    temporary!(__tmp_311: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    {
+                        (*(&raw const (*this).rule_).cast_mut()) = std::mem::replace(
+                            &mut (*(temporary!(__tmp_311, {
+                                let _pos: usize = rule;
+                                let _n: usize = (end).wrapping_sub(rule);
+                                throwing_basic_string_substr_160(
+                                    &raw mut __tmp_311,
+                                    LvalueRef::bind(&data),
+                                    _pos,
+                                    _n,
+                                )
+                            }))),
+                            vec![0],
+                        );
+                    }
+                };
+            }
+        }
+    }
+    unsafe fn __end(
+        data: LvalueRef<Const<Vec<libc::c_char>>>,
+        mut header: usize,
+        mut width: usize,
+    ) -> usize {
+        let data = data.as_ptr() as *const Vec<libc::c_char>;
+        let count: FnPtr<fn(usize) -> usize> = lambda!(
+            {
+                let data: *const Vec<libc::c_char> = data;
+                let header: *mut usize = &mut header;
+            },
+            |mut i: usize| -> usize {
+                return std_chrono_time_zone::__number(
+                    LvalueRef::bind(data),
+                    ((*header).wrapping_add(20_usize)).wrapping_add((i).wrapping_mul(4_usize)),
+                    4_usize,
+                ) as usize;
+            }
+        );
+        return ((((((((header).wrapping_add(44_usize))
+            .wrapping_add((count.call(3_usize)).wrapping_mul(width)))
+        .wrapping_add(count.call(3_usize)))
+        .wrapping_add((count.call(4_usize)).wrapping_mul(6_usize)))
+        .wrapping_add(count.call(5_usize)))
+        .wrapping_add((count.call(2_usize)).wrapping_mul((width).wrapping_add(4_usize))))
+        .wrapping_add(count.call(1_usize)))
+        .wrapping_add(count.call(0_usize));
+    }
+    unsafe fn __info(
+        this: LvalueRef<Const<Self>>,
+        __return: *mut std_chrono_sys_info,
+        mut time: i64,
+    ) {
+        let this = this.as_ptr() as *const std_chrono_time_zone;
+        std_chrono_time_zone::__load(LvalueRef::bind(this));
+        let mut i: usize = (((*this).periods_).size()).wrapping_sub(1_usize);
+        'loop_: while ((i) > (0_usize)) && (((*((*this).periods_).element(i)).begin) > (time)) {
+            i.prefix_dec();
+        }
+        let found: *const std_chrono_time_zone_period = &(*((*this).periods_).element(i));
+        if (((i).wrapping_add(1_usize)) == (((*this).periods_).size()))
+            && (!(((*this).rule_).len() <= 1))
+        {
+            object!(
+                rule,
+                std_chrono___zone_rule::constructor_1(LvalueRef::bind(
+                    &(*(&raw const (*this).rule_).cast_mut())
+                ))
+            );
+            if rule.has_summer {
+                let info: *mut std_chrono_sys_info = __return as *mut std_chrono_sys_info;
+                std_chrono___zone_rule::info(LvalueRef::bind(&raw const rule), __return, time);
+                let _returned_info = ::libcc2rs::ReturnGuard::new({
+                    let __object = __return;
+                    move || {
+                        Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+                    }
+                });
+                if {
+                    temporary!(__tmp_312: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+                    ( std_chrono_duration_long__std_ratio_1__1__::count ( LvalueRef::bind(& ( * (temporary!(__tmp_312 = std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::time_since_epoch ( LvalueRef::bind(&raw const ( * info ) . begin ) , ) ) ) ) ) , ) ) < ( ( * found ) . begin )
+                } {
+                    {
+                        temporary!(__tmp_313: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+                        (*info).begin = {
+                            let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = ZeroInitialization::zero_init();
+                            std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_313, std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(&raw mut __tmp_313, LvalueRef::bind(& ( * found ) . begin )) ) )) ;
+                            __v
+                        }
+                    };
+                }
+                _returned_info.release();
+                return;
+            }
+        }
+        let info: *mut std_chrono_sys_info = __return as *mut std_chrono_sys_info;
+        std_chrono_sys_info::constructor_1(__return);
+        let _returned_info = ::libcc2rs::ReturnGuard::new({
+            let __object = __return;
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
+            }
+        });
+        {
+            temporary!(__tmp_314: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+            (*info).begin = if ((*found).begin) == ((-9223372036854775807_i64) - (1_i64)) {
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::min ( )
+            } else {
+                {
+                    let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = ZeroInitialization::zero_init();
+                    std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_314, std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(&raw mut __tmp_314, LvalueRef::bind(& ( * found ) . begin )) ) )) ;
+                    __v
+                }
+            }
+        };
+        {
+            temporary!(__tmp_315: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+            (*info).end = if ((i).wrapping_add(1_usize)) == (((*this).periods_).size()) {
+                std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::max ( )
+            } else {
+                {
+                    let mut __v: std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___  = ZeroInitialization::zero_init();
+                    std_chrono_time_point_std_chrono_system_clock__std_chrono_duration_long__std_ratio_1__1___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_315, std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(&raw mut __tmp_315, LvalueRef::bind(& (*(( * this ) . periods_ ).element( ( i ) . wrapping_add ( 1_usize )  )) . begin )) ) )) ;
+                    __v
+                }
+            }
+        };
+        (*info).offset = {
+            let mut __v: std_chrono_duration_long__std_ratio_1__1__ =
+                ZeroInitialization::zero_init();
+            std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
+                &raw mut __v,
+                LvalueRef::bind(&(*found).offset),
+            );
+            __v
+        };
+        {
+            temporary!(__tmp_316: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+            (*info).save = {
+                temporary!(
+                    __tmp_316,
+                    std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
+                        &raw mut __tmp_316,
+                        LvalueRef::bind(&(*found).save)
+                    )
+                );
+                duration_cast_31(LvalueRef::bind(&mut __tmp_316))
+            }
+        };
+        {
+            (*info).abbrev = ((*found).name).clone();
+        };
+        _returned_info.release();
+        return;
+    }
+}
+pub unsafe fn operator_eq_161(
+    a: LvalueRef<Const<std_chrono_time_zone_link>>,
+    b: LvalueRef<Const<std_chrono_time_zone_link>>,
+) -> bool {
+    let a = a.as_ptr() as *const std_chrono_time_zone_link;
+    let b = b.as_ptr() as *const std_chrono_time_zone_link;
+    return (&(*a).name_) == (&(*b).name_);
+}
+pub unsafe fn operator_cmp_162(
+    a: LvalueRef<Const<std_chrono_time_zone_link>>,
+    b: LvalueRef<Const<std_chrono_time_zone_link>>,
+) -> libcc2rs::StrongOrdering {
+    let a = a.as_ptr() as *const std_chrono_time_zone_link;
+    let b = b.as_ptr() as *const std_chrono_time_zone_link;
+    return StrongOrdering::from(((*a).name_).compare_chars(((*b).name_).chars()));
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_three_way_comparable]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
+pub struct std_chrono_time_zone_link {
+    name_: Vec<libc::c_char>,
+    target_: Vec<libc::c_char>,
+}
+impl std_chrono_time_zone_link {
+    pub unsafe fn constructor_1(
+        this: *mut Self,
+        name: ParameterObject<Vec<libc::c_char>>,
+        target: ParameterObject<Vec<libc::c_char>>,
+    ) {
+        let name = name.as_ptr() as *mut Vec<libc::c_char>;
+        let target = target.as_ptr() as *mut Vec<libc::c_char>;
+        (&raw mut (*this).name_).write(std::mem::replace(&mut (*name), vec![0]));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).name_));
+            }
+        });
+        (&raw mut (*this).target_).write(std::mem::replace(&mut (*target), vec![0]));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).target_));
+            }
+        });
+    }
+    pub unsafe fn constructor_2(this: *mut Self, _a0: RvalueRef<std_chrono_time_zone_link>) {
+        let _a0 = _a0.as_ptr() as *mut std_chrono_time_zone_link;
+        (&raw mut (*this).name_).write(std::mem::replace(&mut (*_a0).name_, vec![0]));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).name_));
+            }
+        });
+        (&raw mut (*this).target_).write(std::mem::replace(&mut (*_a0).target_, vec![0]));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).target_));
+            }
+        });
+    }
+    pub unsafe fn name(
+        this: LvalueRef<Const<Self>>,
+    ) -> std_basic_string_view_char__std_char_traits_char__ {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *const std_chrono_time_zone_link;
+        return basic_string_convert_158(LvalueRef::bind(&(*this).name_));
+    }
+    pub unsafe fn target(
+        this: LvalueRef<Const<Self>>,
+    ) -> std_basic_string_view_char__std_char_traits_char__ {
+        let _noexcept = ::libcc2rs::NoExcept::new();
+        let this = this.as_ptr() as *const std_chrono_time_zone_link;
+        return basic_string_convert_158(LvalueRef::bind(&(*this).target_));
+    }
+}
+static mut loading_159: std::cell::LazyCell<std_mutex> = std::cell::LazyCell::new(|| unsafe {
+    {
+        let __static: std_mutex = {
+            let mut __v: std_mutex = ZeroInitialization::zero_init();
+            std_mutex::constructor_1(&raw mut __v);
+            __v
+        };
+        libcc2rs::register_static_destructor(|| {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                std::cell::LazyCell::force_mut(&mut *&raw mut loading_159),
+            ))
+        });
+        __static
+    }
+});
+pub static mut preferred_separator_163: std::cell::LazyCell<libc::c_char> =
     std::cell::LazyCell::new(|| unsafe { '/' as libc::c_char });
 pub type std_filesystem_path_format = u8;
 pub const std_filesystem_path_format_native_format: std_filesystem_path_format = 0;
 pub const std_filesystem_path_format_generic_format: std_filesystem_path_format = 1;
 pub const std_filesystem_path_format_auto_format: std_filesystem_path_format = 2;
-pub unsafe fn operator_div_94(
+pub unsafe fn operator_div_164(
     __return: *mut std_filesystem_path,
     a: LvalueRef<Const<std_filesystem_path>>,
     b: LvalueRef<Const<std_filesystem_path>>,
@@ -7059,7 +12242,7 @@ pub unsafe fn operator_div_94(
     _returned_result.release();
     return;
 }
-pub unsafe fn operator_eq_95(
+pub unsafe fn operator_eq_165(
     a: LvalueRef<Const<std_filesystem_path>>,
     b: LvalueRef<Const<std_filesystem_path>>,
 ) -> bool {
@@ -7068,7 +12251,7 @@ pub unsafe fn operator_eq_95(
     return (std_filesystem_path::compare_61(LvalueRef::bind(&raw const (*a)), LvalueRef::bind(b)))
         == (0);
 }
-pub unsafe fn operator_cmp_96(
+pub unsafe fn operator_cmp_166(
     a: LvalueRef<Const<std_filesystem_path>>,
     b: LvalueRef<Const<std_filesystem_path>>,
 ) -> libcc2rs::StrongOrdering {
@@ -7079,21 +12262,21 @@ pub unsafe fn operator_cmp_96(
         &(0),
     ));
 }
-pub unsafe fn operator_shl_97(
+pub unsafe fn operator_shl_167(
     os: LvalueRef<Stream>,
     p: LvalueRef<Const<std_filesystem_path>>,
 ) -> LvalueRef<Stream> {
     let os = os.as_ptr() as *mut Stream;
     let p = p.as_ptr() as *const std_filesystem_path;
     return LvalueRef::bind({
-        temporary!(__tmp_78: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_317: Vec<libc::c_char> = ZeroInitialization::zero_init());
         &mut (*{
             (*os).put_str(&string_bytes(
                 &(*temporary!(
-                    __tmp_78,
+                    __tmp_317,
                     std_filesystem_path::__cpp2rust_quoted(
                         LvalueRef::bind(&raw const (*p)),
-                        &raw mut __tmp_78,
+                        &raw mut __tmp_317,
                     )
                 )),
             ));
@@ -7169,13 +12352,13 @@ impl std_filesystem_path {
         mut _a1: std_filesystem_path_format,
     ) {
         {
-            temporary!(__tmp_79: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_318: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_79 = CxxAllocator::zero_init());
-                basic_string_construct_98(
+                temporary!(__tmp_318 = CxxAllocator::zero_init());
+                basic_string_construct_168(
                     &raw mut (*this).pathname_,
                     LvalueRef::bind(&s),
-                    LvalueRef::bind(&mut __tmp_79),
+                    LvalueRef::bind(&mut __tmp_318),
                 )
             }
         };
@@ -7208,13 +12391,13 @@ impl std_filesystem_path {
         mut _a1: std_filesystem_path_format,
     ) {
         {
-            temporary!(__tmp_81: CxxAllocator<i32> = ZeroInitialization::zero_init());
-            temporary!(__tmp_80: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_320: CxxAllocator<i32> = ZeroInitialization::zero_init());
+            temporary!(__tmp_319: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_80, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(&raw mut __tmp_80, s , LvalueRef::bind(temporary!(__tmp_81 = CxxAllocator::zero_init() ) )) );
+                temporary!(__tmp_319, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_10(&raw mut __tmp_319, s , LvalueRef::bind(temporary!(__tmp_320 = CxxAllocator::zero_init() ) )) );
                 std_filesystem_path::__cpp2rust_encode(
                     &raw mut (*this).pathname_,
-                    LvalueRef::bind(&mut __tmp_80),
+                    LvalueRef::bind(&mut __tmp_319),
                 )
             }
         };
@@ -7248,13 +12431,13 @@ impl std_filesystem_path {
         mut _a1: std_filesystem_path_format,
     ) {
         {
-            temporary!(__tmp_83: CxxAllocator<i32> = ZeroInitialization::zero_init());
-            temporary!(__tmp_82: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_322: CxxAllocator<i32> = ZeroInitialization::zero_init());
+            temporary!(__tmp_321: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_82, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_14_3(&raw mut __tmp_82, LvalueRef::bind(& s ), LvalueRef::bind(temporary!(__tmp_83 = CxxAllocator::zero_init() ) )) );
+                temporary!(__tmp_321, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_14_3(&raw mut __tmp_321, LvalueRef::bind(& s ), LvalueRef::bind(temporary!(__tmp_322 = CxxAllocator::zero_init() ) )) );
                 std_filesystem_path::__cpp2rust_encode(
                     &raw mut (*this).pathname_,
-                    LvalueRef::bind(&mut __tmp_82),
+                    LvalueRef::bind(&mut __tmp_321),
                 )
             }
         };
@@ -7343,13 +12526,13 @@ impl std_filesystem_path {
             }
         }
         {
-            temporary!(__tmp_84: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_323: Vec<libc::c_char> = ZeroInitialization::zero_init());
             {
                 (*this).pathname_ = std::mem::replace(
                     &mut (*(temporary!(
-                        __tmp_84,
+                        __tmp_323,
                         std_filesystem_path::__cpp2rust_encode(
-                            &raw mut __tmp_84,
+                            &raw mut __tmp_323,
                             LvalueRef::bind(&wide),
                         )
                     ))),
@@ -7405,13 +12588,13 @@ impl std_filesystem_path {
         mut _a1: std_filesystem_path_format,
     ) {
         {
-            temporary!(__tmp_86: CxxAllocator<i32> = ZeroInitialization::zero_init());
-            temporary!(__tmp_85: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
+            temporary!(__tmp_325: CxxAllocator<i32> = ZeroInitialization::zero_init());
+            temporary!(__tmp_324: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
             {
-                temporary!(__tmp_85, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_12_2(&raw mut __tmp_85, std_basic_string_view_char32_t__std_char_traits_char32_t__::begin ( LvalueRef::bind(&raw const s ) , ) , std_basic_string_view_char32_t__std_char_traits_char32_t__::end ( LvalueRef::bind(&raw const s ) , ) , LvalueRef::bind(temporary!(__tmp_86 = CxxAllocator::zero_init() ) )) );
+                temporary!(__tmp_324, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::constructor_12_2(&raw mut __tmp_324, std_basic_string_view_char32_t__std_char_traits_char32_t__::begin ( LvalueRef::bind(&raw const s ) , ) , std_basic_string_view_char32_t__std_char_traits_char32_t__::end ( LvalueRef::bind(&raw const s ) , ) , LvalueRef::bind(temporary!(__tmp_325 = CxxAllocator::zero_init() ) )) );
                 std_filesystem_path::__cpp2rust_encode(
                     &raw mut (*this).pathname_,
-                    LvalueRef::bind(&mut __tmp_85),
+                    LvalueRef::bind(&mut __tmp_324),
                 )
             }
         };
@@ -7428,7 +12611,7 @@ impl std_filesystem_path {
         mut _a1: std_filesystem_path_format,
     ) {
         {
-            temporary!(__tmp_87: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_326: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
                 let _first: *const u8 =
                     std_basic_string_view_char8_t__std_char_traits_char8_t__::begin(
@@ -7438,12 +12621,12 @@ impl std_filesystem_path {
                     std_basic_string_view_char8_t__std_char_traits_char8_t__::end(LvalueRef::bind(
                         &raw const s,
                     ));
-                temporary!(__tmp_87 = CxxAllocator::zero_init());
-                basic_string_construct_99(
+                temporary!(__tmp_326 = CxxAllocator::zero_init());
+                basic_string_construct_169(
                     &raw mut (*this).pathname_,
                     _first,
                     _last,
-                    LvalueRef::bind(&mut __tmp_87),
+                    LvalueRef::bind(&mut __tmp_326),
                 )
             }
         };
@@ -7469,9 +12652,9 @@ impl std_filesystem_path {
         'loop_: while ((*s) as i32) != (0) {
             'for_body: {
                 {
-                    let mut __tmp_88 = { (*s) as libc::c_char };
+                    let mut __tmp_327 = { (*s) as libc::c_char };
                     ((*this).pathname_).pop();
-                    ((*this).pathname_).push(__tmp_88);
+                    ((*this).pathname_).push(__tmp_327);
                     ((*this).pathname_).push(0)
                 };
             }
@@ -7488,16 +12671,16 @@ impl std_filesystem_path {
         let s = s.as_ptr()
             as *const std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__;
         {
-            temporary!(__tmp_89: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_328: CxxAllocator<libc::c_char> = ZeroInitialization::zero_init());
             {
                 let _first: *const u8  = std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::begin_25 ( LvalueRef::bind(&raw const ( * s ) ) , ) ;
                 let _last: *const u8  = std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::end_27 ( LvalueRef::bind(&raw const ( * s ) ) , ) ;
-                temporary!(__tmp_89 = CxxAllocator::zero_init());
-                basic_string_construct_99(
+                temporary!(__tmp_328 = CxxAllocator::zero_init());
+                basic_string_construct_169(
                     &raw mut (*this).pathname_,
                     _first,
                     _last,
-                    LvalueRef::bind(&mut __tmp_89),
+                    LvalueRef::bind(&mut __tmp_328),
                 )
             }
         };
@@ -7646,7 +12829,7 @@ impl std_filesystem_path {
         mut s: std_basic_string_view_char__std_char_traits_char__,
     ) -> LvalueRef<std_filesystem_path> {
         let this = this.as_ptr() as *mut std_filesystem_path;
-        basic_string_operator_PlusEqual_100(
+        basic_string_operator_PlusEqual_170(
             LvalueRef::bind(&mut (*this).pathname_),
             LvalueRef::bind(&s),
         );
@@ -7669,9 +12852,9 @@ impl std_filesystem_path {
     ) -> LvalueRef<std_filesystem_path> {
         let this = this.as_ptr() as *mut std_filesystem_path;
         {
-            let mut __tmp_90 = { c };
+            let mut __tmp_329 = { c };
             ((*this).pathname_).pop();
-            ((*this).pathname_).push(__tmp_90);
+            ((*this).pathname_).push(__tmp_329);
             ((*this).pathname_).push(0)
         };
         return LvalueRef::bind(&mut (*this));
@@ -7707,7 +12890,7 @@ impl std_filesystem_path {
             let _self_: *mut Vec<libc::c_char> = &mut (*this).pathname_;
             let _pos: usize =
                 std_filesystem_path::filename_position(LvalueRef::bind((this).cast_const()));
-            throwing_basic_string_erase_101(LvalueRef::bind(_self_), _pos, usize::MAX)
+            throwing_basic_string_erase_171(LvalueRef::bind(_self_), _pos, usize::MAX)
         };
         return LvalueRef::bind(&mut (*this));
     }
@@ -7735,7 +12918,7 @@ impl std_filesystem_path {
         let position: usize =
             std_filesystem_path::extension_position(LvalueRef::bind((this).cast_const()));
         if (position) != (usize::MAX) {
-            throwing_basic_string_erase_101(
+            throwing_basic_string_erase_171(
                 LvalueRef::bind(&mut (*this).pathname_),
                 position,
                 usize::MAX,
@@ -7762,7 +12945,7 @@ impl std_filesystem_path {
         {
             let _self_: *mut Vec<libc::c_char> = &mut (*this).pathname_;
             let _other: *mut Vec<libc::c_char> = &mut (*other).pathname_;
-            basic_string_swap_102(LvalueRef::bind(_self_), LvalueRef::bind(_other))
+            basic_string_swap_172(LvalueRef::bind(_self_), LvalueRef::bind(_other))
         };
     }
     pub unsafe fn native(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<Vec<libc::c_char>>> {
@@ -7786,11 +12969,11 @@ impl std_filesystem_path {
     pub unsafe fn generic_string(this: LvalueRef<Const<Self>>, __return: *mut Vec<libc::c_char>) {
         let this = this.as_ptr() as *const std_filesystem_path;
         __return.write({
-            temporary!(__tmp_91: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_330: std_filesystem_path = ZeroInitialization::zero_init());
             std::mem::replace(
                 &mut (*(temporary!(
-                    __tmp_91,
-                    std_filesystem_path::generic(LvalueRef::bind(this), &raw mut __tmp_91,)
+                    __tmp_330,
+                    std_filesystem_path::generic(LvalueRef::bind(this), &raw mut __tmp_330,)
                 )))
                 .pathname_,
                 vec![0],
@@ -7812,12 +12995,12 @@ impl std_filesystem_path {
     ) {
         let this = this.as_ptr() as *const std_filesystem_path;
         {
-            temporary!(__tmp_92: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_331: std_filesystem_path = ZeroInitialization::zero_init());
             std_filesystem_path::wstring(
                 LvalueRef::bind(
                     &(*(temporary!(
-                        __tmp_92,
-                        std_filesystem_path::generic(LvalueRef::bind(this), &raw mut __tmp_92,)
+                        __tmp_331,
+                        std_filesystem_path::generic(LvalueRef::bind(this), &raw mut __tmp_331,)
                     ))),
                 ),
                 __return,
@@ -7839,8 +13022,8 @@ impl std_filesystem_path {
             }
         });
         {
-            temporary!(__tmp_93: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
-            let __range2 : *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = temporary!(__tmp_93, std_filesystem_path::wstring ( LvalueRef::bind(this ) , &raw mut __tmp_93 , ) ) ;
+            temporary!(__tmp_332: std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = ZeroInitialization::zero_init());
+            let __range2 : *mut std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__ = temporary!(__tmp_332, std_filesystem_path::wstring ( LvalueRef::bind(this ) , &raw mut __tmp_332 , ) ) ;
             let mut __begin2 : *mut i32 = std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_24 ( LvalueRef::bind(&raw mut ( * __range2 ) ) , ) ;
             let mut __end2: *mut i32 =
                 std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_26(
@@ -7869,12 +13052,12 @@ impl std_filesystem_path {
     ) {
         let this = this.as_ptr() as *const std_filesystem_path;
         {
-            temporary!(__tmp_94: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_333: std_filesystem_path = ZeroInitialization::zero_init());
             std_filesystem_path::u16string(
                 LvalueRef::bind(
                     &(*(temporary!(
-                        __tmp_94,
-                        std_filesystem_path::generic(LvalueRef::bind(this), &raw mut __tmp_94,)
+                        __tmp_333,
+                        std_filesystem_path::generic(LvalueRef::bind(this), &raw mut __tmp_333,)
                     ))),
                 ),
                 __return,
@@ -7893,8 +13076,8 @@ impl std_filesystem_path {
             |wide| std_filesystem_path::wstring(LvalueRef::bind(this), wide,)
         );
         {
-            temporary!(__tmp_95: CxxAllocator<u32> = ZeroInitialization::zero_init());
-            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::constructor_12_1(__return, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_25 ( LvalueRef::bind(&raw const wide ) , ) , std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_27 ( LvalueRef::bind(&raw const wide ) , ) , LvalueRef::bind(temporary!(__tmp_95 = CxxAllocator::zero_init() ) ))
+            temporary!(__tmp_334: CxxAllocator<u32> = ZeroInitialization::zero_init());
+            std_basic_string_char32_t__std_char_traits_char32_t___std_allocator_char32_t__::constructor_12_1(__return, std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::begin_25 ( LvalueRef::bind(&raw const wide ) , ) , std_basic_string_wchar_t__std_char_traits_wchar_t___std_allocator_wchar_t__::end_27 ( LvalueRef::bind(&raw const wide ) , ) , LvalueRef::bind(temporary!(__tmp_334 = CxxAllocator::zero_init() ) ))
         };
         return;
     }
@@ -7904,12 +13087,12 @@ impl std_filesystem_path {
     ) {
         let this = this.as_ptr() as *const std_filesystem_path;
         {
-            temporary!(__tmp_96: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_335: std_filesystem_path = ZeroInitialization::zero_init());
             std_filesystem_path::u32string(
                 LvalueRef::bind(
                     &(*(temporary!(
-                        __tmp_96,
-                        std_filesystem_path::generic(LvalueRef::bind(this), &raw mut __tmp_96,)
+                        __tmp_335,
+                        std_filesystem_path::generic(LvalueRef::bind(this), &raw mut __tmp_335,)
                     ))),
                 ),
                 __return,
@@ -7923,10 +13106,10 @@ impl std_filesystem_path {
     ) {
         let this = this.as_ptr() as *const std_filesystem_path;
         {
-            temporary!(__tmp_97: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_98: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_99: CxxAllocator<u8> = ZeroInitialization::zero_init());
-            std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::constructor_12_1(__return, ParameterObject::bind(temporary!(__tmp_97 = RandomAccessIterator::Vec((( * this ) . pathname_ ).as_ptr().cast_mut()) )) , ParameterObject::bind(temporary!(__tmp_98 = RandomAccessIterator::Vec((( * this ) . pathname_ ).as_ptr().add((( * this ) . pathname_ ).len() - 1).cast_mut()) )) , LvalueRef::bind(temporary!(__tmp_99 = CxxAllocator::zero_init() ) ))
+            temporary!(__tmp_336: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_337: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_338: CxxAllocator<u8> = ZeroInitialization::zero_init());
+            std_basic_string_char8_t__std_char_traits_char8_t___std_allocator_char8_t__::constructor_12_1(__return, ParameterObject::bind(temporary!(__tmp_336 = RandomAccessIterator::Vec((( * this ) . pathname_ ).as_ptr().cast_mut()) )) , ParameterObject::bind(temporary!(__tmp_337 = RandomAccessIterator::Vec((( * this ) . pathname_ ).as_ptr().add((( * this ) . pathname_ ).len() - 1).cast_mut()) )) , LvalueRef::bind(temporary!(__tmp_338 = CxxAllocator::zero_init() ) ))
         };
         return;
     }
@@ -7936,12 +13119,12 @@ impl std_filesystem_path {
     ) {
         let this = this.as_ptr() as *const std_filesystem_path;
         {
-            temporary!(__tmp_100: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_339: std_filesystem_path = ZeroInitialization::zero_init());
             std_filesystem_path::u8string(
                 LvalueRef::bind(
                     &(*(temporary!(
-                        __tmp_100,
-                        std_filesystem_path::generic(LvalueRef::bind(this), &raw mut __tmp_100,)
+                        __tmp_339,
+                        std_filesystem_path::generic(LvalueRef::bind(this), &raw mut __tmp_339,)
                     ))),
                 ),
                 __return,
@@ -7956,20 +13139,20 @@ impl std_filesystem_path {
         let this = this.as_ptr() as *const std_filesystem_path;
         let s = s.as_ptr() as *const Vec<libc::c_char>;
         return {
-            temporary!(__tmp_101: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_340: std_filesystem_path = ZeroInitialization::zero_init());
             {
                 let __object = this;
                 temporary!(
-                    __tmp_101,
+                    __tmp_340,
                     std_filesystem_path::constructor_5(
-                        &raw mut __tmp_101,
+                        &raw mut __tmp_340,
                         LvalueRef::bind(s),
                         std_filesystem_path_format_auto_format
                     )
                 );
                 std_filesystem_path::compare_61(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(&mut __tmp_101),
+                    LvalueRef::bind(&mut __tmp_340),
                 )
             }
         };
@@ -7980,20 +13163,20 @@ impl std_filesystem_path {
     ) -> i32 {
         let this = this.as_ptr() as *const std_filesystem_path;
         return {
-            temporary!(__tmp_102: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_341: std_filesystem_path = ZeroInitialization::zero_init());
             {
                 let __object = this;
                 temporary!(
-                    __tmp_102,
+                    __tmp_341,
                     std_filesystem_path::constructor_6(
-                        &raw mut __tmp_102,
+                        &raw mut __tmp_341,
                         s,
                         std_filesystem_path_format_auto_format
                     )
                 );
                 std_filesystem_path::compare_61(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(&mut __tmp_102),
+                    LvalueRef::bind(&mut __tmp_341),
                 )
             }
         };
@@ -8001,20 +13184,20 @@ impl std_filesystem_path {
     pub unsafe fn compare_64(this: LvalueRef<Const<Self>>, mut s: *const libc::c_char) -> i32 {
         let this = this.as_ptr() as *const std_filesystem_path;
         return {
-            temporary!(__tmp_103: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_342: std_filesystem_path = ZeroInitialization::zero_init());
             {
                 let __object = this;
                 temporary!(
-                    __tmp_103,
+                    __tmp_342,
                     std_filesystem_path::constructor_7(
-                        &raw mut __tmp_103,
+                        &raw mut __tmp_342,
                         s,
                         std_filesystem_path_format_auto_format
                     )
                 );
                 std_filesystem_path::compare_61(
                     LvalueRef::bind(__object),
-                    LvalueRef::bind(&mut __tmp_103),
+                    LvalueRef::bind(&mut __tmp_342),
                 )
             }
         };
@@ -8045,14 +13228,14 @@ impl std_filesystem_path {
     pub unsafe fn relative_path(this: LvalueRef<Const<Self>>, __return: *mut std_filesystem_path) {
         let this = this.as_ptr() as *const std_filesystem_path;
         {
-            temporary!(__tmp_104: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_343: Vec<libc::c_char> = ZeroInitialization::zero_init());
             std_filesystem_path::constructor_4(
                 __return,
-                RvalueRef::bind(temporary!(__tmp_104, {
+                RvalueRef::bind(temporary!(__tmp_343, {
                     let _self_: *const Vec<libc::c_char> = &(*this).pathname_;
                     let _pos: usize = std_filesystem_path::relative_position(LvalueRef::bind(this));
-                    throwing_basic_string_substr_103(
-                        &raw mut __tmp_104,
+                    throwing_basic_string_substr_160(
+                        &raw mut __tmp_343,
                         LvalueRef::bind(_self_),
                         _pos,
                         usize::MAX,
@@ -8077,7 +13260,7 @@ impl std_filesystem_path {
             end.prefix_dec();
         }
         {
-            temporary!(__tmp_105: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_344: Vec<libc::c_char> = ZeroInitialization::zero_init());
             if ((end) == (0_usize))
                 && (std_filesystem_path::has_root_directory(LvalueRef::bind(this)))
             {
@@ -8090,9 +13273,9 @@ impl std_filesystem_path {
                 std_filesystem_path::constructor_4(
                     __return,
                     RvalueRef::bind(temporary!(
-                        __tmp_105,
-                        throwing_basic_string_substr_103(
-                            &raw mut __tmp_105,
+                        __tmp_344,
+                        throwing_basic_string_substr_160(
+                            &raw mut __tmp_344,
                             LvalueRef::bind(&(*this).pathname_),
                             0_usize,
                             end,
@@ -8107,14 +13290,14 @@ impl std_filesystem_path {
     pub unsafe fn filename(this: LvalueRef<Const<Self>>, __return: *mut std_filesystem_path) {
         let this = this.as_ptr() as *const std_filesystem_path;
         {
-            temporary!(__tmp_106: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_345: Vec<libc::c_char> = ZeroInitialization::zero_init());
             std_filesystem_path::constructor_4(
                 __return,
-                RvalueRef::bind(temporary!(__tmp_106, {
+                RvalueRef::bind(temporary!(__tmp_345, {
                     let _self_: *const Vec<libc::c_char> = &(*this).pathname_;
                     let _pos: usize = std_filesystem_path::filename_position(LvalueRef::bind(this));
-                    throwing_basic_string_substr_103(
-                        &raw mut __tmp_106,
+                    throwing_basic_string_substr_160(
+                        &raw mut __tmp_345,
                         LvalueRef::bind(_self_),
                         _pos,
                         usize::MAX,
@@ -8130,14 +13313,14 @@ impl std_filesystem_path {
         let start: usize = std_filesystem_path::filename_position(LvalueRef::bind(this));
         let end: usize = std_filesystem_path::extension_position(LvalueRef::bind(this));
         {
-            temporary!(__tmp_107: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_346: Vec<libc::c_char> = ZeroInitialization::zero_init());
             std_filesystem_path::constructor_4(
                 __return,
                 RvalueRef::bind(temporary!(
-                    __tmp_107,
+                    __tmp_346,
                     if (end) == (usize::MAX) {
-                        throwing_basic_string_substr_103(
-                            &raw mut __tmp_107,
+                        throwing_basic_string_substr_160(
+                            &raw mut __tmp_346,
                             LvalueRef::bind(&(*this).pathname_),
                             start,
                             usize::MAX,
@@ -8146,8 +13329,8 @@ impl std_filesystem_path {
                         {
                             let _pos: usize = start;
                             let _n: usize = (end).wrapping_sub(start);
-                            throwing_basic_string_substr_103(
-                                &raw mut __tmp_107,
+                            throwing_basic_string_substr_160(
+                                &raw mut __tmp_346,
                                 LvalueRef::bind(&(*this).pathname_),
                                 _pos,
                                 _n,
@@ -8164,16 +13347,16 @@ impl std_filesystem_path {
         let this = this.as_ptr() as *const std_filesystem_path;
         let start: usize = std_filesystem_path::extension_position(LvalueRef::bind(this));
         {
-            temporary!(__tmp_108: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_347: Vec<libc::c_char> = ZeroInitialization::zero_init());
             if (start) == (usize::MAX) {
                 std_filesystem_path::constructor_1(__return);
             } else {
                 std_filesystem_path::constructor_4(
                     __return,
                     RvalueRef::bind(temporary!(
-                        __tmp_108,
-                        throwing_basic_string_substr_103(
-                            &raw mut __tmp_108,
+                        __tmp_347,
+                        throwing_basic_string_substr_160(
+                            &raw mut __tmp_347,
                             LvalueRef::bind(&(*this).pathname_),
                             start,
                             usize::MAX,
@@ -8211,11 +13394,11 @@ impl std_filesystem_path {
         let _noexcept = ::libcc2rs::NoExcept::new();
         let this = this.as_ptr() as *const std_filesystem_path;
         return {
-            temporary!(__tmp_109: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_348: std_filesystem_path = ZeroInitialization::zero_init());
             !(std_filesystem_path::empty(LvalueRef::bind(
                 &(*(temporary!(
-                    __tmp_109,
-                    std_filesystem_path::parent_path(LvalueRef::bind(this), &raw mut __tmp_109,)
+                    __tmp_348,
+                    std_filesystem_path::parent_path(LvalueRef::bind(this), &raw mut __tmp_348,)
                 ))),
             )))
         };
@@ -8290,9 +13473,9 @@ impl std_filesystem_path {
                         };
                     }
                     {
-                        let mut __tmp_110 = { (&(*this)).pathname_[i] };
+                        let mut __tmp_349 = { (&(*this)).pathname_[i] };
                         (result).pop();
-                        (result).push(__tmp_110);
+                        (result).push(__tmp_349);
                         (result).push(0)
                     };
                 }
@@ -8432,7 +13615,7 @@ impl MoveAssignable for std_filesystem_path {
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn operator_eq_104(
+pub unsafe fn operator_eq_173(
     a: LvalueRef<Const<std_filesystem_path_iterator>>,
     b: LvalueRef<Const<std_filesystem_path_iterator>>,
 ) -> bool {
@@ -8440,7 +13623,7 @@ pub unsafe fn operator_eq_104(
     let b = b.as_ptr() as *const std_filesystem_path_iterator;
     return (((*a).path_) == ((*b).path_)) && (((*a).position_) == ((*b).position_));
 }
-pub unsafe fn operator_ne_105(
+pub unsafe fn operator_ne_174(
     a: LvalueRef<Const<std_filesystem_path_iterator>>,
     b: LvalueRef<Const<std_filesystem_path_iterator>>,
 ) -> bool {
@@ -8448,7 +13631,7 @@ pub unsafe fn operator_ne_105(
     let b = b.as_ptr() as *const std_filesystem_path_iterator;
     return !({
         let _a: *const std_filesystem_path_iterator = a;
-        operator_eq_104(LvalueRef::bind(_a), LvalueRef::bind(b))
+        operator_eq_173(LvalueRef::bind(_a), LvalueRef::bind(b))
     });
 }
 #[repr(C)]
@@ -8627,13 +13810,13 @@ impl std_filesystem_path_iterator {
                 end = (*s).len() - 1;
             }
             {
-                temporary!(__tmp_111: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_350: Vec<libc::c_char> = ZeroInitialization::zero_init());
                 {
-                    temporary!(__tmp_111, {
+                    temporary!(__tmp_350, {
                         let _pos: usize = (*this).position_;
                         let _n: usize = (end).wrapping_sub((*this).position_);
-                        throwing_basic_string_substr_103(
-                            &raw mut __tmp_111,
+                        throwing_basic_string_substr_160(
+                            &raw mut __tmp_350,
                             LvalueRef::bind(s),
                             _pos,
                             _n,
@@ -8641,7 +13824,7 @@ impl std_filesystem_path_iterator {
                     });
                     std_filesystem_path::operator_assign_23(
                         LvalueRef::bind(&raw mut (*this).element_),
-                        RvalueRef::bind(&mut __tmp_111),
+                        RvalueRef::bind(&mut __tmp_350),
                     )
                 }
             };
@@ -8729,10 +13912,10 @@ impl std_filesystem_path {
         });
         'loop_: while ({
             let _a: *const std_filesystem_path_iterator = &a;
-            operator_ne_105(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
+            operator_ne_174(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
         }) && ({
             let _a: *const std_filesystem_path_iterator = &b;
-            operator_ne_105(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
+            operator_ne_174(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
         }) {
             let order: i32 = (*((std_filesystem_path::native(LvalueRef::bind(
                 &raw const (*std_filesystem_path_iterator::operator_arrow(LvalueRef::bind(
@@ -8757,13 +13940,13 @@ impl std_filesystem_path {
         }
         return if {
             let _a: *const std_filesystem_path_iterator = &a;
-            operator_ne_105(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
+            operator_ne_174(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
         } {
             1
         } else {
             if {
                 let _a: *const std_filesystem_path_iterator = &b;
-                operator_ne_105(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
+                operator_ne_174(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
             } {
                 -1_i32
             } else {
@@ -8792,14 +13975,14 @@ impl std_filesystem_path {
                 std_filesystem_path::begin(LvalueRef::bind(this), it)
             });
             'loop_: while {
-                temporary!(__tmp_112: std_filesystem_path_iterator = ZeroInitialization::zero_init());
+                temporary!(__tmp_351: std_filesystem_path_iterator = ZeroInitialization::zero_init());
                 {
                     let _a: *const std_filesystem_path_iterator = &it;
                     temporary!(
-                        __tmp_112,
-                        std_filesystem_path::end(LvalueRef::bind(this), &raw mut __tmp_112,)
+                        __tmp_351,
+                        std_filesystem_path::end(LvalueRef::bind(this), &raw mut __tmp_351,)
                     );
-                    operator_ne_105(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_112))
+                    operator_ne_174(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_351))
                 }
             } {
                 'for_body: {
@@ -8864,7 +14047,7 @@ impl std_filesystem_path {
             }
         }
         let mut result: Vec<libc::c_char> = {
-            let mut __tmp_113 = {
+            let mut __tmp_352 = {
                 if absolute {
                     c"/".as_ptr()
                 } else {
@@ -8872,8 +14055,8 @@ impl std_filesystem_path {
                 }
             };
             std::slice::from_raw_parts(
-                __tmp_113,
-                (0..).take_while(|&i| *(__tmp_113).add(i) != 0).count() + 1,
+                __tmp_352,
+                (0..).take_while(|&i| *(__tmp_352).add(i) != 0).count() + 1,
             )
             .to_vec()
         };
@@ -8956,10 +14139,10 @@ impl std_filesystem_path {
         });
         'loop_: while ({
             let _a: *const std_filesystem_path_iterator = &a;
-            operator_ne_105(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
+            operator_ne_174(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
         }) && ({
             let _a: *const std_filesystem_path_iterator = &b;
-            operator_ne_105(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
+            operator_ne_174(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
         }) && ({
             let _a: *const std_filesystem_path =
                 &(*((std_filesystem_path_iterator::operator_deref(LvalueRef::bind(&raw const a)))
@@ -8967,17 +14150,17 @@ impl std_filesystem_path {
             let _b: *const std_filesystem_path =
                 &(*((std_filesystem_path_iterator::operator_deref(LvalueRef::bind(&raw const b)))
                     .as_ptr() as *const std_filesystem_path));
-            operator_eq_95(LvalueRef::bind(_a), LvalueRef::bind(_b))
+            operator_eq_165(LvalueRef::bind(_a), LvalueRef::bind(_b))
         }) {
             std_filesystem_path_iterator::operator_inc_5(LvalueRef::bind(&raw mut a));
             std_filesystem_path_iterator::operator_inc_5(LvalueRef::bind(&raw mut b));
         }
         if ({
             let _a: *const std_filesystem_path_iterator = &a;
-            operator_eq_104(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
+            operator_eq_173(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
         }) && ({
             let _a: *const std_filesystem_path_iterator = &b;
-            operator_eq_104(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
+            operator_eq_173(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
         }) {
             std_filesystem_path::constructor_7(
                 __return,
@@ -8989,7 +14172,7 @@ impl std_filesystem_path {
         let mut depth: i32 = 0;
         'loop_: while {
             let _a: *const std_filesystem_path_iterator = &b;
-            operator_ne_105(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
+            operator_ne_174(LvalueRef::bind(_a), LvalueRef::bind(&b_end))
         } {
             'for_body: {
                 if (*((std_filesystem_path::native(LvalueRef::bind(
@@ -9033,7 +14216,7 @@ impl std_filesystem_path {
         if ((depth) == (0))
             && (({
                 let _a: *const std_filesystem_path_iterator = &a;
-                operator_eq_104(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
+                operator_eq_173(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
             }) || (std_filesystem_path::empty(LvalueRef::bind(
                 &raw const (*std_filesystem_path_iterator::operator_arrow(LvalueRef::bind(
                     &raw const a,
@@ -9059,19 +14242,19 @@ impl std_filesystem_path {
             'loop_: while (depth) > (0) {
                 'for_body: {
                     {
-                        temporary!(__tmp_114: std_filesystem_path = ZeroInitialization::zero_init());
+                        temporary!(__tmp_353: std_filesystem_path = ZeroInitialization::zero_init());
                         {
                             temporary!(
-                                __tmp_114,
+                                __tmp_353,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_114,
+                                    &raw mut __tmp_353,
                                     c"..".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
                             std_filesystem_path::operator_div_assign(
                                 LvalueRef::bind(&raw mut (*result)),
-                                LvalueRef::bind(&mut __tmp_114),
+                                LvalueRef::bind(&mut __tmp_353),
                             )
                         }
                     };
@@ -9080,7 +14263,7 @@ impl std_filesystem_path {
             }
             'loop_: while {
                 let _a: *const std_filesystem_path_iterator = &a;
-                operator_ne_105(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
+                operator_ne_174(LvalueRef::bind(_a), LvalueRef::bind(&a_end))
             } {
                 'for_body: {
                     std_filesystem_path::operator_div_assign(
@@ -9281,26 +14464,26 @@ impl std_filesystem_filesystem_error {
         (&raw mut (*this).__base.__base.__base.__vptr)
             .write(VPtr::new(&std_filesystem_filesystem_error::__VTABLE_0));
         {
-            temporary!(__tmp_116: std_filesystem_path = ZeroInitialization::zero_init());
-            temporary!(__tmp_117: std_filesystem_path = ZeroInitialization::zero_init());
-            temporary!(__tmp_120: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_118: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_115: std_shared_ptr_std_filesystem_filesystem_error___state_ = ZeroInitialization::zero_init());
+            temporary!(__tmp_355: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_356: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_359: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_357: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_354: std_shared_ptr_std_filesystem_filesystem_error___state_ = ZeroInitialization::zero_init());
             std_shared_ptr_const_std_filesystem_filesystem_error___state_::constructor_13_1(
                 &raw mut (*this).state_,
-                RvalueRef::bind(temporary!(__tmp_115, {
+                RvalueRef::bind(temporary!(__tmp_354, {
                     temporary!(
-                        __tmp_116,
-                        std_filesystem_path::constructor_1(&raw mut __tmp_116)
+                        __tmp_355,
+                        std_filesystem_path::constructor_1(&raw mut __tmp_355)
                     );
                     temporary!(
-                        __tmp_117,
-                        std_filesystem_path::constructor_1(&raw mut __tmp_117)
+                        __tmp_356,
+                        std_filesystem_path::constructor_1(&raw mut __tmp_356)
                     );
                     temporary!(
-                        __tmp_118 = match (
+                        __tmp_357 = match (
                             temporary!(
-                                __tmp_120 = std::slice::from_raw_parts(
+                                __tmp_359 = std::slice::from_raw_parts(
                                     c"filesystem error: ".as_ptr(),
                                     (0..)
                                         .take_while(
@@ -9317,13 +14500,13 @@ impl std_filesystem_filesystem_error {
                                 ))
                             },
                         ) {
-                            (__tmp_119, mut __tmp_121) => {
+                            (__tmp_358, mut __tmp_360) => {
                                 {
-                                    let mut __tmp2 = std::mem::replace(&mut (*__tmp_119), vec![0]);
+                                    let mut __tmp2 = std::mem::replace(&mut (*__tmp_358), vec![0]);
                                     __tmp2.pop();
                                     __tmp2.extend_from_slice(::std::slice::from_raw_parts(
-                                        __tmp_121,
-                                        (0..).position(|i| *(__tmp_121).add(i) == 0).unwrap(),
+                                        __tmp_360,
+                                        (0..).position(|i| *(__tmp_360).add(i) == 0).unwrap(),
                                     ));
                                     __tmp2.push(0);
                                     __tmp2
@@ -9331,11 +14514,11 @@ impl std_filesystem_filesystem_error {
                             }
                         }
                     );
-                    make_shared_84(
-                        &raw mut __tmp_115,
-                        RvalueRef::bind(&mut __tmp_116),
-                        RvalueRef::bind(&mut __tmp_117),
-                        RvalueRef::bind(&mut __tmp_118),
+                    make_shared_110(
+                        &raw mut __tmp_354,
+                        RvalueRef::bind(&mut __tmp_355),
+                        RvalueRef::bind(&mut __tmp_356),
+                        RvalueRef::bind(&mut __tmp_357),
                     )
                 })),
             )
@@ -9365,25 +14548,25 @@ impl std_filesystem_filesystem_error {
         (&raw mut (*this).__base.__base.__base.__vptr)
             .write(VPtr::new(&std_filesystem_filesystem_error::__VTABLE_0));
         {
-            temporary!(__tmp_123: std_filesystem_path = ZeroInitialization::zero_init());
-            temporary!(__tmp_126: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_124: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_122: std_shared_ptr_std_filesystem_filesystem_error___state_ = ZeroInitialization::zero_init());
+            temporary!(__tmp_362: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_365: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_363: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_361: std_shared_ptr_std_filesystem_filesystem_error___state_ = ZeroInitialization::zero_init());
             std_shared_ptr_const_std_filesystem_filesystem_error___state_::constructor_13_1(
                 &raw mut (*this).state_,
-                RvalueRef::bind(temporary!(__tmp_122, {
+                RvalueRef::bind(temporary!(__tmp_361, {
                     let _args_0: *const std_filesystem_path = p1;
                     temporary!(
-                        __tmp_123,
-                        std_filesystem_path::constructor_1(&raw mut __tmp_123)
+                        __tmp_362,
+                        std_filesystem_path::constructor_1(&raw mut __tmp_362)
                     );
                     temporary!(
-                        __tmp_124 = {
+                        __tmp_363 = {
                             let mut __tmp2 = {
                                 let mut __s = {
                                     let mut __tmp2 = match (
                                         temporary!(
-                                            __tmp_126 = std::slice::from_raw_parts(
+                                            __tmp_365 = std::slice::from_raw_parts(
                                                 c"filesystem error: ".as_ptr(),
                                                 (0..)
                                                     .take_while(|&i| *(c"filesystem error: "
@@ -9402,14 +14585,14 @@ impl std_filesystem_filesystem_error {
                                             ))
                                         },
                                     ) {
-                                        (__tmp_125, mut __tmp_127) => {
+                                        (__tmp_364, mut __tmp_366) => {
                                             let mut __tmp2 =
-                                                std::mem::replace(&mut (*__tmp_125), vec![0]);
+                                                std::mem::replace(&mut (*__tmp_364), vec![0]);
                                             __tmp2.pop();
                                             __tmp2.extend_from_slice(::std::slice::from_raw_parts(
-                                                __tmp_127,
+                                                __tmp_366,
                                                 (0..)
-                                                    .position(|i| *(__tmp_127).add(i) == 0)
+                                                    .position(|i| *(__tmp_366).add(i) == 0)
                                                     .unwrap(),
                                             ));
                                             __tmp2.push(0);
@@ -9443,11 +14626,11 @@ impl std_filesystem_filesystem_error {
                             __tmp2
                         }
                     );
-                    make_shared_85(
-                        &raw mut __tmp_122,
+                    make_shared_111(
+                        &raw mut __tmp_361,
                         LvalueRef::bind(_args_0),
-                        RvalueRef::bind(&mut __tmp_123),
-                        RvalueRef::bind(&mut __tmp_124),
+                        RvalueRef::bind(&mut __tmp_362),
+                        RvalueRef::bind(&mut __tmp_363),
                     )
                 })),
             )
@@ -9479,23 +14662,23 @@ impl std_filesystem_filesystem_error {
         (&raw mut (*this).__base.__base.__base.__vptr)
             .write(VPtr::new(&std_filesystem_filesystem_error::__VTABLE_0));
         {
-            temporary!(__tmp_131: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_129: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_128: std_shared_ptr_std_filesystem_filesystem_error___state_ = ZeroInitialization::zero_init());
+            temporary!(__tmp_370: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_368: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_367: std_shared_ptr_std_filesystem_filesystem_error___state_ = ZeroInitialization::zero_init());
             std_shared_ptr_const_std_filesystem_filesystem_error___state_::constructor_13_1(
                 &raw mut (*this).state_,
-                RvalueRef::bind(temporary!(__tmp_128, {
+                RvalueRef::bind(temporary!(__tmp_367, {
                     let _args_0: *const std_filesystem_path = p1;
                     let _args_1: *const std_filesystem_path = p2;
                     temporary!(
-                        __tmp_129 = {
+                        __tmp_368 = {
                             let mut __tmp2 = {
                                 let mut __s = {
                                     let mut __tmp2 = {
                                         let mut __s = {
                                             let mut __tmp2 = match (
                                                 temporary!(
-                                                    __tmp_131 = std::slice::from_raw_parts(
+                                                    __tmp_370 = std::slice::from_raw_parts(
                                                         c"filesystem error: ".as_ptr(),
                                                         (0..)
                                                             .take_while(|&i| {
@@ -9515,18 +14698,18 @@ impl std_filesystem_filesystem_error {
                                                     ))
                                                 },
                                             ) {
-                                                (__tmp_130, mut __tmp_132) => {
+                                                (__tmp_369, mut __tmp_371) => {
                                                     let mut __tmp2 = std::mem::replace(
-                                                        &mut (*__tmp_130),
+                                                        &mut (*__tmp_369),
                                                         vec![0],
                                                     );
                                                     __tmp2.pop();
                                                     __tmp2.extend_from_slice(
                                                         ::std::slice::from_raw_parts(
-                                                            __tmp_132,
+                                                            __tmp_371,
                                                             (0..)
                                                                 .position(|i| {
-                                                                    *(__tmp_132).add(i) == 0
+                                                                    *(__tmp_371).add(i) == 0
                                                                 })
                                                                 .unwrap(),
                                                         ),
@@ -9582,11 +14765,11 @@ impl std_filesystem_filesystem_error {
                             __tmp2
                         }
                     );
-                    make_shared_86(
-                        &raw mut __tmp_128,
+                    make_shared_112(
+                        &raw mut __tmp_367,
                         LvalueRef::bind(_args_0),
                         LvalueRef::bind(_args_1),
-                        RvalueRef::bind(&mut __tmp_129),
+                        RvalueRef::bind(&mut __tmp_368),
                     )
                 })),
             )
@@ -9710,7 +14893,7 @@ impl std_filesystem_path {
                 || (((length) == (4_usize)) && (((c) < (65536_u32)) || ((c) > (1114111_u32))))
             {
                 {
-                    temporary!(__tmp_133: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_372: Vec<libc::c_char> = ZeroInitialization::zero_init());
                     ::libcc2rs::throw_unsafe(
                         {
                             let __p: *mut std_filesystem_filesystem_error =
@@ -9718,7 +14901,7 @@ impl std_filesystem_path {
                             std_filesystem_filesystem_error::constructor_1(
                                 __p,
                                 LvalueRef::bind(temporary!(
-                                    __tmp_133 = std::slice::from_raw_parts(
+                                    __tmp_372 = std::slice::from_raw_parts(
                                         c"Cannot convert character sequence".as_ptr(),
                                         (0..)
                                             .take_while(|&i| *(c"Cannot convert character sequence"
@@ -9730,7 +14913,7 @@ impl std_filesystem_path {
                                     )
                                     .to_vec()
                                 )),
-                                make_error_code_79(std_errc_illegal_byte_sequence),
+                                make_error_code_105(std_errc_illegal_byte_sequence),
                             );
                             __p
                         },
@@ -9791,22 +14974,22 @@ pub const std_filesystem_perms_set_gid: std_filesystem_perms = 1024;
 pub const std_filesystem_perms_sticky_bit: std_filesystem_perms = 512;
 pub const std_filesystem_perms_mask: std_filesystem_perms = 4095;
 pub const std_filesystem_perms_unknown: std_filesystem_perms = 65535;
-pub unsafe fn operator_bitand_106(
+pub unsafe fn operator_bitand_175(
     mut a: std_filesystem_perms,
     mut b: std_filesystem_perms,
 ) -> std_filesystem_perms {
     return ((a as u32) & (b as u32)) as std_filesystem_perms;
 }
-pub unsafe fn operator_bitor_107(
+pub unsafe fn operator_bitor_176(
     mut a: std_filesystem_perms,
     mut b: std_filesystem_perms,
 ) -> std_filesystem_perms {
     return ((a as u32) | (b as u32)) as std_filesystem_perms;
 }
-pub unsafe fn operator_bitnot_108(mut a: std_filesystem_perms) -> std_filesystem_perms {
+pub unsafe fn operator_bitnot_177(mut a: std_filesystem_perms) -> std_filesystem_perms {
     return (!(a as u32)) as std_filesystem_perms;
 }
-pub unsafe fn operator_bitand_assign_109(
+pub unsafe fn operator_bitand_assign_178(
     a: LvalueRef<std_filesystem_perms>,
     mut b: std_filesystem_perms,
 ) -> LvalueRef<std_filesystem_perms> {
@@ -9816,19 +14999,19 @@ pub unsafe fn operator_bitand_assign_109(
             {
                 {
                     let _a: std_filesystem_perms = *a;
-                    operator_bitand_106(_a, b)
+                    operator_bitand_175(_a, b)
                 }
             },
             a as *mut std_filesystem_perms,
         ) {
-            (__tmp_135, __tmp_134) => {
-                __tmp_134.write(__tmp_135);
-                __tmp_134
+            (__tmp_374, __tmp_373) => {
+                __tmp_373.write(__tmp_374);
+                __tmp_373
             }
         },
     );
 }
-pub unsafe fn operator_bitor_assign_110(
+pub unsafe fn operator_bitor_assign_179(
     a: LvalueRef<std_filesystem_perms>,
     mut b: std_filesystem_perms,
 ) -> LvalueRef<std_filesystem_perms> {
@@ -9838,14 +15021,14 @@ pub unsafe fn operator_bitor_assign_110(
             {
                 {
                     let _a: std_filesystem_perms = *a;
-                    operator_bitor_107(_a, b)
+                    operator_bitor_176(_a, b)
                 }
             },
             a as *mut std_filesystem_perms,
         ) {
-            (__tmp_137, __tmp_136) => {
-                __tmp_136.write(__tmp_137);
-                __tmp_136
+            (__tmp_376, __tmp_375) => {
+                __tmp_375.write(__tmp_376);
+                __tmp_375
             }
         },
     );
@@ -9855,7 +15038,7 @@ pub const std_filesystem_perm_options_replace: std_filesystem_perm_options = 1;
 pub const std_filesystem_perm_options_add: std_filesystem_perm_options = 2;
 pub const std_filesystem_perm_options_remove: std_filesystem_perm_options = 4;
 pub const std_filesystem_perm_options_nofollow: std_filesystem_perm_options = 8;
-pub unsafe fn operator_bitand_111(
+pub unsafe fn operator_bitand_180(
     mut a: std_filesystem_perm_options,
     mut b: std_filesystem_perm_options,
 ) -> std_filesystem_perm_options {
@@ -9872,13 +15055,13 @@ pub const std_filesystem_copy_options_skip_symlinks: std_filesystem_copy_options
 pub const std_filesystem_copy_options_directories_only: std_filesystem_copy_options = 64;
 pub const std_filesystem_copy_options_create_symlinks: std_filesystem_copy_options = 128;
 pub const std_filesystem_copy_options_create_hard_links: std_filesystem_copy_options = 256;
-pub unsafe fn operator_bitand_112(
+pub unsafe fn operator_bitand_181(
     mut a: std_filesystem_copy_options,
     mut b: std_filesystem_copy_options,
 ) -> std_filesystem_copy_options {
     return (((a as u16) as i32) & ((b as u16) as i32)) as std_filesystem_copy_options;
 }
-pub unsafe fn operator_bitor_113(
+pub unsafe fn operator_bitor_182(
     mut a: std_filesystem_copy_options,
     mut b: std_filesystem_copy_options,
 ) -> std_filesystem_copy_options {
@@ -9890,13 +15073,13 @@ pub const std_filesystem_directory_options_follow_directory_symlink:
     std_filesystem_directory_options = 1;
 pub const std_filesystem_directory_options_skip_permission_denied:
     std_filesystem_directory_options = 2;
-pub unsafe fn operator_bitand_114(
+pub unsafe fn operator_bitand_183(
     mut a: std_filesystem_directory_options,
     mut b: std_filesystem_directory_options,
 ) -> std_filesystem_directory_options {
     return (((a as u8) as i32) & ((b as u8) as i32)) as std_filesystem_directory_options;
 }
-pub unsafe fn operator_eq_115(
+pub unsafe fn operator_eq_184(
     _a0: LvalueRef<Const<std_filesystem_space_info>>,
     _a1: LvalueRef<Const<std_filesystem_space_info>>,
 ) -> bool {
@@ -9915,7 +15098,7 @@ pub struct std_filesystem_space_info {
     pub free: u64,
     pub available: u64,
 }
-pub unsafe fn operator_eq_116(
+pub unsafe fn operator_eq_185(
     a: LvalueRef<Const<std_filesystem_file_status>>,
     b: LvalueRef<Const<std_filesystem_file_status>>,
 ) -> bool {
@@ -9971,59 +15154,59 @@ impl Default for std_filesystem_file_status {
         }
     }
 }
-pub unsafe fn status_known_117(mut s: std_filesystem_file_status) -> bool {
+pub unsafe fn status_known_186(mut s: std_filesystem_file_status) -> bool {
     return (std_filesystem_file_status::type_3(LvalueRef::bind(&raw const s)))
         != (std_filesystem_file_type_none);
 }
-pub unsafe fn exists_118(mut s: std_filesystem_file_status) -> bool {
-    return (status_known_117(s))
+pub unsafe fn exists_187(mut s: std_filesystem_file_status) -> bool {
+    return (status_known_186(s))
         && ((std_filesystem_file_status::type_3(LvalueRef::bind(&raw const s)))
             != (std_filesystem_file_type_not_found));
 }
-pub unsafe fn is_character_file_119(mut s: std_filesystem_file_status) -> bool {
+pub unsafe fn is_character_file_188(mut s: std_filesystem_file_status) -> bool {
     return (std_filesystem_file_status::type_3(LvalueRef::bind(&raw const s)))
         == (std_filesystem_file_type_character);
 }
-pub unsafe fn is_directory_120(mut s: std_filesystem_file_status) -> bool {
+pub unsafe fn is_directory_189(mut s: std_filesystem_file_status) -> bool {
     return (std_filesystem_file_status::type_3(LvalueRef::bind(&raw const s)))
         == (std_filesystem_file_type_directory);
 }
-pub unsafe fn is_regular_file_121(mut s: std_filesystem_file_status) -> bool {
+pub unsafe fn is_regular_file_190(mut s: std_filesystem_file_status) -> bool {
     return (std_filesystem_file_status::type_3(LvalueRef::bind(&raw const s)))
         == (std_filesystem_file_type_regular);
 }
-pub unsafe fn is_symlink_122(mut s: std_filesystem_file_status) -> bool {
+pub unsafe fn is_symlink_191(mut s: std_filesystem_file_status) -> bool {
     return (std_filesystem_file_status::type_3(LvalueRef::bind(&raw const s)))
         == (std_filesystem_file_type_symlink);
 }
-pub unsafe fn is_other_123(mut s: std_filesystem_file_status) -> bool {
-    return (exists_118(s))
-        && (!(is_regular_file_121(s)))
-        && (!(is_directory_120(s)))
-        && (!(is_symlink_122(s)));
+pub unsafe fn is_other_192(mut s: std_filesystem_file_status) -> bool {
+    return (exists_187(s))
+        && (!(is_regular_file_190(s)))
+        && (!(is_directory_189(s)))
+        && (!(is_symlink_191(s)));
 }
-pub unsafe fn __cpp2rust_set_errno_124(ec: LvalueRef<std_error_code>) {
+pub unsafe fn __cpp2rust_set_errno_193(ec: LvalueRef<std_error_code>) {
     let ec = ec.as_ptr() as *mut std_error_code;
     std_error_code::assign(
         LvalueRef::bind(&raw mut (*ec)),
         *libcc2rs::cpp2rust_errno_unsafe(),
-        LvalueRef::bind((generic_category_77()).as_ptr() as *const std_error_category),
+        LvalueRef::bind((generic_category_103()).as_ptr() as *const std_error_category),
     );
 }
-pub unsafe fn __cpp2rust_set_125(ec: LvalueRef<std_error_code>, mut e: std_errc) {
+pub unsafe fn __cpp2rust_set_194(ec: LvalueRef<std_error_code>, mut e: std_errc) {
     let ec = ec.as_ptr() as *mut std_error_code;
     std_error_code::assign(
         LvalueRef::bind(&raw mut (*ec)),
         e as i32,
-        LvalueRef::bind((generic_category_77()).as_ptr() as *const std_error_category),
+        LvalueRef::bind((generic_category_103()).as_ptr() as *const std_error_category),
     );
 }
-pub unsafe fn __cpp2rust_is_not_found_126(ec: LvalueRef<Const<std_error_code>>) -> bool {
+pub unsafe fn __cpp2rust_is_not_found_195(ec: LvalueRef<Const<std_error_code>>) -> bool {
     let ec = ec.as_ptr() as *const std_error_code;
     return ((std_error_code::value(LvalueRef::bind(&raw const (*ec)))) == (libc::ENOENT))
         || ((std_error_code::value(LvalueRef::bind(&raw const (*ec)))) == (libc::ENOTDIR));
 }
-pub unsafe fn __cpp2rust_type_127(st: LvalueRef<Const<::libc::stat>>) -> std_filesystem_file_type {
+pub unsafe fn __cpp2rust_type_196(st: LvalueRef<Const<::libc::stat>>) -> std_filesystem_file_type {
     let st = st.as_ptr() as *const ::libc::stat;
     let mode: u32 = (*st).st_mode;
     return if ((mode) & (61440_u32)) == ((32768) as u32) {
@@ -10056,7 +15239,7 @@ pub unsafe fn __cpp2rust_type_127(st: LvalueRef<Const<::libc::stat>>) -> std_fil
         }
     };
 }
-pub unsafe fn __cpp2rust_status_128(
+pub unsafe fn __cpp2rust_status_197(
     p: LvalueRef<Const<std_filesystem_path>>,
     mut follow: bool,
     ec: LvalueRef<std_error_code>,
@@ -10076,12 +15259,12 @@ pub unsafe fn __cpp2rust_status_128(
         )
     }) != (0)
     {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
         return {
             let mut __v: std_filesystem_file_status = ZeroInitialization::zero_init();
             std_filesystem_file_status::constructor_2(
                 &raw mut __v,
-                if __cpp2rust_is_not_found_126(LvalueRef::bind(ec)) {
+                if __cpp2rust_is_not_found_195(LvalueRef::bind(ec)) {
                     std_filesystem_file_type_not_found
                 } else {
                     if (std_error_code::value(LvalueRef::bind(&raw const (*ec))))
@@ -10102,34 +15285,34 @@ pub unsafe fn __cpp2rust_status_128(
         let mut __v: std_filesystem_file_status = ZeroInitialization::zero_init();
         std_filesystem_file_status::constructor_2(
             &raw mut __v,
-            __cpp2rust_type_127(LvalueRef::bind(&st)),
+            __cpp2rust_type_196(LvalueRef::bind(&st)),
             {
                 let _a: std_filesystem_perms = (st.st_mode) as std_filesystem_perms;
-                operator_bitand_106(_a, std_filesystem_perms_mask)
+                operator_bitand_175(_a, std_filesystem_perms_mask)
             },
         );
         __v
     };
 }
-pub unsafe fn status_129(
+pub unsafe fn status_198(
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
 ) -> std_filesystem_file_status {
     let _noexcept = ::libcc2rs::NoExcept::new();
     let p = p.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
-    return __cpp2rust_status_128(LvalueRef::bind(p), true, LvalueRef::bind(ec));
+    return __cpp2rust_status_197(LvalueRef::bind(p), true, LvalueRef::bind(ec));
 }
-pub unsafe fn status_130(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesystem_file_status {
+pub unsafe fn status_199(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesystem_file_status {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
     let result: std_filesystem_file_status =
-        status_129(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+        status_198(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if (std_filesystem_file_status::type_3(LvalueRef::bind(&raw const result)))
         == (std_filesystem_file_type_none)
     {
         {
-            temporary!(__tmp_138: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_377: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -10137,7 +15320,7 @@ pub unsafe fn status_130(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesy
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_138 = std::slice::from_raw_parts(
+                            __tmp_377 = std::slice::from_raw_parts(
                                 c"status".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"status".as_ptr()).add(i) != 0)
@@ -10169,27 +15352,27 @@ pub unsafe fn status_130(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesy
     }
     return result;
 }
-pub unsafe fn symlink_status_131(
+pub unsafe fn symlink_status_200(
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
 ) -> std_filesystem_file_status {
     let _noexcept = ::libcc2rs::NoExcept::new();
     let p = p.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
-    return __cpp2rust_status_128(LvalueRef::bind(p), false, LvalueRef::bind(ec));
+    return __cpp2rust_status_197(LvalueRef::bind(p), false, LvalueRef::bind(ec));
 }
-pub unsafe fn symlink_status_132(
+pub unsafe fn symlink_status_201(
     p: LvalueRef<Const<std_filesystem_path>>,
 ) -> std_filesystem_file_status {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
     let result: std_filesystem_file_status =
-        symlink_status_131(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+        symlink_status_200(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if (std_filesystem_file_status::type_3(LvalueRef::bind(&raw const result)))
         == (std_filesystem_file_type_none)
     {
         {
-            temporary!(__tmp_139: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_378: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -10197,7 +15380,7 @@ pub unsafe fn symlink_status_132(
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_139 = std::slice::from_raw_parts(
+                            __tmp_378 = std::slice::from_raw_parts(
                                 c"symlink_status".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"symlink_status".as_ptr()).add(i) != 0)
@@ -10229,53 +15412,53 @@ pub unsafe fn symlink_status_132(
     }
     return result;
 }
-pub unsafe fn exists_133(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
+pub unsafe fn exists_202(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
     let p = p.as_ptr() as *const std_filesystem_path;
-    return exists_118(status_130(LvalueRef::bind(p)));
+    return exists_187(status_199(LvalueRef::bind(p)));
 }
-pub unsafe fn exists_134(
+pub unsafe fn exists_203(
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
 ) -> bool {
     let p = p.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
-    let s: std_filesystem_file_status = status_129(LvalueRef::bind(p), LvalueRef::bind(ec));
-    if status_known_117(s) {
+    let s: std_filesystem_file_status = status_198(LvalueRef::bind(p), LvalueRef::bind(ec));
+    if status_known_186(s) {
         std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
         return (std_filesystem_file_status::type_3(LvalueRef::bind(&raw const s)))
             != (std_filesystem_file_type_not_found);
     }
     return false;
 }
-pub unsafe fn is_character_file_135(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
+pub unsafe fn is_character_file_204(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
     let p = p.as_ptr() as *const std_filesystem_path;
-    return is_character_file_119(status_130(LvalueRef::bind(p)));
+    return is_character_file_188(status_199(LvalueRef::bind(p)));
 }
-pub unsafe fn is_directory_136(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
+pub unsafe fn is_directory_205(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
     let p = p.as_ptr() as *const std_filesystem_path;
-    return is_directory_120(status_130(LvalueRef::bind(p)));
+    return is_directory_189(status_199(LvalueRef::bind(p)));
 }
-pub unsafe fn is_directory_137(
+pub unsafe fn is_directory_206(
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
 ) -> bool {
     let p = p.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
-    return is_directory_120(status_129(LvalueRef::bind(p), LvalueRef::bind(ec)));
+    return is_directory_189(status_198(LvalueRef::bind(p), LvalueRef::bind(ec)));
 }
-pub unsafe fn is_other_138(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
+pub unsafe fn is_other_207(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
     let p = p.as_ptr() as *const std_filesystem_path;
-    return is_other_123(status_130(LvalueRef::bind(p)));
+    return is_other_192(status_199(LvalueRef::bind(p)));
 }
-pub unsafe fn is_regular_file_139(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
+pub unsafe fn is_regular_file_208(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
     let p = p.as_ptr() as *const std_filesystem_path;
-    return is_regular_file_121(status_130(LvalueRef::bind(p)));
+    return is_regular_file_190(status_199(LvalueRef::bind(p)));
 }
-pub unsafe fn is_symlink_140(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
+pub unsafe fn is_symlink_209(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
     let p = p.as_ptr() as *const std_filesystem_path;
-    return is_symlink_122(symlink_status_132(LvalueRef::bind(p)));
+    return is_symlink_191(symlink_status_201(LvalueRef::bind(p)));
 }
-pub unsafe fn file_size_141(
+pub unsafe fn file_size_210(
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
 ) -> u64 {
@@ -10288,12 +15471,12 @@ pub unsafe fn file_size_141(
         &mut st as *mut ::libc::stat,
     )) != (0)
     {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
         return -1_i32 as u64;
     }
-    let type_: std_filesystem_file_type = __cpp2rust_type_127(LvalueRef::bind(&st));
+    let type_: std_filesystem_file_type = __cpp2rust_type_196(LvalueRef::bind(&st));
     if (type_) != (std_filesystem_file_type_regular) {
-        __cpp2rust_set_125(
+        __cpp2rust_set_194(
             LvalueRef::bind(ec),
             if (type_) == (std_filesystem_file_type_directory) {
                 std_errc_is_a_directory
@@ -10306,13 +15489,13 @@ pub unsafe fn file_size_141(
     std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     return st.st_size as u64;
 }
-pub unsafe fn file_size_142(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
+pub unsafe fn file_size_211(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    let result: u64 = file_size_141(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    let result: u64 = file_size_210(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_140: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_379: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -10320,7 +15503,7 @@ pub unsafe fn file_size_142(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_140 =
+                            __tmp_379 =
                                 std::slice::from_raw_parts(
                                     c"cannot get file size".as_ptr(),
                                     (0..)
@@ -10355,7 +15538,7 @@ pub unsafe fn file_size_142(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
     }
     return result;
 }
-pub unsafe fn hard_link_count_143(
+pub unsafe fn hard_link_count_212(
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
 ) -> u64 {
@@ -10368,19 +15551,19 @@ pub unsafe fn hard_link_count_143(
         &mut st as *mut ::libc::stat,
     )) != (0)
     {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
         return -1_i32 as u64;
     }
     std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     return st.st_nlink as u64;
 }
-pub unsafe fn hard_link_count_144(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
+pub unsafe fn hard_link_count_213(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    let result: u64 = hard_link_count_143(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    let result: u64 = hard_link_count_212(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_141: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_380: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -10388,7 +15571,7 @@ pub unsafe fn hard_link_count_144(p: LvalueRef<Const<std_filesystem_path>>) -> u
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_141 = std::slice::from_raw_parts(
+                            __tmp_380 = std::slice::from_raw_parts(
                                 c"cannot get link count".as_ptr(),
                                 (0..)
                                     .take_while(
@@ -10421,7 +15604,7 @@ pub unsafe fn hard_link_count_144(p: LvalueRef<Const<std_filesystem_path>>) -> u
         };
     }
     return result;
-}pub unsafe fn last_write_time_145 ( p: LvalueRef<Const<std_filesystem_path >>, ec: LvalueRef<std_error_code >, ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
+}pub unsafe fn last_write_time_214 ( p: LvalueRef<Const<std_filesystem_path >>, ec: LvalueRef<std_error_code >, ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
     let _noexcept = ::libcc2rs::NoExcept::new();
     let p = p.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
@@ -10431,18 +15614,18 @@ pub unsafe fn hard_link_count_144(p: LvalueRef<Const<std_filesystem_path>>) -> u
         &mut st as *mut ::libc::stat,
     )) != (0)
     {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
         return std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::min ( ) ;
     }
     std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     let since_epoch: std_chrono_duration_long__std_ratio_1__1000000000__ = {
-        temporary!(__tmp_142: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_143: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_381: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_382: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_142,
+                __tmp_381,
                 std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
-                    &raw mut __tmp_142,
+                    &raw mut __tmp_381,
                     LvalueRef::bind(
                         &*(&raw const (*(&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime)
                             .cast::<::libc::timespec>())
@@ -10452,9 +15635,9 @@ pub unsafe fn hard_link_count_144(p: LvalueRef<Const<std_filesystem_path>>) -> u
                 )
             );
             temporary!(
-                __tmp_143,
+                __tmp_382,
                 std_chrono_duration_long__std_ratio_1__1000000000__::constructor_3_1(
-                    &raw mut __tmp_143,
+                    &raw mut __tmp_382,
                     LvalueRef::bind(
                         &(*(&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime)
                             .cast::<::libc::timespec>())
@@ -10462,29 +15645,29 @@ pub unsafe fn hard_link_count_144(p: LvalueRef<Const<std_filesystem_path>>) -> u
                     )
                 )
             );
-            operator_add_24(
-                LvalueRef::bind(&mut __tmp_142),
-                LvalueRef::bind(&mut __tmp_143),
+            operator_add_34(
+                LvalueRef::bind(&mut __tmp_381),
+                LvalueRef::bind(&mut __tmp_382),
             )
         }
     };
     return {
-        temporary!(__tmp_146: i64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_145: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_144: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_385: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_384: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_383: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
         {
             let mut __v: std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = ZeroInitialization::zero_init();
-            std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_144 =   { let _a: *const std_chrono_duration_long__std_ratio_1__1000000000__  = & since_epoch ; temporary!(__tmp_145, std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(&raw mut __tmp_145, LvalueRef::bind(temporary!(__tmp_146 = 6437664000_i64 ) )) ); operator_sub_26 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_145 ) , ) }   ) )) ;
+            std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::constructor_2(&raw mut __v, LvalueRef::bind(temporary!(__tmp_383 =   { let _a: *const std_chrono_duration_long__std_ratio_1__1000000000__  = & since_epoch ; temporary!(__tmp_384, std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(&raw mut __tmp_384, LvalueRef::bind(temporary!(__tmp_385 = 6437664000_i64 ) )) ); operator_sub_38 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( & mut __tmp_384 ) , ) }   ) )) ;
             __v
         }
     };
-}pub unsafe fn last_write_time_146 ( p: LvalueRef<Const<std_filesystem_path >>, ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
+}pub unsafe fn last_write_time_215 ( p: LvalueRef<Const<std_filesystem_path >>, ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    let result : std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = last_write_time_145 ( LvalueRef ::bind ( p ) , LvalueRef ::bind ( & mut ec ) , ) ;
+    let result : std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = last_write_time_214 ( LvalueRef ::bind ( p ) , LvalueRef ::bind ( & mut ec ) , ) ;
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_147: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_386: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -10492,7 +15675,7 @@ pub unsafe fn hard_link_count_144(p: LvalueRef<Const<std_filesystem_path>>) -> u
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_147 =
+                            __tmp_386 =
                                 std::slice::from_raw_parts(
                                     c"cannot get file time".as_ptr(),
                                     (0..)
@@ -10527,7 +15710,7 @@ pub unsafe fn hard_link_count_144(p: LvalueRef<Const<std_filesystem_path>>) -> u
     }
     return result;
 }
-pub unsafe fn last_write_time_147(
+pub unsafe fn last_write_time_216(
     p: LvalueRef<Const<std_filesystem_path>>,
     mut time : std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___,
     ec: LvalueRef<std_error_code>,
@@ -10536,24 +15719,24 @@ pub unsafe fn last_write_time_147(
     let p = p.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
     let ns: i64 = {
-        temporary!(__tmp_149: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_151: i64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_150: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_148: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_388: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_390: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_389: std_chrono_duration_long__std_ratio_1__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_387: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
         std_chrono_duration_long__std_ratio_1__1000000000__::count(LvalueRef::bind(
             &(*(temporary!(
-                __tmp_148 = {
-                    temporary!(__tmp_149 = std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const time ) , ) );
+                __tmp_387 = {
+                    temporary!(__tmp_388 = std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___::time_since_epoch ( LvalueRef::bind(&raw const time ) , ) );
                     temporary!(
-                        __tmp_150,
+                        __tmp_389,
                         std_chrono_duration_long__std_ratio_1__1__::constructor_3_1(
-                            &raw mut __tmp_150,
-                            LvalueRef::bind(temporary!(__tmp_151 = 6437664000_i64))
+                            &raw mut __tmp_389,
+                            LvalueRef::bind(temporary!(__tmp_390 = 6437664000_i64))
                         )
                     );
-                    operator_add_25(
-                        LvalueRef::bind(&mut __tmp_149),
-                        LvalueRef::bind(&mut __tmp_150),
+                    operator_add_35(
+                        LvalueRef::bind(&mut __tmp_388),
+                        LvalueRef::bind(&mut __tmp_389),
                     )
                 }
             ))),
@@ -10577,21 +15760,21 @@ pub unsafe fn last_write_time_147(
         0,
     )) != (0)
     {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
     } else {
         std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     }
 }
-pub unsafe fn last_write_time_148(
+pub unsafe fn last_write_time_217(
     p: LvalueRef<Const<std_filesystem_path>>,
     mut time : std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___,
 ) {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    last_write_time_147(LvalueRef::bind(p), time, LvalueRef::bind(&mut ec));
+    last_write_time_216(LvalueRef::bind(p), time, LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_152: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_391: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -10599,7 +15782,7 @@ pub unsafe fn last_write_time_148(
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_152 =
+                            __tmp_391 =
                                 std::slice::from_raw_parts(
                                     c"cannot set file time".as_ptr(),
                                     (0..)
@@ -10633,11 +15816,11 @@ pub unsafe fn last_write_time_148(
         };
     }
 }
-pub unsafe fn current_path_149(__return: *mut std_filesystem_path, ec: LvalueRef<std_error_code>) {
+pub unsafe fn current_path_218(__return: *mut std_filesystem_path, ec: LvalueRef<std_error_code>) {
     let ec = ec.as_ptr() as *mut std_error_code;
     let mut buffer: *mut libc::c_char = libc::getcwd(std::ptr::null_mut(), 0_usize);
     if (buffer).is_null() {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
         std_filesystem_path::constructor_1(__return);
         return;
     }
@@ -10658,10 +15841,10 @@ pub unsafe fn current_path_149(__return: *mut std_filesystem_path, ec: LvalueRef
     _returned_result.release();
     return;
 }
-pub unsafe fn current_path_150(__return: *mut std_filesystem_path) {
+pub unsafe fn current_path_219(__return: *mut std_filesystem_path) {
     let mut ec: std_error_code = <std_error_code>::default();
     let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
-    current_path_149(__return, LvalueRef::bind(&mut ec));
+    current_path_218(__return, LvalueRef::bind(&mut ec));
     let _returned_result = ::libcc2rs::ReturnGuard::new({
         let __object = __return;
         move || {
@@ -10670,7 +15853,7 @@ pub unsafe fn current_path_150(__return: *mut std_filesystem_path) {
     });
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_153: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_392: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -10678,7 +15861,7 @@ pub unsafe fn current_path_150(__return: *mut std_filesystem_path) {
                     std_filesystem_filesystem_error::constructor_1(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_153 = std::slice::from_raw_parts(
+                            __tmp_392 = std::slice::from_raw_parts(
                                 c"cannot get current path".as_ptr(),
                                 (0..)
                                     .take_while(
@@ -10712,7 +15895,7 @@ pub unsafe fn current_path_150(__return: *mut std_filesystem_path) {
     _returned_result.release();
     return;
 }
-pub unsafe fn current_path_151(
+pub unsafe fn current_path_220(
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
 ) {
@@ -10720,18 +15903,18 @@ pub unsafe fn current_path_151(
     let p = p.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
     if (libc::chdir(std_filesystem_path::c_str(LvalueRef::bind(&raw const (*p))))) != (0) {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
     } else {
         std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     }
 }
-pub unsafe fn current_path_152(p: LvalueRef<Const<std_filesystem_path>>) {
+pub unsafe fn current_path_221(p: LvalueRef<Const<std_filesystem_path>>) {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    current_path_151(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    current_path_220(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_154: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_393: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -10739,7 +15922,7 @@ pub unsafe fn current_path_152(p: LvalueRef<Const<std_filesystem_path>>) {
                     std_filesystem_filesystem_error::constructor_1(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_154 = std::slice::from_raw_parts(
+                            __tmp_393 = std::slice::from_raw_parts(
                                 c"cannot set current path".as_ptr(),
                                 (0..)
                                     .take_while(
@@ -10771,7 +15954,7 @@ pub unsafe fn current_path_152(p: LvalueRef<Const<std_filesystem_path>>) {
         };
     }
 }
-pub unsafe fn absolute_153(
+pub unsafe fn absolute_222(
     __return: *mut std_filesystem_path,
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
@@ -10779,7 +15962,7 @@ pub unsafe fn absolute_153(
     let p = p.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
     if std_filesystem_path::empty(LvalueRef::bind(&raw const (*p))) {
-        __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_invalid_argument);
+        __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_invalid_argument);
         std_filesystem_path::constructor_1(__return);
         return;
     }
@@ -10789,7 +15972,7 @@ pub unsafe fn absolute_153(
         return;
     }
     let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
-    current_path_149(__return, LvalueRef::bind(ec));
+    current_path_218(__return, LvalueRef::bind(ec));
     let _returned_result = ::libcc2rs::ReturnGuard::new({
         let __object = __return;
         move || {
@@ -10803,14 +15986,14 @@ pub unsafe fn absolute_153(
     _returned_result.release();
     return;
 }
-pub unsafe fn absolute_154(
+pub unsafe fn absolute_223(
     __return: *mut std_filesystem_path,
     p: LvalueRef<Const<std_filesystem_path>>,
 ) {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
     let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
-    absolute_153(__return, LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    absolute_222(__return, LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     let _returned_result = ::libcc2rs::ReturnGuard::new({
         let __object = __return;
         move || {
@@ -10819,7 +16002,7 @@ pub unsafe fn absolute_154(
     });
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_155: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_394: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -10827,7 +16010,7 @@ pub unsafe fn absolute_154(
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_155 = std::slice::from_raw_parts(
+                            __tmp_394 = std::slice::from_raw_parts(
                                 c"cannot make absolute path".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"cannot make absolute path".as_ptr())
@@ -10862,7 +16045,7 @@ pub unsafe fn absolute_154(
     _returned_result.release();
     return;
 }
-pub unsafe fn canonical_155(
+pub unsafe fn canonical_224(
     __return: *mut std_filesystem_path,
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
@@ -10874,7 +16057,7 @@ pub unsafe fn canonical_155(
         std::ptr::null_mut(),
     );
     if (buffer).is_null() {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
         std_filesystem_path::constructor_1(__return);
         return;
     }
@@ -10895,14 +16078,14 @@ pub unsafe fn canonical_155(
     _returned_result.release();
     return;
 }
-pub unsafe fn canonical_156(
+pub unsafe fn canonical_225(
     __return: *mut std_filesystem_path,
     p: LvalueRef<Const<std_filesystem_path>>,
 ) {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
     let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
-    canonical_155(__return, LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    canonical_224(__return, LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     let _returned_result = ::libcc2rs::ReturnGuard::new({
         let __object = __return;
         move || {
@@ -10911,7 +16094,7 @@ pub unsafe fn canonical_156(
     });
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_156: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_395: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -10919,7 +16102,7 @@ pub unsafe fn canonical_156(
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_156 = std::slice::from_raw_parts(
+                            __tmp_395 = std::slice::from_raw_parts(
                                 c"cannot make canonical path".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"cannot make canonical path".as_ptr())
@@ -10954,19 +16137,19 @@ pub unsafe fn canonical_156(
     _returned_result.release();
     return;
 }
-pub unsafe fn weakly_canonical_157(
+pub unsafe fn weakly_canonical_226(
     __return: *mut std_filesystem_path,
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
 ) {
     let p = p.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
-    let mut st: std_filesystem_file_status = status_129(LvalueRef::bind(p), LvalueRef::bind(ec));
-    if exists_118(st) {
-        canonical_155(__return, LvalueRef::bind(p), LvalueRef::bind(ec));
+    let mut st: std_filesystem_file_status = status_198(LvalueRef::bind(p), LvalueRef::bind(ec));
+    if exists_187(st) {
+        canonical_224(__return, LvalueRef::bind(p), LvalueRef::bind(ec));
         return;
     }
-    if status_known_117(st) {
+    if status_known_186(st) {
         std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     } else {
         std_filesystem_path::constructor_1(__return);
@@ -10981,11 +16164,11 @@ pub unsafe fn weakly_canonical_157(
     });
     'loop_: while {
         let _a: *const std_filesystem_path_iterator = &it;
-        operator_ne_105(LvalueRef::bind(_a), LvalueRef::bind(&end))
+        operator_ne_174(LvalueRef::bind(_a), LvalueRef::bind(&end))
     } {
         object!(longer, std_filesystem_path, |longer| ({
             let _a: *const std_filesystem_path = &result;
-            operator_div_94(
+            operator_div_164(
                 longer,
                 LvalueRef::bind(_a),
                 LvalueRef::bind(
@@ -10996,9 +16179,9 @@ pub unsafe fn weakly_canonical_157(
                 ),
             )
         }));
-        st = status_129(LvalueRef::bind(&longer), LvalueRef::bind(ec));
-        if !(exists_118(st)) {
-            if status_known_117(st) {
+        st = status_198(LvalueRef::bind(&longer), LvalueRef::bind(ec));
+        if !(exists_187(st)) {
+            if status_known_186(st) {
                 std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
             }
             break;
@@ -11010,17 +16193,17 @@ pub unsafe fn weakly_canonical_157(
         && (!(std_filesystem_path::empty(LvalueRef::bind(&raw const result))))
     {
         {
-            temporary!(__tmp_157: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_396: std_filesystem_path = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_157,
-                    canonical_155(
-                        &raw mut __tmp_157,
+                    __tmp_396,
+                    canonical_224(
+                        &raw mut __tmp_396,
                         LvalueRef::bind(&result),
                         LvalueRef::bind(ec),
                     )
                 );
-                assign!(result = RvalueRef(__tmp_157))
+                assign!(result = RvalueRef(__tmp_396))
             }
         };
     }
@@ -11030,7 +16213,7 @@ pub unsafe fn weakly_canonical_157(
     }
     'loop_: while {
         let _a: *const std_filesystem_path_iterator = &it;
-        operator_ne_105(LvalueRef::bind(_a), LvalueRef::bind(&end))
+        operator_ne_174(LvalueRef::bind(_a), LvalueRef::bind(&end))
     } {
         std_filesystem_path::operator_div_assign(
             LvalueRef::bind(&raw mut result),
@@ -11044,14 +16227,14 @@ pub unsafe fn weakly_canonical_157(
     std_filesystem_path::lexically_normal(LvalueRef::bind(&raw const result), __return);
     return;
 }
-pub unsafe fn weakly_canonical_158(
+pub unsafe fn weakly_canonical_227(
     __return: *mut std_filesystem_path,
     p: LvalueRef<Const<std_filesystem_path>>,
 ) {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
     let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
-    weakly_canonical_157(__return, LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    weakly_canonical_226(__return, LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     let _returned_result = ::libcc2rs::ReturnGuard::new({
         let __object = __return;
         move || {
@@ -11060,7 +16243,7 @@ pub unsafe fn weakly_canonical_158(
     });
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_158: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_397: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -11068,7 +16251,7 @@ pub unsafe fn weakly_canonical_158(
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_158 = std::slice::from_raw_parts(
+                            __tmp_397 = std::slice::from_raw_parts(
                                 c"cannot make canonical path".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"cannot make canonical path".as_ptr())
@@ -11103,7 +16286,7 @@ pub unsafe fn weakly_canonical_158(
     _returned_result.release();
     return;
 }
-pub unsafe fn relative_159(
+pub unsafe fn relative_228(
     __return: *mut std_filesystem_path,
     p: LvalueRef<Const<std_filesystem_path>>,
     base: LvalueRef<Const<std_filesystem_path>>,
@@ -11111,27 +16294,27 @@ pub unsafe fn relative_159(
     let p = p.as_ptr() as *const std_filesystem_path;
     let base = base.as_ptr() as *const std_filesystem_path;
     {
-        temporary!(__tmp_159: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_160: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_398: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_399: std_filesystem_path = ZeroInitialization::zero_init());
         {
             let __object = &(*(temporary!(
-                __tmp_159,
-                weakly_canonical_158(&raw mut __tmp_159, LvalueRef::bind(p),)
+                __tmp_398,
+                weakly_canonical_227(&raw mut __tmp_398, LvalueRef::bind(p),)
             )));
             temporary!(
-                __tmp_160,
-                weakly_canonical_158(&raw mut __tmp_160, LvalueRef::bind(base),)
+                __tmp_399,
+                weakly_canonical_227(&raw mut __tmp_399, LvalueRef::bind(base),)
             );
             std_filesystem_path::lexically_relative(
                 LvalueRef::bind(__object),
                 __return,
-                LvalueRef::bind(&mut __tmp_160),
+                LvalueRef::bind(&mut __tmp_399),
             )
         }
     };
     return;
 }
-pub unsafe fn proximate_160(
+pub unsafe fn proximate_229(
     __return: *mut std_filesystem_path,
     p: LvalueRef<Const<std_filesystem_path>>,
     base: LvalueRef<Const<std_filesystem_path>>,
@@ -11139,27 +16322,27 @@ pub unsafe fn proximate_160(
     let p = p.as_ptr() as *const std_filesystem_path;
     let base = base.as_ptr() as *const std_filesystem_path;
     {
-        temporary!(__tmp_161: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_162: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_400: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_401: std_filesystem_path = ZeroInitialization::zero_init());
         {
             let __object = &(*(temporary!(
-                __tmp_161,
-                weakly_canonical_158(&raw mut __tmp_161, LvalueRef::bind(p),)
+                __tmp_400,
+                weakly_canonical_227(&raw mut __tmp_400, LvalueRef::bind(p),)
             )));
             temporary!(
-                __tmp_162,
-                weakly_canonical_158(&raw mut __tmp_162, LvalueRef::bind(base),)
+                __tmp_401,
+                weakly_canonical_227(&raw mut __tmp_401, LvalueRef::bind(base),)
             );
             std_filesystem_path::lexically_proximate(
                 LvalueRef::bind(__object),
                 __return,
-                LvalueRef::bind(&mut __tmp_162),
+                LvalueRef::bind(&mut __tmp_401),
             )
         }
     };
     return;
 }
-pub unsafe fn equivalent_161(
+pub unsafe fn equivalent_230(
     p1: LvalueRef<Const<std_filesystem_path>>,
     p2: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
@@ -11175,8 +16358,8 @@ pub unsafe fn equivalent_161(
         &mut st1 as *mut ::libc::stat,
     )) == (0);
     if !(found1) {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
-        if !(__cpp2rust_is_not_found_126(LvalueRef::bind(ec))) {
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
+        if !(__cpp2rust_is_not_found_195(LvalueRef::bind(ec))) {
             return false;
         }
     }
@@ -11185,53 +16368,53 @@ pub unsafe fn equivalent_161(
         &mut st2 as *mut ::libc::stat,
     )) == (0);
     if !(found2) {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
-        if !(__cpp2rust_is_not_found_126(LvalueRef::bind(ec))) {
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
+        if !(__cpp2rust_is_not_found_195(LvalueRef::bind(ec))) {
             return false;
         }
     }
     if (!(found1)) || (!(found2)) {
-        __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_no_such_file_or_directory);
+        __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_no_such_file_or_directory);
         return false;
     }
-    if (is_other_123({
+    if (is_other_192({
         let mut __v: std_filesystem_file_status = ZeroInitialization::zero_init();
         std_filesystem_file_status::constructor_2(
             &raw mut __v,
-            __cpp2rust_type_127(LvalueRef::bind(&st1)),
+            __cpp2rust_type_196(LvalueRef::bind(&st1)),
             std_filesystem_perms_unknown,
         );
         __v
-    })) && (is_other_123({
+    })) && (is_other_192({
         let mut __v: std_filesystem_file_status = ZeroInitialization::zero_init();
         std_filesystem_file_status::constructor_2(
             &raw mut __v,
-            __cpp2rust_type_127(LvalueRef::bind(&st2)),
+            __cpp2rust_type_196(LvalueRef::bind(&st2)),
             std_filesystem_perms_unknown,
         );
         __v
     })) {
-        __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_not_supported);
+        __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_not_supported);
         return false;
     }
     std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     return ((st1.st_dev) == (st2.st_dev)) && ((st1.st_ino) == (st2.st_ino));
 }
-pub unsafe fn equivalent_162(
+pub unsafe fn equivalent_231(
     p1: LvalueRef<Const<std_filesystem_path>>,
     p2: LvalueRef<Const<std_filesystem_path>>,
 ) -> bool {
     let p1 = p1.as_ptr() as *const std_filesystem_path;
     let p2 = p2.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    let result: bool = equivalent_161(
+    let result: bool = equivalent_230(
         LvalueRef::bind(p1),
         LvalueRef::bind(p2),
         LvalueRef::bind(&mut ec),
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_163: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_402: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -11239,7 +16422,7 @@ pub unsafe fn equivalent_162(
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_163 = std::slice::from_raw_parts(
+                            __tmp_402 = std::slice::from_raw_parts(
                                 c"cannot check file equivalence".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"cannot check file equivalence".as_ptr())
@@ -11274,7 +16457,7 @@ pub unsafe fn equivalent_162(
     }
     return result;
 }
-pub unsafe fn read_symlink_163(
+pub unsafe fn read_symlink_232(
     __return: *mut std_filesystem_path,
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
@@ -11288,17 +16471,17 @@ pub unsafe fn read_symlink_163(
         ::std::mem::size_of::<[libc::c_char; 4096]>(),
     );
     if (size) < (0_isize) {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
         std_filesystem_path::constructor_1(__return);
         return;
     }
     std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     {
-        temporary!(__tmp_164: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_403: Vec<libc::c_char> = ZeroInitialization::zero_init());
         std_filesystem_path::constructor_4(
             __return,
             RvalueRef::bind(temporary!(
-                __tmp_164 =
+                __tmp_403 =
                     std::slice::from_raw_parts((buffer.as_mut_ptr()).cast_const(), size as usize)
                         .to_vec()
                         .iter()
@@ -11311,14 +16494,14 @@ pub unsafe fn read_symlink_163(
     };
     return;
 }
-pub unsafe fn read_symlink_164(
+pub unsafe fn read_symlink_233(
     __return: *mut std_filesystem_path,
     p: LvalueRef<Const<std_filesystem_path>>,
 ) {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
     let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
-    read_symlink_163(__return, LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    read_symlink_232(__return, LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     let _returned_result = ::libcc2rs::ReturnGuard::new({
         let __object = __return;
         move || {
@@ -11327,7 +16510,7 @@ pub unsafe fn read_symlink_164(
     });
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_165: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_404: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -11335,7 +16518,7 @@ pub unsafe fn read_symlink_164(
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_165 = std::slice::from_raw_parts(
+                            __tmp_404 = std::slice::from_raw_parts(
                                 c"read_symlink".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"read_symlink".as_ptr()).add(i) != 0)
@@ -11368,7 +16551,7 @@ pub unsafe fn read_symlink_164(
     _returned_result.release();
     return;
 }
-pub unsafe fn create_symlink_165(
+pub unsafe fn create_symlink_234(
     to: LvalueRef<Const<std_filesystem_path>>,
     new_symlink: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
@@ -11382,26 +16565,26 @@ pub unsafe fn create_symlink_165(
         std_filesystem_path::c_str(LvalueRef::bind(&raw const (*new_symlink))),
     )) != (0)
     {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
     } else {
         std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     }
 }
-pub unsafe fn create_symlink_166(
+pub unsafe fn create_symlink_235(
     to: LvalueRef<Const<std_filesystem_path>>,
     new_symlink: LvalueRef<Const<std_filesystem_path>>,
 ) {
     let to = to.as_ptr() as *const std_filesystem_path;
     let new_symlink = new_symlink.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    create_symlink_165(
+    create_symlink_234(
         LvalueRef::bind(to),
         LvalueRef::bind(new_symlink),
         LvalueRef::bind(&mut ec),
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_166: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_405: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -11409,7 +16592,7 @@ pub unsafe fn create_symlink_166(
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_166 = std::slice::from_raw_parts(
+                            __tmp_405 = std::slice::from_raw_parts(
                                 c"cannot create symlink".as_ptr(),
                                 (0..)
                                     .take_while(
@@ -11443,21 +16626,21 @@ pub unsafe fn create_symlink_166(
         };
     }
 }
-pub unsafe fn create_directory_symlink_167(
+pub unsafe fn create_directory_symlink_236(
     to: LvalueRef<Const<std_filesystem_path>>,
     new_symlink: LvalueRef<Const<std_filesystem_path>>,
 ) {
     let to = to.as_ptr() as *const std_filesystem_path;
     let new_symlink = new_symlink.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    create_symlink_165(
+    create_symlink_234(
         LvalueRef::bind(to),
         LvalueRef::bind(new_symlink),
         LvalueRef::bind(&mut ec),
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_167: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_406: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -11465,7 +16648,7 @@ pub unsafe fn create_directory_symlink_167(
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_167 = std::slice::from_raw_parts(
+                            __tmp_406 = std::slice::from_raw_parts(
                                 c"cannot create directory symlink".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"cannot create directory symlink".as_ptr())
@@ -11499,7 +16682,7 @@ pub unsafe fn create_directory_symlink_167(
         };
     }
 }
-pub unsafe fn create_hard_link_168(
+pub unsafe fn create_hard_link_237(
     to: LvalueRef<Const<std_filesystem_path>>,
     new_hard_link: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
@@ -11513,26 +16696,26 @@ pub unsafe fn create_hard_link_168(
         std_filesystem_path::c_str(LvalueRef::bind(&raw const (*new_hard_link))),
     )) != (0)
     {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
     } else {
         std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     }
 }
-pub unsafe fn create_hard_link_169(
+pub unsafe fn create_hard_link_238(
     to: LvalueRef<Const<std_filesystem_path>>,
     new_hard_link: LvalueRef<Const<std_filesystem_path>>,
 ) {
     let to = to.as_ptr() as *const std_filesystem_path;
     let new_hard_link = new_hard_link.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    create_hard_link_168(
+    create_hard_link_237(
         LvalueRef::bind(to),
         LvalueRef::bind(new_hard_link),
         LvalueRef::bind(&mut ec),
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_168: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_407: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -11540,7 +16723,7 @@ pub unsafe fn create_hard_link_169(
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_168 = std::slice::from_raw_parts(
+                            __tmp_407 = std::slice::from_raw_parts(
                                 c"cannot create hard link".as_ptr(),
                                 (0..)
                                     .take_while(
@@ -11574,7 +16757,7 @@ pub unsafe fn create_hard_link_169(
         };
     }
 }
-pub unsafe fn copy_symlink_170(
+pub unsafe fn copy_symlink_239(
     existing: LvalueRef<Const<std_filesystem_path>>,
     new_symlink: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
@@ -11583,34 +16766,34 @@ pub unsafe fn copy_symlink_170(
     let existing = existing.as_ptr() as *const std_filesystem_path;
     let new_symlink = new_symlink.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
-    object!(target, std_filesystem_path, |target| read_symlink_163(
+    object!(target, std_filesystem_path, |target| read_symlink_232(
         target,
         LvalueRef::bind(existing),
         LvalueRef::bind(ec),
     ));
     if !(std_error_code::to_bool(LvalueRef::bind(&raw const (*ec)))) {
-        create_symlink_165(
+        create_symlink_234(
             LvalueRef::bind(&target),
             LvalueRef::bind(new_symlink),
             LvalueRef::bind(ec),
         );
     }
 }
-pub unsafe fn copy_symlink_171(
+pub unsafe fn copy_symlink_240(
     existing: LvalueRef<Const<std_filesystem_path>>,
     new_symlink: LvalueRef<Const<std_filesystem_path>>,
 ) {
     let existing = existing.as_ptr() as *const std_filesystem_path;
     let new_symlink = new_symlink.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    copy_symlink_170(
+    copy_symlink_239(
         LvalueRef::bind(existing),
         LvalueRef::bind(new_symlink),
         LvalueRef::bind(&mut ec),
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_169: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_408: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -11618,7 +16801,7 @@ pub unsafe fn copy_symlink_171(
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_169 = std::slice::from_raw_parts(
+                            __tmp_408 = std::slice::from_raw_parts(
                                 c"cannot copy symlink".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"cannot copy symlink".as_ptr()).add(i) != 0)
@@ -11650,7 +16833,7 @@ pub unsafe fn copy_symlink_171(
         };
     }
 }
-pub unsafe fn __cpp2rust_create_directory_172(
+pub unsafe fn __cpp2rust_create_directory_241(
     p: LvalueRef<Const<std_filesystem_path>>,
     mut mode: u32,
     ec: LvalueRef<std_error_code>,
@@ -11666,30 +16849,30 @@ pub unsafe fn __cpp2rust_create_directory_172(
         return true;
     }
     let mut failure: std_error_code = <std_error_code>::default();
-    __cpp2rust_set_errno_124(LvalueRef::bind(&mut failure));
+    __cpp2rust_set_errno_193(LvalueRef::bind(&mut failure));
     if ((std_error_code::value(LvalueRef::bind(&raw const failure))) != (libc::EEXIST))
-        || (!(is_directory_137(LvalueRef::bind(p), LvalueRef::bind(ec))))
+        || (!(is_directory_206(LvalueRef::bind(p), LvalueRef::bind(ec))))
     {
         (*ec) = failure;
     }
     return false;
 }
-pub unsafe fn create_directory_173(
+pub unsafe fn create_directory_242(
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
 ) -> bool {
     let _noexcept = ::libcc2rs::NoExcept::new();
     let p = p.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
-    return __cpp2rust_create_directory_172(LvalueRef::bind(p), 511_u32, LvalueRef::bind(ec));
+    return __cpp2rust_create_directory_241(LvalueRef::bind(p), 511_u32, LvalueRef::bind(ec));
 }
-pub unsafe fn create_directory_174(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
+pub unsafe fn create_directory_243(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    let result: bool = create_directory_173(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    let result: bool = create_directory_242(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_170: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_409: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -11697,7 +16880,7 @@ pub unsafe fn create_directory_174(p: LvalueRef<Const<std_filesystem_path>>) -> 
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_170 = std::slice::from_raw_parts(
+                            __tmp_409 = std::slice::from_raw_parts(
                                 c"cannot create directory".as_ptr(),
                                 (0..)
                                     .take_while(
@@ -11731,7 +16914,7 @@ pub unsafe fn create_directory_174(p: LvalueRef<Const<std_filesystem_path>>) -> 
     }
     return result;
 }
-pub unsafe fn create_directory_175(
+pub unsafe fn create_directory_244(
     p: LvalueRef<Const<std_filesystem_path>>,
     attributes: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
@@ -11746,35 +16929,35 @@ pub unsafe fn create_directory_175(
         &mut st as *mut ::libc::stat,
     )) != (0)
     {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
         return false;
     }
     if !(((st.st_mode) & (61440_u32)) == ((16384) as u32)) {
-        __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_not_a_directory);
+        __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_not_a_directory);
         return false;
     }
-    return __cpp2rust_create_directory_172(LvalueRef::bind(p), st.st_mode, LvalueRef::bind(ec));
+    return __cpp2rust_create_directory_241(LvalueRef::bind(p), st.st_mode, LvalueRef::bind(ec));
 }
-pub unsafe fn create_directories_176(
+pub unsafe fn create_directories_245(
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
 ) -> bool {
     let p = p.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
     if std_filesystem_path::empty(LvalueRef::bind(&raw const (*p))) {
-        __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_invalid_argument);
+        __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_invalid_argument);
         return false;
     }
-    let mut st: std_filesystem_file_status = status_129(LvalueRef::bind(p), LvalueRef::bind(ec));
-    if is_directory_120(st) {
+    let mut st: std_filesystem_file_status = status_198(LvalueRef::bind(p), LvalueRef::bind(ec));
+    if is_directory_189(st) {
         return false;
     }
-    if !(status_known_117(st)) {
+    if !(status_known_186(st)) {
         return false;
     }
-    if exists_118(st) {
+    if exists_187(st) {
         if !(std_error_code::to_bool(LvalueRef::bind(&raw const (*ec)))) {
-            __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_not_a_directory);
+            __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_not_a_directory);
         }
         return false;
     }
@@ -11787,30 +16970,30 @@ pub unsafe fn create_directories_176(
         && (!(std_filesystem_path::has_filename(LvalueRef::bind(&raw const parent))))
     {
         {
-            temporary!(__tmp_171: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_410: std_filesystem_path = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_171,
+                    __tmp_410,
                     std_filesystem_path::parent_path(
                         LvalueRef::bind(&raw const parent),
-                        &raw mut __tmp_171,
+                        &raw mut __tmp_410,
                     )
                 );
-                assign!(parent = RvalueRef(__tmp_171))
+                assign!(parent = RvalueRef(__tmp_410))
             }
         };
     }
     let mut __do_while = true;
-    'loop_: while __do_while || (!(exists_118(st))) {
+    'loop_: while __do_while || (!(exists_187(st))) {
         __do_while = false;
         let mut name: Vec<libc::c_char> = {
-            temporary!(__tmp_172: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_411: std_filesystem_path = ZeroInitialization::zero_init());
             (*((std_filesystem_path::native(LvalueRef::bind(
                 &(*(temporary!(
-                    __tmp_172,
+                    __tmp_411,
                     std_filesystem_path::filename(
                         LvalueRef::bind(&raw const parent),
-                        &raw mut __tmp_172,
+                        &raw mut __tmp_411,
                     )
                 ))),
             )))
@@ -11837,39 +17020,39 @@ pub unsafe fn create_directories_176(
             );
         }
         {
-            temporary!(__tmp_173: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_412: std_filesystem_path = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_173,
+                    __tmp_412,
                     std_filesystem_path::parent_path(
                         LvalueRef::bind(&raw const parent),
-                        &raw mut __tmp_173,
+                        &raw mut __tmp_412,
                     )
                 );
-                assign!(parent = RvalueRef(__tmp_173))
+                assign!(parent = RvalueRef(__tmp_412))
             }
         };
         if std_filesystem_path::empty(LvalueRef::bind(&raw const parent)) {
             break;
         }
-        st = status_129(LvalueRef::bind(&parent), LvalueRef::bind(ec));
-        if exists_118(st) {
+        st = status_198(LvalueRef::bind(&parent), LvalueRef::bind(ec));
+        if exists_187(st) {
             if std_error_code::to_bool(LvalueRef::bind(&raw const (*ec))) {
                 return false;
             }
-            if !(is_directory_120(st)) {
-                __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_not_a_directory);
+            if !(is_directory_189(st)) {
+                __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_not_a_directory);
                 return false;
             }
         }
-        if !(status_known_117(st)) {
+        if !(status_known_186(st)) {
             return false;
         }
     }
     let mut created: bool = false;
     'loop_: while !((missing).empty()) {
         created =
-            create_directory_173(LvalueRef::bind(&mut *(missing).back()), LvalueRef::bind(ec));
+            create_directory_242(LvalueRef::bind(&mut *(missing).back()), LvalueRef::bind(ec));
         if std_error_code::to_bool(LvalueRef::bind(&raw const (*ec))) {
             return false;
         }
@@ -11877,13 +17060,13 @@ pub unsafe fn create_directories_176(
     }
     return created;
 }
-pub unsafe fn create_directories_177(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
+pub unsafe fn create_directories_246(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    let result: bool = create_directories_176(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    let result: bool = create_directories_245(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_174: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_413: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -11891,7 +17074,7 @@ pub unsafe fn create_directories_177(p: LvalueRef<Const<std_filesystem_path>>) -
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_174 = std::slice::from_raw_parts(
+                            __tmp_413 = std::slice::from_raw_parts(
                                 c"cannot create directories".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"cannot create directories".as_ptr())
@@ -11925,7 +17108,7 @@ pub unsafe fn create_directories_177(p: LvalueRef<Const<std_filesystem_path>>) -
     }
     return result;
 }
-pub unsafe fn remove_178(
+pub unsafe fn remove_247(
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
 ) -> bool {
@@ -11936,19 +17119,19 @@ pub unsafe fn remove_178(
         std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
         return true;
     }
-    __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+    __cpp2rust_set_errno_193(LvalueRef::bind(ec));
     if (std_error_code::value(LvalueRef::bind(&raw const (*ec)))) == (libc::ENOENT) {
         std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     }
     return false;
 }
-pub unsafe fn remove_179(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
+pub unsafe fn remove_248(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    let result: bool = remove_178(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    let result: bool = remove_247(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_175: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_414: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -11956,7 +17139,7 @@ pub unsafe fn remove_179(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_175 = std::slice::from_raw_parts(
+                            __tmp_414 = std::slice::from_raw_parts(
                                 c"cannot remove".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"cannot remove".as_ptr()).add(i) != 0)
@@ -11988,7 +17171,7 @@ pub unsafe fn remove_179(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
     }
     return result;
 }
-pub unsafe fn rename_180(
+pub unsafe fn rename_249(
     from: LvalueRef<Const<std_filesystem_path>>,
     to: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
@@ -12002,26 +17185,26 @@ pub unsafe fn rename_180(
         std_filesystem_path::c_str(LvalueRef::bind(&raw const (*to))),
     )) != (0)
     {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
     } else {
         std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     }
 }
-pub unsafe fn rename_181(
+pub unsafe fn rename_250(
     from: LvalueRef<Const<std_filesystem_path>>,
     to: LvalueRef<Const<std_filesystem_path>>,
 ) {
     let from = from.as_ptr() as *const std_filesystem_path;
     let to = to.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    rename_180(
+    rename_249(
         LvalueRef::bind(from),
         LvalueRef::bind(to),
         LvalueRef::bind(&mut ec),
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_176: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_415: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -12029,7 +17212,7 @@ pub unsafe fn rename_181(
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_176 = std::slice::from_raw_parts(
+                            __tmp_415 = std::slice::from_raw_parts(
                                 c"cannot rename".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"cannot rename".as_ptr()).add(i) != 0)
@@ -12061,7 +17244,7 @@ pub unsafe fn rename_181(
         };
     }
 }
-pub unsafe fn resize_file_182(
+pub unsafe fn resize_file_251(
     p: LvalueRef<Const<std_filesystem_path>>,
     mut size: u64,
     ec: LvalueRef<std_error_code>,
@@ -12070,24 +17253,24 @@ pub unsafe fn resize_file_182(
     let p = p.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
     if (size) > ((9223372036854775807_i64) as u64) {
-        __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_invalid_argument);
+        __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_invalid_argument);
     } else if (libc::truncate(
         std_filesystem_path::c_str(LvalueRef::bind(&raw const (*p))),
         size as ::libc::off_t,
     )) != (0)
     {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
     } else {
         std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     }
 }
-pub unsafe fn resize_file_183(p: LvalueRef<Const<std_filesystem_path>>, mut size: u64) {
+pub unsafe fn resize_file_252(p: LvalueRef<Const<std_filesystem_path>>, mut size: u64) {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    resize_file_182(LvalueRef::bind(p), size, LvalueRef::bind(&mut ec));
+    resize_file_251(LvalueRef::bind(p), size, LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_177: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_416: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -12095,7 +17278,7 @@ pub unsafe fn resize_file_183(p: LvalueRef<Const<std_filesystem_path>>, mut size
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_177 = std::slice::from_raw_parts(
+                            __tmp_416 = std::slice::from_raw_parts(
                                 c"cannot resize file".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"cannot resize file".as_ptr()).add(i) != 0)
@@ -12126,7 +17309,7 @@ pub unsafe fn resize_file_183(p: LvalueRef<Const<std_filesystem_path>>, mut size
         };
     }
 }
-pub unsafe fn permissions_184(
+pub unsafe fn permissions_253(
     p: LvalueRef<Const<std_filesystem_path>>,
     mut prms: std_filesystem_perms,
     mut options: std_filesystem_perm_options,
@@ -12137,45 +17320,45 @@ pub unsafe fn permissions_184(
     let ec = ec.as_ptr() as *mut std_error_code;
     let replace: bool = ({
         let _a: std_filesystem_perm_options = options;
-        operator_bitand_111(_a, std_filesystem_perm_options_replace)
+        operator_bitand_180(_a, std_filesystem_perm_options_replace)
     }) != (0_u32);
     let add: bool = ({
         let _a: std_filesystem_perm_options = options;
-        operator_bitand_111(_a, std_filesystem_perm_options_add)
+        operator_bitand_180(_a, std_filesystem_perm_options_add)
     }) != (0_u32);
     let remove: bool = ({
         let _a: std_filesystem_perm_options = options;
-        operator_bitand_111(_a, std_filesystem_perm_options_remove)
+        operator_bitand_180(_a, std_filesystem_perm_options_remove)
     }) != (0_u32);
     let nofollow: bool = ({
         let _a: std_filesystem_perm_options = options;
-        operator_bitand_111(_a, std_filesystem_perm_options_nofollow)
+        operator_bitand_180(_a, std_filesystem_perm_options_nofollow)
     }) != (0_u32);
     if (((replace as i32) + (add as i32)) + (remove as i32)) != (1) {
-        __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_invalid_argument);
+        __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_invalid_argument);
         return;
     }
     ({
         let _a: *mut std_filesystem_perms = &mut prms;
-        operator_bitand_assign_109(LvalueRef::bind(_a), std_filesystem_perms_mask)
+        operator_bitand_assign_178(LvalueRef::bind(_a), std_filesystem_perms_mask)
     });
     if (add) || (remove) || (nofollow) {
         let st: std_filesystem_file_status = if nofollow {
-            symlink_status_131(LvalueRef::bind(p), LvalueRef::bind(ec))
+            symlink_status_200(LvalueRef::bind(p), LvalueRef::bind(ec))
         } else {
-            status_129(LvalueRef::bind(p), LvalueRef::bind(ec))
+            status_198(LvalueRef::bind(p), LvalueRef::bind(ec))
         };
         if std_error_code::to_bool(LvalueRef::bind(&raw const (*ec))) {
             return;
         }
-        if (nofollow) && (is_symlink_122(st)) {
-            __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_operation_not_supported);
+        if (nofollow) && (is_symlink_191(st)) {
+            __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_operation_not_supported);
             return;
         }
         if add {
             {
                 let _a: *mut std_filesystem_perms = &mut prms;
-                operator_bitor_assign_110(
+                operator_bitor_assign_179(
                     LvalueRef::bind(_a),
                     std_filesystem_file_status::permissions_4(LvalueRef::bind(&raw const st)),
                 )
@@ -12184,9 +17367,9 @@ pub unsafe fn permissions_184(
             prms = {
                 let _a: std_filesystem_perms =
                     std_filesystem_file_status::permissions_4(LvalueRef::bind(&raw const st));
-                operator_bitand_106(_a, {
+                operator_bitand_175(_a, {
                     let _a: std_filesystem_perms = prms;
-                    operator_bitnot_108(_a)
+                    operator_bitnot_177(_a)
                 })
             };
         }
@@ -12196,22 +17379,22 @@ pub unsafe fn permissions_184(
         prms as u32,
     )) != (0)
     {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
     } else {
         std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     }
 }
-pub unsafe fn permissions_185(
+pub unsafe fn permissions_254(
     p: LvalueRef<Const<std_filesystem_path>>,
     mut prms: std_filesystem_perms,
     mut options: std_filesystem_perm_options,
 ) {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    permissions_184(LvalueRef::bind(p), prms, options, LvalueRef::bind(&mut ec));
+    permissions_253(LvalueRef::bind(p), prms, options, LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_178: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_417: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -12219,7 +17402,7 @@ pub unsafe fn permissions_185(
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_178 = std::slice::from_raw_parts(
+                            __tmp_417 = std::slice::from_raw_parts(
                                 c"cannot set permissions".as_ptr(),
                                 (0..)
                                     .take_while(
@@ -12252,7 +17435,7 @@ pub unsafe fn permissions_185(
         };
     }
 }
-pub unsafe fn space_186(
+pub unsafe fn space_255(
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
 ) -> std_filesystem_space_info {
@@ -12269,7 +17452,7 @@ pub unsafe fn space_186(
         &mut st as *mut ::libc::statvfs,
     )) != (0)
     {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
         return info;
     }
     std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
@@ -12283,13 +17466,13 @@ pub unsafe fn space_186(
     info.available = (st.f_bavail).wrapping_mul(size);
     return info;
 }
-pub unsafe fn space_187(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesystem_space_info {
+pub unsafe fn space_256(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesystem_space_info {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    let result: std_filesystem_space_info = space_186(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    let result: std_filesystem_space_info = space_255(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_179: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_418: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -12297,7 +17480,7 @@ pub unsafe fn space_187(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesys
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_179 = std::slice::from_raw_parts(
+                            __tmp_418 = std::slice::from_raw_parts(
                                 c"cannot get free space".as_ptr(),
                                 (0..)
                                     .take_while(
@@ -12331,7 +17514,7 @@ pub unsafe fn space_187(p: LvalueRef<Const<std_filesystem_path>>) -> std_filesys
     }
     return result;
 }
-pub unsafe fn __cpp2rust_temp_directory_path_188(
+pub unsafe fn __cpp2rust_temp_directory_path_257(
     __return: *mut std_filesystem_path,
     ec: LvalueRef<std_error_code>,
 ) {
@@ -12362,18 +17545,18 @@ pub unsafe fn __cpp2rust_temp_directory_path_188(
             Destructible::destroy(ReferenceBinding::bind_lvalue(__object.add(0)));
         }
     });
-    let st: std_filesystem_file_status = status_129(LvalueRef::bind(result), LvalueRef::bind(ec));
-    if (!(std_error_code::to_bool(LvalueRef::bind(&raw const (*ec))))) && (!(is_directory_120(st)))
+    let st: std_filesystem_file_status = status_198(LvalueRef::bind(result), LvalueRef::bind(ec));
+    if (!(std_error_code::to_bool(LvalueRef::bind(&raw const (*ec))))) && (!(is_directory_189(st)))
     {
-        __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_not_a_directory);
+        __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_not_a_directory);
     }
     _returned_result.release();
     return;
 }
-pub unsafe fn temp_directory_path_189(__return: *mut std_filesystem_path) {
+pub unsafe fn temp_directory_path_258(__return: *mut std_filesystem_path) {
     let mut ec: std_error_code = <std_error_code>::default();
     let result: *mut std_filesystem_path = __return as *mut std_filesystem_path;
-    __cpp2rust_temp_directory_path_188(__return, LvalueRef::bind(&mut ec));
+    __cpp2rust_temp_directory_path_257(__return, LvalueRef::bind(&mut ec));
     let _returned_result = ::libcc2rs::ReturnGuard::new({
         let __object = __return;
         move || {
@@ -12382,7 +17565,7 @@ pub unsafe fn temp_directory_path_189(__return: *mut std_filesystem_path) {
     });
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_180: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_419: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -12390,7 +17573,7 @@ pub unsafe fn temp_directory_path_189(__return: *mut std_filesystem_path) {
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_180 = std::slice::from_raw_parts(
+                            __tmp_419 = std::slice::from_raw_parts(
                                 c"temp_directory_path".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"temp_directory_path".as_ptr()).add(i) != 0)
@@ -12423,7 +17606,7 @@ pub unsafe fn temp_directory_path_189(__return: *mut std_filesystem_path) {
     _returned_result.release();
     return;
 }
-pub unsafe fn operator_shl_190(
+pub unsafe fn operator_shl_259(
     os: LvalueRef<Stream>,
     entry: LvalueRef<Const<std_filesystem_directory_entry>>,
 ) -> LvalueRef<Stream> {
@@ -12432,7 +17615,7 @@ pub unsafe fn operator_shl_190(
     return LvalueRef::bind(
         &mut (*(({
             let _os: *mut Stream = os;
-            operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(&(*entry).path_))
+            operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(&(*entry).path_))
         })
         .as_ptr() as *mut Stream)),
     );
@@ -12566,9 +17749,9 @@ impl std_filesystem_directory_entry {
     pub unsafe fn refresh_13(this: LvalueRef<Self>) {
         let this = this.as_ptr() as *mut std_filesystem_directory_entry;
         {
-            temporary!(__tmp_181: std_filesystem_file_status = ZeroInitialization::zero_init());
+            temporary!(__tmp_420: std_filesystem_file_status = ZeroInitialization::zero_init());
             (*this).type__ = std_filesystem_file_status::type_3(LvalueRef::bind(
-                &(*(temporary!(__tmp_181 = symlink_status_132(LvalueRef::bind(&(*this).path_),)))),
+                &(*(temporary!(__tmp_420 = symlink_status_201(LvalueRef::bind(&(*this).path_),)))),
             ))
         };
     }
@@ -12576,11 +17759,11 @@ impl std_filesystem_directory_entry {
         let this = this.as_ptr() as *mut std_filesystem_directory_entry;
         let ec = ec.as_ptr() as *mut std_error_code;
         {
-            temporary!(__tmp_182: std_filesystem_file_status = ZeroInitialization::zero_init());
+            temporary!(__tmp_421: std_filesystem_file_status = ZeroInitialization::zero_init());
             (*this).type__ = std_filesystem_file_status::type_3(LvalueRef::bind(
                 &(*(temporary!(
-                    __tmp_182 =
-                        symlink_status_131(LvalueRef::bind(&(*this).path_), LvalueRef::bind(ec),)
+                    __tmp_421 =
+                        symlink_status_200(LvalueRef::bind(&(*this).path_), LvalueRef::bind(ec),)
                 ))),
             ))
         };
@@ -12597,14 +17780,14 @@ impl std_filesystem_directory_entry {
     }
     pub unsafe fn exists_17(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
-        return exists_118(std_filesystem_directory_entry::known_status_50(
+        return exists_187(std_filesystem_directory_entry::known_status_50(
             LvalueRef::bind(this),
         ));
     }
     pub unsafe fn exists_18(this: LvalueRef<Const<Self>>, ec: LvalueRef<std_error_code>) -> bool {
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
         let ec = ec.as_ptr() as *mut std_error_code;
-        return exists_118(std_filesystem_directory_entry::known_status_51(
+        return exists_187(std_filesystem_directory_entry::known_status_51(
             LvalueRef::bind(this),
             LvalueRef::bind(ec),
         ));
@@ -12672,14 +17855,14 @@ impl std_filesystem_directory_entry {
     }
     pub unsafe fn is_other_27(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
-        return is_other_123(std_filesystem_directory_entry::known_status_50(
+        return is_other_192(std_filesystem_directory_entry::known_status_50(
             LvalueRef::bind(this),
         ));
     }
     pub unsafe fn is_other_28(this: LvalueRef<Const<Self>>, ec: LvalueRef<std_error_code>) -> bool {
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
         let ec = ec.as_ptr() as *mut std_error_code;
-        return is_other_123(std_filesystem_directory_entry::known_status_51(
+        return is_other_192(std_filesystem_directory_entry::known_status_51(
             LvalueRef::bind(this),
             LvalueRef::bind(ec),
         ));
@@ -12719,13 +17902,13 @@ impl std_filesystem_directory_entry {
     pub unsafe fn is_symlink_33(this: LvalueRef<Const<Self>>) -> bool {
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
         return {
-            temporary!(__tmp_183: std_filesystem_file_status = ZeroInitialization::zero_init());
+            temporary!(__tmp_422: std_filesystem_file_status = ZeroInitialization::zero_init());
             (if ((*this).type__) != (std_filesystem_file_type_none) {
                 (*this).type__
             } else {
                 std_filesystem_file_status::type_3(LvalueRef::bind(
                     &(*(temporary!(
-                        __tmp_183 = std_filesystem_directory_entry::symlink_status_43(
+                        __tmp_422 = std_filesystem_directory_entry::symlink_status_43(
                             LvalueRef::bind(this),
                         )
                     ))),
@@ -12741,13 +17924,13 @@ impl std_filesystem_directory_entry {
         let ec = ec.as_ptr() as *mut std_error_code;
         std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
         return {
-            temporary!(__tmp_184: std_filesystem_file_status = ZeroInitialization::zero_init());
+            temporary!(__tmp_423: std_filesystem_file_status = ZeroInitialization::zero_init());
             (if ((*this).type__) != (std_filesystem_file_type_none) {
                 (*this).type__
             } else {
                 std_filesystem_file_status::type_3(LvalueRef::bind(
                     &(*(temporary!(
-                        __tmp_184 = std_filesystem_directory_entry::symlink_status_44(
+                        __tmp_423 = std_filesystem_directory_entry::symlink_status_44(
                             LvalueRef::bind(this),
                             LvalueRef::bind(ec),
                         )
@@ -12758,16 +17941,16 @@ impl std_filesystem_directory_entry {
     }
     pub unsafe fn file_size_35(this: LvalueRef<Const<Self>>) -> u64 {
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
-        return file_size_142(LvalueRef::bind(&(*this).path_));
+        return file_size_211(LvalueRef::bind(&(*this).path_));
     }
     pub unsafe fn file_size_36(this: LvalueRef<Const<Self>>, ec: LvalueRef<std_error_code>) -> u64 {
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
         let ec = ec.as_ptr() as *mut std_error_code;
-        return file_size_141(LvalueRef::bind(&(*this).path_), LvalueRef::bind(ec));
+        return file_size_210(LvalueRef::bind(&(*this).path_), LvalueRef::bind(ec));
     }
     pub unsafe fn hard_link_count_37(this: LvalueRef<Const<Self>>) -> u64 {
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
-        return hard_link_count_144(LvalueRef::bind(&(*this).path_));
+        return hard_link_count_213(LvalueRef::bind(&(*this).path_));
     }
     pub unsafe fn hard_link_count_38(
         this: LvalueRef<Const<Self>>,
@@ -12775,18 +17958,18 @@ impl std_filesystem_directory_entry {
     ) -> u64 {
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
         let ec = ec.as_ptr() as *mut std_error_code;
-        return hard_link_count_143(LvalueRef::bind(&(*this).path_), LvalueRef::bind(ec));
+        return hard_link_count_212(LvalueRef::bind(&(*this).path_), LvalueRef::bind(ec));
     }    pub unsafe fn last_write_time_39 ( this: LvalueRef<Const<Self>> , ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
-        return last_write_time_146(LvalueRef::bind(&(*this).path_));
+        return last_write_time_215(LvalueRef::bind(&(*this).path_));
     }    pub unsafe fn last_write_time_40 ( this: LvalueRef<Const<Self>> , ec: LvalueRef<std_error_code >, ) -> std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___{
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
         let ec = ec.as_ptr() as *mut std_error_code;
-        return last_write_time_145(LvalueRef::bind(&(*this).path_), LvalueRef::bind(ec));
+        return last_write_time_214(LvalueRef::bind(&(*this).path_), LvalueRef::bind(ec));
     }
     pub unsafe fn status_41(this: LvalueRef<Const<Self>>) -> std_filesystem_file_status {
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
-        return status_130(LvalueRef::bind(&(*this).path_));
+        return status_199(LvalueRef::bind(&(*this).path_));
     }
     pub unsafe fn status_42(
         this: LvalueRef<Const<Self>>,
@@ -12794,11 +17977,11 @@ impl std_filesystem_directory_entry {
     ) -> std_filesystem_file_status {
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
         let ec = ec.as_ptr() as *mut std_error_code;
-        return status_129(LvalueRef::bind(&(*this).path_), LvalueRef::bind(ec));
+        return status_198(LvalueRef::bind(&(*this).path_), LvalueRef::bind(ec));
     }
     pub unsafe fn symlink_status_43(this: LvalueRef<Const<Self>>) -> std_filesystem_file_status {
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
-        return symlink_status_132(LvalueRef::bind(&(*this).path_));
+        return symlink_status_201(LvalueRef::bind(&(*this).path_));
     }
     pub unsafe fn symlink_status_44(
         this: LvalueRef<Const<Self>>,
@@ -12806,7 +17989,7 @@ impl std_filesystem_directory_entry {
     ) -> std_filesystem_file_status {
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
         let ec = ec.as_ptr() as *mut std_error_code;
-        return symlink_status_131(LvalueRef::bind(&(*this).path_), LvalueRef::bind(ec));
+        return symlink_status_200(LvalueRef::bind(&(*this).path_), LvalueRef::bind(ec));
     }
     pub unsafe fn operator_eq(
         this: LvalueRef<Const<Self>>,
@@ -12817,7 +18000,7 @@ impl std_filesystem_directory_entry {
         return {
             let _a: *const std_filesystem_path = &(*this).path_;
             let _b: *const std_filesystem_path = &(*other).path_;
-            operator_eq_95(LvalueRef::bind(_a), LvalueRef::bind(_b))
+            operator_eq_165(LvalueRef::bind(_a), LvalueRef::bind(_b))
         };
     }
     pub unsafe fn operator_cmp(
@@ -12829,7 +18012,7 @@ impl std_filesystem_directory_entry {
         return {
             let _a: *const std_filesystem_path = &(*this).path_;
             let _b: *const std_filesystem_path = &(*other).path_;
-            operator_cmp_96(LvalueRef::bind(_a), LvalueRef::bind(_b))
+            operator_cmp_166(LvalueRef::bind(_a), LvalueRef::bind(_b))
         };
     }
     unsafe fn has_type(this: LvalueRef<Const<Self>>) -> bool {
@@ -12840,13 +18023,13 @@ impl std_filesystem_directory_entry {
     unsafe fn type_48(this: LvalueRef<Const<Self>>) -> std_filesystem_file_type {
         let this = this.as_ptr() as *const std_filesystem_directory_entry;
         return {
-            temporary!(__tmp_185: std_filesystem_file_status = ZeroInitialization::zero_init());
+            temporary!(__tmp_424: std_filesystem_file_status = ZeroInitialization::zero_init());
             if std_filesystem_directory_entry::has_type(LvalueRef::bind(this)) {
                 (*this).type__
             } else {
                 std_filesystem_file_status::type_3(LvalueRef::bind(
                     &(*(temporary!(
-                        __tmp_185 =
+                        __tmp_424 =
                             std_filesystem_directory_entry::status_41(LvalueRef::bind(this),)
                     ))),
                 ))
@@ -12864,10 +18047,10 @@ impl std_filesystem_directory_entry {
             return (*this).type__;
         }
         return {
-            temporary!(__tmp_186: std_filesystem_file_status = ZeroInitialization::zero_init());
+            temporary!(__tmp_425: std_filesystem_file_status = ZeroInitialization::zero_init());
             std_filesystem_file_status::type_3(LvalueRef::bind(
                 &(*(temporary!(
-                    __tmp_186 = std_filesystem_directory_entry::status_42(
+                    __tmp_425 = std_filesystem_directory_entry::status_42(
                         LvalueRef::bind(this),
                         LvalueRef::bind(ec),
                     )
@@ -12941,7 +18124,7 @@ impl std_filesystem___cpp2rust_directory {
             std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
             return;
         }
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
         if (skip_permission_denied)
             && ((std_error_code::value(LvalueRef::bind(&raw const (*ec)))) == (libc::EACCES))
         {
@@ -12961,15 +18144,15 @@ impl std_filesystem___cpp2rust_directory {
             let mut next: *const ::libc::dirent = (libc::readdir((*this).directory_)).cast_const();
             if (next).is_null() {
                 if (*libcc2rs::cpp2rust_errno_unsafe()) != (0) {
-                    __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+                    __cpp2rust_set_errno_193(LvalueRef::bind(ec));
                 }
                 return false;
             }
             let mut name: Vec<libc::c_char> = {
-                let mut __tmp_187 = { (*next).d_name.as_ptr() };
+                let mut __tmp_426 = { (*next).d_name.as_ptr() };
                 std::slice::from_raw_parts(
-                    __tmp_187,
-                    (0..).take_while(|&i| *(__tmp_187).add(i) != 0).count() + 1,
+                    __tmp_426,
+                    (0..).take_while(|&i| *(__tmp_426).add(i) != 0).count() + 1,
                 )
                 .to_vec()
             };
@@ -12988,34 +18171,34 @@ impl std_filesystem___cpp2rust_directory {
                 .to_vec()
             })) {
                 {
-                    temporary!(__tmp_190: std_filesystem_path = ZeroInitialization::zero_init());
-                    temporary!(__tmp_189: std_filesystem_path = ZeroInitialization::zero_init());
-                    temporary!(__tmp_188: std_filesystem_directory_entry = ZeroInitialization::zero_init());
+                    temporary!(__tmp_429: std_filesystem_path = ZeroInitialization::zero_init());
+                    temporary!(__tmp_428: std_filesystem_path = ZeroInitialization::zero_init());
+                    temporary!(__tmp_427: std_filesystem_directory_entry = ZeroInitialization::zero_init());
                     {
                         temporary!(
-                            __tmp_188,
+                            __tmp_427,
                             std_filesystem_directory_entry::constructor_6(
-                                &raw mut __tmp_188,
-                                LvalueRef::bind(temporary!(__tmp_189, {
+                                &raw mut __tmp_427,
+                                LvalueRef::bind(temporary!(__tmp_428, {
                                     let _a: *const std_filesystem_path = &(*this).path_;
                                     temporary!(
-                                        __tmp_190,
+                                        __tmp_429,
                                         std_filesystem_path::constructor_5(
-                                            &raw mut __tmp_190,
+                                            &raw mut __tmp_429,
                                             LvalueRef::bind(&name),
                                             std_filesystem_path_format_auto_format
                                         )
                                     );
-                                    operator_div_94(
-                                        &raw mut __tmp_189,
+                                    operator_div_164(
+                                        &raw mut __tmp_428,
                                         LvalueRef::bind(_a),
-                                        LvalueRef::bind(&mut __tmp_190),
+                                        LvalueRef::bind(&mut __tmp_429),
                                     )
                                 })),
                                 std_filesystem___cpp2rust_directory::type_((*next).d_type,)
                             )
                         );
-                        assign!((*this).entry = RvalueRef(__tmp_188))
+                        assign!((*this).entry = RvalueRef(__tmp_427))
                     }
                 };
                 return true;
@@ -13112,17 +18295,17 @@ impl std_filesystem___cpp2rust_directory_entry_proxy {
         });
     }
 }
-pub unsafe fn operator_eq_191(
+pub unsafe fn operator_eq_260(
     a: LvalueRef<Const<std_filesystem_directory_iterator>>,
     mut _a1: std_default_sentinel_t,
 ) -> bool {
     let a = a.as_ptr() as *const std_filesystem_directory_iterator;
     return {
         let _p: *const std_shared_ptr_std_filesystem___cpp2rust_directory_ = &(*a).directory_;
-        operator_eq_91(LvalueRef::bind(_p), std::ptr::null_mut())
+        operator_eq_117(LvalueRef::bind(_p), std::ptr::null_mut())
     };
 }
-pub unsafe fn operator_eq_192(
+pub unsafe fn operator_eq_261(
     a: LvalueRef<Const<std_filesystem_directory_iterator>>,
     b: LvalueRef<Const<std_filesystem_directory_iterator>>,
 ) -> bool {
@@ -13131,10 +18314,10 @@ pub unsafe fn operator_eq_192(
     return {
         let _a: *const std_shared_ptr_std_filesystem___cpp2rust_directory_ = &(*a).directory_;
         let _b: *const std_shared_ptr_std_filesystem___cpp2rust_directory_ = &(*b).directory_;
-        operator_eq_89(LvalueRef::bind(_a), LvalueRef::bind(_b))
+        operator_eq_115(LvalueRef::bind(_a), LvalueRef::bind(_b))
     };
 }
-pub unsafe fn operator_ne_193(
+pub unsafe fn operator_ne_262(
     a: LvalueRef<Const<std_filesystem_directory_iterator>>,
     b: LvalueRef<Const<std_filesystem_directory_iterator>>,
 ) -> bool {
@@ -13143,7 +18326,7 @@ pub unsafe fn operator_ne_193(
     return !({
         let _a: *const std_shared_ptr_std_filesystem___cpp2rust_directory_ = &(*a).directory_;
         let _b: *const std_shared_ptr_std_filesystem___cpp2rust_directory_ = &(*b).directory_;
-        operator_eq_89(LvalueRef::bind(_a), LvalueRef::bind(_b))
+        operator_eq_115(LvalueRef::bind(_a), LvalueRef::bind(_b))
     });
 }
 #[repr(C)]
@@ -13269,14 +18452,14 @@ impl std_filesystem_directory_iterator {
         if !(std_shared_ptr_std_filesystem___cpp2rust_directory_::to_bool(LvalueRef::bind(
             &raw const (*this).directory_,
         ))) {
-            __cpp2rust_set_125(LvalueRef::bind(&mut ec), std_errc_invalid_argument);
+            __cpp2rust_set_194(LvalueRef::bind(&mut ec), std_errc_invalid_argument);
             {
-                temporary!(__tmp_191: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_430: Vec<libc::c_char> = ZeroInitialization::zero_init());
                 ::libcc2rs::throw_unsafe(
                     {
                         let __p: *mut std_filesystem_filesystem_error =
                             Box::leak(Box::new(<std_filesystem_filesystem_error>::zero_init()));
-                        std_filesystem_filesystem_error::constructor_1(__p, LvalueRef::bind(temporary!(__tmp_191 = std::slice::from_raw_parts( c"cannot advance non-dereferenceable directory iterator" .as_ptr()  , (0..).take_while(|&i| *(c"cannot advance non-dereferenceable directory iterator" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ) ), ec ) ;
+                        std_filesystem_filesystem_error::constructor_1(__p, LvalueRef::bind(temporary!(__tmp_430 = std::slice::from_raw_parts( c"cannot advance non-dereferenceable directory iterator" .as_ptr()  , (0..).take_while(|&i| *(c"cannot advance non-dereferenceable directory iterator" .as_ptr() ).add(i) != 0).count() + 1).to_vec() ) ), ec ) ;
                         __p
                     },
                     "filesystem_error",
@@ -13301,7 +18484,7 @@ impl std_filesystem_directory_iterator {
         );
         if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
             {
-                temporary!(__tmp_192: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_431: Vec<libc::c_char> = ZeroInitialization::zero_init());
                 ::libcc2rs::throw_unsafe(
                     {
                         let __p: *mut std_filesystem_filesystem_error =
@@ -13309,7 +18492,7 @@ impl std_filesystem_directory_iterator {
                         std_filesystem_filesystem_error::constructor_1(
                             __p,
                             LvalueRef::bind(temporary!(
-                                __tmp_192 = std::slice::from_raw_parts(
+                                __tmp_431 = std::slice::from_raw_parts(
                                     c"directory iterator cannot advance".as_ptr(),
                                     (0..)
                                         .take_while(|&i| *(c"directory iterator cannot advance"
@@ -13352,7 +18535,7 @@ impl std_filesystem_directory_iterator {
         if !(std_shared_ptr_std_filesystem___cpp2rust_directory_::to_bool(LvalueRef::bind(
             &raw const (*this).directory_,
         ))) {
-            __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_invalid_argument);
+            __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_invalid_argument);
         } else if !(std_filesystem___cpp2rust_directory::advance(
             LvalueRef::bind(
                 &raw mut (*std_shared_ptr_std_filesystem___cpp2rust_directory_::operator_arrow(
@@ -13407,21 +18590,21 @@ impl std_filesystem_directory_iterator {
             directory,
             std_shared_ptr_std_filesystem___cpp2rust_directory_,
             |directory| {
-                temporary!(__tmp_193: bool = ZeroInitialization::zero_init());
+                temporary!(__tmp_432: bool = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_193 = ({
+                        __tmp_432 = ({
                             let _a: std_filesystem_directory_options = options;
-                            operator_bitand_114(
+                            operator_bitand_183(
                                 _a,
                                 std_filesystem_directory_options_skip_permission_denied,
                             )
                         }) != (std_filesystem_directory_options_none)
                     );
-                    make_shared_87(
+                    make_shared_113(
                         directory,
                         LvalueRef::bind(p),
-                        RvalueRef::bind(&mut __tmp_193),
+                        RvalueRef::bind(&mut __tmp_432),
                         LvalueRef::bind(ec),
                     )
                 }
@@ -13459,7 +18642,7 @@ impl std_filesystem_directory_iterator {
         );
         if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
             {
-                temporary!(__tmp_194: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_433: Vec<libc::c_char> = ZeroInitialization::zero_init());
                 ::libcc2rs::throw_unsafe(
                     {
                         let __p: *mut std_filesystem_filesystem_error =
@@ -13467,7 +18650,7 @@ impl std_filesystem_directory_iterator {
                         std_filesystem_filesystem_error::constructor_2(
                             __p,
                             LvalueRef::bind(temporary!(
-                                __tmp_194 = std::slice::from_raw_parts(
+                                __tmp_433 = std::slice::from_raw_parts(
                                     c"directory iterator cannot open directory".as_ptr(),
                                     (0..)
                                         .take_while(|&i| {
@@ -13551,7 +18734,7 @@ impl Default for std_filesystem_directory_iterator {
         }
     }
 }
-pub unsafe fn begin_194(
+pub unsafe fn begin_263(
     __return: *mut std_filesystem_directory_iterator,
     it: ParameterObject<std_filesystem_directory_iterator>,
 ) {
@@ -13559,7 +18742,7 @@ pub unsafe fn begin_194(
     std_filesystem_directory_iterator::constructor_8(__return, RvalueRef::bind(it));
     return;
 }
-pub unsafe fn end_195(
+pub unsafe fn end_264(
     __return: *mut std_filesystem_directory_iterator,
     _a0: ParameterObject<std_filesystem_directory_iterator>,
 ) {
@@ -13627,17 +18810,17 @@ impl std_filesystem___cpp2rust_directory_stack {
         (&raw mut (*this).pending).write(true);
     }
 }
-pub unsafe fn operator_eq_196(
+pub unsafe fn operator_eq_265(
     a: LvalueRef<Const<std_filesystem_recursive_directory_iterator>>,
     mut _a1: std_default_sentinel_t,
 ) -> bool {
     let a = a.as_ptr() as *const std_filesystem_recursive_directory_iterator;
     return {
         let _p: *const std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ = &(*a).stack_;
-        operator_eq_92(LvalueRef::bind(_p), std::ptr::null_mut())
+        operator_eq_118(LvalueRef::bind(_p), std::ptr::null_mut())
     };
 }
-pub unsafe fn operator_eq_197(
+pub unsafe fn operator_eq_266(
     a: LvalueRef<Const<std_filesystem_recursive_directory_iterator>>,
     b: LvalueRef<Const<std_filesystem_recursive_directory_iterator>>,
 ) -> bool {
@@ -13646,10 +18829,10 @@ pub unsafe fn operator_eq_197(
     return {
         let _a: *const std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ = &(*a).stack_;
         let _b: *const std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ = &(*b).stack_;
-        operator_eq_90(LvalueRef::bind(_a), LvalueRef::bind(_b))
+        operator_eq_116(LvalueRef::bind(_a), LvalueRef::bind(_b))
     };
 }
-pub unsafe fn operator_ne_198(
+pub unsafe fn operator_ne_267(
     a: LvalueRef<Const<std_filesystem_recursive_directory_iterator>>,
     b: LvalueRef<Const<std_filesystem_recursive_directory_iterator>>,
 ) -> bool {
@@ -13658,7 +18841,7 @@ pub unsafe fn operator_ne_198(
     return !({
         let _a: *const std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ = &(*a).stack_;
         let _b: *const std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ = &(*b).stack_;
-        operator_eq_90(LvalueRef::bind(_a), LvalueRef::bind(_b))
+        operator_eq_116(LvalueRef::bind(_a), LvalueRef::bind(_b))
     });
 }
 #[repr(C)]
@@ -13808,7 +18991,7 @@ impl std_filesystem_recursive_directory_iterator {
         );
         if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
             {
-                temporary!(__tmp_195: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_434: Vec<libc::c_char> = ZeroInitialization::zero_init());
                 ::libcc2rs::throw_unsafe(
                     {
                         let __p: *mut std_filesystem_filesystem_error =
@@ -13816,7 +18999,7 @@ impl std_filesystem_recursive_directory_iterator {
                         std_filesystem_filesystem_error::constructor_1(
                             __p,
                             LvalueRef::bind(temporary!(
-                                __tmp_195 = std::slice::from_raw_parts(
+                                __tmp_434 = std::slice::from_raw_parts(
                                     c"cannot increment recursive directory iterator".as_ptr(),
                                     (0..)
                                         .take_while(|&i| {
@@ -13861,7 +19044,7 @@ impl std_filesystem_recursive_directory_iterator {
         if !(std_shared_ptr_std_filesystem___cpp2rust_directory_stack_::to_bool(LvalueRef::bind(
             &raw const (*this).stack_,
         ))) {
-            __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_invalid_argument);
+            __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_invalid_argument);
             return LvalueRef::bind(&mut (*this));
         }
         std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
@@ -13884,14 +19067,14 @@ impl std_filesystem_recursive_directory_iterator {
                 directory,
                 std_shared_ptr_std_filesystem___cpp2rust_directory_,
                 |directory| {
-                    temporary!(__tmp_196: bool = ZeroInitialization::zero_init());
+                    temporary!(__tmp_435: bool = ZeroInitialization::zero_init());
                     {
                         let _args_0: *const std_filesystem_path  =  (std_filesystem_directory_entry::path ( LvalueRef::bind(&raw const (   * ((std_filesystem_recursive_directory_iterator :: operator_deref ( LvalueRef::bind(&raw const ( * this ) ) , ) ).as_ptr() as *const std_filesystem_directory_entry )   ) ) , ) ).as_ptr() as *const std_filesystem_path   ;
-                        temporary!(__tmp_196 = std_filesystem_recursive_directory_iterator::skips_permission_denied ( LvalueRef::bind(( this ) .cast_const() ) , ) );
-                        make_shared_87(
+                        temporary!(__tmp_435 = std_filesystem_recursive_directory_iterator::skips_permission_denied ( LvalueRef::bind(( this ) .cast_const() ) , ) );
+                        make_shared_113(
                             directory,
                             LvalueRef::bind(_args_0),
-                            RvalueRef::bind(&mut __tmp_196),
+                            RvalueRef::bind(&mut __tmp_435),
                             LvalueRef::bind(ec),
                         )
                     }
@@ -13959,7 +19142,7 @@ impl std_filesystem_recursive_directory_iterator {
         if !(std_shared_ptr_std_filesystem___cpp2rust_directory_stack_::to_bool(LvalueRef::bind(
             &raw const (*this).stack_,
         ))) {
-            __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_invalid_argument);
+            __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_invalid_argument);
             return;
         }
         CxxVector::pop_back(
@@ -13999,7 +19182,7 @@ impl std_filesystem_recursive_directory_iterator {
         );
         if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
             {
-                temporary!(__tmp_197: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_436: Vec<libc::c_char> = ZeroInitialization::zero_init());
                 ::libcc2rs::throw_unsafe(
                     {
                         let __p: *mut std_filesystem_filesystem_error =
@@ -14007,8 +19190,8 @@ impl std_filesystem_recursive_directory_iterator {
                         std_filesystem_filesystem_error::constructor_1(
                             __p,
                             LvalueRef::bind(temporary!(
-                                __tmp_197 = {
-                                    let mut __tmp_198 = {
+                                __tmp_436 = {
+                                    let mut __tmp_437 = {
                                         if dereferenceable {
                                             c"recursive directory iterator cannot pop".as_ptr()
                                         } else {
@@ -14016,8 +19199,8 @@ impl std_filesystem_recursive_directory_iterator {
                                         }
                                     };
                                     std::slice::from_raw_parts(
-                                        __tmp_198,
-                                        (0..).take_while(|&i| *(__tmp_198).add(i) != 0).count() + 1,
+                                        __tmp_437,
+                                        (0..).take_while(|&i| *(__tmp_437).add(i) != 0).count() + 1,
                                     )
                                     .to_vec()
                                 }
@@ -14051,7 +19234,7 @@ impl std_filesystem_recursive_directory_iterator {
                     LvalueRef::bind(&raw const (*this).stack_),
                 ))
                 .options;
-            operator_bitand_114(_a, std_filesystem_directory_options_skip_permission_denied)
+            operator_bitand_183(_a, std_filesystem_directory_options_skip_permission_denied)
         }) != (std_filesystem_directory_options_none);
     }
     unsafe fn should_recurse(this: LvalueRef<Const<Self>>, ec: LvalueRef<std_error_code>) -> bool {
@@ -14078,7 +19261,7 @@ impl std_filesystem_recursive_directory_iterator {
                     LvalueRef::bind(&raw const (*this).stack_),
                 ))
                 .options;
-            operator_bitand_114(
+            operator_bitand_183(
                 _a,
                 std_filesystem_directory_options_follow_directory_symlink,
             )
@@ -14090,7 +19273,7 @@ impl std_filesystem_recursive_directory_iterator {
             LvalueRef::bind(&raw const (*entry)),
             LvalueRef::bind(ec),
         );
-        if __cpp2rust_is_not_found_126(LvalueRef::bind(ec)) {
+        if __cpp2rust_is_not_found_195(LvalueRef::bind(ec)) {
             std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
         }
         return result;
@@ -14122,21 +19305,21 @@ return ;
             directory,
             std_shared_ptr_std_filesystem___cpp2rust_directory_,
             |directory| {
-                temporary!(__tmp_199: bool = ZeroInitialization::zero_init());
+                temporary!(__tmp_438: bool = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_199 = ({
+                        __tmp_438 = ({
                             let _a: std_filesystem_directory_options = options;
-                            operator_bitand_114(
+                            operator_bitand_183(
                                 _a,
                                 std_filesystem_directory_options_skip_permission_denied,
                             )
                         }) != (std_filesystem_directory_options_none)
                     );
-                    make_shared_87(
+                    make_shared_113(
                         directory,
                         LvalueRef::bind(p),
-                        RvalueRef::bind(&mut __tmp_199),
+                        RvalueRef::bind(&mut __tmp_438),
                         LvalueRef::bind(ec),
                     )
                 }
@@ -14156,10 +19339,10 @@ return ;
             LvalueRef::bind(ec),
         )) {
             {
-                temporary!(__tmp_200: std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ = ZeroInitialization::zero_init());
+                temporary!(__tmp_439: std_shared_ptr_std_filesystem___cpp2rust_directory_stack_ = ZeroInitialization::zero_init());
                 {
-                    temporary!(__tmp_200, make_shared_88(&raw mut __tmp_200,));
-                    assign!((*this).stack_ = RvalueRef(__tmp_200))
+                    temporary!(__tmp_439, make_shared_114(&raw mut __tmp_439,));
+                    assign!((*this).stack_ = RvalueRef(__tmp_439))
                 }
             };
             CxxVector::push_back(
@@ -14192,7 +19375,7 @@ return ;
         );
         if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
             {
-                temporary!(__tmp_201: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                temporary!(__tmp_440: Vec<libc::c_char> = ZeroInitialization::zero_init());
                 ::libcc2rs::throw_unsafe(
                     {
                         let __p: *mut std_filesystem_filesystem_error =
@@ -14200,7 +19383,7 @@ return ;
                         std_filesystem_filesystem_error::constructor_2(
                             __p,
                             LvalueRef::bind(temporary!(
-                                __tmp_201 = std::slice::from_raw_parts(
+                                __tmp_440 = std::slice::from_raw_parts(
                                     c"recursive directory iterator cannot open directory".as_ptr(),
                                     (0..)
                                         .take_while(|&i| {
@@ -14285,48 +19468,48 @@ impl Default for std_filesystem_recursive_directory_iterator {
         }
     }
 }
-pub unsafe fn is_empty_199(
+pub unsafe fn is_empty_268(
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
 ) -> bool {
     let p = p.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
-    let st: std_filesystem_file_status = status_129(LvalueRef::bind(p), LvalueRef::bind(ec));
+    let st: std_filesystem_file_status = status_198(LvalueRef::bind(p), LvalueRef::bind(ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const (*ec))) {
         return false;
     }
     let result: bool = {
-        temporary!(__tmp_202: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
-        temporary!(__tmp_203: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
-        if is_directory_120(st) {
+        temporary!(__tmp_441: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
+        temporary!(__tmp_442: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
+        if is_directory_189(st) {
             {
                 temporary!(
-                    __tmp_202,
+                    __tmp_441,
                     std_filesystem_directory_iterator::constructor_4(
-                        &raw mut __tmp_202,
+                        &raw mut __tmp_441,
                         LvalueRef::bind(p),
                         LvalueRef::bind(ec)
                     )
                 );
-                temporary!(__tmp_203 = <std_filesystem_directory_iterator>::default());
-                operator_eq_192(
-                    LvalueRef::bind(&mut __tmp_202),
-                    LvalueRef::bind(&mut __tmp_203),
+                temporary!(__tmp_442 = <std_filesystem_directory_iterator>::default());
+                operator_eq_261(
+                    LvalueRef::bind(&mut __tmp_441),
+                    LvalueRef::bind(&mut __tmp_442),
                 )
             }
         } else {
-            (file_size_141(LvalueRef::bind(p), LvalueRef::bind(ec))) == (0_u64)
+            (file_size_210(LvalueRef::bind(p), LvalueRef::bind(ec))) == (0_u64)
         }
     };
     return (!(std_error_code::to_bool(LvalueRef::bind(&raw const (*ec))))) && (result);
 }
-pub unsafe fn is_empty_200(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
+pub unsafe fn is_empty_269(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    let result: bool = is_empty_199(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    let result: bool = is_empty_268(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_204: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_443: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -14334,7 +19517,7 @@ pub unsafe fn is_empty_200(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_204 = std::slice::from_raw_parts(
+                            __tmp_443 = std::slice::from_raw_parts(
                                 c"cannot check if file is empty".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"cannot check if file is empty".as_ptr())
@@ -14368,23 +19551,23 @@ pub unsafe fn is_empty_200(p: LvalueRef<Const<std_filesystem_path>>) -> bool {
     }
     return result;
 }
-pub unsafe fn remove_all_201(
+pub unsafe fn remove_all_270(
     p: LvalueRef<Const<std_filesystem_path>>,
     ec: LvalueRef<std_error_code>,
 ) -> u64 {
     let p = p.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
     let st: std_filesystem_file_status =
-        symlink_status_131(LvalueRef::bind(p), LvalueRef::bind(ec));
-    if !(exists_118(st)) {
-        if status_known_117(st) {
+        symlink_status_200(LvalueRef::bind(p), LvalueRef::bind(ec));
+    if !(exists_187(st)) {
+        if status_known_186(st) {
             std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
             return 0_u64;
         }
         return -1_i32 as u64;
     }
     let mut count: u64 = 0_u64;
-    if is_directory_120(st) {
+    if is_directory_189(st) {
         object!(entries, CxxVector<std_filesystem_path>, |entries| {
             Constructor::construct(entries, ())
         });
@@ -14396,12 +19579,12 @@ pub unsafe fn remove_all_201(
             )
         );
         'loop_: while {
-            temporary!(__tmp_205: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
+            temporary!(__tmp_444: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
             (!(std_error_code::to_bool(LvalueRef::bind(&raw const (*ec)))))
                 && ({
                     let _a: *const std_filesystem_directory_iterator = &it;
-                    temporary!(__tmp_205 = <std_filesystem_directory_iterator>::default());
-                    operator_ne_193(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_205))
+                    temporary!(__tmp_444 = <std_filesystem_directory_iterator>::default());
+                    operator_ne_262(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_444))
                 })
         } {
             CxxVector::push_back(
@@ -14426,7 +19609,7 @@ pub unsafe fn remove_all_201(
             let mut i: usize = 0_usize;
             'loop_: while (i) < ((entries).size()) {
                 'for_body: {
-                    count = (count).wrapping_add(remove_all_201(
+                    count = (count).wrapping_add(remove_all_270(
                         LvalueRef::bind(&(*(entries).element(i))),
                         LvalueRef::bind(ec),
                     ));
@@ -14438,7 +19621,7 @@ pub unsafe fn remove_all_201(
             }
         }
     }
-    if remove_178(LvalueRef::bind(p), LvalueRef::bind(ec)) {
+    if remove_247(LvalueRef::bind(p), LvalueRef::bind(ec)) {
         count.prefix_inc();
     }
     return if std_error_code::to_bool(LvalueRef::bind(&raw const (*ec))) {
@@ -14447,13 +19630,13 @@ pub unsafe fn remove_all_201(
         count
     };
 }
-pub unsafe fn remove_all_202(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
+pub unsafe fn remove_all_271(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
     let p = p.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    let result: u64 = remove_all_201(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
+    let result: u64 = remove_all_270(LvalueRef::bind(p), LvalueRef::bind(&mut ec));
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_206: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_445: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -14461,7 +19644,7 @@ pub unsafe fn remove_all_202(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
                     std_filesystem_filesystem_error::constructor_2(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_206 = std::slice::from_raw_parts(
+                            __tmp_445 = std::slice::from_raw_parts(
                                 c"cannot remove all".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"cannot remove all".as_ptr()).add(i) != 0)
@@ -14493,7 +19676,7 @@ pub unsafe fn remove_all_202(p: LvalueRef<Const<std_filesystem_path>>) -> u64 {
     }
     return result;
 }
-pub unsafe fn __cpp2rust_copy_contents_203(
+pub unsafe fn __cpp2rust_copy_contents_272(
     from: LvalueRef<Const<std_filesystem_path>>,
     to: LvalueRef<Const<std_filesystem_path>>,
     mut mode: u32,
@@ -14508,7 +19691,7 @@ pub unsafe fn __cpp2rust_copy_contents_203(
         ((::libc::O_RDONLY) | (::libc::O_CLOEXEC)) as i32,
     );
     if (in_) == (-1_i32) {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
         return false;
     }
     let out: i32 = libc::open(
@@ -14522,13 +19705,13 @@ pub unsafe fn __cpp2rust_copy_contents_203(
         128,
     );
     if (out) == (-1_i32) {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
         libc::close(in_);
         return false;
     }
     std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
     if (libc::fchmod(out, mode)) != (0) {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
     }
     let mut buffer: [libc::c_char; 4096] = [0 as libc::c_char; 4096];
     'loop_: while !(std_error_code::to_bool(LvalueRef::bind(&raw const (*ec)))) {
@@ -14541,7 +19724,7 @@ pub unsafe fn __cpp2rust_copy_contents_203(
             break;
         }
         if (size) < (0_isize) {
-            __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+            __cpp2rust_set_errno_193(LvalueRef::bind(ec));
             break;
         }
         let mut written: isize = 0_isize;
@@ -14552,7 +19735,7 @@ pub unsafe fn __cpp2rust_copy_contents_203(
                 ((size) - (written)) as usize,
             );
             if (n) < (0_isize) {
-                __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+                __cpp2rust_set_errno_193(LvalueRef::bind(ec));
                 break;
             }
             written += n;
@@ -14562,20 +19745,20 @@ pub unsafe fn __cpp2rust_copy_contents_203(
     if ((libc::close(out)) != (0))
         && (!(std_error_code::to_bool(LvalueRef::bind(&raw const (*ec)))))
     {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
     }
     return !(std_error_code::to_bool(LvalueRef::bind(&raw const (*ec))));
 }
-pub unsafe fn __cpp2rust_has_204(
+pub unsafe fn __cpp2rust_has_273(
     mut options: std_filesystem_copy_options,
     mut option: std_filesystem_copy_options,
 ) -> bool {
     return ({
         let _a: std_filesystem_copy_options = options;
-        operator_bitand_112(_a, option)
+        operator_bitand_181(_a, option)
     }) != (std_filesystem_copy_options_none);
 }
-pub unsafe fn copy_file_205(
+pub unsafe fn copy_file_274(
     from: LvalueRef<Const<std_filesystem_path>>,
     to: LvalueRef<Const<std_filesystem_path>>,
     mut options: std_filesystem_copy_options,
@@ -14584,12 +19767,12 @@ pub unsafe fn copy_file_205(
     let from = from.as_ptr() as *const std_filesystem_path;
     let to = to.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
-    let skip: bool = __cpp2rust_has_204(options, std_filesystem_copy_options_skip_existing);
+    let skip: bool = __cpp2rust_has_273(options, std_filesystem_copy_options_skip_existing);
     let overwrite: bool =
-        __cpp2rust_has_204(options, std_filesystem_copy_options_overwrite_existing);
-    let update: bool = __cpp2rust_has_204(options, std_filesystem_copy_options_update_existing);
+        __cpp2rust_has_273(options, std_filesystem_copy_options_overwrite_existing);
+    let update: bool = __cpp2rust_has_273(options, std_filesystem_copy_options_update_existing);
     if (((skip as i32) + (overwrite as i32)) + (update as i32)) > (1) {
-        __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_invalid_argument);
+        __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_invalid_argument);
         return false;
     }
     let mut to_stat: ::libc::stat = std::mem::zeroed();
@@ -14598,8 +19781,8 @@ pub unsafe fn copy_file_205(
         &mut to_stat as *mut ::libc::stat,
     )) == (0);
     if !(to_exists) {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
-        if !(__cpp2rust_is_not_found_126(LvalueRef::bind(ec))) {
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
+        if !(__cpp2rust_is_not_found_195(LvalueRef::bind(ec))) {
             return false;
         }
         std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
@@ -14613,22 +19796,22 @@ pub unsafe fn copy_file_205(
         &mut from_stat as *mut ::libc::stat,
     )) != (0)
     {
-        __cpp2rust_set_errno_124(LvalueRef::bind(ec));
+        __cpp2rust_set_errno_193(LvalueRef::bind(ec));
         return false;
     }
     if !(((from_stat.st_mode) & (61440_u32)) == ((32768) as u32)) {
-        __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_invalid_argument);
+        __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_invalid_argument);
         return false;
     }
     if to_exists {
         if !(((to_stat.st_mode) & (61440_u32)) == ((32768) as u32)) {
-            __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_invalid_argument);
+            __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_invalid_argument);
             return false;
         }
         if (((to_stat.st_dev) == (from_stat.st_dev)) && ((to_stat.st_ino) == (from_stat.st_ino)))
             || ((!(overwrite)) && (!(update)))
         {
-            __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_file_exists);
+            __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_file_exists);
             return false;
         }
         if (update)
@@ -14655,7 +19838,7 @@ pub unsafe fn copy_file_205(
             return false;
         }
     }
-    return __cpp2rust_copy_contents_203(
+    return __cpp2rust_copy_contents_272(
         LvalueRef::bind(from),
         LvalueRef::bind(to),
         from_stat.st_mode,
@@ -14663,7 +19846,7 @@ pub unsafe fn copy_file_205(
         LvalueRef::bind(ec),
     );
 }
-pub unsafe fn copy_file_206(
+pub unsafe fn copy_file_275(
     from: LvalueRef<Const<std_filesystem_path>>,
     to: LvalueRef<Const<std_filesystem_path>>,
     mut options: std_filesystem_copy_options,
@@ -14671,7 +19854,7 @@ pub unsafe fn copy_file_206(
     let from = from.as_ptr() as *const std_filesystem_path;
     let to = to.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    let result: bool = copy_file_205(
+    let result: bool = copy_file_274(
         LvalueRef::bind(from),
         LvalueRef::bind(to),
         options,
@@ -14679,7 +19862,7 @@ pub unsafe fn copy_file_206(
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_207: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_446: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -14687,7 +19870,7 @@ pub unsafe fn copy_file_206(
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_207 = std::slice::from_raw_parts(
+                            __tmp_446 = std::slice::from_raw_parts(
                                 c"cannot copy file".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"cannot copy file".as_ptr()).add(i) != 0)
@@ -14720,7 +19903,7 @@ pub unsafe fn copy_file_206(
     }
     return result;
 }
-pub unsafe fn __cpp2rust_copy_207(
+pub unsafe fn __cpp2rust_copy_276(
     from: LvalueRef<Const<std_filesystem_path>>,
     to: LvalueRef<Const<std_filesystem_path>>,
     mut options: std_filesystem_copy_options,
@@ -14731,123 +19914,123 @@ pub unsafe fn __cpp2rust_copy_207(
     let to = to.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
     let skip_symlinks: bool =
-        __cpp2rust_has_204(options, std_filesystem_copy_options_skip_symlinks);
+        __cpp2rust_has_273(options, std_filesystem_copy_options_skip_symlinks);
     let create_symlinks: bool =
-        __cpp2rust_has_204(options, std_filesystem_copy_options_create_symlinks);
+        __cpp2rust_has_273(options, std_filesystem_copy_options_create_symlinks);
     let copy_symlinks: bool =
-        __cpp2rust_has_204(options, std_filesystem_copy_options_copy_symlinks);
+        __cpp2rust_has_273(options, std_filesystem_copy_options_copy_symlinks);
     let use_lstat: bool = (create_symlinks) || (skip_symlinks);
     let f: std_filesystem_file_status = if (use_lstat) || (copy_symlinks) {
-        symlink_status_131(LvalueRef::bind(from), LvalueRef::bind(ec))
+        symlink_status_200(LvalueRef::bind(from), LvalueRef::bind(ec))
     } else {
-        status_129(LvalueRef::bind(from), LvalueRef::bind(ec))
+        status_198(LvalueRef::bind(from), LvalueRef::bind(ec))
     };
     if std_error_code::to_bool(LvalueRef::bind(&raw const (*ec))) {
         return;
     }
     let t: std_filesystem_file_status = if use_lstat {
-        symlink_status_131(LvalueRef::bind(to), LvalueRef::bind(ec))
+        symlink_status_200(LvalueRef::bind(to), LvalueRef::bind(ec))
     } else {
-        status_129(LvalueRef::bind(to), LvalueRef::bind(ec))
+        status_198(LvalueRef::bind(to), LvalueRef::bind(ec))
     };
-    if !(status_known_117(t)) {
+    if !(status_known_186(t)) {
         return;
     }
     std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
-    if (exists_118(t))
-        && (equivalent_161(
+    if (exists_187(t))
+        && (equivalent_230(
             LvalueRef::bind(from),
             LvalueRef::bind(to),
             LvalueRef::bind(ec),
         ))
         && (!(std_error_code::to_bool(LvalueRef::bind(&raw const (*ec)))))
     {
-        __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_file_exists);
+        __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_file_exists);
         return;
     }
     std_error_code::clear(LvalueRef::bind(&raw mut (*ec)));
-    if (is_other_123(f)) || (is_other_123(t)) {
-        __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_invalid_argument);
+    if (is_other_192(f)) || (is_other_192(t)) {
+        __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_invalid_argument);
         return;
     }
-    if (is_directory_120(f)) && (is_regular_file_121(t)) {
-        __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_is_a_directory);
+    if (is_directory_189(f)) && (is_regular_file_190(t)) {
+        __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_is_a_directory);
         return;
     }
-    if is_symlink_122(f) {
+    if is_symlink_191(f) {
         if skip_symlinks {
             return;
         }
-        if (!(exists_118(t))) && (copy_symlinks) {
-            copy_symlink_170(
+        if (!(exists_187(t))) && (copy_symlinks) {
+            copy_symlink_239(
                 LvalueRef::bind(from),
                 LvalueRef::bind(to),
                 LvalueRef::bind(ec),
             );
         } else {
-            __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_invalid_argument);
+            __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_invalid_argument);
         }
-    } else if is_regular_file_121(f) {
-        if __cpp2rust_has_204(options, std_filesystem_copy_options_directories_only) {
+    } else if is_regular_file_190(f) {
+        if __cpp2rust_has_273(options, std_filesystem_copy_options_directories_only) {
             return;
         }
         if create_symlinks {
-            create_symlink_165(
+            create_symlink_234(
                 LvalueRef::bind(from),
                 LvalueRef::bind(to),
                 LvalueRef::bind(ec),
             );
-        } else if __cpp2rust_has_204(options, std_filesystem_copy_options_create_hard_links) {
-            create_hard_link_168(
+        } else if __cpp2rust_has_273(options, std_filesystem_copy_options_create_hard_links) {
+            create_hard_link_237(
                 LvalueRef::bind(from),
                 LvalueRef::bind(to),
                 LvalueRef::bind(ec),
             );
-        } else if is_directory_120(t) {
+        } else if is_directory_189(t) {
             {
-                temporary!(__tmp_209: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_208: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_448: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_447: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     let _from: *const std_filesystem_path = from;
-                    temporary!(__tmp_208, {
+                    temporary!(__tmp_447, {
                         let _a: *const std_filesystem_path = to;
                         temporary!(
-                            __tmp_209,
+                            __tmp_448,
                             std_filesystem_path::filename(
                                 LvalueRef::bind(&raw const (*from)),
-                                &raw mut __tmp_209,
+                                &raw mut __tmp_448,
                             )
                         );
-                        operator_div_94(
-                            &raw mut __tmp_208,
+                        operator_div_164(
+                            &raw mut __tmp_447,
                             LvalueRef::bind(_a),
-                            LvalueRef::bind(&mut __tmp_209),
+                            LvalueRef::bind(&mut __tmp_448),
                         )
                     });
-                    copy_file_205(
+                    copy_file_274(
                         LvalueRef::bind(_from),
-                        LvalueRef::bind(&mut __tmp_208),
+                        LvalueRef::bind(&mut __tmp_447),
                         options,
                         LvalueRef::bind(ec),
                     )
                 }
             };
         } else {
-            copy_file_205(
+            copy_file_274(
                 LvalueRef::bind(from),
                 LvalueRef::bind(to),
                 options,
                 LvalueRef::bind(ec),
             );
         }
-    } else if (is_directory_120(f)) && (create_symlinks) {
-        __cpp2rust_set_125(LvalueRef::bind(ec), std_errc_is_a_directory);
-    } else if (is_directory_120(f))
-        && ((__cpp2rust_has_204(options, std_filesystem_copy_options_recursive))
+    } else if (is_directory_189(f)) && (create_symlinks) {
+        __cpp2rust_set_194(LvalueRef::bind(ec), std_errc_is_a_directory);
+    } else if (is_directory_189(f))
+        && ((__cpp2rust_has_273(options, std_filesystem_copy_options_recursive))
             || (((options) == (std_filesystem_copy_options_none)) && (!(nested))))
     {
-        if (!(exists_118(t)))
-            && (!(create_directory_175(
+        if (!(exists_187(t)))
+            && (!(create_directory_244(
                 LvalueRef::bind(to),
                 LvalueRef::bind(from),
                 LvalueRef::bind(ec),
@@ -14863,17 +20046,17 @@ pub unsafe fn __cpp2rust_copy_207(
             )
         );
         'loop_: while {
-            temporary!(__tmp_210: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
+            temporary!(__tmp_449: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
             (!(std_error_code::to_bool(LvalueRef::bind(&raw const (*ec)))))
                 && ({
                     let _a: *const std_filesystem_directory_iterator = &it;
-                    temporary!(__tmp_210 = <std_filesystem_directory_iterator>::default());
-                    operator_ne_193(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_210))
+                    temporary!(__tmp_449 = <std_filesystem_directory_iterator>::default());
+                    operator_ne_262(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_449))
                 })
         } {
             {
-                temporary!(__tmp_212: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_211: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_451: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_450: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     let _from: *const std_filesystem_path =
                         (std_filesystem_directory_entry::path(LvalueRef::bind(
@@ -14882,18 +20065,18 @@ pub unsafe fn __cpp2rust_copy_207(
                             )),
                         )))
                         .as_ptr() as *const std_filesystem_path;
-                    temporary!(__tmp_211, {
+                    temporary!(__tmp_450, {
                         let _a: *const std_filesystem_path = to;
-                        temporary!(__tmp_212, std_filesystem_path::filename ( LvalueRef::bind(&raw const ( * ((std_filesystem_directory_entry::path ( LvalueRef::bind(&raw const ( * std_filesystem_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , ) ).as_ptr() as *const std_filesystem_path ) ) ) , &raw mut __tmp_212 , ) );
-                        operator_div_94(
-                            &raw mut __tmp_211,
+                        temporary!(__tmp_451, std_filesystem_path::filename ( LvalueRef::bind(&raw const ( * ((std_filesystem_directory_entry::path ( LvalueRef::bind(&raw const ( * std_filesystem_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , ) ).as_ptr() as *const std_filesystem_path ) ) ) , &raw mut __tmp_451 , ) );
+                        operator_div_164(
+                            &raw mut __tmp_450,
                             LvalueRef::bind(_a),
-                            LvalueRef::bind(&mut __tmp_212),
+                            LvalueRef::bind(&mut __tmp_451),
                         )
                     });
-                    __cpp2rust_copy_207(
+                    __cpp2rust_copy_276(
                         LvalueRef::bind(_from),
-                        LvalueRef::bind(&mut __tmp_211),
+                        LvalueRef::bind(&mut __tmp_450),
                         options,
                         true,
                         LvalueRef::bind(ec),
@@ -14909,7 +20092,7 @@ pub unsafe fn __cpp2rust_copy_207(
         }
     }
 }
-pub unsafe fn copy_208(
+pub unsafe fn copy_277(
     from: LvalueRef<Const<std_filesystem_path>>,
     to: LvalueRef<Const<std_filesystem_path>>,
     mut options: std_filesystem_copy_options,
@@ -14918,7 +20101,7 @@ pub unsafe fn copy_208(
     let from = from.as_ptr() as *const std_filesystem_path;
     let to = to.as_ptr() as *const std_filesystem_path;
     let ec = ec.as_ptr() as *mut std_error_code;
-    __cpp2rust_copy_207(
+    __cpp2rust_copy_276(
         LvalueRef::bind(from),
         LvalueRef::bind(to),
         options,
@@ -14926,7 +20109,7 @@ pub unsafe fn copy_208(
         LvalueRef::bind(ec),
     );
 }
-pub unsafe fn copy_209(
+pub unsafe fn copy_278(
     from: LvalueRef<Const<std_filesystem_path>>,
     to: LvalueRef<Const<std_filesystem_path>>,
     mut options: std_filesystem_copy_options,
@@ -14934,7 +20117,7 @@ pub unsafe fn copy_209(
     let from = from.as_ptr() as *const std_filesystem_path;
     let to = to.as_ptr() as *const std_filesystem_path;
     let mut ec: std_error_code = <std_error_code>::default();
-    copy_208(
+    copy_277(
         LvalueRef::bind(from),
         LvalueRef::bind(to),
         options,
@@ -14942,7 +20125,7 @@ pub unsafe fn copy_209(
     );
     if std_error_code::to_bool(LvalueRef::bind(&raw const ec)) {
         {
-            temporary!(__tmp_213: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_452: Vec<libc::c_char> = ZeroInitialization::zero_init());
             ::libcc2rs::throw_unsafe(
                 {
                     let __p: *mut std_filesystem_filesystem_error =
@@ -14950,7 +20133,7 @@ pub unsafe fn copy_209(
                     std_filesystem_filesystem_error::constructor_3(
                         __p,
                         LvalueRef::bind(temporary!(
-                            __tmp_213 = std::slice::from_raw_parts(
+                            __tmp_452 = std::slice::from_raw_parts(
                                 c"cannot copy".as_ptr(),
                                 (0..)
                                     .take_while(|&i| *(c"cannot copy".as_ptr()).add(i) != 0)
@@ -14982,13 +20165,13 @@ pub unsafe fn copy_209(
         };
     }
 }
-pub unsafe fn write_210(
+pub unsafe fn write_279(
     p: LvalueRef<Const<std_filesystem_path>>,
     s: LvalueRef<Const<Vec<libc::c_char>>>,
 ) {
     let p = p.as_ptr() as *const std_filesystem_path;
     let s = s.as_ptr() as *const Vec<libc::c_char>;
-    object!(o, Stream, |o| basic_ofstream_construct_211(
+    object!(o, Stream, |o| basic_ofstream_construct_280(
         o,
         LvalueRef::bind(p),
         Stream::OUT,
@@ -14997,9 +20180,9 @@ pub unsafe fn write_210(
         (o).put_str(&string_bytes(&(*s)));
     };
 }
-pub unsafe fn read_212(__return: *mut Vec<libc::c_char>, p: LvalueRef<Const<std_filesystem_path>>) {
+pub unsafe fn read_281(__return: *mut Vec<libc::c_char>, p: LvalueRef<Const<std_filesystem_path>>) {
     let p = p.as_ptr() as *const std_filesystem_path;
-    object!(i, Stream, |i| basic_ifstream_construct_213(
+    object!(i, Stream, |i| basic_ifstream_construct_282(
         i,
         LvalueRef::bind(p),
         Stream::IN,
@@ -15012,7 +20195,7 @@ pub unsafe fn read_212(__return: *mut Vec<libc::c_char>, p: LvalueRef<Const<std_
     __return.write(std::mem::replace(&mut s, vec![0]));
     return;
 }
-pub unsafe fn attempt_214(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_283(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -15047,8 +20230,8 @@ pub unsafe fn attempt_214(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_217,) => {
-                                        (*__tmp_217).put_c_str(
+                                    (__tmp_456,) => {
+                                        (*__tmp_456).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -15063,21 +20246,21 @@ pub unsafe fn attempt_214(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_216,) => {
-                                    (*__tmp_216).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_455,) => {
+                                    (*__tmp_455).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_216)
+                                    &raw mut (*__tmp_455)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_215,) => {
-                                    (*__tmp_215).put(' ' as libc::c_char);
-                                    &mut (*__tmp_215)
+                                (__tmp_454,) => {
+                                    (*__tmp_454).put(' ' as libc::c_char);
+                                    &mut (*__tmp_454)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -15085,18 +20268,18 @@ pub unsafe fn attempt_214(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_214,) => {
-                        (*__tmp_214).put('\n' as libc::c_char);
+                    (__tmp_453,) => {
+                        (*__tmp_453).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -15106,7 +20289,7 @@ pub unsafe fn attempt_214(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_215(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_284(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -15141,8 +20324,8 @@ pub unsafe fn attempt_215(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_221,) => {
-                                        (*__tmp_221).put_c_str(
+                                    (__tmp_460,) => {
+                                        (*__tmp_460).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -15157,21 +20340,21 @@ pub unsafe fn attempt_215(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_220,) => {
-                                    (*__tmp_220).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_459,) => {
+                                    (*__tmp_459).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_220)
+                                    &raw mut (*__tmp_459)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_219,) => {
-                                    (*__tmp_219).put(' ' as libc::c_char);
-                                    &mut (*__tmp_219)
+                                (__tmp_458,) => {
+                                    (*__tmp_458).put(' ' as libc::c_char);
+                                    &mut (*__tmp_458)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -15179,18 +20362,18 @@ pub unsafe fn attempt_215(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_218,) => {
-                        (*__tmp_218).put('\n' as libc::c_char);
+                    (__tmp_457,) => {
+                        (*__tmp_457).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -15200,7 +20383,7 @@ pub unsafe fn attempt_215(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_216(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_285(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -15235,8 +20418,8 @@ pub unsafe fn attempt_216(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_225,) => {
-                                        (*__tmp_225).put_c_str(
+                                    (__tmp_464,) => {
+                                        (*__tmp_464).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -15251,21 +20434,21 @@ pub unsafe fn attempt_216(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_224,) => {
-                                    (*__tmp_224).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_463,) => {
+                                    (*__tmp_463).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_224)
+                                    &raw mut (*__tmp_463)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_223,) => {
-                                    (*__tmp_223).put(' ' as libc::c_char);
-                                    &mut (*__tmp_223)
+                                (__tmp_462,) => {
+                                    (*__tmp_462).put(' ' as libc::c_char);
+                                    &mut (*__tmp_462)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -15273,18 +20456,18 @@ pub unsafe fn attempt_216(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_222,) => {
-                        (*__tmp_222).put('\n' as libc::c_char);
+                    (__tmp_461,) => {
+                        (*__tmp_461).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -15294,7 +20477,7 @@ pub unsafe fn attempt_216(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_217(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_286(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -15329,8 +20512,8 @@ pub unsafe fn attempt_217(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_229,) => {
-                                        (*__tmp_229).put_c_str(
+                                    (__tmp_468,) => {
+                                        (*__tmp_468).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -15345,21 +20528,21 @@ pub unsafe fn attempt_217(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_228,) => {
-                                    (*__tmp_228).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_467,) => {
+                                    (*__tmp_467).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_228)
+                                    &raw mut (*__tmp_467)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_227,) => {
-                                    (*__tmp_227).put(' ' as libc::c_char);
-                                    &mut (*__tmp_227)
+                                (__tmp_466,) => {
+                                    (*__tmp_466).put(' ' as libc::c_char);
+                                    &mut (*__tmp_466)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -15367,18 +20550,18 @@ pub unsafe fn attempt_217(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_226,) => {
-                        (*__tmp_226).put('\n' as libc::c_char);
+                    (__tmp_465,) => {
+                        (*__tmp_465).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -15388,7 +20571,7 @@ pub unsafe fn attempt_217(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_218(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_287(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -15423,8 +20606,8 @@ pub unsafe fn attempt_218(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_233,) => {
-                                        (*__tmp_233).put_c_str(
+                                    (__tmp_472,) => {
+                                        (*__tmp_472).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -15439,21 +20622,21 @@ pub unsafe fn attempt_218(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_232,) => {
-                                    (*__tmp_232).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_471,) => {
+                                    (*__tmp_471).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_232)
+                                    &raw mut (*__tmp_471)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_231,) => {
-                                    (*__tmp_231).put(' ' as libc::c_char);
-                                    &mut (*__tmp_231)
+                                (__tmp_470,) => {
+                                    (*__tmp_470).put(' ' as libc::c_char);
+                                    &mut (*__tmp_470)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -15461,18 +20644,18 @@ pub unsafe fn attempt_218(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_230,) => {
-                        (*__tmp_230).put('\n' as libc::c_char);
+                    (__tmp_469,) => {
+                        (*__tmp_469).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -15482,7 +20665,7 @@ pub unsafe fn attempt_218(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_219(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_288(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -15517,8 +20700,8 @@ pub unsafe fn attempt_219(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_237,) => {
-                                        (*__tmp_237).put_c_str(
+                                    (__tmp_476,) => {
+                                        (*__tmp_476).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -15533,21 +20716,21 @@ pub unsafe fn attempt_219(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_236,) => {
-                                    (*__tmp_236).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_475,) => {
+                                    (*__tmp_475).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_236)
+                                    &raw mut (*__tmp_475)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_235,) => {
-                                    (*__tmp_235).put(' ' as libc::c_char);
-                                    &mut (*__tmp_235)
+                                (__tmp_474,) => {
+                                    (*__tmp_474).put(' ' as libc::c_char);
+                                    &mut (*__tmp_474)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -15555,18 +20738,18 @@ pub unsafe fn attempt_219(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_234,) => {
-                        (*__tmp_234).put('\n' as libc::c_char);
+                    (__tmp_473,) => {
+                        (*__tmp_473).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -15576,7 +20759,7 @@ pub unsafe fn attempt_219(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_220(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_289(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -15611,8 +20794,8 @@ pub unsafe fn attempt_220(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_241,) => {
-                                        (*__tmp_241).put_c_str(
+                                    (__tmp_480,) => {
+                                        (*__tmp_480).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -15627,21 +20810,21 @@ pub unsafe fn attempt_220(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_240,) => {
-                                    (*__tmp_240).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_479,) => {
+                                    (*__tmp_479).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_240)
+                                    &raw mut (*__tmp_479)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_239,) => {
-                                    (*__tmp_239).put(' ' as libc::c_char);
-                                    &mut (*__tmp_239)
+                                (__tmp_478,) => {
+                                    (*__tmp_478).put(' ' as libc::c_char);
+                                    &mut (*__tmp_478)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -15649,18 +20832,18 @@ pub unsafe fn attempt_220(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_238,) => {
-                        (*__tmp_238).put('\n' as libc::c_char);
+                    (__tmp_477,) => {
+                        (*__tmp_477).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -15670,7 +20853,7 @@ pub unsafe fn attempt_220(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_221(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_290(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -15705,8 +20888,8 @@ pub unsafe fn attempt_221(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_245,) => {
-                                        (*__tmp_245).put_c_str(
+                                    (__tmp_484,) => {
+                                        (*__tmp_484).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -15721,21 +20904,21 @@ pub unsafe fn attempt_221(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_244,) => {
-                                    (*__tmp_244).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_483,) => {
+                                    (*__tmp_483).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_244)
+                                    &raw mut (*__tmp_483)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_243,) => {
-                                    (*__tmp_243).put(' ' as libc::c_char);
-                                    &mut (*__tmp_243)
+                                (__tmp_482,) => {
+                                    (*__tmp_482).put(' ' as libc::c_char);
+                                    &mut (*__tmp_482)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -15743,18 +20926,18 @@ pub unsafe fn attempt_221(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_242,) => {
-                        (*__tmp_242).put('\n' as libc::c_char);
+                    (__tmp_481,) => {
+                        (*__tmp_481).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -15764,7 +20947,7 @@ pub unsafe fn attempt_221(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_222(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_291(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -15799,8 +20982,8 @@ pub unsafe fn attempt_222(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_249,) => {
-                                        (*__tmp_249).put_c_str(
+                                    (__tmp_488,) => {
+                                        (*__tmp_488).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -15815,21 +20998,21 @@ pub unsafe fn attempt_222(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_248,) => {
-                                    (*__tmp_248).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_487,) => {
+                                    (*__tmp_487).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_248)
+                                    &raw mut (*__tmp_487)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_247,) => {
-                                    (*__tmp_247).put(' ' as libc::c_char);
-                                    &mut (*__tmp_247)
+                                (__tmp_486,) => {
+                                    (*__tmp_486).put(' ' as libc::c_char);
+                                    &mut (*__tmp_486)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -15837,18 +21020,18 @@ pub unsafe fn attempt_222(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_246,) => {
-                        (*__tmp_246).put('\n' as libc::c_char);
+                    (__tmp_485,) => {
+                        (*__tmp_485).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -15858,7 +21041,7 @@ pub unsafe fn attempt_222(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_223(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_292(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -15893,8 +21076,8 @@ pub unsafe fn attempt_223(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_253,) => {
-                                        (*__tmp_253).put_c_str(
+                                    (__tmp_492,) => {
+                                        (*__tmp_492).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -15909,21 +21092,21 @@ pub unsafe fn attempt_223(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_252,) => {
-                                    (*__tmp_252).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_491,) => {
+                                    (*__tmp_491).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_252)
+                                    &raw mut (*__tmp_491)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_251,) => {
-                                    (*__tmp_251).put(' ' as libc::c_char);
-                                    &mut (*__tmp_251)
+                                (__tmp_490,) => {
+                                    (*__tmp_490).put(' ' as libc::c_char);
+                                    &mut (*__tmp_490)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -15931,18 +21114,18 @@ pub unsafe fn attempt_223(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_250,) => {
-                        (*__tmp_250).put('\n' as libc::c_char);
+                    (__tmp_489,) => {
+                        (*__tmp_489).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -15952,7 +21135,7 @@ pub unsafe fn attempt_223(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_224(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_293(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -15987,8 +21170,8 @@ pub unsafe fn attempt_224(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_257,) => {
-                                        (*__tmp_257).put_c_str(
+                                    (__tmp_496,) => {
+                                        (*__tmp_496).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -16003,21 +21186,21 @@ pub unsafe fn attempt_224(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_256,) => {
-                                    (*__tmp_256).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_495,) => {
+                                    (*__tmp_495).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_256)
+                                    &raw mut (*__tmp_495)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_255,) => {
-                                    (*__tmp_255).put(' ' as libc::c_char);
-                                    &mut (*__tmp_255)
+                                (__tmp_494,) => {
+                                    (*__tmp_494).put(' ' as libc::c_char);
+                                    &mut (*__tmp_494)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -16025,18 +21208,18 @@ pub unsafe fn attempt_224(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_254,) => {
-                        (*__tmp_254).put('\n' as libc::c_char);
+                    (__tmp_493,) => {
+                        (*__tmp_493).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -16046,7 +21229,7 @@ pub unsafe fn attempt_224(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_225(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_294(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -16081,8 +21264,8 @@ pub unsafe fn attempt_225(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_261,) => {
-                                        (*__tmp_261).put_c_str(
+                                    (__tmp_500,) => {
+                                        (*__tmp_500).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -16097,21 +21280,21 @@ pub unsafe fn attempt_225(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_260,) => {
-                                    (*__tmp_260).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_499,) => {
+                                    (*__tmp_499).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_260)
+                                    &raw mut (*__tmp_499)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_259,) => {
-                                    (*__tmp_259).put(' ' as libc::c_char);
-                                    &mut (*__tmp_259)
+                                (__tmp_498,) => {
+                                    (*__tmp_498).put(' ' as libc::c_char);
+                                    &mut (*__tmp_498)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -16119,18 +21302,18 @@ pub unsafe fn attempt_225(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_258,) => {
-                        (*__tmp_258).put('\n' as libc::c_char);
+                    (__tmp_497,) => {
+                        (*__tmp_497).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -16140,7 +21323,7 @@ pub unsafe fn attempt_225(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_226(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_295(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -16175,8 +21358,8 @@ pub unsafe fn attempt_226(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_265,) => {
-                                        (*__tmp_265).put_c_str(
+                                    (__tmp_504,) => {
+                                        (*__tmp_504).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -16191,21 +21374,21 @@ pub unsafe fn attempt_226(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_264,) => {
-                                    (*__tmp_264).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_503,) => {
+                                    (*__tmp_503).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_264)
+                                    &raw mut (*__tmp_503)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_263,) => {
-                                    (*__tmp_263).put(' ' as libc::c_char);
-                                    &mut (*__tmp_263)
+                                (__tmp_502,) => {
+                                    (*__tmp_502).put(' ' as libc::c_char);
+                                    &mut (*__tmp_502)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -16213,18 +21396,18 @@ pub unsafe fn attempt_226(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_262,) => {
-                        (*__tmp_262).put('\n' as libc::c_char);
+                    (__tmp_501,) => {
+                        (*__tmp_501).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -16234,7 +21417,7 @@ pub unsafe fn attempt_226(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_227(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_296(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -16269,8 +21452,8 @@ pub unsafe fn attempt_227(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_269,) => {
-                                        (*__tmp_269).put_c_str(
+                                    (__tmp_508,) => {
+                                        (*__tmp_508).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -16285,21 +21468,21 @@ pub unsafe fn attempt_227(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_268,) => {
-                                    (*__tmp_268).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_507,) => {
+                                    (*__tmp_507).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_268)
+                                    &raw mut (*__tmp_507)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_267,) => {
-                                    (*__tmp_267).put(' ' as libc::c_char);
-                                    &mut (*__tmp_267)
+                                (__tmp_506,) => {
+                                    (*__tmp_506).put(' ' as libc::c_char);
+                                    &mut (*__tmp_506)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -16307,18 +21490,18 @@ pub unsafe fn attempt_227(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_266,) => {
-                        (*__tmp_266).put('\n' as libc::c_char);
+                    (__tmp_505,) => {
+                        (*__tmp_505).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -16328,7 +21511,7 @@ pub unsafe fn attempt_227(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_228(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_297(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -16363,8 +21546,8 @@ pub unsafe fn attempt_228(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_273,) => {
-                                        (*__tmp_273).put_c_str(
+                                    (__tmp_512,) => {
+                                        (*__tmp_512).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -16379,21 +21562,21 @@ pub unsafe fn attempt_228(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_272,) => {
-                                    (*__tmp_272).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_511,) => {
+                                    (*__tmp_511).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_272)
+                                    &raw mut (*__tmp_511)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_271,) => {
-                                    (*__tmp_271).put(' ' as libc::c_char);
-                                    &mut (*__tmp_271)
+                                (__tmp_510,) => {
+                                    (*__tmp_510).put(' ' as libc::c_char);
+                                    &mut (*__tmp_510)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -16401,18 +21584,18 @@ pub unsafe fn attempt_228(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_270,) => {
-                        (*__tmp_270).put('\n' as libc::c_char);
+                    (__tmp_509,) => {
+                        (*__tmp_509).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -16422,7 +21605,7 @@ pub unsafe fn attempt_228(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_229(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_298(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -16457,8 +21640,8 @@ pub unsafe fn attempt_229(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_277,) => {
-                                        (*__tmp_277).put_c_str(
+                                    (__tmp_516,) => {
+                                        (*__tmp_516).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -16473,21 +21656,21 @@ pub unsafe fn attempt_229(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_276,) => {
-                                    (*__tmp_276).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_515,) => {
+                                    (*__tmp_515).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_276)
+                                    &raw mut (*__tmp_515)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_275,) => {
-                                    (*__tmp_275).put(' ' as libc::c_char);
-                                    &mut (*__tmp_275)
+                                (__tmp_514,) => {
+                                    (*__tmp_514).put(' ' as libc::c_char);
+                                    &mut (*__tmp_514)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -16495,18 +21678,18 @@ pub unsafe fn attempt_229(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_274,) => {
-                        (*__tmp_274).put('\n' as libc::c_char);
+                    (__tmp_513,) => {
+                        (*__tmp_513).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -16516,7 +21699,7 @@ pub unsafe fn attempt_229(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_230(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_299(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -16551,8 +21734,8 @@ pub unsafe fn attempt_230(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_281,) => {
-                                        (*__tmp_281).put_c_str(
+                                    (__tmp_520,) => {
+                                        (*__tmp_520).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -16567,21 +21750,21 @@ pub unsafe fn attempt_230(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_280,) => {
-                                    (*__tmp_280).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_519,) => {
+                                    (*__tmp_519).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_280)
+                                    &raw mut (*__tmp_519)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_279,) => {
-                                    (*__tmp_279).put(' ' as libc::c_char);
-                                    &mut (*__tmp_279)
+                                (__tmp_518,) => {
+                                    (*__tmp_518).put(' ' as libc::c_char);
+                                    &mut (*__tmp_518)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -16589,18 +21772,18 @@ pub unsafe fn attempt_230(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_278,) => {
-                        (*__tmp_278).put('\n' as libc::c_char);
+                    (__tmp_517,) => {
+                        (*__tmp_517).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -16610,7 +21793,7 @@ pub unsafe fn attempt_230(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_231(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_300(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -16645,8 +21828,8 @@ pub unsafe fn attempt_231(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_285,) => {
-                                        (*__tmp_285).put_c_str(
+                                    (__tmp_524,) => {
+                                        (*__tmp_524).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -16661,21 +21844,21 @@ pub unsafe fn attempt_231(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_284,) => {
-                                    (*__tmp_284).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_523,) => {
+                                    (*__tmp_523).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_284)
+                                    &raw mut (*__tmp_523)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_283,) => {
-                                    (*__tmp_283).put(' ' as libc::c_char);
-                                    &mut (*__tmp_283)
+                                (__tmp_522,) => {
+                                    (*__tmp_522).put(' ' as libc::c_char);
+                                    &mut (*__tmp_522)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -16683,18 +21866,18 @@ pub unsafe fn attempt_231(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_282,) => {
-                        (*__tmp_282).put('\n' as libc::c_char);
+                    (__tmp_521,) => {
+                        (*__tmp_521).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -16704,7 +21887,7 @@ pub unsafe fn attempt_231(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_232(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_301(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -16739,8 +21922,8 @@ pub unsafe fn attempt_232(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_289,) => {
-                                        (*__tmp_289).put_c_str(
+                                    (__tmp_528,) => {
+                                        (*__tmp_528).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -16755,21 +21938,21 @@ pub unsafe fn attempt_232(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_288,) => {
-                                    (*__tmp_288).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_527,) => {
+                                    (*__tmp_527).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_288)
+                                    &raw mut (*__tmp_527)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_287,) => {
-                                    (*__tmp_287).put(' ' as libc::c_char);
-                                    &mut (*__tmp_287)
+                                (__tmp_526,) => {
+                                    (*__tmp_526).put(' ' as libc::c_char);
+                                    &mut (*__tmp_526)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -16777,18 +21960,18 @@ pub unsafe fn attempt_232(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_286,) => {
-                        (*__tmp_286).put('\n' as libc::c_char);
+                    (__tmp_525,) => {
+                        (*__tmp_525).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -16798,7 +21981,7 @@ pub unsafe fn attempt_232(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_233(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_302(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -16833,8 +22016,8 @@ pub unsafe fn attempt_233(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_293,) => {
-                                        (*__tmp_293).put_c_str(
+                                    (__tmp_532,) => {
+                                        (*__tmp_532).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -16849,21 +22032,21 @@ pub unsafe fn attempt_233(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_292,) => {
-                                    (*__tmp_292).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_531,) => {
+                                    (*__tmp_531).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_292)
+                                    &raw mut (*__tmp_531)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_291,) => {
-                                    (*__tmp_291).put(' ' as libc::c_char);
-                                    &mut (*__tmp_291)
+                                (__tmp_530,) => {
+                                    (*__tmp_530).put(' ' as libc::c_char);
+                                    &mut (*__tmp_530)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -16871,18 +22054,18 @@ pub unsafe fn attempt_233(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_290,) => {
-                        (*__tmp_290).put('\n' as libc::c_char);
+                    (__tmp_529,) => {
+                        (*__tmp_529).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -16892,7 +22075,7 @@ pub unsafe fn attempt_233(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_234(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_303(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -16927,8 +22110,8 @@ pub unsafe fn attempt_234(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_297,) => {
-                                        (*__tmp_297).put_c_str(
+                                    (__tmp_536,) => {
+                                        (*__tmp_536).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -16943,21 +22126,21 @@ pub unsafe fn attempt_234(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_296,) => {
-                                    (*__tmp_296).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_535,) => {
+                                    (*__tmp_535).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_296)
+                                    &raw mut (*__tmp_535)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_295,) => {
-                                    (*__tmp_295).put(' ' as libc::c_char);
-                                    &mut (*__tmp_295)
+                                (__tmp_534,) => {
+                                    (*__tmp_534).put(' ' as libc::c_char);
+                                    &mut (*__tmp_534)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -16965,18 +22148,18 @@ pub unsafe fn attempt_234(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_294,) => {
-                        (*__tmp_294).put('\n' as libc::c_char);
+                    (__tmp_533,) => {
+                        (*__tmp_533).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -16986,7 +22169,7 @@ pub unsafe fn attempt_234(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_235(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_304(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -17021,8 +22204,8 @@ pub unsafe fn attempt_235(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_301,) => {
-                                        (*__tmp_301).put_c_str(
+                                    (__tmp_540,) => {
+                                        (*__tmp_540).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -17037,21 +22220,21 @@ pub unsafe fn attempt_235(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_300,) => {
-                                    (*__tmp_300).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_539,) => {
+                                    (*__tmp_539).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_300)
+                                    &raw mut (*__tmp_539)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_299,) => {
-                                    (*__tmp_299).put(' ' as libc::c_char);
-                                    &mut (*__tmp_299)
+                                (__tmp_538,) => {
+                                    (*__tmp_538).put(' ' as libc::c_char);
+                                    &mut (*__tmp_538)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -17059,18 +22242,18 @@ pub unsafe fn attempt_235(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_298,) => {
-                        (*__tmp_298).put('\n' as libc::c_char);
+                    (__tmp_537,) => {
+                        (*__tmp_537).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -17080,7 +22263,7 @@ pub unsafe fn attempt_235(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_236(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_305(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -17115,8 +22298,8 @@ pub unsafe fn attempt_236(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_305,) => {
-                                        (*__tmp_305).put_c_str(
+                                    (__tmp_544,) => {
+                                        (*__tmp_544).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -17131,21 +22314,21 @@ pub unsafe fn attempt_236(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_304,) => {
-                                    (*__tmp_304).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_543,) => {
+                                    (*__tmp_543).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_304)
+                                    &raw mut (*__tmp_543)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_303,) => {
-                                    (*__tmp_303).put(' ' as libc::c_char);
-                                    &mut (*__tmp_303)
+                                (__tmp_542,) => {
+                                    (*__tmp_542).put(' ' as libc::c_char);
+                                    &mut (*__tmp_542)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -17153,18 +22336,18 @@ pub unsafe fn attempt_236(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_302,) => {
-                        (*__tmp_302).put('\n' as libc::c_char);
+                    (__tmp_541,) => {
+                        (*__tmp_541).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -17174,7 +22357,7 @@ pub unsafe fn attempt_236(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_237(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_306(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -17209,8 +22392,8 @@ pub unsafe fn attempt_237(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_309,) => {
-                                        (*__tmp_309).put_c_str(
+                                    (__tmp_548,) => {
+                                        (*__tmp_548).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -17225,21 +22408,21 @@ pub unsafe fn attempt_237(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_308,) => {
-                                    (*__tmp_308).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_547,) => {
+                                    (*__tmp_547).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_308)
+                                    &raw mut (*__tmp_547)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_307,) => {
-                                    (*__tmp_307).put(' ' as libc::c_char);
-                                    &mut (*__tmp_307)
+                                (__tmp_546,) => {
+                                    (*__tmp_546).put(' ' as libc::c_char);
+                                    &mut (*__tmp_546)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -17247,18 +22430,18 @@ pub unsafe fn attempt_237(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_306,) => {
-                        (*__tmp_306).put('\n' as libc::c_char);
+                    (__tmp_545,) => {
+                        (*__tmp_545).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -17268,7 +22451,7 @@ pub unsafe fn attempt_237(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_238(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_307(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -17303,8 +22486,8 @@ pub unsafe fn attempt_238(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_313,) => {
-                                        (*__tmp_313).put_c_str(
+                                    (__tmp_552,) => {
+                                        (*__tmp_552).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -17319,21 +22502,21 @@ pub unsafe fn attempt_238(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_312,) => {
-                                    (*__tmp_312).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_551,) => {
+                                    (*__tmp_551).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_312)
+                                    &raw mut (*__tmp_551)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_311,) => {
-                                    (*__tmp_311).put(' ' as libc::c_char);
-                                    &mut (*__tmp_311)
+                                (__tmp_550,) => {
+                                    (*__tmp_550).put(' ' as libc::c_char);
+                                    &mut (*__tmp_550)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -17341,18 +22524,18 @@ pub unsafe fn attempt_238(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_310,) => {
-                        (*__tmp_310).put('\n' as libc::c_char);
+                    (__tmp_549,) => {
+                        (*__tmp_549).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -17362,7 +22545,7 @@ pub unsafe fn attempt_238(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_239(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_308(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -17397,8 +22580,8 @@ pub unsafe fn attempt_239(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_317,) => {
-                                        (*__tmp_317).put_c_str(
+                                    (__tmp_556,) => {
+                                        (*__tmp_556).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -17413,21 +22596,21 @@ pub unsafe fn attempt_239(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_316,) => {
-                                    (*__tmp_316).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_555,) => {
+                                    (*__tmp_555).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_316)
+                                    &raw mut (*__tmp_555)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_315,) => {
-                                    (*__tmp_315).put(' ' as libc::c_char);
-                                    &mut (*__tmp_315)
+                                (__tmp_554,) => {
+                                    (*__tmp_554).put(' ' as libc::c_char);
+                                    &mut (*__tmp_554)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -17435,18 +22618,18 @@ pub unsafe fn attempt_239(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_314,) => {
-                        (*__tmp_314).put('\n' as libc::c_char);
+                    (__tmp_553,) => {
+                        (*__tmp_553).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -17456,7 +22639,7 @@ pub unsafe fn attempt_239(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_240(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_309(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -17491,8 +22674,8 @@ pub unsafe fn attempt_240(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_321,) => {
-                                        (*__tmp_321).put_c_str(
+                                    (__tmp_560,) => {
+                                        (*__tmp_560).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -17507,21 +22690,21 @@ pub unsafe fn attempt_240(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_320,) => {
-                                    (*__tmp_320).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_559,) => {
+                                    (*__tmp_559).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_320)
+                                    &raw mut (*__tmp_559)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_319,) => {
-                                    (*__tmp_319).put(' ' as libc::c_char);
-                                    &mut (*__tmp_319)
+                                (__tmp_558,) => {
+                                    (*__tmp_558).put(' ' as libc::c_char);
+                                    &mut (*__tmp_558)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -17529,18 +22712,18 @@ pub unsafe fn attempt_240(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_318,) => {
-                        (*__tmp_318).put('\n' as libc::c_char);
+                    (__tmp_557,) => {
+                        (*__tmp_557).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -17550,7 +22733,7 @@ pub unsafe fn attempt_240(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_241(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_310(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -17585,8 +22768,8 @@ pub unsafe fn attempt_241(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_325,) => {
-                                        (*__tmp_325).put_c_str(
+                                    (__tmp_564,) => {
+                                        (*__tmp_564).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -17601,21 +22784,21 @@ pub unsafe fn attempt_241(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_324,) => {
-                                    (*__tmp_324).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_563,) => {
+                                    (*__tmp_563).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_324)
+                                    &raw mut (*__tmp_563)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_323,) => {
-                                    (*__tmp_323).put(' ' as libc::c_char);
-                                    &mut (*__tmp_323)
+                                (__tmp_562,) => {
+                                    (*__tmp_562).put(' ' as libc::c_char);
+                                    &mut (*__tmp_562)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -17623,18 +22806,18 @@ pub unsafe fn attempt_241(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_322,) => {
-                        (*__tmp_322).put('\n' as libc::c_char);
+                    (__tmp_561,) => {
+                        (*__tmp_561).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -17644,7 +22827,7 @@ pub unsafe fn attempt_241(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_242(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_311(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -17679,8 +22862,8 @@ pub unsafe fn attempt_242(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_329,) => {
-                                        (*__tmp_329).put_c_str(
+                                    (__tmp_568,) => {
+                                        (*__tmp_568).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -17695,21 +22878,21 @@ pub unsafe fn attempt_242(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_328,) => {
-                                    (*__tmp_328).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_567,) => {
+                                    (*__tmp_567).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_328)
+                                    &raw mut (*__tmp_567)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_327,) => {
-                                    (*__tmp_327).put(' ' as libc::c_char);
-                                    &mut (*__tmp_327)
+                                (__tmp_566,) => {
+                                    (*__tmp_566).put(' ' as libc::c_char);
+                                    &mut (*__tmp_566)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -17717,18 +22900,18 @@ pub unsafe fn attempt_242(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_326,) => {
-                        (*__tmp_326).put('\n' as libc::c_char);
+                    (__tmp_565,) => {
+                        (*__tmp_565).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -17738,7 +22921,7 @@ pub unsafe fn attempt_242(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_243(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_312(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -17773,8 +22956,8 @@ pub unsafe fn attempt_243(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_333,) => {
-                                        (*__tmp_333).put_c_str(
+                                    (__tmp_572,) => {
+                                        (*__tmp_572).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -17789,21 +22972,21 @@ pub unsafe fn attempt_243(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_332,) => {
-                                    (*__tmp_332).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_571,) => {
+                                    (*__tmp_571).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_332)
+                                    &raw mut (*__tmp_571)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_331,) => {
-                                    (*__tmp_331).put(' ' as libc::c_char);
-                                    &mut (*__tmp_331)
+                                (__tmp_570,) => {
+                                    (*__tmp_570).put(' ' as libc::c_char);
+                                    &mut (*__tmp_570)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -17811,18 +22994,18 @@ pub unsafe fn attempt_243(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_330,) => {
-                        (*__tmp_330).put('\n' as libc::c_char);
+                    (__tmp_569,) => {
+                        (*__tmp_569).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -17832,7 +23015,7 @@ pub unsafe fn attempt_243(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_244(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_313(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -17867,8 +23050,8 @@ pub unsafe fn attempt_244(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_337,) => {
-                                        (*__tmp_337).put_c_str(
+                                    (__tmp_576,) => {
+                                        (*__tmp_576).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -17883,21 +23066,21 @@ pub unsafe fn attempt_244(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_336,) => {
-                                    (*__tmp_336).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_575,) => {
+                                    (*__tmp_575).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_336)
+                                    &raw mut (*__tmp_575)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_335,) => {
-                                    (*__tmp_335).put(' ' as libc::c_char);
-                                    &mut (*__tmp_335)
+                                (__tmp_574,) => {
+                                    (*__tmp_574).put(' ' as libc::c_char);
+                                    &mut (*__tmp_574)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -17905,18 +23088,18 @@ pub unsafe fn attempt_244(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_334,) => {
-                        (*__tmp_334).put('\n' as libc::c_char);
+                    (__tmp_573,) => {
+                        (*__tmp_573).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -17926,7 +23109,7 @@ pub unsafe fn attempt_244(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_245(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_314(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -17961,8 +23144,8 @@ pub unsafe fn attempt_245(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_341,) => {
-                                        (*__tmp_341).put_c_str(
+                                    (__tmp_580,) => {
+                                        (*__tmp_580).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -17977,21 +23160,21 @@ pub unsafe fn attempt_245(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_340,) => {
-                                    (*__tmp_340).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_579,) => {
+                                    (*__tmp_579).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_340)
+                                    &raw mut (*__tmp_579)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_339,) => {
-                                    (*__tmp_339).put(' ' as libc::c_char);
-                                    &mut (*__tmp_339)
+                                (__tmp_578,) => {
+                                    (*__tmp_578).put(' ' as libc::c_char);
+                                    &mut (*__tmp_578)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -17999,18 +23182,18 @@ pub unsafe fn attempt_245(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_338,) => {
-                        (*__tmp_338).put('\n' as libc::c_char);
+                    (__tmp_577,) => {
+                        (*__tmp_577).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -18020,7 +23203,7 @@ pub unsafe fn attempt_245(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_246(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_315(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -18055,8 +23238,8 @@ pub unsafe fn attempt_246(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_345,) => {
-                                        (*__tmp_345).put_c_str(
+                                    (__tmp_584,) => {
+                                        (*__tmp_584).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -18071,21 +23254,21 @@ pub unsafe fn attempt_246(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_344,) => {
-                                    (*__tmp_344).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_583,) => {
+                                    (*__tmp_583).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_344)
+                                    &raw mut (*__tmp_583)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_343,) => {
-                                    (*__tmp_343).put(' ' as libc::c_char);
-                                    &mut (*__tmp_343)
+                                (__tmp_582,) => {
+                                    (*__tmp_582).put(' ' as libc::c_char);
+                                    &mut (*__tmp_582)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -18093,18 +23276,18 @@ pub unsafe fn attempt_246(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_342,) => {
-                        (*__tmp_342).put('\n' as libc::c_char);
+                    (__tmp_581,) => {
+                        (*__tmp_581).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -18114,7 +23297,7 @@ pub unsafe fn attempt_246(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_247(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_316(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -18149,8 +23332,8 @@ pub unsafe fn attempt_247(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_349,) => {
-                                        (*__tmp_349).put_c_str(
+                                    (__tmp_588,) => {
+                                        (*__tmp_588).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -18165,21 +23348,21 @@ pub unsafe fn attempt_247(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_348,) => {
-                                    (*__tmp_348).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_587,) => {
+                                    (*__tmp_587).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_348)
+                                    &raw mut (*__tmp_587)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_347,) => {
-                                    (*__tmp_347).put(' ' as libc::c_char);
-                                    &mut (*__tmp_347)
+                                (__tmp_586,) => {
+                                    (*__tmp_586).put(' ' as libc::c_char);
+                                    &mut (*__tmp_586)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -18187,18 +23370,18 @@ pub unsafe fn attempt_247(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_346,) => {
-                        (*__tmp_346).put('\n' as libc::c_char);
+                    (__tmp_585,) => {
+                        (*__tmp_585).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -18208,7 +23391,7 @@ pub unsafe fn attempt_247(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn attempt_248(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
+pub unsafe fn attempt_317(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
     match ::libcc2rs::catch::<()>(&["NSt10filesystem16filesystem_errorE"], || unsafe {
         f.call();
         {
@@ -18243,8 +23426,8 @@ pub unsafe fn attempt_248(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                     }
                                 } as *mut Stream,)
                                 {
-                                    (__tmp_353,) => {
-                                        (*__tmp_353).put_c_str(
+                                    (__tmp_592,) => {
+                                        (*__tmp_592).put_c_str(
                                             (std_filesystem_filesystem_error::what_virtual(
                                                 LvalueRef::bind(&raw const (*e)),
                                             ))
@@ -18259,21 +23442,21 @@ pub unsafe fn attempt_248(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_352,) => {
-                                    (*__tmp_352).put(std_error_code::value(LvalueRef::bind(
+                                (__tmp_591,) => {
+                                    (*__tmp_591).put(std_error_code::value(LvalueRef::bind(
                                         &raw const (*((std_system_error::code(LvalueRef::bind(
                                             &raw const (*e).__base,
                                         )))
                                         .as_ptr()
                                             as *const std_error_code)),
                                     )));
-                                    &raw mut (*__tmp_352)
+                                    &raw mut (*__tmp_591)
                                 }
                             } as *mut Stream,)
                             {
-                                (__tmp_351,) => {
-                                    (*__tmp_351).put(' ' as libc::c_char);
-                                    &mut (*__tmp_351)
+                                (__tmp_590,) => {
+                                    (*__tmp_590).put(' ' as libc::c_char);
+                                    &mut (*__tmp_590)
                                 }
                             });
                         let _p: *const std_filesystem_path =
@@ -18281,18 +23464,18 @@ pub unsafe fn attempt_248(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
                                 &raw const (*e),
                             )))
                             .as_ptr() as *const std_filesystem_path;
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                     })
                     .as_ptr() as *mut Stream));
                     let _p: *const std_filesystem_path =
                         (std_filesystem_filesystem_error::path2(LvalueRef::bind(&raw const (*e))))
                             .as_ptr() as *const std_filesystem_path;
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
                 })
                 .as_ptr() as *mut Stream) as *mut Stream,)
                 {
-                    (__tmp_350,) => {
-                        (*__tmp_350).put('\n' as libc::c_char);
+                    (__tmp_589,) => {
+                        (*__tmp_589).put('\n' as libc::c_char);
                     }
                 };
             } else {
@@ -18302,7 +23485,7 @@ pub unsafe fn attempt_248(mut name: *const libc::c_char, mut f: FnPtr<fn()>) {
         _ => unreachable!(),
     };
 }
-pub unsafe fn list_249(
+pub unsafe fn list_318(
     p: LvalueRef<Const<std_filesystem_path>>,
     mut o: std_filesystem_directory_options,
 ) {
@@ -18316,30 +23499,30 @@ pub unsafe fn list_249(
             std_filesystem_recursive_directory_iterator::constructor_3(LvalueRef::bind(p), o)
         );
         'loop_: while {
-            temporary!(__tmp_354: std_filesystem_recursive_directory_iterator = ZeroInitialization::zero_init());
+            temporary!(__tmp_593: std_filesystem_recursive_directory_iterator = ZeroInitialization::zero_init());
             {
                 let _a: *const std_filesystem_recursive_directory_iterator = &it;
-                temporary!(__tmp_354 = <std_filesystem_recursive_directory_iterator>::default());
-                operator_ne_198(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_354))
+                temporary!(__tmp_593 = <std_filesystem_recursive_directory_iterator>::default());
+                operator_ne_267(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_593))
             }
         } {
             'for_body: {
                 if {
-                    temporary!(__tmp_355: std_filesystem_path = ZeroInitialization::zero_init());
-                    temporary!(__tmp_356: std_filesystem_path = ZeroInitialization::zero_init());
+                    temporary!(__tmp_594: std_filesystem_path = ZeroInitialization::zero_init());
+                    temporary!(__tmp_595: std_filesystem_path = ZeroInitialization::zero_init());
                     {
-                        temporary!(__tmp_355, std_filesystem_path::filename ( LvalueRef::bind(&raw const ( * ((std_filesystem_directory_entry::path ( LvalueRef::bind(&raw const ( * std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , ) ).as_ptr() as *const std_filesystem_path ) ) ) , &raw mut __tmp_355 , ) );
+                        temporary!(__tmp_594, std_filesystem_path::filename ( LvalueRef::bind(&raw const ( * ((std_filesystem_directory_entry::path ( LvalueRef::bind(&raw const ( * std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , ) ).as_ptr() as *const std_filesystem_path ) ) ) , &raw mut __tmp_594 , ) );
                         temporary!(
-                            __tmp_356,
+                            __tmp_595,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_356,
+                                &raw mut __tmp_595,
                                 c"skipme".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        operator_eq_95(
-                            LvalueRef::bind(&mut __tmp_355),
-                            LvalueRef::bind(&mut __tmp_356),
+                        operator_eq_165(
+                            LvalueRef::bind(&mut __tmp_594),
+                            LvalueRef::bind(&mut __tmp_595),
                         )
                     }
                 } {
@@ -18348,12 +23531,12 @@ pub unsafe fn list_249(
                     );
                 }
                 {
-                    temporary!(__tmp_361: std_filesystem_path = ZeroInitialization::zero_init());
-                    temporary!(__tmp_360: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                    temporary!(__tmp_359: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                    temporary!(__tmp_363: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                    temporary!(__tmp_357: Vec<libc::c_char> = ZeroInitialization::zero_init());
-                    CxxVector::push_back((& mut names ).bind_lvalue(), (temporary!(__tmp_357 = {let mut __s =  match ( temporary!(__tmp_359 = {let mut __s =  i32::format_into( std_filesystem_recursive_directory_iterator::depth ( LvalueRef::bind(&raw const it ) , )  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>()  ; __s.append_chars(( *temporary!(__tmp_360, std_filesystem_path::string ( LvalueRef::bind(& ( * (temporary!(__tmp_361, std_filesystem_path::lexically_relative ( LvalueRef::bind(&raw const ( * ((std_filesystem_directory_entry::path ( LvalueRef::bind(&raw const ( * std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , ) ).as_ptr() as *const std_filesystem_path ) ) ) , &raw mut __tmp_361 , LvalueRef ::bind ( p ) , ) ) ) ) ) , &raw mut __tmp_360 , ) )   ).chars()); __s} ) as *mut Vec<libc::c_char>  , {   if std_filesystem_directory_entry::is_directory_23 ( LvalueRef::bind(&raw const ( * std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , ) { c"/" .as_ptr() } else { if std_filesystem_directory_entry::is_symlink_33 ( LvalueRef::bind(&raw const ( * std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , ) { c"@" .as_ptr() } else { c"" .as_ptr() } }    },) { (__tmp_358, mut __tmp_362,) => { {let mut __tmp2 =  std::mem::replace( &mut ( * __tmp_358 )  , vec![0])  ; __tmp2.pop(); __tmp2.extend_from_slice(::std::slice::from_raw_parts(  __tmp_362  , (0..).position(|i| *(__tmp_362 ).add(i) == 0).unwrap(), )); __tmp2.push(0); __tmp2} } }  ; __s.append_chars(( *temporary!(__tmp_363 =   if std_filesystem_directory_entry::is_regular_file_29 ( LvalueRef::bind(&raw const ( * std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , ) { u64::format_into( std_filesystem_directory_entry::file_size_35 ( LvalueRef::bind(&raw const ( * std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , )  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() } else { std::slice::from_raw_parts( c"" .as_ptr()  , (0..).take_while(|&i| *(c"" .as_ptr() ).add(i) != 0).count() + 1).to_vec() }   )   ).chars()); __s} )).bind_rvalue())
+                    temporary!(__tmp_600: std_filesystem_path = ZeroInitialization::zero_init());
+                    temporary!(__tmp_599: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_598: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_602: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_596: Vec<libc::c_char> = ZeroInitialization::zero_init());
+                    CxxVector::push_back((& mut names ).bind_lvalue(), (temporary!(__tmp_596 = {let mut __s =  match ( temporary!(__tmp_598 = {let mut __s =  i32::format_into( std_filesystem_recursive_directory_iterator::depth ( LvalueRef::bind(&raw const it ) , )  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>()  ; __s.append_chars(( *temporary!(__tmp_599, std_filesystem_path::string ( LvalueRef::bind(& ( * (temporary!(__tmp_600, std_filesystem_path::lexically_relative ( LvalueRef::bind(&raw const ( * ((std_filesystem_directory_entry::path ( LvalueRef::bind(&raw const ( * std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , ) ).as_ptr() as *const std_filesystem_path ) ) ) , &raw mut __tmp_600 , LvalueRef ::bind ( p ) , ) ) ) ) ) , &raw mut __tmp_599 , ) )   ).chars()); __s} ) as *mut Vec<libc::c_char>  , {   if std_filesystem_directory_entry::is_directory_23 ( LvalueRef::bind(&raw const ( * std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , ) { c"/" .as_ptr() } else { if std_filesystem_directory_entry::is_symlink_33 ( LvalueRef::bind(&raw const ( * std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , ) { c"@" .as_ptr() } else { c"" .as_ptr() } }    },) { (__tmp_597, mut __tmp_601,) => { {let mut __tmp2 =  std::mem::replace( &mut ( * __tmp_597 )  , vec![0])  ; __tmp2.pop(); __tmp2.extend_from_slice(::std::slice::from_raw_parts(  __tmp_601  , (0..).position(|i| *(__tmp_601 ).add(i) == 0).unwrap(), )); __tmp2.push(0); __tmp2} } }  ; __s.append_chars(( *temporary!(__tmp_602 =   if std_filesystem_directory_entry::is_regular_file_29 ( LvalueRef::bind(&raw const ( * std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , ) { u64::format_into( std_filesystem_directory_entry::file_size_35 ( LvalueRef::bind(&raw const ( * std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , )  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as libc::c_char).chain([0]).collect::<Vec<_>>() } else { std::slice::from_raw_parts( c"" .as_ptr()  , (0..).take_while(|&i| *(c"" .as_ptr() ).add(i) != 0).count() + 1).to_vec() }   )   ).chars()); __s} )).bind_rvalue())
                 };
             }
             std_filesystem_recursive_directory_iterator::operator_inc_12(LvalueRef::bind(
@@ -18362,13 +23545,13 @@ pub unsafe fn list_249(
         }
     }
     {
-        temporary!(__tmp_364: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
-        temporary!(__tmp_365: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_603: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_604: RandomAccessIterator<Vec<libc::c_char>> = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_364 = (names).begin()))
+            let __first = (temporary!(__tmp_603 = (names).begin()))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_365 = (names).end()))
+            let __last = (temporary!(__tmp_604 = (names).end()))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -18437,22 +23620,22 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(root, std_filesystem_path, |root| {
-        temporary!(__tmp_367: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_366: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_370: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_369: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_368: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_606: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_605: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_609: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_608: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_607: std_filesystem_path = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_366, {
-                temporary!(__tmp_367, temp_directory_path_189(&raw mut __tmp_367,));
-                canonical_156(&raw mut __tmp_366, LvalueRef::bind(&mut __tmp_367))
+            temporary!(__tmp_605, {
+                temporary!(__tmp_606, temp_directory_path_258(&raw mut __tmp_606,));
+                canonical_225(&raw mut __tmp_605, LvalueRef::bind(&mut __tmp_606))
             });
             temporary!(
-                __tmp_368,
+                __tmp_607,
                 std_filesystem_path::constructor_4(
-                    &raw mut __tmp_368,
+                    &raw mut __tmp_607,
                     RvalueRef::bind(temporary!(
-                        __tmp_369 = {
+                        __tmp_608 = {
                             let mut __s = ::std::slice::from_raw_parts(
                                 c"cpp2rust_filesystem_".as_ptr(),
                                 libc::strlen(c"cpp2rust_filesystem_".as_ptr()),
@@ -18460,7 +23643,7 @@ unsafe fn main_0() -> i32 {
                             .to_vec();
                             __s.extend_from_slice(
                                 &(*temporary!(
-                                    __tmp_370 = i32::format_into(
+                                    __tmp_609 = i32::format_into(
                                         libc::getpid(),
                                         &mut std::fmt::NumBuffer::new()
                                     )
@@ -18476,110 +23659,110 @@ unsafe fn main_0() -> i32 {
                     std_filesystem_path_format_auto_format
                 )
             );
-            operator_div_94(
+            operator_div_164(
                 root,
-                LvalueRef::bind(&mut __tmp_366),
-                LvalueRef::bind(&mut __tmp_368),
+                LvalueRef::bind(&mut __tmp_605),
+                LvalueRef::bind(&mut __tmp_607),
             )
         }
     });
-    remove_all_202(LvalueRef::bind(&root));
+    remove_all_271(LvalueRef::bind(&root));
     {
-        temporary!(__tmp_378: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_377: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_380: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_379: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_382: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_381: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_617: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_616: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_619: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_618: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_621: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_620: std_filesystem_path = ZeroInitialization::zero_init());
         {
             match (match (match (match (match ({
-                let mut __tmp_376 = { exists_133(LvalueRef::bind(&root)) };
+                let mut __tmp_615 = { exists_202(LvalueRef::bind(&root)) };
                 {
-                    (*libcc2rs::cout_unsafe()).put(__tmp_376);
+                    (*libcc2rs::cout_unsafe()).put(__tmp_615);
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             } as *mut Stream,)
             {
-                (__tmp_375,) => {
-                    (*__tmp_375).put({
-                        temporary!(__tmp_377, {
+                (__tmp_614,) => {
+                    (*__tmp_614).put({
+                        temporary!(__tmp_616, {
                             let _a: *const std_filesystem_path = &root;
                             temporary!(
-                                __tmp_378,
+                                __tmp_617,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_378,
+                                    &raw mut __tmp_617,
                                     c"a/b/c".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            operator_div_94(
-                                &raw mut __tmp_377,
+                            operator_div_164(
+                                &raw mut __tmp_616,
                                 LvalueRef::bind(_a),
-                                LvalueRef::bind(&mut __tmp_378),
+                                LvalueRef::bind(&mut __tmp_617),
                             )
                         });
-                        create_directories_177(LvalueRef::bind(&mut __tmp_377))
+                        create_directories_246(LvalueRef::bind(&mut __tmp_616))
                     });
-                    &raw mut (*__tmp_375)
+                    &raw mut (*__tmp_614)
                 }
             } as *mut Stream,)
             {
-                (__tmp_374,) => {
-                    (*__tmp_374).put({
-                        temporary!(__tmp_379, {
+                (__tmp_613,) => {
+                    (*__tmp_613).put({
+                        temporary!(__tmp_618, {
                             let _a: *const std_filesystem_path = &root;
                             temporary!(
-                                __tmp_380,
+                                __tmp_619,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_380,
+                                    &raw mut __tmp_619,
                                     c"a/b/c/".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            operator_div_94(
-                                &raw mut __tmp_379,
+                            operator_div_164(
+                                &raw mut __tmp_618,
                                 LvalueRef::bind(_a),
-                                LvalueRef::bind(&mut __tmp_380),
+                                LvalueRef::bind(&mut __tmp_619),
                             )
                         });
-                        create_directories_177(LvalueRef::bind(&mut __tmp_379))
+                        create_directories_246(LvalueRef::bind(&mut __tmp_618))
                     });
-                    &raw mut (*__tmp_374)
+                    &raw mut (*__tmp_613)
                 }
             } as *mut Stream,)
             {
-                (__tmp_373,) => {
-                    (*__tmp_373).put({
-                        temporary!(__tmp_381, {
+                (__tmp_612,) => {
+                    (*__tmp_612).put({
+                        temporary!(__tmp_620, {
                             let _a: *const std_filesystem_path = &root;
                             temporary!(
-                                __tmp_382,
+                                __tmp_621,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_382,
+                                    &raw mut __tmp_621,
                                     c"a".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            operator_div_94(
-                                &raw mut __tmp_381,
+                            operator_div_164(
+                                &raw mut __tmp_620,
                                 LvalueRef::bind(_a),
-                                LvalueRef::bind(&mut __tmp_382),
+                                LvalueRef::bind(&mut __tmp_621),
                             )
                         });
-                        create_directory_174(LvalueRef::bind(&mut __tmp_381))
+                        create_directory_243(LvalueRef::bind(&mut __tmp_620))
                     });
-                    &raw mut (*__tmp_373)
+                    &raw mut (*__tmp_612)
                 }
             } as *mut Stream,)
             {
-                (__tmp_372,) => {
-                    (*__tmp_372).put(exists_133(LvalueRef::bind(&root)));
-                    &raw mut (*__tmp_372)
+                (__tmp_611,) => {
+                    (*__tmp_611).put(exists_202(LvalueRef::bind(&root)));
+                    &raw mut (*__tmp_611)
                 }
             } as *mut Stream,)
             {
-                (__tmp_371,) => {
-                    (*__tmp_371).put(is_directory_136(LvalueRef::bind(&root)));
+                (__tmp_610,) => {
+                    (*__tmp_610).put(is_directory_205(LvalueRef::bind(&root)));
                 }
             };
             {
@@ -18587,68 +23770,68 @@ unsafe fn main_0() -> i32 {
             }
         }
     };
-    current_path_152(LvalueRef::bind(&root));
+    current_path_221(LvalueRef::bind(&root));
     {
-        temporary!(__tmp_385: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_388: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_387: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_386: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_624: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_627: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_626: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_625: std_filesystem_path = ZeroInitialization::zero_init());
         match ((({
             let _os: *mut Stream = &mut (*match ({
                 {
-                    temporary!(__tmp_385, current_path_150(&raw mut __tmp_385,));
-                    operator_eq_95(LvalueRef::bind(&mut __tmp_385), LvalueRef::bind(&root))
+                    temporary!(__tmp_624, current_path_219(&raw mut __tmp_624,));
+                    operator_eq_165(LvalueRef::bind(&mut __tmp_624), LvalueRef::bind(&root))
                 }
             },)
             {
-                (mut __tmp_384,) => {
-                    (*libcc2rs::cout_unsafe()).put(__tmp_384);
+                (mut __tmp_623,) => {
+                    (*libcc2rs::cout_unsafe()).put(__tmp_623);
                     &mut (*libcc2rs::cout_unsafe())
                 }
             });
             temporary!(
-                __tmp_386,
+                __tmp_625,
                 std_filesystem_path::lexically_relative(
                     LvalueRef::bind(
-                        &(*(temporary!(__tmp_387, {
+                        &(*(temporary!(__tmp_626, {
                             temporary!(
-                                __tmp_388,
+                                __tmp_627,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_388,
+                                    &raw mut __tmp_627,
                                     c"x".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            absolute_154(&raw mut __tmp_387, LvalueRef::bind(&mut __tmp_388))
+                            absolute_223(&raw mut __tmp_626, LvalueRef::bind(&mut __tmp_627))
                         })))
                     ),
-                    &raw mut __tmp_386,
+                    &raw mut __tmp_625,
                     LvalueRef::bind(&root),
                 )
             );
-            operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_386))
+            operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_625))
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
         {
-            (__tmp_383,) => {
-                (*__tmp_383).put('\n' as libc::c_char);
+            (__tmp_622,) => {
+                (*__tmp_622).put('\n' as libc::c_char);
             }
         }
     };
     {
-        temporary!(__tmp_389: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_390: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_628: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_629: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_389,
+                __tmp_628,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_389,
+                    &raw mut __tmp_628,
                     c"f.txt".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             temporary!(
-                __tmp_390 = std::slice::from_raw_parts(
+                __tmp_629 = std::slice::from_raw_parts(
                     c"hello world".as_ptr(),
                     (0..)
                         .take_while(|&i| *(c"hello world".as_ptr()).add(i) != 0)
@@ -18657,26 +23840,26 @@ unsafe fn main_0() -> i32 {
                 )
                 .to_vec()
             );
-            write_210(
-                LvalueRef::bind(&mut __tmp_389),
-                LvalueRef::bind(&mut __tmp_390),
+            write_279(
+                LvalueRef::bind(&mut __tmp_628),
+                LvalueRef::bind(&mut __tmp_629),
             )
         }
     };
     {
-        temporary!(__tmp_391: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_392: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_630: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_631: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_391,
+                __tmp_630,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_391,
+                    &raw mut __tmp_630,
                     c"a/g.txt".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             temporary!(
-                __tmp_392 = std::slice::from_raw_parts(
+                __tmp_631 = std::slice::from_raw_parts(
                     c"gee".as_ptr(),
                     (0..)
                         .take_while(|&i| *(c"gee".as_ptr()).add(i) != 0)
@@ -18685,201 +23868,201 @@ unsafe fn main_0() -> i32 {
                 )
                 .to_vec()
             );
-            write_210(
-                LvalueRef::bind(&mut __tmp_391),
-                LvalueRef::bind(&mut __tmp_392),
+            write_279(
+                LvalueRef::bind(&mut __tmp_630),
+                LvalueRef::bind(&mut __tmp_631),
             )
         }
     };
     {
-        temporary!(__tmp_393: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_394: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_632: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_633: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_393,
+                __tmp_632,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_393,
+                    &raw mut __tmp_632,
                     c"a/b/h".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             temporary!(
-                __tmp_394 = std::slice::from_raw_parts(
+                __tmp_633 = std::slice::from_raw_parts(
                     c"".as_ptr(),
                     (0..).take_while(|&i| *(c"".as_ptr()).add(i) != 0).count() + 1
                 )
                 .to_vec()
             );
-            write_210(
-                LvalueRef::bind(&mut __tmp_393),
-                LvalueRef::bind(&mut __tmp_394),
+            write_279(
+                LvalueRef::bind(&mut __tmp_632),
+                LvalueRef::bind(&mut __tmp_633),
             )
         }
     };
     {
-        temporary!(__tmp_395: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_634: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_395,
+                __tmp_634,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_395,
+                    &raw mut __tmp_634,
                     c"a/skipme".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            create_directory_174(LvalueRef::bind(&mut __tmp_395))
+            create_directory_243(LvalueRef::bind(&mut __tmp_634))
         }
     };
     {
-        temporary!(__tmp_396: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_397: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_635: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_636: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_396,
+                __tmp_635,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_396,
+                    &raw mut __tmp_635,
                     c"a/skipme/z".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             temporary!(
-                __tmp_397 = std::slice::from_raw_parts(
+                __tmp_636 = std::slice::from_raw_parts(
                     c"zz".as_ptr(),
                     (0..).take_while(|&i| *(c"zz".as_ptr()).add(i) != 0).count() + 1
                 )
                 .to_vec()
             );
-            write_210(
-                LvalueRef::bind(&mut __tmp_396),
-                LvalueRef::bind(&mut __tmp_397),
+            write_279(
+                LvalueRef::bind(&mut __tmp_635),
+                LvalueRef::bind(&mut __tmp_636),
             )
         }
     };
     {
-        temporary!(__tmp_398: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_399: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_637: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_638: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_398,
+                __tmp_637,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_398,
+                    &raw mut __tmp_637,
                     c"f.txt".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             temporary!(
-                __tmp_399,
+                __tmp_638,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_399,
+                    &raw mut __tmp_638,
                     c"link".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            create_symlink_166(
-                LvalueRef::bind(&mut __tmp_398),
-                LvalueRef::bind(&mut __tmp_399),
+            create_symlink_235(
+                LvalueRef::bind(&mut __tmp_637),
+                LvalueRef::bind(&mut __tmp_638),
             )
         }
     };
     {
-        temporary!(__tmp_400: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_401: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_639: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_640: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_400,
+                __tmp_639,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_400,
+                    &raw mut __tmp_639,
                     c"a/b".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             temporary!(
-                __tmp_401,
+                __tmp_640,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_401,
+                    &raw mut __tmp_640,
                     c"dlink".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            create_directory_symlink_167(
-                LvalueRef::bind(&mut __tmp_400),
-                LvalueRef::bind(&mut __tmp_401),
+            create_directory_symlink_236(
+                LvalueRef::bind(&mut __tmp_639),
+                LvalueRef::bind(&mut __tmp_640),
             )
         }
     };
     {
-        temporary!(__tmp_402: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_403: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_641: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_642: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_402,
+                __tmp_641,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_402,
+                    &raw mut __tmp_641,
                     c"f.txt".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             temporary!(
-                __tmp_403,
+                __tmp_642,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_403,
+                    &raw mut __tmp_642,
                     c"hard".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            create_hard_link_169(
-                LvalueRef::bind(&mut __tmp_402),
-                LvalueRef::bind(&mut __tmp_403),
+            create_hard_link_238(
+                LvalueRef::bind(&mut __tmp_641),
+                LvalueRef::bind(&mut __tmp_642),
             )
         }
     };
     {
-        temporary!(__tmp_404: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_405: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_643: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_644: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_404,
+                __tmp_643,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_404,
+                    &raw mut __tmp_643,
                     c"nowhere".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             temporary!(
-                __tmp_405,
+                __tmp_644,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_405,
+                    &raw mut __tmp_644,
                     c"dangling".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            create_symlink_166(
-                LvalueRef::bind(&mut __tmp_404),
-                LvalueRef::bind(&mut __tmp_405),
+            create_symlink_235(
+                LvalueRef::bind(&mut __tmp_643),
+                LvalueRef::bind(&mut __tmp_644),
             )
         }
     };
-    list_249(
+    list_318(
         LvalueRef::bind(&root),
         std_filesystem_directory_options_none,
     );
-    list_249(
+    list_318(
         LvalueRef::bind(&root),
         std_filesystem_directory_options_follow_directory_symlink,
     );
     let mut n: i32 = 0;
     {
-        temporary!(__tmp_406: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
+        temporary!(__tmp_645: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
         let __range1: *mut std_filesystem_directory_iterator = {
-            temporary!(__tmp_407: std_filesystem_path = ZeroInitialization::zero_init());
+            temporary!(__tmp_646: std_filesystem_path = ZeroInitialization::zero_init());
             temporary!(
-                __tmp_406,
+                __tmp_645,
                 std_filesystem_directory_iterator::constructor_2(
-                    &raw mut __tmp_406,
+                    &raw mut __tmp_645,
                     LvalueRef::bind(temporary!(
-                        __tmp_407,
+                        __tmp_646,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_407,
+                            &raw mut __tmp_646,
                             c".".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
@@ -18888,34 +24071,34 @@ unsafe fn main_0() -> i32 {
             )
         };
         object!(__begin1, std_filesystem_directory_iterator, |__begin1| {
-            temporary!(__tmp_408: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
+            temporary!(__tmp_647: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_408,
+                    __tmp_647,
                     std_filesystem_directory_iterator::constructor_7(
-                        &raw mut __tmp_408,
+                        &raw mut __tmp_647,
                         LvalueRef::bind(__range1)
                     )
                 );
-                begin_194(__begin1, ParameterObject::bind(&mut __tmp_408))
+                begin_263(__begin1, ParameterObject::bind(&mut __tmp_647))
             }
         });
         object!(__end1, std_filesystem_directory_iterator, |__end1| {
-            temporary!(__tmp_409: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
+            temporary!(__tmp_648: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
             {
                 temporary!(
-                    __tmp_409,
+                    __tmp_648,
                     std_filesystem_directory_iterator::constructor_7(
-                        &raw mut __tmp_409,
+                        &raw mut __tmp_648,
                         LvalueRef::bind(__range1)
                     )
                 );
-                end_195(__end1, ParameterObject::bind(&mut __tmp_409))
+                end_264(__end1, ParameterObject::bind(&mut __tmp_648))
             }
         });
         'loop_: while {
             let _a: *const std_filesystem_directory_iterator = &__begin1;
-            operator_ne_193(LvalueRef::bind(_a), LvalueRef::bind(&__end1))
+            operator_ne_262(LvalueRef::bind(_a), LvalueRef::bind(&__end1))
         } {
             'for_body: {
                 let e: *const std_filesystem_directory_entry =
@@ -18925,11 +24108,11 @@ unsafe fn main_0() -> i32 {
                     .as_ptr() as *const std_filesystem_directory_entry));
                 n.postfix_inc();
                 if {
-                    temporary!(__tmp_410: std_filesystem_path = ZeroInitialization::zero_init());
-                    temporary!(__tmp_411: std_filesystem_path = ZeroInitialization::zero_init());
+                    temporary!(__tmp_649: std_filesystem_path = ZeroInitialization::zero_init());
+                    temporary!(__tmp_650: std_filesystem_path = ZeroInitialization::zero_init());
                     {
                         temporary!(
-                            __tmp_410,
+                            __tmp_649,
                             std_filesystem_path::filename(
                                 LvalueRef::bind(
                                     &raw const (*((std_filesystem_directory_entry::path(
@@ -18938,34 +24121,34 @@ unsafe fn main_0() -> i32 {
                                     .as_ptr()
                                         as *const std_filesystem_path))
                                 ),
-                                &raw mut __tmp_410,
+                                &raw mut __tmp_649,
                             )
                         );
                         temporary!(
-                            __tmp_411,
+                            __tmp_650,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_411,
+                                &raw mut __tmp_650,
                                 c"f.txt".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        operator_eq_95(
-                            LvalueRef::bind(&mut __tmp_410),
-                            LvalueRef::bind(&mut __tmp_411),
+                        operator_eq_165(
+                            LvalueRef::bind(&mut __tmp_649),
+                            LvalueRef::bind(&mut __tmp_650),
                         )
                     }
                 } {
                     {
-                        temporary!(__tmp_414: std_filesystem_path = ZeroInitialization::zero_init());
+                        temporary!(__tmp_653: std_filesystem_path = ZeroInitialization::zero_init());
                         match (match ((({
                             let _os: *mut Stream = &mut (*(({
                                 let _os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-                                operator_shl_190(LvalueRef::bind(_os), LvalueRef::bind(e))
+                                operator_shl_259(LvalueRef::bind(_os), LvalueRef::bind(e))
                             })
                             .as_ptr()
                                 as *mut Stream));
                             temporary!(
-                                __tmp_414,
+                                __tmp_653,
                                 std_filesystem_path::stem(
                                     LvalueRef::bind(
                                         &raw const (*((std_filesystem_directory_entry::path(
@@ -18974,24 +24157,24 @@ unsafe fn main_0() -> i32 {
                                         .as_ptr()
                                             as *const std_filesystem_path))
                                     ),
-                                    &raw mut __tmp_414,
+                                    &raw mut __tmp_653,
                                 )
                             );
-                            operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_414))
+                            operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_653))
                         })
                         .as_ptr() as *mut Stream)
                             as *mut Stream,)
                         {
-                            (__tmp_413,) => {
-                                (*__tmp_413).put(std_filesystem_directory_entry::exists_17(
+                            (__tmp_652,) => {
+                                (*__tmp_652).put(std_filesystem_directory_entry::exists_17(
                                     LvalueRef::bind(&raw const (*e)),
                                 ));
-                                &raw mut (*__tmp_413)
+                                &raw mut (*__tmp_652)
                             }
                         } as *mut Stream,)
                         {
-                            (__tmp_412,) => {
-                                (*__tmp_412).put('\n' as libc::c_char);
+                            (__tmp_651,) => {
+                                (*__tmp_651).put('\n' as libc::c_char);
                             }
                         }
                     };
@@ -19009,196 +24192,196 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_426: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_427: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_428: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_429: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_430: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_431: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_432: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_433: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_434: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_435: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_436: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_665: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_666: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_667: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_668: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_669: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_670: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_671: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_672: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_673: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_674: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_675: std_filesystem_path = ZeroInitialization::zero_init());
         {
             match (
                 match (match (match (match (match (match (match (match (match ({
-                    let mut __tmp_425 = {
+                    let mut __tmp_664 = {
                         {
                             temporary!(
-                                __tmp_426,
+                                __tmp_665,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_426,
+                                    &raw mut __tmp_665,
                                     c"f.txt".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            file_size_142(LvalueRef::bind(&mut __tmp_426))
+                            file_size_211(LvalueRef::bind(&mut __tmp_665))
                         }
                     };
                     {
-                        (*libcc2rs::cout_unsafe()).put(__tmp_425);
+                        (*libcc2rs::cout_unsafe()).put(__tmp_664);
                         &raw mut (*libcc2rs::cout_unsafe())
                     }
                 }
                     as *mut Stream,)
                 {
-                    (__tmp_424,) => {
-                        (*__tmp_424).put({
+                    (__tmp_663,) => {
+                        (*__tmp_663).put({
                             temporary!(
-                                __tmp_427,
+                                __tmp_666,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_427,
+                                    &raw mut __tmp_666,
                                     c"f.txt".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            hard_link_count_144(LvalueRef::bind(&mut __tmp_427))
+                            hard_link_count_213(LvalueRef::bind(&mut __tmp_666))
                         });
-                        &raw mut (*__tmp_424)
+                        &raw mut (*__tmp_663)
                     }
                 }
                     as *mut Stream,)
                 {
-                    (__tmp_423,) => {
-                        (*__tmp_423).put({
+                    (__tmp_662,) => {
+                        (*__tmp_662).put({
                             temporary!(
-                                __tmp_428,
+                                __tmp_667,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_428,
+                                    &raw mut __tmp_667,
                                     c"link".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            is_symlink_140(LvalueRef::bind(&mut __tmp_428))
+                            is_symlink_209(LvalueRef::bind(&mut __tmp_667))
                         });
-                        &raw mut (*__tmp_423)
+                        &raw mut (*__tmp_662)
                     }
                 } as *mut Stream,)
                 {
-                    (__tmp_422,) => {
-                        (*__tmp_422).put({
+                    (__tmp_661,) => {
+                        (*__tmp_661).put({
                             temporary!(
-                                __tmp_429,
+                                __tmp_668,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_429,
+                                    &raw mut __tmp_668,
                                     c"link".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            is_regular_file_139(LvalueRef::bind(&mut __tmp_429))
+                            is_regular_file_208(LvalueRef::bind(&mut __tmp_668))
                         });
-                        &raw mut (*__tmp_422)
+                        &raw mut (*__tmp_661)
                     }
                 } as *mut Stream,)
                 {
-                    (__tmp_421,) => {
-                        (*__tmp_421).put({
+                    (__tmp_660,) => {
+                        (*__tmp_660).put({
                             temporary!(
-                                __tmp_430,
+                                __tmp_669,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_430,
+                                    &raw mut __tmp_669,
                                     c"dangling".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            is_symlink_140(LvalueRef::bind(&mut __tmp_430))
+                            is_symlink_209(LvalueRef::bind(&mut __tmp_669))
                         });
-                        &raw mut (*__tmp_421)
+                        &raw mut (*__tmp_660)
                     }
                 } as *mut Stream,)
                 {
-                    (__tmp_420,) => {
-                        (*__tmp_420).put({
+                    (__tmp_659,) => {
+                        (*__tmp_659).put({
                             temporary!(
-                                __tmp_431,
+                                __tmp_670,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_431,
+                                    &raw mut __tmp_670,
                                     c"dangling".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            exists_133(LvalueRef::bind(&mut __tmp_431))
+                            exists_202(LvalueRef::bind(&mut __tmp_670))
                         });
-                        &raw mut (*__tmp_420)
+                        &raw mut (*__tmp_659)
                     }
                 } as *mut Stream,)
                 {
-                    (__tmp_419,) => {
-                        (*__tmp_419).put({
+                    (__tmp_658,) => {
+                        (*__tmp_658).put({
                             temporary!(
-                                __tmp_432,
+                                __tmp_671,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_432,
+                                    &raw mut __tmp_671,
                                     c"a/b/h".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            is_empty_200(LvalueRef::bind(&mut __tmp_432))
+                            is_empty_269(LvalueRef::bind(&mut __tmp_671))
                         });
-                        &raw mut (*__tmp_419)
+                        &raw mut (*__tmp_658)
                     }
                 } as *mut Stream,)
                 {
-                    (__tmp_418,) => {
-                        (*__tmp_418).put({
+                    (__tmp_657,) => {
+                        (*__tmp_657).put({
                             temporary!(
-                                __tmp_433,
+                                __tmp_672,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_433,
+                                    &raw mut __tmp_672,
                                     c"a/b/c".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            is_empty_200(LvalueRef::bind(&mut __tmp_433))
+                            is_empty_269(LvalueRef::bind(&mut __tmp_672))
                         });
-                        &raw mut (*__tmp_418)
+                        &raw mut (*__tmp_657)
                     }
                 } as *mut Stream,)
                 {
-                    (__tmp_417,) => {
-                        (*__tmp_417).put({
+                    (__tmp_656,) => {
+                        (*__tmp_656).put({
                             temporary!(
-                                __tmp_434,
+                                __tmp_673,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_434,
+                                    &raw mut __tmp_673,
                                     c"a".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            is_empty_200(LvalueRef::bind(&mut __tmp_434))
+                            is_empty_269(LvalueRef::bind(&mut __tmp_673))
                         });
-                        &raw mut (*__tmp_417)
+                        &raw mut (*__tmp_656)
                     }
                 } as *mut Stream,)
                 {
-                    (__tmp_416,) => {
-                        (*__tmp_416).put({
+                    (__tmp_655,) => {
+                        (*__tmp_655).put({
                             temporary!(
-                                __tmp_435,
+                                __tmp_674,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_435,
+                                    &raw mut __tmp_674,
                                     c"/dev/null".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            is_other_138(LvalueRef::bind(&mut __tmp_435))
+                            is_other_207(LvalueRef::bind(&mut __tmp_674))
                         });
-                        &raw mut (*__tmp_416)
+                        &raw mut (*__tmp_655)
                     }
                 } as *mut Stream,
             ) {
-                (__tmp_415,) => {
-                    (*__tmp_415).put({
+                (__tmp_654,) => {
+                    (*__tmp_654).put({
                         temporary!(
-                            __tmp_436,
+                            __tmp_675,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_436,
+                                &raw mut __tmp_675,
                                 c"/dev/null".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        is_character_file_135(LvalueRef::bind(&mut __tmp_436))
+                        is_character_file_204(LvalueRef::bind(&mut __tmp_675))
                     });
                 }
             };
@@ -19208,335 +24391,335 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_441: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_440: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_444: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_443: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_442: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_447: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_446: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_445: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_449: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_450: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_448: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_452: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_453: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_451: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_454: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_455: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_456: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_457: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_680: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_679: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_683: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_682: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_681: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_686: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_685: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_684: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_688: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_689: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_687: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_691: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_692: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_690: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_693: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_694: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_695: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_696: std_filesystem_path = ZeroInitialization::zero_init());
         match (match (match ((({
             let _os: *mut Stream = &mut (*(({
                 let _os: *mut Stream = &mut (*(({
                     let _os: *mut Stream = &mut (*(({
                         let _os: *mut Stream = &mut (*(({
                             let _os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-                            temporary!(__tmp_440, {
+                            temporary!(__tmp_679, {
                                 temporary!(
-                                    __tmp_441,
+                                    __tmp_680,
                                     std_filesystem_path::constructor_7(
-                                        &raw mut __tmp_441,
+                                        &raw mut __tmp_680,
                                         c"link".as_ptr(),
                                         std_filesystem_path_format_auto_format
                                     )
                                 );
-                                read_symlink_164(
-                                    &raw mut __tmp_440,
-                                    LvalueRef::bind(&mut __tmp_441),
+                                read_symlink_233(
+                                    &raw mut __tmp_679,
+                                    LvalueRef::bind(&mut __tmp_680),
                                 )
                             });
-                            operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_440))
+                            operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_679))
                         })
                         .as_ptr()
                             as *mut Stream));
                         temporary!(
-                            __tmp_442,
+                            __tmp_681,
                             std_filesystem_path::lexically_relative(
                                 LvalueRef::bind(
-                                    &(*(temporary!(__tmp_443, {
+                                    &(*(temporary!(__tmp_682, {
                                         temporary!(
-                                            __tmp_444,
+                                            __tmp_683,
                                             std_filesystem_path::constructor_7(
-                                                &raw mut __tmp_444,
+                                                &raw mut __tmp_683,
                                                 c"a/../link".as_ptr(),
                                                 std_filesystem_path_format_auto_format
                                             )
                                         );
-                                        canonical_156(
-                                            &raw mut __tmp_443,
-                                            LvalueRef::bind(&mut __tmp_444),
+                                        canonical_225(
+                                            &raw mut __tmp_682,
+                                            LvalueRef::bind(&mut __tmp_683),
                                         )
                                     })))
                                 ),
-                                &raw mut __tmp_442,
+                                &raw mut __tmp_681,
                                 LvalueRef::bind(&root),
                             )
                         );
-                        operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_442))
+                        operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_681))
                     })
                     .as_ptr() as *mut Stream));
                     temporary!(
-                        __tmp_445,
+                        __tmp_684,
                         std_filesystem_path::lexically_relative(
                             LvalueRef::bind(
-                                &(*(temporary!(__tmp_446, {
+                                &(*(temporary!(__tmp_685, {
                                     temporary!(
-                                        __tmp_447,
+                                        __tmp_686,
                                         std_filesystem_path::constructor_7(
-                                            &raw mut __tmp_447,
+                                            &raw mut __tmp_686,
                                             c"a/zz/../y/q".as_ptr(),
                                             std_filesystem_path_format_auto_format
                                         )
                                     );
-                                    weakly_canonical_158(
-                                        &raw mut __tmp_446,
-                                        LvalueRef::bind(&mut __tmp_447),
+                                    weakly_canonical_227(
+                                        &raw mut __tmp_685,
+                                        LvalueRef::bind(&mut __tmp_686),
                                     )
                                 })))
                             ),
-                            &raw mut __tmp_445,
+                            &raw mut __tmp_684,
                             LvalueRef::bind(&root),
                         )
                     );
-                    operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_445))
+                    operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_684))
                 })
                 .as_ptr() as *mut Stream));
-                temporary!(__tmp_448, {
+                temporary!(__tmp_687, {
                     temporary!(
-                        __tmp_449,
+                        __tmp_688,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_449,
+                            &raw mut __tmp_688,
                             c"a/b".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_450,
+                        __tmp_689,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_450,
+                            &raw mut __tmp_689,
                             c"a/skipme".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    relative_159(
-                        &raw mut __tmp_448,
-                        LvalueRef::bind(&mut __tmp_449),
-                        LvalueRef::bind(&mut __tmp_450),
+                    relative_228(
+                        &raw mut __tmp_687,
+                        LvalueRef::bind(&mut __tmp_688),
+                        LvalueRef::bind(&mut __tmp_689),
                     )
                 });
-                operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_448))
+                operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_687))
             })
             .as_ptr() as *mut Stream));
-            temporary!(__tmp_451, {
+            temporary!(__tmp_690, {
                 temporary!(
-                    __tmp_452,
+                    __tmp_691,
                     std_filesystem_path::constructor_7(
-                        &raw mut __tmp_452,
+                        &raw mut __tmp_691,
                         c"f.txt".as_ptr(),
                         std_filesystem_path_format_auto_format
                     )
                 );
-                temporary!(__tmp_453, current_path_150(&raw mut __tmp_453,));
-                proximate_160(
-                    &raw mut __tmp_451,
-                    LvalueRef::bind(&mut __tmp_452),
-                    LvalueRef::bind(&mut __tmp_453),
+                temporary!(__tmp_692, current_path_219(&raw mut __tmp_692,));
+                proximate_229(
+                    &raw mut __tmp_690,
+                    LvalueRef::bind(&mut __tmp_691),
+                    LvalueRef::bind(&mut __tmp_692),
                 )
             });
-            operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_451))
+            operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_690))
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
         {
-            (__tmp_439,) => {
-                (*__tmp_439).put({
+            (__tmp_678,) => {
+                (*__tmp_678).put({
                     temporary!(
-                        __tmp_454,
+                        __tmp_693,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_454,
+                            &raw mut __tmp_693,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_455,
+                        __tmp_694,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_455,
+                            &raw mut __tmp_694,
                             c"hard".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    equivalent_162(
-                        LvalueRef::bind(&mut __tmp_454),
-                        LvalueRef::bind(&mut __tmp_455),
+                    equivalent_231(
+                        LvalueRef::bind(&mut __tmp_693),
+                        LvalueRef::bind(&mut __tmp_694),
                     )
                 });
-                &raw mut (*__tmp_439)
+                &raw mut (*__tmp_678)
             }
         } as *mut Stream,)
         {
-            (__tmp_438,) => {
-                (*__tmp_438).put({
+            (__tmp_677,) => {
+                (*__tmp_677).put({
                     temporary!(
-                        __tmp_456,
+                        __tmp_695,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_456,
+                            &raw mut __tmp_695,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_457,
+                        __tmp_696,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_457,
+                            &raw mut __tmp_696,
                             c"a/g.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    equivalent_162(
-                        LvalueRef::bind(&mut __tmp_456),
-                        LvalueRef::bind(&mut __tmp_457),
+                    equivalent_231(
+                        LvalueRef::bind(&mut __tmp_695),
+                        LvalueRef::bind(&mut __tmp_696),
                     )
                 });
-                &raw mut (*__tmp_438)
+                &raw mut (*__tmp_677)
             }
         } as *mut Stream,)
         {
-            (__tmp_437,) => {
-                (*__tmp_437).put('\n' as libc::c_char);
+            (__tmp_676,) => {
+                (*__tmp_676).put('\n' as libc::c_char);
             }
         }
     };
     {
-        temporary!(__tmp_463: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_464: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_466: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_465: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_467: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_468: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_469: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_470: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_472: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_471: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_702: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_703: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_705: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_704: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_706: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_707: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_708: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_709: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_711: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_710: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             match (match (match (match ({
-                let mut __tmp_462 = {
+                let mut __tmp_701 = {
                     {
                         temporary!(
-                            __tmp_463,
+                            __tmp_702,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_463,
+                                &raw mut __tmp_702,
                                 c"f.txt".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
                         temporary!(
-                            __tmp_464,
+                            __tmp_703,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_464,
+                                &raw mut __tmp_703,
                                 c"copy".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        copy_file_206(
-                            LvalueRef::bind(&mut __tmp_463),
-                            LvalueRef::bind(&mut __tmp_464),
+                        copy_file_275(
+                            LvalueRef::bind(&mut __tmp_702),
+                            LvalueRef::bind(&mut __tmp_703),
                             std_filesystem_copy_options_none,
                         )
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(__tmp_462);
+                    (*libcc2rs::cout_unsafe()).put(__tmp_701);
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             } as *mut Stream,)
             {
-                (__tmp_461,) => {
-                    (*__tmp_461).put_str(&string_bytes(
-                        &(*temporary!(__tmp_465, {
+                (__tmp_700,) => {
+                    (*__tmp_700).put_str(&string_bytes(
+                        &(*temporary!(__tmp_704, {
                             temporary!(
-                                __tmp_466,
+                                __tmp_705,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_466,
+                                    &raw mut __tmp_705,
                                     c"copy".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            read_212(&raw mut __tmp_465, LvalueRef::bind(&mut __tmp_466))
+                            read_281(&raw mut __tmp_704, LvalueRef::bind(&mut __tmp_705))
                         })),
                     ));
-                    &raw mut (*__tmp_461)
+                    &raw mut (*__tmp_700)
                 }
             } as *mut Stream,)
             {
-                (__tmp_460,) => {
-                    (*__tmp_460).put({
+                (__tmp_699,) => {
+                    (*__tmp_699).put({
                         temporary!(
-                            __tmp_467,
+                            __tmp_706,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_467,
+                                &raw mut __tmp_706,
                                 c"a/g.txt".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
                         temporary!(
-                            __tmp_468,
+                            __tmp_707,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_468,
+                                &raw mut __tmp_707,
                                 c"copy".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        copy_file_206(
-                            LvalueRef::bind(&mut __tmp_467),
-                            LvalueRef::bind(&mut __tmp_468),
+                        copy_file_275(
+                            LvalueRef::bind(&mut __tmp_706),
+                            LvalueRef::bind(&mut __tmp_707),
                             std_filesystem_copy_options_skip_existing,
                         )
                     });
-                    &raw mut (*__tmp_460)
+                    &raw mut (*__tmp_699)
                 }
             } as *mut Stream,)
             {
-                (__tmp_459,) => {
-                    (*__tmp_459).put({
+                (__tmp_698,) => {
+                    (*__tmp_698).put({
                         temporary!(
-                            __tmp_469,
+                            __tmp_708,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_469,
+                                &raw mut __tmp_708,
                                 c"a/g.txt".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
                         temporary!(
-                            __tmp_470,
+                            __tmp_709,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_470,
+                                &raw mut __tmp_709,
                                 c"copy".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        copy_file_206(
-                            LvalueRef::bind(&mut __tmp_469),
-                            LvalueRef::bind(&mut __tmp_470),
+                        copy_file_275(
+                            LvalueRef::bind(&mut __tmp_708),
+                            LvalueRef::bind(&mut __tmp_709),
                             std_filesystem_copy_options_overwrite_existing,
                         )
                     });
-                    &raw mut (*__tmp_459)
+                    &raw mut (*__tmp_698)
                 }
             } as *mut Stream,)
             {
-                (__tmp_458,) => {
-                    (*__tmp_458).put_str(&string_bytes(
-                        &(*temporary!(__tmp_471, {
+                (__tmp_697,) => {
+                    (*__tmp_697).put_str(&string_bytes(
+                        &(*temporary!(__tmp_710, {
                             temporary!(
-                                __tmp_472,
+                                __tmp_711,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_472,
+                                    &raw mut __tmp_711,
                                     c"copy".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            read_212(&raw mut __tmp_471, LvalueRef::bind(&mut __tmp_472))
+                            read_281(&raw mut __tmp_710, LvalueRef::bind(&mut __tmp_711))
                         })),
                     ));
                 }
@@ -19547,216 +24730,216 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_473: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_474: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_712: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_713: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_473,
+                __tmp_712,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_473,
+                    &raw mut __tmp_712,
                     c"a".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             temporary!(
-                __tmp_474,
+                __tmp_713,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_474,
+                    &raw mut __tmp_713,
                     c"a2".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            copy_209(
-                LvalueRef::bind(&mut __tmp_473),
-                LvalueRef::bind(&mut __tmp_474),
+            copy_278(
+                LvalueRef::bind(&mut __tmp_712),
+                LvalueRef::bind(&mut __tmp_713),
                 std_filesystem_copy_options_recursive,
             )
         }
     };
     {
-        temporary!(__tmp_475: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_714: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_475,
+                __tmp_714,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_475,
+                    &raw mut __tmp_714,
                     c"a2".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            list_249(
-                LvalueRef::bind(&mut __tmp_475),
+            list_318(
+                LvalueRef::bind(&mut __tmp_714),
                 std_filesystem_directory_options_none,
             )
         }
     };
     {
-        temporary!(__tmp_476: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_477: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_715: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_716: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_476,
+                __tmp_715,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_476,
+                    &raw mut __tmp_715,
                     c"a".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             temporary!(
-                __tmp_477,
+                __tmp_716,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_477,
+                    &raw mut __tmp_716,
                     c"a3".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            copy_209(
-                LvalueRef::bind(&mut __tmp_476),
-                LvalueRef::bind(&mut __tmp_477),
+            copy_278(
+                LvalueRef::bind(&mut __tmp_715),
+                LvalueRef::bind(&mut __tmp_716),
                 std_filesystem_copy_options_none,
             )
         }
     };
     {
-        temporary!(__tmp_478: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_717: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_478,
+                __tmp_717,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_478,
+                    &raw mut __tmp_717,
                     c"a3".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            list_249(
-                LvalueRef::bind(&mut __tmp_478),
+            list_318(
+                LvalueRef::bind(&mut __tmp_717),
                 std_filesystem_directory_options_none,
             )
         }
     };
     {
-        temporary!(__tmp_479: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_480: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_718: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_719: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_479,
+                __tmp_718,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_479,
+                    &raw mut __tmp_718,
                     c"f.txt".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             temporary!(
-                __tmp_480,
+                __tmp_719,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_480,
+                    &raw mut __tmp_719,
                     c"a3".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            copy_209(
-                LvalueRef::bind(&mut __tmp_479),
-                LvalueRef::bind(&mut __tmp_480),
+            copy_278(
+                LvalueRef::bind(&mut __tmp_718),
+                LvalueRef::bind(&mut __tmp_719),
                 std_filesystem_copy_options_none,
             )
         }
     };
     {
-        temporary!(__tmp_481: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_482: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_720: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_721: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_481,
+                __tmp_720,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_481,
+                    &raw mut __tmp_720,
                     c"link".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             temporary!(
-                __tmp_482,
+                __tmp_721,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_482,
+                    &raw mut __tmp_721,
                     c"link2".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            copy_209(
-                LvalueRef::bind(&mut __tmp_481),
-                LvalueRef::bind(&mut __tmp_482),
+            copy_278(
+                LvalueRef::bind(&mut __tmp_720),
+                LvalueRef::bind(&mut __tmp_721),
                 std_filesystem_copy_options_copy_symlinks,
             )
         }
     };
     {
-        temporary!(__tmp_486: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_485: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_488: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_487: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_725: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_724: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_727: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_726: Vec<libc::c_char> = ZeroInitialization::zero_init());
         match (match ((({
             let _os: *mut Stream = &mut (*libcc2rs::cout_unsafe());
-            temporary!(__tmp_485, {
+            temporary!(__tmp_724, {
                 temporary!(
-                    __tmp_486,
+                    __tmp_725,
                     std_filesystem_path::constructor_7(
-                        &raw mut __tmp_486,
+                        &raw mut __tmp_725,
                         c"link2".as_ptr(),
                         std_filesystem_path_format_auto_format
                     )
                 );
-                read_symlink_164(&raw mut __tmp_485, LvalueRef::bind(&mut __tmp_486))
+                read_symlink_233(&raw mut __tmp_724, LvalueRef::bind(&mut __tmp_725))
             });
-            operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_485))
+            operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(&mut __tmp_724))
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
         {
-            (__tmp_484,) => {
-                (*__tmp_484).put_str(&string_bytes(
-                    &(*temporary!(__tmp_487, {
+            (__tmp_723,) => {
+                (*__tmp_723).put_str(&string_bytes(
+                    &(*temporary!(__tmp_726, {
                         temporary!(
-                            __tmp_488,
+                            __tmp_727,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_488,
+                                &raw mut __tmp_727,
                                 c"a3/f.txt".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        read_212(&raw mut __tmp_487, LvalueRef::bind(&mut __tmp_488))
+                        read_281(&raw mut __tmp_726, LvalueRef::bind(&mut __tmp_727))
                     })),
                 ));
-                &raw mut (*__tmp_484)
+                &raw mut (*__tmp_723)
             }
         } as *mut Stream,)
         {
-            (__tmp_483,) => {
-                (*__tmp_483).put('\n' as libc::c_char);
+            (__tmp_722,) => {
+                (*__tmp_722).put('\n' as libc::c_char);
             }
         }
     };
     {
-        temporary!(__tmp_489: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_490: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_728: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_729: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_489,
+                __tmp_728,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_489,
+                    &raw mut __tmp_728,
                     c"a".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             temporary!(
-                __tmp_490,
+                __tmp_729,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_490,
+                    &raw mut __tmp_729,
                     c"a4".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            copy_209(
-                LvalueRef::bind(&mut __tmp_489),
-                LvalueRef::bind(&mut __tmp_490),
-                operator_bitor_113(
+            copy_278(
+                LvalueRef::bind(&mut __tmp_728),
+                LvalueRef::bind(&mut __tmp_729),
+                operator_bitor_182(
                     std_filesystem_copy_options_recursive,
                     std_filesystem_copy_options_directories_only,
                 ),
@@ -19764,99 +24947,99 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_491: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_730: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_491,
+                __tmp_730,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_491,
+                    &raw mut __tmp_730,
                     c"a4".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            list_249(
-                LvalueRef::bind(&mut __tmp_491),
+            list_318(
+                LvalueRef::bind(&mut __tmp_730),
                 std_filesystem_directory_options_none,
             )
         }
     };
     {
-        temporary!(__tmp_492: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_493: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_731: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_732: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_492,
+                __tmp_731,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_492,
+                    &raw mut __tmp_731,
                     c"copy".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             temporary!(
-                __tmp_493,
+                __tmp_732,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_493,
+                    &raw mut __tmp_732,
                     c"moved".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            rename_181(
-                LvalueRef::bind(&mut __tmp_492),
-                LvalueRef::bind(&mut __tmp_493),
+            rename_250(
+                LvalueRef::bind(&mut __tmp_731),
+                LvalueRef::bind(&mut __tmp_732),
             )
         }
     };
     {
-        temporary!(__tmp_494: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_733: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_494,
+                __tmp_733,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_494,
+                    &raw mut __tmp_733,
                     c"moved".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            resize_file_183(LvalueRef::bind(&mut __tmp_494), 2_u64)
+            resize_file_252(LvalueRef::bind(&mut __tmp_733), 2_u64)
         }
     };
     {
-        temporary!(__tmp_497: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_499: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_498: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_736: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_738: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_737: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
             match ({
-                let mut __tmp_496 = {
+                let mut __tmp_735 = {
                     {
                         temporary!(
-                            __tmp_497,
+                            __tmp_736,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_497,
+                                &raw mut __tmp_736,
                                 c"copy".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        exists_133(LvalueRef::bind(&mut __tmp_497))
+                        exists_202(LvalueRef::bind(&mut __tmp_736))
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(__tmp_496);
+                    (*libcc2rs::cout_unsafe()).put(__tmp_735);
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             } as *mut Stream,)
             {
-                (__tmp_495,) => {
-                    (*__tmp_495).put_str(&string_bytes(
-                        &(*temporary!(__tmp_498, {
+                (__tmp_734,) => {
+                    (*__tmp_734).put_str(&string_bytes(
+                        &(*temporary!(__tmp_737, {
                             temporary!(
-                                __tmp_499,
+                                __tmp_738,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_499,
+                                    &raw mut __tmp_738,
                                     c"moved".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            read_212(&raw mut __tmp_498, LvalueRef::bind(&mut __tmp_499))
+                            read_281(&raw mut __tmp_737, LvalueRef::bind(&mut __tmp_738))
                         })),
                     ));
                 }
@@ -19867,19 +25050,19 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_500: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_739: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_500,
+                __tmp_739,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_500,
+                    &raw mut __tmp_739,
                     c"moved".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            permissions_185(
-                LvalueRef::bind(&mut __tmp_500),
-                operator_bitor_107(
+            permissions_254(
+                LvalueRef::bind(&mut __tmp_739),
+                operator_bitor_176(
                     std_filesystem_perms_owner_read,
                     std_filesystem_perms_owner_write,
                 ),
@@ -19888,26 +25071,26 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_503: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_502: std_filesystem_file_status = ZeroInitialization::zero_init());
+        temporary!(__tmp_742: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_741: std_filesystem_file_status = ZeroInitialization::zero_init());
         match ({
             (*libcc2rs::cout_unsafe()).with_flags(Stream::OCT, Stream::BASEFIELD);
             &raw mut (*libcc2rs::cout_unsafe())
         } as *mut Stream,)
         {
-            (__tmp_501,) => {
-                (*__tmp_501).put(std_filesystem_file_status::permissions_4(LvalueRef::bind(
+            (__tmp_740,) => {
+                (*__tmp_740).put(std_filesystem_file_status::permissions_4(LvalueRef::bind(
                     &(*(temporary!(
-                        __tmp_502 = {
+                        __tmp_741 = {
                             temporary!(
-                                __tmp_503,
+                                __tmp_742,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_503,
+                                    &raw mut __tmp_742,
                                     c"moved".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            status_130(LvalueRef::bind(&mut __tmp_503))
+                            status_199(LvalueRef::bind(&mut __tmp_742))
                         }
                     ))),
                 )) as i32);
@@ -19915,44 +25098,44 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_504: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_743: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_504,
+                __tmp_743,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_504,
+                    &raw mut __tmp_743,
                     c"moved".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            permissions_185(
-                LvalueRef::bind(&mut __tmp_504),
+            permissions_254(
+                LvalueRef::bind(&mut __tmp_743),
                 std_filesystem_perms_group_all,
                 std_filesystem_perm_options_add,
             )
         }
     };
     {
-        temporary!(__tmp_507: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_506: std_filesystem_file_status = ZeroInitialization::zero_init());
+        temporary!(__tmp_746: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_745: std_filesystem_file_status = ZeroInitialization::zero_init());
         match ({
             (*libcc2rs::cout_unsafe()).put(' ' as libc::c_char);
             &raw mut (*libcc2rs::cout_unsafe())
         } as *mut Stream,)
         {
-            (__tmp_505,) => {
-                (*__tmp_505).put(std_filesystem_file_status::permissions_4(LvalueRef::bind(
+            (__tmp_744,) => {
+                (*__tmp_744).put(std_filesystem_file_status::permissions_4(LvalueRef::bind(
                     &(*(temporary!(
-                        __tmp_506 = {
+                        __tmp_745 = {
                             temporary!(
-                                __tmp_507,
+                                __tmp_746,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_507,
+                                    &raw mut __tmp_746,
                                     c"moved".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
                             );
-                            status_130(LvalueRef::bind(&mut __tmp_507))
+                            status_199(LvalueRef::bind(&mut __tmp_746))
                         }
                     ))),
                 )) as i32);
@@ -19960,26 +25143,26 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_508: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_747: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_508,
+                __tmp_747,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_508,
+                    &raw mut __tmp_747,
                     c"moved".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            permissions_185(
-                LvalueRef::bind(&mut __tmp_508),
+            permissions_254(
+                LvalueRef::bind(&mut __tmp_747),
                 std_filesystem_perms_owner_write,
                 std_filesystem_perm_options_remove,
             )
         }
     };
     {
-        temporary!(__tmp_511: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_510: std_filesystem_file_status = ZeroInitialization::zero_init());
+        temporary!(__tmp_750: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_749: std_filesystem_file_status = ZeroInitialization::zero_init());
         {
             {
                 match ({
@@ -19987,20 +25170,20 @@ unsafe fn main_0() -> i32 {
                     &raw mut (*libcc2rs::cout_unsafe())
                 } as *mut Stream,)
                 {
-                    (__tmp_509,) => {
-                        (*__tmp_509).put(
+                    (__tmp_748,) => {
+                        (*__tmp_748).put(
                             std_filesystem_file_status::permissions_4(LvalueRef::bind(
                                 &(*(temporary!(
-                                    __tmp_510 = {
+                                    __tmp_749 = {
                                         temporary!(
-                                            __tmp_511,
+                                            __tmp_750,
                                             std_filesystem_path::constructor_7(
-                                                &raw mut __tmp_511,
+                                                &raw mut __tmp_750,
                                                 c"moved".as_ptr(),
                                                 std_filesystem_path_format_auto_format
                                             )
                                         );
-                                        status_130(LvalueRef::bind(&mut __tmp_511))
+                                        status_199(LvalueRef::bind(&mut __tmp_750))
                                     }
                                 ))),
                             )) as i32,
@@ -20016,138 +25199,138 @@ unsafe fn main_0() -> i32 {
             }
         }
     };
-    let mut t : std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = { temporary!(__tmp_512: std_filesystem_path = ZeroInitialization::zero_init());  { temporary!(__tmp_512, std_filesystem_path::constructor_7(&raw mut __tmp_512, c"moved" .as_ptr() , std_filesystem_path_format_auto_format ) ); last_write_time_146 ( LvalueRef ::bind ( & mut __tmp_512 ) , ) }   } ;
+    let mut t : std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = { temporary!(__tmp_751: std_filesystem_path = ZeroInitialization::zero_init());  { temporary!(__tmp_751, std_filesystem_path::constructor_7(&raw mut __tmp_751, c"moved" .as_ptr() , std_filesystem_path_format_auto_format ) ); last_write_time_215 ( LvalueRef ::bind ( & mut __tmp_751 ) , ) }   } ;
     {
-        temporary!(__tmp_513: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_515: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_514: std_chrono_duration_long__std_ratio_3600__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_752: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_754: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_753: std_chrono_duration_long__std_ratio_3600__1__ = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_513,
+                __tmp_752,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_513,
+                    &raw mut __tmp_752,
                     c"moved".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            last_write_time_148(LvalueRef::bind(&mut __tmp_513), {
+            last_write_time_217(LvalueRef::bind(&mut __tmp_752), {
                 let _t: *const std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = & t ;
                 temporary!(
-                    __tmp_514,
+                    __tmp_753,
                     std_chrono_duration_long__std_ratio_3600__1__::constructor_3_2(
-                        &raw mut __tmp_514,
-                        LvalueRef::bind(temporary!(__tmp_515 = 1))
+                        &raw mut __tmp_753,
+                        LvalueRef::bind(temporary!(__tmp_754 = 1))
                     )
                 );
-                operator_sub_31(LvalueRef::bind(_t), LvalueRef::bind(&mut __tmp_514))
+                operator_sub_53(LvalueRef::bind(_t), LvalueRef::bind(&mut __tmp_753))
             })
         }
     };
     {
-        temporary!(__tmp_521: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_520: std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = ZeroInitialization::zero_init());
-        temporary!(__tmp_519: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_523: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_522: std_chrono_duration_long__std_ratio_3600__1__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_525: std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = ZeroInitialization::zero_init());
-        temporary!(__tmp_524: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_527: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_526: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());
-        temporary!(__tmp_528: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_529: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_760: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_759: std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = ZeroInitialization::zero_init());
+        temporary!(__tmp_758: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_762: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_761: std_chrono_duration_long__std_ratio_3600__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_764: std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___ = ZeroInitialization::zero_init());
+        temporary!(__tmp_763: std_chrono_duration_long__std_ratio_1__1000000000__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_766: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_765: std_chrono_duration_long__std_ratio_60__1__ = ZeroInitialization::zero_init());
+        temporary!(__tmp_767: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_768: std_filesystem_path = ZeroInitialization::zero_init());
         {
             match (match ({
-                let mut __tmp_518 = {
+                let mut __tmp_757 = {
                     {
                         temporary!(
-                            __tmp_519 = {
+                            __tmp_758 = {
                                 let _a: *const std_chrono_time_point_std_filesystem___file_clock__std_chrono_duration_long__std_ratio_1__1000000000___  = & t ;
                                 temporary!(
-                                    __tmp_520 = {
+                                    __tmp_759 = {
                                         temporary!(
-                                            __tmp_521,
+                                            __tmp_760,
                                             std_filesystem_path::constructor_7(
-                                                &raw mut __tmp_521,
+                                                &raw mut __tmp_760,
                                                 c"moved".as_ptr(),
                                                 std_filesystem_path_format_auto_format
                                             )
                                         );
-                                        last_write_time_146(LvalueRef::bind(&mut __tmp_521))
+                                        last_write_time_215(LvalueRef::bind(&mut __tmp_760))
                                     }
                                 );
-                                operator_sub_32(
+                                operator_sub_55(
                                     LvalueRef::bind(_a),
-                                    LvalueRef::bind(&mut __tmp_520),
+                                    LvalueRef::bind(&mut __tmp_759),
                                 )
                             }
                         );
                         temporary!(
-                            __tmp_522,
+                            __tmp_761,
                             std_chrono_duration_long__std_ratio_3600__1__::constructor_3_2(
-                                &raw mut __tmp_522,
-                                LvalueRef::bind(temporary!(__tmp_523 = 1))
+                                &raw mut __tmp_761,
+                                LvalueRef::bind(temporary!(__tmp_762 = 1))
                             )
                         );
-                        operator_eq_29(
-                            LvalueRef::bind(&mut __tmp_519),
-                            LvalueRef::bind(&mut __tmp_522),
+                        operator_eq_42(
+                            LvalueRef::bind(&mut __tmp_758),
+                            LvalueRef::bind(&mut __tmp_761),
                         )
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(__tmp_518);
+                    (*libcc2rs::cout_unsafe()).put(__tmp_757);
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             } as *mut Stream,)
             {
-                (__tmp_517,) => {
-                    (*__tmp_517).put(libcc2rs::is_lt({
+                (__tmp_756,) => {
+                    (*__tmp_756).put(libcc2rs::is_lt({
                         temporary!(
-                            __tmp_524 = {
-                                temporary!(__tmp_525 = std_filesystem___file_clock::now());
-                                operator_sub_32(
-                                    LvalueRef::bind(&mut __tmp_525),
+                            __tmp_763 = {
+                                temporary!(__tmp_764 = std_filesystem___file_clock::now());
+                                operator_sub_55(
+                                    LvalueRef::bind(&mut __tmp_764),
                                     LvalueRef::bind(&t),
                                 )
                             }
                         );
                         temporary!(
-                            __tmp_526,
+                            __tmp_765,
                             std_chrono_duration_long__std_ratio_60__1__::constructor_3_2(
-                                &raw mut __tmp_526,
-                                LvalueRef::bind(temporary!(__tmp_527 = 5))
+                                &raw mut __tmp_765,
+                                LvalueRef::bind(temporary!(__tmp_766 = 5))
                             )
                         );
-                        operator_cmp_30(
-                            LvalueRef::bind(&mut __tmp_524),
-                            LvalueRef::bind(&mut __tmp_526),
+                        operator_cmp_45(
+                            LvalueRef::bind(&mut __tmp_763),
+                            LvalueRef::bind(&mut __tmp_765),
                         )
                     }));
-                    &raw mut (*__tmp_517)
+                    &raw mut (*__tmp_756)
                 }
             } as *mut Stream,)
             {
-                (__tmp_516,) => {
-                    (*__tmp_516).put({
+                (__tmp_755,) => {
+                    (*__tmp_755).put({
                         temporary!(
-                            __tmp_528,
+                            __tmp_767,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_528,
+                                &raw mut __tmp_767,
                                 c"moved".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
                         temporary!(
-                            __tmp_529,
+                            __tmp_768,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_529,
+                                &raw mut __tmp_768,
                                 c"f.txt".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        copy_file_206(
-                            LvalueRef::bind(&mut __tmp_528),
-                            LvalueRef::bind(&mut __tmp_529),
+                        copy_file_275(
+                            LvalueRef::bind(&mut __tmp_767),
+                            LvalueRef::bind(&mut __tmp_768),
                             std_filesystem_copy_options_update_existing,
                         )
                     });
@@ -20160,153 +25343,153 @@ unsafe fn main_0() -> i32 {
     };
     let mut ec: std_error_code = <std_error_code>::default();
     {
-        temporary!(__tmp_540: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_541: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_542: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_543: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_544: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_545: std_error_condition = ZeroInitialization::zero_init());
-        temporary!(__tmp_547: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_546: std_filesystem_file_status = ZeroInitialization::zero_init());
+        temporary!(__tmp_779: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_780: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_781: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_782: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_783: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_784: std_error_condition = ZeroInitialization::zero_init());
+        temporary!(__tmp_786: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_785: std_filesystem_file_status = ZeroInitialization::zero_init());
         {
             match (match (match (match (match (match (match (match (match ({
-                let mut __tmp_539 = {
+                let mut __tmp_778 = {
                     {
                         temporary!(
-                            __tmp_540,
+                            __tmp_779,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_540,
+                                &raw mut __tmp_779,
                                 c"none".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        file_size_141(LvalueRef::bind(&mut __tmp_540), LvalueRef::bind(&mut ec))
+                        file_size_210(LvalueRef::bind(&mut __tmp_779), LvalueRef::bind(&mut ec))
                     }
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(__tmp_539);
+                    (*libcc2rs::cout_unsafe()).put(__tmp_778);
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             }
                 as *mut Stream,)
             {
-                (__tmp_538,) => {
-                    (*__tmp_538).put(std_error_code::value(LvalueRef::bind(&raw const ec)));
-                    &raw mut (*__tmp_538)
+                (__tmp_777,) => {
+                    (*__tmp_777).put(std_error_code::value(LvalueRef::bind(&raw const ec)));
+                    &raw mut (*__tmp_777)
                 }
             } as *mut Stream,)
             {
-                (__tmp_537,) => {
-                    (*__tmp_537).put_str(&string_bytes(
+                (__tmp_776,) => {
+                    (*__tmp_776).put_str(&string_bytes(
                         &(*temporary!(
-                            __tmp_541,
+                            __tmp_780,
                             std_error_code::message(
                                 LvalueRef::bind(&raw const ec),
-                                &raw mut __tmp_541,
+                                &raw mut __tmp_780,
                             )
                         )),
                     ));
-                    &raw mut (*__tmp_537)
+                    &raw mut (*__tmp_776)
                 }
             } as *mut Stream,)
             {
-                (__tmp_536,) => {
-                    (*__tmp_536).put({
+                (__tmp_775,) => {
+                    (*__tmp_775).put({
                         temporary!(
-                            __tmp_542,
+                            __tmp_781,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_542,
+                                &raw mut __tmp_781,
                                 c"none".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        exists_134(LvalueRef::bind(&mut __tmp_542), LvalueRef::bind(&mut ec))
+                        exists_203(LvalueRef::bind(&mut __tmp_781), LvalueRef::bind(&mut ec))
                     });
-                    &raw mut (*__tmp_536)
+                    &raw mut (*__tmp_775)
                 }
             } as *mut Stream,)
             {
-                (__tmp_535,) => {
-                    (*__tmp_535).put(std_error_code::value(LvalueRef::bind(&raw const ec)));
-                    &raw mut (*__tmp_535)
+                (__tmp_774,) => {
+                    (*__tmp_774).put(std_error_code::value(LvalueRef::bind(&raw const ec)));
+                    &raw mut (*__tmp_774)
                 }
             } as *mut Stream,)
             {
-                (__tmp_534,) => {
-                    (*__tmp_534).put({
+                (__tmp_773,) => {
+                    (*__tmp_773).put({
                         temporary!(
-                            __tmp_543,
+                            __tmp_782,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_543,
+                                &raw mut __tmp_782,
                                 c"none".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        remove_178(LvalueRef::bind(&mut __tmp_543), LvalueRef::bind(&mut ec))
+                        remove_247(LvalueRef::bind(&mut __tmp_782), LvalueRef::bind(&mut ec))
                     });
-                    &raw mut (*__tmp_534)
+                    &raw mut (*__tmp_773)
                 }
             } as *mut Stream,)
             {
-                (__tmp_533,) => {
-                    (*__tmp_533).put({
+                (__tmp_772,) => {
+                    (*__tmp_772).put({
                         temporary!(
-                            __tmp_544,
+                            __tmp_783,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_544,
+                                &raw mut __tmp_783,
                                 c"moved".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        remove_179(LvalueRef::bind(&mut __tmp_544))
+                        remove_248(LvalueRef::bind(&mut __tmp_783))
                     });
-                    &raw mut (*__tmp_533)
+                    &raw mut (*__tmp_772)
                 }
             } as *mut Stream,)
             {
-                (__tmp_532,) => {
-                    (*__tmp_532).put({
+                (__tmp_771,) => {
+                    (*__tmp_771).put({
                         let _a: *const std_error_code = &ec;
                         temporary!(
-                            __tmp_545,
+                            __tmp_784,
                             std_error_condition::constructor_3_1(
-                                &raw mut __tmp_545,
+                                &raw mut __tmp_784,
                                 std_errc_no_such_file_or_directory
                             )
                         );
-                        operator_eq_81(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_545))
+                        operator_eq_107(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_784))
                     });
-                    &raw mut (*__tmp_532)
+                    &raw mut (*__tmp_771)
                 }
             } as *mut Stream,)
             {
-                (__tmp_531,) => {
-                    (*__tmp_531).put(
+                (__tmp_770,) => {
+                    (*__tmp_770).put(
                         (std_filesystem_file_status::type_3(LvalueRef::bind(
                             &(*(temporary!(
-                                __tmp_546 = {
+                                __tmp_785 = {
                                     temporary!(
-                                        __tmp_547,
+                                        __tmp_786,
                                         std_filesystem_path::constructor_7(
-                                            &raw mut __tmp_547,
+                                            &raw mut __tmp_786,
                                             c"none".as_ptr(),
                                             std_filesystem_path_format_auto_format
                                         )
                                     );
-                                    status_129(
-                                        LvalueRef::bind(&mut __tmp_547),
+                                    status_198(
+                                        LvalueRef::bind(&mut __tmp_786),
                                         LvalueRef::bind(&mut ec),
                                     )
                                 }
                             ))),
                         ))) == (std_filesystem_file_type_not_found),
                     );
-                    &raw mut (*__tmp_531)
+                    &raw mut (*__tmp_770)
                 }
             } as *mut Stream,)
             {
-                (__tmp_530,) => {
-                    (*__tmp_530).put(std_error_code::value(LvalueRef::bind(&raw const ec)));
+                (__tmp_769,) => {
+                    (*__tmp_769).put(std_error_code::value(LvalueRef::bind(&raw const ec)));
                 }
             };
             {
@@ -20314,511 +25497,511 @@ unsafe fn main_0() -> i32 {
             }
         }
     };
-    attempt_214(
+    attempt_283(
         c"size".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_548: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_787: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_548,
+                        __tmp_787,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_548,
+                            &raw mut __tmp_787,
                             c"none".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    file_size_142(LvalueRef::bind(&mut __tmp_548))
+                    file_size_211(LvalueRef::bind(&mut __tmp_787))
                 }
             };
         }),
     );
-    attempt_215(
+    attempt_284(
         c"sizedir".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_549: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_788: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_549,
+                        __tmp_788,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_549,
+                            &raw mut __tmp_788,
                             c"a".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    file_size_142(LvalueRef::bind(&mut __tmp_549))
+                    file_size_211(LvalueRef::bind(&mut __tmp_788))
                 }
             };
         }),
     );
-    attempt_216(
+    attempt_285(
         c"copy".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_550: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_551: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_789: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_790: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_550,
+                        __tmp_789,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_550,
+                            &raw mut __tmp_789,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_551,
+                        __tmp_790,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_551,
+                            &raw mut __tmp_790,
                             c"hard".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    copy_file_206(
-                        LvalueRef::bind(&mut __tmp_550),
-                        LvalueRef::bind(&mut __tmp_551),
+                    copy_file_275(
+                        LvalueRef::bind(&mut __tmp_789),
+                        LvalueRef::bind(&mut __tmp_790),
                         std_filesystem_copy_options_none,
                     )
                 }
             };
         }),
     );
-    attempt_217(
+    attempt_286(
         c"copy2".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_552: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_553: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_791: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_792: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_552,
+                        __tmp_791,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_552,
+                            &raw mut __tmp_791,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_553,
+                        __tmp_792,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_553,
+                            &raw mut __tmp_792,
                             c"a/g.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    copy_file_206(
-                        LvalueRef::bind(&mut __tmp_552),
-                        LvalueRef::bind(&mut __tmp_553),
+                    copy_file_275(
+                        LvalueRef::bind(&mut __tmp_791),
+                        LvalueRef::bind(&mut __tmp_792),
                         std_filesystem_copy_options_none,
                     )
                 }
             };
         }),
     );
-    attempt_218(
+    attempt_287(
         c"copy3".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_554: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_555: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_793: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_794: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_554,
+                        __tmp_793,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_554,
+                            &raw mut __tmp_793,
                             c"none".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_555,
+                        __tmp_794,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_555,
+                            &raw mut __tmp_794,
                             c"x".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    copy_file_206(
-                        LvalueRef::bind(&mut __tmp_554),
-                        LvalueRef::bind(&mut __tmp_555),
+                    copy_file_275(
+                        LvalueRef::bind(&mut __tmp_793),
+                        LvalueRef::bind(&mut __tmp_794),
                         std_filesystem_copy_options_none,
                     )
                 }
             };
         }),
     );
-    attempt_219(
+    attempt_288(
         c"copy4".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_556: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_557: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_795: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_796: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_556,
+                        __tmp_795,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_556,
+                            &raw mut __tmp_795,
                             c"a".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_557,
+                        __tmp_796,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_557,
+                            &raw mut __tmp_796,
                             c"x".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    copy_file_206(
-                        LvalueRef::bind(&mut __tmp_556),
-                        LvalueRef::bind(&mut __tmp_557),
+                    copy_file_275(
+                        LvalueRef::bind(&mut __tmp_795),
+                        LvalueRef::bind(&mut __tmp_796),
                         std_filesystem_copy_options_none,
                     )
                 }
             };
         }),
     );
-    attempt_220(
+    attempt_289(
         c"copydir".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_558: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_559: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_797: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_798: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_558,
+                        __tmp_797,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_558,
+                            &raw mut __tmp_797,
                             c"a".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_559,
+                        __tmp_798,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_559,
+                            &raw mut __tmp_798,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    copy_209(
-                        LvalueRef::bind(&mut __tmp_558),
-                        LvalueRef::bind(&mut __tmp_559),
+                    copy_278(
+                        LvalueRef::bind(&mut __tmp_797),
+                        LvalueRef::bind(&mut __tmp_798),
                         std_filesystem_copy_options_none,
                     )
                 }
             };
         }),
     );
-    attempt_221(
+    attempt_290(
         c"copysame".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_560: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_561: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_799: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_800: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_560,
+                        __tmp_799,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_560,
+                            &raw mut __tmp_799,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_561,
+                        __tmp_800,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_561,
+                            &raw mut __tmp_800,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    copy_209(
-                        LvalueRef::bind(&mut __tmp_560),
-                        LvalueRef::bind(&mut __tmp_561),
+                    copy_278(
+                        LvalueRef::bind(&mut __tmp_799),
+                        LvalueRef::bind(&mut __tmp_800),
                         std_filesystem_copy_options_none,
                     )
                 }
             };
         }),
     );
-    attempt_222(
+    attempt_291(
         c"copynone".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_562: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_563: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_801: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_802: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_562,
+                        __tmp_801,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_562,
+                            &raw mut __tmp_801,
                             c"none".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_563,
+                        __tmp_802,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_563,
+                            &raw mut __tmp_802,
                             c"x".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    copy_209(
-                        LvalueRef::bind(&mut __tmp_562),
-                        LvalueRef::bind(&mut __tmp_563),
+                    copy_278(
+                        LvalueRef::bind(&mut __tmp_801),
+                        LvalueRef::bind(&mut __tmp_802),
                         std_filesystem_copy_options_none,
                     )
                 }
             };
         }),
     );
-    attempt_223(
+    attempt_292(
         c"copylink".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_564: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_565: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_803: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_804: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_564,
+                        __tmp_803,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_564,
+                            &raw mut __tmp_803,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_565,
+                        __tmp_804,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_565,
+                            &raw mut __tmp_804,
                             c"sl".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    copy_209(
-                        LvalueRef::bind(&mut __tmp_564),
-                        LvalueRef::bind(&mut __tmp_565),
+                    copy_278(
+                        LvalueRef::bind(&mut __tmp_803),
+                        LvalueRef::bind(&mut __tmp_804),
                         std_filesystem_copy_options_create_symlinks,
                     )
                 }
             };
         }),
     );
-    attempt_224(
+    attempt_293(
         c"copyhard".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_566: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_567: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_805: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_806: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_566,
+                        __tmp_805,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_566,
+                            &raw mut __tmp_805,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_567,
+                        __tmp_806,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_567,
+                            &raw mut __tmp_806,
                             c"hl".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    copy_209(
-                        LvalueRef::bind(&mut __tmp_566),
-                        LvalueRef::bind(&mut __tmp_567),
+                    copy_278(
+                        LvalueRef::bind(&mut __tmp_805),
+                        LvalueRef::bind(&mut __tmp_806),
                         std_filesystem_copy_options_create_hard_links,
                     )
                 }
             };
         }),
     );
-    attempt_225(
+    attempt_294(
         c"rename".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_568: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_569: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_807: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_808: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_568,
+                        __tmp_807,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_568,
+                            &raw mut __tmp_807,
                             c"none".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_569,
+                        __tmp_808,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_569,
+                            &raw mut __tmp_808,
                             c"x".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    rename_181(
-                        LvalueRef::bind(&mut __tmp_568),
-                        LvalueRef::bind(&mut __tmp_569),
+                    rename_250(
+                        LvalueRef::bind(&mut __tmp_807),
+                        LvalueRef::bind(&mut __tmp_808),
                     )
                 }
             };
         }),
     );
-    attempt_226(
+    attempt_295(
         c"rm".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_570: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_809: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_570,
+                        __tmp_809,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_570,
+                            &raw mut __tmp_809,
                             c"a".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    remove_179(LvalueRef::bind(&mut __tmp_570))
+                    remove_248(LvalueRef::bind(&mut __tmp_809))
                 }
             };
         }),
     );
-    attempt_227(
+    attempt_296(
         c"mkdir".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_571: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_810: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_571,
+                        __tmp_810,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_571,
+                            &raw mut __tmp_810,
                             c"no/such".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    create_directory_174(LvalueRef::bind(&mut __tmp_571))
+                    create_directory_243(LvalueRef::bind(&mut __tmp_810))
                 }
             };
         }),
     );
-    attempt_228(
+    attempt_297(
         c"mkdir2".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_572: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_811: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_572,
+                        __tmp_811,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_572,
+                            &raw mut __tmp_811,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    create_directory_174(LvalueRef::bind(&mut __tmp_572))
+                    create_directory_243(LvalueRef::bind(&mut __tmp_811))
                 }
             };
         }),
     );
-    attempt_229(
+    attempt_298(
         c"mkdirs".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_573: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_812: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_573,
+                        __tmp_812,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_573,
+                            &raw mut __tmp_812,
                             c"f.txt/x".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    create_directories_177(LvalueRef::bind(&mut __tmp_573))
+                    create_directories_246(LvalueRef::bind(&mut __tmp_812))
                 }
             };
         }),
     );
-    attempt_230(
+    attempt_299(
         c"mkdirs2".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_574: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_813: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_574,
+                        __tmp_813,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_574,
+                            &raw mut __tmp_813,
                             c"".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    create_directories_177(LvalueRef::bind(&mut __tmp_574))
+                    create_directories_246(LvalueRef::bind(&mut __tmp_813))
                 }
             };
         }),
     );
-    attempt_231(
+    attempt_300(
         c"mkdirs3".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_575: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_814: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_575,
+                        __tmp_814,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_575,
+                            &raw mut __tmp_814,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    create_directories_177(LvalueRef::bind(&mut __tmp_575))
+                    create_directories_246(LvalueRef::bind(&mut __tmp_814))
                 }
             };
         }),
     );
-    attempt_232(
+    attempt_301(
         c"mkdirs4".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_576: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_815: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_576,
+                        __tmp_815,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_576,
+                            &raw mut __tmp_815,
                             c"n1/../n2/./n3/".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    create_directories_177(LvalueRef::bind(&mut __tmp_576))
+                    create_directories_246(LvalueRef::bind(&mut __tmp_815))
                 }
             };
         }),
     );
-    attempt_233(
+    attempt_302(
         c"iter".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_577: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
+                temporary!(__tmp_816: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
                 let __range2: *mut std_filesystem_directory_iterator = {
-                    temporary!(__tmp_578: std_filesystem_path = ZeroInitialization::zero_init());
+                    temporary!(__tmp_817: std_filesystem_path = ZeroInitialization::zero_init());
                     temporary!(
-                        __tmp_577,
+                        __tmp_816,
                         std_filesystem_directory_iterator::constructor_2(
-                            &raw mut __tmp_577,
+                            &raw mut __tmp_816,
                             LvalueRef::bind(temporary!(
-                                __tmp_578,
+                                __tmp_817,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_578,
+                                    &raw mut __tmp_817,
                                     c"none".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
@@ -20827,34 +26010,34 @@ unsafe fn main_0() -> i32 {
                     )
                 };
                 object!(__begin2, std_filesystem_directory_iterator, |__begin2| {
-                    temporary!(__tmp_579: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
+                    temporary!(__tmp_818: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
                     {
                         temporary!(
-                            __tmp_579,
+                            __tmp_818,
                             std_filesystem_directory_iterator::constructor_7(
-                                &raw mut __tmp_579,
+                                &raw mut __tmp_818,
                                 LvalueRef::bind(__range2)
                             )
                         );
-                        begin_194(__begin2, ParameterObject::bind(&mut __tmp_579))
+                        begin_263(__begin2, ParameterObject::bind(&mut __tmp_818))
                     }
                 });
                 object!(__end2, std_filesystem_directory_iterator, |__end2| {
-                    temporary!(__tmp_580: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
+                    temporary!(__tmp_819: std_filesystem_directory_iterator = ZeroInitialization::zero_init());
                     {
                         temporary!(
-                            __tmp_580,
+                            __tmp_819,
                             std_filesystem_directory_iterator::constructor_7(
-                                &raw mut __tmp_580,
+                                &raw mut __tmp_819,
                                 LvalueRef::bind(__range2)
                             )
                         );
-                        end_195(__end2, ParameterObject::bind(&mut __tmp_580))
+                        end_264(__end2, ParameterObject::bind(&mut __tmp_819))
                     }
                 });
                 'loop_: while {
                     let _a: *const std_filesystem_directory_iterator = &__begin2;
-                    operator_ne_193(LvalueRef::bind(_a), LvalueRef::bind(&__end2))
+                    operator_ne_262(LvalueRef::bind(_a), LvalueRef::bind(&__end2))
                 } {
                     'for_body: {
                         let e: *const std_filesystem_directory_entry =
@@ -20871,17 +26054,17 @@ unsafe fn main_0() -> i32 {
             }
         }),
     );
-    attempt_234(
+    attempt_303(
         c"riter".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             object!(i, std_filesystem_recursive_directory_iterator, |i| {
-                temporary!(__tmp_581: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_820: std_filesystem_path = ZeroInitialization::zero_init());
                 std_filesystem_recursive_directory_iterator::constructor_2(
                     i,
                     LvalueRef::bind(temporary!(
-                        __tmp_581,
+                        __tmp_820,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_581,
+                            &raw mut __tmp_820,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
@@ -20890,188 +26073,188 @@ unsafe fn main_0() -> i32 {
             });
         }),
     );
-    attempt_235(
+    attempt_304(
         c"canon".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_583: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_582: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_822: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_821: std_filesystem_path = ZeroInitialization::zero_init());
                 {
-                    temporary!(__tmp_582, {
+                    temporary!(__tmp_821, {
                         temporary!(
-                            __tmp_583,
+                            __tmp_822,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_583,
+                                &raw mut __tmp_822,
                                 c"none".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        canonical_156(&raw mut __tmp_582, LvalueRef::bind(&mut __tmp_583))
+                        canonical_225(&raw mut __tmp_821, LvalueRef::bind(&mut __tmp_822))
                     });
                 }
             };
         }),
     );
-    attempt_236(
+    attempt_305(
         c"cd".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_584: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_823: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_584,
+                        __tmp_823,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_584,
+                            &raw mut __tmp_823,
                             c"none".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    current_path_152(LvalueRef::bind(&mut __tmp_584))
+                    current_path_221(LvalueRef::bind(&mut __tmp_823))
                 }
             };
         }),
     );
-    attempt_237(
+    attempt_306(
         c"abs".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_586: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_585: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_825: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_824: std_filesystem_path = ZeroInitialization::zero_init());
                 {
-                    temporary!(__tmp_585, {
+                    temporary!(__tmp_824, {
                         temporary!(
-                            __tmp_586,
+                            __tmp_825,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_586,
+                                &raw mut __tmp_825,
                                 c"".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        absolute_154(&raw mut __tmp_585, LvalueRef::bind(&mut __tmp_586))
+                        absolute_223(&raw mut __tmp_824, LvalueRef::bind(&mut __tmp_825))
                     });
                 }
             };
         }),
     );
-    attempt_238(
+    attempt_307(
         c"readlink".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_588: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_587: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_827: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_826: std_filesystem_path = ZeroInitialization::zero_init());
                 {
-                    temporary!(__tmp_587, {
+                    temporary!(__tmp_826, {
                         temporary!(
-                            __tmp_588,
+                            __tmp_827,
                             std_filesystem_path::constructor_7(
-                                &raw mut __tmp_588,
+                                &raw mut __tmp_827,
                                 c"f.txt".as_ptr(),
                                 std_filesystem_path_format_auto_format
                             )
                         );
-                        read_symlink_164(&raw mut __tmp_587, LvalueRef::bind(&mut __tmp_588))
+                        read_symlink_233(&raw mut __tmp_826, LvalueRef::bind(&mut __tmp_827))
                     });
                 }
             };
         }),
     );
-    attempt_239(
+    attempt_308(
         c"empty".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_589: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_828: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_589,
+                        __tmp_828,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_589,
+                            &raw mut __tmp_828,
                             c"none".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    is_empty_200(LvalueRef::bind(&mut __tmp_589))
+                    is_empty_269(LvalueRef::bind(&mut __tmp_828))
                 }
             };
         }),
     );
-    attempt_240(
+    attempt_309(
         c"equiv".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_590: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_591: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_829: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_830: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_590,
+                        __tmp_829,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_590,
+                            &raw mut __tmp_829,
                             c"none".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_591,
+                        __tmp_830,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_591,
+                            &raw mut __tmp_830,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    equivalent_162(
-                        LvalueRef::bind(&mut __tmp_590),
-                        LvalueRef::bind(&mut __tmp_591),
+                    equivalent_231(
+                        LvalueRef::bind(&mut __tmp_829),
+                        LvalueRef::bind(&mut __tmp_830),
                     )
                 }
             };
         }),
     );
-    attempt_241(
+    attempt_310(
         c"equiv2".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_592: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_593: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_831: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_832: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_592,
+                        __tmp_831,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_592,
+                            &raw mut __tmp_831,
                             c"none".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_593,
+                        __tmp_832,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_593,
+                            &raw mut __tmp_832,
                             c"none2".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    equivalent_162(
-                        LvalueRef::bind(&mut __tmp_592),
-                        LvalueRef::bind(&mut __tmp_593),
+                    equivalent_231(
+                        LvalueRef::bind(&mut __tmp_831),
+                        LvalueRef::bind(&mut __tmp_832),
                     )
                 }
             };
         }),
     );
-    attempt_242(
+    attempt_311(
         c"perm".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_594: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_833: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_594,
+                        __tmp_833,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_594,
+                            &raw mut __tmp_833,
                             c"none".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    permissions_185(
-                        LvalueRef::bind(&mut __tmp_594),
+                    permissions_254(
+                        LvalueRef::bind(&mut __tmp_833),
                         std_filesystem_perms_all,
                         std_filesystem_perm_options_replace,
                     )
@@ -21079,156 +26262,156 @@ unsafe fn main_0() -> i32 {
             };
         }),
     );
-    attempt_243(
+    attempt_312(
         c"resize".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_595: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_834: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_595,
+                        __tmp_834,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_595,
+                            &raw mut __tmp_834,
                             c"none".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    resize_file_183(LvalueRef::bind(&mut __tmp_595), 3_u64)
+                    resize_file_252(LvalueRef::bind(&mut __tmp_834), 3_u64)
                 }
             };
         }),
     );
-    attempt_244(
+    attempt_313(
         c"time".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_596: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_835: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_596,
+                        __tmp_835,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_596,
+                            &raw mut __tmp_835,
                             c"none".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    last_write_time_146(LvalueRef::bind(&mut __tmp_596))
+                    last_write_time_215(LvalueRef::bind(&mut __tmp_835))
                 }
             };
         }),
     );
-    attempt_245(
+    attempt_314(
         c"sym".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_597: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_598: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_836: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_837: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_597,
+                        __tmp_836,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_597,
+                            &raw mut __tmp_836,
                             c"x".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_598,
+                        __tmp_837,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_598,
+                            &raw mut __tmp_837,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    create_symlink_166(
-                        LvalueRef::bind(&mut __tmp_597),
-                        LvalueRef::bind(&mut __tmp_598),
+                    create_symlink_235(
+                        LvalueRef::bind(&mut __tmp_836),
+                        LvalueRef::bind(&mut __tmp_837),
                     )
                 }
             };
         }),
     );
-    attempt_246(
+    attempt_315(
         c"links".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_599: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_838: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_599,
+                        __tmp_838,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_599,
+                            &raw mut __tmp_838,
                             c"none".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    hard_link_count_144(LvalueRef::bind(&mut __tmp_599))
+                    hard_link_count_213(LvalueRef::bind(&mut __tmp_838))
                 }
             };
         }),
     );
-    attempt_247(
+    attempt_316(
         c"space".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_600: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_839: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_600,
+                        __tmp_839,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_600,
+                            &raw mut __tmp_839,
                             c"none".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    space_187(LvalueRef::bind(&mut __tmp_600))
+                    space_256(LvalueRef::bind(&mut __tmp_839))
                 }
             };
         }),
     );
-    attempt_248(
+    attempt_317(
         c"copysym".as_ptr(),
         FnPtr::<fn()>::new(|| unsafe {
             {
-                temporary!(__tmp_601: std_filesystem_path = ZeroInitialization::zero_init());
-                temporary!(__tmp_602: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_840: std_filesystem_path = ZeroInitialization::zero_init());
+                temporary!(__tmp_841: std_filesystem_path = ZeroInitialization::zero_init());
                 {
                     temporary!(
-                        __tmp_601,
+                        __tmp_840,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_601,
+                            &raw mut __tmp_840,
                             c"f.txt".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
                     temporary!(
-                        __tmp_602,
+                        __tmp_841,
                         std_filesystem_path::constructor_7(
-                            &raw mut __tmp_602,
+                            &raw mut __tmp_841,
                             c"q".as_ptr(),
                             std_filesystem_path_format_auto_format
                         )
                     );
-                    copy_symlink_171(
-                        LvalueRef::bind(&mut __tmp_601),
-                        LvalueRef::bind(&mut __tmp_602),
+                    copy_symlink_240(
+                        LvalueRef::bind(&mut __tmp_840),
+                        LvalueRef::bind(&mut __tmp_841),
                     )
                 }
             };
         }),
     );
     let mut sp: std_filesystem_space_info = {
-        temporary!(__tmp_603: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_842: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_603,
+                __tmp_842,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_603,
+                    &raw mut __tmp_842,
                     c"/".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            space_187(LvalueRef::bind(&mut __tmp_603))
+            space_256(LvalueRef::bind(&mut __tmp_842))
         }
     };
     {
@@ -21245,13 +26428,13 @@ unsafe fn main_0() -> i32 {
         }
     };
     object!(e, std_filesystem_directory_entry, |e| {
-        temporary!(__tmp_604: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_843: std_filesystem_path = ZeroInitialization::zero_init());
         std_filesystem_directory_entry::constructor_4(
             e,
             LvalueRef::bind(temporary!(
-                __tmp_604,
+                __tmp_843,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_604,
+                    &raw mut __tmp_843,
                     c"f.txt".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
@@ -21259,39 +26442,39 @@ unsafe fn main_0() -> i32 {
         )
     });
     {
-        temporary!(__tmp_608: std_filesystem_file_status = ZeroInitialization::zero_init());
+        temporary!(__tmp_847: std_filesystem_file_status = ZeroInitialization::zero_init());
         match ((({
             let _os: *mut Stream = &mut (*match ({
-                let mut __tmp_607 = {
+                let mut __tmp_846 = {
                     std_filesystem_directory_entry::is_regular_file_29(LvalueRef::bind(
                         &raw const e,
                     ))
                 };
                 {
-                    (*libcc2rs::cout_unsafe()).put(__tmp_607);
+                    (*libcc2rs::cout_unsafe()).put(__tmp_846);
                     &raw mut (*libcc2rs::cout_unsafe())
                 }
             } as *mut Stream,)
             {
-                (__tmp_606,) => {
-                    (*__tmp_606).put(std_filesystem_directory_entry::file_size_35(
+                (__tmp_845,) => {
+                    (*__tmp_845).put(std_filesystem_directory_entry::file_size_35(
                         LvalueRef::bind(&raw const e),
                     ));
-                    &mut (*__tmp_606)
+                    &mut (*__tmp_845)
                 }
             });
             let _p: *const std_filesystem_path =
                 (std_filesystem_directory_entry::path(LvalueRef::bind(&raw const e))).as_ptr()
                     as *const std_filesystem_path;
-            operator_shl_97(LvalueRef::bind(_os), LvalueRef::bind(_p))
+            operator_shl_167(LvalueRef::bind(_os), LvalueRef::bind(_p))
         })
         .as_ptr() as *mut Stream) as *mut Stream,)
         {
-            (__tmp_605,) => {
-                (*__tmp_605).put(
+            (__tmp_844,) => {
+                (*__tmp_844).put(
                     (std_filesystem_file_status::type_3(LvalueRef::bind(
                         &(*(temporary!(
-                            __tmp_608 = std_filesystem_directory_entry::status_41(LvalueRef::bind(
+                            __tmp_847 = std_filesystem_directory_entry::status_41(LvalueRef::bind(
                                 &raw const e
                             ),)
                         ))),
@@ -21301,46 +26484,46 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_609: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_848: std_filesystem_path = ZeroInitialization::zero_init());
         {
             let __object = &raw mut e;
             temporary!(
-                __tmp_609,
+                __tmp_848,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_609,
+                    &raw mut __tmp_848,
                     c"a".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             std_filesystem_directory_entry::assign_9(
                 LvalueRef::bind(__object),
-                LvalueRef::bind(&mut __tmp_609),
+                LvalueRef::bind(&mut __tmp_848),
             )
         }
     };
     {
-        temporary!(__tmp_613: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_612: std_filesystem_directory_entry = ZeroInitialization::zero_init());
+        temporary!(__tmp_852: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_851: std_filesystem_directory_entry = ZeroInitialization::zero_init());
         match ({
-            let mut __tmp_611 =
+            let mut __tmp_850 =
                 { std_filesystem_directory_entry::is_directory_23(LvalueRef::bind(&raw const e)) };
             {
-                (*libcc2rs::cout_unsafe()).put(__tmp_611);
+                (*libcc2rs::cout_unsafe()).put(__tmp_850);
                 &raw mut (*libcc2rs::cout_unsafe())
             }
         } as *mut Stream,)
         {
-            (__tmp_610,) => {
-                (*__tmp_610).put(libcc2rs::is_lt({
+            (__tmp_849,) => {
+                (*__tmp_849).put(libcc2rs::is_lt({
                     let __object = &raw const e;
                     temporary!(
-                        __tmp_612,
+                        __tmp_851,
                         std_filesystem_directory_entry::constructor_4(
-                            &raw mut __tmp_612,
+                            &raw mut __tmp_851,
                             LvalueRef::bind(temporary!(
-                                __tmp_613,
+                                __tmp_852,
                                 std_filesystem_path::constructor_7(
-                                    &raw mut __tmp_613,
+                                    &raw mut __tmp_852,
                                     c"link".as_ptr(),
                                     std_filesystem_path_format_auto_format
                                 )
@@ -21349,48 +26532,48 @@ unsafe fn main_0() -> i32 {
                     );
                     std_filesystem_directory_entry::operator_cmp(
                         LvalueRef::bind(__object),
-                        LvalueRef::bind(&mut __tmp_612),
+                        LvalueRef::bind(&mut __tmp_851),
                     )
                 }));
             }
         }
     };
     {
-        temporary!(__tmp_614: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_853: std_filesystem_path = ZeroInitialization::zero_init());
         {
             let __object = &raw mut e;
             temporary!(
-                __tmp_614,
+                __tmp_853,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_614,
+                    &raw mut __tmp_853,
                     c"link".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
             std_filesystem_directory_entry::replace_filename_11(
                 LvalueRef::bind(__object),
-                LvalueRef::bind(&mut __tmp_614),
+                LvalueRef::bind(&mut __tmp_853),
             )
         }
     };
     {
         {
-            let mut __tmp_615 =
+            let mut __tmp_854 =
                 { std_filesystem_directory_entry::is_symlink_33(LvalueRef::bind(&raw const e)) };
-            (*libcc2rs::cout_unsafe()).put(__tmp_615);
+            (*libcc2rs::cout_unsafe()).put(__tmp_854);
         };
         {
             (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
         }
     };
     object!(it, std_filesystem_recursive_directory_iterator, |it| {
-        temporary!(__tmp_616: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_855: std_filesystem_path = ZeroInitialization::zero_init());
         std_filesystem_recursive_directory_iterator::constructor_2(
             it,
             LvalueRef::bind(temporary!(
-                __tmp_616,
+                __tmp_855,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_616,
+                    &raw mut __tmp_855,
                     c"a".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
@@ -21398,21 +26581,21 @@ unsafe fn main_0() -> i32 {
         )
     });
     'loop_: while {
-        temporary!(__tmp_617: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_618: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_856: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_857: std_filesystem_path = ZeroInitialization::zero_init());
         (!({
-            temporary!(__tmp_617, std_filesystem_path::filename ( LvalueRef::bind(&raw const ( * ((std_filesystem_directory_entry::path ( LvalueRef::bind(&raw const ( * std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , ) ).as_ptr() as *const std_filesystem_path ) ) ) , &raw mut __tmp_617 , ) );
+            temporary!(__tmp_856, std_filesystem_path::filename ( LvalueRef::bind(&raw const ( * ((std_filesystem_directory_entry::path ( LvalueRef::bind(&raw const ( * std_filesystem_recursive_directory_iterator :: operator_arrow ( LvalueRef::bind(&raw const it ) , ) ) ) , ) ).as_ptr() as *const std_filesystem_path ) ) ) , &raw mut __tmp_856 , ) );
             temporary!(
-                __tmp_618,
+                __tmp_857,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_618,
+                    &raw mut __tmp_857,
                     c"z".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            operator_eq_95(
-                LvalueRef::bind(&mut __tmp_617),
-                LvalueRef::bind(&mut __tmp_618),
+            operator_eq_165(
+                LvalueRef::bind(&mut __tmp_856),
+                LvalueRef::bind(&mut __tmp_857),
             )
         })) && ((std_filesystem_recursive_directory_iterator::depth(LvalueRef::bind(
             &raw const it,
@@ -21422,21 +26605,21 @@ unsafe fn main_0() -> i32 {
     }
     std_filesystem_recursive_directory_iterator::pop_16(LvalueRef::bind(&raw mut it));
     {
-        temporary!(__tmp_620: std_filesystem_recursive_directory_iterator = ZeroInitialization::zero_init());
+        temporary!(__tmp_859: std_filesystem_recursive_directory_iterator = ZeroInitialization::zero_init());
         {
             {
-                let mut __tmp_619 = {
+                let mut __tmp_858 = {
                     ({
                         let _a: *const std_filesystem_recursive_directory_iterator = &it;
                         temporary!(
-                            __tmp_620 = <std_filesystem_recursive_directory_iterator>::default()
+                            __tmp_859 = <std_filesystem_recursive_directory_iterator>::default()
                         );
-                        operator_eq_197(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_620))
+                        operator_eq_266(LvalueRef::bind(_a), LvalueRef::bind(&mut __tmp_859))
                     }) || ((std_filesystem_recursive_directory_iterator::depth(LvalueRef::bind(
                         &raw const it,
                     ))) == (0))
                 };
-                (*libcc2rs::cout_unsafe()).put(__tmp_619);
+                (*libcc2rs::cout_unsafe()).put(__tmp_858);
             };
             {
                 (*libcc2rs::cout_unsafe()).put('\n' as libc::c_char);
@@ -21446,28 +26629,28 @@ unsafe fn main_0() -> i32 {
     let mut f: Stream = Stream::closed();
     let _dtor_f = DestroyGuard::new(&raw mut f);
     {
-        temporary!(__tmp_622: std_filesystem_path = ZeroInitialization::zero_init());
-        temporary!(__tmp_621: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_861: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_860: std_filesystem_path = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_621, {
+            temporary!(__tmp_860, {
                 let _a: *const std_filesystem_path = &root;
                 temporary!(
-                    __tmp_622,
+                    __tmp_861,
                     std_filesystem_path::constructor_7(
-                        &raw mut __tmp_622,
+                        &raw mut __tmp_861,
                         c"f.txt".as_ptr(),
                         std_filesystem_path_format_auto_format
                     )
                 );
-                operator_div_94(
-                    &raw mut __tmp_621,
+                operator_div_164(
+                    &raw mut __tmp_860,
                     LvalueRef::bind(_a),
-                    LvalueRef::bind(&mut __tmp_622),
+                    LvalueRef::bind(&mut __tmp_861),
                 )
             });
-            basic_fstream_open_250(
+            basic_fstream_open_319(
                 LvalueRef::bind(&mut f),
-                LvalueRef::bind(&mut __tmp_621),
+                LvalueRef::bind(&mut __tmp_860),
                 Stream::IN,
             )
         }
@@ -21487,36 +26670,36 @@ unsafe fn main_0() -> i32 {
     };
     (f).close();
     {
-        temporary!(__tmp_623: std_filesystem_path = ZeroInitialization::zero_init());
+        temporary!(__tmp_862: std_filesystem_path = ZeroInitialization::zero_init());
         {
             temporary!(
-                __tmp_623,
+                __tmp_862,
                 std_filesystem_path::constructor_7(
-                    &raw mut __tmp_623,
+                    &raw mut __tmp_862,
                     c"/".as_ptr(),
                     std_filesystem_path_format_auto_format
                 )
             );
-            current_path_152(LvalueRef::bind(&mut __tmp_623))
+            current_path_221(LvalueRef::bind(&mut __tmp_862))
         }
     };
     {
         match (match ({
-            let mut __tmp_626 = { remove_all_202(LvalueRef::bind(&root)) };
+            let mut __tmp_865 = { remove_all_271(LvalueRef::bind(&root)) };
             {
-                (*libcc2rs::cout_unsafe()).put(__tmp_626);
+                (*libcc2rs::cout_unsafe()).put(__tmp_865);
                 &raw mut (*libcc2rs::cout_unsafe())
             }
         } as *mut Stream,)
         {
-            (__tmp_625,) => {
-                (*__tmp_625).put(remove_all_202(LvalueRef::bind(&root)));
-                &raw mut (*__tmp_625)
+            (__tmp_864,) => {
+                (*__tmp_864).put(remove_all_271(LvalueRef::bind(&root)));
+                &raw mut (*__tmp_864)
             }
         } as *mut Stream,)
         {
-            (__tmp_624,) => {
-                (*__tmp_624).put(exists_133(LvalueRef::bind(&root)));
+            (__tmp_863,) => {
+                (*__tmp_863).put(exists_202(LvalueRef::bind(&root)));
             }
         };
         {
@@ -21525,7 +26708,319 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
-pub unsafe fn throwing___throw_length_error_62(mut what: *const libc::c_char) {
+pub unsafe fn throwing_allocator_allocate_320(
+    self_: LvalueRef<CxxAllocator<std_chrono_leap_second>>,
+    mut n: usize,
+) -> *mut std_chrono_leap_second {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<std_chrono_leap_second>;
+    if (n)
+        > ((9223372036854775807_usize as u64)
+            .wrapping_div(::std::mem::size_of::<std_chrono_leap_second>() as u64)
+            as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n)
+        > ((((1_usize) << (47)) as u64)
+            .wrapping_div(::std::mem::size_of::<std_chrono_leap_second>() as u64)
+            as usize)
+    {
+        throwing___throw_bad_alloc_321();
+    }
+    return <CxxAllocator<std_chrono_leap_second> as Cpp17Allocator>::allocate(
+        (self_).bind_lvalue(),
+        n,
+    );
+}
+pub unsafe fn throwing_allocator_allocate_322(
+    self_: LvalueRef<CxxAllocator<std_chrono_time_zone_link>>,
+    mut n: usize,
+) -> *mut std_chrono_time_zone_link {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<std_chrono_time_zone_link>;
+    if (n)
+        > ((9223372036854775807_usize as u64)
+            .wrapping_div(::std::mem::size_of::<std_chrono_time_zone_link>() as u64)
+            as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n)
+        > ((((1_usize) << (47)) as u64)
+            .wrapping_div(::std::mem::size_of::<std_chrono_time_zone_link>() as u64)
+            as usize)
+    {
+        throwing___throw_bad_alloc_321();
+    }
+    return <CxxAllocator<std_chrono_time_zone_link> as Cpp17Allocator>::allocate(
+        (self_).bind_lvalue(),
+        n,
+    );
+}
+pub unsafe fn throwing_allocator_allocate_323(
+    self_: LvalueRef<CxxAllocator<std_chrono_time_zone>>,
+    mut n: usize,
+) -> *mut std_chrono_time_zone {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<std_chrono_time_zone>;
+    if (n)
+        > ((9223372036854775807_usize as u64)
+            .wrapping_div(::std::mem::size_of::<std_chrono_time_zone>() as u64) as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n)
+        > ((((1_usize) << (47)) as u64)
+            .wrapping_div(::std::mem::size_of::<std_chrono_time_zone>() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_321();
+    }
+    return <CxxAllocator<std_chrono_time_zone> as Cpp17Allocator>::allocate(
+        (self_).bind_lvalue(),
+        n,
+    );
+}
+pub unsafe fn throwing_allocator_allocate_324(
+    self_: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
+    mut n: usize,
+) -> *mut Vec<libc::c_char> {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Vec<libc::c_char>>;
+    if (n)
+        > ((9223372036854775807_usize as u64)
+            .wrapping_div(::std::mem::size_of::<Vec<libc::c_char>>() as u64) as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n)
+        > ((((1_usize) << (47)) as u64)
+            .wrapping_div(::std::mem::size_of::<Vec<libc::c_char>>() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_321();
+    }
+    return <CxxAllocator<Vec<libc::c_char>> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn throwing_allocator_allocate_325(
+    self_: LvalueRef<CxxAllocator<std_filesystem_path>>,
+    mut n: usize,
+) -> *mut std_filesystem_path {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<std_filesystem_path>;
+    if (n)
+        > ((9223372036854775807_usize as u64)
+            .wrapping_div(::std::mem::size_of::<std_filesystem_path>() as u64) as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n)
+        > ((((1_usize) << (47)) as u64)
+            .wrapping_div(::std::mem::size_of::<std_filesystem_path>() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_321();
+    }
+    return <CxxAllocator<std_filesystem_path> as Cpp17Allocator>::allocate(
+        (self_).bind_lvalue(),
+        n,
+    );
+}
+pub unsafe fn throwing_allocator_allocate_326(
+    self_: LvalueRef<CxxAllocator<std_shared_ptr_std_filesystem___cpp2rust_directory_>>,
+    mut n: usize,
+) -> *mut std_shared_ptr_std_filesystem___cpp2rust_directory_ {
+    let self_ =
+        self_.as_ptr() as *mut CxxAllocator<std_shared_ptr_std_filesystem___cpp2rust_directory_>;
+    if (n)
+        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<
+            std_shared_ptr_std_filesystem___cpp2rust_directory_,
+        >() as u64) as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n)
+        > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<
+            std_shared_ptr_std_filesystem___cpp2rust_directory_,
+        >() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_321();
+    }
+    return <CxxAllocator<std_shared_ptr_std_filesystem___cpp2rust_directory_ > as Cpp17Allocator>::allocate((self_ ).bind_lvalue(),  n  ) ;
+}
+pub unsafe fn throwing_allocator_allocate_327(
+    self_: LvalueRef<CxxAllocator<libc::c_char>>,
+    mut n: usize,
+) -> *mut libc::c_char {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<libc::c_char>;
+    if (n)
+        > ((9223372036854775807_usize as u64)
+            .wrapping_div(::std::mem::size_of::<libc::c_char>() as u64) as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n)
+        > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<libc::c_char>() as u64)
+            as usize)
+    {
+        throwing___throw_bad_alloc_321();
+    }
+    return <CxxAllocator<libc::c_char> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn throwing_allocator_allocate_328(
+    self_: LvalueRef<CxxAllocator<std_chrono_time_zone_period>>,
+    mut n: usize,
+) -> *mut std_chrono_time_zone_period {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<std_chrono_time_zone_period>;
+    if (n)
+        > ((9223372036854775807_usize as u64)
+            .wrapping_div(::std::mem::size_of::<std_chrono_time_zone_period>() as u64)
+            as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n)
+        > ((((1_usize) << (47)) as u64)
+            .wrapping_div(::std::mem::size_of::<std_chrono_time_zone_period>() as u64)
+            as usize)
+    {
+        throwing___throw_bad_alloc_321();
+    }
+    return <CxxAllocator<std_chrono_time_zone_period> as Cpp17Allocator>::allocate(
+        (self_).bind_lvalue(),
+        n,
+    );
+}
+pub unsafe fn throwing___throw_length_error_88(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_length_error = Box::leak(Box::new(<std_length_error>::zero_init()));
@@ -21544,7 +27039,7 @@ pub unsafe fn throwing___throw_length_error_62(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn throwing___throw_out_of_range_37(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_out_of_range_63(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_out_of_range = Box::leak(Box::new(<std_out_of_range>::zero_init()));
@@ -21563,7 +27058,7 @@ pub unsafe fn throwing___throw_out_of_range_37(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_alloc_251() {
+pub unsafe fn throwing___throw_bad_alloc_321() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
@@ -21579,7 +27074,7 @@ pub unsafe fn throwing___throw_bad_alloc_251() {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_array_new_length_252() {
+pub unsafe fn throwing___throw_bad_array_new_length_329() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_array_new_length =
@@ -21599,47 +27094,47 @@ pub unsafe fn throwing___throw_bad_array_new_length_252() {
         ],
     );
 }
-pub unsafe fn checked_array_size_61(mut n: usize) -> usize {
+pub unsafe fn checked_array_size_87(mut n: usize) -> usize {
     if (n) > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize)
     {
-        throwing___throw_bad_array_new_length_252();
+        throwing___throw_bad_array_new_length_329();
     }
     if (((n as u64).wrapping_mul(::std::mem::size_of::<i32>() as u64)) >> (47)) != (0_u64) {
-        throwing___throw_bad_alloc_251();
+        throwing___throw_bad_alloc_321();
     }
     return n;
 }
-pub unsafe fn checked_array_size_66(mut n: usize) -> usize {
+pub unsafe fn checked_array_size_92(mut n: usize) -> usize {
     if (n) > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<u16>() as u64) as usize)
     {
-        throwing___throw_bad_array_new_length_252();
+        throwing___throw_bad_array_new_length_329();
     }
     if (((n as u64).wrapping_mul(::std::mem::size_of::<u16>() as u64)) >> (47)) != (0_u64) {
-        throwing___throw_bad_alloc_251();
+        throwing___throw_bad_alloc_321();
     }
     return n;
 }
-pub unsafe fn checked_array_size_70(mut n: usize) -> usize {
+pub unsafe fn checked_array_size_96(mut n: usize) -> usize {
     if (n) > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<u32>() as u64) as usize)
     {
-        throwing___throw_bad_array_new_length_252();
+        throwing___throw_bad_array_new_length_329();
     }
     if (((n as u64).wrapping_mul(::std::mem::size_of::<u32>() as u64)) >> (47)) != (0_u64) {
-        throwing___throw_bad_alloc_251();
+        throwing___throw_bad_alloc_321();
     }
     return n;
 }
-pub unsafe fn checked_array_size_74(mut n: usize) -> usize {
+pub unsafe fn checked_array_size_100(mut n: usize) -> usize {
     if (n) > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<u8>() as u64) as usize)
     {
-        throwing___throw_bad_array_new_length_252();
+        throwing___throw_bad_array_new_length_329();
     }
     if (((n as u64).wrapping_mul(::std::mem::size_of::<u8>() as u64)) >> (47)) != (0_u64) {
-        throwing___throw_bad_alloc_251();
+        throwing___throw_bad_alloc_321();
     }
     return n;
 }
-pub unsafe fn basic_ifstream_construct_213(
+pub unsafe fn basic_ifstream_construct_282(
     __return: *mut Stream,
     path: LvalueRef<Const<std_filesystem_path>>,
     mut mode: i32,
@@ -21654,7 +27149,7 @@ pub unsafe fn basic_ifstream_construct_213(
     ));
     return;
 }
-pub unsafe fn basic_ofstream_construct_211(
+pub unsafe fn basic_ofstream_construct_280(
     __return: *mut Stream,
     path: LvalueRef<Const<std_filesystem_path>>,
     mut mode: i32,
@@ -21669,7 +27164,7 @@ pub unsafe fn basic_ofstream_construct_211(
     ));
     return;
 }
-pub unsafe fn basic_fstream_open_250(
+pub unsafe fn basic_fstream_open_319(
     stream: LvalueRef<Stream>,
     path: LvalueRef<Const<std_filesystem_path>>,
     mut mode: i32,
@@ -21677,11 +27172,53 @@ pub unsafe fn basic_fstream_open_250(
     let stream = stream.as_ptr() as *mut Stream;
     let path = path.as_ptr() as *const std_filesystem_path;
     {
-        let mut __tmp_627 = { std_filesystem_path::c_str(LvalueRef::bind(&raw const (*path))) };
-        (*stream).open(::std::ffi::CStr::from_ptr(__tmp_627).to_bytes(), mode)
+        let mut __tmp_866 = { std_filesystem_path::c_str(LvalueRef::bind(&raw const (*path))) };
+        (*stream).open(::std::ffi::CStr::from_ptr(__tmp_866).to_bytes(), mode)
     };
 }
-pub unsafe fn basic_string_construct_99(
+pub unsafe fn allocator_operator_EqualEqual_330(
+    _a0: LvalueRef<Const<CxxAllocator<std_chrono_time_zone_period>>>,
+    _a1: LvalueRef<Const<CxxAllocator<std_chrono_time_zone_period>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_chrono_time_zone_period>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<std_chrono_time_zone_period>;
+    return true;
+}
+pub unsafe fn allocator_operator_EqualEqual_331(
+    _a0: LvalueRef<Const<CxxAllocator<std_chrono_time_zone>>>,
+    _a1: LvalueRef<Const<CxxAllocator<std_chrono_time_zone>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_chrono_time_zone>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<std_chrono_time_zone>;
+    return true;
+}
+pub unsafe fn allocator_operator_EqualEqual_332(
+    _a0: LvalueRef<Const<CxxAllocator<std_chrono_time_zone_link>>>,
+    _a1: LvalueRef<Const<CxxAllocator<std_chrono_time_zone_link>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_chrono_time_zone_link>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<std_chrono_time_zone_link>;
+    return true;
+}
+pub unsafe fn allocator_operator_EqualEqual_333(
+    _a0: LvalueRef<Const<CxxAllocator<std_chrono_leap_second>>>,
+    _a1: LvalueRef<Const<CxxAllocator<std_chrono_leap_second>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_chrono_leap_second>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<std_chrono_leap_second>;
+    return true;
+}
+pub unsafe fn allocator_operator_EqualEqual_334(
+    _a0: LvalueRef<Const<CxxAllocator<std_shared_ptr_std_filesystem___cpp2rust_directory_>>>,
+    _a1: LvalueRef<Const<CxxAllocator<std_shared_ptr_std_filesystem___cpp2rust_directory_>>>,
+) -> bool {
+    let _a0 =
+        _a0.as_ptr() as *const CxxAllocator<std_shared_ptr_std_filesystem___cpp2rust_directory_>;
+    let _a1 =
+        _a1.as_ptr() as *const CxxAllocator<std_shared_ptr_std_filesystem___cpp2rust_directory_>;
+    return true;
+}
+pub unsafe fn basic_string_construct_169(
     __return: *mut Vec<libc::c_char>,
     mut first: *const u8,
     mut last: *const u8,
@@ -21693,9 +27230,9 @@ pub unsafe fn basic_string_construct_99(
     'loop_: while (first) != (last) {
         'for_body: {
             {
-                let mut __tmp_628 = { (*first) as libc::c_char };
+                let mut __tmp_867 = { (*first) as libc::c_char };
                 (string).pop();
-                (string).push(__tmp_628);
+                (string).push(__tmp_867);
                 (string).push(0)
             };
         }
@@ -21704,7 +27241,7 @@ pub unsafe fn basic_string_construct_99(
     __return.write(std::mem::replace(&mut string, vec![0]));
     return;
 }
-pub unsafe fn basic_string_swap_102(
+pub unsafe fn basic_string_swap_172(
     self_: LvalueRef<Vec<libc::c_char>>,
     other: LvalueRef<Vec<libc::c_char>>,
 ) {
@@ -21712,7 +27249,22 @@ pub unsafe fn basic_string_swap_102(
     let other = other.as_ptr() as *mut Vec<libc::c_char>;
     swap((self_).bind_lvalue(), (other).bind_lvalue());
 }
-pub unsafe fn basic_string_construct_98(
+pub unsafe fn basic_string_convert_158(
+    self_: LvalueRef<Const<Vec<libc::c_char>>>,
+) -> std_basic_string_view_char__std_char_traits_char__ {
+    let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
+    return {
+        let mut __v: std_basic_string_view_char__std_char_traits_char__ =
+            ZeroInitialization::zero_init();
+        std_basic_string_view_char__std_char_traits_char__::constructor_3(
+            &raw mut __v,
+            (*self_).as_ptr(),
+            (*self_).len() - 1,
+        );
+        __v
+    };
+}
+pub unsafe fn basic_string_construct_168(
     __return: *mut Vec<libc::c_char>,
     view: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
     _a1: LvalueRef<Const<CxxAllocator<libc::c_char>>>,
@@ -21736,26 +27288,26 @@ pub unsafe fn basic_string_construct_98(
     );
     return;
 }
-pub unsafe fn basic_string_operator_PlusEqual_100(
+pub unsafe fn basic_string_operator_PlusEqual_170(
     self_: LvalueRef<Vec<libc::c_char>>,
     view: LvalueRef<Const<std_basic_string_view_char__std_char_traits_char__>>,
 ) -> LvalueRef<Vec<libc::c_char>> {
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     let view = view.as_ptr() as *const std_basic_string_view_char__std_char_traits_char__;
     return LvalueRef::bind({
-        let mut __tmp_629 = {
+        let mut __tmp_868 = {
             std_basic_string_view_char__std_char_traits_char__::data(LvalueRef::bind(
                 &raw const (*view),
             ))
         };
-        let mut __tmp_630 = {
+        let mut __tmp_869 = {
             std_basic_string_view_char__std_char_traits_char__::size(LvalueRef::bind(
                 &raw const (*view),
             ))
         };
         {
             (*self_).splice((*self_).len().saturating_sub(1)..(*self_).len(), {
-                let mut v = ::std::slice::from_raw_parts(__tmp_629, __tmp_630).to_vec();
+                let mut v = ::std::slice::from_raw_parts(__tmp_868, __tmp_869).to_vec();
                 v.push(0);
                 v
             });
@@ -21763,7 +27315,7 @@ pub unsafe fn basic_string_operator_PlusEqual_100(
         }
     });
 }
-pub unsafe fn char_traits_eq_39(
+pub unsafe fn char_traits_eq_65(
     a: LvalueRef<Const<libc::c_char>>,
     b: LvalueRef<Const<libc::c_char>>,
 ) -> bool {
@@ -21771,22 +27323,22 @@ pub unsafe fn char_traits_eq_39(
     let b = b.as_ptr() as *const libc::c_char;
     return ((*a) as i32) == ((*b) as i32);
 }
-pub unsafe fn char_traits_eq_44(a: LvalueRef<Const<u16>>, b: LvalueRef<Const<u16>>) -> bool {
+pub unsafe fn char_traits_eq_70(a: LvalueRef<Const<u16>>, b: LvalueRef<Const<u16>>) -> bool {
     let a = a.as_ptr() as *const u16;
     let b = b.as_ptr() as *const u16;
     return ((*a) as i32) == ((*b) as i32);
 }
-pub unsafe fn char_traits_eq_47(a: LvalueRef<Const<u32>>, b: LvalueRef<Const<u32>>) -> bool {
+pub unsafe fn char_traits_eq_73(a: LvalueRef<Const<u32>>, b: LvalueRef<Const<u32>>) -> bool {
     let a = a.as_ptr() as *const u32;
     let b = b.as_ptr() as *const u32;
     return (*a) == (*b);
 }
-pub unsafe fn char_traits_eq_60(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
+pub unsafe fn char_traits_eq_86(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
     let a = a.as_ptr() as *const i32;
     let b = b.as_ptr() as *const i32;
     return (*a) == (*b);
 }
-pub unsafe fn char_traits_lt_38(
+pub unsafe fn char_traits_lt_64(
     a: LvalueRef<Const<libc::c_char>>,
     b: LvalueRef<Const<libc::c_char>>,
 ) -> bool {
@@ -21797,7 +27349,7 @@ pub unsafe fn char_traits_lt_38(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn char_traits_lt_41(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
+pub unsafe fn char_traits_lt_67(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
     let a = a.as_ptr() as *const i32;
     let b = b.as_ptr() as *const i32;
     {
@@ -21805,7 +27357,7 @@ pub unsafe fn char_traits_lt_41(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn char_traits_lt_43(a: LvalueRef<Const<u16>>, b: LvalueRef<Const<u16>>) -> bool {
+pub unsafe fn char_traits_lt_69(a: LvalueRef<Const<u16>>, b: LvalueRef<Const<u16>>) -> bool {
     let a = a.as_ptr() as *const u16;
     let b = b.as_ptr() as *const u16;
     {
@@ -21813,7 +27365,7 @@ pub unsafe fn char_traits_lt_43(a: LvalueRef<Const<u16>>, b: LvalueRef<Const<u16
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn char_traits_lt_46(a: LvalueRef<Const<u32>>, b: LvalueRef<Const<u32>>) -> bool {
+pub unsafe fn char_traits_lt_72(a: LvalueRef<Const<u32>>, b: LvalueRef<Const<u32>>) -> bool {
     let a = a.as_ptr() as *const u32;
     let b = b.as_ptr() as *const u32;
     {
@@ -21821,7 +27373,7 @@ pub unsafe fn char_traits_lt_46(a: LvalueRef<Const<u32>>, b: LvalueRef<Const<u32
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn char_traits_lt_49(a: LvalueRef<Const<u8>>, b: LvalueRef<Const<u8>>) -> bool {
+pub unsafe fn char_traits_lt_75(a: LvalueRef<Const<u8>>, b: LvalueRef<Const<u8>>) -> bool {
     let a = a.as_ptr() as *const u8;
     let b = b.as_ptr() as *const u8;
     {
@@ -21829,7 +27381,7 @@ pub unsafe fn char_traits_lt_49(a: LvalueRef<Const<u8>>, b: LvalueRef<Const<u8>>
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn check_position_253(
+pub unsafe fn check_position_335(
     self_: LvalueRef<Const<Vec<libc::c_char>>>,
     mut pos: usize,
     mut name: *const libc::c_char,
@@ -21837,12 +27389,12 @@ pub unsafe fn check_position_253(
     let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
     if (pos) > ((*self_).len() - 1) {
         {
-            temporary!(__tmp_632: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_633: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            temporary!(__tmp_631: Vec<libc::c_char> = ZeroInitialization::zero_init());
-            throwing___throw_out_of_range_37(
+            temporary!(__tmp_871: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_872: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            temporary!(__tmp_870: Vec<libc::c_char> = ZeroInitialization::zero_init());
+            throwing___throw_out_of_range_63(
                 (*temporary!(
-                    __tmp_631 = {
+                    __tmp_870 = {
                         let mut __tmp2 = {
                             let mut __s = {
                                 let mut __tmp2 = {
@@ -21880,7 +27432,7 @@ pub unsafe fn check_position_253(
                                     };
                                     __s.append_chars(
                                         (*temporary!(
-                                            __tmp_632 = u64::format_into(
+                                            __tmp_871 = u64::format_into(
                                                 pos as u64,
                                                 &mut std::fmt::NumBuffer::new()
                                             )
@@ -21907,7 +27459,7 @@ pub unsafe fn check_position_253(
                             };
                             __s.append_chars(
                                 (*temporary!(
-                                    __tmp_633 = u64::format_into(
+                                    __tmp_872 = u64::format_into(
                                         ((*self_).len() - 1) as u64,
                                         &mut std::fmt::NumBuffer::new()
                                     )
@@ -21934,14 +27486,14 @@ pub unsafe fn check_position_253(
         };
     }
 }
-pub unsafe fn throwing_basic_string_substr_103(
+pub unsafe fn throwing_basic_string_substr_160(
     __return: *mut Vec<libc::c_char>,
     self_: LvalueRef<Const<Vec<libc::c_char>>>,
     mut pos: usize,
     mut n: usize,
 ) {
     let self_ = self_.as_ptr() as *const Vec<libc::c_char>;
-    check_position_253(LvalueRef::bind(self_), pos, c"substr".as_ptr());
+    check_position_335(LvalueRef::bind(self_), pos, c"substr".as_ptr());
     __return.write({
         let __range = (pos)..::std::cmp::min((pos).saturating_add(n), (*self_).len() - 1);
         let mut __tmp1 = (&(*self_))[__range].to_vec();
@@ -21950,17 +27502,85 @@ pub unsafe fn throwing_basic_string_substr_103(
     });
     return;
 }
-pub unsafe fn throwing_basic_string_erase_101(
+pub unsafe fn throwing_basic_string_erase_171(
     self_: LvalueRef<Vec<libc::c_char>>,
     mut pos: usize,
     mut n: usize,
 ) -> LvalueRef<Vec<libc::c_char>> {
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
-    check_position_253(LvalueRef::bind(self_), pos, c"erase".as_ptr());
+    check_position_335(LvalueRef::bind(self_), pos, c"erase".as_ptr());
     return LvalueRef::bind({
         (*self_).replace_chars(pos, n, &[]);
         &raw mut (*self_)
     });
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for std_chrono_time_zone
+{
+    type Result = bool;
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_ptr() as *const Self;
+        let b = b.as_ptr() as *const Self;
+        __return.write(libcc2rs::is_lt({
+            let _a: *const Self = a;
+            operator_cmp_157(LvalueRef::bind(_a), LvalueRef::bind(b))
+        }));
+    }
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for std_chrono_time_zone_link
+{
+    type Result = bool;
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_ptr() as *const Self;
+        let b = b.as_ptr() as *const Self;
+        __return.write(libcc2rs::is_lt({
+            let _a: *const Self = a;
+            operator_cmp_162(LvalueRef::bind(_a), LvalueRef::bind(b))
+        }));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for std_chrono_leap_second {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_ptr() as *mut Self;
+        __return.write(*args);
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for std_chrono_time_zone_period {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_ptr() as *mut Self;
+        std_chrono_time_zone_period::constructor_3(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for std_chrono_time_zone_period {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_ptr() as *const Self;
+        __return.write((*args).clone());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for std_chrono_leap_second {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_ptr() as *const Self;
+        __return.write(*args);
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for std_chrono_time_zone {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_ptr() as *mut Self;
+        std_chrono_time_zone::constructor_2(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for std_chrono_time_zone_link {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_ptr() as *mut Self;
+        std_chrono_time_zone_link::constructor_2(__return, RvalueRef::bind(args));
+    }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for std_filesystem_path {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
@@ -22131,14 +27751,23 @@ pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const den_11);
     std::cell::LazyCell::force(&*&raw const num_12);
     std::cell::LazyCell::force(&*&raw const den_13);
-    std::cell::LazyCell::force(&*&raw const num_14);
-    std::cell::LazyCell::force(&*&raw const den_15);
-    std::cell::LazyCell::force(&*&raw const is_steady_34);
-    std::cell::LazyCell::force(&*&raw const is_steady_35);
-    std::cell::LazyCell::force(&*&raw const npos_36);
-    std::cell::LazyCell::force(&*&raw const npos_57);
-    std::cell::LazyCell::force(&*&raw const npos_63);
-    std::cell::LazyCell::force(&*&raw const npos_67);
-    std::cell::LazyCell::force(&*&raw const npos_71);
-    std::cell::LazyCell::force(&*&raw const preferred_separator_93);
+    std::cell::LazyCell::force(&*&raw const num_15);
+    std::cell::LazyCell::force(&*&raw const den_16);
+    std::cell::LazyCell::force(&*&raw const num_18);
+    std::cell::LazyCell::force(&*&raw const den_19);
+    std::cell::LazyCell::force(&*&raw const num_20);
+    std::cell::LazyCell::force(&*&raw const den_21);
+    std::cell::LazyCell::force(&*&raw const is_steady_60);
+    std::cell::LazyCell::force(&*&raw const is_steady_61);
+    std::cell::LazyCell::force(&*&raw const npos_62);
+    std::cell::LazyCell::force(&*&raw const npos_83);
+    std::cell::LazyCell::force(&*&raw const npos_89);
+    std::cell::LazyCell::force(&*&raw const npos_93);
+    std::cell::LazyCell::force(&*&raw const npos_97);
+    std::cell::LazyCell::force(&*&raw const last_119);
+    std::cell::LazyCell::force(&*&raw const January_146);
+    std::cell::LazyCell::force(&*&raw const unique_151);
+    std::cell::LazyCell::force(&*&raw const nonexistent_152);
+    std::cell::LazyCell::force(&*&raw const ambiguous_153);
+    std::cell::LazyCell::force(&*&raw const preferred_separator_163);
 }

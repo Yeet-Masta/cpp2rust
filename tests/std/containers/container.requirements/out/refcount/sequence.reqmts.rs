@@ -1011,6 +1011,253 @@ fn main_0() -> i32 {
     };
     return 0;
 }
+pub fn allocator_allocate_13(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i32> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_14(
+    self_: LvalueRef<
+        CxxAllocator<(
+            Value<std_unique_ptr_int__std_default_delete_int__>,
+            Value<i32>,
+        )>,
+    >,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<(
+    Value<std_unique_ptr_int__std_default_delete_int__>,
+    Value<i32>,
+)> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<(
+        Value<std_unique_ptr_int__std_default_delete_int__>,
+        Value<i32>,
+    )> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_15(
+    self_: LvalueRef<CxxAllocator<i64>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i64> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i64> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_16(
+    self_: LvalueRef<CxxAllocator<p67_assign_fill_Element>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<p67_assign_fill_Element> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<p67_assign_fill_Element> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_max_size_17(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub fn allocator_max_size_18(
+    _a0: LvalueRef<
+        Const<
+            CxxAllocator<(
+                Value<std_unique_ptr_int__std_default_delete_int__>,
+                Value<i32>,
+            )>,
+        >,
+    >,
+) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(16usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_19(_a0: LvalueRef<Const<CxxAllocator<i64>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i64>() as u64) as usize;
+}
+pub fn allocator_max_size_20(
+    _a0: LvalueRef<Const<CxxAllocator<p67_assign_fill_Element>>>,
+) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(4usize as u64)
+        as usize;
+}
+pub fn allocator_construct_21(
+    _a0: LvalueRef<CxxAllocator<i64>>,
+    mut object: Ptr<i64>,
+    args: LvalueRef<p38_insert_range_by_conversion_function_Ratio>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i64>();
+        (__p.clone()).write(
+            ({
+                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                    (args).clone(),
+                ))
+            }) as i64,
+        );
+        __p
+    };
+}
+pub fn allocator_construct_22(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: LvalueRef<p38_insert_range_best_conversion_function_Level>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(
+            ({
+                p38_insert_range_best_conversion_function_Level::to_i16(LvalueRef::bind(
+                    (args).clone(),
+                ))
+            }) as i32,
+        );
+        __p
+    };
+}
+pub fn allocator_construct_23(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: LvalueRef<i32>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_24(
+    _a0: LvalueRef<CxxAllocator<i64>>,
+    mut object: Ptr<i64>,
+    args: RvalueRef<i64>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i64>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_25(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_26(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: LvalueRef<Const<i32>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_27(
+    _a0: LvalueRef<
+        CxxAllocator<(
+            Value<std_unique_ptr_int__std_default_delete_int__>,
+            Value<i32>,
+        )>,
+    >,
+    mut object: Ptr<(
+        Value<std_unique_ptr_int__std_default_delete_int__>,
+        Value<i32>,
+    )>,
+    args: RvalueRef<(
+        Value<std_unique_ptr_int__std_default_delete_int__>,
+        Value<i32>,
+    )>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<(
+            Value<std_unique_ptr_int__std_default_delete_int__>,
+            Value<i32>,
+        )>();
+        Constructor::construct(__p.clone(), (((args).clone()).bind_rvalue(),));
+        __p
+    };
+}
+pub fn allocator_construct_28(
+    _a0: LvalueRef<CxxAllocator<p67_assign_fill_Element>>,
+    mut object: Ptr<p67_assign_fill_Element>,
+    args: RvalueRef<p67_assign_fill_Element>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<p67_assign_fill_Element>();
+        p67_assign_fill_Element::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_29(
+    _a0: LvalueRef<CxxAllocator<p67_assign_fill_Element>>,
+    mut object: Ptr<p67_assign_fill_Element>,
+    args: LvalueRef<Const<p67_assign_fill_Element>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<p67_assign_fill_Element>();
+        p67_assign_fill_Element::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_destroy_30(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_31(
+    _a0: LvalueRef<
+        CxxAllocator<(
+            Value<std_unique_ptr_int__std_default_delete_int__>,
+            Value<i32>,
+        )>,
+    >,
+    mut object: Ptr<(
+        Value<std_unique_ptr_int__std_default_delete_int__>,
+        Value<i32>,
+    )>,
+) {
+    let _a0 = _a0.as_pointer();
+    Destructible::destroy(ReferenceBinding::bind_lvalue((object).clone()));
+}
+pub fn allocator_destroy_32(_a0: LvalueRef<CxxAllocator<i64>>, mut object: Ptr<i64>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_33(
+    _a0: LvalueRef<CxxAllocator<p67_assign_fill_Element>>,
+    mut object: Ptr<p67_assign_fill_Element>,
+) {
+    let _a0 = _a0.as_pointer();
+}
 pub fn pair_construct_5(
     __return: Ptr<(
         Value<std_unique_ptr_int__std_default_delete_int__>,

@@ -182,6 +182,98 @@ fn main_0() -> i32 {
     };
     return 0;
 }
+pub fn allocator_allocate_4(
+    self_: LvalueRef<CxxAllocator<p4_function_pointer_Item>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<p4_function_pointer_Item> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<p4_function_pointer_Item> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_allocate_5(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i32> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_6(
+    _a0: LvalueRef<Const<CxxAllocator<p4_function_pointer_Item>>>,
+) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(8usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_7(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub fn allocator_construct_8(
+    _a0: LvalueRef<CxxAllocator<p4_function_pointer_Item>>,
+    mut object: Ptr<p4_function_pointer_Item>,
+    args: LvalueRef<Const<p4_function_pointer_Item>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<p4_function_pointer_Item>();
+        (__p.clone()).write(*args.upgrade().deref());
+        __p
+    };
+}
+pub fn allocator_construct_9(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: LvalueRef<Const<i32>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_10(
+    _a0: LvalueRef<CxxAllocator<p4_function_pointer_Item>>,
+    mut object: Ptr<p4_function_pointer_Item>,
+    args: RvalueRef<p4_function_pointer_Item>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<p4_function_pointer_Item>();
+        (__p.clone()).write(*args.upgrade().deref());
+        __p
+    };
+}
+pub fn allocator_construct_11(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_destroy_12(
+    _a0: LvalueRef<CxxAllocator<p4_function_pointer_Item>>,
+    mut object: Ptr<p4_function_pointer_Item>,
+) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_13(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
+}
 impl Invocable<(LvalueRef<i32>, LvalueRef<i32>)> for p4_function_object_Descending {
     type InvocableResult = bool;
     fn invoke(f: LvalueRef<Self>, __args: (LvalueRef<i32>, LvalueRef<i32>)) -> bool {

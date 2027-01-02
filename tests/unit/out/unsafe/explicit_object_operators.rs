@@ -550,6 +550,14 @@ unsafe fn main_0() -> i32 {
     });
     0
 }
+pub unsafe fn allocator_operator_EqualEqual_34(
+    _a0: LvalueRef<Const<CxxAllocator<std_variant_int__Tree_ptr_>>>,
+    _a1: LvalueRef<Const<CxxAllocator<std_variant_int__Tree_ptr_>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_variant_int__Tree_ptr_>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<std_variant_int__Tree_ptr_>;
+    return true;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for std_variant_int__Tree_ptr_ {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;

@@ -1257,37 +1257,54 @@ void Converter::EmitRequirementImpls() {
     return;
   }
   for (const auto &impl : *requirements_) {
-    auto type = impl.types.front();
-    auto *self = type->getAsRecordDecl();
-    if (!impl.calls.empty()) {
-      if (!forwarded_to_.contains(&impl)) {
-        continue;
-      }
-      if (decl_ids_.insert("OrphanRuleMarker").second) {
-        StrCat("pub struct OrphanRuleMarker;");
-      }
-    } else if (!self || !IsUserDefinedDecl(self) || AsLambdaClass(type) ||
-               IsUnusedLibraryDecl(self)) {
-      continue;
-    }
-    auto self_name = GetUnboxedTypeAsString(type);
-    clang::FunctionDecl *first_method =
-        impl.methods.empty()
-            ? nullptr
-            : const_cast<clang::FunctionDecl *>(impl.methods.front());
-    ScopedValue push_fn(curr_function_, first_method);
-    auto header =
-        std::format("impl {} for {}", GetRequirementTraitPath(impl), self_name);
-    if (!decl_ids_.insert(header).second) {
-      continue;
-    }
-    StrCat(header);
-    PushBrace impl_brace(*this);
-    EmitRequirementAliases(impl);
-    for (const auto *method : impl.methods) {
-      EmitRequirementMethod(method, GetOverloadTag(impl));
+    EmitRequirementImpl(impl);
+  }
+  ScopedValue without_const(requirement_without_const_, true);
+  for (const auto &impl : *requirements_) {
+    if (impl.from_iterator && impl.calls.empty()) {
+      EmitRequirementImpl(impl);
     }
   }
+}
+
+void Converter::EmitRequirementImpl(const RuleRegistry::RequirementImpl &impl) {
+  auto type = impl.types.front();
+  auto *self = type->getAsRecordDecl();
+  if (!impl.calls.empty()) {
+    if (!forwarded_to_.contains(&impl)) {
+      return;
+    }
+    if (decl_ids_.insert("OrphanRuleMarker").second) {
+      StrCat("pub struct OrphanRuleMarker;");
+    }
+  } else if (!self || !IsUserDefinedDecl(self) || AsLambdaClass(type) ||
+             IsUnusedLibraryDecl(self)) {
+    return;
+  }
+  auto self_name = GetUnboxedTypeAsString(type);
+  clang::FunctionDecl *first_method =
+      impl.methods.empty()
+          ? nullptr
+          : const_cast<clang::FunctionDecl *>(impl.methods.front());
+  ScopedValue push_fn(curr_function_, first_method);
+  auto header =
+      std::format("impl {} for {}", GetRequirementTraitPath(impl), self_name);
+  if (!decl_ids_.insert(header).second) {
+    return;
+  }
+  StrCat(header);
+  PushBrace impl_brace(*this);
+  EmitRequirementAliases(impl);
+  for (const auto *method : impl.methods) {
+    EmitRequirementMethod(method, GetOverloadTag(impl));
+  }
+}
+
+clang::QualType Converter::GetRequirementParamType(clang::QualType type) {
+  return requirement_without_const_ && type->isLValueReferenceType()
+             ? ctx_.getLValueReferenceType(
+                   type->getPointeeType().getUnqualifiedType())
+             : type;
 }
 
 std::string Converter::GetStoragePointerAsString(std::string object) {
@@ -1311,12 +1328,14 @@ Converter::GetRequirementTraitArgs(const RuleRegistry::RequirementImpl &impl) {
   }
   std::vector<std::string> args;
   for (size_t i = 1; i < pack; ++i) {
-    args.push_back(GetRequirementArgAsString(types[i]));
+    args.push_back(
+        GetRequirementArgAsString(GetRequirementParamType(types[i])));
   }
   if (pack < types.size() || pack < params->size()) {
     std::string tuple = "(";
     for (size_t i = pack; i < types.size(); ++i) {
-      tuple += GetRequirementArgAsString(types[i]) + ',';
+      tuple +=
+          GetRequirementArgAsString(GetRequirementParamType(types[i])) + ',';
     }
     args.push_back(tuple + GetOverloadTag(impl) + ')');
   }
@@ -1414,7 +1433,7 @@ void Converter::EmitRequirementMethod(const clang::FunctionDecl *method,
       has_pack ? pattern->getNumParams() - 1 : method->getNumParams();
   auto params = method->parameters();
   auto spell_param = [&](const clang::ParmVarDecl *param) {
-    auto type = param->getType();
+    auto type = GetRequirementParamType(param->getType());
     return IsReferenceToObject(type) ? GetReferenceMarkerAsString(type)
                                      : ToString(type);
   };
@@ -1458,9 +1477,11 @@ void Converter::EmitRequirementMethod(const clang::FunctionDecl *method,
     if (IsReferenceToObject(param->getType())) {
       auto name = GetNamedDeclAsString(param);
       StrCat(std::format("let {} = {};", name,
-                         GetReferredObjectPointer(name, param->getType())));
+                         GetReferredObjectPointer(
+                             name, GetRequirementParamType(param->getType()))));
     }
   }
+  ScopedValue own_const(requirement_without_const_, false);
   PushExprKind push(*this, ExprKind::Void);
   ConvertFullExpression([&] {
     if (storage) {
@@ -2002,20 +2023,25 @@ bool Converter::VisitFunctionTemplateDecl(clang::FunctionTemplateDecl *decl) {
       decl != canonical && !hidden) {
     return false;
   }
-  for (auto *function_decl : decl->specializations()) {
+  llvm::SmallVector<clang::FunctionDecl *> specs(decl->specializations());
+  for (auto *function_decl : specs) {
     if (function_decl->getTemplateSpecializationKind() ==
             clang::TSK_ExplicitSpecialization ||
         IsLibraryOnlySpecialization(function_decl) ||
         IsUnusedLibraryDecl(function_decl)) {
       continue;
     }
-    VisitFunctionDecl(function_decl);
+    // A friend declaration may follow the definition.
+    auto *definition = function_decl->getDefinition();
+    VisitFunctionDecl(definition ? definition : function_decl);
   }
   return false;
 }
 
 bool Converter::VisitVarTemplateDecl(clang::VarTemplateDecl *decl) {
-  for (auto *var_decl : decl->specializations()) {
+  llvm::SmallVector<clang::VarTemplateSpecializationDecl *> specs(
+      decl->specializations());
+  for (auto *var_decl : specs) {
     if (!IsUnusedLibraryDecl(var_decl)) {
       VisitVarDecl(var_decl);
     }
@@ -2591,7 +2617,9 @@ void Converter::ConvertInnerRecords(clang::RecordDecl *decl) {
       }
     }
     if (auto *nested_tmpl = clang::dyn_cast<clang::ClassTemplateDecl>(d)) {
-      for (auto *spec : nested_tmpl->specializations()) {
+      llvm::SmallVector<clang::ClassTemplateSpecializationDecl *> specs(
+          nested_tmpl->specializations());
+      for (auto *spec : specs) {
         if (IsLibraryOnlySpecialization(spec)) {
           continue;
         }
@@ -2625,7 +2653,8 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
       }
       if (auto *tmpl = clang::dyn_cast_or_null<clang::FunctionTemplateDecl>(
               friend_decl->getFriendDecl())) {
-        for (auto *spec : tmpl->specializations()) {
+        llvm::SmallVector<clang::FunctionDecl *> specs(tmpl->specializations());
+        for (auto *spec : specs) {
           // Those of other classes are converted with them.
           if (spec->isThisDeclarationADefinition() &&
               !clang::isa<clang::CXXMethodDecl>(spec)) {
@@ -3421,6 +3450,10 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
     clear_storage(field);
     auto field_name = GetNamedDeclAsString(field);
     auto *init = GetFieldInitializer(decl, field);
+    if (auto *inherited =
+            clang::dyn_cast_or_null<clang::CXXInheritedCtorInitExpr>(init)) {
+      init = BuildInheritedConstruct(*sema_, decl, inherited);
+    }
     auto receiver = GetFieldPlacementReceiver(field_name);
     if (IsEmptyBase(field)) {
       receiver = GetFieldAs(field, std::format("(*this).{}", field_name));
@@ -3453,10 +3486,6 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
       }
       continue;
     }
-    if (auto *inherited =
-            clang::dyn_cast_or_null<clang::CXXInheritedCtorInitExpr>(init)) {
-      init = BuildInheritedConstruct(*sema_, decl, inherited);
-    }
     if (init && GetBaseOfField(field) &&
         !GetVirtualBaseFields(field->getType()->getAsCXXRecordDecl()).empty()) {
       ConstructBase(record_decl, field, init, receiver);
@@ -3474,9 +3503,15 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
       std::string declarations;
       {
         ScopedValue scope(initializer_temporaries_, &declarations);
+        ScopedValue borrows(borrows_, false);
         Buffer buf(*this);
         ConvertFieldInit(field, init);
         value = std::move(buf).str();
+        // A copy of another field gives it back before the write.
+        if (borrows_ && init &&
+            (ReferencesThis(init) || IsDefaultInitWithThis(init))) {
+          value = std::format("{{ {} }}", value);
+        }
       }
       auto write = field->isBitField()
                        ? WriteBitFieldOf("this", field, value)
@@ -6930,6 +6965,13 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
     Convert(sub_expr);
     break;
   case clang::CastKind::CK_UserDefinedConversion:
+    // clang doesn't load the function pointer that a conversion function for a
+    // call returns a reference to.
+    if (expr->isPRValue() && sub_expr->isGLValue() &&
+        type->isFunctionPointerType()) {
+      StrCat(ConvertFreshRValue(sub_expr));
+      break;
+    }
     // The call of the conversion function has the type, also as an lvalue.
     if (expr->isGLValue() ||
         ctx_.hasSameUnqualifiedType(type, sub_expr->getType())) {
@@ -9876,6 +9918,20 @@ Converter::GetElementConstruct(clang::CXXConstructExpr *expr) {
                            llvm::ArrayRef(expr->getArgs(), expr->getNumArgs()));
 }
 
+// The effects of the arguments of a variadic constructor without parameters,
+// which can't use them.
+std::string Converter::ConvertUnusedArguments(clang::CXXConstructExpr *expr) {
+  std::string effects;
+  if (expr->getConstructor()->getNumParams() == 0) {
+    for (auto *arg : expr->arguments()) {
+      if (arg->HasSideEffects(ctx_)) {
+        effects += std::format("let _ = {};", ConvertFreshRValue(arg));
+      }
+    }
+  }
+  return effects;
+}
+
 void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
   if (ConvertInBlockStorage(expr)) {
     return;
@@ -9918,7 +9974,22 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
     }
     args += std::format("{}{}", i ? ", " : "", converted);
   }
-  if (in_place_.object_tail && hoist_temps.empty() &&
+  std::string effects;
+  if (ctor->isVariadic()) {
+    auto rest = llvm::ArrayRef(expr->getArgs(), expr->getNumArgs())
+                    .drop_front(ctor->getNumParams());
+    if (ctor->getNumParams() == 0) {
+      effects = ConvertUnusedArguments(expr);
+    } else {
+      args +=
+          std::format("{}{}", args.empty() ? "" : ", ", ConvertArg(expr, [&] {
+                        StrCat("Box::<[VaArg]>::from([");
+                        EmitVariadicArgs(rest, /*into_va_arg=*/true);
+                        StrCat("])");
+                      }));
+    }
+  }
+  if (in_place_.object_tail && hoist_temps.empty() && effects.empty() &&
       full_expression_temporaries_->empty()) {
     auto record_name = GetRecordName(ctor->getParent());
     if (auto name = GetCtorName(ctor); name == kConstructName) {
@@ -9929,11 +10000,12 @@ void Converter::ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr) {
     }
     return;
   }
-  StrCat(std::format("{}::{}{}({}{}{}{})", GetRecordName(ctor->getParent()),
-                     GetCtorName(ctor), complete ? "_base" : "",
-                     in_place_.receiver,
-                     complete ? std::format(", {}", complete) : "",
-                     args.empty() ? "" : ", ", args));
+  auto call = std::format("{}::{}{}({}{}{}{})",
+                          GetRecordName(ctor->getParent()), GetCtorName(ctor),
+                          complete ? "_base" : "", in_place_.receiver,
+                          complete ? std::format(", {}", complete) : "",
+                          args.empty() ? "" : ", ", args);
+  StrCat(effects.empty() ? call : std::format("{{ {}{} }}", effects, call));
 }
 
 void Converter::ConstructInPlace(clang::Expr *init, std::string receiver) {
@@ -10347,7 +10419,10 @@ bool Converter::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
        !(ctor->isUserProvided() && IsUserDefinedDecl(ctor)) &&
        !IsConvertibleDefaultConstructor(ctor)) ||
       (ConstructsDefaultValue(ctor) && in_place_.expr != expr)) {
-    EmitFresh(GetDefaultAsString(expr->getType()));
+    auto effects = ConvertUnusedArguments(expr);
+    auto value = GetDefaultAsString(expr->getType());
+    EmitFresh(effects.empty() ? value
+                              : std::format("{{ {}{} }}", effects, value));
     return false;
   }
 
@@ -10846,7 +10921,10 @@ bool Converter::TraverseClassTemplateSpecializationDecl(
 
 bool Converter::VisitClassTemplateDecl(clang::ClassTemplateDecl *decl) {
   auto &src_mgr = ctx_.getSourceManager();
-  for (auto decl : decl->specializations()) {
+  // Others may be instantiated while they are converted.
+  llvm::SmallVector<clang::ClassTemplateSpecializationDecl *> specs(
+      decl->specializations());
+  for (auto *decl : specs) {
     if (IsLibraryOnlySpecialization(decl) || IsUnusedLibraryDecl(decl)) {
       continue;
     }
@@ -11381,7 +11459,10 @@ void Converter::ConvertFunctionParameters(clang::FunctionDecl *decl) {
     }
     return;
   }
-  ConvertParamList(DefinitionParameters(decl), decl->isVariadic());
+  ConvertParamList(DefinitionParameters(decl),
+                   decl->isVariadic() &&
+                       !(clang::isa<clang::CXXConstructorDecl>(decl) &&
+                         decl->getNumParams() == 0));
 }
 
 // Whether decl is noexcept, but executes code that can throw.

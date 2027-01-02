@@ -948,6 +948,70 @@ pub unsafe fn rotate_15(
     Constructor::construct(__return, ((&result).bind_lvalue_const(),));
     return;
 }
+pub unsafe fn allocator_allocate_16(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut i32 {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<i32>;
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_17(
+    self_: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Vec<libc::c_char> {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Vec<libc::c_char>>;
+    return <CxxAllocator<Vec<libc::c_char>> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_18(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<i32>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_19(
+    _a0: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
+) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Vec<libc::c_char>>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Vec<libc::c_char>>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_20(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: *mut i32,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i32>;
+    let args = args.as_ptr() as *mut i32;
+    {
+        let __p: *mut i32 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_21(
+    _a0: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
+    mut object: *mut Vec<libc::c_char>,
+    args: RvalueRef<Vec<libc::c_char>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Vec<libc::c_char>>;
+    let args = args.as_ptr() as *mut Vec<libc::c_char>;
+    {
+        let __p: *mut Vec<libc::c_char> = (object as *mut ::libc::c_void).cast();
+        (__p).write(std::mem::replace(&mut (*args), vec![0]));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_22(_a0: LvalueRef<CxxAllocator<i32>>, mut object: *mut i32) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i32>;
+}
+pub unsafe fn allocator_destroy_23(
+    _a0: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
+    mut object: *mut Vec<libc::c_char>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Vec<libc::c_char>>;
+    Destructible::destroy(ReferenceBinding::bind_lvalue(object));
+}
 pub unsafe fn basic_string_construct_8(
     __return: *mut Vec<libc::c_char>,
     mut first: Cc,
@@ -1075,6 +1139,26 @@ pub unsafe fn basic_string_insert_10(
     );
     return;
 }
+pub unsafe fn vector_reserve_range_24(
+    _a0: LvalueRef<CxxVector<i32>>,
+    _a1: LvalueRef<Const<Sq>>,
+    _a2: LvalueRef<Const<Sq>>,
+    mut _a3: InputIteratorTag,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxVector<i32>;
+    let _a1 = _a1.as_ptr() as *const Sq;
+    let _a2 = _a2.as_ptr() as *const Sq;
+}
+pub unsafe fn vector_reserve_range_25(
+    _a0: LvalueRef<CxxVector<Vec<libc::c_char>>>,
+    _a1: LvalueRef<Const<Ch>>,
+    _a2: LvalueRef<Const<Ch>>,
+    mut _a3: InputIteratorTag,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxVector<Vec<libc::c_char>>;
+    let _a1 = _a1.as_ptr() as *const Ch;
+    let _a2 = _a2.as_ptr() as *const Ch;
+}
 pub unsafe fn vector_construct_values_3(
     __return: *mut CxxVector<i32>,
     mut first: Sq,
@@ -1086,6 +1170,12 @@ pub unsafe fn vector_construct_values_3(
         result,
         ((allocator).bind_lvalue_const(),)
     ));
+    vector_reserve_range_24(
+        LvalueRef::bind(&mut result),
+        LvalueRef::bind(&first),
+        LvalueRef::bind(&last),
+        InputIteratorTag,
+    );
     'loop_: while Sq::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
         'for_body: {
             &mut *CxxVector::emplace_back(
@@ -1108,6 +1198,12 @@ pub unsafe fn vector_construct_values_6(
     object!(result, CxxVector<Vec<libc::c_char>>, |result| {
         Constructor::construct(result, ((allocator).bind_lvalue_const(),))
     });
+    vector_reserve_range_25(
+        LvalueRef::bind(&mut result),
+        LvalueRef::bind(&first),
+        LvalueRef::bind(&last),
+        InputIteratorTag,
+    );
     'loop_: while Ch::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
         'for_body: {
             {
@@ -1133,6 +1229,12 @@ pub unsafe fn vector_assign_values_5(
 ) {
     let self_ = self_.as_ptr() as *mut CxxVector<i32>;
     CxxVector::clear((self_).bind_lvalue());
+    vector_reserve_range_24(
+        LvalueRef::bind(self_),
+        LvalueRef::bind(&first),
+        LvalueRef::bind(&last),
+        InputIteratorTag,
+    );
     'loop_: while Sq::operator_ne(LvalueRef::bind(&raw const first), LvalueRef::bind(&last)) {
         'for_body: {
             &mut *CxxVector::emplace_back(

@@ -7966,6 +7966,62 @@ pub unsafe fn min_element_92(
     Constructor::construct(__return, ((&mut result).bind_rvalue(),));
     return;
 }
+pub unsafe fn allocator_operator_EqualEqual_144(
+    _a0: LvalueRef<Const<CxxAllocator<i32>>>,
+    _a1: LvalueRef<Const<CxxAllocator<i32>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<i32>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<i32>;
+    return true;
+}
+pub unsafe fn allocator_operator_EqualEqual_145(
+    _a0: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
+    _a1: LvalueRef<Const<CxxAllocator<Vec<libc::c_char>>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Vec<libc::c_char>>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<Vec<libc::c_char>>;
+    return true;
+}
+pub unsafe fn allocator_operator_EqualEqual_146(
+    _a0: LvalueRef<Const<CxxAllocator<(Vec<libc::c_char>, Vec<libc::c_char>)>>>,
+    _a1: LvalueRef<Const<CxxAllocator<(Vec<libc::c_char>, Vec<libc::c_char>)>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<(Vec<libc::c_char>, Vec<libc::c_char>)>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<(Vec<libc::c_char>, Vec<libc::c_char>)>;
+    return true;
+}
+pub unsafe fn pair_compare_147(
+    a: LvalueRef<Const<Vec<libc::c_char>>>,
+    b: LvalueRef<Const<Vec<libc::c_char>>>,
+) -> libcc2rs::StrongOrdering {
+    let a = a.as_ptr() as *const Vec<libc::c_char>;
+    let b = b.as_ptr() as *const Vec<libc::c_char>;
+    {
+        return StrongOrdering::from((*a).compare_chars((*b).chars()));
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub unsafe fn pair_operator_Spaceship_148(
+    a: LvalueRef<Const<(Vec<libc::c_char>, Vec<libc::c_char>)>>,
+    b: LvalueRef<Const<(Vec<libc::c_char>, Vec<libc::c_char>)>>,
+) -> libcc2rs::StrongOrdering {
+    let a = a.as_ptr() as *const (Vec<libc::c_char>, Vec<libc::c_char>);
+    let b = b.as_ptr() as *const (Vec<libc::c_char>, Vec<libc::c_char>);
+    let mut order: libcc2rs::StrongOrdering = {
+        let _a: *const Vec<libc::c_char> = &(*a).0;
+        let _b: *const Vec<libc::c_char> = &(*b).0;
+        pair_compare_147(LvalueRef::bind(_a), LvalueRef::bind(_b))
+    };
+    return if !(libcc2rs::is_eq(order)) {
+        order
+    } else {
+        {
+            let _a: *const Vec<libc::c_char> = &(*a).1;
+            let _b: *const Vec<libc::c_char> = &(*b).1;
+            pair_compare_147(LvalueRef::bind(_a), LvalueRef::bind(_b))
+        }
+    };
+}
 impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>>
     for std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_
 {

@@ -585,6 +585,52 @@ pub unsafe fn make_pair_3(__return: *mut (i32, T), x: RvalueRef<i32>, y: RvalueR
     }
     panic!("ub: non-void function does not return a value")
 }
+pub unsafe fn allocator_allocate_6(
+    self_: LvalueRef<CxxAllocator<(i32, T)>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut (i32, T) {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<(i32, T)>;
+    return <CxxAllocator<(i32, T)> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_7(_a0: LvalueRef<Const<CxxAllocator<(i32, T)>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<(i32, T)>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<(i32, T)>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_8(
+    _a0: LvalueRef<CxxAllocator<(i32, T)>>,
+    mut object: *mut (i32, T),
+    args: RvalueRef<(i32, T)>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<(i32, T)>;
+    let args = args.as_ptr() as *mut (i32, T);
+    {
+        let __p: *mut (i32, T) = (object as *mut ::libc::c_void).cast();
+        Constructor::construct(__p, ((args).bind_rvalue(),));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_9(
+    _a0: LvalueRef<CxxAllocator<(i32, T)>>,
+    mut object: *mut (i32, T),
+    args: LvalueRef<Const<(i32, T)>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<(i32, T)>;
+    let args = args.as_ptr() as *const (i32, T);
+    {
+        let __p: *mut (i32, T) = (object as *mut ::libc::c_void).cast();
+        Constructor::construct(__p, ((args).bind_lvalue_const(),));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_10(
+    _a0: LvalueRef<CxxAllocator<(i32, T)>>,
+    mut object: *mut (i32, T),
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<(i32, T)>;
+    Destructible::destroy(ReferenceBinding::bind_lvalue(object));
+}
 pub unsafe fn pair_construct_1(
     __return: *mut (i32, T),
     first: RvalueRef<i32>,
@@ -652,11 +698,7 @@ impl
         let args_3 = args_3.as_ptr() as *mut i32;
         &({
             let __p: *mut (i32, T) = (p as *mut ::libc::c_void).cast();
-            (__p).write((*args_2, {
-                let mut __v: T = ZeroInitialization::zero_init();
-                T::constructor_1(&raw mut __v, *args_3);
-                __v
-            }));
+            pair_construct_1(__p, RvalueRef::bind(args_2), RvalueRef::bind(args_3));
             __p
         });
     }

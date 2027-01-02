@@ -712,7 +712,7 @@ fn main_0() -> i32 {
             match (
                 match (
                     {
-                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((3) as u64));
+                        libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put((3 as usize) as u64));
                         libcc2rs::cout()
                     },
                     { { (*a.borrow())[2_usize] } },

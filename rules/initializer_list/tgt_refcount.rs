@@ -4,7 +4,7 @@
 use libcc2rs::*;
 
 fn t1<T1: ByteRepr>() -> CxxInitializerList<T1> {
-    CxxInitializerList::zero_init()
+    CxxInitializerList::<T1>::zero_init()
 }
 
 fn f1<T1: ByteRepr>(a0: &CxxInitializerList<T1>) -> usize {

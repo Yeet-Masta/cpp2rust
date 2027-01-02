@@ -192,6 +192,118 @@ impl std_bad_alloc {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[virtual_delete]
+#[memberwise(copy_assign, move_assign)]
+pub struct std_bad_array_new_length {
+    pub __base: std_bad_alloc,
+}
+impl std_bad_array_new_length {
+    const __VTABLE_0: std_exception_VTable = std_exception_VTable {
+        __type: TypeInfo::of::<std_bad_array_new_length>(c"St20bad_array_new_length"),
+        __cast: |__this, __type| unsafe {
+            let __p = derived_ptr!(__this, std_bad_array_new_length, __base.__base)
+                as *mut std_bad_array_new_length;
+            if __type == ::std::any::TypeId::of::<()>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<std_bad_array_new_length>() {
+                return __p.cast();
+            }
+            if __type == ::std::any::TypeId::of::<std_bad_alloc>() {
+                return (base_ptr!(__p, __base) as *mut std_bad_alloc).cast();
+            }
+            ::core::ptr::null_mut()
+        },
+        __delete: |__this| unsafe {
+            let __p = derived_ptr!(__this, std_bad_array_new_length, __base.__base)
+                as *mut std_bad_array_new_length;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
+            ::std::mem::drop(Box::from_raw(__p));
+        },
+        __destroy: |__this| unsafe {
+            let __p = derived_ptr!(__this, std_bad_array_new_length, __base.__base)
+                as *mut std_bad_array_new_length;
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        },
+        what: |__this| unsafe {
+            std_bad_array_new_length::what(LvalueRef::bind(derived_ptr!(
+                __this.as_ptr() as *const std_exception,
+                std_bad_array_new_length,
+                __base.__base
+            )
+                as *const std_bad_array_new_length))
+        },
+    };
+    pub unsafe fn what_virtual(
+        this: LvalueRef<Const<std_bad_array_new_length>>,
+    ) -> *const libc::c_char {
+        std_exception::what_virtual(LvalueRef::bind(base_ptr!(
+            this.as_ptr() as *const std_bad_array_new_length,
+            __base.__base
+        ) as *const std_exception))
+    }
+}
+impl std_bad_array_new_length {
+    unsafe fn delete_virtual(__p: *mut std_bad_array_new_length) {
+        let __p = base_ptr!(__p, __base.__base) as *mut std_exception;
+        let __f = (*__p).__vptr.get().__delete;
+        __f(__p);
+    }
+}
+impl std_bad_array_new_length {
+    unsafe fn destroy_virtual(this: LvalueRef<std_bad_array_new_length>) {
+        let __p = this.as_ptr() as *mut std_bad_array_new_length;
+        let __p = base_ptr!(__p, __base.__base) as *mut std_exception;
+        let __f = (*__p).__vptr.get().__destroy;
+        __f(__p);
+    }
+}
+impl std_bad_array_new_length {
+    pub unsafe fn what(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = this.as_ptr() as *const std_bad_array_new_length;
+        return c"std::bad_array_new_length".as_ptr();
+    }
+    pub unsafe fn constructor_1(this: *mut Self) {
+        std_bad_alloc::constructor_1(&raw mut (*this).__base);
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
+        (&raw mut (*this).__base.__base.__vptr)
+            .write(VPtr::new(&std_bad_array_new_length::__VTABLE_0));
+    }
+    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<std_bad_array_new_length>>) {
+        let _a0 = _a0.as_ptr() as *const std_bad_array_new_length;
+        std_bad_alloc::constructor_2(&raw mut (*this).__base, LvalueRef::bind(&(*_a0).__base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
+        (&raw mut (*this).__base.__base.__vptr)
+            .write(VPtr::new(&std_bad_array_new_length::__VTABLE_0));
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<std_bad_array_new_length>) {
+        let _a0 = _a0.as_ptr() as *mut std_bad_array_new_length;
+        std_bad_alloc::constructor_3(&raw mut (*this).__base, RvalueRef::bind(&mut (*_a0).__base));
+        let _unwind = ::libcc2rs::UnwindGuard::new({
+            let this = this.clone();
+            move || {
+                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
+            }
+        });
+        (&raw mut (*this).__base.__base.__vptr)
+            .write(VPtr::new(&std_bad_array_new_length::__VTABLE_0));
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct std_default_delete_Mem_ {
     __empty: EmptyObject,
@@ -1538,7 +1650,77 @@ unsafe fn main_0() -> i32 {
     }));
     return 0;
 }
-pub unsafe fn throwing___throw_length_error_20(mut what: *const libc::c_char) {
+pub unsafe fn allocator_max_size_20(_a0: LvalueRef<Const<CxxAllocator<X>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<X>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<X>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_21(
+    _a0: LvalueRef<CxxAllocator<X>>,
+    mut object: *mut X,
+    args: RvalueRef<X>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<X>;
+    let args = args.as_ptr() as *mut X;
+    {
+        let __p: *mut X = (object as *mut ::libc::c_void).cast();
+        X::constructor_2(__p, LvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_22(
+    _a0: LvalueRef<CxxAllocator<X>>,
+    mut object: *mut X,
+    args: LvalueRef<Const<X>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<X>;
+    let args = args.as_ptr() as *const X;
+    {
+        let __p: *mut X = (object as *mut ::libc::c_void).cast();
+        X::constructor_2(__p, LvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_23(_a0: LvalueRef<CxxAllocator<X>>, mut object: *mut X) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<X>;
+    <X as Destructible>::destroy(LvalueRef::bind(&raw mut (*object)));
+}
+pub unsafe fn throwing_allocator_allocate_24(
+    self_: LvalueRef<CxxAllocator<X>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut X {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<X>;
+    if (n)
+        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<X>() as u64)
+            as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n) > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<X>() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_25();
+    }
+    return <CxxAllocator<X> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn throwing___throw_length_error_26(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_length_error = Box::leak(Box::new(<std_length_error>::zero_init()));
@@ -1557,7 +1739,7 @@ pub unsafe fn throwing___throw_length_error_20(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_alloc_21() {
+pub unsafe fn throwing___throw_bad_alloc_25() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
@@ -1573,18 +1755,18 @@ pub unsafe fn throwing___throw_bad_alloc_21() {
         ],
     );
 }
-pub unsafe fn check_memory_of_vector_22(mut n: usize) {
+pub unsafe fn check_memory_of_vector_27(mut n: usize) {
     if (n) > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<X>() as u64) as usize)
     {
-        throwing___throw_bad_alloc_21();
+        throwing___throw_bad_alloc_25();
     }
 }
 pub unsafe fn throwing_vector_reserve_19(self_: LvalueRef<CxxVector<X>>, mut n: usize) {
     let self_ = self_.as_ptr() as *mut CxxVector<X>;
     if (n) > ((*self_).max_size()) {
-        throwing___throw_length_error_20(c"vector::reserve".as_ptr());
+        throwing___throw_length_error_26(c"vector::reserve".as_ptr());
     }
-    check_memory_of_vector_22(n);
+    check_memory_of_vector_27(n);
     CxxVector::reserve((self_).bind_lvalue(), n);
 }
 pub struct OrphanRuleMarker;

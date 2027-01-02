@@ -58,6 +58,14 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
+pub unsafe fn allocator_allocate_6(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut i32 {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<i32>;
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
 pub unsafe fn allocator_max_size_0(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
     let _a0 = _a0.as_ptr() as *const CxxAllocator<i32>;
     return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)

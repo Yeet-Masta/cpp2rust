@@ -308,7 +308,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__Tracked__ {
     pub unsafe fn constructor_1_3(this: *mut Self, args: RvalueRef<(i32, Tracked)>) {
         let args = args.as_ptr() as *mut (i32, Tracked);
         (&raw mut (*this).__base).write(<std___cpp2rust_tree_link>::default());
-        Constructor::construct(&raw mut (*this).value, ((args).bind_rvalue(),));
+        move_keyed_pair(&raw mut (*this).value, (args).bind_rvalue());
     }
 }
 impl std___cpp2rust_tree_node_std_pair_const_int__Tracked__ {
@@ -352,7 +352,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__Tracked__ {
     ) {
         let _a0 = _a0.as_ptr() as *mut std___cpp2rust_tree_node_std_pair_const_int__Tracked__;
         (&raw mut (*this).__base).write((*_a0).__base);
-        Constructor::construct(&raw mut (*this).value, ((&mut (*_a0).value).bind_rvalue(),));
+        move_keyed_pair(&raw mut (*this).value, (&mut (*_a0).value).bind_rvalue());
     }
 }
 pub unsafe fn __cpp2rust_tree_next_10(
@@ -794,7 +794,7 @@ impl std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Trac
         let key = key.as_ptr() as *mut i32;
         return LvalueRef::bind({
             temporary!(__tmp_3: (std___cpp2rust_tree_iterator_std_pair_const_int__Tracked___false_, bool) = ZeroInitialization::zero_init());
-            & mut (  * std___cpp2rust_tree_iterator_std_pair_const_int__Tracked___false_ :: operator_arrow ( LvalueRef::bind(& ( *temporary!(__tmp_3, std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___::try_emplace_10 ( LvalueRef::bind(this ) , &raw mut __tmp_3 , RvalueRef ::bind ( key ) , ) )   ).0 ) , )   ).1
+            & mut (  * std___cpp2rust_tree_iterator_std_pair_const_int__Tracked___false_ :: operator_arrow ( LvalueRef::bind(& ( *temporary!(__tmp_3, std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___::try_emplace_11 ( LvalueRef::bind(this ) , &raw mut __tmp_3 , RvalueRef ::bind ( key ) , ) )   ).0 ) , )   ).1
         });
     }
     pub unsafe fn constructor_3(
@@ -817,7 +817,7 @@ impl std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Trac
         let _a0 =  _a0.as_ptr() as *mut std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___  ;
         std___cpp2rust_tree_int__std_pair_const_int__Tracked___std___cpp2rust_key_of_map_int__Tracked___std_less_int___std_allocator_std_pair_const_int__Tracked____true_::constructor_12(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
     }
-    pub unsafe fn try_emplace_10(
+    pub unsafe fn try_emplace_11(
         this: LvalueRef<Self>,
         __return: *mut (
             std___cpp2rust_tree_iterator_std_pair_const_int__Tracked___false_,
@@ -827,10 +827,10 @@ impl std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Trac
     ) {
         let this =  this.as_ptr() as *mut std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___  ;
         let key = key.as_ptr() as *mut i32;
-        std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___::__try_emplace_17_int ( LvalueRef::bind(this ) , __return , RvalueRef ::bind ( key ) , ) ;
+        std_map_int__Tracked__std_less_int___std_allocator_std_pair_const_int__Tracked___::__try_emplace_18_int ( LvalueRef::bind(this ) , __return , RvalueRef ::bind ( key ) , ) ;
         return;
     }
-    unsafe fn __try_emplace_17_int(
+    unsafe fn __try_emplace_18_int(
         this: LvalueRef<Self>,
         __return: *mut (
             std___cpp2rust_tree_iterator_std_pair_const_int__Tracked___false_,
@@ -1657,6 +1657,74 @@ unsafe fn main_0() -> i32 {
                 == (1))
     );
     return *std::cell::LazyCell::force_mut(&mut *&raw mut copies_19);
+}
+pub unsafe fn allocator_allocate_26(
+    self_: LvalueRef<CxxAllocator<Tracked>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Tracked {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Tracked>;
+    return <CxxAllocator<Tracked> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_27(
+    self_: LvalueRef<CxxAllocator<CxxVector<Tracked>>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut CxxVector<Tracked> {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<CxxVector<Tracked>>;
+    return <CxxAllocator<CxxVector<Tracked>> as Cpp17Allocator>::allocate(
+        (self_).bind_lvalue(),
+        n,
+    );
+}
+pub unsafe fn allocator_max_size_28(_a0: LvalueRef<Const<CxxAllocator<Tracked>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Tracked>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Tracked>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_29(
+    _a0: LvalueRef<Const<CxxAllocator<CxxVector<Tracked>>>>,
+) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<CxxVector<Tracked>>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<CxxVector<Tracked>>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_30(
+    _a0: LvalueRef<CxxAllocator<Tracked>>,
+    mut object: *mut Tracked,
+    args: RvalueRef<Tracked>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Tracked>;
+    let args = args.as_ptr() as *mut Tracked;
+    {
+        let __p: *mut Tracked = (object as *mut ::libc::c_void).cast();
+        Tracked::constructor_4(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_31(
+    _a0: LvalueRef<CxxAllocator<CxxVector<Tracked>>>,
+    mut object: *mut CxxVector<Tracked>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<CxxVector<Tracked>>;
+    {
+        let __p: *mut CxxVector<Tracked> = (object as *mut ::libc::c_void).cast();
+        Constructor::construct(__p, ());
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_32(
+    _a0: LvalueRef<CxxAllocator<Tracked>>,
+    mut object: *mut Tracked,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Tracked>;
+}
+pub unsafe fn allocator_destroy_33(
+    _a0: LvalueRef<CxxAllocator<CxxVector<Tracked>>>,
+    mut object: *mut CxxVector<Tracked>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<CxxVector<Tracked>>;
+    Destructible::destroy(ReferenceBinding::bind_lvalue(object));
 }
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>

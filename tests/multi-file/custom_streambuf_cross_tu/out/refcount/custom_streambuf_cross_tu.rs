@@ -9122,6 +9122,22 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+pub fn allocator_operator_EqualEqual_118(
+    _a0: LvalueRef<Const<CxxAllocator<std___cpp2rust_locale_facet>>>,
+    _a1: LvalueRef<Const<CxxAllocator<std___cpp2rust_locale_facet>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
+pub fn allocator_operator_EqualEqual_119(
+    _a0: LvalueRef<Const<CxxAllocator<Vec<i8>>>>,
+    _a1: LvalueRef<Const<CxxAllocator<Vec<i8>>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
 pub fn basic_string_construct_105(
     __return: Ptr<Vec<i8>>,
     first : std_reverse_iterator___gnu_cxx___normal_iterator_char_ptr__std_basic_string_char__std_char_traits_char___std_allocator_char____,
@@ -9299,7 +9315,7 @@ impl std_error_code {}
 #[virtual_delete]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(72)]
-pub struct UpperBuffer_118 {
+pub struct UpperBuffer_120 {
     #[offset(0)]
     #[byte_size(64)]
     pub __base: std_basic_streambuf_char__std_char_traits_char__,
@@ -9307,30 +9323,30 @@ pub struct UpperBuffer_118 {
     #[byte_size(8)]
     to_: Ptr<std_basic_streambuf_char__std_char_traits_char__>,
 }
-impl UpperBuffer_118 {
+impl UpperBuffer_120 {
     const __VTABLE_0: std_basic_streambuf_char__std_char_traits_char___VTable =
         std_basic_streambuf_char__std_char_traits_char___VTable {
-            __type: TypeInfo::of::<UpperBuffer_118>(c"N12_GLOBAL__N_111UpperBufferE"),
+            __type: TypeInfo::of::<UpperBuffer_120>(c"N12_GLOBAL__N_111UpperBufferE"),
             __cast: |__this, __type| {
                 let __p = (__this)
-                    .derived_ptr::<UpperBuffer_118>(offset_of_field!(UpperBuffer_118, __base));
+                    .derived_ptr::<UpperBuffer_120>(offset_of_field!(UpperBuffer_120, __base));
                 if __type == ::std::any::TypeId::of::<()>() {
                     return Some(Box::new(__p.to_any().clone()));
                 }
-                if __type == ::std::any::TypeId::of::<UpperBuffer_118>() {
+                if __type == ::std::any::TypeId::of::<UpperBuffer_120>() {
                     return Some(Box::new(__p.clone()));
                 }
                 None
             },
             __delete: |__this| {
                 let __p = (__this)
-                    .derived_ptr::<UpperBuffer_118>(offset_of_field!(UpperBuffer_118, __base));
+                    .derived_ptr::<UpperBuffer_120>(offset_of_field!(UpperBuffer_120, __base));
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
                 __p.delete();
             },
             __destroy: |__this| {
                 let __p = (__this)
-                    .derived_ptr::<UpperBuffer_118>(offset_of_field!(UpperBuffer_118, __base));
+                    .derived_ptr::<UpperBuffer_120>(offset_of_field!(UpperBuffer_120, __base));
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
             },
             imbue: |__this, __a0| {
@@ -9402,10 +9418,10 @@ impl UpperBuffer_118 {
                 )
             },
             overflow: |__this, __a0| {
-                UpperBuffer_118::overflow(
+                UpperBuffer_120::overflow(
                     LvalueRef::bind(
-                        (__this.as_pointer()).derived_ptr::<UpperBuffer_118>(offset_of_field!(
-                            UpperBuffer_118,
+                        (__this.as_pointer()).derived_ptr::<UpperBuffer_120>(offset_of_field!(
+                            UpperBuffer_120,
                             __base
                         )),
                     ),
@@ -9413,35 +9429,35 @@ impl UpperBuffer_118 {
                 )
             },
         };
-    pub fn overflow_virtual(this: LvalueRef<UpperBuffer_118>, __a0: i32) -> i32 {
+    pub fn overflow_virtual(this: LvalueRef<UpperBuffer_120>, __a0: i32) -> i32 {
         std_basic_streambuf_char__std_char_traits_char__::overflow_virtual(
             LvalueRef::bind((this.as_pointer()).map_non_null(|__p| field_ptr!(__p, __base))),
             __a0,
         )
     }
 }
-impl UpperBuffer_118 {
-    fn delete_virtual(__p: Ptr<UpperBuffer_118>) {
+impl UpperBuffer_120 {
+    fn delete_virtual(__p: Ptr<UpperBuffer_120>) {
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__delete;
         __f(__p);
     }
 }
-impl UpperBuffer_118 {
-    fn destroy_virtual(this: LvalueRef<UpperBuffer_118>) {
+impl UpperBuffer_120 {
+    fn destroy_virtual(this: LvalueRef<UpperBuffer_120>) {
         let __p = this.as_pointer();
         let __p = (__p).map_non_null(|__p| field_ptr!(__p, __base));
         let __f = __p.with(|__s| __s.__vptr).get().__destroy;
         __f(__p);
     }
 }
-impl UpperBuffer_118 {
+impl UpperBuffer_120 {
     pub fn constructor_1(
         this: Ptr<Self>,
         mut to: Ptr<std_basic_streambuf_char__std_char_traits_char__>,
     ) {
         std_basic_streambuf_char__std_char_traits_char__::constructor_1(field_ptr!(this, __base));
-        field!(field!(this, __base), __vptr).write(VPtr::new(&UpperBuffer_118::__VTABLE_0));
+        field!(field!(this, __base), __vptr).write(VPtr::new(&UpperBuffer_120::__VTABLE_0));
         field!(this, to_).write((to).clone());
     }
     fn overflow(this: LvalueRef<Self>, c: i32) -> i32 {
@@ -9457,22 +9473,22 @@ impl UpperBuffer_118 {
             )
         };
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<UpperBuffer_118>>) {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<UpperBuffer_120>>) {
         let _a0 = _a0.const_cast();
         std_basic_streambuf_char__std_char_traits_char__::constructor_2(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
-        field!(field!(this, __base), __vptr).write(VPtr::new(&UpperBuffer_118::__VTABLE_0));
+        field!(field!(this, __base), __vptr).write(VPtr::new(&UpperBuffer_120::__VTABLE_0));
         field!(this, to_).write(field!(_a0, to_).cloned());
     }
-    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<UpperBuffer_118>) {
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<UpperBuffer_120>) {
         let _a0 = _a0.as_pointer();
         std_basic_streambuf_char__std_char_traits_char__::constructor_2(
             field_ptr!(this, __base),
             LvalueRef::bind(field_ptr!(_a0, __base)),
         );
-        field!(field!(this, __base), __vptr).write(VPtr::new(&UpperBuffer_118::__VTABLE_0));
+        field!(field!(this, __base), __vptr).write(VPtr::new(&UpperBuffer_120::__VTABLE_0));
         field!(this, to_).write({ (*_a0.upgrade().deref()).to_.clone() });
     }
 }
@@ -9483,7 +9499,7 @@ pub fn write_upper_117(
     let out = out.as_pointer();
     object!(
         buffer,
-        UpperBuffer_118::constructor_1({
+        UpperBuffer_120::constructor_1({
             std_basic_ios_char__std_char_traits_char__::rdbuf_16(LvalueRef::bind(
                 field!(out, __vbase_ptr).cloned(),
             ))

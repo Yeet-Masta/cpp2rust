@@ -152,6 +152,30 @@ unsafe fn main_0() -> i32 {
     assert!(((h2.items).size()) == (0_usize));
     return 0;
 }
+pub unsafe fn allocator_allocate_2(
+    self_: LvalueRef<CxxAllocator<NoCopy>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut NoCopy {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<NoCopy>;
+    return <CxxAllocator<NoCopy> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_3(_a0: LvalueRef<Const<CxxAllocator<NoCopy>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<NoCopy>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<NoCopy>() as u64) as usize;
+}
+pub unsafe fn allocator_destroy_4(_a0: LvalueRef<CxxAllocator<NoCopy>>, mut object: *mut NoCopy) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<NoCopy>;
+}
+pub unsafe fn allocator_operator_EqualEqual_5(
+    _a0: LvalueRef<Const<CxxAllocator<NoCopy>>>,
+    _a1: LvalueRef<Const<CxxAllocator<NoCopy>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<NoCopy>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<NoCopy>;
+    return true;
+}
 impl CopyAssignable for PrivateCopy {
     unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("PrivateCopy::copy_assign is never defined")

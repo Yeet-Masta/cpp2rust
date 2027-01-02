@@ -427,6 +427,30 @@ fn main_0() -> i32 {
     );
     0
 }
+pub fn allocator_allocate_3(
+    self_: LvalueRef<CxxAllocator<Q>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Q> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Q> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_4(_a0: LvalueRef<Const<CxxAllocator<Q>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(12usize as u64)
+        as usize;
+}
+pub fn allocator_construct_5(_a0: LvalueRef<CxxAllocator<Q>>, mut object: Ptr<Q>) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Q>();
+        (__p.clone()).write(<Q>::default());
+        __p
+    };
+}
+pub fn allocator_destroy_6(_a0: LvalueRef<CxxAllocator<Q>>, mut object: Ptr<Q>) {
+    let _a0 = _a0.as_pointer();
+}
 impl Constructor<()> for Q {
     fn construct(__return: Ptr<Self>, __args: ()) {
         let () = __args;

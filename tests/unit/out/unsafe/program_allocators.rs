@@ -1838,6 +1838,32 @@ pub unsafe fn type_info_of_3(mut name: *const libc::c_char) -> LvalueRef<Const<s
     };
     return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_6))).info);
 }
+pub unsafe fn allocator_operator_EqualEqual_7(
+    _a0: LvalueRef<
+        Const<
+            CxxAllocator<
+                std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__,
+            >,
+        >,
+    >,
+    _a1: LvalueRef<
+        Const<
+            CxxAllocator<
+                std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__,
+            >,
+        >,
+    >,
+) -> bool {
+    let _a0 = _a0.as_ptr()
+        as *const CxxAllocator<
+            std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__,
+        >;
+    let _a1 = _a1.as_ptr()
+        as *const CxxAllocator<
+            std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__,
+        >;
+    return true;
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

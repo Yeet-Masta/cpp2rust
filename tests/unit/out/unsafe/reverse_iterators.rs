@@ -675,7 +675,49 @@ pub unsafe fn rend_21(array: *mut [i32; 3]) -> std_reverse_iterator_int_ptr_ {
         __v
     };
 }
-pub unsafe fn array_end_26(self_: LvalueRef<[i32; 3]>) -> *mut i32 {
+pub unsafe fn allocator_allocate_26(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut i32 {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<i32>;
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_27(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<i32>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_28(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: *mut i32,
+    args: LvalueRef<Const<i32>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i32>;
+    let args = args.as_ptr() as *const i32;
+    {
+        let __p: *mut i32 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_29(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: *mut i32,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i32>;
+    let args = args.as_ptr() as *mut i32;
+    {
+        let __p: *mut i32 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_30(_a0: LvalueRef<CxxAllocator<i32>>, mut object: *mut i32) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i32>;
+}
+pub unsafe fn array_end_31(self_: LvalueRef<[i32; 3]>) -> *mut i32 {
     let self_ = self_.as_ptr() as *mut [i32; 3];
     return (*self_).as_mut_ptr().offset((3_u64) as isize);
 }
@@ -685,7 +727,7 @@ pub unsafe fn array_rbegin_22(self_: LvalueRef<[i32; 3]>) -> std_reverse_iterato
         let mut __v: std_reverse_iterator_int_ptr_ = ZeroInitialization::zero_init();
         std_reverse_iterator_int_ptr_::constructor_2(
             &raw mut __v,
-            array_end_26(LvalueRef::bind(self_)),
+            array_end_31(LvalueRef::bind(self_)),
         );
         __v
     };

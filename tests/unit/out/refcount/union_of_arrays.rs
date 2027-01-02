@@ -42,7 +42,7 @@ fn main_0() -> i32 {
     let x: Value<u32> = Rc::new(RefCell::new(5_u32));
     let mut a: Ptr<Box<[u8]>> = (x.as_pointer()).reinterpret_cast::<u8>().to_array(4);
     elem!((a).decay(), 1_usize).write(1_u8);
-    printf!(b"%u %zu\n", *x.borrow(), 4);
+    printf!(b"%u %zu\n", *x.borrow(), 4 as usize);
     0
 }
 #[derive(TypeTraits)]

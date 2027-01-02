@@ -499,4 +499,96 @@ return ::libcc2rs::Vector::from(::libcc2rs::simd!(_mm_add_pd((( *x.borrow()  ).c
     printf!(b"%g\n", (*shifted.borrow())[(0) as usize]);
     0
 }
+pub fn allocator_allocate_15(
+    self_: LvalueRef<CxxAllocator<i8>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i8> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i8> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_16(
+    self_: LvalueRef<CxxAllocator<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32> > as Cpp17Allocator>::allocate(((self_ ).clone()).bind_lvalue(),  n  ) ;
+}
+pub fn allocator_max_size_17(_a0: LvalueRef<Const<CxxAllocator<i8>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i8>() as u64) as usize;
+}
+pub fn allocator_max_size_18(
+    _a0: LvalueRef<Const<CxxAllocator<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>>>,
+) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(
+        (::std::mem::size_of::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>() as u64),
+    ) as usize;
+}
+pub fn allocator_construct_19(
+    _a0: LvalueRef<CxxAllocator<i8>>,
+    mut object: Ptr<i8>,
+    args: LvalueRef<Const<i8>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i8>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_20(
+    _a0: LvalueRef<CxxAllocator<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>>,
+    mut object: Ptr<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>,
+    args: LvalueRef<Const<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any())
+            .reinterpret_cast::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_21(
+    _a0: LvalueRef<CxxAllocator<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>>,
+    mut object: Ptr<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>,
+    args: RvalueRef<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any())
+            .reinterpret_cast::<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_22(
+    _a0: LvalueRef<CxxAllocator<i8>>,
+    mut object: Ptr<i8>,
+    args: RvalueRef<i8>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i8>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_destroy_23(_a0: LvalueRef<CxxAllocator<i8>>, mut object: Ptr<i8>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_24(
+    _a0: LvalueRef<CxxAllocator<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>>,
+    mut object: Ptr<::libcc2rs::Vector<[f64; 4], ::libcc2rs::Align32>>,
+) {
+    let _a0 = _a0.as_pointer();
+}
 pub fn __cpp2rust_init_globals() {}

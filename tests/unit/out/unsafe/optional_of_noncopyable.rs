@@ -2137,6 +2137,53 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
+pub unsafe fn allocator_allocate_46(
+    self_: LvalueRef<CxxAllocator<std_optional_std_basic_string_char__>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut std_optional_std_basic_string_char__ {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<std_optional_std_basic_string_char__>;
+    return <CxxAllocator<std_optional_std_basic_string_char__> as Cpp17Allocator>::allocate(
+        (self_).bind_lvalue(),
+        n,
+    );
+}
+pub unsafe fn allocator_max_size_47(
+    _a0: LvalueRef<Const<CxxAllocator<std_optional_std_basic_string_char__>>>,
+) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_optional_std_basic_string_char__>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<std_optional_std_basic_string_char__>() as u64)
+        as usize;
+}
+pub unsafe fn allocator_construct_48(
+    _a0: LvalueRef<CxxAllocator<std_optional_std_basic_string_char__>>,
+    mut object: *mut std_optional_std_basic_string_char__,
+    args: RvalueRef<std_optional_std_basic_string_char__>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_optional_std_basic_string_char__>;
+    let args = args.as_ptr() as *mut std_optional_std_basic_string_char__;
+    {
+        let __p: *mut std_optional_std_basic_string_char__ = (object as *mut ::libc::c_void).cast();
+        std_optional_std_basic_string_char__::constructor_5(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_49(
+    _a0: LvalueRef<CxxAllocator<std_optional_std_basic_string_char__>>,
+    mut object: *mut std_optional_std_basic_string_char__,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_optional_std_basic_string_char__>;
+    Destructible::destroy(ReferenceBinding::bind_lvalue(object));
+}
+pub unsafe fn allocator_operator_EqualEqual_50(
+    _a0: LvalueRef<Const<CxxAllocator<std_optional_std_basic_string_char__>>>,
+    _a1: LvalueRef<Const<CxxAllocator<std_optional_std_basic_string_char__>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_optional_std_basic_string_char__>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<std_optional_std_basic_string_char__>;
+    return true;
+}
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (*const [libc::c_char; 2],), OrphanRuleMarker>
     for std_optional_std_basic_string_char__

@@ -826,7 +826,7 @@ unsafe fn main_0() -> i32 {
     libc::printf(
         c"%d %zu %d\n".as_ptr() as *const libc::c_char,
         (*std::cell::LazyCell::force_mut(&mut *&raw mut kSquares_1))[99_usize],
-        100,
+        100 as usize,
         sum,
     );
     0

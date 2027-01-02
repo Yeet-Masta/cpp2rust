@@ -37,7 +37,7 @@ pub fn global_pick_4() -> LvalueRef<Box<[i32]>> {
 thread_local!(
     pub static global_size_5: Value<usize> =
         Rc::new(RefCell::new(match (({ global_pick_4() }).as_pointer(),) {
-            (__tmp_0,) => 1,
+            (__tmp_0,) => 1 as usize,
         }));
 );
 pub fn make_array_6(__return: Ptr<Box<[i32]>>, mut calls: Ptr<i32>) {
@@ -75,7 +75,7 @@ fn main_0() -> i32 {
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let mut n: usize =
         match (({ pick_1(LvalueRef::bind(a.as_pointer()), calls.as_pointer()) }).as_pointer(),) {
-            (__tmp_1,) => 1,
+            (__tmp_1,) => 1 as usize,
         };
     printf!(b"array n=%zu calls=%d\n", n, *calls.borrow());
     (*calls.borrow_mut()) = 0;
@@ -92,7 +92,7 @@ fn main_0() -> i32 {
             make_array_6(__tmp_5.as_pointer(), calls.as_pointer())
         }),)
         {
-            (__tmp_4,) => 3,
+            (__tmp_4,) => 3 as usize,
         }
     };
     printf!(b"temporary n=%zu calls=%d\n", n, *calls.borrow());
@@ -117,7 +117,7 @@ fn main_0() -> i32 {
     result = 1_i64;
     printf!(
         b"pure n=%zu value=%ld folded=%ld calls=%d\n",
-        1,
+        1 as usize,
         10_i64,
         result,
         *calls.borrow()

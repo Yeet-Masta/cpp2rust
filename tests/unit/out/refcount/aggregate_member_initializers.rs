@@ -47,7 +47,7 @@ impl P {
         field!(this, w).write(0_i32);
         field!(this, h).write(0_i32);
         field!(this, area).write(field!(this, w).read() * field!(this, h).read());
-        field!(this, label).write({ temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_0 = Rc::new(RefCell::new(i32::format_into( field!(this , area).read()  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} } );
+        field!(this, label).write({ { temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));{let mut __s = (Ptr::<i8 >::from_string_literal(b"p" ) ).to_c_bytes(); __s.extend_from_slice( &(*temporary!(__tmp_0 = Rc::new(RefCell::new(i32::format_into( field!(this , area).read()  , &mut std::fmt::NumBuffer::new()).bytes().map(|__b| __b as i8).chain([0]).collect::<Vec<_>>() ))) .upgrade().deref())  ); __s} }  });
         field!(this, self_).write((this).clone());
         field!(this, t).write({ P::twice(LvalueRef::bind(this.clone())) });
     }

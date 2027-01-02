@@ -939,7 +939,7 @@ fn main_0() -> i32 {
     printf!(
         b"%d %zu %d\n",
         elem!(kSquares_1.with(|v| v.decay()), 99_usize).read(),
-        100,
+        100 as usize,
         sum
     );
     0

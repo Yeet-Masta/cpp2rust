@@ -85,8 +85,7 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
     printf!(
         b"%d %d\n",
         {
-            let mut __a: Ptr<libcc2rs::In6Addr> =
-                (libcc2rs::c_in6addr(true)).reinterpret_cast::<libcc2rs::In6Addr>();
+            let mut __a: Ptr<libcc2rs::In6Addr> = libcc2rs::c_in6addr(true);
             (((elem!((__a).reinterpret_cast::<u32>(), 0).read()) == 0_u32)
                 && ((elem!((__a).reinterpret_cast::<u32>(), 1).read()) == 0_u32)
                 && ((elem!((__a).reinterpret_cast::<u32>(), 2).read()) == 0_u32)
@@ -95,8 +94,7 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
                 })) as i32
         },
         {
-            let mut __a: Ptr<libcc2rs::In6Addr> =
-                (libcc2rs::c_in6addr(false)).reinterpret_cast::<libcc2rs::In6Addr>();
+            let mut __a: Ptr<libcc2rs::In6Addr> = libcc2rs::c_in6addr(false);
             (((elem!((__a).reinterpret_cast::<u32>(), 0).read()) == 0_u32)
                 && ((elem!((__a).reinterpret_cast::<u32>(), 1).read()) == 0_u32)
                 && ((elem!((__a).reinterpret_cast::<u32>(), 2).read()) == 0_u32)

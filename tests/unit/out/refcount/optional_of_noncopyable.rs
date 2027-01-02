@@ -2254,6 +2254,55 @@ fn main_0() -> i32 {
     };
     0
 }
+pub fn allocator_allocate_46(
+    self_: LvalueRef<CxxAllocator<std_optional_std_basic_string_char__>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<std_optional_std_basic_string_char__> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<std_optional_std_basic_string_char__> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_max_size_47(
+    _a0: LvalueRef<Const<CxxAllocator<std_optional_std_basic_string_char__>>>,
+) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(40usize as u64)
+        as usize;
+}
+pub fn allocator_construct_48(
+    _a0: LvalueRef<CxxAllocator<std_optional_std_basic_string_char__>>,
+    mut object: Ptr<std_optional_std_basic_string_char__>,
+    args: RvalueRef<std_optional_std_basic_string_char__>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<std_optional_std_basic_string_char__>();
+        std_optional_std_basic_string_char__::constructor_5(
+            __p.clone(),
+            RvalueRef::bind((args).clone()),
+        );
+        __p
+    };
+}
+pub fn allocator_destroy_49(
+    _a0: LvalueRef<CxxAllocator<std_optional_std_basic_string_char__>>,
+    mut object: Ptr<std_optional_std_basic_string_char__>,
+) {
+    let _a0 = _a0.as_pointer();
+    Destructible::destroy(ReferenceBinding::bind_lvalue((object).clone()));
+}
+pub fn allocator_operator_EqualEqual_50(
+    _a0: LvalueRef<Const<CxxAllocator<std_optional_std_basic_string_char__>>>,
+    _a1: LvalueRef<Const<CxxAllocator<std_optional_std_basic_string_char__>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (Ptr<i8>,), OrphanRuleMarker>
     for std_optional_std_basic_string_char__

@@ -748,8 +748,14 @@ public:
                       const clang::Expr *expr);
 
   void EmitRequirementImpls();
+  void EmitRequirementImpl(const RuleRegistry::RequirementImpl &impl);
 
   std::string GetRequirementArgAsString(clang::QualType type);
+  // The type of a parameter of the trait that is implemented.
+  clang::QualType GetRequirementParamType(clang::QualType type);
+  // Whether its references to const are written without it, as those of the
+  // iterators of a const container.
+  bool requirement_without_const_ = false;
 
   virtual std::string GetStoragePointerAsString(std::string object);
 
@@ -1348,6 +1354,7 @@ public:
 
   virtual bool VisitCXXConstructExpr(clang::CXXConstructExpr *expr);
 
+  std::string ConvertUnusedArguments(clang::CXXConstructExpr *expr);
   void ConvertCXXConstructExprArgs(clang::CXXConstructExpr *expr);
 
   void ConvertArrayConstruct(clang::CXXConstructExpr *expr);

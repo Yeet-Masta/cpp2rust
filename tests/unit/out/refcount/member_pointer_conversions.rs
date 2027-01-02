@@ -1397,12 +1397,39 @@ pub fn invoke_20(f: RvalueRef<DataMemberPointer>, args: LvalueRef<Derived>) -> L
         .as_pointer(),
     );
 }
+pub fn allocator_allocate_21(
+    self_: LvalueRef<CxxAllocator<Base>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Base> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Base> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_22(_a0: LvalueRef<Const<CxxAllocator<Base>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(16usize as u64)
+        as usize;
+}
+pub fn allocator_construct_23(_a0: LvalueRef<CxxAllocator<Base>>, mut object: Ptr<Base>) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Base>();
+        Base::constructor_1(__p.clone());
+        __p
+    };
+}
+pub fn allocator_destroy_24(_a0: LvalueRef<CxxAllocator<Base>>, mut object: Ptr<Base>) {
+    let _a0 = _a0.as_pointer();
+    {
+        Base::destroy_virtual(LvalueRef::bind((object).clone()))
+    };
+}
 pub fn type_info_of_8(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
         std::process::abort();
     }
     {
-        let mut node: Ptr<Node_21> = (*first_22.with(Value::clone).borrow()).clone();
+        let mut node: Ptr<Node_25> = (*first_26.with(Value::clone).borrow()).clone();
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if {
@@ -1430,31 +1457,31 @@ pub fn type_info_of_8(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
         }
     }
     let __rhs = {
-        let __p = Ptr::alloc(<Node_21 as ZeroInitialization>::zero_init());
+        let __p = Ptr::alloc(<Node_25 as ZeroInitialization>::zero_init());
         {
             std_type_info::constructor_1(field_ptr!(__p.clone(), info), (name).clone());
-            (field_ptr!(__p.clone(), next)).write((*first_22.with(Value::clone).borrow()).clone());
+            (field_ptr!(__p.clone(), next)).write((*first_26.with(Value::clone).borrow()).clone());
         };
         __p
     };
-    first_22.with(|rc| *rc.borrow_mut() = __rhs);
-    return LvalueRef::bind(field_ptr!(*first_22.with(Value::clone).borrow(), info));
+    first_26.with(|rc| *rc.borrow_mut() = __rhs);
+    return LvalueRef::bind(field_ptr!(*first_26.with(Value::clone).borrow(), info));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
-pub struct Node_21 {
+pub struct Node_25 {
     #[offset(0)]
     #[byte_size(8)]
     pub info: std_type_info,
     #[offset(8)]
     #[byte_size(8)]
-    pub next: Ptr<Node_21>,
+    pub next: Ptr<Node_25>,
 }
 thread_local!(
-    static first_22: Value<Ptr<Node_21>> = Rc::new(RefCell::new(Ptr::<Node_21>::null()));
+    static first_26: Value<Ptr<Node_25>> = Rc::new(RefCell::new(Ptr::<Node_25>::null()));
 );
 impl Constructor<()> for Base {
     fn construct(__return: Ptr<Self>, __args: ()) {

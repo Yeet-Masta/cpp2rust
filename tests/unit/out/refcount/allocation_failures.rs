@@ -1365,6 +1365,64 @@ fn main_0(argc: i32, _a1: Ptr<Ptr<i8>>) -> i32 {
     };
     0
 }
+pub fn allocator_max_size_28(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub fn allocator_max_size_29(_a0: LvalueRef<Const<CxxAllocator<Big>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(32usize as u64)
+        as usize;
+}
+pub fn allocator_construct_30(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(0_i32);
+        __p
+    };
+}
+pub fn allocator_construct_31(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_32(_a0: LvalueRef<CxxAllocator<Big>>, mut object: Ptr<Big>) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Big>();
+        (__p.clone()).write(<Big>::default());
+        __p
+    };
+}
+pub fn allocator_construct_33(
+    _a0: LvalueRef<CxxAllocator<Big>>,
+    mut object: Ptr<Big>,
+    args: RvalueRef<Big>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Big>();
+        (__p.clone()).write((*args.upgrade().deref()).clone());
+        __p
+    };
+}
+pub fn allocator_destroy_34(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_35(_a0: LvalueRef<CxxAllocator<Big>>, mut object: Ptr<Big>) {
+    let _a0 = _a0.as_pointer();
+}
 pub fn throwing_allocator_allocate_27(
     self_: LvalueRef<CxxAllocator<i32>>,
     mut n: usize,
@@ -1394,12 +1452,44 @@ pub fn throwing_allocator_allocate_27(
     }
     if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize) {
         {
-            throwing___throw_bad_alloc_28()
+            throwing___throw_bad_alloc_36()
         };
     }
     return <CxxAllocator<i32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
 }
-pub fn throwing___throw_length_error_29(mut what: Ptr<i8>) {
+pub fn throwing_allocator_allocate_37(
+    self_: LvalueRef<CxxAllocator<Big>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Big> {
+    let self_ = self_.as_pointer();
+    if n > ((9223372036854775807_usize as u64).wrapping_div(32usize as u64) as usize) {
+        ::libcc2rs::throw(
+            {
+                let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
+                std_bad_array_new_length::constructor_1(__p.clone());
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                }),
+                ("St9exception", |__p| {
+                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
+                }),
+            ],
+        );
+    }
+    if n > (((1_usize << 47) as u64).wrapping_div(32usize as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_36()
+        };
+    }
+    return <CxxAllocator<Big> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn throwing___throw_length_error_38(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_length_error as ZeroInitialization>::zero_init());
@@ -1418,7 +1508,7 @@ pub fn throwing___throw_length_error_29(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_bad_alloc_28() {
+pub fn throwing___throw_bad_alloc_36() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
@@ -1434,7 +1524,7 @@ pub fn throwing___throw_bad_alloc_28() {
         ],
     );
 }
-pub fn throwing___throw_bad_array_new_length_30() {
+pub fn throwing___throw_bad_array_new_length_39() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
@@ -1456,12 +1546,12 @@ pub fn throwing___throw_bad_array_new_length_30() {
 pub fn checked_array_size_16(mut n: usize) -> usize {
     if n > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize) {
         {
-            throwing___throw_bad_array_new_length_30()
+            throwing___throw_bad_array_new_length_39()
         };
     }
     if ((n as u64).wrapping_mul(::std::mem::size_of::<i32>() as u64) >> 47) != 0_u64 {
         {
-            throwing___throw_bad_alloc_28()
+            throwing___throw_bad_alloc_36()
         };
     }
     return n;
@@ -1476,26 +1566,26 @@ pub fn throwing_operator_New_17(mut size: usize) -> AnyPtr {
         if !((p).is_null()) {
             return p;
         }
-        let mut handler: FnPtr<fn()> = { get_new_handler_31() };
+        let mut handler: FnPtr<fn()> = { get_new_handler_40() };
         if (handler).is_null() {
             {
-                throwing___throw_bad_alloc_28()
+                throwing___throw_bad_alloc_36()
             };
         }
         ({ handler.call() });
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn basic_string_max_size_32(_a0: LvalueRef<Const<Vec<i8>>>) -> usize {
+pub fn basic_string_max_size_41(_a0: LvalueRef<Const<Vec<i8>>>) -> usize {
     let _a0 = _a0.const_cast();
     return ((((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
         .wrapping_div(::std::mem::size_of::<i8>() as u64) as u64)
         .wrapping_sub(1_u64) as usize;
 }
-pub fn check_memory_of_string_33(mut n: usize) {
+pub fn check_memory_of_string_42(mut n: usize) {
     if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i8>() as u64) as usize) {
         {
-            throwing___throw_bad_alloc_28()
+            throwing___throw_bad_alloc_36()
         };
     }
 }
@@ -1510,12 +1600,12 @@ pub fn throwing_basic_string_construct_25(
         as usize)
     {
         {
-            throwing___throw_length_error_29(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_38(Ptr::<i8>::from_string_literal(
                 b"basic_string::_M_create",
             ))
         };
     }
-    ({ check_memory_of_string_33(n) });
+    ({ check_memory_of_string_42(n) });
     __return.write(
         vec![c; (n) as usize]
             .iter()
@@ -1527,14 +1617,14 @@ pub fn throwing_basic_string_construct_25(
 }
 pub fn throwing_basic_string_resize_24(self_: LvalueRef<Vec<i8>>, mut n: usize) {
     let self_ = self_.as_pointer();
-    if ({ n } > { ({ basic_string_max_size_32(LvalueRef::bind((self_).clone())) }) as usize }) {
+    if ({ n } > { ({ basic_string_max_size_41(LvalueRef::bind((self_).clone())) }) as usize }) {
         {
-            throwing___throw_length_error_29(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_38(Ptr::<i8>::from_string_literal(
                 b"basic_string::_M_replace_aux",
             ))
         };
     }
-    ({ check_memory_of_string_33(n) });
+    ({ check_memory_of_string_42(n) });
     {
         let mut __tmp_3 = { n };
         self_.with_mut(|__b0| {
@@ -1546,27 +1636,27 @@ pub fn throwing_basic_string_resize_24(self_: LvalueRef<Vec<i8>>, mut n: usize) 
 }
 pub fn throwing_basic_string_reserve_26(self_: LvalueRef<Vec<i8>>, mut n: usize) {
     let self_ = self_.as_pointer();
-    if ({ n } > { ({ basic_string_max_size_32(LvalueRef::bind((self_).clone())) }) as usize }) {
+    if ({ n } > { ({ basic_string_max_size_41(LvalueRef::bind((self_).clone())) }) as usize }) {
         {
-            throwing___throw_length_error_29(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_38(Ptr::<i8>::from_string_literal(
                 b"basic_string::_M_create",
             ))
         };
     }
-    ({ check_memory_of_string_33(n) });
+    ({ check_memory_of_string_42(n) });
     self_.with_mut(|__b0| (*__b0).reserve(((n) + 1).saturating_sub((*__b0).len())));
 }
-pub fn check_memory_of_vector_34(mut n: usize) {
+pub fn check_memory_of_vector_43(mut n: usize) {
     if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize) {
         {
-            throwing___throw_bad_alloc_28()
+            throwing___throw_bad_alloc_36()
         };
     }
 }
-pub fn check_memory_of_vector_35(mut n: usize) {
+pub fn check_memory_of_vector_44(mut n: usize) {
     if n > (((1_usize << 47) as u64).wrapping_div(32usize as u64) as usize) {
         {
-            throwing___throw_bad_alloc_28()
+            throwing___throw_bad_alloc_36()
         };
     }
 }
@@ -1574,20 +1664,20 @@ pub fn throwing_vector_reserve_20(self_: LvalueRef<CxxVector<i32>>, mut n: usize
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).max_size() }) {
         {
-            throwing___throw_length_error_29(Ptr::<i8>::from_string_literal(b"vector::reserve"))
+            throwing___throw_length_error_38(Ptr::<i8>::from_string_literal(b"vector::reserve"))
         };
     }
-    ({ check_memory_of_vector_34(n) });
+    ({ check_memory_of_vector_43(n) });
     CxxVector::reserve(((self_).clone()).bind_lvalue(), n);
 }
 pub fn throwing_vector_reserve_23(self_: LvalueRef<CxxVector<Big>>, mut n: usize) {
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).max_size() }) {
         {
-            throwing___throw_length_error_29(Ptr::<i8>::from_string_literal(b"vector::reserve"))
+            throwing___throw_length_error_38(Ptr::<i8>::from_string_literal(b"vector::reserve"))
         };
     }
-    ({ check_memory_of_vector_35(n) });
+    ({ check_memory_of_vector_44(n) });
     CxxVector::reserve(((self_).clone()).bind_lvalue(), n);
 }
 pub fn throwing_vector_construct_19(
@@ -1600,12 +1690,12 @@ pub fn throwing_vector_construct_19(
         as usize)
     {
         {
-            throwing___throw_length_error_29(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_38(Ptr::<i8>::from_string_literal(
                 b"cannot create std::vector larger than max_size()",
             ))
         };
     }
-    ({ check_memory_of_vector_34(n) });
+    ({ check_memory_of_vector_43(n) });
     CxxVector::construct(__return.clone(), (n,));
     return;
 }
@@ -1617,12 +1707,12 @@ pub fn throwing_vector_construct_22(
     let allocator = allocator.const_cast();
     if n > ((9223372036854775807_usize as u64).wrapping_div(32usize as u64) as usize) {
         {
-            throwing___throw_length_error_29(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_38(Ptr::<i8>::from_string_literal(
                 b"cannot create std::vector larger than max_size()",
             ))
         };
     }
-    ({ check_memory_of_vector_35(n) });
+    ({ check_memory_of_vector_44(n) });
     CxxVector::construct(__return.clone(), (n,));
     return;
 }
@@ -1630,35 +1720,35 @@ pub fn throwing_vector_resize_18(self_: LvalueRef<CxxVector<i32>>, mut n: usize)
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).max_size() }) {
         {
-            throwing___throw_length_error_29(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_38(Ptr::<i8>::from_string_literal(
                 b"vector::_M_default_append",
             ))
         };
     }
-    ({ check_memory_of_vector_34(n) });
+    ({ check_memory_of_vector_43(n) });
     CxxVector::resize(((self_).clone()).bind_lvalue(), n);
 }
 pub fn throwing_vector_resize_21(self_: LvalueRef<CxxVector<Big>>, mut n: usize) {
     let self_ = self_.as_pointer();
     if ({ n } > { (*self_.upgrade().deref()).max_size() }) {
         {
-            throwing___throw_length_error_29(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_38(Ptr::<i8>::from_string_literal(
                 b"vector::_M_default_append",
             ))
         };
     }
-    ({ check_memory_of_vector_35(n) });
+    ({ check_memory_of_vector_44(n) });
     CxxVector::resize(((self_).clone()).bind_lvalue(), n);
 }
-pub fn current_new_handler_36() -> LvalueRef<FnPtr<fn()>> {
-    return LvalueRef::bind(handler_37.with(|v| v.as_pointer()));
+pub fn current_new_handler_45() -> LvalueRef<FnPtr<fn()>> {
+    return LvalueRef::bind(handler_46.with(|v| v.as_pointer()));
 }
-pub fn get_new_handler_31() -> FnPtr<fn()> {
+pub fn get_new_handler_40() -> FnPtr<fn()> {
     let _noexcept = ::libcc2rs::NoExcept::new();
-    return ({ current_new_handler_36() }).as_pointer().read();
+    return ({ current_new_handler_45() }).as_pointer().read();
 }
 thread_local!(
-    static handler_37: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::null()));
+    static handler_46: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::null()));
 );
 impl Constructor<()> for Big {
     fn construct(__return: Ptr<Self>, __args: ()) {

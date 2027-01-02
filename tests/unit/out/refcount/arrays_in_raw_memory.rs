@@ -39,7 +39,7 @@ fn main_0() -> i32 {
             match (
                 match (
                     {
-                        let mut __tmp_2 = { (6) as u64 };
+                        let mut __tmp_2 = { (6 as usize) as u64 };
                         libcc2rs::cout().with_mut(|__v: &mut Stream| __v.put(__tmp_2));
                         libcc2rs::cout()
                     },

@@ -346,6 +346,159 @@ pub unsafe fn copy_4(
     Constructor::construct(__return, ((out).bind_rvalue(),));
     return;
 }
+pub unsafe fn allocator_allocate_5(
+    self_: LvalueRef<CxxAllocator<i64>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut i64 {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<i64>;
+    return <CxxAllocator<i64> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_6(
+    self_: LvalueRef<CxxAllocator<Degrees>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Degrees {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Degrees>;
+    return <CxxAllocator<Degrees> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_7(
+    self_: LvalueRef<CxxAllocator<f64>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut f64 {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<f64>;
+    return <CxxAllocator<f64> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_8(
+    self_: LvalueRef<CxxAllocator<Tally>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Tally {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Tally>;
+    return <CxxAllocator<Tally> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_9(_a0: LvalueRef<Const<CxxAllocator<i64>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<i64>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i64>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_10(_a0: LvalueRef<Const<CxxAllocator<Degrees>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Degrees>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Degrees>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_11(_a0: LvalueRef<Const<CxxAllocator<f64>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<f64>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<f64>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_12(_a0: LvalueRef<Const<CxxAllocator<Tally>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Tally>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Tally>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_13(
+    _a0: LvalueRef<CxxAllocator<i64>>,
+    mut object: *mut i64,
+    args: LvalueRef<Const<i64>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i64>;
+    let args = args.as_ptr() as *const i64;
+    {
+        let __p: *mut i64 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_14(
+    _a0: LvalueRef<CxxAllocator<Degrees>>,
+    mut object: *mut Degrees,
+    args: LvalueRef<Const<Degrees>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Degrees>;
+    let args = args.as_ptr() as *const Degrees;
+    {
+        let __p: *mut Degrees = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_15(
+    _a0: LvalueRef<CxxAllocator<f64>>,
+    mut object: *mut f64,
+    args: LvalueRef<Const<f64>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<f64>;
+    let args = args.as_ptr() as *const f64;
+    {
+        let __p: *mut f64 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_16(_a0: LvalueRef<CxxAllocator<Tally>>, mut object: *mut Tally) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Tally>;
+    {
+        let __p: *mut Tally = (object as *mut ::libc::c_void).cast();
+        (__p).write(<Tally>::default());
+        __p
+    };
+}
+pub unsafe fn allocator_construct_17(
+    _a0: LvalueRef<CxxAllocator<i64>>,
+    mut object: *mut i64,
+    args: RvalueRef<i64>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i64>;
+    let args = args.as_ptr() as *mut i64;
+    {
+        let __p: *mut i64 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_18(
+    _a0: LvalueRef<CxxAllocator<Degrees>>,
+    mut object: *mut Degrees,
+    args: RvalueRef<Degrees>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Degrees>;
+    let args = args.as_ptr() as *mut Degrees;
+    {
+        let __p: *mut Degrees = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_19(
+    _a0: LvalueRef<CxxAllocator<f64>>,
+    mut object: *mut f64,
+    args: RvalueRef<f64>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<f64>;
+    let args = args.as_ptr() as *mut f64;
+    {
+        let __p: *mut f64 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_20(_a0: LvalueRef<CxxAllocator<i64>>, mut object: *mut i64) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<i64>;
+}
+pub unsafe fn allocator_destroy_21(
+    _a0: LvalueRef<CxxAllocator<Degrees>>,
+    mut object: *mut Degrees,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Degrees>;
+}
+pub unsafe fn allocator_destroy_22(_a0: LvalueRef<CxxAllocator<f64>>, mut object: *mut f64) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<f64>;
+}
+pub unsafe fn allocator_destroy_23(_a0: LvalueRef<CxxAllocator<Tally>>, mut object: *mut Tally) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Tally>;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Degrees {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;

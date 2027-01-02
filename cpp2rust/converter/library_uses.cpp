@@ -53,6 +53,12 @@ public:
   void Run(clang::ASTContext &ctx) {
     CollectOperators(*ctx.getTranslationUnitDecl());
     TraverseDecl(ctx.getTranslationUnitDecl());
+    for (auto *ns : ctx.getTranslationUnitDecl()->lookup(
+             &ctx.Idents.get(kRequirementsNamespace))) {
+      for (auto *part : llvm::cast<clang::NamespaceDecl>(ns)->redecls()) {
+        AddRequirements(*part);
+      }
+    }
     do {
       while (!pending_.empty()) {
         auto *decl = pending_.back();
@@ -173,6 +179,22 @@ public:
   }
 
 private:
+  // The functions of the requirements are translated as those of traits.
+  void AddRequirements(const clang::NamespaceDecl &parent) {
+    for (auto *decl : parent.decls()) {
+      if (auto *ns = llvm::dyn_cast<clang::NamespaceDecl>(decl)) {
+        AddRequirements(*ns);
+      } else if (auto *tmpl =
+                     llvm::dyn_cast<clang::FunctionTemplateDecl>(decl)) {
+        for (auto *spec : tmpl->specializations()) {
+          if (spec->hasBody()) {
+            TraverseStmt(spec->getBody());
+          }
+        }
+      }
+    }
+  }
+
   // The traits of a class call its operators, though the program may not.
   void CollectOperators(const clang::DeclContext &parent) {
     for (auto *context : parent.decls()) {

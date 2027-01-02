@@ -4636,7 +4636,81 @@ pub unsafe fn construct_at_32(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn throwing___throw_length_error_156(mut what: *const libc::c_char) {
+pub unsafe fn throwing_allocator_allocate_156(
+    self_: LvalueRef<CxxAllocator<std_optional_std_unique_ptr_int__std_default_delete_int___>>,
+    mut n: usize,
+) -> *mut std_optional_std_unique_ptr_int__std_default_delete_int___ {
+    let self_ = self_.as_ptr()
+        as *mut CxxAllocator<std_optional_std_unique_ptr_int__std_default_delete_int___>;
+    if (n)
+        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<
+            std_optional_std_unique_ptr_int__std_default_delete_int___,
+        >() as u64) as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n)
+        > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<
+            std_optional_std_unique_ptr_int__std_default_delete_int___,
+        >() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_157();
+    }
+    return <CxxAllocator<std_optional_std_unique_ptr_int__std_default_delete_int___ > as Cpp17Allocator>::allocate((self_ ).bind_lvalue(),  n  ) ;
+}
+pub unsafe fn throwing_allocator_allocate_158(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+) -> *mut i32 {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<i32>;
+    if (n)
+        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i32>() as u64)
+            as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n)
+        > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_157();
+    }
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn throwing___throw_length_error_159(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_length_error = Box::leak(Box::new(<std_length_error>::zero_init()));
@@ -4655,7 +4729,7 @@ pub unsafe fn throwing___throw_length_error_156(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn throwing___throw_out_of_range_157(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_out_of_range_160(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_out_of_range = Box::leak(Box::new(<std_out_of_range>::zero_init()));
@@ -4674,7 +4748,7 @@ pub unsafe fn throwing___throw_out_of_range_157(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_alloc_158() {
+pub unsafe fn throwing___throw_bad_alloc_157() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
@@ -4690,7 +4764,7 @@ pub unsafe fn throwing___throw_bad_alloc_158() {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_array_new_length_159() {
+pub unsafe fn throwing___throw_bad_array_new_length_161() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_array_new_length =
@@ -4716,13 +4790,13 @@ pub unsafe fn checked_array_size_146(mut n: usize) -> usize {
             .wrapping_div(::std::mem::size_of::<*mut std___cpp2rust_hash_link>() as u64)
             as usize)
     {
-        throwing___throw_bad_array_new_length_159();
+        throwing___throw_bad_array_new_length_161();
     }
     if (((n as u64).wrapping_mul(::std::mem::size_of::<*mut std___cpp2rust_hash_link>() as u64))
         >> (47))
         != (0_u64)
     {
-        throwing___throw_bad_alloc_158();
+        throwing___throw_bad_alloc_157();
     }
     return n;
 }
@@ -4792,12 +4866,12 @@ pub unsafe fn char_traits_eq_12(
     let b = b.as_ptr() as *const libc::c_char;
     return ((*a) as i32) == ((*b) as i32);
 }
-pub unsafe fn check_memory_of_string_160(mut n: usize) {
+pub unsafe fn check_memory_of_string_162(mut n: usize) {
     if (n)
         > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<libc::c_char>() as u64)
             as usize)
     {
-        throwing___throw_bad_alloc_158();
+        throwing___throw_bad_alloc_157();
     }
 }
 pub unsafe fn throwing_basic_string_construct_123(
@@ -4811,9 +4885,9 @@ pub unsafe fn throwing_basic_string_construct_123(
         >= ((9223372036854775807_usize as u64)
             .wrapping_div(::std::mem::size_of::<libc::c_char>() as u64) as usize)
     {
-        throwing___throw_length_error_156(c"basic_string::_M_create".as_ptr());
+        throwing___throw_length_error_159(c"basic_string::_M_create".as_ptr());
     }
-    check_memory_of_string_160(n);
+    check_memory_of_string_162(n);
     __return.write(
         vec![c; (n) as usize]
             .iter()

@@ -1950,6 +1950,39 @@ unsafe fn main_0() -> i32 {
     libc::puts(c"done".as_ptr());
     0
 }
+pub unsafe fn allocator_allocate_20(
+    self_: LvalueRef<CxxAllocator<std_thread>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut std_thread {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<std_thread>;
+    return <CxxAllocator<std_thread> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_21(_a0: LvalueRef<Const<CxxAllocator<std_thread>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_thread>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<std_thread>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_22(
+    _a0: LvalueRef<CxxAllocator<std_thread>>,
+    mut object: *mut std_thread,
+    args: RvalueRef<std_thread>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_thread>;
+    let args = args.as_ptr() as *mut std_thread;
+    {
+        let __p: *mut std_thread = (object as *mut ::libc::c_void).cast();
+        std_thread::constructor_4(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_23(
+    _a0: LvalueRef<CxxAllocator<std_thread>>,
+    mut object: *mut std_thread,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_thread>;
+    <std_thread as Destructible>::destroy(LvalueRef::bind(&raw mut (*object)));
+}
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (Option<unsafe fn()>,), OrphanRuleMarker>
     for std_thread

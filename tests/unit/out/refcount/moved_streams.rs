@@ -383,6 +383,36 @@ fn main_0() -> i32 {
     };
     0
 }
+pub fn allocator_allocate_1(
+    self_: LvalueRef<CxxAllocator<Src>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Src> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Src> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_2(_a0: LvalueRef<Const<CxxAllocator<Src>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(384usize as u64)
+        as usize;
+}
+pub fn allocator_construct_3(
+    _a0: LvalueRef<CxxAllocator<Src>>,
+    mut object: Ptr<Src>,
+    args: RvalueRef<Src>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Src>();
+        Src::constructor_4(__p.clone(), RvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_destroy_4(_a0: LvalueRef<CxxAllocator<Src>>, mut object: Ptr<Src>) {
+    let _a0 = _a0.as_pointer();
+    Destructible::destroy(ReferenceBinding::bind_lvalue((object).clone()));
+}
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (Ptr<i8>,), OrphanRuleMarker> for Src {
     fn emplace_construct(a: LvalueRef<CxxAllocator<Self>>, p: Ptr<Self>, __args: (Ptr<i8>,)) {

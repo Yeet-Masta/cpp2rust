@@ -301,7 +301,7 @@ private:
     }
     if (!ctx_.getSourceManager().isInSystemHeader(DefinitionLocation(decl)) &&
         IsConvertibleCXXRecordDecl(decl) &&
-        (decl->isStruct() || decl->isClass()) && !decl->isAbstract()) {
+        (decl->isStruct() || decl->isClass())) {
       DefineImplicitMembers(sema_, decl);
     }
   }
@@ -526,8 +526,16 @@ const llvm::json::Object &CxxIndex() {
 // Declares the operators in a namespace of rules or library functions, whose
 // code would otherwise use the global ones of the program. Those aren't visible
 // to the code of the standard library.
-std::string HideGlobalOperators(const clang::LangOptions &opts) {
-  std::string out = "struct cpp2rust_hidden;\n";
+std::string HideGlobalOperators(std::string_view ns,
+                                const clang::LangOptions &opts) {
+  // A conversion operator template of the program may check its properties, and
+  // so it is defined, but only the first time that the namespace is opened.
+  auto out = std::format("#ifndef __{0}_hidden\n"
+                         "#define __{0}_hidden\n"
+                         "class cpp2rust_hidden {{ cpp2rust_hidden(); "
+                         "cpp2rust_hidden(const cpp2rust_hidden &); }};\n"
+                         "#endif\n",
+                         ns);
   auto declare = [&](std::string_view op, std::string_view params) {
     out += std::format("void operator{}({});\n", op, params);
   };
@@ -646,7 +654,8 @@ BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
       }
     }
     if (is_cxx) {
-      out += "namespace cpp2rust_rules {\n" + HideGlobalOperators(opts) + "}\n";
+      out += "namespace cpp2rust_rules {\n" +
+             HideGlobalOperators("cpp2rust_rules", opts) + "}\n";
     }
     if (!common->empty()) {
       out += "namespace cpp2rust_rules {\n" + common->str() + "}\n";
@@ -709,9 +718,11 @@ public:
   RequirementInstantiator(
       clang::Sema &sema, std::set<std::vector<const void *>> &instantiated,
       std::vector<const clang::FunctionDecl *> &instantiations,
-      std::vector<RuleRegistry::RequirementImpl> &impls)
+      std::vector<RuleRegistry::RequirementImpl> &impls,
+      std::set<const void *> &iterator_references)
       : sema_(sema), ctx_(sema.Context), instantiated_(instantiated),
-        instantiations_(instantiations), impls_(impls) {}
+        instantiations_(instantiations), impls_(impls),
+        iterator_references_(iterator_references) {}
 
   void Instantiate(const clang::Expr *expr) {
     if (auto type = ctx_.getBaseElementType(expr->getType());
@@ -754,6 +765,17 @@ public:
 
   void Instantiate(clang::QualType type) {
     InstantiateTypeBounds(type, /*default_value=*/false);
+  }
+
+  // Called once all uses are instantiated.
+  void Finish() {
+    for (auto &impl : impls_) {
+      impl.from_iterator |=
+          llvm::any_of(llvm::ArrayRef(impl.types).drop_front(), [&](auto type) {
+            return iterator_references_.contains(
+                type.getCanonicalType().getAsOpaquePtr());
+          });
+    }
   }
 
 private:
@@ -893,10 +915,14 @@ private:
     return key;
   }
 
+  // The generics of Rust have no const, as in std::pair<const Key, T>.
   clang::QualType GenericType(unsigned n) {
-    return std::visit(
+    auto type = std::visit(
         [&](auto use) { return RuleRegistry::GetGenericType(ctx_, use, n); },
         use_);
+    return type->isRecordType() && type.isConstQualified()
+               ? type.getUnqualifiedType()
+               : type;
   }
 
   static bool IsPack(const TranslationRule::BoundArg &arg,
@@ -1012,7 +1038,12 @@ private:
                                arg.trait_name + "::" + arg.name +
                                " is not met by " + self.getAsString());
     }
-    return type.getCanonicalType();
+    type = type.getCanonicalType();
+    if (type->isLValueReferenceType() &&
+        type->getPointeeType().isConstQualified()) {
+      iterator_references_.insert(type.getAsOpaquePtr());
+    }
+    return type;
   }
 
   const clang::FunctionDecl *
@@ -1058,6 +1089,7 @@ private:
   std::set<std::vector<const void *>> &instantiated_;
   std::vector<const clang::FunctionDecl *> &instantiations_;
   std::vector<RuleRegistry::RequirementImpl> &impls_;
+  std::set<const void *> &iterator_references_;
   RuleUse use_;
 };
 
@@ -1331,8 +1363,12 @@ std::optional<size_t> FindInLibrary(llvm::StringRef name) {
 // an operator, has the name of the class as a prefix, and takes the object.
 class LibraryRedirector : public ProgramVisitor<LibraryRedirector> {
 public:
-  LibraryRedirector(clang::Sema &sema, const std::set<size_t> &loaded_files)
-      : sema_(sema), ctx_(sema.Context), loaded_files_(loaded_files) {
+  // The requirements are functions that the rules call.
+  LibraryRedirector(
+      clang::Sema &sema, const std::set<size_t> &loaded_files,
+      const std::vector<const clang::FunctionDecl *> &requirements)
+      : sema_(sema), ctx_(sema.Context), loaded_files_(loaded_files),
+        requirements_(requirements) {
     if (!ctx_.getLangOpts().CPlusPlus) {
       return;
     }
@@ -1364,6 +1400,11 @@ public:
       sema_.DefineUsedVTables();
       sema_.PerformPendingInstantiations();
       TraverseDecl(ctx_.getTranslationUnitDecl());
+      if (rules_loaded_) {
+        for (const auto *requirement : requirements_) {
+          TraverseStmt(const_cast<clang::Stmt *>(requirement->getBody()));
+        }
+      }
       sema_.PerformPendingInstantiations();
     } while (redirected_);
     return any;
@@ -2402,10 +2443,33 @@ private:
   // Whether a function constructs a pair from the values of its members, some
   // of which are objects that can't be moved to it, as a rule does.
   static bool IsPairOfClasses(const clang::FunctionDecl *callee) {
-    return llvm::isa<clang::CXXConstructorDecl>(callee) &&
-           callee->getNumParams() > 1 &&
-           HasClassInPair(
-               clang::cast<clang::CXXConstructorDecl>(callee)->getParent());
+    auto *constructor = llvm::dyn_cast<clang::CXXConstructorDecl>(callee);
+    return constructor && constructor->getNumParams() > 1 &&
+           (HasClassInPair(constructor->getParent()) ||
+            ConvertsClassToMember(constructor));
+  }
+
+  // Whether a member is made from another class of the library, as a
+  // std::string from a std::string_view, which may need a function of it.
+  static bool ConvertsClassToMember(const clang::CXXConstructorDecl *callee) {
+    auto *pair = llvm::dyn_cast<clang::ClassTemplateSpecializationDecl>(
+        callee->getParent());
+    if (!pair || !pair->isInStdNamespace() || pair->getName() != "pair" ||
+        callee->getNumParams() != 2) {
+      return false;
+    }
+    for (unsigned i = 0; i < 2; ++i) {
+      auto *from = callee->getParamDecl(i)
+                       ->getType()
+                       .getNonReferenceType()
+                       ->getAsCXXRecordDecl();
+      auto *to = pair->getTemplateArgs()[i].getAsType()->getAsCXXRecordDecl();
+      if (from && to && from->isInStdNamespace() && to->isInStdNamespace() &&
+          !declaresSameEntity(from, to)) {
+        return true;
+      }
+    }
+    return false;
   }
 
   static bool HasClassInPair(const clang::CXXRecordDecl *record) {
@@ -2491,6 +2555,7 @@ private:
   clang::ASTContext &ctx_;
   clang::NamespaceDecl *library_ = nullptr;
   const std::set<size_t> &loaded_files_;
+  const std::vector<const clang::FunctionDecl *> &requirements_;
   std::set<size_t> needed_files_;
   bool redirected_ = false;
   // The name of the function of kThrowing that is traversed, if any.
@@ -2523,7 +2588,8 @@ bool PragmaHandler::EnterLibraryFiles(clang::Preprocessor &PP,
   }
   auto text = std::format(
       "{}namespace {} {{\n{}{}}}\n#pragma {}\n", includes, kLibraryNamespace,
-      HideGlobalOperators(PP.getLangOpts()), definitions, kPragmaName);
+      HideGlobalOperators(kLibraryNamespace, PP.getLangOpts()), definitions,
+      kPragmaName);
   auto file = PP.getSourceManager().createFileID(
       llvm::MemoryBuffer::getMemBufferCopy(text, kRuleLibraryBuffer),
       clang::SrcMgr::C_User);
@@ -2682,7 +2748,9 @@ public:
     for (auto *decl : sema_.Context.getTranslationUnitDecl()->decls()) {
       auto *named = llvm::dyn_cast<clang::NamedDecl>(decl);
       if (!named || !named->getIdentifier() ||
-          llvm::isa<clang::NamespaceDecl>(named) || IsStandardType(named)) {
+          llvm::isa<clang::NamespaceDecl>(named) || IsStandardType(named) ||
+          // Defined outside of its namespace or class.
+          !named->getDeclContext()->getRedeclContext()->isTranslationUnit()) {
         continue;
       }
       auto *function = llvm::dyn_cast<clang::FunctionDecl>(named);
@@ -3019,7 +3087,7 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
   ResolveFunctionAliases(ctx);
 
   if (ctx.getLangOpts().CPlusPlus) {
-    LibraryRedirector redirector(sema, library_files_);
+    LibraryRedirector redirector(sema, library_files_, instantiations_);
     redirector.Run(/*rules_loaded=*/false);
     if (EnterLibraryFiles(PP, tok.getLocation(), redirector.NeededFiles())) {
       return;
@@ -3037,7 +3105,7 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
   if (is_cxx && !loaded_rules_.empty()) {
     RuleRegistry::Load(sema, model_);
     RequirementInstantiator instantiator(sema, instantiated_, instantiations_,
-                                         impls_);
+                                         impls_, iterator_references_);
     size_t traversed = 0;
     for (size_t i = 0;; ++i) {
       for (; traversed < instantiations_.size(); ++traversed) {
@@ -3050,6 +3118,7 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
       auto next = uses[i];
       std::visit([&](auto use) { instantiator.Instantiate(use); }, next);
     }
+    instantiator.Finish();
   }
 
   keys_.insert(keys.begin(), keys.end());
@@ -3062,7 +3131,7 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
     if (!is_cxx) {
       RuleRegistry::Load(sema, model_);
     }
-    LibraryRedirector redirector(sema, library_files_);
+    LibraryRedirector redirector(sema, library_files_, instantiations_);
     bool redirected = redirector.Run(/*rules_loaded=*/true);
     if (EnterLibraryFiles(PP, tok.getLocation(), redirector.NeededFiles())) {
       return;

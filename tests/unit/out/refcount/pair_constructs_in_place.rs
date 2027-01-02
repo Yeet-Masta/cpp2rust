@@ -314,7 +314,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__Self__ {
     pub fn constructor_1_2(this: Ptr<Self>, args: RvalueRef<(Value<i32>, Value<Self_>)>) {
         let args = args.as_pointer();
         field!(this, __base).write(<std___cpp2rust_tree_link>::default());
-        Constructor::construct(field_ptr!(this, value), (((args).clone()).bind_rvalue(),));
+        move_keyed_pair(field_ptr!(this, value), ((args).clone()).bind_rvalue());
     }
 }
 impl std___cpp2rust_tree_node_std_pair_const_int__Self__ {
@@ -383,9 +383,9 @@ impl std___cpp2rust_tree_node_std_pair_const_int__Self__ {
     ) {
         let _a0 = _a0.as_pointer();
         field!(this, __base).write({ (*_a0.upgrade().deref()).__base.clone() });
-        Constructor::construct(
+        move_keyed_pair(
             field_ptr!(this, value),
-            ((field_ptr!(_a0, value)).bind_rvalue(),),
+            (field_ptr!(_a0, value)).bind_rvalue(),
         );
     }
 }
@@ -924,11 +924,11 @@ impl std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___
         let key = key.as_pointer();
         let value = value.as_pointer();
         {
-            std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___::__try_emplace_17_int_int ( LvalueRef::bind(this.clone()) , __return.clone() , RvalueRef ::bind ( (key ).clone() ) , RvalueRef ::bind ( (value ).clone() ) , )
+            std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___::__try_emplace_18_int_int ( LvalueRef::bind(this.clone()) , __return.clone() , RvalueRef ::bind ( (key ).clone() ) , RvalueRef ::bind ( (value ).clone() ) , )
         };
         return;
     }
-    pub fn try_emplace_10_int(
+    pub fn try_emplace_11_int(
         this: LvalueRef<Self>,
         __return: Ptr<(
             Value<std___cpp2rust_tree_iterator_std_pair_const_int__Self___false_>,
@@ -941,11 +941,11 @@ impl std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___
         let key = key.as_pointer();
         let args = args.as_pointer();
         {
-            std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___::__try_emplace_17_int_int ( LvalueRef::bind(this.clone()) , __return.clone() , RvalueRef ::bind ( (key ).clone() ) , RvalueRef ::bind ( (args ).clone() ) , )
+            std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___::__try_emplace_18_int_int ( LvalueRef::bind(this.clone()) , __return.clone() , RvalueRef ::bind ( (key ).clone() ) , RvalueRef ::bind ( (args ).clone() ) , )
         };
         return;
     }
-    fn __try_emplace_17_int_int(
+    fn __try_emplace_18_int_int(
         this: LvalueRef<Self>,
         __return: Ptr<(
             Value<std___cpp2rust_tree_iterator_std_pair_const_int__Self___false_>,
@@ -1113,7 +1113,7 @@ fn main_0() -> i32 {
             {
                 temporary!(__tmp_16 = Rc::new(RefCell::new(4)));
                 temporary!(__tmp_17 = Rc::new(RefCell::new(5)));
-                std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___::try_emplace_10_int ( LvalueRef::bind(m .as_pointer() ) , __v.as_pointer() , RvalueRef ::bind ( __tmp_16.as_pointer() ) , RvalueRef ::bind ( __tmp_17.as_pointer() ) , )
+                std_map_int__Self__std_less_int___std_allocator_std_pair_const_int__Self___::try_emplace_11_int ( LvalueRef::bind(m .as_pointer() ) , __v.as_pointer() , RvalueRef ::bind ( __tmp_16.as_pointer() ) , RvalueRef ::bind ( __tmp_17.as_pointer() ) , )
             };
         }
     };

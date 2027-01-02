@@ -332,40 +332,45 @@ impl Error {
         std_runtime_error::constructor_1(field_ptr!(this, __base), LvalueRef::bind((what).clone()));
         field!(field!(field!(this, __base), __base), __vptr).write(VPtr::new(&Error::__VTABLE_0));
         field!(this, message).write({
-            let mut __tmp2 = {
-                let mut __s = {
-                    let mut __tmp2 = {
+            {
+                let mut __tmp2 = {
+                    let mut __s = {
                         let mut __tmp2 = {
-                            let mut __bytes =
-                                (Ptr::<i8>::from_string_literal(b"error: ")).to_c_bytes();
-                            __bytes.push(0);
-                            __bytes
+                            let mut __tmp2 = {
+                                let mut __bytes =
+                                    (Ptr::<i8>::from_string_literal(b"error: ")).to_c_bytes();
+                                __bytes.push(0);
+                                __bytes
+                            };
+                            __tmp2.pop();
+                            ({
+                                std_runtime_error::what(LvalueRef::bind(field_ptr!(this, __base)))
+                            })
+                            .with_c_str(|__s| __tmp2.extend_from_slice(__s));
+                            __tmp2.push(0);
+                            __tmp2
                         };
                         __tmp2.pop();
-                        ({ std_runtime_error::what(LvalueRef::bind(field_ptr!(this, __base))) })
+                        (Ptr::<i8>::from_string_literal(b" ["))
                             .with_c_str(|__s| __tmp2.extend_from_slice(__s));
                         __tmp2.push(0);
                         __tmp2
                     };
-                    __tmp2.pop();
-                    (Ptr::<i8>::from_string_literal(b" ["))
-                        .with_c_str(|__s| __tmp2.extend_from_slice(__s));
-                    __tmp2.push(0);
-                    __tmp2
+                    __s.append_chars(
+                        (*({ Name::get(LvalueRef::bind((name).clone())) })
+                            .const_cast()
+                            .upgrade()
+                            .deref())
+                        .chars(),
+                    );
+                    __s
                 };
-                __s.append_chars(
-                    (*({ Name::get(LvalueRef::bind((name).clone())) })
-                        .const_cast()
-                        .upgrade()
-                        .deref())
-                    .chars(),
-                );
-                __s
-            };
-            __tmp2.pop();
-            (Ptr::<i8>::from_string_literal(b"]")).with_c_str(|__s| __tmp2.extend_from_slice(__s));
-            __tmp2.push(0);
-            __tmp2
+                __tmp2.pop();
+                (Ptr::<i8>::from_string_literal(b"]"))
+                    .with_c_str(|__s| __tmp2.extend_from_slice(__s));
+                __tmp2.push(0);
+                __tmp2
+            }
         });
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Error>>) {

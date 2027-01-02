@@ -36,6 +36,9 @@ struct RequirementImpl {
   std::vector<const clang::FunctionDecl *> methods;
   // The calls that forward their arguments to it.
   std::vector<const clang::Expr *> calls;
+  // Whether one of the types is a reference to const that an iterator has,
+  // whose type in Rust has no const.
+  bool from_iterator = false;
 };
 
 void Load(clang::Sema &sema, Model model);

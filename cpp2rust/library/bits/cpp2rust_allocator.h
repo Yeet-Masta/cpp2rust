@@ -133,6 +133,68 @@ template <class Object, class Alloc> struct __cpp2rust_allocation {
   Object *object;
 };
 
+// Whether the allocator has its own way to construct a T, or to destroy one.
+template <class Alloc, class T, class Void, class... Args>
+struct __cpp2rust_has_construct : false_type {};
+template <class Alloc, class T, class... Args>
+struct __cpp2rust_has_construct<Alloc, T,
+                                __void_t<decltype(declval<Alloc &>().construct(
+                                    declval<T *>(), declval<Args>()...))>,
+                                Args...> : true_type {};
+template <class Alloc, class T, class = void>
+struct __cpp2rust_has_destroy : false_type {};
+template <class Alloc, class T>
+struct __cpp2rust_has_destroy<
+    Alloc, T, __void_t<decltype(declval<Alloc &>().destroy(declval<T *>()))>>
+    : true_type {};
+
+// The element that an allocator constructs, which is a part of a node. The
+// links of the node are constructed before.
+template <class Node, class = void> struct __cpp2rust_node_element {
+  typedef Node type;
+  static void start(Node *) {}
+  static Node *get(Node *node) { return node; }
+};
+template <class Node>
+struct __cpp2rust_node_element<Node,
+                               __void_t<typename Node::__cpp2rust_links>> {
+  typedef decltype(Node::value) type;
+  static void start(Node *node) {
+    typedef typename Node::__cpp2rust_links links;
+    ::new (static_cast<void *>(static_cast<links *>(node))) links();
+  }
+  static type *get(Node *node) { return std::__addressof(node->value); }
+};
+
+template <class Node, class Alloc, class... Args>
+void __cpp2rust_construct_node(Alloc &allocator, Node *node, Args &&...args) {
+  typedef __cpp2rust_node_element<Node> element;
+  if constexpr (__cpp2rust_has_construct<Alloc, typename element::type, void,
+                                         Args...>::value) {
+    element::start(node);
+    allocator.construct(element::get(node), std::forward<Args>(args)...);
+  } else {
+    ::new (static_cast<void *>(node)) Node(std::forward<Args>(args)...);
+  }
+}
+template <class Node, class Alloc, class K, class... Args>
+void __cpp2rust_construct_node(Alloc &allocator, Node *node, __cpp2rust_mapped,
+                               K &&key, Args &&...args) {
+  typedef __cpp2rust_node_element<Node> element;
+  if constexpr (__cpp2rust_has_construct<Alloc, typename element::type, void,
+                                         const piecewise_construct_t &,
+                                         tuple<K &&>,
+                                         tuple<Args &&...>>::value) {
+    element::start(node);
+    allocator.construct(element::get(node), piecewise_construct,
+                        std::forward_as_tuple(std::forward<K>(key)),
+                        std::forward_as_tuple(std::forward<Args>(args)...));
+  } else {
+    ::new (static_cast<void *>(node)) Node(
+        __cpp2rust_mapped(), std::forward<K>(key), std::forward<Args>(args)...);
+  }
+}
+
 template <class Node, class Alloc, class... Args>
 Node *__cpp2rust_new_node(const Alloc &allocator, Args &&...args) {
   if constexpr (__cpp2rust_is_std_allocator<Alloc>::value) {
@@ -144,10 +206,8 @@ Node *__cpp2rust_new_node(const Alloc &allocator, Args &&...args) {
           allocator_arg, __cpp2rust_passes_allocator<Alloc>::get(allocator),
           std::forward<Args>(args)...);
     } else {
-      allocator_traits<typename __cpp2rust_allocation<
-          Node, Alloc>::allocator_type>::construct(allocation.allocator,
-                                                   allocation.object,
-                                                   std::forward<Args>(args)...);
+      std::__cpp2rust_construct_node(allocation.allocator, allocation.object,
+                                     std::forward<Args>(args)...);
     }
     return allocation.release();
   }
@@ -172,12 +232,17 @@ void __cpp2rust_delete(const Alloc &allocator, Object *object) {
   if constexpr (__cpp2rust_is_std_allocator<Alloc>::value) {
     delete object;
   } else if (object != nullptr) {
-    typename allocator_traits<Alloc>::template rebind_alloc<Object> rebound(
-        allocator);
-    allocator_traits<typename allocator_traits<Alloc>::template rebind_alloc<
-        Object>>::destroy(rebound, object);
-    allocator_traits<typename allocator_traits<Alloc>::template rebind_alloc<
-        Object>>::deallocate(rebound, object, 1);
+    typedef typename allocator_traits<Alloc>::template rebind_alloc<Object>
+        rebound_type;
+    typedef __cpp2rust_node_element<Object> element;
+    rebound_type rebound(allocator);
+    if constexpr (__cpp2rust_has_destroy<rebound_type,
+                                         typename element::type>::value) {
+      rebound.destroy(element::get(object));
+    } else {
+      object->~Object();
+    }
+    allocator_traits<rebound_type>::deallocate(rebound, object, 1);
   }
 }
 

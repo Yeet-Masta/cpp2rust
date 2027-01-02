@@ -194,4 +194,54 @@ fn main_0() -> i32 {
     };
     0
 }
+pub fn allocator_allocate_1(
+    self_: LvalueRef<CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16> > as Cpp17Allocator>::allocate(((self_ ).clone()).bind_lvalue(),  n  ) ;
+}
+pub fn allocator_max_size_2(
+    _a0: LvalueRef<Const<CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>>>,
+) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(
+        (::std::mem::size_of::<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>() as u64),
+    ) as usize;
+}
+pub fn allocator_construct_3(
+    _a0: LvalueRef<CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>>,
+    mut object: Ptr<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>,
+    args: LvalueRef<Const<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any())
+            .reinterpret_cast::<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_4(
+    _a0: LvalueRef<CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>>,
+    mut object: Ptr<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>,
+    args: RvalueRef<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any())
+            .reinterpret_cast::<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_destroy_5(
+    _a0: LvalueRef<CxxAllocator<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>>,
+    mut object: Ptr<::libcc2rs::Vector<[i32; 4], ::libcc2rs::Align16>>,
+) {
+    let _a0 = _a0.as_pointer();
+}
 pub fn __cpp2rust_init_globals() {}

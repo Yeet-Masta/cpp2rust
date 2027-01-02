@@ -9098,6 +9098,66 @@ pub fn min_element_92(
     Constructor::construct(__return.clone(), ((result.as_pointer()).bind_rvalue(),));
     return;
 }
+pub fn allocator_operator_EqualEqual_144(
+    _a0: LvalueRef<Const<CxxAllocator<i32>>>,
+    _a1: LvalueRef<Const<CxxAllocator<i32>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
+pub fn allocator_operator_EqualEqual_145(
+    _a0: LvalueRef<Const<CxxAllocator<Vec<i8>>>>,
+    _a1: LvalueRef<Const<CxxAllocator<Vec<i8>>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
+pub fn allocator_operator_EqualEqual_146(
+    _a0: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<Vec<i8>>)>>>,
+    _a1: LvalueRef<Const<CxxAllocator<(Value<Vec<i8>>, Value<Vec<i8>>)>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
+pub fn pair_compare_147(
+    a: LvalueRef<Const<Vec<i8>>>,
+    b: LvalueRef<Const<Vec<i8>>>,
+) -> libcc2rs::StrongOrdering {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    {
+        return StrongOrdering::from(
+            (*a.upgrade().deref()).compare_chars((*b.upgrade().deref()).chars()),
+        );
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub fn pair_operator_Spaceship_148(
+    a: LvalueRef<Const<(Value<Vec<i8>>, Value<Vec<i8>>)>>,
+    b: LvalueRef<Const<(Value<Vec<i8>>, Value<Vec<i8>>)>>,
+) -> libcc2rs::StrongOrdering {
+    let a = a.const_cast();
+    let b = b.const_cast();
+    let order: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new({
+        pair_compare_147(
+            LvalueRef::bind({ (*a.upgrade().deref()).0.as_pointer() }),
+            LvalueRef::bind({ (*b.upgrade().deref()).0.as_pointer() }),
+        )
+    }));
+    return if !(libcc2rs::is_eq({ *order.borrow() })) {
+        *order.borrow()
+    } else {
+        {
+            pair_compare_147(
+                LvalueRef::bind({ (*a.upgrade().deref()).1.as_pointer() }),
+                LvalueRef::bind({ (*b.upgrade().deref()).1.as_pointer() }),
+            )
+        }
+    };
+}
 impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>>
     for std_tuple_std_basic_string_char__std_char_traits_char___std_allocator_char____int_
 {

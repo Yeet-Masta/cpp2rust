@@ -2187,6 +2187,73 @@ unsafe fn main_0() -> i32 {
     libc::printf(c"\n".as_ptr() as *const libc::c_char);
     0
 }
+pub unsafe fn allocator_allocate_2(
+    self_: LvalueRef<CxxAllocator<D>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut D {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<D>;
+    return <CxxAllocator<D> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_3(
+    self_: LvalueRef<CxxAllocator<std_shared_ptr_Io_>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut std_shared_ptr_Io_ {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<std_shared_ptr_Io_>;
+    return <CxxAllocator<std_shared_ptr_Io_> as Cpp17Allocator>::allocate(
+        (self_).bind_lvalue(),
+        n,
+    );
+}
+pub unsafe fn allocator_max_size_4(_a0: LvalueRef<Const<CxxAllocator<D>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<D>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<D>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_5(
+    _a0: LvalueRef<Const<CxxAllocator<std_shared_ptr_Io_>>>,
+) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_shared_ptr_Io_>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<std_shared_ptr_Io_>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_6(
+    _a0: LvalueRef<CxxAllocator<D>>,
+    mut object: *mut D,
+    args: RvalueRef<D>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<D>;
+    let args = args.as_ptr() as *mut D;
+    {
+        let __p: *mut D = (object as *mut ::libc::c_void).cast();
+        D::constructor_5(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_7(
+    _a0: LvalueRef<CxxAllocator<std_shared_ptr_Io_>>,
+    mut object: *mut std_shared_ptr_Io_,
+    args: RvalueRef<std_shared_ptr_Io_>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_shared_ptr_Io_>;
+    let args = args.as_ptr() as *mut std_shared_ptr_Io_;
+    {
+        let __p: *mut std_shared_ptr_Io_ = (object as *mut ::libc::c_void).cast();
+        std_shared_ptr_Io_::constructor_11(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_8(_a0: LvalueRef<CxxAllocator<D>>, mut object: *mut D) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<D>;
+}
+pub unsafe fn allocator_destroy_9(
+    _a0: LvalueRef<CxxAllocator<std_shared_ptr_Io_>>,
+    mut object: *mut std_shared_ptr_Io_,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_shared_ptr_Io_>;
+    <std_shared_ptr_Io_ as Destructible>::destroy(LvalueRef::bind(&raw mut (*object)));
+}
 impl Constructor<(RvalueRef<Self>,)> for D {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

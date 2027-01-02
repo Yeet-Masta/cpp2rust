@@ -789,6 +789,14 @@ pub unsafe fn make_pair_15(__return: *mut (i32, u64), x: LvalueRef<i32>, y: Lval
     }
     panic!("ub: non-void function does not return a value")
 }
+pub unsafe fn allocator_operator_EqualEqual_16(
+    _a0: LvalueRef<Const<CxxAllocator<(i32, u64)>>>,
+    _a1: LvalueRef<Const<CxxAllocator<(i32, u64)>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<(i32, u64)>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<(i32, u64)>;
+    return true;
+}
 impl Swappable for std___cpp2rust_tree_iterator_std_pair_int__unsigned_long___true_ {
     unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
         let t = t.as_ptr() as *mut Self;

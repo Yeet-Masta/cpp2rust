@@ -5280,7 +5280,71 @@ pub fn construct_at_32(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn throwing___throw_length_error_156(mut what: Ptr<i8>) {
+pub fn throwing_allocator_allocate_156(
+    self_: LvalueRef<CxxAllocator<std_optional_std_unique_ptr_int__std_default_delete_int___>>,
+    mut n: usize,
+) -> Ptr<std_optional_std_unique_ptr_int__std_default_delete_int___> {
+    let self_ = self_.as_pointer();
+    if n > ((9223372036854775807_usize as u64).wrapping_div(16usize as u64) as usize) {
+        ::libcc2rs::throw(
+            {
+                let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
+                std_bad_array_new_length::constructor_1(__p.clone());
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                }),
+                ("St9exception", |__p| {
+                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
+                }),
+            ],
+        );
+    }
+    if n > (((1_usize << 47) as u64).wrapping_div(16usize as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_157()
+        };
+    }
+    return <CxxAllocator<std_optional_std_unique_ptr_int__std_default_delete_int___ > as Cpp17Allocator>::allocate(((self_ ).clone()).bind_lvalue(),  n  ) ;
+}
+pub fn throwing_allocator_allocate_158(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+) -> Ptr<i32> {
+    let self_ = self_.as_pointer();
+    if n > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<i32>() as u64)
+        as usize)
+    {
+        ::libcc2rs::throw(
+            {
+                let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
+                std_bad_array_new_length::constructor_1(__p.clone());
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new((__p).map_non_null(|__p| field_ptr!(__p, __base)))
+                }),
+                ("St9exception", |__p| {
+                    Box::new((__p).map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base)))
+                }),
+            ],
+        );
+    }
+    if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize) {
+        {
+            throwing___throw_bad_alloc_157()
+        };
+    }
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn throwing___throw_length_error_159(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_length_error as ZeroInitialization>::zero_init());
@@ -5299,7 +5363,7 @@ pub fn throwing___throw_length_error_156(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_out_of_range_157(mut what: Ptr<i8>) {
+pub fn throwing___throw_out_of_range_160(mut what: Ptr<i8>) {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_out_of_range as ZeroInitialization>::zero_init());
@@ -5318,7 +5382,7 @@ pub fn throwing___throw_out_of_range_157(mut what: Ptr<i8>) {
         ],
     );
 }
-pub fn throwing___throw_bad_alloc_158() {
+pub fn throwing___throw_bad_alloc_157() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_alloc as ZeroInitialization>::zero_init());
@@ -5334,7 +5398,7 @@ pub fn throwing___throw_bad_alloc_158() {
         ],
     );
 }
-pub fn throwing___throw_bad_array_new_length_159() {
+pub fn throwing___throw_bad_array_new_length_161() {
     ::libcc2rs::throw(
         {
             let __p = Ptr::alloc(<std_bad_array_new_length as ZeroInitialization>::zero_init());
@@ -5356,12 +5420,12 @@ pub fn throwing___throw_bad_array_new_length_159() {
 pub fn checked_array_size_146(mut n: usize) -> usize {
     if n > (((-1_i32 as usize) as u64).wrapping_div(8usize as u64) as usize) {
         {
-            throwing___throw_bad_array_new_length_159()
+            throwing___throw_bad_array_new_length_161()
         };
     }
     if ((n as u64).wrapping_mul(8usize as u64) >> 47) != 0_u64 {
         {
-            throwing___throw_bad_alloc_158()
+            throwing___throw_bad_alloc_157()
         };
     }
     return n;
@@ -5433,10 +5497,10 @@ pub fn char_traits_eq_12(a: LvalueRef<Const<i8>>, b: LvalueRef<Const<i8>>) -> bo
     let b = b.const_cast();
     return { (a.read()) as i32 } == { (b.read()) as i32 };
 }
-pub fn check_memory_of_string_160(mut n: usize) {
+pub fn check_memory_of_string_162(mut n: usize) {
     if n > (((1_usize << 47) as u64).wrapping_div(::std::mem::size_of::<i8>() as u64) as usize) {
         {
-            throwing___throw_bad_alloc_158()
+            throwing___throw_bad_alloc_157()
         };
     }
 }
@@ -5451,12 +5515,12 @@ pub fn throwing_basic_string_construct_123(
         as usize)
     {
         {
-            throwing___throw_length_error_156(Ptr::<i8>::from_string_literal(
+            throwing___throw_length_error_159(Ptr::<i8>::from_string_literal(
                 b"basic_string::_M_create",
             ))
         };
     }
-    ({ check_memory_of_string_160(n) });
+    ({ check_memory_of_string_162(n) });
     __return.write(
         vec![c; (n) as usize]
             .iter()

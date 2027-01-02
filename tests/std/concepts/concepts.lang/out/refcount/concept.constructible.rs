@@ -51,9 +51,9 @@ pub fn test_0() {
     object!(
         converted,
         (Value<p1_constructible_from_Meters>, Value<i32>),
-        |converted| Constructor::construct(
+        |converted| construct_pair_from_lvalue(
             converted.clone(),
-            ((source.as_pointer()).bind_lvalue(),)
+            (source.as_pointer()).bind_lvalue()
         )
     );
     assert!({

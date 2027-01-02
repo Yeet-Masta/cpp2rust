@@ -616,6 +616,55 @@ pub fn make_pair_3(__return: Ptr<(Value<i32>, Value<T>)>, x: RvalueRef<i32>, y: 
     }
     panic!("ub: non-void function does not return a value")
 }
+pub fn allocator_allocate_6(
+    self_: LvalueRef<CxxAllocator<(Value<i32>, Value<T>)>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<(Value<i32>, Value<T>)> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<(Value<i32>, Value<T>)> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_max_size_7(_a0: LvalueRef<Const<CxxAllocator<(Value<i32>, Value<T>)>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(8usize as u64)
+        as usize;
+}
+pub fn allocator_construct_8(
+    _a0: LvalueRef<CxxAllocator<(Value<i32>, Value<T>)>>,
+    mut object: Ptr<(Value<i32>, Value<T>)>,
+    args: RvalueRef<(Value<i32>, Value<T>)>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<(Value<i32>, Value<T>)>();
+        Constructor::construct(__p.clone(), (((args).clone()).bind_rvalue(),));
+        __p
+    };
+}
+pub fn allocator_construct_9(
+    _a0: LvalueRef<CxxAllocator<(Value<i32>, Value<T>)>>,
+    mut object: Ptr<(Value<i32>, Value<T>)>,
+    args: LvalueRef<Const<(Value<i32>, Value<T>)>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<(Value<i32>, Value<T>)>();
+        Constructor::construct(__p.clone(), (((args).clone()).bind_lvalue_const(),));
+        __p
+    };
+}
+pub fn allocator_destroy_10(
+    _a0: LvalueRef<CxxAllocator<(Value<i32>, Value<T>)>>,
+    mut object: Ptr<(Value<i32>, Value<T>)>,
+) {
+    let _a0 = _a0.as_pointer();
+    Destructible::destroy(ReferenceBinding::bind_lvalue((object).clone()));
+}
 pub fn pair_construct_1(
     __return: Ptr<(Value<i32>, Value<T>)>,
     first: RvalueRef<i32>,
@@ -702,14 +751,13 @@ impl
         let args_3 = args_3.as_pointer();
         &({
             let __p = ((p).to_any()).reinterpret_cast::<(Value<i32>, Value<T>)>();
-            (__p.clone()).write((
-                Rc::new(RefCell::new(args_2.read())),
-                Rc::new(RefCell::new({
-                    let __v: Value<T> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    T::constructor_1(__v.as_pointer(), args_3.read());
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                })),
-            ));
+            {
+                pair_construct_1(
+                    __p.clone(),
+                    RvalueRef::bind((args_2).clone()),
+                    RvalueRef::bind((args_3).clone()),
+                )
+            };
             __p
         });
     }

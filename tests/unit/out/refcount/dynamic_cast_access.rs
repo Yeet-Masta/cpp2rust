@@ -1386,7 +1386,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(b, B::constructor_1());
-    let mut ap: Ptr<A> = (field_ptr!(b.as_pointer(), __base)).reinterpret_cast::<A>();
+    let mut ap: Ptr<A> = field_ptr!(b.as_pointer(), __base);
     printf!(
         b"%d %d\n",
         (!(({
@@ -1404,7 +1404,7 @@ fn main_0() -> i32 {
         (!(({ B::self_(LvalueRef::bind(b.as_pointer()), (ap).clone(),) }).is_null())) as i32
     );
     object!(dd, D::constructor_1());
-    ap = (field_ptr!(field_ptr!(dd.as_pointer(), __base), __base)).reinterpret_cast::<A>();
+    ap = field_ptr!(field_ptr!(dd.as_pointer(), __base), __base);
     printf!(
         b"%d %d\n",
         (!(({
@@ -1433,7 +1433,7 @@ fn main_0() -> i32 {
         .is_null())) as i32
     );
     object!(e, E::constructor_1());
-    ap = ((field_ptr!(e.as_pointer(), __base)).reinterpret_cast::<L>())
+    ap = (field_ptr!(e.as_pointer(), __base))
         .map_non_null(|__p| __p.with(|__s| __s.__vbase_ptr.clone()));
     printf!(
         b"%d %d %d\n",
@@ -1475,7 +1475,7 @@ fn main_0() -> i32 {
         .is_null())) as i32
     );
     object!(w, W::constructor_1());
-    ap = ((field_ptr!(w.as_pointer(), __base)).reinterpret_cast::<Y>())
+    ap = (field_ptr!(w.as_pointer(), __base))
         .map_non_null(|__p| field_ptr!(field_ptr!(__p, __base), __base));
     printf!(
         b"%d %d %d\n",

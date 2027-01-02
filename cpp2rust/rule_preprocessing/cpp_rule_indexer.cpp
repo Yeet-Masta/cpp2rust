@@ -33,6 +33,7 @@
 #include <vector>
 
 #include "compat/platform_flags.h"
+#include "converter/library_uses.h"
 #include "converter/rules/rules_loader.h"
 #include "library_keywords.h"
 
@@ -279,7 +280,7 @@ void AddRule(llvm::json::Object &rules, std::string key,
 
 bool IsRequirementsNamespace(const clang::Decl *decl) {
   auto ns = llvm::dyn_cast<clang::NamespaceDecl>(decl);
-  return ns && (ns->getName() == "cpp2rust_requirements" ||
+  return ns && (ns->getName() == kRequirementsNamespace ||
                 ns->getName() == "cpp2rust_concepts");
 }
 

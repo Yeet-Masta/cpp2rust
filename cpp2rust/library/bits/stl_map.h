@@ -60,7 +60,8 @@ public:
   }
 
   using Base::emplace;
-  // With a key, there is no value to construct if the map has it.
+  // With a key, or a number that is converted to one, there is no value to
+  // construct if the map has it.
   template <
       class K, class U,
       typename enable_if<
@@ -69,6 +70,19 @@ public:
           int>::type = 0>
   pair<typename Base::iterator, bool> emplace(K &&key, U &&value) {
     return __try_emplace(std::forward<K>(key), std::forward<U>(value));
+  }
+  template <class K, class U,
+            typename enable_if<
+                is_scalar<Key>::value &&
+                    is_scalar<typename remove_reference<K>::type>::value &&
+                    is_convertible<K, Key>::value &&
+                    !is_same<typename remove_cv<
+                                 typename remove_reference<K>::type>::type,
+                             Key>::value,
+                int>::type = 0>
+  pair<typename Base::iterator, bool> emplace(K &&key, U &&value) {
+    return __try_emplace(static_cast<Key>(std::forward<K>(key)),
+                         std::forward<U>(value));
   }
 
   template <class... Args>

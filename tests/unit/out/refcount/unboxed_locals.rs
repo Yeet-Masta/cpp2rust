@@ -627,6 +627,159 @@ fn main_0() -> i32 {
     assert!(({ (*shape.upgrade().deref_mut()).scale(3,) }) == 6);
     return 0;
 }
+pub fn allocator_allocate_9(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i32> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_10(
+    self_: LvalueRef<CxxAllocator<Position>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Position> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Position> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_allocate_11(
+    self_: LvalueRef<CxxAllocator<Digit>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Digit> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Digit> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_12(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub fn allocator_max_size_13(_a0: LvalueRef<Const<CxxAllocator<Position>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(16usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_14(_a0: LvalueRef<Const<CxxAllocator<Digit>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(4usize as u64)
+        as usize;
+}
+pub fn allocator_construct_15(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: LvalueRef<i32>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_16(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_17(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: LvalueRef<Const<i32>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_18(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(0_i32);
+        __p
+    };
+}
+pub fn allocator_construct_19(
+    _a0: LvalueRef<CxxAllocator<Digit>>,
+    mut object: Ptr<Digit>,
+    args: RvalueRef<Digit>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Digit>();
+        Digit::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_20(
+    _a0: LvalueRef<CxxAllocator<Digit>>,
+    mut object: Ptr<Digit>,
+    args: LvalueRef<Const<Digit>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Digit>();
+        Digit::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_21(
+    _a0: LvalueRef<CxxAllocator<Position>>,
+    mut object: Ptr<Position>,
+    args: RvalueRef<Position>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Position>();
+        Position::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_22(
+    _a0: LvalueRef<CxxAllocator<Position>>,
+    mut object: Ptr<Position>,
+    args: LvalueRef<Const<Position>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Position>();
+        Position::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_destroy_23(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_24(_a0: LvalueRef<CxxAllocator<Position>>, mut object: Ptr<Position>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_25(_a0: LvalueRef<CxxAllocator<Digit>>, mut object: Ptr<Digit>) {
+    let _a0 = _a0.as_pointer();
+    {
+        <Digit as Destructible>::destroy(LvalueRef::bind((object).clone()))
+    };
+}
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker> for Digit {
     fn emplace_construct(

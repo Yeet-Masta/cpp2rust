@@ -94,6 +94,48 @@ fn main_0() -> i32 {
     );
     return if ok { 0 } else { 1 };
 }
+pub fn allocator_allocate_2(
+    self_: LvalueRef<CxxAllocator<Elem>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Elem> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Elem> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_3(_a0: LvalueRef<Const<CxxAllocator<Elem>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(4usize as u64)
+        as usize;
+}
+pub fn allocator_construct_4(
+    _a0: LvalueRef<CxxAllocator<Elem>>,
+    mut object: Ptr<Elem>,
+    args: RvalueRef<Elem>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Elem>();
+        Elem::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_5(
+    _a0: LvalueRef<CxxAllocator<Elem>>,
+    mut object: Ptr<Elem>,
+    args: LvalueRef<Const<Elem>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Elem>();
+        Elem::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_destroy_6(_a0: LvalueRef<CxxAllocator<Elem>>, mut object: Ptr<Elem>) {
+    let _a0 = _a0.as_pointer();
+}
 impl Constructor<(RvalueRef<Self>,)> for Elem {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

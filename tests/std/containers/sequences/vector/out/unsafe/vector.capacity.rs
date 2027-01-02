@@ -128,6 +128,94 @@ unsafe fn main_0() -> i32 {
     test_1();
     return 0;
 }
+pub unsafe fn allocator_allocate_2(
+    self_: LvalueRef<CxxAllocator<Foo>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Foo {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Foo>;
+    return <CxxAllocator<Foo> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_3(
+    self_: LvalueRef<CxxAllocator<p18_copy_insertable_only_Fixed>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut p18_copy_insertable_only_Fixed {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<p18_copy_insertable_only_Fixed>;
+    return <CxxAllocator<p18_copy_insertable_only_Fixed> as Cpp17Allocator>::allocate(
+        (self_).bind_lvalue(),
+        n,
+    );
+}
+pub unsafe fn allocator_max_size_4(_a0: LvalueRef<Const<CxxAllocator<Foo>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Foo>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Foo>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_5(
+    _a0: LvalueRef<Const<CxxAllocator<p18_copy_insertable_only_Fixed>>>,
+) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<p18_copy_insertable_only_Fixed>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<p18_copy_insertable_only_Fixed>() as u64)
+        as usize;
+}
+pub unsafe fn allocator_construct_6(_a0: LvalueRef<CxxAllocator<Foo>>, mut object: *mut Foo) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Foo>;
+    {
+        let __p: *mut Foo = (object as *mut ::libc::c_void).cast();
+        (__p).write(<Foo>::default());
+        __p
+    };
+}
+pub unsafe fn allocator_construct_7(
+    _a0: LvalueRef<CxxAllocator<Foo>>,
+    mut object: *mut Foo,
+    args: RvalueRef<Foo>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Foo>;
+    let args = args.as_ptr() as *mut Foo;
+    {
+        let __p: *mut Foo = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_8(
+    _a0: LvalueRef<CxxAllocator<p18_copy_insertable_only_Fixed>>,
+    mut object: *mut p18_copy_insertable_only_Fixed,
+    args: LvalueRef<Const<p18_copy_insertable_only_Fixed>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<p18_copy_insertable_only_Fixed>;
+    let args = args.as_ptr() as *const p18_copy_insertable_only_Fixed;
+    {
+        let __p: *mut p18_copy_insertable_only_Fixed = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_9(
+    _a0: LvalueRef<CxxAllocator<p18_copy_insertable_only_Fixed>>,
+    mut object: *mut p18_copy_insertable_only_Fixed,
+    args: RvalueRef<p18_copy_insertable_only_Fixed>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<p18_copy_insertable_only_Fixed>;
+    let args = args.as_ptr() as *mut p18_copy_insertable_only_Fixed;
+    {
+        let __p: *mut p18_copy_insertable_only_Fixed = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_10(_a0: LvalueRef<CxxAllocator<Foo>>, mut object: *mut Foo) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Foo>;
+}
+pub unsafe fn allocator_destroy_11(
+    _a0: LvalueRef<CxxAllocator<p18_copy_insertable_only_Fixed>>,
+    mut object: *mut p18_copy_insertable_only_Fixed,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<p18_copy_insertable_only_Fixed>;
+}
 impl Constructor<()> for Foo {
     unsafe fn construct(__return: *mut Self, __args: ()) {
         let () = __args;

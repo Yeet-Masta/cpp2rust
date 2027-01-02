@@ -25,7 +25,7 @@ pub unsafe fn global_pick_4() -> LvalueRef<[i32; 1]> {
 }
 pub static mut global_size_5: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| unsafe {
     match (((global_pick_4()).as_ptr() as *mut [i32; 1]) as *const [i32; 1],) {
-        (__tmp_0,) => 1,
+        (__tmp_0,) => 1 as usize,
     }
 });
 pub unsafe fn make_array_6(__return: *mut [i32; 3], mut calls: *mut i32) {
@@ -59,7 +59,7 @@ unsafe fn main_0() -> i32 {
         ((pick_1(LvalueRef::bind(&mut a), &mut calls as *mut i32)).as_ptr() as *mut [i32; 1])
             as *const [i32; 1],
     ) {
-        (__tmp_1,) => 1,
+        (__tmp_1,) => 1 as usize,
     };
     libc::printf(
         c"array n=%zu calls=%d\n".as_ptr() as *const libc::c_char,
@@ -85,7 +85,7 @@ unsafe fn main_0() -> i32 {
             make_array_6(&raw mut __tmp_5, &mut calls as *mut i32,)
         ) as *const [i32; 3],)
         {
-            (__tmp_4,) => 3,
+            (__tmp_4,) => 3 as usize,
         }
     };
     libc::printf(
@@ -118,7 +118,7 @@ unsafe fn main_0() -> i32 {
     result = 1_i64;
     libc::printf(
         c"pure n=%zu value=%ld folded=%ld calls=%d\n".as_ptr() as *const libc::c_char,
-        1,
+        1 as usize,
         10_i64,
         result,
         calls,

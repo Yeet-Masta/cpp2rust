@@ -4,6 +4,7 @@
 // Members of std::vector that have no translation rule; see
 // rules/string/library.h.
 #include <algorithm>
+#include <iterator>
 #include <string>
 #include <vector>
 
@@ -189,11 +190,23 @@ size_t vector_std_erase_if_generic(std::vector<T, A> &self, Pred pred) {
 }
 #endif
 
+// [sequence.reqmts]: a range of forward iterators needs one allocation.
+template <class T, class A, class I>
+void vector_reserve_range(std::vector<T, A> &, const I &, const I &,
+                          std::input_iterator_tag) {}
+template <class T, class A, class I>
+void vector_reserve_range(std::vector<T, A> &self, const I &first,
+                          const I &last, std::forward_iterator_tag) {
+  self.reserve(std::distance(first, last));
+}
+
 // The iterators whose operator* returns an object.
 template <class T, class A, class I>
 std::vector<T, A> vector_construct_values(I first, I last,
                                           const A &allocator = A()) {
   std::vector<T, A> result(allocator);
+  vector_reserve_range(result, first, last,
+                       typename std::iterator_traits<I>::iterator_category());
   for (; first != last; ++first) {
     result.emplace_back(*first);
   }
@@ -202,6 +215,8 @@ std::vector<T, A> vector_construct_values(I first, I last,
 template <class T, class A, class I>
 void vector_assign_values(std::vector<T, A> &self, I first, I last) {
   self.clear();
+  vector_reserve_range(self, first, last,
+                       typename std::iterator_traits<I>::iterator_category());
   for (; first != last; ++first) {
     self.emplace_back(*first);
   }

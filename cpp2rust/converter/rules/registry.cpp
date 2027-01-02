@@ -24,6 +24,7 @@
 #include <variant>
 
 #include "converter/converter_lib.h"
+#include "converter/library_uses.h"
 #include "converter/rules/decls.h"
 #include "converter/rules/expr_matcher.h"
 #include "converter/rules/rule_keys.h"
@@ -659,7 +660,7 @@ static clang::NamespaceDecl *GetNamespaceIn(clang::ASTContext &ctx,
 
 clang::NamespaceDecl *GetRequirement(clang::ASTContext &ctx,
                                      llvm::StringRef trait) {
-  return GetNamespaceIn(ctx, "cpp2rust_requirements", trait);
+  return GetNamespaceIn(ctx, kRequirementsNamespace, trait);
 }
 
 clang::NamespaceDecl *GetConcept(clang::ASTContext &ctx,
@@ -686,7 +687,7 @@ static clang::NamespaceDecl *GetEnclosingIn(const clang::Decl *decl,
 }
 
 clang::NamespaceDecl *GetEnclosingRequirement(const clang::Decl *decl) {
-  return GetEnclosingIn(decl, "cpp2rust_requirements");
+  return GetEnclosingIn(decl, kRequirementsNamespace);
 }
 
 clang::NamespaceDecl *GetEnclosingConcept(const clang::Decl *decl) {

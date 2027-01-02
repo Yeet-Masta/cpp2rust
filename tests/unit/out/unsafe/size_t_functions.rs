@@ -6488,6 +6488,81 @@ pub struct Node_68 {
 }
 static mut first_69: libcc2rs::LazyStatic<*mut Node_68> =
     libcc2rs::LazyStatic::new(|| unsafe { std::ptr::null_mut() });
+pub unsafe fn allocator_allocate_70(
+    self_: LvalueRef<CxxAllocator<u64>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut u64 {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<u64>;
+    return <CxxAllocator<u64> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_71(
+    self_: LvalueRef<CxxAllocator<std_thread>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut std_thread {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<std_thread>;
+    return <CxxAllocator<std_thread> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_72(_a0: LvalueRef<Const<CxxAllocator<u64>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<u64>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<u64>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_73(_a0: LvalueRef<Const<CxxAllocator<std_thread>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_thread>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<std_thread>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_74(
+    _a0: LvalueRef<CxxAllocator<std_thread>>,
+    mut object: *mut std_thread,
+    args: RvalueRef<std_thread>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_thread>;
+    let args = args.as_ptr() as *mut std_thread;
+    {
+        let __p: *mut std_thread = (object as *mut ::libc::c_void).cast();
+        std_thread::constructor_4(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_75(
+    _a0: LvalueRef<CxxAllocator<u64>>,
+    mut object: *mut u64,
+    args: LvalueRef<Const<u64>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<u64>;
+    let args = args.as_ptr() as *const u64;
+    {
+        let __p: *mut u64 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_76(
+    _a0: LvalueRef<CxxAllocator<u64>>,
+    mut object: *mut u64,
+    args: RvalueRef<u64>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<u64>;
+    let args = args.as_ptr() as *mut u64;
+    {
+        let __p: *mut u64 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_77(_a0: LvalueRef<CxxAllocator<u64>>, mut object: *mut u64) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<u64>;
+}
+pub unsafe fn allocator_destroy_78(
+    _a0: LvalueRef<CxxAllocator<std_thread>>,
+    mut object: *mut std_thread,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_thread>;
+    <std_thread as Destructible>::destroy(LvalueRef::bind(&raw mut (*object)));
+}
 impl Constructor<(RvalueRef<Self>,)> for std_thread_id {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

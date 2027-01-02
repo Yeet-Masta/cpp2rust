@@ -2899,6 +2899,43 @@ libc:: printf ( c"%s\n" .as_ptr() as *const libc::c_char ,   (  * s   ).as_ptr()
     );
     return 0;
 }
+pub unsafe fn allocator_allocate_177(
+    self_: LvalueRef<CxxAllocator<std_variant_Circle__Sq_>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut std_variant_Circle__Sq_ {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<std_variant_Circle__Sq_>;
+    return <CxxAllocator<std_variant_Circle__Sq_> as Cpp17Allocator>::allocate(
+        (self_).bind_lvalue(),
+        n,
+    );
+}
+pub unsafe fn allocator_max_size_178(
+    _a0: LvalueRef<Const<CxxAllocator<std_variant_Circle__Sq_>>>,
+) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_variant_Circle__Sq_>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<std_variant_Circle__Sq_>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_179(
+    _a0: LvalueRef<CxxAllocator<std_variant_Circle__Sq_>>,
+    mut object: *mut std_variant_Circle__Sq_,
+    args: RvalueRef<std_variant_Circle__Sq_>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_variant_Circle__Sq_>;
+    let args = args.as_ptr() as *mut std_variant_Circle__Sq_;
+    {
+        let __p: *mut std_variant_Circle__Sq_ = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_180(
+    _a0: LvalueRef<CxxAllocator<std_variant_Circle__Sq_>>,
+    mut object: *mut std_variant_Circle__Sq_,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_variant_Circle__Sq_>;
+}
 impl Constructor<(RvalueRef<Self>,)> for std_variant_Circle__Sq_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

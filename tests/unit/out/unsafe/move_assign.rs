@@ -140,6 +140,38 @@ unsafe fn main_0() -> i32 {
     assert!((m2.mark) == (10));
     return 0;
 }
+pub unsafe fn allocator_allocate_1(
+    self_: LvalueRef<CxxAllocator<MoveOnly>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut MoveOnly {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<MoveOnly>;
+    return <CxxAllocator<MoveOnly> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_2(_a0: LvalueRef<Const<CxxAllocator<MoveOnly>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<MoveOnly>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<MoveOnly>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_3(
+    _a0: LvalueRef<CxxAllocator<MoveOnly>>,
+    mut object: *mut MoveOnly,
+    args: RvalueRef<MoveOnly>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<MoveOnly>;
+    let args = args.as_ptr() as *mut MoveOnly;
+    {
+        let __p: *mut MoveOnly = (object as *mut ::libc::c_void).cast();
+        MoveOnly::constructor_3(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_4(
+    _a0: LvalueRef<CxxAllocator<MoveOnly>>,
+    mut object: *mut MoveOnly,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<MoveOnly>;
+}
 impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

@@ -300,7 +300,7 @@ impl std___cpp2rust_tree_node_std_pair_const_Flags__int__ {
     pub unsafe fn constructor_1_3(this: *mut Self, args: RvalueRef<(Flags, i32)>) {
         let args = args.as_ptr() as *mut (Flags, i32);
         (&raw mut (*this).__base).write(<std___cpp2rust_tree_link>::default());
-        Constructor::construct(&raw mut (*this).value, ((args).bind_rvalue(),));
+        move_keyed_pair(&raw mut (*this).value, (args).bind_rvalue());
     }
 }
 impl std___cpp2rust_tree_node_std_pair_const_Flags__int__ {
@@ -751,7 +751,7 @@ impl std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__in
         let key = key.as_ptr() as *const Flags;
         return LvalueRef::bind({
             temporary!(__tmp_3: (std___cpp2rust_tree_iterator_std_pair_const_Flags__int___false_, bool) = ZeroInitialization::zero_init());
-            & mut (  * std___cpp2rust_tree_iterator_std_pair_const_Flags__int___false_ :: operator_arrow ( LvalueRef::bind(& ( *temporary!(__tmp_3, std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___::try_emplace_9 ( LvalueRef::bind(this ) , &raw mut __tmp_3 , LvalueRef ::bind ( key ) , ) )   ).0 ) , )   ).1
+            & mut (  * std___cpp2rust_tree_iterator_std_pair_const_Flags__int___false_ :: operator_arrow ( LvalueRef::bind(& ( *temporary!(__tmp_3, std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___::try_emplace_10 ( LvalueRef::bind(this ) , &raw mut __tmp_3 , LvalueRef ::bind ( key ) , ) )   ).0 ) , )   ).1
         });
     }
     pub unsafe fn constructor_3(
@@ -773,7 +773,7 @@ impl std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__in
             as *mut std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___;
         std___cpp2rust_tree_Flags__std_pair_const_Flags__int___std___cpp2rust_key_of_map_Flags__int___std_less_Flags___std_allocator_std_pair_const_Flags__int____true_::constructor_12(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
     }
-    pub unsafe fn try_emplace_9(
+    pub unsafe fn try_emplace_10(
         this: LvalueRef<Self>,
         __return: *mut (
             std___cpp2rust_tree_iterator_std_pair_const_Flags__int___false_,
@@ -784,10 +784,10 @@ impl std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__in
         let this = this.as_ptr()
             as *mut std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___;
         let key = key.as_ptr() as *const Flags;
-        std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___::__try_emplace_17_const_enum_Flags_ref ( LvalueRef::bind(this ) , __return , LvalueRef ::bind ( key ) , ) ;
+        std_map_Flags__int__std_less_Flags___std_allocator_std_pair_const_Flags__int___::__try_emplace_18_const_enum_Flags_ref ( LvalueRef::bind(this ) , __return , LvalueRef ::bind ( key ) , ) ;
         return;
     }
-    unsafe fn __try_emplace_17_const_enum_Flags_ref(
+    unsafe fn __try_emplace_18_const_enum_Flags_ref(
         this: LvalueRef<Self>,
         __return: *mut (
             std___cpp2rust_tree_iterator_std_pair_const_Flags__int___false_,

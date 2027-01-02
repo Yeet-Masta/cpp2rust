@@ -112,14 +112,15 @@ impl<A: 'static, B: 'static> FnPtrArg for (A, B) {
 }
 
 // [pairs.pair]: a pair is initialized from, and assigned, a pair memberwise,
-// with the value category and the constness of the other pair.
+// with the value category and the constness of the other pair. Until C++23, an
+// lvalue is const.
 macro_rules! pair_requirements {
-    ($($reference:ident, $cv:ident, $bind:ident;)*) => {$(
+    ($($reference:ident, $cv:ident, $member:ident, $bind:ident;)*) => {$(
         impl<A, B, U1, U2> Constructor<($reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>,)>
             for (Value<A>, Value<B>)
         where
-            A: Constructor<($reference<pair_requirements!(@cv $cv, U1)>,)> + ByteRepr,
-            B: Constructor<($reference<pair_requirements!(@cv $cv, U2)>,)> + ByteRepr,
+            A: Constructor<($reference<pair_requirements!(@cv $member, U1)>,)> + ByteRepr,
+            B: Constructor<($reference<pair_requirements!(@cv $member, U2)>,)> + ByteRepr,
             U1: ByteRepr,
             U2: ByteRepr,
         {
@@ -136,8 +137,8 @@ macro_rules! pair_requirements {
         impl<A, B, U1, U2> AssignableFrom<$reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>>
             for (Value<A>, Value<B>)
         where
-            A: AssignableFrom<$reference<pair_requirements!(@cv $cv, U1)>>,
-            B: AssignableFrom<$reference<pair_requirements!(@cv $cv, U2)>>,
+            A: AssignableFrom<$reference<pair_requirements!(@cv $member, U1)>>,
+            B: AssignableFrom<$reference<pair_requirements!(@cv $member, U2)>>,
             U1: ByteRepr,
             U2: ByteRepr,
             (Value<A>, Value<B>): ByteRepr,
@@ -159,19 +160,19 @@ macro_rules! pair_requirements {
 }
 
 pair_requirements!(
-    LvalueRef, mutable, bind_lvalue;
-    LvalueRef, constant, bind_lvalue_const;
-    RvalueRef, mutable, bind_rvalue;
-    RvalueRef, constant, bind_rvalue_const;
+    LvalueRef, mutable, constant, bind_lvalue_const;
+    LvalueRef, constant, constant, bind_lvalue_const;
+    RvalueRef, mutable, mutable, bind_rvalue;
+    RvalueRef, constant, constant, bind_rvalue_const;
 );
 
 macro_rules! pair_requirements_unsafe {
-    ($($reference:ident, $cv:ident, $raw:ident, $bind:ident;)*) => {$(
+    ($($reference:ident, $cv:ident, $member:ident, $raw:ident, $bind:ident;)*) => {$(
         impl<A, B, U1, U2> ConstructorUnsafe<($reference<pair_requirements!(@cv $cv, (U1, U2))>,)>
             for (A, B)
         where
-            A: ConstructorUnsafe<($reference<pair_requirements!(@cv $cv, U1)>,)>,
-            B: ConstructorUnsafe<($reference<pair_requirements!(@cv $cv, U2)>,)>,
+            A: ConstructorUnsafe<($reference<pair_requirements!(@cv $member, U1)>,)>,
+            B: ConstructorUnsafe<($reference<pair_requirements!(@cv $member, U2)>,)>,
         {
             unsafe fn construct(
                 this: *mut Self,
@@ -188,8 +189,8 @@ macro_rules! pair_requirements_unsafe {
         impl<A, B, U1, U2> AssignableFromUnsafe<$reference<pair_requirements!(@cv $cv, (U1, U2))>>
             for (A, B)
         where
-            A: AssignableFromUnsafe<$reference<pair_requirements!(@cv $cv, U1)>>,
-            B: AssignableFromUnsafe<$reference<pair_requirements!(@cv $cv, U2)>>,
+            A: AssignableFromUnsafe<$reference<pair_requirements!(@cv $member, U1)>>,
+            B: AssignableFromUnsafe<$reference<pair_requirements!(@cv $member, U2)>>,
         {
             unsafe fn assign_from(
                 this: LvalueRefUnsafe<Self>,
@@ -208,8 +209,86 @@ macro_rules! pair_requirements_unsafe {
 }
 
 pair_requirements_unsafe!(
-    LvalueRefUnsafe, mutable, mut, bind_lvalue;
-    LvalueRefUnsafe, constant, const, bind_lvalue_const;
-    RvalueRefUnsafe, mutable, mut, bind_rvalue;
-    RvalueRefUnsafe, constant, const, bind_rvalue_const;
+    LvalueRefUnsafe, mutable, constant, const, bind_lvalue_const;
+    LvalueRefUnsafe, constant, constant, const, bind_lvalue_const;
+    RvalueRefUnsafe, mutable, mutable, mut, bind_rvalue;
+    RvalueRefUnsafe, constant, constant, const, bind_rvalue_const;
 );
+
+// The construction from an rvalue pair whose first member is const, which is
+// copied.
+pub fn move_keyed_pair<A, B, U1, U2>(
+    this: Ptr<(Value<A>, Value<B>)>,
+    from: RvalueRef<(Value<U1>, Value<U2>)>,
+) where
+    A: Constructor<(LvalueRef<Const<U1>>,)> + ByteRepr,
+    B: Constructor<(RvalueRef<U2>,)> + ByteRepr,
+    U1: ByteRepr,
+    U2: ByteRepr,
+{
+    let from = from.as_pointer();
+    A::construct(
+        this.with_mut(|p| p.0.as_pointer()),
+        (from.with(|p| p.0.as_pointer()).bind_lvalue_const(),),
+    );
+    B::construct(
+        this.with_mut(|p| p.1.as_pointer()),
+        (from.with(|p| p.1.as_pointer()).bind_rvalue(),),
+    );
+}
+
+/// # Safety
+/// `this` is storage for a pair, and `from` refers to a live one.
+pub unsafe fn move_keyed_pair_unsafe<A, B, U1, U2>(
+    this: *mut (A, B),
+    from: RvalueRefUnsafe<(U1, U2)>,
+) where
+    A: ConstructorUnsafe<(LvalueRefUnsafe<Const<U1>>,)>,
+    B: ConstructorUnsafe<(RvalueRefUnsafe<U2>,)>,
+{
+    let from = from.as_ptr();
+    unsafe {
+        A::construct(
+            &raw mut (*this).0,
+            ((&raw const (*from).0).bind_lvalue_const(),),
+        );
+        B::construct(&raw mut (*this).1, ((&raw mut (*from).1).bind_rvalue(),));
+    }
+}
+
+// The construction from an lvalue pair that isn't const, since C++23.
+pub fn construct_pair_from_lvalue<A, B, U1, U2>(
+    this: Ptr<(Value<A>, Value<B>)>,
+    from: LvalueRef<(Value<U1>, Value<U2>)>,
+) where
+    A: Constructor<(LvalueRef<U1>,)> + ByteRepr,
+    B: Constructor<(LvalueRef<U2>,)> + ByteRepr,
+    U1: ByteRepr,
+    U2: ByteRepr,
+{
+    let from = from.as_pointer();
+    A::construct(
+        this.with_mut(|p| p.0.as_pointer()),
+        (from.with(|p| p.0.as_pointer()).bind_lvalue(),),
+    );
+    B::construct(
+        this.with_mut(|p| p.1.as_pointer()),
+        (from.with(|p| p.1.as_pointer()).bind_lvalue(),),
+    );
+}
+
+/// # Safety
+/// `this` is storage for a pair, and `from` refers to a live one.
+pub unsafe fn construct_pair_from_lvalue_unsafe<A, B, U1, U2>(
+    this: *mut (A, B),
+    from: LvalueRefUnsafe<(U1, U2)>,
+) where
+    A: ConstructorUnsafe<(LvalueRefUnsafe<U1>,)>,
+    B: ConstructorUnsafe<(LvalueRefUnsafe<U2>,)>,
+{
+    let from = from.as_ptr();
+    unsafe {
+        A::construct(&raw mut (*this).0, ((&raw mut (*from).0).bind_lvalue(),));
+        B::construct(&raw mut (*this).1, ((&raw mut (*from).1).bind_lvalue(),));
+    }
+}

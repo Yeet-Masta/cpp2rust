@@ -1124,6 +1124,56 @@ return true ;
     reverse_3(first.clone(), last.clone());
     return false;
 }
+pub unsafe fn allocator_allocate_24(
+    self_: LvalueRef<CxxAllocator<f32>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut f32 {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<f32>;
+    return <CxxAllocator<f32> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_25(_a0: LvalueRef<Const<CxxAllocator<f32>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<f32>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<f32>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_26(
+    _a0: LvalueRef<CxxAllocator<f32>>,
+    mut object: *mut f32,
+    args: LvalueRef<Const<f32>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<f32>;
+    let args = args.as_ptr() as *const f32;
+    {
+        let __p: *mut f32 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_27(_a0: LvalueRef<CxxAllocator<f32>>, mut object: *mut f32) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<f32>;
+    {
+        let __p: *mut f32 = (object as *mut ::libc::c_void).cast();
+        (__p).write(0_f32);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_28(
+    _a0: LvalueRef<CxxAllocator<f32>>,
+    mut object: *mut f32,
+    args: RvalueRef<f32>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<f32>;
+    let args = args.as_ptr() as *mut f32;
+    {
+        let __p: *mut f32 = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_29(_a0: LvalueRef<CxxAllocator<f32>>, mut object: *mut f32) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<f32>;
+}
 impl Swappable
     for Bidi___gnu_cxx___normal_iterator_float_ptr__std_vector_float__std_allocator_float____
 {

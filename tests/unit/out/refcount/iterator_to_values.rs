@@ -1071,6 +1071,65 @@ pub fn rotate_15(
     );
     return;
 }
+pub fn allocator_allocate_16(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i32> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_17(
+    self_: LvalueRef<CxxAllocator<Vec<i8>>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Vec<i8>> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Vec<i8>> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_18(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub fn allocator_max_size_19(_a0: LvalueRef<Const<CxxAllocator<Vec<i8>>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(32usize as u64)
+        as usize;
+}
+pub fn allocator_construct_20(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_21(
+    _a0: LvalueRef<CxxAllocator<Vec<i8>>>,
+    mut object: Ptr<Vec<i8>>,
+    args: RvalueRef<Vec<i8>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Vec<i8>>();
+        (__p.clone()).write(args.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+        __p
+    };
+}
+pub fn allocator_destroy_22(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_23(_a0: LvalueRef<CxxAllocator<Vec<i8>>>, mut object: Ptr<Vec<i8>>) {
+    let _a0 = _a0.as_pointer();
+    Destructible::destroy(ReferenceBinding::bind_lvalue((object).clone()));
+}
 pub fn basic_string_construct_8(
     __return: Ptr<Vec<i8>>,
     first: Cc,
@@ -1223,6 +1282,28 @@ pub fn basic_string_insert_10(
     };
     return;
 }
+pub fn vector_reserve_range_24(
+    _a0: LvalueRef<CxxVector<i32>>,
+    _a1: LvalueRef<Const<Sq>>,
+    _a2: LvalueRef<Const<Sq>>,
+    _a3: InputIteratorTag,
+) {
+    let _a0 = _a0.as_pointer();
+    let _a1 = _a1.const_cast();
+    let _a2 = _a2.const_cast();
+    let _a3: Value<InputIteratorTag> = Rc::new(RefCell::new(_a3));
+}
+pub fn vector_reserve_range_25(
+    _a0: LvalueRef<CxxVector<Vec<i8>>>,
+    _a1: LvalueRef<Const<Ch>>,
+    _a2: LvalueRef<Const<Ch>>,
+    _a3: InputIteratorTag,
+) {
+    let _a0 = _a0.as_pointer();
+    let _a1 = _a1.const_cast();
+    let _a2 = _a2.const_cast();
+    let _a3: Value<InputIteratorTag> = Rc::new(RefCell::new(_a3));
+}
 pub fn vector_construct_values_3(
     __return: Ptr<CxxVector<i32>>,
     first: Sq,
@@ -1236,6 +1317,14 @@ pub fn vector_construct_values_3(
         result.clone(),
         (((allocator).clone()).bind_lvalue_const(),)
     ));
+    {
+        vector_reserve_range_24(
+            LvalueRef::bind(result.as_pointer()),
+            LvalueRef::bind(first.as_pointer()),
+            LvalueRef::bind(last.as_pointer()),
+            InputIteratorTag,
+        )
+    };
     'loop_: while {
         Sq::operator_ne(
             LvalueRef::bind(first.as_pointer()),
@@ -1265,6 +1354,14 @@ pub fn vector_construct_values_6(
         result.clone(),
         (((allocator).clone()).bind_lvalue_const(),)
     ));
+    {
+        vector_reserve_range_25(
+            LvalueRef::bind(result.as_pointer()),
+            LvalueRef::bind(first.as_pointer()),
+            LvalueRef::bind(last.as_pointer()),
+            InputIteratorTag,
+        )
+    };
     'loop_: while {
         Ch::operator_ne(
             LvalueRef::bind(first.as_pointer()),
@@ -1296,6 +1393,14 @@ pub fn vector_assign_values_5(self_: LvalueRef<CxxVector<i32>>, first: Sq, last:
     let first: Value<Sq> = Rc::new(RefCell::new(first));
     let last: Value<Sq> = Rc::new(RefCell::new(last));
     CxxVector::clear(((self_).clone()).bind_lvalue());
+    {
+        vector_reserve_range_24(
+            LvalueRef::bind((self_).clone()),
+            LvalueRef::bind(first.as_pointer()),
+            LvalueRef::bind(last.as_pointer()),
+            InputIteratorTag,
+        )
+    };
     'loop_: while {
         Sq::operator_ne(
             LvalueRef::bind(first.as_pointer()),

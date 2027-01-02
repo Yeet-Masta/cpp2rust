@@ -208,13 +208,9 @@ fn main_0() -> i32 {
             )))
         },
         ((p.as_pointer()).to_any()
-            == ((field_ptr!(field_ptr!(p.as_pointer(), __base), __base_1))
-                .reinterpret_cast::<Next_P_>())
-            .to_any()) as i32,
+            == (field_ptr!(field_ptr!(p.as_pointer(), __base), __base_1)).to_any()) as i32,
         ((p.as_pointer()).to_any()
-            == ((field_ptr!(field_ptr!(p.as_pointer(), __base), __base))
-                .reinterpret_cast::<Mix_P_>())
-            .to_any()) as i32
+            == (field_ptr!(field_ptr!(p.as_pointer(), __base), __base)).to_any()) as i32
     );
     let b: Ptr<Both_P_> = field_ptr!(p.as_pointer(), __base);
     let n: Ptr<Next_P_> = field_ptr!(b, __base_1);
@@ -244,9 +240,7 @@ fn main_0() -> i32 {
         },
         { (*q.borrow()).z },
         16usize,
-        ((q.as_pointer()).to_any()
-            == ((field_ptr!(q.as_pointer(), __base_1)).reinterpret_cast::<P>()).to_any())
-            as i32
+        ((q.as_pointer()).to_any() == (field_ptr!(q.as_pointer(), __base_1)).to_any()) as i32
     );
     let u: Value<EU> = Rc::new(RefCell::new(<EU>::default()));
     let v: Value<EU> = Rc::new(RefCell::new((*u.borrow()).clone()));

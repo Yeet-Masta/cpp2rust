@@ -187,5 +187,24 @@ unsafe fn f34<
     ret: *mut (T1, T2),
     a0: LvalueRef<(T3, T4)>,
 ) {
-    Constructor::construct(ret, (a0,))
+    construct_pair_from_lvalue(ret, a0)
+}
+
+unsafe fn f35<T1: CopyConstructible, T2: MoveConstructible>(
+    ret: *mut (T1, T2),
+    a0: RvalueRef<(T1, T2)>,
+) {
+    move_keyed_pair(ret, a0)
+}
+
+unsafe fn f36<
+    T1: Constructor<(LvalueRef<Const<T3>>,)>,
+    T2: Constructor<(RvalueRef<T4>,)>,
+    T3: ZeroInitialization,
+    T4: ZeroInitialization,
+>(
+    ret: *mut (T1, T2),
+    a0: RvalueRef<(T3, T4)>,
+) {
+    move_keyed_pair(ret, a0)
 }

@@ -10,10 +10,11 @@
 // those of a Value that is associated with the type and the address of the
 // object, which is created when it is first written. It lives as long as the
 // memory does, even if the object is destroyed, and is reused by the next object
-// of its type at the same address.
+// of its type at the same address. Once bytes are written over the object, e.g.,
+// the link of a list of free blocks, they are those of the memory until then.
 
 use std::any::{Any, TypeId, type_name};
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::{Rc, Weak};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -34,6 +35,8 @@ struct Object {
     value: Rc<dyn Any>,
     // The value, if it is a struct.
     record: Option<Weak<dyn Root>>,
+    // Whether its memory is reused for bytes.
+    ended: Cell<bool>,
 }
 
 impl Object {
@@ -92,7 +95,10 @@ pub(crate) fn get<T: ByteRepr>(
     let found = OBJECTS.with_borrow(|objects| {
         let object = objects.by_location.get(&location)?;
         // The address of a buffer is reused once it is freed.
-        object.is_live().then(|| object.value.clone())
+        if constructs {
+            object.ended.set(false);
+        }
+        (object.is_live() && !object.ended.get()).then(|| object.value.clone())
     });
     if let Some(value) = found {
         return Rc::downgrade(&value.downcast::<RefCell<T>>().unwrap());
@@ -118,6 +124,7 @@ pub(crate) fn get<T: ByteRepr>(
             root,
             record: T::as_root(weak.clone()),
             value,
+            ended: Cell::new(false),
         };
         objects.last.insert((location.0, location.1), location.2);
         let replaced = objects.by_location.insert(location, object);
@@ -142,7 +149,7 @@ pub(crate) fn first_part<T: ByteRepr>(memory: &OriginalAlloc, offset: usize) -> 
         }
         let object = objects.by_location.get(&(address.0, address.1, last))?;
         let record = object.record.as_ref()?;
-        (object.is_live() && record.upgrade()?.holds(0, ty))
+        (object.is_live() && !object.ended.get() && record.upgrade()?.holds(0, ty))
             .then(|| Ptr::from_root(record.clone(), 0))
     })
 }
@@ -170,6 +177,24 @@ pub(crate) fn memory_of(value: &Weak<dyn Any>) -> Option<(OriginalAlloc, usize)>
         let location = objects.by_value.get(&escape::key(value))?;
         let object = objects.by_location.get(location)?;
         Some((object.memory.clone(), location.1))
+    })
+}
+
+// Likewise, if the memory is reused for bytes, which starts if they are written.
+pub(crate) fn reused_memory(value: &Weak<dyn Any>, writes: bool) -> Option<(OriginalAlloc, usize)> {
+    if !USED.load(Ordering::Relaxed) {
+        return None;
+    }
+    OBJECTS.with_borrow(|objects| {
+        let location = objects.by_value.get(&escape::key(value))?;
+        let object = objects.by_location.get(location)?;
+        if writes {
+            object.ended.set(true);
+        }
+        object
+            .ended
+            .get()
+            .then(|| (object.memory.clone(), location.1))
     })
 }
 
@@ -234,6 +259,21 @@ mod tests {
             assert!(objects.by_location.len() <= MIN_OBJECTS);
             assert_eq!(objects.by_location.len(), objects.by_value.len());
         });
+    }
+
+    #[test]
+    fn memory_of_an_object_is_reused() {
+        let bytes = raw(32);
+        let string = bytes.reinterpret_cast::<Vec<i8>>();
+        string.write(vec![1]);
+        // As the `this` of its members.
+        let link = string.raw_object().unwrap().reinterpret_cast::<u64>();
+        link.write(7);
+        assert_eq!(link.read(), 7);
+        assert_eq!(bytes.read(), 7);
+        string.write(vec![2]);
+        assert_eq!(string.with(|s| s.clone()), vec![2]);
+        bytes.delete();
     }
 
     #[test]

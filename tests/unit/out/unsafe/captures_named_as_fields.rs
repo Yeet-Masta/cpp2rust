@@ -316,6 +316,49 @@ pub unsafe fn find_if_1(
     Constructor::construct(__return, ((first).bind_rvalue(),));
     return;
 }
+pub unsafe fn allocator_allocate_2(
+    self_: LvalueRef<CxxAllocator<Pair>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Pair {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Pair>;
+    return <CxxAllocator<Pair> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_3(_a0: LvalueRef<Const<CxxAllocator<Pair>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Pair>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Pair>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_4(
+    _a0: LvalueRef<CxxAllocator<Pair>>,
+    mut object: *mut Pair,
+    args: LvalueRef<Const<Pair>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Pair>;
+    let args = args.as_ptr() as *const Pair;
+    {
+        let __p: *mut Pair = (object as *mut ::libc::c_void).cast();
+        (__p).write((*args).clone());
+        __p
+    };
+}
+pub unsafe fn allocator_construct_5(
+    _a0: LvalueRef<CxxAllocator<Pair>>,
+    mut object: *mut Pair,
+    args: RvalueRef<Pair>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Pair>;
+    let args = args.as_ptr() as *mut Pair;
+    {
+        let __p: *mut Pair = (object as *mut ::libc::c_void).cast();
+        Pair::constructor_3(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_6(_a0: LvalueRef<CxxAllocator<Pair>>, mut object: *mut Pair) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Pair>;
+    Destructible::destroy(ReferenceBinding::bind_lvalue(object));
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Pair {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;

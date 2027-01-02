@@ -812,7 +812,7 @@ impl std___cpp2rust_tree_node_std_pair_const_std_shared_ptr_int___int__ {
     pub unsafe fn constructor_1_3(this: *mut Self, args: RvalueRef<(std_shared_ptr_int_, i32)>) {
         let args = args.as_ptr() as *mut (std_shared_ptr_int_, i32);
         (&raw mut (*this).__base).write(<std___cpp2rust_tree_link>::default());
-        Constructor::construct(&raw mut (*this).value, ((args).bind_rvalue(),));
+        move_keyed_pair(&raw mut (*this).value, (args).bind_rvalue());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -879,7 +879,7 @@ impl std___cpp2rust_tree_node_std_pair_const_std_shared_ptr_int___int__ {
         let _a0 =
             _a0.as_ptr() as *mut std___cpp2rust_tree_node_std_pair_const_std_shared_ptr_int___int__;
         (&raw mut (*this).__base).write((*_a0).__base);
-        Constructor::construct(&raw mut (*this).value, ((&mut (*_a0).value).bind_rvalue(),));
+        move_keyed_pair(&raw mut (*this).value, (&mut (*_a0).value).bind_rvalue());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -1325,15 +1325,15 @@ impl std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____valu
 pub struct std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___ { pub __base : std___cpp2rust_tree_std_shared_ptr_int___std_pair_const_std_shared_ptr_int___int___std___cpp2rust_key_of_map_std_shared_ptr_int___int___std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int____true_ , }
 impl std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___ { pub unsafe fn constructor_1(this: *mut Self, ) { std___cpp2rust_tree_std_shared_ptr_int___std_pair_const_std_shared_ptr_int___int___std___cpp2rust_key_of_map_std_shared_ptr_int___int___std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int____true_::constructor_1(&raw mut (*this).__base) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
- } }); } pub unsafe fn operator_index_4 ( this: LvalueRef<Self> , key: LvalueRef<Const<std_shared_ptr_int_ >>, ) -> LvalueRef<i32 > { let this =  this.as_ptr() as *mut std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___  ; let key =  key.as_ptr() as *const std_shared_ptr_int_  ; return LvalueRef ::bind ( { temporary!(__tmp_3: (std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false_, bool) = ZeroInitialization::zero_init());& mut (  * std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false_ :: operator_arrow ( LvalueRef::bind(& ( *temporary!(__tmp_3, std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___::try_emplace_9 ( LvalueRef::bind(this ) , &raw mut __tmp_3 , LvalueRef ::bind ( key ) , ) )   ).0 ) , )   ).1 } ) ;
+ } }); } pub unsafe fn operator_index_4 ( this: LvalueRef<Self> , key: LvalueRef<Const<std_shared_ptr_int_ >>, ) -> LvalueRef<i32 > { let this =  this.as_ptr() as *mut std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___  ; let key =  key.as_ptr() as *const std_shared_ptr_int_  ; return LvalueRef ::bind ( { temporary!(__tmp_3: (std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false_, bool) = ZeroInitialization::zero_init());& mut (  * std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false_ :: operator_arrow ( LvalueRef::bind(& ( *temporary!(__tmp_3, std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___::try_emplace_10 ( LvalueRef::bind(this ) , &raw mut __tmp_3 , LvalueRef ::bind ( key ) , ) )   ).0 ) , )   ).1 } ) ;
 } pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___ >>, ) { let _a0 =  _a0.as_ptr() as *const std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___  ; std___cpp2rust_tree_std_shared_ptr_int___std_pair_const_std_shared_ptr_int___int___std___cpp2rust_key_of_map_std_shared_ptr_int___int___std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int____true_::constructor_10(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
  } }); } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___ >, ) { let _a0 =  _a0.as_ptr() as *mut std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___  ; std___cpp2rust_tree_std_shared_ptr_int___std_pair_const_std_shared_ptr_int___int___std___cpp2rust_key_of_map_std_shared_ptr_int___int___std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int____true_::constructor_12(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
 let _unwind = ::libcc2rs::UnwindGuard::new({ let this = this.clone(); move || { Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).__base));
- } }); } pub unsafe fn try_emplace_9 ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false_, bool) , key: LvalueRef<Const<std_shared_ptr_int_ >>, ) { let this =  this.as_ptr() as *mut std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___  ; let key =  key.as_ptr() as *const std_shared_ptr_int_  ; std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___::__try_emplace_17_const_class_std_shared_ptr_int__ref ( LvalueRef::bind(this ) , __return , LvalueRef ::bind ( key ) , ) ;
+ } }); } pub unsafe fn try_emplace_10 ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false_, bool) , key: LvalueRef<Const<std_shared_ptr_int_ >>, ) { let this =  this.as_ptr() as *mut std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___  ; let key =  key.as_ptr() as *const std_shared_ptr_int_  ; std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___::__try_emplace_18_const_class_std_shared_ptr_int__ref ( LvalueRef::bind(this ) , __return , LvalueRef ::bind ( key ) , ) ;
 return ;
 ;
-} unsafe fn __try_emplace_17_const_class_std_shared_ptr_int__ref ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false_, bool) , key: LvalueRef<Const<std_shared_ptr_int_ >>, ) { let this =  this.as_ptr() as *mut std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___  ; let key =  key.as_ptr() as *const std_shared_ptr_int_  ; let mut parent : *mut std___cpp2rust_tree_link = std___cpp2rust_tree_std_shared_ptr_int___std_pair_const_std_shared_ptr_int___int___std___cpp2rust_key_of_map_std_shared_ptr_int___int___std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int____true_::__unique_parent ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( key ) , ) ;
+} unsafe fn __try_emplace_18_const_class_std_shared_ptr_int__ref ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_tree_iterator_std_pair_const_std_shared_ptr_int___int___false_, bool) , key: LvalueRef<Const<std_shared_ptr_int_ >>, ) { let this =  this.as_ptr() as *mut std_map_std_shared_ptr_int___int__std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int___  ; let key =  key.as_ptr() as *const std_shared_ptr_int_  ; let mut parent : *mut std___cpp2rust_tree_link = std___cpp2rust_tree_std_shared_ptr_int___std_pair_const_std_shared_ptr_int___int___std___cpp2rust_key_of_map_std_shared_ptr_int___int___std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int____true_::__unique_parent ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( key ) , ) ;
 ;
 ;
 if ( parent ).is_null() { __return .write ( ( std___cpp2rust_tree_std_shared_ptr_int___std_pair_const_std_shared_ptr_int___int___std___cpp2rust_key_of_map_std_shared_ptr_int___int___std_owner_less_std_shared_ptr_int____std_allocator_std_pair_const_std_shared_ptr_int___int____true_::lower_bound_60 ( LvalueRef::bind(&raw mut ( * this ) . __base ) , LvalueRef ::bind ( key ) , )  ,  false  ) ) ;
@@ -6509,6 +6509,45 @@ _elements.constructed(); } )  as *const std_shared_ptr_int_   , 3) )) , 0_usize 
     0
 }
 pub unsafe fn throwing_allocator_allocate_72(
+    self_: LvalueRef<CxxAllocator<std_unique_ptr_Shape__std_default_delete_Shape__>>,
+    mut n: usize,
+) -> *mut std_unique_ptr_Shape__std_default_delete_Shape__ {
+    let self_ =
+        self_.as_ptr() as *mut CxxAllocator<std_unique_ptr_Shape__std_default_delete_Shape__>;
+    if (n)
+        > ((9223372036854775807_usize as u64).wrapping_div(::std::mem::size_of::<
+            std_unique_ptr_Shape__std_default_delete_Shape__,
+        >() as u64) as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n)
+        > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<
+            std_unique_ptr_Shape__std_default_delete_Shape__,
+        >() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_73();
+    }
+    return <CxxAllocator<std_unique_ptr_Shape__std_default_delete_Shape__ > as Cpp17Allocator>::allocate((self_ ).bind_lvalue(),  n  ) ;
+}
+pub unsafe fn throwing_allocator_allocate_74(
     self_: LvalueRef<CxxAllocator<i32>>,
     mut n: usize,
 ) -> *mut i32 {
@@ -6559,7 +6598,7 @@ pub unsafe fn allocator_traits_allocate_49(
     mut size: usize,
 ) -> *mut i32 {
     let allocator = allocator.as_ptr() as *mut CxxAllocator<i32>;
-    return throwing_allocator_allocate_72(LvalueRef::bind(allocator), size);
+    return throwing_allocator_allocate_74(LvalueRef::bind(allocator), size);
 }
 pub unsafe fn allocator_traits_deallocate_48(
     allocator: LvalueRef<Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___>,
@@ -6582,7 +6621,7 @@ pub unsafe fn allocator_traits_deallocate_51(
     let allocator = allocator.as_ptr() as *mut CxxAllocator<i32>;
     <CxxAllocator<i32> as Cpp17Allocator>::deallocate((allocator).bind_lvalue(), pointer, size);
 }
-pub unsafe fn __allocator_construct_74(
+pub unsafe fn __allocator_construct_75(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<i32>>,
     mut object: *mut i32,
@@ -6596,7 +6635,7 @@ pub unsafe fn __allocator_construct_74(
         __p
     };
 }
-pub unsafe fn __allocator_construct_75(
+pub unsafe fn __allocator_construct_76(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<i32>>,
     mut object: *mut i32,
@@ -6608,7 +6647,7 @@ pub unsafe fn __allocator_construct_75(
         __p
     };
 }
-pub unsafe fn __allocator_construct_76(
+pub unsafe fn __allocator_construct_77(
     mut _a0: i64,
     _a1: LvalueRef<Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___>,
     mut object: *mut Vec<libc::c_char>,
@@ -6625,7 +6664,7 @@ pub unsafe fn __allocator_construct_76(
             let __p: *mut Vec<libc::c_char> = (object as *mut ::libc::c_void).cast();
             {
                 temporary!(__tmp_38 = CxxAllocator::zero_init());
-                throwing_basic_string_construct_77(
+                throwing_basic_string_construct_78(
                     __p,
                     (*args_3) as usize,
                     *args_4,
@@ -6643,7 +6682,7 @@ pub unsafe fn allocator_traits_construct_42(
 ) {
     let allocator = allocator.as_ptr() as *mut CxxAllocator<i32>;
     let args = args.as_ptr() as *const i32;
-    __allocator_construct_74(
+    __allocator_construct_75(
         0_i64,
         LvalueRef::bind(allocator),
         object,
@@ -6655,7 +6694,7 @@ pub unsafe fn allocator_traits_construct_44(
     mut object: *mut i32,
 ) {
     let allocator = allocator.as_ptr() as *mut CxxAllocator<i32>;
-    __allocator_construct_75(0_i64, LvalueRef::bind(allocator), object);
+    __allocator_construct_76(0_i64, LvalueRef::bind(allocator), object);
 }
 pub unsafe fn allocator_traits_construct_46(
     allocator: LvalueRef<Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___>,
@@ -6667,7 +6706,7 @@ pub unsafe fn allocator_traits_construct_46(
         as *mut Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___;
     let args_2 = args_2.as_ptr() as *mut i32;
     let args_3 = args_3.as_ptr() as *mut libc::c_char;
-    __allocator_construct_76(
+    __allocator_construct_77(
         0_i64,
         LvalueRef::bind(allocator),
         object,
@@ -6675,7 +6714,7 @@ pub unsafe fn allocator_traits_construct_46(
         RvalueRef::bind(args_3),
     );
 }
-pub unsafe fn __allocator_destroy_78(
+pub unsafe fn __allocator_destroy_79(
     mut _a0: i64,
     _a1: LvalueRef<Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___>,
     mut object: *mut Vec<libc::c_char>,
@@ -6684,7 +6723,7 @@ pub unsafe fn __allocator_destroy_78(
         as *mut Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___;
     Destructible::destroy(ReferenceBinding::bind_lvalue(object));
 }
-pub unsafe fn __allocator_destroy_79(
+pub unsafe fn __allocator_destroy_80(
     mut _a0: i64,
     _a1: LvalueRef<CxxAllocator<i32>>,
     mut object: *mut i32,
@@ -6697,21 +6736,21 @@ pub unsafe fn allocator_traits_destroy_38(
 ) {
     let allocator = allocator.as_ptr()
         as *mut Alloc_std_basic_string_char__std_char_traits_char___std_allocator_char___;
-    __allocator_destroy_78(0_i64, LvalueRef::bind(allocator), object);
+    __allocator_destroy_79(0_i64, LvalueRef::bind(allocator), object);
 }
 pub unsafe fn allocator_traits_destroy_40(
     allocator: LvalueRef<CxxAllocator<i32>>,
     mut object: *mut i32,
 ) {
     let allocator = allocator.as_ptr() as *mut CxxAllocator<i32>;
-    __allocator_destroy_79(0_i64, LvalueRef::bind(allocator), object);
+    __allocator_destroy_80(0_i64, LvalueRef::bind(allocator), object);
 }
 pub unsafe fn type_info_of_35(mut name: *const libc::c_char) -> LvalueRef<Const<std_type_info>> {
     if (name).is_null() {
-        throwing___throw_bad_typeid_82();
+        throwing___throw_bad_typeid_83();
     }
     {
-        let mut node: *mut Node_80 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_81);
+        let mut node: *mut Node_81 = *std::cell::LazyCell::force_mut(&mut *&raw mut first_82);
         'loop_: while !((node).is_null()) {
             'for_body: {
                 if (libc::strcmp(
@@ -6725,17 +6764,17 @@ pub unsafe fn type_info_of_35(mut name: *const libc::c_char) -> LvalueRef<Const<
             node = (*node).next;
         }
     }
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_81)) = {
-        let __p: *mut Node_80 = Box::leak(Box::new(<Node_80>::zero_init()));
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut first_82)) = {
+        let __p: *mut Node_81 = Box::leak(Box::new(<Node_81>::zero_init()));
         {
             std_type_info::constructor_1(&raw mut (*__p).info, name);
-            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_81));
+            (&raw mut (*__p).next).write(*std::cell::LazyCell::force_mut(&mut *&raw mut first_82));
         };
         __p
     };
-    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_81))).info);
+    return LvalueRef::bind(&(*(*std::cell::LazyCell::force_mut(&mut *&raw mut first_82))).info);
 }
-pub unsafe fn throwing___throw_length_error_83(mut what: *const libc::c_char) {
+pub unsafe fn throwing___throw_length_error_84(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_length_error = Box::leak(Box::new(<std_length_error>::zero_init()));
@@ -6770,7 +6809,7 @@ pub unsafe fn throwing___throw_bad_alloc_73() {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_array_new_length_84() {
+pub unsafe fn throwing___throw_bad_array_new_length_85() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_array_new_length =
@@ -6795,7 +6834,7 @@ pub unsafe fn checked_array_size_34(mut n: usize) -> usize {
         > (((-1_i32 as usize) as u64)
             .wrapping_div(::std::mem::size_of::<Vec<libc::c_char>>() as u64) as usize)
     {
-        throwing___throw_bad_array_new_length_84();
+        throwing___throw_bad_array_new_length_85();
     }
     if (((n as u64).wrapping_mul(::std::mem::size_of::<Vec<libc::c_char>>() as u64)) >> (47))
         != (0_u64)
@@ -6810,7 +6849,7 @@ pub unsafe fn checked_array_size_70(mut n: usize) -> usize {
             .wrapping_div(::std::mem::size_of::<*mut std___cpp2rust_hash_link>() as u64)
             as usize)
     {
-        throwing___throw_bad_array_new_length_84();
+        throwing___throw_bad_array_new_length_85();
     }
     if (((n as u64).wrapping_mul(::std::mem::size_of::<*mut std___cpp2rust_hash_link>() as u64))
         >> (47))
@@ -6820,7 +6859,7 @@ pub unsafe fn checked_array_size_70(mut n: usize) -> usize {
     }
     return n;
 }
-pub unsafe fn throwing___throw_bad_typeid_82() {
+pub unsafe fn throwing___throw_bad_typeid_83() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_typeid = Box::leak(Box::new(<std_bad_typeid>::zero_init()));
@@ -6845,7 +6884,7 @@ pub unsafe fn reference_wrapper_operator_Call_36(
     __invoke_0(LvalueRef::bind(*wrapper), LvalueRef::bind(args));
     return;
 }
-pub unsafe fn check_memory_of_string_85(mut n: usize) {
+pub unsafe fn check_memory_of_string_86(mut n: usize) {
     if (n)
         > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<libc::c_char>() as u64)
             as usize)
@@ -6853,7 +6892,7 @@ pub unsafe fn check_memory_of_string_85(mut n: usize) {
         throwing___throw_bad_alloc_73();
     }
 }
-pub unsafe fn throwing_basic_string_construct_77(
+pub unsafe fn throwing_basic_string_construct_78(
     __return: *mut Vec<libc::c_char>,
     mut n: usize,
     mut c: libc::c_char,
@@ -6864,9 +6903,9 @@ pub unsafe fn throwing_basic_string_construct_77(
         >= ((9223372036854775807_usize as u64)
             .wrapping_div(::std::mem::size_of::<libc::c_char>() as u64) as usize)
     {
-        throwing___throw_length_error_83(c"basic_string::_M_create".as_ptr());
+        throwing___throw_length_error_84(c"basic_string::_M_create".as_ptr());
     }
-    check_memory_of_string_85(n);
+    check_memory_of_string_86(n);
     __return.write(
         vec![c; (n) as usize]
             .iter()
@@ -6881,11 +6920,11 @@ pub unsafe fn throwing_basic_string_construct_77(
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Node_80 {
+pub struct Node_81 {
     pub info: std_type_info,
-    pub next: *mut Node_80,
+    pub next: *mut Node_81,
 }
-static mut first_81: std::cell::LazyCell<*mut Node_80> =
+static mut first_82: std::cell::LazyCell<*mut Node_81> =
     std::cell::LazyCell::new(|| unsafe { std::ptr::null_mut() });
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<*mut Square>,), OrphanRuleMarker>
@@ -6985,13 +7024,6 @@ impl PostfixIncrement<LvalueRef<Self>> for std___cpp2rust_hash_iterator_std_shar
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for std_shared_ptr_int_ {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
-        let (args,) = __args;
-        let args = args.as_ptr() as *const Self;
-        std_shared_ptr_int_::constructor_10(__return, LvalueRef::bind(args));
-    }
-}
-impl Constructor<(RvalueRef<Const<Self>>,)> for std_shared_ptr_int_ {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_ptr() as *const Self;
         std_shared_ptr_int_::constructor_10(__return, LvalueRef::bind(args));

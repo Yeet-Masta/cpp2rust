@@ -1169,7 +1169,8 @@ ConverterRefCount::GetReferredObjectPointer(std::string_view reference,
 void ConverterRefCount::EmitFunctionPreamble(clang::FunctionDecl *decl) {
   Converter::EmitFunctionPreamble(decl);
   PushConversionKind push(*this, ConversionKind::FullRefCount);
-  if (decl->isVariadic()) {
+  if (decl->isVariadic() && !(clang::isa<clang::CXXConstructorDecl>(decl) &&
+                              decl->getNumParams() == 0)) {
     StrCat("let __args: Value<Box<[VaArg]>> = "
            "Rc::new(RefCell::new(__args.into()));");
   }
@@ -2104,6 +2105,13 @@ bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
                !expr->getSubExpr()->isNullPointerConstant(
                    ctx_, clang::Expr::NPC_ValueDependentIsNull)) {
       auto sub_expr = expr->getSubExpr();
+      // The operand has been converted to the type.
+      if (expr->getCastKind() == clang::CK_NoOp &&
+          expr->getType()->getPointeeType()->isRecordType() &&
+          ctx_.hasSameUnqualifiedType(expr->getType()->getPointeeType(),
+                                      sub_expr->getType()->getPointeeType())) {
+        return Convert(sub_expr);
+      }
       if (auto *array_type =
               ctx_.getAsArrayType(sub_expr->getType()->getPointeeType())) {
         // A pointer to an array is a pointer to its first element.
@@ -2932,7 +2940,10 @@ bool ConverterRefCount::VisitCXXConstructExpr(clang::CXXConstructExpr *expr) {
        !(ctor->isUserProvided() && IsUserDefinedDecl(ctor)) &&
        !IsConvertibleDefaultConstructor(ctor)) ||
       (ConstructsDefaultValue(ctor) && in_place_.expr != expr)) {
-    EmitFresh(GetDefaultAsString(expr->getType()));
+    auto effects = ConvertUnusedArguments(expr);
+    auto value = GetDefaultAsString(expr->getType());
+    EmitFresh(effects.empty() ? value
+                              : std::format("{{ {}{} }}", effects, value));
     return false;
   }
 

@@ -2493,6 +2493,73 @@ fn main_0() -> i32 {
     printf!(b"\n");
     0
 }
+pub fn allocator_allocate_2(
+    self_: LvalueRef<CxxAllocator<D>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<D> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<D> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_3(
+    self_: LvalueRef<CxxAllocator<std_shared_ptr_Io_>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<std_shared_ptr_Io_> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<std_shared_ptr_Io_> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_max_size_4(_a0: LvalueRef<Const<CxxAllocator<D>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(352usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_5(_a0: LvalueRef<Const<CxxAllocator<std_shared_ptr_Io_>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(16usize as u64)
+        as usize;
+}
+pub fn allocator_construct_6(
+    _a0: LvalueRef<CxxAllocator<D>>,
+    mut object: Ptr<D>,
+    args: RvalueRef<D>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<D>();
+        D::constructor_5(__p.clone(), RvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_7(
+    _a0: LvalueRef<CxxAllocator<std_shared_ptr_Io_>>,
+    mut object: Ptr<std_shared_ptr_Io_>,
+    args: RvalueRef<std_shared_ptr_Io_>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<std_shared_ptr_Io_>();
+        std_shared_ptr_Io_::constructor_11(__p.clone(), RvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_destroy_8(_a0: LvalueRef<CxxAllocator<D>>, mut object: Ptr<D>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_9(
+    _a0: LvalueRef<CxxAllocator<std_shared_ptr_Io_>>,
+    mut object: Ptr<std_shared_ptr_Io_>,
+) {
+    let _a0 = _a0.as_pointer();
+    {
+        <std_shared_ptr_Io_ as Destructible>::destroy(LvalueRef::bind((object).clone()))
+    };
+}
 impl Constructor<(RvalueRef<Self>,)> for D {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

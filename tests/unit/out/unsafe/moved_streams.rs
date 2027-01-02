@@ -383,6 +383,36 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
+pub unsafe fn allocator_allocate_1(
+    self_: LvalueRef<CxxAllocator<Src>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Src {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Src>;
+    return <CxxAllocator<Src> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_2(_a0: LvalueRef<Const<CxxAllocator<Src>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Src>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Src>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_3(
+    _a0: LvalueRef<CxxAllocator<Src>>,
+    mut object: *mut Src,
+    args: RvalueRef<Src>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Src>;
+    let args = args.as_ptr() as *mut Src;
+    {
+        let __p: *mut Src = (object as *mut ::libc::c_void).cast();
+        Src::constructor_4(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_4(_a0: LvalueRef<CxxAllocator<Src>>, mut object: *mut Src) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Src>;
+    Destructible::destroy(ReferenceBinding::bind_lvalue(object));
+}
 pub struct OrphanRuleMarker;
 impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (*const [libc::c_char; 4],), OrphanRuleMarker>
     for Src

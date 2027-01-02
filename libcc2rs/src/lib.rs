@@ -391,12 +391,14 @@ pub mod unsafe_model {
     pub use crate::cerr_unsafe as cerr;
     pub use crate::cin_unsafe as cin;
     pub use crate::clog_unsafe as clog;
+    pub use crate::construct_pair_from_lvalue_unsafe as construct_pair_from_lvalue;
     pub use crate::copy_constructed_unsafe as copy_constructed;
     pub use crate::cout_unsafe as cout;
     pub use crate::cpp2rust_errno_unsafe as cpp2rust_errno;
     pub use crate::lambda_unsafe as lambda;
     pub use crate::move_constructed_unsafe as move_constructed;
     pub use crate::move_if_noexcept_unsafe as move_if_noexcept;
+    pub use crate::move_keyed_pair_unsafe as move_keyed_pair;
     pub use crate::object_unsafe as object;
     pub use crate::operators_unsafe as operators;
     pub use crate::stable_sort_unsafe as stable_sort;

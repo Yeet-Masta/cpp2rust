@@ -27,6 +27,7 @@
 #include "converter/rules/registry.h"
 #include "converter/stream_library.h"
 #include "converter/symbols.h"
+#include "converter/template_objects.h"
 #include "converter/threads.h"
 #include "converter/unprototyped_calls.h"
 #include "converter/variable_arrays.h"
@@ -60,6 +61,7 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
         "the translation unit and its loaded rules do not compile");
   }
   UnrollExpansionStatements(ctx);
+  NameTemplateObjects(ctx);
   RewriteMemberPointerCalls(ctx);
   ConvertUnprototypedArguments(ctx);
   NameCompoundLiterals(ctx);

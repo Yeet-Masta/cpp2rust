@@ -1939,6 +1939,26 @@ pub fn type_info_of_3(mut name: Ptr<i8>) -> LvalueRef<Const<std_type_info>> {
     first_6.with(|rc| *rc.borrow_mut() = __rhs);
     return LvalueRef::bind(field_ptr!(*first_6.with(Value::clone).borrow(), info));
 }
+pub fn allocator_operator_EqualEqual_7(
+    _a0: LvalueRef<
+        Const<
+            CxxAllocator<
+                std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__,
+            >,
+        >,
+    >,
+    _a1: LvalueRef<
+        Const<
+            CxxAllocator<
+                std_unique_ptr_Pool_Noisy__Slotarrarr__std_default_delete_Pool_Noisy__Slotarrarr__,
+            >,
+        >,
+    >,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]

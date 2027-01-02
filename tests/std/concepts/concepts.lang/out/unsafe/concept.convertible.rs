@@ -85,10 +85,9 @@ pub unsafe fn test_1() {
 }
 pub unsafe fn test_2() {
     let mut source: (i32, i16) = (1, 2 as i16);
-    object!(converted, (i64, i32), |converted| Constructor::construct(
-        converted,
-        ((&mut source).bind_lvalue(),)
-    ));
+    object!(converted, (i64, i32), |converted| {
+        construct_pair_from_lvalue(converted, (&mut source).bind_lvalue())
+    });
     assert!((((converted).0) == (1_i64)) && (((converted).1) == (2)));
     object!(flags, (bool, f64), |flags| Constructor::construct(
         flags,

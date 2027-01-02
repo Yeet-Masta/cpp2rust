@@ -14145,6 +14145,42 @@ unsafe fn main_0() -> i32 {
     };
     0
 }
+pub unsafe fn throwing_allocator_allocate_206(
+    self_: LvalueRef<CxxAllocator<libc::c_char>>,
+    mut n: usize,
+) -> *mut libc::c_char {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<libc::c_char>;
+    if (n)
+        > ((9223372036854775807_usize as u64)
+            .wrapping_div(::std::mem::size_of::<libc::c_char>() as u64) as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n)
+        > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<libc::c_char>() as u64)
+            as usize)
+    {
+        throwing___throw_bad_alloc_207();
+    }
+    return <CxxAllocator<libc::c_char> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
 pub unsafe fn throwing___throw_length_error_50(mut what: *const libc::c_char) {
     ::libcc2rs::throw_unsafe(
         {
@@ -14183,7 +14219,7 @@ pub unsafe fn throwing___throw_out_of_range_38(mut what: *const libc::c_char) {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_alloc_206() {
+pub unsafe fn throwing___throw_bad_alloc_207() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
@@ -14199,7 +14235,7 @@ pub unsafe fn throwing___throw_bad_alloc_206() {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_array_new_length_207() {
+pub unsafe fn throwing___throw_bad_array_new_length_208() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_array_new_length =
@@ -14224,21 +14260,21 @@ pub unsafe fn checked_array_size_22(mut n: usize) -> usize {
         > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<libc::c_char>() as u64)
             as usize)
     {
-        throwing___throw_bad_array_new_length_207();
+        throwing___throw_bad_array_new_length_208();
     }
     if (((n as u64).wrapping_mul(::std::mem::size_of::<libc::c_char>() as u64)) >> (47)) != (0_u64)
     {
-        throwing___throw_bad_alloc_206();
+        throwing___throw_bad_alloc_207();
     }
     return n;
 }
 pub unsafe fn checked_array_size_49(mut n: usize) -> usize {
     if (n) > (((-1_i32 as usize) as u64).wrapping_div(::std::mem::size_of::<i32>() as u64) as usize)
     {
-        throwing___throw_bad_array_new_length_207();
+        throwing___throw_bad_array_new_length_208();
     }
     if (((n as u64).wrapping_mul(::std::mem::size_of::<i32>() as u64)) >> (47)) != (0_u64) {
-        throwing___throw_bad_alloc_206();
+        throwing___throw_bad_alloc_207();
     }
     return n;
 }
@@ -14265,13 +14301,13 @@ pub unsafe fn basic_string_construct_54(
     __return.write(std::mem::replace(&mut string, vec![0]));
     return;
 }
-pub unsafe fn basic_string_max_size_208(_a0: LvalueRef<Const<Vec<libc::c_char>>>) -> usize {
+pub unsafe fn basic_string_max_size_209(_a0: LvalueRef<Const<Vec<libc::c_char>>>) -> usize {
     let _a0 = _a0.as_ptr() as *const Vec<libc::c_char>;
     return ((((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
         .wrapping_div(::std::mem::size_of::<libc::c_char>() as u64) as u64)
         .wrapping_sub(1_u64) as usize;
 }
-pub unsafe fn basic_string_insert_209(
+pub unsafe fn basic_string_insert_210(
     self_: LvalueRef<Vec<libc::c_char>>,
     mut pos: usize,
     mut n: usize,
@@ -14284,7 +14320,7 @@ pub unsafe fn basic_string_insert_209(
         ({
             temporary!(__tmp_215, {
                 temporary!(__tmp_216 = CxxAllocator::zero_init());
-                throwing_basic_string_construct_210(
+                throwing_basic_string_construct_211(
                     &raw mut __tmp_215,
                     n,
                     c,
@@ -14423,7 +14459,7 @@ pub unsafe fn char_traits_lt_42(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32
     }
     panic!("ub: non-void function does not return a value")
 }
-pub unsafe fn check_position_211(
+pub unsafe fn check_position_212(
     self_: LvalueRef<Const<Vec<libc::c_char>>>,
     mut pos: usize,
     mut name: *const libc::c_char,
@@ -14535,7 +14571,7 @@ pub unsafe fn throwing_basic_string_insert_87(
 ) -> LvalueRef<Vec<libc::c_char>> {
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
     let other = other.as_ptr() as *const Vec<libc::c_char>;
-    check_position_211(LvalueRef::bind(self_), pos, c"insert".as_ptr());
+    check_position_212(LvalueRef::bind(self_), pos, c"insert".as_ptr());
     return LvalueRef::bind({
         (*self_).insert_chars(pos, (*other).chars());
         &raw mut (*self_)
@@ -14548,21 +14584,21 @@ pub unsafe fn throwing_basic_string_insert_86(
     mut c: libc::c_char,
 ) -> LvalueRef<Vec<libc::c_char>> {
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
-    check_position_211(LvalueRef::bind(self_), pos, c"insert".as_ptr());
+    check_position_212(LvalueRef::bind(self_), pos, c"insert".as_ptr());
     return LvalueRef::bind(
-        (basic_string_insert_209(LvalueRef::bind(self_), pos, n, c)).as_ptr()
+        (basic_string_insert_210(LvalueRef::bind(self_), pos, n, c)).as_ptr()
             as *mut Vec<libc::c_char>,
     );
 }
-pub unsafe fn check_memory_of_string_212(mut n: usize) {
+pub unsafe fn check_memory_of_string_213(mut n: usize) {
     if (n)
         > ((((1_usize) << (47)) as u64).wrapping_div(::std::mem::size_of::<libc::c_char>() as u64)
             as usize)
     {
-        throwing___throw_bad_alloc_206();
+        throwing___throw_bad_alloc_207();
     }
 }
-pub unsafe fn throwing_basic_string_construct_210(
+pub unsafe fn throwing_basic_string_construct_211(
     __return: *mut Vec<libc::c_char>,
     mut n: usize,
     mut c: libc::c_char,
@@ -14575,7 +14611,7 @@ pub unsafe fn throwing_basic_string_construct_210(
     {
         throwing___throw_length_error_50(c"basic_string::_M_create".as_ptr());
     }
-    check_memory_of_string_212(n);
+    check_memory_of_string_213(n);
     __return.write(
         vec![c; (n) as usize]
             .iter()
@@ -14587,10 +14623,10 @@ pub unsafe fn throwing_basic_string_construct_210(
 }
 pub unsafe fn throwing_basic_string_resize_89(self_: LvalueRef<Vec<libc::c_char>>, mut n: usize) {
     let self_ = self_.as_ptr() as *mut Vec<libc::c_char>;
-    if (n) > (basic_string_max_size_208(LvalueRef::bind(self_)) as usize) {
+    if (n) > (basic_string_max_size_209(LvalueRef::bind(self_)) as usize) {
         throwing___throw_length_error_50(c"basic_string::_M_replace_aux".as_ptr());
     }
-    check_memory_of_string_212(n);
+    check_memory_of_string_213(n);
     {
         let mut __tmp_225 = { n };
         (*self_).pop();

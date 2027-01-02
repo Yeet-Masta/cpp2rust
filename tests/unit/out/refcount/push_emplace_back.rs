@@ -2573,6 +2573,467 @@ fn main_0() -> i32 {
     };
     return 0;
 }
+pub fn allocator_allocate_45(
+    self_: LvalueRef<CxxAllocator<u8>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<u8> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<u8> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_46(
+    self_: LvalueRef<CxxAllocator<Chunk>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Chunk> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Chunk> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_47(
+    self_: LvalueRef<CxxAllocator<CxxVector<u8>>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<CxxVector<u8>> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<CxxVector<u8>> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_allocate_48(
+    self_: LvalueRef<CxxAllocator<Pair>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Pair> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Pair> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_49(
+    self_: LvalueRef<CxxAllocator<i64>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i64> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i64> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_50(
+    self_: LvalueRef<CxxAllocator<i32>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<i32> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<i32> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_51(
+    self_: LvalueRef<CxxAllocator<Plain>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Plain> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Plain> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_52(
+    self_: LvalueRef<CxxAllocator<FromArray>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<FromArray> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<FromArray> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_allocate_53(
+    self_: LvalueRef<CxxAllocator<Vec<i8>>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Vec<i8>> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Vec<i8>> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_54(
+    self_: LvalueRef<CxxAllocator<Counted>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Counted> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Counted> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_55(
+    self_: LvalueRef<CxxAllocator<Ptr<Chunk>>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Ptr<Chunk>> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Ptr<Chunk>> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_allocate_56(
+    self_: LvalueRef<CxxAllocator<Copied>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Copied> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Copied> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_max_size_57(_a0: LvalueRef<Const<CxxAllocator<u8>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<u8>() as u64) as usize;
+}
+pub fn allocator_max_size_58(_a0: LvalueRef<Const<CxxAllocator<Chunk>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(4usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_59(_a0: LvalueRef<Const<CxxAllocator<CxxVector<u8>>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(24usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_60(_a0: LvalueRef<Const<CxxAllocator<Pair>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(8usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_61(_a0: LvalueRef<Const<CxxAllocator<i64>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i64>() as u64) as usize;
+}
+pub fn allocator_max_size_62(_a0: LvalueRef<Const<CxxAllocator<i32>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<i32>() as u64) as usize;
+}
+pub fn allocator_max_size_63(_a0: LvalueRef<Const<CxxAllocator<Plain>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(24usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_64(_a0: LvalueRef<Const<CxxAllocator<FromArray>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(4usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_65(_a0: LvalueRef<Const<CxxAllocator<Vec<i8>>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(32usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_66(_a0: LvalueRef<Const<CxxAllocator<Counted>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(8usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_67(_a0: LvalueRef<Const<CxxAllocator<Ptr<Chunk>>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(8usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_68(_a0: LvalueRef<Const<CxxAllocator<Copied>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(4usize as u64)
+        as usize;
+}
+pub fn allocator_construct_69(
+    _a0: LvalueRef<CxxAllocator<u8>>,
+    mut object: Ptr<u8>,
+    args: LvalueRef<u8>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<u8>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_70(
+    _a0: LvalueRef<CxxAllocator<CxxVector<u8>>>,
+    mut object: Ptr<CxxVector<u8>>,
+    args: LvalueRef<Const<CxxVector<u8>>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<CxxVector<u8>>();
+        CxxVector::construct(__p.clone(), (((args).clone()).bind_lvalue_const(),));
+        __p
+    };
+}
+pub fn allocator_construct_71(
+    _a0: LvalueRef<CxxAllocator<CxxVector<u8>>>,
+    mut object: Ptr<CxxVector<u8>>,
+    args: RvalueRef<CxxVector<u8>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<CxxVector<u8>>();
+        CxxVector::construct(__p.clone(), (((args).clone()).bind_rvalue(),));
+        __p
+    };
+}
+pub fn allocator_construct_72(
+    _a0: LvalueRef<CxxAllocator<u8>>,
+    mut object: Ptr<u8>,
+    args: RvalueRef<u8>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<u8>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_73(
+    _a0: LvalueRef<CxxAllocator<Chunk>>,
+    mut object: Ptr<Chunk>,
+    args: RvalueRef<Chunk>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Chunk>();
+        (__p.clone()).write(*args.upgrade().deref());
+        __p
+    };
+}
+pub fn allocator_construct_74(
+    _a0: LvalueRef<CxxAllocator<Chunk>>,
+    mut object: Ptr<Chunk>,
+    args: LvalueRef<Const<Chunk>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Chunk>();
+        (__p.clone()).write(*args.upgrade().deref());
+        __p
+    };
+}
+pub fn allocator_construct_75(
+    _a0: LvalueRef<CxxAllocator<Pair>>,
+    mut object: Ptr<Pair>,
+    args: RvalueRef<Pair>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Pair>();
+        (__p.clone()).write(*args.upgrade().deref());
+        __p
+    };
+}
+pub fn allocator_construct_76(
+    _a0: LvalueRef<CxxAllocator<i64>>,
+    mut object: Ptr<i64>,
+    args: RvalueRef<i64>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i64>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_77(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: RvalueRef<i32>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_78(
+    _a0: LvalueRef<CxxAllocator<Plain>>,
+    mut object: Ptr<Plain>,
+    args: RvalueRef<Plain>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Plain>();
+        (__p.clone()).write((*args.upgrade().deref()).clone());
+        __p
+    };
+}
+pub fn allocator_construct_79(
+    _a0: LvalueRef<CxxAllocator<FromArray>>,
+    mut object: Ptr<FromArray>,
+    args: RvalueRef<FromArray>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<FromArray>();
+        (__p.clone()).write(*args.upgrade().deref());
+        __p
+    };
+}
+pub fn allocator_construct_80(
+    _a0: LvalueRef<CxxAllocator<Vec<i8>>>,
+    mut object: Ptr<Vec<i8>>,
+    args: RvalueRef<Vec<i8>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Vec<i8>>();
+        (__p.clone()).write(args.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+        __p
+    };
+}
+pub fn allocator_construct_81(
+    _a0: LvalueRef<CxxAllocator<Counted>>,
+    mut object: Ptr<Counted>,
+    args: RvalueRef<Counted>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Counted>();
+        (__p.clone()).write(*args.upgrade().deref());
+        __p
+    };
+}
+pub fn allocator_construct_82(
+    _a0: LvalueRef<CxxAllocator<Ptr<Chunk>>>,
+    mut object: Ptr<Ptr<Chunk>>,
+    args: RvalueRef<Ptr<Chunk>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Ptr<Chunk>>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_83(
+    _a0: LvalueRef<CxxAllocator<i32>>,
+    mut object: Ptr<i32>,
+    args: LvalueRef<Const<i32>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i32>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_84(
+    _a0: LvalueRef<CxxAllocator<Copied>>,
+    mut object: Ptr<Copied>,
+    args: RvalueRef<Copied>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Copied>();
+        Copied::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_85(
+    _a0: LvalueRef<CxxAllocator<Copied>>,
+    mut object: Ptr<Copied>,
+    args: LvalueRef<Const<Copied>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Copied>();
+        Copied::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_86(
+    _a0: LvalueRef<CxxAllocator<i64>>,
+    mut object: Ptr<i64>,
+    args: LvalueRef<Const<i64>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<i64>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_construct_87(
+    _a0: LvalueRef<CxxAllocator<u8>>,
+    mut object: Ptr<u8>,
+    args: LvalueRef<Const<u8>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<u8>();
+        (__p.clone()).write(args.read());
+        __p
+    };
+}
+pub fn allocator_destroy_88(_a0: LvalueRef<CxxAllocator<u8>>, mut object: Ptr<u8>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_89(_a0: LvalueRef<CxxAllocator<Chunk>>, mut object: Ptr<Chunk>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_90(
+    _a0: LvalueRef<CxxAllocator<CxxVector<u8>>>,
+    mut object: Ptr<CxxVector<u8>>,
+) {
+    let _a0 = _a0.as_pointer();
+    Destructible::destroy(ReferenceBinding::bind_lvalue((object).clone()));
+}
+pub fn allocator_destroy_91(_a0: LvalueRef<CxxAllocator<Pair>>, mut object: Ptr<Pair>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_92(_a0: LvalueRef<CxxAllocator<i64>>, mut object: Ptr<i64>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_93(_a0: LvalueRef<CxxAllocator<i32>>, mut object: Ptr<i32>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_94(_a0: LvalueRef<CxxAllocator<Plain>>, mut object: Ptr<Plain>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_95(_a0: LvalueRef<CxxAllocator<FromArray>>, mut object: Ptr<FromArray>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_96(_a0: LvalueRef<CxxAllocator<Vec<i8>>>, mut object: Ptr<Vec<i8>>) {
+    let _a0 = _a0.as_pointer();
+    Destructible::destroy(ReferenceBinding::bind_lvalue((object).clone()));
+}
+pub fn allocator_destroy_97(_a0: LvalueRef<CxxAllocator<Counted>>, mut object: Ptr<Counted>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_98(_a0: LvalueRef<CxxAllocator<Ptr<Chunk>>>, mut object: Ptr<Ptr<Chunk>>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_99(_a0: LvalueRef<CxxAllocator<Copied>>, mut object: Ptr<Copied>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_operator_EqualEqual_100(
+    _a0: LvalueRef<Const<CxxAllocator<CxxVector<u8>>>>,
+    _a1: LvalueRef<Const<CxxAllocator<CxxVector<u8>>>>,
+) -> bool {
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
+    return true;
+}
 pub struct OrphanRuleMarker;
 impl
     Cpp17EmplaceConstructible<

@@ -3602,7 +3602,43 @@ pub unsafe fn get_new_handler_43() -> Option<unsafe fn()> {
 }
 static mut handler_42: std::cell::LazyCell<Option<unsafe fn()>> =
     std::cell::LazyCell::new(|| unsafe { None });
-pub unsafe fn throwing___throw_bad_alloc_44() {
+pub unsafe fn throwing_allocator_allocate_44(
+    self_: LvalueRef<CxxAllocator<Vec<libc::c_char>>>,
+    mut n: usize,
+) -> *mut Vec<libc::c_char> {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Vec<libc::c_char>>;
+    if (n)
+        > ((9223372036854775807_usize as u64)
+            .wrapping_div(::std::mem::size_of::<Vec<libc::c_char>>() as u64) as usize)
+    {
+        ::libcc2rs::throw_unsafe(
+            {
+                let __p: *mut std_bad_array_new_length =
+                    Box::leak(Box::new(<std_bad_array_new_length>::zero_init()));
+                std_bad_array_new_length::constructor_1(__p);
+                __p
+            },
+            "std::bad_array_new_length",
+            [
+                ("St20bad_array_new_length", |__p| Box::new(__p)),
+                ("St9bad_alloc", |__p| {
+                    Box::new(base_ptr!(__p, __base) as *mut std_bad_alloc)
+                }),
+                ("St9exception", |__p| {
+                    Box::new(base_ptr!(__p, __base.__base) as *mut std_exception)
+                }),
+            ],
+        );
+    }
+    if (n)
+        > ((((1_usize) << (47)) as u64)
+            .wrapping_div(::std::mem::size_of::<Vec<libc::c_char>>() as u64) as usize)
+    {
+        throwing___throw_bad_alloc_45();
+    }
+    return <CxxAllocator<Vec<libc::c_char>> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn throwing___throw_bad_alloc_45() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_alloc = Box::leak(Box::new(<std_bad_alloc>::zero_init()));
@@ -3618,7 +3654,7 @@ pub unsafe fn throwing___throw_bad_alloc_44() {
         ],
     );
 }
-pub unsafe fn throwing___throw_bad_array_new_length_45() {
+pub unsafe fn throwing___throw_bad_array_new_length_46() {
     ::libcc2rs::throw_unsafe(
         {
             let __p: *mut std_bad_array_new_length =
@@ -3644,17 +3680,17 @@ pub unsafe fn checked_array_size_21(mut n: usize) -> usize {
             .wrapping_div(::std::mem::size_of::<*mut std_coroutine_handle_void_>() as u64)
             as usize)
     {
-        throwing___throw_bad_array_new_length_45();
+        throwing___throw_bad_array_new_length_46();
     }
     if (((n as u64).wrapping_mul(::std::mem::size_of::<*mut std_coroutine_handle_void_>() as u64))
         >> (47))
         != (0_u64)
     {
-        throwing___throw_bad_alloc_44();
+        throwing___throw_bad_alloc_45();
     }
     return n;
 }
-pub unsafe fn throwing_operator_New_46(mut size: usize) -> *mut ::libc::c_void {
+pub unsafe fn throwing_operator_New_47(mut size: usize) -> *mut ::libc::c_void {
     'loop_: while true {
         let mut p: *mut ::libc::c_void = if ((size) >> (47)) == (0_usize) {
             c_malloc(if (size) != (0_usize) { size } else { 1_usize })
@@ -3666,7 +3702,7 @@ pub unsafe fn throwing_operator_New_46(mut size: usize) -> *mut ::libc::c_void {
         }
         let mut handler: Option<unsafe fn()> = get_new_handler_43();
         if (handler).is_none() {
-            throwing___throw_bad_alloc_44();
+            throwing___throw_bad_alloc_45();
         }
         (handler).unwrap()();
     }

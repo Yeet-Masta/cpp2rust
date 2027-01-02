@@ -402,6 +402,109 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
+pub unsafe fn allocator_allocate_4(
+    self_: LvalueRef<CxxAllocator<Counted>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Counted {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Counted>;
+    return <CxxAllocator<Counted> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_allocate_5(
+    self_: LvalueRef<CxxAllocator<SelfPtr>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut SelfPtr {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<SelfPtr>;
+    return <CxxAllocator<SelfPtr> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_6(_a0: LvalueRef<Const<CxxAllocator<Counted>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Counted>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Counted>() as u64) as usize;
+}
+pub unsafe fn allocator_max_size_7(_a0: LvalueRef<Const<CxxAllocator<SelfPtr>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<SelfPtr>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<SelfPtr>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_8(
+    _a0: LvalueRef<CxxAllocator<Counted>>,
+    mut object: *mut Counted,
+    args: LvalueRef<Counted>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Counted>;
+    let args = args.as_ptr() as *mut Counted;
+    {
+        let __p: *mut Counted = (object as *mut ::libc::c_void).cast();
+        Counted::constructor_2(__p, LvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_9(
+    _a0: LvalueRef<CxxAllocator<Counted>>,
+    mut object: *mut Counted,
+    args: LvalueRef<Const<Counted>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Counted>;
+    let args = args.as_ptr() as *const Counted;
+    {
+        let __p: *mut Counted = (object as *mut ::libc::c_void).cast();
+        Counted::constructor_2(__p, LvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_10(
+    _a0: LvalueRef<CxxAllocator<Counted>>,
+    mut object: *mut Counted,
+    args: RvalueRef<Counted>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Counted>;
+    let args = args.as_ptr() as *mut Counted;
+    {
+        let __p: *mut Counted = (object as *mut ::libc::c_void).cast();
+        Counted::constructor_2(__p, LvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_11(
+    _a0: LvalueRef<CxxAllocator<SelfPtr>>,
+    mut object: *mut SelfPtr,
+    args: RvalueRef<SelfPtr>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<SelfPtr>;
+    let args = args.as_ptr() as *mut SelfPtr;
+    {
+        let __p: *mut SelfPtr = (object as *mut ::libc::c_void).cast();
+        SelfPtr::constructor_3(__p, RvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_construct_12(
+    _a0: LvalueRef<CxxAllocator<SelfPtr>>,
+    mut object: *mut SelfPtr,
+    args: LvalueRef<Const<SelfPtr>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<SelfPtr>;
+    let args = args.as_ptr() as *const SelfPtr;
+    {
+        let __p: *mut SelfPtr = (object as *mut ::libc::c_void).cast();
+        SelfPtr::constructor_2(__p, LvalueRef::bind(args));
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_13(
+    _a0: LvalueRef<CxxAllocator<Counted>>,
+    mut object: *mut Counted,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Counted>;
+}
+pub unsafe fn allocator_destroy_14(
+    _a0: LvalueRef<CxxAllocator<SelfPtr>>,
+    mut object: *mut SelfPtr,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<SelfPtr>;
+}
 impl Constructor<(LvalueRef<Self>,)> for Counted {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Self>,)) {
         let (args,) = __args;

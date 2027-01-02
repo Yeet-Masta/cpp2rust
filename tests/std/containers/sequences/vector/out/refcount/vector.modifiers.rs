@@ -424,6 +424,312 @@ fn main_0() -> i32 {
     };
     return 0;
 }
+pub fn allocator_allocate_7(
+    self_: LvalueRef<CxxAllocator<p2_push_back_vector_of_vectors_Element>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<p2_push_back_vector_of_vectors_Element> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<p2_push_back_vector_of_vectors_Element> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_allocate_8(
+    self_: LvalueRef<CxxAllocator<p2_push_back_nothrow_move_Element>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<p2_push_back_nothrow_move_Element> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<p2_push_back_nothrow_move_Element> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_allocate_9(
+    self_: LvalueRef<CxxAllocator<p2_push_back_throwing_move_copyable_Element>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<p2_push_back_throwing_move_copyable_Element> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<p2_push_back_throwing_move_copyable_Element> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_allocate_10(
+    self_: LvalueRef<CxxAllocator<p2_push_back_throwing_move_not_copyable_Element>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<p2_push_back_throwing_move_not_copyable_Element> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<p2_push_back_throwing_move_not_copyable_Element > as Cpp17Allocator>::allocate(((self_ ).clone()).bind_lvalue(),  n  ) ;
+}
+pub fn allocator_allocate_11(
+    self_: LvalueRef<CxxAllocator<CxxVector<p2_push_back_vector_of_vectors_Element>>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<CxxVector<p2_push_back_vector_of_vectors_Element>> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<CxxVector<p2_push_back_vector_of_vectors_Element> > as Cpp17Allocator>::allocate(((self_ ).clone()).bind_lvalue(),  n  ) ;
+}
+pub fn allocator_allocate_12(
+    self_: LvalueRef<CxxAllocator<p5_erase_range_counts_Element>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<p5_erase_range_counts_Element> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<p5_erase_range_counts_Element> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_max_size_13(
+    _a0: LvalueRef<Const<CxxAllocator<p2_push_back_vector_of_vectors_Element>>>,
+) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(4usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_14(
+    _a0: LvalueRef<Const<CxxAllocator<p2_push_back_nothrow_move_Element>>>,
+) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(12usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_15(
+    _a0: LvalueRef<Const<CxxAllocator<p2_push_back_throwing_move_copyable_Element>>>,
+) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(12usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_16(
+    _a0: LvalueRef<Const<CxxAllocator<p2_push_back_throwing_move_not_copyable_Element>>>,
+) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(8usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_17(
+    _a0: LvalueRef<Const<CxxAllocator<CxxVector<p2_push_back_vector_of_vectors_Element>>>>,
+) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(24usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_18(
+    _a0: LvalueRef<Const<CxxAllocator<p5_erase_range_counts_Element>>>,
+) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(4usize as u64)
+        as usize;
+}
+pub fn allocator_construct_19(
+    _a0: LvalueRef<CxxAllocator<p2_push_back_nothrow_move_Element>>,
+    mut object: Ptr<p2_push_back_nothrow_move_Element>,
+    args: RvalueRef<p2_push_back_nothrow_move_Element>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<p2_push_back_nothrow_move_Element>();
+        p2_push_back_nothrow_move_Element::constructor_3(
+            __p.clone(),
+            RvalueRef::bind((args).clone()),
+        );
+        __p
+    };
+}
+pub fn allocator_construct_20(
+    _a0: LvalueRef<CxxAllocator<p2_push_back_throwing_move_copyable_Element>>,
+    mut object: Ptr<p2_push_back_throwing_move_copyable_Element>,
+    args: RvalueRef<p2_push_back_throwing_move_copyable_Element>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p =
+            ((object).to_any()).reinterpret_cast::<p2_push_back_throwing_move_copyable_Element>();
+        p2_push_back_throwing_move_copyable_Element::constructor_3(
+            __p.clone(),
+            RvalueRef::bind((args).clone()),
+        );
+        __p
+    };
+}
+pub fn allocator_construct_21(
+    _a0: LvalueRef<CxxAllocator<p2_push_back_throwing_move_copyable_Element>>,
+    mut object: Ptr<p2_push_back_throwing_move_copyable_Element>,
+    args: LvalueRef<Const<p2_push_back_throwing_move_copyable_Element>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p =
+            ((object).to_any()).reinterpret_cast::<p2_push_back_throwing_move_copyable_Element>();
+        p2_push_back_throwing_move_copyable_Element::constructor_2(
+            __p.clone(),
+            LvalueRef::bind((args).clone()),
+        );
+        __p
+    };
+}
+pub fn allocator_construct_22(
+    _a0: LvalueRef<CxxAllocator<p2_push_back_throwing_move_not_copyable_Element>>,
+    mut object: Ptr<p2_push_back_throwing_move_not_copyable_Element>,
+    args: RvalueRef<p2_push_back_throwing_move_not_copyable_Element>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any())
+            .reinterpret_cast::<p2_push_back_throwing_move_not_copyable_Element>();
+        p2_push_back_throwing_move_not_copyable_Element::constructor_3(
+            __p.clone(),
+            RvalueRef::bind((args).clone()),
+        );
+        __p
+    };
+}
+pub fn allocator_construct_23(
+    _a0: LvalueRef<CxxAllocator<p2_push_back_vector_of_vectors_Element>>,
+    mut object: Ptr<p2_push_back_vector_of_vectors_Element>,
+) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<p2_push_back_vector_of_vectors_Element>();
+        (__p.clone()).write(<p2_push_back_vector_of_vectors_Element>::default());
+        __p
+    };
+}
+pub fn allocator_construct_24(
+    _a0: LvalueRef<CxxAllocator<CxxVector<p2_push_back_vector_of_vectors_Element>>>,
+    mut object: Ptr<CxxVector<p2_push_back_vector_of_vectors_Element>>,
+    args: LvalueRef<Const<CxxVector<p2_push_back_vector_of_vectors_Element>>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any())
+            .reinterpret_cast::<CxxVector<p2_push_back_vector_of_vectors_Element>>();
+        CxxVector::construct(__p.clone(), (((args).clone()).bind_lvalue_const(),));
+        __p
+    };
+}
+pub fn allocator_construct_25(
+    _a0: LvalueRef<CxxAllocator<p5_erase_range_counts_Element>>,
+    mut object: Ptr<p5_erase_range_counts_Element>,
+    args: RvalueRef<p5_erase_range_counts_Element>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<p5_erase_range_counts_Element>();
+        p5_erase_range_counts_Element::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_26(
+    _a0: LvalueRef<CxxAllocator<p5_erase_range_counts_Element>>,
+    mut object: Ptr<p5_erase_range_counts_Element>,
+    args: LvalueRef<Const<p5_erase_range_counts_Element>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<p5_erase_range_counts_Element>();
+        p5_erase_range_counts_Element::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+        __p
+    };
+}
+pub fn allocator_construct_27(
+    _a0: LvalueRef<CxxAllocator<CxxVector<p2_push_back_vector_of_vectors_Element>>>,
+    mut object: Ptr<CxxVector<p2_push_back_vector_of_vectors_Element>>,
+    args: RvalueRef<CxxVector<p2_push_back_vector_of_vectors_Element>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any())
+            .reinterpret_cast::<CxxVector<p2_push_back_vector_of_vectors_Element>>();
+        CxxVector::construct(__p.clone(), (((args).clone()).bind_rvalue(),));
+        __p
+    };
+}
+pub fn allocator_construct_28(
+    _a0: LvalueRef<CxxAllocator<p2_push_back_vector_of_vectors_Element>>,
+    mut object: Ptr<p2_push_back_vector_of_vectors_Element>,
+    args: LvalueRef<Const<p2_push_back_vector_of_vectors_Element>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<p2_push_back_vector_of_vectors_Element>();
+        p2_push_back_vector_of_vectors_Element::constructor_2(
+            __p.clone(),
+            LvalueRef::bind((args).clone()),
+        );
+        __p
+    };
+}
+pub fn allocator_construct_29(
+    _a0: LvalueRef<CxxAllocator<p2_push_back_vector_of_vectors_Element>>,
+    mut object: Ptr<p2_push_back_vector_of_vectors_Element>,
+    args: RvalueRef<p2_push_back_vector_of_vectors_Element>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<p2_push_back_vector_of_vectors_Element>();
+        p2_push_back_vector_of_vectors_Element::constructor_3(
+            __p.clone(),
+            RvalueRef::bind((args).clone()),
+        );
+        __p
+    };
+}
+pub fn allocator_destroy_30(
+    _a0: LvalueRef<CxxAllocator<p2_push_back_vector_of_vectors_Element>>,
+    mut object: Ptr<p2_push_back_vector_of_vectors_Element>,
+) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_31(
+    _a0: LvalueRef<CxxAllocator<p2_push_back_nothrow_move_Element>>,
+    mut object: Ptr<p2_push_back_nothrow_move_Element>,
+) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_32(
+    _a0: LvalueRef<CxxAllocator<p2_push_back_throwing_move_copyable_Element>>,
+    mut object: Ptr<p2_push_back_throwing_move_copyable_Element>,
+) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_33(
+    _a0: LvalueRef<CxxAllocator<p2_push_back_throwing_move_not_copyable_Element>>,
+    mut object: Ptr<p2_push_back_throwing_move_not_copyable_Element>,
+) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_34(
+    _a0: LvalueRef<CxxAllocator<CxxVector<p2_push_back_vector_of_vectors_Element>>>,
+    mut object: Ptr<CxxVector<p2_push_back_vector_of_vectors_Element>>,
+) {
+    let _a0 = _a0.as_pointer();
+    Destructible::destroy(ReferenceBinding::bind_lvalue((object).clone()));
+}
+pub fn allocator_destroy_35(
+    _a0: LvalueRef<CxxAllocator<p5_erase_range_counts_Element>>,
+    mut object: Ptr<p5_erase_range_counts_Element>,
+) {
+    let _a0 = _a0.as_pointer();
+    {
+        <p5_erase_range_counts_Element as Destructible>::destroy(LvalueRef::bind((object).clone()))
+    };
+}
 impl Constructor<(RvalueRef<Self>,)> for p2_push_back_nothrow_move_Element {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

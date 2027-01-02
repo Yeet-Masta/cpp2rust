@@ -144,6 +144,93 @@ fn main_0() -> i32 {
     };
     return 0;
 }
+pub fn allocator_allocate_2(
+    self_: LvalueRef<CxxAllocator<Foo>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<Foo> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<Foo> as Cpp17Allocator>::allocate(((self_).clone()).bind_lvalue(), n);
+}
+pub fn allocator_allocate_3(
+    self_: LvalueRef<CxxAllocator<p18_copy_insertable_only_Fixed>>,
+    mut n: usize,
+    mut _a2: AnyPtr,
+) -> Ptr<p18_copy_insertable_only_Fixed> {
+    let self_ = self_.as_pointer();
+    return <CxxAllocator<p18_copy_insertable_only_Fixed> as Cpp17Allocator>::allocate(
+        ((self_).clone()).bind_lvalue(),
+        n,
+    );
+}
+pub fn allocator_max_size_4(_a0: LvalueRef<Const<CxxAllocator<Foo>>>) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(8usize as u64)
+        as usize;
+}
+pub fn allocator_max_size_5(
+    _a0: LvalueRef<Const<CxxAllocator<p18_copy_insertable_only_Fixed>>>,
+) -> usize {
+    let _a0 = _a0.const_cast();
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64).wrapping_div(4usize as u64)
+        as usize;
+}
+pub fn allocator_construct_6(_a0: LvalueRef<CxxAllocator<Foo>>, mut object: Ptr<Foo>) {
+    let _a0 = _a0.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Foo>();
+        (__p.clone()).write(<Foo>::default());
+        __p
+    };
+}
+pub fn allocator_construct_7(
+    _a0: LvalueRef<CxxAllocator<Foo>>,
+    mut object: Ptr<Foo>,
+    args: RvalueRef<Foo>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<Foo>();
+        (__p.clone()).write(*args.upgrade().deref());
+        __p
+    };
+}
+pub fn allocator_construct_8(
+    _a0: LvalueRef<CxxAllocator<p18_copy_insertable_only_Fixed>>,
+    mut object: Ptr<p18_copy_insertable_only_Fixed>,
+    args: LvalueRef<Const<p18_copy_insertable_only_Fixed>>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.const_cast();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<p18_copy_insertable_only_Fixed>();
+        (__p.clone()).write((*args.upgrade().deref()).clone());
+        __p
+    };
+}
+pub fn allocator_construct_9(
+    _a0: LvalueRef<CxxAllocator<p18_copy_insertable_only_Fixed>>,
+    mut object: Ptr<p18_copy_insertable_only_Fixed>,
+    args: RvalueRef<p18_copy_insertable_only_Fixed>,
+) {
+    let _a0 = _a0.as_pointer();
+    let args = args.as_pointer();
+    {
+        let __p = ((object).to_any()).reinterpret_cast::<p18_copy_insertable_only_Fixed>();
+        (__p.clone()).write((*args.upgrade().deref()).clone());
+        __p
+    };
+}
+pub fn allocator_destroy_10(_a0: LvalueRef<CxxAllocator<Foo>>, mut object: Ptr<Foo>) {
+    let _a0 = _a0.as_pointer();
+}
+pub fn allocator_destroy_11(
+    _a0: LvalueRef<CxxAllocator<p18_copy_insertable_only_Fixed>>,
+    mut object: Ptr<p18_copy_insertable_only_Fixed>,
+) {
+    let _a0 = _a0.as_pointer();
+}
 impl Constructor<()> for Foo {
     fn construct(__return: Ptr<Self>, __args: ()) {
         let () = __args;

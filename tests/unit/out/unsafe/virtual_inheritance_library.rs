@@ -392,7 +392,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__D__ {
     pub unsafe fn constructor_1_3(this: *mut Self, args: RvalueRef<(i32, D)>) {
         let args = args.as_ptr() as *mut (i32, D);
         (&raw mut (*this).__base).write(<std___cpp2rust_tree_link>::default());
-        Constructor::construct(&raw mut (*this).value, ((args).bind_rvalue(),));
+        move_keyed_pair(&raw mut (*this).value, (args).bind_rvalue());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -455,7 +455,7 @@ impl std___cpp2rust_tree_node_std_pair_const_int__D__ {
     ) {
         let _a0 = _a0.as_ptr() as *mut std___cpp2rust_tree_node_std_pair_const_int__D__;
         (&raw mut (*this).__base).write((*_a0).__base);
-        Constructor::construct(&raw mut (*this).value, ((&mut (*_a0).value).bind_rvalue(),));
+        move_keyed_pair(&raw mut (*this).value, (&mut (*_a0).value).bind_rvalue());
         let _unwind = ::libcc2rs::UnwindGuard::new({
             let this = this.clone();
             move || {
@@ -935,11 +935,11 @@ impl std_map_int__D__std_less_int___std_allocator_std_pair_const_int__D___ {
         {
             let _key: *mut i32 = key;
             let _args: *mut i32 = value;
-            std_map_int__D__std_less_int___std_allocator_std_pair_const_int__D___::__try_emplace_17_int_int ( LvalueRef::bind(this ) , __return , RvalueRef ::bind ( _key ) , RvalueRef ::bind ( _args ) , )
+            std_map_int__D__std_less_int___std_allocator_std_pair_const_int__D___::__try_emplace_18_int_int ( LvalueRef::bind(this ) , __return , RvalueRef ::bind ( _key ) , RvalueRef ::bind ( _args ) , )
         };
         return;
     }
-    unsafe fn __try_emplace_17_int_int(
+    unsafe fn __try_emplace_18_int_int(
         this: LvalueRef<Self>,
         __return: *mut (
             std___cpp2rust_tree_iterator_std_pair_const_int__D___false_,

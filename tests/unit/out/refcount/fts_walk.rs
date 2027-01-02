@@ -279,7 +279,7 @@ pub fn __cpp2rust_fts_sort_4(
     let __rhs = {
         __cpp2rust_fts_sort_4(
             (fts).clone(),
-            { (*b.borrow()).reinterpret_cast::<_ftsent>() },
+            { (*b.borrow()).clone() },
             (count).wrapping_sub((count).wrapping_div(2_usize)),
         )
     };
@@ -294,10 +294,10 @@ pub fn __cpp2rust_fts_sort_4(
                 .call(a.as_pointer(), b.as_pointer())
         }) <= 0
         {
-            next = (*a.borrow()).reinterpret_cast::<_ftsent>();
+            next = (*a.borrow()).clone();
             (*a.borrow_mut()) = { field!(*a.borrow(), fts_link).cloned() };
         } else {
-            next = (*b.borrow()).reinterpret_cast::<_ftsent>();
+            next = (*b.borrow()).clone();
             (*b.borrow_mut()) = { field!(*b.borrow(), fts_link).cloned() };
         }
         if !(last).is_null() {
@@ -308,12 +308,11 @@ pub fn __cpp2rust_fts_sort_4(
         last = (next).clone();
     }
     field!(last, fts_link).write({
-        (if !(*a.borrow()).is_null() {
+        if !(*a.borrow()).is_null() {
             (*a.borrow()).clone()
         } else {
             (*b.borrow()).clone()
-        })
-        .reinterpret_cast::<_ftsent>()
+        }
     });
     return sorted;
 }

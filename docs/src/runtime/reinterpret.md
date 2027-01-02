@@ -158,6 +158,12 @@ in the bytes of the buffer. The bytes of an object are thus not those that a C++
 program would see: copying an object with `memcpy` doesn't copy it, which is
 undefined behavior in C++ for the types concerned.
 
+A memory pool links its free blocks through the memory of the objects that it
+has destroyed. The first write of bytes over an object, through a pointer to
+another type, ends the object: from then on those bytes are the ones of the
+buffer, until the next object is constructed there. Reading the bytes of an
+object that still has them kept aside panics.
+
 Closures are stored as the address of their captures, which identifies them in
 another table until they are destroyed.
 

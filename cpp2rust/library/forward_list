@@ -24,6 +24,8 @@ struct __cpp2rust_forward_link {
 };
 
 template <class T> struct __cpp2rust_forward_node : __cpp2rust_forward_link {
+  typedef __cpp2rust_forward_link __cpp2rust_links;
+
   T value;
 
   template <class... Args>

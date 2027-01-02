@@ -35,7 +35,7 @@ unsafe fn main_0() -> i32 {
     let mut x: u32 = 5_u32;
     let mut a: *mut [u8; 4] = (&mut x as *mut u32) as *mut [u8; 4];
     (&mut (*a))[1_usize] = 1_u8;
-    libc::printf(c"%u %zu\n".as_ptr() as *const libc::c_char, x, 4);
+    libc::printf(c"%u %zu\n".as_ptr() as *const libc::c_char, x, 4 as usize);
     0
 }
 #[repr(C)]

@@ -85,6 +85,68 @@ unsafe fn main_0() -> i32 {
     test_3();
     return 0;
 }
+pub unsafe fn allocator_allocate_4(
+    self_: LvalueRef<CxxAllocator<Counted>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Counted {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Counted>;
+    return <CxxAllocator<Counted> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_5(_a0: LvalueRef<Const<CxxAllocator<Counted>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Counted>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Counted>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_6(
+    _a0: LvalueRef<CxxAllocator<Counted>>,
+    mut object: *mut Counted,
+    args: LvalueRef<Const<Counted>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Counted>;
+    let args = args.as_ptr() as *const Counted;
+    {
+        let __p: *mut Counted = (object as *mut ::libc::c_void).cast();
+        (__p).write((*args).clone());
+        __p
+    };
+}
+pub unsafe fn allocator_construct_7(
+    _a0: LvalueRef<CxxAllocator<Counted>>,
+    mut object: *mut Counted,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Counted>;
+    {
+        let __p: *mut Counted = (object as *mut ::libc::c_void).cast();
+        (__p).write(<Counted>::default());
+        __p
+    };
+}
+pub unsafe fn allocator_construct_8(
+    _a0: LvalueRef<CxxAllocator<Counted>>,
+    mut object: *mut Counted,
+    args: RvalueRef<Counted>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Counted>;
+    let args = args.as_ptr() as *mut Counted;
+    {
+        let __p: *mut Counted = (object as *mut ::libc::c_void).cast();
+        (__p).write((*args).clone());
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_9(_a0: LvalueRef<CxxAllocator<Counted>>, mut object: *mut Counted) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Counted>;
+    <Counted as Destructible>::destroy(LvalueRef::bind(&raw mut (*object)));
+}
+pub unsafe fn allocator_operator_EqualEqual_10(
+    _a0: LvalueRef<Const<CxxAllocator<Counted>>>,
+    _a1: LvalueRef<Const<CxxAllocator<Counted>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Counted>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<Counted>;
+    return true;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;

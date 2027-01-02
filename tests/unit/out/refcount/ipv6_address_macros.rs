@@ -61,8 +61,7 @@ fn main_0() -> i32 {
                 printf!(
                     b"%d%d%d%d%d%d%d%d ",
                     {
-                        let mut __a: Ptr<libcc2rs::In6Addr> =
-                            (a.as_pointer()).reinterpret_cast::<libcc2rs::In6Addr>();
+                        let mut __a: Ptr<libcc2rs::In6Addr> = a.as_pointer();
                         (((elem!((__a).reinterpret_cast::<u32>(), 0).read()) == 0_u32)
                             && ((elem!((__a).reinterpret_cast::<u32>(), 1).read()) == 0_u32)
                             && ((elem!((__a).reinterpret_cast::<u32>(), 2).read()) == 0_u32)
@@ -70,8 +69,7 @@ fn main_0() -> i32 {
                             as i32
                     },
                     {
-                        let mut __a: Ptr<libcc2rs::In6Addr> =
-                            (a.as_pointer()).reinterpret_cast::<libcc2rs::In6Addr>();
+                        let mut __a: Ptr<libcc2rs::In6Addr> = a.as_pointer();
                         (((elem!((__a).reinterpret_cast::<u32>(), 0).read()) == 0_u32)
                             && ((elem!((__a).reinterpret_cast::<u32>(), 1).read()) == 0_u32)
                             && ((elem!((__a).reinterpret_cast::<u32>(), 2).read()) == 0_u32)
@@ -80,8 +78,7 @@ fn main_0() -> i32 {
                             })) as i32
                     },
                     {
-                        let mut __a: Ptr<libcc2rs::In6Addr> =
-                            (a.as_pointer()).reinterpret_cast::<libcc2rs::In6Addr>();
+                        let mut __a: Ptr<libcc2rs::In6Addr> = a.as_pointer();
                         ({
                             ({ elem!((__a).reinterpret_cast::<u32>(), 0).read() } & {
                                 u32::to_be(4290772992_u32)
@@ -89,8 +86,7 @@ fn main_0() -> i32 {
                         } == { u32::to_be(4269801472_u32) }) as i32
                     },
                     {
-                        let mut __a: Ptr<libcc2rs::In6Addr> =
-                            (a.as_pointer()).reinterpret_cast::<libcc2rs::In6Addr>();
+                        let mut __a: Ptr<libcc2rs::In6Addr> = a.as_pointer();
                         ({
                             ({ elem!((__a).reinterpret_cast::<u32>(), 0).read() } & {
                                 u32::to_be(4290772992_u32)
@@ -98,8 +94,7 @@ fn main_0() -> i32 {
                         } == { u32::to_be(4273995776_u32) }) as i32
                     },
                     {
-                        let mut __a: Ptr<libcc2rs::In6Addr> =
-                            (a.as_pointer()).reinterpret_cast::<libcc2rs::In6Addr>();
+                        let mut __a: Ptr<libcc2rs::In6Addr> = a.as_pointer();
                         (((elem!((__a).reinterpret_cast::<u32>(), 0).read()) == 0_u32)
                             && ((elem!((__a).reinterpret_cast::<u32>(), 1).read()) == 0_u32)
                             && ({ elem!((__a).reinterpret_cast::<u32>(), 2).read() } == {
@@ -107,8 +102,7 @@ fn main_0() -> i32 {
                             })) as i32
                     },
                     {
-                        let mut __a: Ptr<libcc2rs::In6Addr> =
-                            (a.as_pointer()).reinterpret_cast::<libcc2rs::In6Addr>();
+                        let mut __a: Ptr<libcc2rs::In6Addr> = a.as_pointer();
                         (((elem!((__a).reinterpret_cast::<u32>(), 0).read()) == 0_u32)
                             && ((elem!((__a).reinterpret_cast::<u32>(), 1).read()) == 0_u32)
                             && ((elem!((__a).reinterpret_cast::<u32>(), 2).read()) == 0_u32)
@@ -130,10 +124,8 @@ fn main_0() -> i32 {
                     u32::from_be(elem!((a.as_pointer()).reinterpret_cast::<u32>(), 3).read()),
                     (elem!(In6Addr::s6_addr(a.as_pointer()), 15).read()) as i32,
                     {
-                        let mut __a: Ptr<libcc2rs::In6Addr> =
-                            (a.as_pointer()).reinterpret_cast::<libcc2rs::In6Addr>();
-                        let mut __b: Ptr<libcc2rs::In6Addr> =
-                            (libcc2rs::c_in6addr(true)).reinterpret_cast::<libcc2rs::In6Addr>();
+                        let mut __a: Ptr<libcc2rs::In6Addr> = a.as_pointer();
+                        let mut __b: Ptr<libcc2rs::In6Addr> = libcc2rs::c_in6addr(true);
                         (({ elem!((__a).reinterpret_cast::<u32>(), 0).read() } == {
                             elem!((__b).reinterpret_cast::<u32>(), 0).read()
                         }) && ({ elem!((__a).reinterpret_cast::<u32>(), 1).read() } == {

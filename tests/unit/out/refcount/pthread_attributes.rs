@@ -87,7 +87,7 @@ pub fn pthread_attr_getschedparam_2(
     mut param: Ptr<sched_param>,
 ) -> i32 {
     return libcc2rs::c_pthread_attr_priority(
-        attr.reinterpret_cast::<PthreadAttr>(),
+        (attr).clone(),
         (0) != 0,
         field_ptr!(param, sched_priority),
     );

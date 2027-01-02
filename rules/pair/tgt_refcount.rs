@@ -167,7 +167,7 @@ fn f34<
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: LvalueRef<(Value<T3>, Value<T4>)>,
 ) {
-    Constructor::construct(ret, (a0,))
+    construct_pair_from_lvalue(ret, a0)
 }
 
 fn f29<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
@@ -203,4 +203,23 @@ fn f33<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
     a1: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
 ) -> bool {
     Cpp17EqualityComparable::is_equal(a0, a1)
+}
+
+fn f35<T1: CopyConstructible, T2: MoveConstructible>(
+    ret: Ptr<(Value<T1>, Value<T2>)>,
+    a0: RvalueRef<(Value<T1>, Value<T2>)>,
+) {
+    move_keyed_pair(ret, a0)
+}
+
+fn f36<
+    T1: Constructor<(LvalueRef<Const<T3>>,)> + ByteRepr,
+    T2: Constructor<(RvalueRef<T4>,)> + ByteRepr,
+    T3: ByteRepr,
+    T4: ByteRepr,
+>(
+    ret: Ptr<(Value<T1>, Value<T2>)>,
+    a0: RvalueRef<(Value<T3>, Value<T4>)>,
+) {
+    move_keyed_pair(ret, a0)
 }

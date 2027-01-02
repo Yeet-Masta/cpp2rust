@@ -52,10 +52,13 @@ impl std_reverse_iterator_std___cpp2rust_deque_iterator_Pool_Item__true__ {
         std___cpp2rust_deque_iterator_Pool_Item__true_::operator_dec_9(LvalueRef::bind(
             &raw mut position,
         ));
-        return (std___cpp2rust_deque_iterator_Pool_Item__true_::operator_deref(LvalueRef::bind(
-            &raw const position,
-        )))
-        .as_ptr() as *const Pool_Item;
+        {
+            return (std___cpp2rust_deque_iterator_Pool_Item__true_::operator_deref(
+                LvalueRef::bind(&raw const position),
+            ))
+            .as_ptr() as *const Pool_Item;
+        }
+        panic!("ub: non-void function does not return a value")
     }
     pub unsafe fn operator_inc_8(
         this: LvalueRef<Self>,
@@ -196,8 +199,8 @@ return ;
 } pub unsafe fn operator_arrow ( this: LvalueRef<Const<Self>> , ) -> *const Pool_Item { let this =  this.as_ptr() as *const std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____  ; object!(position,  RandomAccessIterator<Pool_Item>  , |position| Constructor::construct( position , ((& ( * this ) . base_ ).bind_lvalue_const(),)) ); ;
 ;
 PrefixDecrement::prefix_decrement((& mut position ).bind_lvalue()).as_ptr() ;
-return   (Indirection::indirection((& mut position ).bind_lvalue_const())).as_ptr() as *const Pool_Item     ;
-} pub unsafe fn operator_inc_8 ( this: LvalueRef<Self> , ) -> LvalueRef<std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____ > { let this =  this.as_ptr() as *mut std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____  ; PrefixDecrement::prefix_decrement((& mut ( * this ) . base_ ).bind_lvalue()).as_ptr() ;
+{ return   (Indirection::indirection((& mut position ).bind_lvalue_const())).as_ptr() as *const Pool_Item     ;
+} panic!("ub: non-void function does not return a value") } pub unsafe fn operator_inc_8 ( this: LvalueRef<Self> , ) -> LvalueRef<std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____ > { let this =  this.as_ptr() as *mut std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____  ; PrefixDecrement::prefix_decrement((& mut ( * this ) . base_ ).bind_lvalue()).as_ptr() ;
 return LvalueRef ::bind ( & mut ( * this ) ) ;
 } }
 impl IteratorTraits for std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____ { type DifferenceType = isize ; type ValueType = Pool_Item ; type Pointer = *const Pool_Item ; type Reference = LvalueRef<Const<Pool_Item >>; type IteratorCategory = RandomAccessIteratorTag ; }
@@ -3019,7 +3022,7 @@ impl std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__ {
     pub unsafe fn constructor_1_3(this: *mut Self, args: RvalueRef<(Pool_Key, Pool_Mode)>) {
         let args = args.as_ptr() as *mut (Pool_Key, Pool_Mode);
         (&raw mut (*this).__base).write(<std___cpp2rust_tree_link>::default());
-        Constructor::construct(&raw mut (*this).value, ((args).bind_rvalue(),));
+        move_keyed_pair(&raw mut (*this).value, (args).bind_rvalue());
     }
 }
 impl std___cpp2rust_tree_node_std_pair_const_Pool_Key__Pool_Mode__ {
@@ -3725,13 +3728,13 @@ impl std_map_Pool_Key__Pool_Mode__value_compare {}
 #[memberwise(copy_assign, move_assign)]
 pub struct std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___ { pub __base : std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_ , }
 impl std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___ { pub unsafe fn constructor_1(this: *mut Self, ) { std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::constructor_1(&raw mut (*this).__base) ;
-} pub unsafe fn operator_index_5 ( this: LvalueRef<Self> , key: RvalueRef<Pool_Key >, ) -> LvalueRef<Pool_Mode > { let this =  this.as_ptr() as *mut std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___  ; let key =  key.as_ptr() as *mut Pool_Key  ; return LvalueRef ::bind ( { temporary!(__tmp_18: (std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_, bool) = ZeroInitialization::zero_init());& mut (  * std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ :: operator_arrow ( LvalueRef::bind(& ( *temporary!(__tmp_18, std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___::try_emplace_10 ( LvalueRef::bind(this ) , &raw mut __tmp_18 , RvalueRef ::bind ( key ) , ) )   ).0 ) , )   ).1 } ) ;
+} pub unsafe fn operator_index_5 ( this: LvalueRef<Self> , key: RvalueRef<Pool_Key >, ) -> LvalueRef<Pool_Mode > { let this =  this.as_ptr() as *mut std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___  ; let key =  key.as_ptr() as *mut Pool_Key  ; return LvalueRef ::bind ( { temporary!(__tmp_18: (std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_, bool) = ZeroInitialization::zero_init());& mut (  * std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_ :: operator_arrow ( LvalueRef::bind(& ( *temporary!(__tmp_18, std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___::try_emplace_11 ( LvalueRef::bind(this ) , &raw mut __tmp_18 , RvalueRef ::bind ( key ) , ) )   ).0 ) , )   ).1 } ) ;
 } pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___ >>, ) { let _a0 =  _a0.as_ptr() as *const std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___  ; std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::constructor_10(&raw mut (*this).__base, LvalueRef::bind(& ( * _a0 ) . __base )) ;
 } pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___ >, ) { let _a0 =  _a0.as_ptr() as *mut std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___  ; std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::constructor_12(&raw mut (*this).__base, RvalueRef::bind(& mut ( * _a0 ) . __base )) ;
-} pub unsafe fn try_emplace_10 ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_, bool) , key: RvalueRef<Pool_Key >, ) { let this =  this.as_ptr() as *mut std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___  ; let key =  key.as_ptr() as *mut Pool_Key  ; std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___::__try_emplace_17_struct_Pool_Key ( LvalueRef::bind(this ) , __return , RvalueRef ::bind ( key ) , ) ;
+} pub unsafe fn try_emplace_11 ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_, bool) , key: RvalueRef<Pool_Key >, ) { let this =  this.as_ptr() as *mut std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___  ; let key =  key.as_ptr() as *mut Pool_Key  ; std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___::__try_emplace_18_struct_Pool_Key ( LvalueRef::bind(this ) , __return , RvalueRef ::bind ( key ) , ) ;
 return ;
 ;
-} unsafe fn __try_emplace_17_struct_Pool_Key ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_, bool) , key: RvalueRef<Pool_Key >, ) { let this =  this.as_ptr() as *mut std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___  ; let key =  key.as_ptr() as *mut Pool_Key  ; let mut parent : *mut std___cpp2rust_tree_link = std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::__unique_parent ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( key ) , ) ;
+} unsafe fn __try_emplace_18_struct_Pool_Key ( this: LvalueRef<Self> , __return: *mut (std___cpp2rust_tree_iterator_std_pair_const_Pool_Key__Pool_Mode___false_, bool) , key: RvalueRef<Pool_Key >, ) { let this =  this.as_ptr() as *mut std_map_Pool_Key__Pool_Mode__std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode___  ; let key =  key.as_ptr() as *mut Pool_Key  ; let mut parent : *mut std___cpp2rust_tree_link = std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::__unique_parent ( LvalueRef::bind(&raw const ( * this ) . __base ) , LvalueRef ::bind ( key ) , ) ;
 ;
 ;
 if ( parent ).is_null() { __return .write ( ( std___cpp2rust_tree_Pool_Key__std_pair_const_Pool_Key__Pool_Mode___std___cpp2rust_key_of_map_Pool_Key__Pool_Mode___std_less_Pool_Key___std_allocator_std_pair_const_Pool_Key__Pool_Mode____true_::lower_bound_60 ( LvalueRef::bind(&raw mut ( * this ) . __base ) , LvalueRef ::bind ( key ) , )  ,  false  ) ) ;
@@ -4144,6 +4147,59 @@ unsafe fn main_0() -> i32 {
         Pool::sum(LvalueRef::bind(&raw const p)),
     );
     0
+}
+pub unsafe fn allocator_allocate_65(
+    self_: LvalueRef<CxxAllocator<Pool_Item>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut Pool_Item {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<Pool_Item>;
+    return <CxxAllocator<Pool_Item> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_66(_a0: LvalueRef<Const<CxxAllocator<Pool_Item>>>) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Pool_Item>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<Pool_Item>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_67(
+    _a0: LvalueRef<CxxAllocator<Pool_Item>>,
+    mut object: *mut Pool_Item,
+    args: RvalueRef<Pool_Item>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Pool_Item>;
+    let args = args.as_ptr() as *mut Pool_Item;
+    {
+        let __p: *mut Pool_Item = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_68(
+    _a0: LvalueRef<CxxAllocator<Pool_Item>>,
+    mut object: *mut Pool_Item,
+    args: LvalueRef<Const<Pool_Item>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Pool_Item>;
+    let args = args.as_ptr() as *const Pool_Item;
+    {
+        let __p: *mut Pool_Item = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_69(
+    _a0: LvalueRef<CxxAllocator<Pool_Item>>,
+    mut object: *mut Pool_Item,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<Pool_Item>;
+}
+pub unsafe fn allocator_operator_EqualEqual_70(
+    _a0: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
+    _a1: LvalueRef<Const<CxxAllocator<Pool_Item>>>,
+) -> bool {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<Pool_Item>;
+    let _a1 = _a1.as_ptr() as *const CxxAllocator<Pool_Item>;
+    return true;
 }pub unsafe fn vector_crbegin_63 ( self_: LvalueRef<Const<CxxVector<Pool_Item> >>, ) -> std_reverse_iterator___gnu_cxx___normal_iterator_const_Pool_Item_ptr__std_vector_Pool_Item__std_allocator_Pool_Item____{
     let self_ = self_.as_ptr() as *const CxxVector<Pool_Item>;
     {
@@ -4272,13 +4328,6 @@ impl PostfixIncrement<LvalueRef<Self>> for std___cpp2rust_list_iterator_Pool_Ite
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Pool_Key {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
-        let (args,) = __args;
-        let args = args.as_ptr() as *const Self;
-        __return.write(*args);
-    }
-}
-impl Constructor<(RvalueRef<Const<Self>>,)> for Pool_Key {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_ptr() as *const Self;
         __return.write(*args);

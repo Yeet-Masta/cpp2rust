@@ -15,7 +15,11 @@ inline constexpr llvm::StringLiteral kRuleLibraryBuffer = "<cpp2rust-library>";
 // The buffer with the functions of the rules, which the program doesn't call.
 inline constexpr llvm::StringLiteral kRulesBuffer = "<cpp2rust-rules>";
 
-// Whether decl is in the first one, or in one of the headers of
+// The namespace of the functions that the traits of the rules stand for.
+inline constexpr llvm::StringLiteral kRequirementsNamespace =
+    "cpp2rust_requirements";
+
+// Whether decl is in the library buffer, or in one of the headers of
 // cpp2rust/library, the parts of the standard library that are written in C++
 // and translated with the program.
 bool IsInLibraryHeader(const clang::Decl *decl);

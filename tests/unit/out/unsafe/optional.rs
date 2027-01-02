@@ -748,6 +748,53 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
+pub unsafe fn allocator_allocate_35(
+    self_: LvalueRef<CxxAllocator<std_optional_int_>>,
+    mut n: usize,
+    mut _a2: *const ::libc::c_void,
+) -> *mut std_optional_int_ {
+    let self_ = self_.as_ptr() as *mut CxxAllocator<std_optional_int_>;
+    return <CxxAllocator<std_optional_int_> as Cpp17Allocator>::allocate((self_).bind_lvalue(), n);
+}
+pub unsafe fn allocator_max_size_36(
+    _a0: LvalueRef<Const<CxxAllocator<std_optional_int_>>>,
+) -> usize {
+    let _a0 = _a0.as_ptr() as *const CxxAllocator<std_optional_int_>;
+    return (((-1_i32 as usize) as usize).wrapping_div(2_usize) as u64)
+        .wrapping_div(::std::mem::size_of::<std_optional_int_>() as u64) as usize;
+}
+pub unsafe fn allocator_construct_37(
+    _a0: LvalueRef<CxxAllocator<std_optional_int_>>,
+    mut object: *mut std_optional_int_,
+    args: LvalueRef<Const<std_optional_int_>>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_optional_int_>;
+    let args = args.as_ptr() as *const std_optional_int_;
+    {
+        let __p: *mut std_optional_int_ = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_construct_38(
+    _a0: LvalueRef<CxxAllocator<std_optional_int_>>,
+    mut object: *mut std_optional_int_,
+    args: RvalueRef<std_optional_int_>,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_optional_int_>;
+    let args = args.as_ptr() as *mut std_optional_int_;
+    {
+        let __p: *mut std_optional_int_ = (object as *mut ::libc::c_void).cast();
+        (__p).write(*args);
+        __p
+    };
+}
+pub unsafe fn allocator_destroy_39(
+    _a0: LvalueRef<CxxAllocator<std_optional_int_>>,
+    mut object: *mut std_optional_int_,
+) {
+    let _a0 = _a0.as_ptr() as *mut CxxAllocator<std_optional_int_>;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for std_optional_int_ {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;

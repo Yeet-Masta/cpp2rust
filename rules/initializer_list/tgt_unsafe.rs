@@ -4,7 +4,7 @@
 use libcc2rs::unsafe_model::*;
 
 unsafe fn t1<T1>() -> CxxInitializerList<T1> {
-    ZeroInitialization::zero_init()
+    CxxInitializerList::<T1>::zero_init()
 }
 
 fn t2() -> usize {
